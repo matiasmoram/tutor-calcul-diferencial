@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from core.access.application.access_resolver import EnteredActivity
+from core.access.application.review_key_issuer import IssuedReviewKey
 
 
 class AccessResponse(BaseModel):
@@ -13,6 +14,13 @@ class AccessResponse(BaseModel):
 
     @classmethod
     def from_entity(cls, entered: EnteredActivity) -> "AccessResponse":
-        return cls(
-            rol="professor" if entered.access.role == "professor" else "alumne", activitat=entered.activity.title
-        )
+        return cls(rol="professor" if entered.access.is_professor else "alumne", activitat=entered.activity.title)
+
+
+class ReviewKeyResponse(BaseModel):
+    clau: str  # shown once
+    caduca: float
+
+    @classmethod
+    def from_entity(cls, issued: IssuedReviewKey) -> "ReviewKeyResponse":
+        return cls(clau=issued.token, caduca=issued.key.expires_at)

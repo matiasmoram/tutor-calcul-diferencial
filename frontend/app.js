@@ -285,7 +285,7 @@ function show(view) {
   const acces = CONFIG?.acces;
   $("#activitat").classList.toggle("hidden", !acces);
   $("#sortir-activitat").classList.toggle("hidden", !acces);
-  $("#activitat").textContent = acces ? `${acces.activitat || "Atenea"}${acces.rol === "professor" ? " · professorat" : ""}` : "";
+  $("#activitat").textContent = acces ? `${acces.rol === "professor" ? "Professorat · " : ""}${acces.activitat || "Atenea"}` : "";
   // Demo mode makes everyone a professor without a key: there is nothing to sign out of.
   $("#sortir-prof")?.classList.toggle("hidden", !(PROFESSOR && clauProfessor()));
 }
@@ -540,7 +540,34 @@ async function viewProfessor() {
       ? el("table", { class: "prof-table" },
           el("thead", {}, el("tr", {}, ...["Darrer missatge", "Alumne", "Exercici", "Torns", "Resolt", "Marques"].map((h) => el("th", { text: h })))),
           el("tbody", {}, ...rows))
-      : el("p", { class: "muted", text: "Encara no hi ha converses." }));
+      : el("p", { class: "muted", text: "Encara no hi ha converses." }),
+    ...[clauExportacio()].filter(Boolean));
+}
+
+function clauExportacio() {
+  // Only a professor who entered from an activity has a key: it opens that activity's record and nothing else.
+  if (CONFIG?.acces?.rol !== "professor") return null;
+  const sortida = el("p", { class: "muted", role: "status" });
+  const genera = el("button", { type: "button", class: "btn ghost", text: "Genera una clau nova" });
+  const anulla = el("button", { type: "button", class: "btn ghost", text: "Anul·la la clau" });
+  const accio = (boto, fes) => boto.addEventListener("click", async () => {
+    genera.disabled = anulla.disabled = true;
+    try { await fes(); } catch (err) { sortida.replaceChildren(err.message); }
+    genera.disabled = anulla.disabled = false;
+  });
+  accio(genera, async () => {
+    const { clau, caduca } = await api("/api/professor/clau", { method: "POST" });
+    sortida.replaceChildren("Copia-la ara, no es tornarà a mostrar: ", el("code", { text: clau }),
+      ` Caduca el ${new Date(caduca * 1000).toLocaleDateString("ca")}. Tracta-la com una contrasenya.`);
+  });
+  accio(anulla, async () => {
+    await api("/api/professor/clau", { method: "DELETE" });
+    sortida.replaceChildren("Clau anul·lada.");
+  });
+  return el("section", { class: "prof-export" },
+    el("h3", { text: "Exportació" }),
+    el("p", { class: "muted", text: "Amb una clau pots baixar al teu ordinador el registre d'aquesta activitat (tutor, Troba l'error i Cert o fals). Cada clau nova anul·la l'anterior." }),
+    el("div", { class: "cta-row" }, genera, anulla), sortida);
 }
 
 async function viewProfessorSessio(id) {

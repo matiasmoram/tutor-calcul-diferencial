@@ -30,3 +30,10 @@ class AccessRequiredException(AccessException):
 class ProfessorsOnlyException(AccessException):
     def __init__(self) -> None:
         super().__init__("Només per al professorat.", 403)
+
+
+class ReviewKeyEndedException(AccessException):
+    """The key is unknown, malformed, expired or replaced by another one."""
+
+    def __init__(self) -> None:
+        super().__init__("La clau no és vàlida o ha caducat. Genera'n una de nova al panell del professorat.", 401)

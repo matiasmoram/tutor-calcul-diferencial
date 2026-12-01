@@ -151,6 +151,20 @@ CREATE TABLE quiz_sessions (
 CREATE INDEX ix_quiz_sessions_activity_id ON quiz_sessions (activity_id);
 ALTER TABLE quiz_sessions ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE review_keys (
+	participant_id VARCHAR(32) NOT NULL, 
+	activity_id VARCHAR(32) NOT NULL, 
+	token_digest VARCHAR(64) NOT NULL, 
+	created_at FLOAT NOT NULL, 
+	expires_at FLOAT NOT NULL, 
+	PRIMARY KEY (participant_id, activity_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id) ON DELETE CASCADE, 
+	FOREIGN KEY(activity_id) REFERENCES activities (id) ON DELETE CASCADE, 
+	UNIQUE (token_digest)
+);
+CREATE INDEX ix_review_keys_activity_id ON review_keys (activity_id);
+ALTER TABLE review_keys ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE transcriptions (
 	id SERIAL NOT NULL, 
 	session_id VARCHAR(64), 

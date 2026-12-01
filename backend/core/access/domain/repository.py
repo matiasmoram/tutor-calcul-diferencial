@@ -3,7 +3,9 @@ from abc import ABC, abstractmethod
 from core.access.domain.entities.access import Access
 from core.access.domain.entities.activity import Activity
 from core.access.domain.entities.participant import Participant
+from core.access.domain.entities.review_key import ReviewKey
 from core.shared.domain.ids import ActivityId
+from core.shared.domain.ownership import SessionOwner
 
 
 class ParticipantRepository(ABC):
@@ -41,3 +43,16 @@ class LaunchNonceRepository(ABC):
     @abstractmethod
     async def use(self, nonce: str, now: float, forget_before: float) -> bool:
         """Records the nonce; False if it was recorded already. Nonces recorded before `forget_before` are dropped."""
+
+
+class ReviewKeyRepository(ABC):
+    @abstractmethod
+    async def replace(self, key: ReviewKey) -> None:
+        """Stores the key in place of any other one of the same participant in the same activity."""
+
+    @abstractmethod
+    async def find(self, token_digest: str) -> ReviewKey | None: ...
+
+    @abstractmethod
+    async def revoke(self, holder: SessionOwner) -> None:
+        """Deletes the participant's key to the activity, if they have one."""

@@ -7,9 +7,18 @@ from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
-from core.access.domain.exceptions import AccessEndedException
+from core.access.application.review_key_resolver import ReviewKeyResolver
+from core.access.domain.exceptions import (
+    AccessEndedException,
+    ProfessorsOnlyException,
+)
+from core.access.domain.values.review_token import REVIEW_PREFIX
 from core.access.domain.values.viewer import Viewer
-from core.access.infra.sqlmodel_repository import SQLModelAccessRepository, SQLModelActivityRepository
+from core.access.infra.sqlmodel_repository import (
+    SQLModelAccessRepository,
+    SQLModelActivityRepository,
+    SQLModelReviewKeyRepository,
+)
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
@@ -80,12 +89,21 @@ async def entered_activity(
     """The activity the viewer entered from a learning platform; None for a viewer who did not. A token that opens
     nothing is an error, never an anonymous viewer: the student must know their work is not being recorded as theirs."""
     header = request.headers.get("Authorization")
-    if header is None:
-        return None
+    return None if header is None else await resolver.resolve(_bearer(header))
+
+
+def _bearer(header: str) -> str:
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer":
         raise AccessEndedException()
-    return await resolver.resolve(token.strip())
+    return token.strip()
+
+
+def entered_professor(entered: EnteredActivity | None = Depends(entered_activity)) -> EnteredActivity:
+    """For what belongs to a professor of an activity, which whoever runs the tool is not."""
+    if entered is None or not entered.access.is_professor:
+        raise ProfessorsOnlyException()
+    return entered
 
 
 def runs_the_tool(request: Request, config: Config = Depends(get_config)) -> bool:
@@ -108,6 +126,24 @@ def get_viewer(
 def is_professor(viewer: Viewer = Depends(get_viewer)) -> bool:
     """Who sees solutions and traces."""
     return viewer.sees_solutions
+
+
+def _get_review_key_resolver(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ReviewKeyResolver:
+    return ReviewKeyResolver(SQLModelReviewKeyRepository(sessions), SystemClock())
+
+
+async def export_scope(
+    request: Request,
+    admin: bool = Depends(runs_the_tool),
+    accesses: AccessResolver = Depends(_get_access_resolver),
+    keys: ReviewKeyResolver = Depends(_get_review_key_resolver),
+) -> ReviewScope:
+    """Whose sessions this caller may take out: a professor's, or those of the activity a professor's key opens."""
+    header = request.headers.get("Authorization", "")
+    if not admin and header and _bearer(header).startswith(REVIEW_PREFIX):
+        return ReviewScope.of_activity((await keys.resolve(_bearer(header))).activity_id)
+    entered = await entered_activity(request, accesses)
+    return Viewer(operator=admin, access=entered.access if entered else None).review_scope()
 
 
 def may_generate(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> bool:

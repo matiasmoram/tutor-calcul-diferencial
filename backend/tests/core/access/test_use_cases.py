@@ -16,25 +16,13 @@ from core.access.infra.sqlmodel_repository import (
     SQLModelLaunchNonceRepository,
     SQLModelParticipantRepository,
 )
-from core.shared.domain.clock import Clock
 from core.shared.storage.session_provider import SQLModelSessionProvider
-from tests.core.access.builders import CONSUMER_KEY, NOW, SECRET, launch_request
-
-
-class _Clock(Clock):
-    def __init__(self) -> None:
-        self.time = NOW
-
-    def now(self) -> float:
-        return self.time
-
-    def monotonic(self) -> float:
-        return self.time
+from tests.core.access.builders import CONSUMER_KEY, SECRET, FixedClock, launch_request
 
 
 class _Tool:
     def __init__(self, sessions: SQLModelSessionProvider) -> None:
-        self.clock = _Clock()
+        self.clock = FixedClock()
         self.accesses = SQLModelAccessRepository(sessions)
         self.receiver = LaunchReceiver(
             OAuth1LaunchAuthenticator(CONSUMER_KEY, [SECRET]),

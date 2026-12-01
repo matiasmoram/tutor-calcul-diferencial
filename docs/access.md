@@ -73,6 +73,7 @@ counts them.
 | Reviews of the tutor's conversations | None | Those of their activity | Every one, the anonymous ones included |
 | The model setup | No | No | Yes |
 | Starting a live generation (`TUTOR_GENERACIO=professor`) | No | No | Yes |
+| A key to export their activity from a program ([export.md](export.md)) | No | Yes | No: theirs exports everything |
 
 The scope is a value of the domain (`ReviewScope`), and the repository applies it in the query. Professors see each
 student as a code the tool gave them, the same in all their sessions, and no name. Two activities of one course are two

@@ -79,7 +79,7 @@ adapters, SQLModel repositories, file sources).
 
 | Context | Responsibility | Use cases |
 |---|---|---|
-| `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder` |
+| `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder`, `ReviewKeyIssuer`, `ReviewKeyResolver` |
 | `course` | Authored content: topics, theory items, problem sheets, exercises with their hidden solution sheets | none (read-only aggregate loaded from YAML) |
 | `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser`, `SessionExporter` |
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
@@ -164,6 +164,7 @@ Content and live-model tools (the last three need an API key):
 
 - `scripts/check_fitxes.py`: structure, theory references and leak patterns of the solution sheets.
 - `scripts/check_cas.py`: self-test of the sympy leak checker over every sheet.
+- `scripts/tutor_cli.py`: a professor's download of their activity's record ([docs/export.md](docs/export.md)).
 - `scripts/check_provider.py`: one real call of each kind (strict JSON, plain text, image) per configured model.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.

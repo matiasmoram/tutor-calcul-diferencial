@@ -20,3 +20,24 @@ class OwnedSession(BaseModel):
 
     def belongs_to(self, requester: SessionOwner | None) -> bool:
         return self.owner == requester
+
+
+class ReviewScope(BaseModel):
+    """Whose sessions a professor may review: those of their activity or, whoever runs the tool, everyone's."""
+
+    model_config = ConfigDict(frozen=True)
+
+    activity_id: ActivityId | None  # None: everyone's
+
+    @classmethod
+    def of_activity(cls, activity_id: ActivityId) -> "ReviewScope":
+        return cls(activity_id=activity_id)
+
+    @classmethod
+    def everything(cls) -> "ReviewScope":
+        return cls(activity_id=None)
+
+    def covers(self, owner: SessionOwner | None) -> bool:
+        if self.activity_id is None:
+            return True
+        return owner is not None and owner.activity_id == self.activity_id

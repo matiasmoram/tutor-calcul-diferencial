@@ -32,8 +32,9 @@ of tutor sessions.
 - **Every model call is logged.** The `llm_calls` table records stage, model, tokens (cached included), latency,
   outcome and raw response for every call, failures included, attributed to its session and turn. Each tutor turn
   stores its full trace (diagnosis, plan, released content, every draft with its verdicts) in `tutor_turns`.
-- **Professor access is closed by default.** Solutions, traces and the model configuration are returned only to
-  requests carrying the professor key (`X-Clau-Professor`). With no key configured nobody sees them, unless local
+- **Professor access is closed by default.** Solutions and traces are returned only to requests carrying the professor
+  key (`X-Clau-Professor`), and to professors who enter from their activity, who review that activity only
+  ([docs/access.md](docs/access.md)). With no key configured nobody else sees them, unless local
   demo mode (`TUTOR_DEMO=1`) is on, and the server refuses to start on Render without a key. Live generation of
   content, which costs money, is professor-only by default (`TUTOR_GENERACIO`).
 

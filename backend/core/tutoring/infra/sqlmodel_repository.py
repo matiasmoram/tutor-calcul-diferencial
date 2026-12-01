@@ -4,7 +4,7 @@ from sqlmodel import Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from core.shared.domain.ids import ExerciseId, SessionId
-from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
+from core.shared.domain.ownership import ReviewScope
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
@@ -196,10 +196,13 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
         return [_turn(r) for r in rows]
 
     @with_session
-    async def recent_with_turns(self, db: AsyncSession, limit: int) -> list[tuple[TutorSession, list[TutorTurn]]]:
-        sessions = (
-            await db.exec(select(TutorSessionRecord).order_by(col(TutorSessionRecord.updated_at).desc()).limit(limit))
-        ).all()
+    async def recent_with_turns(
+        self, db: AsyncSession, scope: ReviewScope, limit: int
+    ) -> list[tuple[TutorSession, list[TutorTurn]]]:
+        query = select(TutorSessionRecord).order_by(col(TutorSessionRecord.updated_at).desc()).limit(limit)
+        if scope.activity_id is not None:
+            query = query.where(TutorSessionRecord.activity_id == scope.activity_id)
+        sessions = (await db.exec(query)).all()
         by_session: dict[str, list[TutorTurn]] = {s.id: [] for s in sessions}
         if by_session:
             rows = await db.exec(

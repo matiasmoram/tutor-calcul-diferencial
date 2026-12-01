@@ -16,7 +16,7 @@ from core.mistakes.application.mistake_exercise_provider import MistakeGeneratio
 from core.quizzes.application.quiz_provider import QuizGenerations
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.exceptions import DomainException
-from core.shared.domain.ownership import SessionOwner
+from core.shared.domain.ownership import ReviewScope, SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.session_provider import SQLModelSessionProvider
@@ -86,8 +86,8 @@ async def entered_activity(
     return await resolver.resolve(token.strip())
 
 
-def is_professor(request: Request, config: Config = Depends(get_config)) -> bool:
-    """Only requests carrying the professor key see solutions and traces. Demo mode (TUTOR_DEMO=1, no key) shows
+def runs_the_tool(request: Request, config: Config = Depends(get_config)) -> bool:
+    """Only requests carrying the professor key see every activity's work and the model setup. Demo mode (TUTOR_DEMO=1, no key) shows
     everything; with neither, nobody does: a missing setting in production must not expose the answer keys."""
     if config.PROFESSOR_KEY:
         # Bytes, not str: compare_digest rejects a str with non-ASCII characters (a TypeError, a 500 on every route).
@@ -97,9 +97,30 @@ def is_professor(request: Request, config: Config = Depends(get_config)) -> bool
     return config.DEMO_MODE
 
 
-def may_generate(professor: bool = Depends(is_professor), config: Config = Depends(get_config)) -> bool:
-    """Whether this request may start a live generation (a document or a quiz): the cost policy TUTOR_GENERACIO."""
-    return professor or config.GENERATION_POLICY == "tothom"
+def is_professor(
+    admin: bool = Depends(runs_the_tool), entered: EnteredActivity | None = Depends(entered_activity)
+) -> bool:
+    """Who sees solutions and traces: whoever runs the tool, and a professor who entered from their activity."""
+    return admin or (entered is not None and entered.access.is_professor)
+
+
+def may_generate(admin: bool = Depends(runs_the_tool), config: Config = Depends(get_config)) -> bool:
+    """Whether this request may start a live generation (a document or a quiz): the cost policy TUTOR_GENERACIO. Whoever
+    runs the tool pays for it, so entering an activity as a professor is not enough."""
+    return admin or config.GENERATION_POLICY == "tothom"
+
+
+def review_scope(
+    admin: bool = Depends(runs_the_tool),
+    professor: bool = Depends(is_professor),
+    entered: EnteredActivity | None = Depends(entered_activity),
+) -> ReviewScope:
+    """Whose sessions this professor may review."""
+    if admin:
+        return ReviewScope.everything()
+    if not professor or entered is None:
+        raise HTTPException(403, "Només per al professorat.")
+    return ReviewScope.of_activity(entered.access.activity_id)
 
 
 def client_key(request: Request) -> str:
@@ -134,11 +155,11 @@ def require_professor(professor: bool = Depends(is_professor)) -> None:
 
 def must_enter(
     entered: EnteredActivity | None = Depends(entered_activity),
-    professor: bool = Depends(is_professor),
+    admin: bool = Depends(runs_the_tool),
     config: Config = Depends(get_config),
 ) -> bool:
     """Whether this viewer has to enter from the learning platform before practising (TUTOR_ACCES)."""
-    return config.ACCESS_POLICY == "lti" and entered is None and not professor
+    return config.ACCESS_POLICY == "lti" and entered is None and not admin
 
 
 def session_owner(

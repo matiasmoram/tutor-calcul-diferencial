@@ -11,7 +11,7 @@ from apps.tutor_api.dependencies import (
     is_professor,
     model_rate_limited,
     rate_limited,
-    require_professor,
+    review_scope,
     session_owner,
 )
 from apps.tutor_api.schemas.course import TheoryItemResponse
@@ -28,7 +28,7 @@ from core.course.domain.entities.course import Course
 from core.course.domain.exceptions import ExerciseNotFoundException
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ExerciseId, SessionId
-from core.shared.domain.ownership import SessionOwner
+from core.shared.domain.ownership import ReviewScope, SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application.photo_transcriber import PhotoTranscriber, PhotoTranscriberInput
@@ -128,16 +128,18 @@ async def transcribe_photo(
     return TranscriptionResponse.from_entity(result)
 
 
-@router.get("/api/professor/sessions", dependencies=[Depends(require_professor)])
-async def professor_sessions(browser: SessionBrowser = Depends(_get_browser)) -> list[SessionSummary]:
-    return await browser.list_sessions()
+@router.get("/api/professor/sessions")
+async def professor_sessions(
+    browser: SessionBrowser = Depends(_get_browser), scope: ReviewScope = Depends(review_scope)
+) -> list[SessionSummary]:
+    return await browser.list_sessions(scope)
 
 
-@router.get("/api/professor/sessions/{session_id}", dependencies=[Depends(require_professor)])
+@router.get("/api/professor/sessions/{session_id}")
 async def professor_session(
-    session_id: str, browser: SessionBrowser = Depends(_get_browser)
+    session_id: str, browser: SessionBrowser = Depends(_get_browser), scope: ReviewScope = Depends(review_scope)
 ) -> list[ProfessorTurnResponse]:
-    transcript = await browser.transcript(_session_id(session_id))
+    transcript = await browser.transcript(_session_id(session_id), scope)
     return [ProfessorTurnResponse.from_entity(t, transcript.exercise_id) for t in transcript.turns]
 
 

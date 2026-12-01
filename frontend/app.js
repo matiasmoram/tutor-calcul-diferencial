@@ -527,6 +527,7 @@ async function viewProfessor() {
   const sessions = await api("/api/professor/sessions");
   const rows = sessions.map((s) => el("tr", {},
     el("td", {}, el("a", { href: `#/professor/${s.id}`, text: new Date(s.darrer * 1000).toLocaleString("ca") })),
+    el("td", { text: s.alumne ? s.alumne.slice(0, 6) : "anònim" }),
     el("td", { text: s.exercici }),
     el("td", { text: String(s.torns) }),
     el("td", { text: s.tancat ? "sí" : "no" }),
@@ -536,10 +537,10 @@ async function viewProfessor() {
     el("section", { class: "hero left" },
       el("div", { class: "eyebrow", text: "Professorat" }),
       el("h2", { text: "Revisió de converses" }),
-      el("p", { class: "muted", text: "Sessions anònimes, de la més recent a la més antiga. Les marques indiquen què convé revisar." })),
+      el("p", { class: "muted", text: `${CONFIG?.acces?.rol === "professor" ? "Sessions d'aquesta activitat" : "Sessions"}, de la més recent a la més antiga. Cada alumne surt amb un codi, sense nom. Les marques indiquen què convé revisar.` })),
     sessions.length
       ? el("table", { class: "prof-table" },
-          el("thead", {}, el("tr", {}, ...["Darrer missatge", "Exercici", "Torns", "Resolt", "Marques"].map((h) => el("th", { text: h })))),
+          el("thead", {}, el("tr", {}, ...["Darrer missatge", "Alumne", "Exercici", "Torns", "Resolt", "Marques"].map((h) => el("th", { text: h })))),
           el("tbody", {}, ...rows))
       : el("p", { class: "muted", text: "Encara no hi ha converses." }));
 }

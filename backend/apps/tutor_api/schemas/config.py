@@ -17,7 +17,7 @@ class ConfigResponse(BaseModel):
     acces: AccessResponse | None = None
     # Whether this viewer has to enter from the platform before practising (TUTOR_ACCES).
     cal_entrar: bool = False
-    # The model setup, for professors and demo mode only: null for students.
+    # The model setup, for whoever runs the tool and demo mode only: null for anyone else.
     provider: str | None = None
     api_key: bool | None = None
     stages: dict[str, StageResponse] | None = None

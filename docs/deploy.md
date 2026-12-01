@@ -75,8 +75,8 @@ Behaviour of the service:
   `DATABASE_URL` or `TUTOR_CLAU_PROFESSOR` is missing, or if `TUTOR_DEMO=1`. It logs one line with the effective
   configuration (provider, model per stage, database host, demo, professor key set or not, generation policy), never
   a secret.
-- `LLM_PROVIDER` defaults to `openai`. `GET /api/config` returns the provider and models only to professors (and in
-  demo mode); students get only their permissions.
+- `LLM_PROVIDER` defaults to `openai`. `GET /api/config` returns the provider and models only with the professor key
+  (and in demo mode); everyone else gets only their permissions.
 - **Client addresses.** The rate limits key on the rightmost `X-Forwarded-For` hop, the one Render's proxy appends.
   The image trusts forwarded headers only from private ranges (`FORWARDED_ALLOW_IPS`). Never set it to `*`: a client
   could then choose its own address and bypass the limit. Behind a CDN, add its ranges.

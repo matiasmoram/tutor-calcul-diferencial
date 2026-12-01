@@ -3,7 +3,7 @@ from itertools import pairwise
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.shared.domain.contract import catalan_alias
-from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.domain.ids import ExerciseId, ParticipantId, SessionId
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
 
@@ -19,6 +19,10 @@ class SessionSummary(BaseModel):
     id: SessionId
     exercise_id: ExerciseId = Field(
         validation_alias=catalan_alias("exercici", "exercise_id"), serialization_alias="exercici"
+    )
+    # The student, known only by the identifier this tool gave them; null for an anonymous session.
+    participant_id: ParticipantId | None = Field(
+        default=None, validation_alias=catalan_alias("alumne", "participant_id"), serialization_alias="alumne"
     )
     started_at: float = Field(validation_alias=catalan_alias("inici", "started_at"), serialization_alias="inici")
     last_activity_at: float = Field(
@@ -44,6 +48,7 @@ class SessionSummary(BaseModel):
         return cls(
             id=session.id,
             exercise_id=session.exercise_id,
+            participant_id=session.owner.participant_id if session.owner else None,
             started_at=session.created_at,
             last_activity_at=session.updated_at,
             turns=len(turns),

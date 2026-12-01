@@ -48,6 +48,20 @@ class LLMQuotaExhaustedError(LLMProviderError):
         self.detail = detail
 
 
+class LLMUsageLimitError(LLMProviderError):
+    """The gateway refused the call because a token budget (a time slot, a student's allowance, an activity's pool) is
+    spent. Waiting a moment does not help, unlike a rate limit. `message` is safe for any user; the gateway's text is
+    in `detail`."""
+
+    def __init__(self, detail: str) -> None:
+        super().__init__(
+            "S'ha esgotat la quota d'ús de la IA per a aquesta activitat. Torna-ho a provar més tard o parla'n amb el "
+            "teu professor o professora.",
+            429,
+        )
+        self.detail = detail
+
+
 class Stage(StrEnum):
     DIAGNOSIS = "diagnosis"
     REPLY = "reply"

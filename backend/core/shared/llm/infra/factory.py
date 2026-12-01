@@ -47,6 +47,17 @@ def make_llm_client(config: Config, *, allow_missing_key: bool = False) -> LLMCl
             )
             # Only route to providers that honour every parameter sent (the JSON schema, when there is one).
             return OpenAILLMClient(stages, client, extra_body={"provider": {"require_parameters": True}})
+        case "litellm":
+            # Never None, as for OpenRouter: the SDK would fall back to OPENAI_API_KEY and send it to the proxy.
+            key = key_of("LITELLM_API_KEY")
+            if key is None:
+                raise ValueError("LITELLM_API_KEY is not set (LLM_PROVIDER=litellm)")
+            if not config.LITELLM_BASE_URL:
+                raise ValueError("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
+            # The proxy retries its providers itself. Retrying here too would multiply the attempts, and repeat every
+            # refusal of a spent budget.
+            client = openai.AsyncOpenAI(base_url=config.LITELLM_BASE_URL, api_key=key, timeout=TIMEOUT_S, max_retries=0)
+            return OpenAILLMClient(stages, client)
         case "gemini":
             http_options = types.HttpOptions(timeout=TIMEOUT_S * 1000)  # milliseconds
             return GeminiLLMClient(stages, genai.Client(api_key=key_of("GEMINI_API_KEY"), http_options=http_options))

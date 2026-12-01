@@ -99,7 +99,6 @@ function sortirModeProfessor() {
 // What the student reads when a call fails: FastAPI's 422 lists the invalid fields, the rest are mapped by status.
 const ERRORS_HTTP = {
   401: "No tens permís per fer això (falta la clau de professor o no és vàlida).",
-  429: "Massa peticions; espera un minut i torna-ho a provar.",
   500: "Error intern del servidor; torna-ho a provar d'aquí a una estona.",
   502: "El model no ha respost; torna-ho a provar.",
   503: "El servei no està disponible ara mateix; torna-ho a provar d'aquí a una estona.",
@@ -107,6 +106,8 @@ const ERRORS_HTTP = {
 };
 
 function missatgeError(status, detail) {
+  // The server's 429 says which limit was reached (requests per minute, the model, the activity's quota) and what to do.
+  if (status === 429) return typeof detail === "string" && detail ? detail : "Massa peticions; espera un minut i torna-ho a provar.";
   if (ERRORS_HTTP[status]) return ERRORS_HTTP[status];
   if (Array.isArray(detail)) {
     const msgs = detail.map((d) => d?.msg).filter(Boolean);

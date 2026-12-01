@@ -4,12 +4,20 @@ import pytest
 
 from settings import LLM_PROVIDERS, Config, api_key_variable
 
-KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY")
+KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "LITELLM_API_KEY")
 
 
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
-    for name in ("RENDER", "DATABASE_URL", "LLM_PROVIDER", "TUTOR_CLAU_PROFESSOR", "TUTOR_DEMO", *KEYS):
+    for name in (
+        "RENDER",
+        "DATABASE_URL",
+        "LLM_PROVIDER",
+        "LITELLM_BASE_URL",
+        "TUTOR_CLAU_PROFESSOR",
+        "TUTOR_DEMO",
+        *KEYS,
+    ):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.delenv("TUTOR_SYMPY_WORKER_MEMORY_MB", raising=False)
 
@@ -78,6 +86,17 @@ def test_production_names_each_missing_or_unsafe_setting(
             monkeypatch.setenv(name, value)
     [found] = Config().startup_problems()
     assert found.startswith(problem)
+
+
+def test_a_litellm_proxy_needs_its_key_and_base_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_PROVIDER", "litellm")
+    assert Config().startup_problems() == [
+        "LITELLM_API_KEY is not set (LLM_PROVIDER=litellm)",
+        "LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)",
+    ]
+    monkeypatch.setenv("LITELLM_API_KEY", "sk-proxy")
+    monkeypatch.setenv("LITELLM_BASE_URL", "http://127.0.0.1:4000/v1")
+    assert Config().startup_problems() == []
 
 
 def test_the_sympy_worker_memory_cap(monkeypatch: pytest.MonkeyPatch) -> None:

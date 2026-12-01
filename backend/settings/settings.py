@@ -11,6 +11,8 @@ API_KEY_VARIABLES: Mapping[str, str] = {
     "anthropic": "ANTHROPIC_API_KEY",
     "gemini": "GEMINI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
+    # Any LiteLLM proxy (LAMB's LLM access is one): its base URL is LITELLM_BASE_URL, its models are the proxy's names.
+    "litellm": "LITELLM_API_KEY",
 }
 LLM_PROVIDERS = tuple(API_KEY_VARIABLES)
 
@@ -27,6 +29,8 @@ class Config:
         if self.LLM_PROVIDER not in LLM_PROVIDERS:
             raise ValueError(f"LLM_PROVIDER={self.LLM_PROVIDER!r}: must be one of {LLM_PROVIDERS}")
         self.TUTOR_MODEL: str | None = os.getenv("TUTOR_MODEL") or None
+        # LLM_PROVIDER=litellm: the proxy's OpenAI-compatible base URL, ending in /v1.
+        self.LITELLM_BASE_URL: str | None = os.getenv("LITELLM_BASE_URL") or None
         self.PROFESSOR_KEY: str | None = os.getenv("TUTOR_CLAU_PROFESSOR") or None
         self.LOG_PROMPTS: bool = os.getenv("TUTOR_LOG_PROMPTS") == "1"
         # Without a professor key, solutions and traces are hidden from everyone unless demo mode is explicit.
@@ -68,6 +72,8 @@ class Config:
         start; locally only a missing API key is checked, and it is a warning."""
         variable = api_key_variable(self)
         problems = [] if self.api_key(variable) else [f"{variable} is not set (LLM_PROVIDER={self.LLM_PROVIDER})"]
+        if self.LLM_PROVIDER == "litellm" and not self.LITELLM_BASE_URL:
+            problems.append("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
         if not self.PRODUCTION:
             return problems
         if not os.getenv("DATABASE_URL"):

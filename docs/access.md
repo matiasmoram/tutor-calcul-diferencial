@@ -1,0 +1,65 @@
+# Entrance from a learning platform
+
+Code: `backend/core/access/`. Route: `POST /lti/launch`.
+
+Paths below are relative to the code directory named above, unless they start with `backend/` or `frontend/`.
+
+## Purpose
+
+A student or a professor opens the tool as an activity of a course (Atenea, UPC's Moodle) with no login of its own. The
+tool learns who enters, from which activity and as what, and nothing else about them.
+
+## The launch
+
+The platform posts a signed form from the user's browser: LTI 1.1, OAuth 1.0a with HMAC-SHA1.
+
+| Step | Where |
+|---|---|
+| Every posted field and the public URL carry the platform's signature | `infra/oauth1_launch_authenticator.py` (oauthlib) |
+| It is an LTI 1.1 basic launch with a platform, a user and an activity | `domain/services/launch_rules.py` |
+| It is at most 5 minutes old | `domain/services/launch_rules.py` |
+| Its nonce was not used before. Spent only now, so a forged launch burns no nonce | `LaunchNonceRepository` |
+| The participant and the activity are recognised, or stored the first time | `application/launch_receiver.py` |
+| An access is granted for 8 hours and the browser is sent to `/#entrada=<token>` | `domain/entities/access.py`, `backend/apps/tutor_api/endpoints/access.py` |
+
+A rejected launch gets a 401 page that says nothing about the cause, which goes to the server log.
+
+The browser keeps the token for the life of the tab (`sessionStorage`) and sends it as `Authorization: Bearer`. There
+is no cookie: platforms embed tools in frames, where browsers block third-party cookies, and a header cannot be sent by
+another site. The token travels in the URL fragment, which reaches no server, log or `Referer`. The database holds its
+SHA-256 digest only.
+
+## Identity
+
+- **Participant**: `(tool_consumer_instance_guid, user_id)`. The same number in two platforms is two people.
+- **Activity**: `(tool_consumer_instance_guid, resource_link_id)`. Its title and course follow the platform's.
+- **Role**: professor if the launch carries the course role `Instructor` or `TeachingAssistant`; student otherwise. Roles
+  in the institution or the platform do not count, so a lecturer enrolled as a student is a student. Content developers
+  and administrators have no teaching role either.
+
+The name and the email that a platform may send are never read. In Moodle, set both privacy options of the tool (share
+the launcher's name, share the launcher's email) to *Never*.
+
+## Configuration
+
+`LTI_CONSUMER_KEY`, `LTI_SECRET` and `PUBLIC_BASE_URL`, all three or none. Without them `/lti/launch` does not exist.
+In production `PUBLIC_BASE_URL` must be https. The platform signs the URL, so it must be exactly the one users reach.
+
+In Moodle, add an external tool:
+
+| Field | Value |
+|---|---|
+| Tool URL | `<PUBLIC_BASE_URL>/lti/launch` |
+| LTI version | LTI 1.0/1.1 |
+| Consumer key, shared secret | `LTI_CONSUMER_KEY`, `LTI_SECRET` |
+| Default launch container | New window |
+| Share launcher's name, share launcher's email | Never |
+| Accept grades from the tool | Never |
+
+## Limits
+
+- One platform, one key. Several need a table of credentials instead of three variables.
+- LTI 1.1 only. LTI 1.3 would be another `LaunchAuthenticator` and another reading of its claims into `Launch`; the rest
+  stays.
+- No grade is sent back.
+- An access cannot be withdrawn before it ends.

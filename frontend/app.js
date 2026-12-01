@@ -96,9 +96,30 @@ function sortirModeProfessor() {
   location.reload();
 }
 
+// Entering from Atenea: the launch answers with #entrada=<token>. The token is this tab's identity, kept only while the
+// tab lives (a shared computer must not remember the previous student) and taken out of the URL at once.
+let tokenEntrada = (() => {
+  const m = /^#entrada=([\w-]+)$/.exec(location.hash);
+  if (m) {
+    try { sessionStorage.setItem("tokenEntrada", m[1]); } catch { /* storage unavailable: the token lives in this load */ }
+    history.replaceState(history.state, "", `${location.pathname}${location.search}#/`);
+    return m[1];
+  }
+  try { return sessionStorage.getItem("tokenEntrada") || ""; } catch { return ""; }
+})();
+function oblidaEntrada() {
+  tokenEntrada = "";
+  try { sessionStorage.removeItem("tokenEntrada"); } catch { /* storage unavailable: nothing was kept */ }
+}
+
+function capcaleres() {
+  const h = { "Content-Type": "application/json", "X-Clau-Professor": clauProfessor() };
+  if (tokenEntrada) h.Authorization = `Bearer ${tokenEntrada}`;
+  return h;
+}
+
 // What the student reads when a call fails: FastAPI's 422 lists the invalid fields, the rest are mapped by status.
 const ERRORS_HTTP = {
-  401: "No tens permís per fer això (falta la clau de professor o no és vàlida).",
   500: "Error intern del servidor; torna-ho a provar d'aquí a una estona.",
   502: "El model no ha respost; torna-ho a provar.",
   503: "El servei no està disponible ara mateix; torna-ho a provar d'aquí a una estona.",
@@ -121,7 +142,7 @@ async function api(path, options = {}) {
   let res;
   try {
     res = await fetch(path, {
-      headers: { "Content-Type": "application/json", "X-Clau-Professor": clauProfessor() },
+      headers: capcaleres(),
       ...options,
     });
   } catch {
@@ -131,6 +152,10 @@ async function api(path, options = {}) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401) {  // the session from Atenea ended: the server's message says so
+      oblidaEntrada();
+      CONFIG = null;  // the next page asks again what this viewer may do
+    }
     const err = new Error(missatgeError(res.status, data.detail));
     err.status = res.status;  // callers tell a refusal (403/409) from a failure
     throw err;
@@ -258,6 +283,9 @@ function show(view) {
   $("#toggle-wrap").classList.toggle("hidden", view !== "exercici" || !PROFESSOR);
   $("#view-exercici").classList.toggle("no-prof", !PROFESSOR || !$("#toggle-prof").checked);
   $(".nav-professor")?.classList.toggle("hidden", !PROFESSOR);
+  const acces = CONFIG?.acces;
+  $("#activitat").classList.toggle("hidden", !acces);
+  $("#activitat").textContent = acces ? `${acces.activitat || "Atenea"}${acces.rol === "professor" ? " · professorat" : ""}` : "";
   // Demo mode makes everyone a professor without a key: there is nothing to sign out of.
   $("#sortir-prof")?.classList.toggle("hidden", !(PROFESSOR && clauProfessor()));
 }

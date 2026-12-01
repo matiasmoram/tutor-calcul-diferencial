@@ -7,6 +7,14 @@ class SessionId(HexId):
     """A tutor, "troba l'error" or quiz session."""
 
 
+class ParticipantId(HexId):
+    """A person who entered from a learning platform."""
+
+
+class ActivityId(HexId):
+    """An activity of a learning platform that opens this tool."""
+
+
 class ExerciseId(CheckedStr):
     """``t<topic>-<problem>[<part>]``, e.g. ``t2-4c``."""
 

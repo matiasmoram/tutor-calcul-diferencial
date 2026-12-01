@@ -8,9 +8,9 @@ importable from the server, the scripts and the tests). The reference implementa
 
 ## Layout
 
-- `core/<context>/` is a bounded context: `course`, `tutoring`, `mistakes`, `quizzes`, `counterexamples`. Each is a
-  triad `domain/ → application/ → infra/`; `infra/` exists only when the context persists something or talks to the
-  outside.
+- `core/<context>/` is a bounded context: `access`, `course`, `tutoring`, `mistakes`, `quizzes`, `counterexamples`.
+  Each is a triad `domain/ → application/ → infra/`; `infra/` exists only when the context persists something or talks
+  to the outside.
 - Inside `domain/`:
   - `entities/`: objects with identity and lifecycle (`TutorSession`, `Quiz`, `MistakeExercise`).
   - `values/`: immutable value objects and the literal types of the contracts (`Plan`, `Diagnosis`, `Difficulty`).

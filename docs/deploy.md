@@ -146,6 +146,7 @@ would otherwise start against the old schema.
 | `TUTOR_MODEL` | — | One model for every stage, generation included; leave unset in production |
 | `DATABASE_URL` | SQLite `data/tutor.db` | Required in production |
 | `TUTOR_CLAU_PROFESSOR` | — | Professor key; required in production. Unset and no demo: nobody sees solutions |
+| `LTI_CONSUMER_KEY`, `LTI_SECRET`, `PUBLIC_BASE_URL` | — | LTI 1.1 launches from a learning platform, all three or none ([access.md](access.md)) |
 | `TUTOR_DEMO` | `0` | `1` shows solutions, traces, model setup and `/docs` to everyone; local only |
 | `TUTOR_GENERACIO` | `professor` | Who may start a live generation: `professor` or `tothom` |
 | `TUTOR_MODEL_REQUESTS_PER_MINUTE` | 20 | Per client, on the endpoints that call a model |

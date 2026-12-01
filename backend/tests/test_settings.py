@@ -14,6 +14,9 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "DATABASE_URL",
         "LLM_PROVIDER",
         "LITELLM_BASE_URL",
+        "LTI_CONSUMER_KEY",
+        "LTI_SECRET",
+        "PUBLIC_BASE_URL",
         "TUTOR_CLAU_PROFESSOR",
         "TUTOR_DEMO",
         *KEYS,
@@ -97,6 +100,36 @@ def test_a_litellm_proxy_needs_its_key_and_base_url(monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("LITELLM_API_KEY", "sk-proxy")
     monkeypatch.setenv("LITELLM_BASE_URL", "http://127.0.0.1:4000/v1")
     assert Config().startup_problems() == []
+
+
+LTI = {"LTI_CONSUMER_KEY": "atenea", "LTI_SECRET": "secret", "PUBLIC_BASE_URL": "https://tutor.example.edu"}
+
+
+def test_launches_are_off_by_default_and_on_with_the_whole_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    assert Config().launch_url is None and Config().startup_problems() == []
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    assert Config().launch_url == "https://tutor.example.edu/lti/launch" and Config().startup_problems() == []
+
+
+@pytest.mark.parametrize("missing", LTI)
+def test_half_a_launch_configuration_is_a_problem(monkeypatch: pytest.MonkeyPatch, missing: str) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    for name, value in LTI.items():
+        if name != missing:
+            monkeypatch.setenv(name, value)
+    assert Config().launch_url is None
+    [problem] = Config().startup_problems()
+    assert missing in problem and "secret" not in problem
+
+
+@pytest.mark.usefixtures("production")
+def test_in_production_launches_need_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in (LTI | {"PUBLIC_BASE_URL": "http://tutor.example.edu"}).items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert problem.startswith("PUBLIC_BASE_URL must be https")
 
 
 def test_the_sympy_worker_memory_cap(monkeypatch: pytest.MonkeyPatch) -> None:

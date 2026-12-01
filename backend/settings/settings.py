@@ -32,6 +32,11 @@ class Config:
         # LLM_PROVIDER=litellm: the proxy's OpenAI-compatible base URL, ending in /v1.
         self.LITELLM_BASE_URL: str | None = os.getenv("LITELLM_BASE_URL") or None
         self.PROFESSOR_KEY: str | None = os.getenv("TUTOR_CLAU_PROFESSOR") or None
+        # LTI 1.1 launches from a learning platform: the credentials shared with it and the URL students reach this
+        # server at (the platform signs it). All three or none.
+        self.LTI_CONSUMER_KEY: str | None = os.getenv("LTI_CONSUMER_KEY") or None
+        self.LTI_SECRET: str | None = os.getenv("LTI_SECRET") or None
+        self.PUBLIC_BASE_URL: str | None = (os.getenv("PUBLIC_BASE_URL") or "").rstrip("/") or None
         self.LOG_PROMPTS: bool = os.getenv("TUTOR_LOG_PROMPTS") == "1"
         # Without a professor key, solutions and traces are hidden from everyone unless demo mode is explicit.
         self.DEMO_MODE: bool = os.getenv("TUTOR_DEMO") == "1"
@@ -74,8 +79,18 @@ class Config:
         problems = [] if self.api_key(variable) else [f"{variable} is not set (LLM_PROVIDER={self.LLM_PROVIDER})"]
         if self.LLM_PROVIDER == "litellm" and not self.LITELLM_BASE_URL:
             problems.append("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
+        launch = {
+            "LTI_CONSUMER_KEY": self.LTI_CONSUMER_KEY,
+            "LTI_SECRET": self.LTI_SECRET,
+            "PUBLIC_BASE_URL": self.PUBLIC_BASE_URL,
+        }
+        missing = [name for name, value in launch.items() if not value]
+        if 0 < len(missing) < len(launch):
+            problems.append(f"{', '.join(missing)} not set: LTI launches need {', '.join(launch)}")
         if not self.PRODUCTION:
             return problems
+        if self.launch_url and not self.launch_url.startswith("https://"):
+            problems.append("PUBLIC_BASE_URL must be https: a launch answers with the student's access token")
         if not os.getenv("DATABASE_URL"):
             problems.append("DATABASE_URL is not set: in production the database is never the local SQLite file")
         if not self.PROFESSOR_KEY:
@@ -83,6 +98,13 @@ class Config:
         if self.DEMO_MODE:
             problems.append("TUTOR_DEMO=1 is for local use only: it publishes the API schema and the model setup")
         return problems
+
+    @property
+    def launch_url(self) -> str | None:
+        """Where a learning platform sends its LTI launches, exactly as it signs it; None when they are off."""
+        if not (self.LTI_CONSUMER_KEY and self.LTI_SECRET and self.PUBLIC_BASE_URL):
+            return None
+        return f"{self.PUBLIC_BASE_URL}/lti/launch"
 
     @property
     def async_database_url(self) -> str:

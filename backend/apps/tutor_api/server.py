@@ -15,6 +15,7 @@ from sqlalchemy.engine import make_url
 
 from apps.tutor_api.body_limit import BodySizeLimit
 from apps.tutor_api.dependencies import AppState
+from apps.tutor_api.endpoints import access as access_endpoints
 from apps.tutor_api.endpoints import config as config_endpoints
 from apps.tutor_api.endpoints import counterexamples as counterexample_endpoints
 from apps.tutor_api.endpoints import course as course_endpoints
@@ -98,7 +99,8 @@ def _effective_config(cfg: Config) -> str:
     return (
         f"provider={cfg.LLM_PROVIDER} models={models} database={_database_label(cfg.async_database_url)} "
         f"production={_on(cfg.PRODUCTION)} demo={_on(cfg.DEMO_MODE)} "
-        f"professor_key={'set' if cfg.PROFESSOR_KEY else 'unset'} generation={cfg.GENERATION_POLICY}"
+        f"professor_key={'set' if cfg.PROFESSOR_KEY else 'unset'} generation={cfg.GENERATION_POLICY} "
+        f"launch_url={cfg.launch_url or 'off'}"
     )
 
 
@@ -213,6 +215,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.add_middleware(BodySizeLimit, default=MAX_BODY, by_path=[(PHOTO_ROUTE, MAX_PHOTO_BODY)])
     for module in (
+        access_endpoints,
         config_endpoints,
         course_endpoints,
         tutoring_endpoints,

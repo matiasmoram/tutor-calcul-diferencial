@@ -6,11 +6,15 @@ from dataclasses import dataclass
 from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
+from core.access.application.access_resolver import AccessResolver, EnteredActivity
+from core.access.domain.exceptions import AccessEndedException
+from core.access.infra.sqlmodel_repository import SQLModelAccessRepository, SQLModelActivityRepository
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
 from core.quizzes.application.quiz_provider import QuizGenerations
+from core.shared.domain.clock import SystemClock
 from core.shared.domain.exceptions import DomainException
 from core.shared.llm.client import LLMClient
 from core.shared.math.infra.sympy_pool import SympyCheckPool
@@ -61,6 +65,24 @@ def get_llm(state: AppState = Depends(get_state)) -> LLMClient:
 
 def get_sympy_pool(state: AppState = Depends(get_state)) -> SympyCheckPool:
     return state.sympy
+
+
+def _get_access_resolver(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> AccessResolver:
+    return AccessResolver(SQLModelAccessRepository(sessions), SQLModelActivityRepository(sessions), SystemClock())
+
+
+async def entered_activity(
+    request: Request, resolver: AccessResolver = Depends(_get_access_resolver)
+) -> EnteredActivity | None:
+    """The activity the viewer entered from a learning platform; None for a viewer who did not. A token that opens
+    nothing is an error, never an anonymous viewer: the student must know their work is not being recorded as theirs."""
+    header = request.headers.get("Authorization")
+    if header is None:
+        return None
+    scheme, _, token = header.partition(" ")
+    if scheme.lower() != "bearer":
+        raise AccessEndedException()
+    return await resolver.resolve(token.strip())
 
 
 def is_professor(request: Request, config: Config = Depends(get_config)) -> bool:

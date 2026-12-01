@@ -5,15 +5,18 @@ help, so it is its own error. The bodies are the ones LiteLLM 1.102.1 sends: its
 import httpx
 import openai
 import pytest
+from loguru import logger
 
 from core.shared.llm.client import LLMProviderError, LLMRequest, LLMUsageLimitError, Stage, StageConfig
-from core.shared.llm.infra.openai_client import OpenAILLMClient
+from core.shared.llm.infra.openai_client import LITELLM, OPENAI, Gateway, OpenAILLMClient
 from core.shared.llm.infra.provider_errors import PROVIDER_BUSY, PROVIDER_UNAVAILABLE
 
 REWORDED = "Token limit for this time slot reached: 3,100 of 3,000 tokens used in the current 10-minute slot."
 
 
-def _client(status: int, error_type: str, message: str = "Budget has been exceeded!") -> OpenAILLMClient:
+def _client(
+    status: int, error_type: str, message: str = "Budget has been exceeded!", gateway: Gateway = LITELLM
+) -> OpenAILLMClient:
     def handler(request: httpx.Request) -> httpx.Response:
         body = {"error": {"message": message, "type": error_type, "param": "None", "code": str(status)}}
         return httpx.Response(status, json=body)
@@ -21,7 +24,7 @@ def _client(status: int, error_type: str, message: str = "Budget has been exceed
     sdk = openai.AsyncOpenAI(
         api_key="k", max_retries=0, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))
     )
-    return OpenAILLMClient({Stage.REPLY: StageConfig("m", "")}, sdk)
+    return OpenAILLMClient({Stage.REPLY: StageConfig("m", "")}, sdk, gateway=gateway)
 
 
 @pytest.mark.parametrize(
@@ -52,3 +55,41 @@ async def test_a_refused_key_is_not_a_usage_limit() -> None:
     with pytest.raises(LLMProviderError) as e:
         await _client(401, "auth_error").structured(Stage.REPLY, LLMRequest("sys", "user"))
     assert not isinstance(e.value, LLMUsageLimitError) and e.value.message == PROVIDER_UNAVAILABLE
+
+
+async def test_only_a_proxy_refuses_a_budget() -> None:
+    """The same words from a provider mean something else."""
+    with pytest.raises(LLMProviderError) as e:
+        await _client(429, "auth_error", gateway=OPENAI).structured(Stage.REPLY, LLMRequest("sys", "user"))
+    assert not isinstance(e.value, LLMUsageLimitError)
+
+
+async def test_a_failure_is_logged_under_the_name_of_the_gateway() -> None:
+    lines: list[str] = []
+    sink = logger.add(lines.append, format="{message}")
+    try:
+        with pytest.raises(LLMProviderError):
+            await _client(500, "internal_server_error").structured(Stage.REPLY, LLMRequest("sys", "user"))
+    finally:
+        logger.remove(sink)
+    assert any("LiteLLM call failed" in line for line in lines)
+
+
+async def test_a_broken_connection_is_retried_and_the_call_goes_on() -> None:
+    attempts: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts.append(request)
+        if len(attempts) == 1:
+            raise httpx.ConnectError("reset", request=request)
+        choice = {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "hola"}}
+        return httpx.Response(
+            200, json={"id": "x", "object": "chat.completion", "created": 1, "model": "m", "choices": [choice]}
+        )
+
+    sdk = openai.AsyncOpenAI(
+        api_key="k", max_retries=1, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    )
+    client = OpenAILLMClient({Stage.REPLY: StageConfig("m", "")}, sdk, gateway=LITELLM)
+    data, _ = await client.structured(Stage.REPLY, LLMRequest("sys", "user"))
+    assert data == {"text": "hola"} and len(attempts) == 2

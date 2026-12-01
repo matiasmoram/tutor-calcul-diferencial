@@ -1,7 +1,7 @@
 import pytest
 
 from core.shared.llm.client import Stage
-from core.shared.llm.infra.factory import make_llm_client
+from core.shared.llm.infra.factory import TIMEOUT_S, make_llm_client
 from settings import Config
 
 
@@ -84,7 +84,9 @@ def test_litellm_needs_a_model_name_for_every_stage(monkeypatch: pytest.MonkeyPa
 
 
 @pytest.mark.usefixtures("litellm")
-def test_litellm_leaves_the_retries_to_the_proxy() -> None:
-    """The proxy retries its providers: retrying here too would multiply the attempts, and repeat every refusal of an
-    exhausted budget."""
-    assert make_llm_client(Config())._client.max_retries == 0  # type: ignore[attr-defined]
+def test_litellm_is_asked_once_more_and_a_dead_proxy_is_noticed_at_once() -> None:
+    """The proxy retries its providers; what it cannot retry is a connection of ours that broke. Connecting to it is a
+    matter of seconds, however long a model takes to answer."""
+    sdk = make_llm_client(Config())._client  # type: ignore[attr-defined]
+    assert sdk.max_retries == 1
+    assert sdk.timeout.connect == 5 and sdk.timeout.read == TIMEOUT_S

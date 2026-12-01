@@ -20,6 +20,7 @@ from apps.tutor_api.endpoints import access as access_endpoints
 from apps.tutor_api.endpoints import config as config_endpoints
 from apps.tutor_api.endpoints import counterexamples as counterexample_endpoints
 from apps.tutor_api.endpoints import course as course_endpoints
+from apps.tutor_api.endpoints import exports as export_endpoints
 from apps.tutor_api.endpoints import mistakes as mistakes_endpoints
 from apps.tutor_api.endpoints import quizzes as quiz_endpoints
 from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
@@ -236,6 +237,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         mistakes_endpoints,
         quiz_endpoints,
         counterexample_endpoints,
+        export_endpoints,
     ):
         app.include_router(module.router)
 

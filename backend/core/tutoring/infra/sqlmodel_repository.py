@@ -5,7 +5,9 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from core.shared.domain.ids import ExerciseId, SessionId
 from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
+from core.shared.storage.paging import page_of
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
@@ -15,6 +17,7 @@ from core.tutoring.domain.values.chat_message import ChatMessage
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.domain.values.transcription import Transcription
 from core.tutoring.domain.values.turn_trace import TurnTrace
+from core.tutoring.domain.values.tutoring_work import TutoringWork
 
 
 class TutorSessionRecord(SQLModel, table=True):
@@ -204,16 +207,27 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
         if scope.activity_id is not None:
             query = query.where(TutorSessionRecord.activity_id == scope.activity_id)
         sessions = (await db.exec(query)).all()
-        by_session: dict[str, list[TutorTurn]] = {s.id: [] for s in sessions}
+        turns = await self._turns_of(db, [s.id for s in sessions])
+        return [(_session(s), turns[s.id]) for s in sessions]
+
+    @with_session
+    async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[TutoringWork]:
+        sessions = (await db.exec(page_of(select(TutorSessionRecord), TutorSessionRecord, scope, request))).all()
+        turns = await self._turns_of(db, [s.id for s in sessions])
+        return [TutoringWork(session=_session(s), turns=turns[s.id]) for s in sessions]
+
+    async def _turns_of(self, db: AsyncSession, session_ids: list[str]) -> dict[str, list[TutorTurn]]:
+        """The turns of each session, in order."""
+        by_session: dict[str, list[TutorTurn]] = {session_id: [] for session_id in session_ids}
         if by_session:
             rows = await db.exec(
                 select(TutorTurnRecord)
-                .where(col(TutorTurnRecord.session_id).in_(list(by_session)))
+                .where(col(TutorTurnRecord.session_id).in_(session_ids))
                 .order_by(col(TutorTurnRecord.number), col(TutorTurnRecord.id))
             )
             for r in rows:
                 by_session[r.session_id].append(_turn(r))
-        return [(_session(s), by_session[s.id]) for s in sessions]
+        return by_session
 
     @with_session
     async def add_transcription(

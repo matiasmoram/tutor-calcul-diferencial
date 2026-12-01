@@ -1,0 +1,37 @@
+# Export of the practice sessions
+
+Everything the students did is kept on the tool's side: the conversations with the tutor, what they marked and wrote in
+Troba l'error, and their answers in Cert o fals. A professor takes the record out as JSON and analyses it with whatever
+they like; the tool has no analytics of its own.
+
+Code: `SessionExporter` (`backend/core/tutoring`), `MistakeSessionExporter` (`backend/core/mistakes`),
+`QuizSessionExporter` (`backend/core/quizzes`), and `backend/apps/tutor_api/endpoints/exports.py`.
+
+## Endpoints
+
+| Endpoint | One item per |
+|---|---|
+| `GET /api/professor/exportacio/tutor` | Conversation, with every turn: the student's text and the reply, the action, the step, the hint level, the mistakes and the intent the diagnosis saw, rejected drafts, latency, tokens |
+| `GET /api/professor/exportacio/errades` | Session, with each submission (the document or one part): annotations, what each one found, score |
+| `GET /api/professor/exportacio/afirmacions` | Quiz, with the answers: verdict, justification, how it was judged, hints |
+
+| Parameter | |
+|---|---|
+| `des_de`, `fins` | Sessions opened from (included) and until (excluded). ISO 8601 **with its time zone** |
+| `limit` | 1 to 200, 100 by default |
+| `despres` | The `seguent` of the previous page |
+
+Answer: `{"sessions": [...], "seguent": "<cursor>" | null}`, oldest first. Sessions left unfinished are included. A
+session that goes on after being exported has to be exported again: the period is that of its opening.
+
+## Who, and what does not leave
+
+A professor exports the sessions of the activity they entered from; whoever holds the professor key, every one
+(`ReviewScope`, [access.md](access.md)). Each call leaves a line in the server log.
+
+Students are a code this tool gave them, the same in all their sessions. Their name, email and platform identifier are
+not in the export; the last one stays in the `participants` table, and the first two are never stored. **The students'
+own text is exported as they wrote it, so it can still say who they are**: whoever sends an export to an external
+service has to take that into account.
+
+The solutions, the content released to the replies, the drafts and the prompts are not exported.

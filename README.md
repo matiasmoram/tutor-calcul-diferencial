@@ -81,9 +81,9 @@ adapters, SQLModel repositories, file sources).
 |---|---|---|
 | `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder` |
 | `course` | Authored content: topics, theory items, problem sheets, exercises with their hidden solution sheets | none (read-only aggregate loaded from YAML) |
-| `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser` |
-| `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter` |
-| `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter` |
+| `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser`, `SessionExporter` |
+| `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
+| `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter`, `QuizSessionExporter` |
 | `counterexamples` | Construeix el contraexemple | `SubmissionGrader` |
 | `shared` | Kernel: ids, exceptions, clock, contract aliases; the LLM port, provider clients and call log; async storage; the LaTeX-to-sympy CAS, sympy checks and worker pool | — |
 
@@ -109,6 +109,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/config` |
 | Tutor | `POST /api/sessions` `{exercici_id}`; `POST /api/sessions/{id}/missatges` `{text, origen}` → `{missatge, referencies, trace}`; `POST /api/sessions/{id}/transcripcio` `{imatge}` |
 | Tutor, professors | `GET /api/professor/sessions`, `GET /api/professor/sessions/{id}` |
+| Export, professors | `GET /api/professor/exportacio/{tutor,errades,afirmacions}` ([docs/export.md](docs/export.md)) |
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |
 | Contraexemples | `GET /api/contraexemples`, `GET /api/contraexemples/{id}`, `POST /api/contraexemples/{id}/comprova` |

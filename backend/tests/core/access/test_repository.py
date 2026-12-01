@@ -48,10 +48,18 @@ async def test_an_activity_keeps_its_identity_and_takes_its_new_title(
     assert await activities.get(ActivityId.generate()) is None
 
 
+async def _known(provider: SQLModelSessionProvider) -> tuple[ParticipantId, ActivityId]:
+    participant = await SQLModelParticipantRepository(provider).known_as(Participant.enrol("atenea", "4821", NOW))
+    activity = await SQLModelActivityRepository(provider).known_as(
+        Activity.open("atenea", "90210", "771", "Tutor", NOW)
+    )
+    return participant.id, activity.id
+
+
 async def test_an_access_is_found_by_the_digest_of_its_token(session_provider: SQLModelSessionProvider) -> None:
     accesses = SQLModelAccessRepository(session_provider)
     token = AccessToken.generate()
-    access = Access.grant(token, ParticipantId.generate(), ActivityId.generate(), "professor", NOW)
+    access = Access.grant(token, *await _known(session_provider), "professor", NOW)
     await accesses.add(access)
     assert await accesses.find(token.digest()) == access
     assert await accesses.find(AccessToken.generate().digest()) is None
@@ -60,7 +68,7 @@ async def test_an_access_is_found_by_the_digest_of_its_token(session_provider: S
 async def test_ended_accesses_are_forgotten(session_provider: SQLModelSessionProvider) -> None:
     accesses = SQLModelAccessRepository(session_provider)
     old, new = AccessToken.generate(), AccessToken.generate()
-    ended = Access.grant(old, ParticipantId.generate(), ActivityId.generate(), "student", NOW)
+    ended = Access.grant(old, *await _known(session_provider), "student", NOW)
     await accesses.add(ended)
     await accesses.add(Access.grant(new, ended.participant_id, ended.activity_id, "student", NOW + 60))
     await accesses.forget_ended(ended.expires_at)

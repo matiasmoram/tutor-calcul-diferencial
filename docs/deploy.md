@@ -113,6 +113,12 @@ JSON schema, plain text with LaTeX, image) and reports what works. Run it first 
 - **Size of a budget.** Measured on one run of each activity with Gemini models behind the proxy: a tutor turn takes
   about 10,000 tokens, a photo 3,000, a correction of Troba l'error 3,500 and one of Cert o fals 17,000.
 
+## Behind a reverse proxy
+
+On a server of one's own, in front of the app: https, a read timeout of at least 310 s (a turn may take 300 s), bodies
+up to 10 MB (photos), the client address in `X-Forwarded-For`, and a clock kept right by NTP (launches older than five
+minutes are refused).
+
 ## Supabase
 
 1. Create a project in an EU region (Frankfurt, as the web service).

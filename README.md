@@ -100,6 +100,9 @@ lives in the database.
 
 ## Integration surface
 
+How the tool fits with Atenea and LAMB, and what is not decided yet: [docs/lamb.md](docs/lamb.md). What data it holds:
+[docs/data-protection.md](docs/data-protection.md).
+
 The backend is a JSON-over-HTTP API; the bundled frontend is one client of it. The frontend is static files (vanilla
 JavaScript, KaTeX) with no build step, and the server holds all session state, so another client that speaks the same
 JSON can replace it. JSON keys are Catalan, as the frontend reads them.

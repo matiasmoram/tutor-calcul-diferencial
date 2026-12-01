@@ -30,6 +30,9 @@ class AccessRepository(ABC):
     async def find(self, token_digest: str) -> Access | None: ...
 
     @abstractmethod
+    async def remove(self, token_digest: str) -> None: ...
+
+    @abstractmethod
     async def forget_ended(self, now: float) -> None:
         """Deletes the accesses that ended by `now`."""
 

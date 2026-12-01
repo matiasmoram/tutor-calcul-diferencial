@@ -1,4 +1,5 @@
 import hmac
+from collections.abc import Sequence
 from typing import NamedTuple
 
 from oauthlib.oauth1.rfc5849 import signature
@@ -19,13 +20,14 @@ class _SignedRequest(NamedTuple):
 class OAuth1LaunchAuthenticator(LaunchAuthenticator):
     """LTI 1.1 launches of one platform: OAuth 1.0a with HMAC-SHA1 (RFC 5849) over every posted field and the URL.
 
-    Freshness and replay are the use case's: a signature says who wrote a launch, not when it arrived."""
+    Any of the `secrets` may sign: while one is being changed, the platform still holds the previous one. Freshness and
+    replay are the use case's: a signature says who wrote a launch, not when it arrived."""
 
-    def __init__(self, consumer_key: str, secret: str) -> None:
-        if not consumer_key or not secret:
+    def __init__(self, consumer_key: str, secrets: Sequence[str]) -> None:
+        if not consumer_key or not secrets or not all(secrets):
             raise ValueError("a consumer key and a shared secret are required")
         self._consumer_key = consumer_key
-        self._secret = secret
+        self._secrets = tuple(secrets)
 
     def is_authentic(self, request: LaunchRequest) -> bool:
         if request.field("oauth_signature_method") != "HMAC-SHA1":
@@ -38,4 +40,4 @@ class OAuth1LaunchAuthenticator(LaunchAuthenticator):
             params=[(k, v) for k, v in request.fields if k != "oauth_signature"],
             signature=request.field("oauth_signature"),
         )
-        return signature.verify_hmac_sha1(signed, client_secret=self._secret)  # type: ignore[arg-type]
+        return any(signature.verify_hmac_sha1(signed, client_secret=s) for s in self._secrets)  # type: ignore[arg-type]

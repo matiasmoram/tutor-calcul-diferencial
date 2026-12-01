@@ -6,7 +6,7 @@ from core.access.domain.values.launch_request import LaunchRequest
 from core.access.infra.oauth1_launch_authenticator import OAuth1LaunchAuthenticator
 from tests.core.access.builders import CONSUMER_KEY, SECRET, URL, launch_request, signed_fields
 
-ATENEA = OAuth1LaunchAuthenticator(CONSUMER_KEY, SECRET)
+ATENEA = OAuth1LaunchAuthenticator(CONSUMER_KEY, [SECRET])
 
 
 def test_a_launch_signed_with_the_shared_secret_is_authentic() -> None:
@@ -56,9 +56,16 @@ def test_a_launch_without_a_usable_signature_is_not_authentic(signature: str | N
 
 def test_a_tool_without_credentials_cannot_be_built() -> None:
     """An empty secret would accept launches signed with an empty secret."""
-    for key, secret in (("", SECRET), (CONSUMER_KEY, "")):
+    for key, secrets in (("", [SECRET]), (CONSUMER_KEY, []), (CONSUMER_KEY, [""]), (CONSUMER_KEY, [SECRET, ""])):
         with pytest.raises(ValueError):
-            OAuth1LaunchAuthenticator(key, secret)
+            OAuth1LaunchAuthenticator(key, secrets)
+
+
+def test_any_of_its_secrets_signs() -> None:
+    """While the secret is being changed, the platform may still hold the previous one."""
+    changing = OAuth1LaunchAuthenticator(CONSUMER_KEY, ["el nou", SECRET])
+    assert changing.is_authentic(launch_request())
+    assert not OAuth1LaunchAuthenticator(CONSUMER_KEY, ["el nou"]).is_authentic(launch_request())
 
 
 def test_the_secret_does_not_show_in_its_representation() -> None:

@@ -20,14 +20,17 @@ The platform posts a signed form from the user's browser: LTI 1.1, OAuth 1.0a wi
 | It is at most 5 minutes old | `domain/services/launch_rules.py` |
 | Its nonce was not used before. Spent only now, so a forged launch burns no nonce | `LaunchNonceRepository` |
 | The participant and the activity are recognised, or stored the first time | `application/launch_receiver.py` |
-| An access is granted for 8 hours and the browser is sent to `/#entrada=<token>` | `domain/entities/access.py`, `backend/apps/tutor_api/endpoints/access.py` |
+| An access is granted for 8 hours, and a page of the tool keeps its token in the tab and opens the app | `domain/entities/access.py`, `backend/apps/tutor_api/endpoints/access.py` |
 
 A rejected launch gets a 401 page that says nothing about the cause, which goes to the server log.
 
-The browser keeps the token for the life of the tab (`sessionStorage`) and sends it as `Authorization: Bearer`. There
-is no cookie: platforms embed tools in frames, where browsers block third-party cookies, and a header cannot be sent by
-another site. The token travels in the URL fragment, which reaches no server, log or `Referer`. The database holds its
-SHA-256 digest only.
+The browser keeps the token for the life of the tab (`sessionStorage`) and sends it as `Authorization: Bearer`. There is
+no cookie: platforms embed tools in frames, where browsers block third-party cookies, and a header cannot be sent by
+another site. The token is never in an address: it would stay in the history, and a link could make a reader work as
+someone else. The database holds its SHA-256 digest only. *Surt* (`DELETE /api/acces`) ends it before its time.
+
+What remains: whoever gets hold of a fresh launch of their own can make another person's browser post it within five
+minutes, once. It is how LTI 1.1 works, and the tool shows the activity entered.
 
 ## Identity
 
@@ -45,7 +48,9 @@ the launcher's name, share the launcher's email) to *Never*.
 `LTI_CONSUMER_KEY`, `LTI_SECRET` and `PUBLIC_BASE_URL`, all three or none. Without them `/lti/launch` does not exist.
 In production `PUBLIC_BASE_URL` must be https. The platform signs the URL, so it must be exactly the one users reach.
 
-In Moodle, add an external tool:
+**The secret opens every activity as anyone.** The platform says who the user is and what role they have, so whoever knows
+the secret can say it too. Configure the tool once for the whole site (*Manage tools*), never in a course, where
+teachers would see the secret:
 
 | Field | Value |
 |---|---|
@@ -56,10 +61,20 @@ In Moodle, add an external tool:
 | Share launcher's name, share launcher's email | Never |
 | Accept grades from the tool | Never |
 
+`PUBLIC_BASE_URL` has no path. The clock of the server must be right: a launch is refused if it is off by five minutes.
+
+### Changing the secret
+
+1. Set `LTI_PREVIOUS_SECRET` to the current one and `LTI_SECRET` to a new one, and deploy. Both sign.
+2. Write the new one in the platform.
+3. Remove `LTI_PREVIOUS_SECRET`, and deploy.
+
+If it leaked, skip to a new `LTI_SECRET` alone, and empty the `accesses` table.
+
 ## Limits
 
 - One platform, one key. Several need a table of credentials instead of three variables.
 - LTI 1.1 only. LTI 1.3 would be another `LaunchAuthenticator` and another reading of its claims into `Launch`; the rest
   stays.
 - No grade is sent back.
-- An access cannot be withdrawn before it ends.
+- Nobody can end another person's access, short of the database.

@@ -69,7 +69,8 @@ Behaviour of the service:
 - **One worker.** The rate limiter, the generation single-flights and the start-up import of pre-generated content
   live in process memory and assume one process. Scale with a bigger instance, or move them out before adding
   workers.
-- **Start-up guard.** With `RENDER` set (Render sets it), the server refuses to start if the provider key,
+- **Start-up guard.** In production (`TUTOR_PRODUCCIO=1`, which the image sets, or `RENDER`, which Render sets), the
+  server refuses to start if the provider key,
   `DATABASE_URL` or `TUTOR_CLAU_PROFESSOR` is missing, or if `TUTOR_DEMO=1`. It logs one line with the effective
   configuration (provider, model per stage, database host, demo, professor key set or not, generation policy), never
   a secret.
@@ -146,6 +147,8 @@ would otherwise start against the old schema.
 | `TUTOR_MODEL` | — | One model for every stage, generation included; leave unset in production |
 | `DATABASE_URL` | SQLite `data/tutor.db` | Required in production |
 | `TUTOR_CLAU_PROFESSOR` | — | Professor key; required in production. Unset and no demo: nobody sees solutions |
+| `TUTOR_PRODUCCIO` | `1` in the image, `0` elsewhere | `1`: refuse to start with a missing or unsafe setting. On Render it is always on |
+| `LTI_PREVIOUS_SECRET` | — | The secret before `LTI_SECRET`, while it is being changed ([access.md](access.md#changing-the-secret)) |
 | `LTI_CONSUMER_KEY`, `LTI_SECRET`, `PUBLIC_BASE_URL` | — | LTI 1.1 launches from a learning platform, all three or none ([access.md](access.md)) |
 | `TUTOR_DEMO` | `0` | `1` shows solutions, traces, model setup and `/docs` to everyone; local only |
 | `TUTOR_GENERACIO` | `professor` | Who may start a live generation: `professor` or `tothom` |

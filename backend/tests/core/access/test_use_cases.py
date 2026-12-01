@@ -2,6 +2,7 @@
 
 import pytest
 
+from core.access.application.access_ender import AccessEnder
 from core.access.application.access_resolver import AccessResolver
 from core.access.application.launch_receiver import GrantedAccess, LaunchReceiver
 from core.access.domain.entities.access import ACCESS_LIFETIME_S
@@ -36,7 +37,7 @@ class _Tool:
         self.clock = _Clock()
         self.accesses = SQLModelAccessRepository(sessions)
         self.receiver = LaunchReceiver(
-            OAuth1LaunchAuthenticator(CONSUMER_KEY, SECRET),
+            OAuth1LaunchAuthenticator(CONSUMER_KEY, [SECRET]),
             SQLModelParticipantRepository(sessions),
             SQLModelActivityRepository(sessions),
             self.accesses,
@@ -114,6 +115,14 @@ async def test_every_rejection_reads_the_same_outside(tool: _Tool) -> None:
             await tool.launch(**changes)
         messages.add((e.value.message, e.value.error_code))
     assert len(messages) == 1
+
+
+async def test_whoever_leaves_ends_their_access_and_no_other(tool: _Tool) -> None:
+    here, other_tab = await tool.launch(), await tool.launch(oauth_nonce="n-2")
+    await AccessEnder(tool.accesses).end(here.access)
+    with pytest.raises(AccessEndedException):
+        await tool.resolver.resolve(here.token)
+    assert await tool.resolver.resolve(other_tab.token)
 
 
 async def test_an_access_ends_and_its_token_stops_working(tool: _Tool) -> None:

@@ -85,7 +85,7 @@ def _check_startup(cfg: Config) -> None:
     are warnings. Then one line with the effective configuration."""
     problems = cfg.startup_problems()
     if cfg.PRODUCTION and problems:
-        raise RuntimeError("Refusing to start in production (RENDER is set): " + "; ".join(problems))
+        raise RuntimeError("Refusing to start in production (TUTOR_PRODUCCIO or RENDER is set): " + "; ".join(problems))
     for problem in problems:
         logger.warning(problem)
     if not cfg.PROFESSOR_KEY and not cfg.DEMO_MODE:

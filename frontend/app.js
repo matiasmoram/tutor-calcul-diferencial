@@ -96,20 +96,20 @@ function sortirModeProfessor() {
   location.reload();
 }
 
-// Entering from Atenea: the launch answers with #entrada=<token>. The token is this tab's identity, kept only while the
-// tab lives (a shared computer must not remember the previous student) and taken out of the URL at once.
+// Entering from Atenea: the page of the launch leaves a token in sessionStorage. It is this tab's identity, kept only
+// while the tab lives (a shared computer must not remember the previous student), and it never comes from an address.
 let tokenEntrada = (() => {
-  const m = /^#entrada=([\w-]+)$/.exec(location.hash);
-  if (m) {
-    try { sessionStorage.setItem("tokenEntrada", m[1]); } catch { /* storage unavailable: the token lives in this load */ }
-    history.replaceState(history.state, "", `${location.pathname}${location.search}#/`);
-    return m[1];
-  }
   try { return sessionStorage.getItem("tokenEntrada") || ""; } catch { return ""; }
 })();
 function oblidaEntrada() {
   tokenEntrada = "";
   try { sessionStorage.removeItem("tokenEntrada"); } catch { /* storage unavailable: nothing was kept */ }
+}
+
+async function surtActivitat() {
+  try { await api("/api/acces", { method: "DELETE" }); } catch { /* it ends by itself: forgetting it here is what matters */ }
+  oblidaEntrada();
+  location.reload();
 }
 
 function capcaleres() {
@@ -285,6 +285,7 @@ function show(view) {
   $(".nav-professor")?.classList.toggle("hidden", !PROFESSOR);
   const acces = CONFIG?.acces;
   $("#activitat").classList.toggle("hidden", !acces);
+  $("#sortir-activitat").classList.toggle("hidden", !acces);
   $("#activitat").textContent = acces ? `${acces.activitat || "Atenea"}${acces.rol === "professor" ? " · professorat" : ""}` : "";
   // Demo mode makes everyone a professor without a key: there is nothing to sign out of.
   $("#sortir-prof")?.classList.toggle("hidden", !(PROFESSOR && clauProfessor()));
@@ -818,6 +819,7 @@ $("#composer").addEventListener("drop", (e) => {
 });
 
 $("#sortir-prof").addEventListener("click", sortirModeProfessor);
+$("#sortir-activitat").addEventListener("click", surtActivitat);
 
 $("#toggle-prof").addEventListener("change", (e) => {
   $("#view-exercici").classList.toggle("no-prof", !e.target.checked);

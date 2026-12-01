@@ -138,6 +138,10 @@ class SQLModelAccessRepository(AccessRepository, BaseSQLModelRepository):
         return Access.model_validate(record.model_dump()) if record else None
 
     @with_session
+    async def remove(self, db: AsyncSession, token_digest: str) -> None:
+        await db.exec(delete(AccessRecord).where(col(AccessRecord.token_digest) == token_digest))  # type: ignore[call-overload]
+
+    @with_session
     async def forget_ended(self, db: AsyncSession, now: float) -> None:
         await db.exec(delete(AccessRecord).where(col(AccessRecord.expires_at) <= now))  # type: ignore[call-overload]
 

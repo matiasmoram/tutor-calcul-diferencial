@@ -16,7 +16,9 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "LITELLM_BASE_URL",
         "LTI_CONSUMER_KEY",
         "LTI_SECRET",
+        "LTI_PREVIOUS_SECRET",
         "PUBLIC_BASE_URL",
+        "TUTOR_PRODUCCIO",
         "TUTOR_CLAU_PROFESSOR",
         "TUTOR_DEMO",
         *KEYS,
@@ -130,6 +132,44 @@ def test_in_production_launches_need_https(monkeypatch: pytest.MonkeyPatch) -> N
         monkeypatch.setenv(name, value)
     [problem] = Config().startup_problems()
     assert problem.startswith("PUBLIC_BASE_URL must be https")
+
+
+def test_production_is_render_or_said_so(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert not Config().PRODUCTION
+    monkeypatch.setenv("TUTOR_PRODUCCIO", "1")
+    assert Config().PRODUCTION and Config().startup_problems()
+    monkeypatch.setenv("TUTOR_PRODUCCIO", "0")
+    assert not Config().PRODUCTION
+    monkeypatch.setenv("RENDER", "true")  # on Render it cannot be turned off
+    assert Config().PRODUCTION
+
+
+def test_demo_mode_is_ignored_and_reported_where_students_enter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("TUTOR_DEMO", "1")
+    assert Config().DEMO_MODE and Config().startup_problems() == []
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert not Config().DEMO_MODE and problem.startswith("TUTOR_DEMO=1 is ignored")
+
+
+@pytest.mark.parametrize("url", ["https://example.edu/tutor", "https://example.edu/tutor/"])
+def test_the_public_url_has_no_path(monkeypatch: pytest.MonkeyPatch, url: str) -> None:
+    """The pages are served from the root: a launch would open another application."""
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    for name, value in (LTI | {"PUBLIC_BASE_URL": url}).items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert problem.startswith("PUBLIC_BASE_URL must have no path")
+
+
+def test_the_secrets_of_a_launch_are_the_current_one_and_the_previous(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    assert Config().lti_secrets == ["secret"]
+    monkeypatch.setenv("LTI_PREVIOUS_SECRET", "old")
+    assert Config().lti_secrets == ["secret", "old"]
 
 
 def test_the_sympy_worker_memory_cap(monkeypatch: pytest.MonkeyPatch) -> None:

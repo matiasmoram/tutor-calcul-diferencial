@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from core.access.domain.values.access_token import AccessToken
 from core.access.domain.values.role import Role
 from core.shared.domain.ids import ActivityId, ParticipantId
+from core.shared.domain.ownership import SessionOwner
 
 ACCESS_LIFETIME_S = 8 * 3600.0
 
@@ -29,6 +30,11 @@ class Access(BaseModel):
             created_at=now,
             expires_at=now + ACCESS_LIFETIME_S,
         )
+
+    @property
+    def owner(self) -> SessionOwner:
+        """Whose the sessions opened with this access are."""
+        return SessionOwner(participant_id=self.participant_id, activity_id=self.activity_id)
 
     def is_live(self, now: float) -> bool:
         return now < self.expires_at

@@ -10,6 +10,7 @@ from core.quizzes.domain.values.difficulty import Difficulty
 from core.quizzes.domain.values.quiz_source import QuizSource
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
 
@@ -18,6 +19,7 @@ class QuizSessionStarterInput(BaseModel):
     difficulty: Difficulty = "normal"
     fresh: bool = False  # generate a new quiz even if some are ready
     avoid_id: str | None = Field(default=None, max_length=40)  # quiz just seen: prefer another one
+    owner: SessionOwner | None = None
 
 
 class StartedQuizSession(BaseModel):
@@ -52,6 +54,7 @@ class QuizSessionStarter:
             quiz_id=provided.quiz.id,
             created_at=now,
             updated_at=now,
+            owner=request.owner,
         )
         await self._sessions.add(session)
         return StartedQuizSession(

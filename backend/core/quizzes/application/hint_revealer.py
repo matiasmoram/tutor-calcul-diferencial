@@ -1,10 +1,11 @@
 from pydantic import BaseModel
 
-from core.quizzes.domain.exceptions import ConcurrentQuizGradingException
+from core.quizzes.domain.exceptions import ConcurrentQuizGradingException, QuizSessionNotFoundException
 from core.quizzes.domain.repository import QuizRepository, QuizSessionRepository
 from core.quizzes.domain.values.grading_claim import GRADING_CLAIM_TIMEOUT_S
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 
 
 class RevealedHint(BaseModel):
@@ -23,8 +24,12 @@ class HintRevealer:
         self._quizzes = quizzes
         self._clock = clock
 
-    async def reveal(self, session_id: SessionId, statement_id: str) -> RevealedHint:
+    async def reveal(
+        self, session_id: SessionId, statement_id: str, requester: SessionOwner | None = None
+    ) -> RevealedHint:
         session = await self._sessions.get(session_id)
+        if not session.belongs_to(requester):
+            raise QuizSessionNotFoundException(session_id)
         statement = (await self._quizzes.get(session.quiz_id)).statement(statement_id)
         revealed = RevealedHint(statement_id=statement.id, hint=statement.hint)
         if session.graded or statement.id in session.hints_used:

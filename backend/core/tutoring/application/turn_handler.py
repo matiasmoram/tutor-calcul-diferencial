@@ -9,6 +9,7 @@ from core.course.domain.services.citations import cited_items
 from core.shared.domain.claims import claim_timeout
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId, TheoryItemId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
@@ -17,6 +18,7 @@ from core.tutoring.domain.exceptions import (
     ModelOutputException,
     TruncatedModelOutputException,
     TurnTimeoutException,
+    TutorSessionNotFoundException,
 )
 from core.tutoring.domain.ports import Diagnoser, ReplyJudge, ReplyWriter
 from core.tutoring.domain.repository import TutorSessionRepository
@@ -42,6 +44,7 @@ class TurnHandlerInput(BaseModel):
     session_id: SessionId
     text: str
     origin: TurnOrigin = "text"
+    requester: SessionOwner | None = None
 
 
 class TurnResult(BaseModel):
@@ -78,6 +81,9 @@ class TurnHandler:
         self._clock = clock
 
     async def handle(self, request: TurnHandlerInput) -> TurnResult:
+        # Before the claim: a stranger must not hold the owner's turn.
+        if not (await self._sessions.get(request.session_id)).belongs_to(request.requester):
+            raise TutorSessionNotFoundException(request.session_id)
         claimed_at = self._clock.now()
         # A second message while one is being answered is refused before any model is called (two tabs, a retry).
         # Claimed before the session is read, so the turn runs on the version no other turn can change meanwhile.

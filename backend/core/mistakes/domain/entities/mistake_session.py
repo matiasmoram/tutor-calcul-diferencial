@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from core.mistakes.domain.entities.mistake_exercise import SourceId
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading, PartGrading
@@ -7,9 +7,10 @@ from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import OwnedSession
 
 
-class MistakeSession(BaseModel):
+class MistakeSession(OwnedSession):
     """One student working on one document. Graded once: the result reveals every error, so a resubmission would
     be free points; later submissions get the stored result. A per-parts session is graded part by part, in order,
     each flawed part once."""

@@ -20,6 +20,7 @@ from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.shared.domain.ids import SessionId
+from core.shared.storage.ownership import owner_columns, stored_owner
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -38,7 +39,10 @@ class MistakeExerciseRecord(SQLModel, table=True):
 
 class MistakeSessionRecord(SQLModel, table=True):
     __tablename__ = "mistake_sessions"  # type: ignore[assignment]
-    __table_args__ = (Index("ix_mistake_sessions_source_id", "source_id"),)
+    __table_args__ = (
+        Index("ix_mistake_sessions_source_id", "source_id"),
+        Index("ix_mistake_sessions_activity_id", "activity_id"),
+    )
 
     id: str = Field(primary_key=True, max_length=64)
     source_kind: str = Field(max_length=16)
@@ -48,6 +52,8 @@ class MistakeSessionRecord(SQLModel, table=True):
     created_at: float
     grading_started_at: float | None = None  # claim of a grading in progress (of the session, or of one part)
     layout: str = Field(default="sencer", max_length=16, sa_column_kwargs={"server_default": "sencer"})
+    participant_id: str | None = Field(default=None, max_length=32)
+    activity_id: str | None = Field(default=None, max_length=32)
 
 
 class MistakeGradingRecord(SQLModel, table=True):
@@ -147,6 +153,7 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
                 difficulty=session.difficulty,
                 created_at=session.created_at,
                 layout=session.layout,
+                **owner_columns(session.owner),
             )
         )
 
@@ -169,8 +176,9 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
             .order_by(col(MistakePartHintRecord.part))
         )
         return MistakeSession.model_validate(
-            record.model_dump(exclude={"grading_started_at"})
+            record.model_dump(exclude={"grading_started_at", "participant_id", "activity_id"})
             | {
+                "owner": stored_owner(record.participant_id, record.activity_id),
                 "grading": MistakeGrading.model_validate(grading.result) if grading else None,
                 "part_gradings": [
                     PartGrading(part=p.part, hint_used=p.hint_used, grading=MistakeGrading.model_validate(p.result))

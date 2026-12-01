@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from apps.tutor_api.dependencies import entered_activity, get_config, is_professor, may_generate
+from apps.tutor_api.dependencies import entered_activity, get_config, is_professor, may_generate, must_enter
 from apps.tutor_api.schemas.access import AccessResponse
 from apps.tutor_api.schemas.config import ConfigResponse, StageResponse
 from core.access.application.access_resolver import EnteredActivity
@@ -16,14 +16,16 @@ async def get_app_config(
     professor: bool = Depends(is_professor),
     generation_allowed: bool = Depends(may_generate),
     entered: EnteredActivity | None = Depends(entered_activity),
+    must: bool = Depends(must_enter),
 ) -> ConfigResponse:
     access = AccessResponse.from_entity(entered) if entered else None
     if not (professor or config.DEMO_MODE):
-        return ConfigResponse(panell_professor=professor, pot_generar=generation_allowed, acces=access)
+        return ConfigResponse(panell_professor=professor, pot_generar=generation_allowed, acces=access, cal_entrar=must)
     return ConfigResponse(
         panell_professor=professor,
         pot_generar=generation_allowed,
         acces=access,
+        cal_entrar=must,
         provider=config.LLM_PROVIDER,
         api_key=bool(config.api_key(api_key_variable(config))),
         stages={

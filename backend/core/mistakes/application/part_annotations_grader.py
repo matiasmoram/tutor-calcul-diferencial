@@ -15,6 +15,7 @@ from core.mistakes.domain.exceptions import (
     MistakeLayoutMismatchException,
     MistakePartAlreadyGradedException,
     MistakePartOutOfOrderException,
+    MistakeSessionNotFoundException,
     UnknownMistakePartException,
 )
 from core.mistakes.domain.ports import AnnotationGrader
@@ -30,6 +31,7 @@ from core.mistakes.domain.services.sources import source_of
 from core.mistakes.domain.values.mistake_source import TheorySource
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
 
@@ -46,11 +48,18 @@ class PartGradingOutcome(BaseModel):
 
 
 async def parted_session(
-    sessions: MistakeSessionRepository, exercises: MistakeExerciseRepository, session_id: SessionId, part: int
+    sessions: MistakeSessionRepository,
+    exercises: MistakeExerciseRepository,
+    session_id: SessionId,
+    part: int,
+    requester: SessionOwner | None,
 ) -> tuple[MistakeSession, PartedMistakeExercise]:
-    """A per-parts session and its document, `part` being one of its flawed parts. Raises
-    MistakeLayoutMismatchException for a whole-document session, UnknownMistakePartException otherwise."""
+    """The requester's per-parts session and its document, `part` being one of its flawed parts. Raises
+    MistakeSessionNotFoundException for someone else's session, MistakeLayoutMismatchException for a whole-document
+    one, UnknownMistakePartException otherwise."""
     session = await sessions.get(session_id)
+    if not session.belongs_to(requester):
+        raise MistakeSessionNotFoundException(session_id)
     if session.layout != "per_parts":
         raise MistakeLayoutMismatchException(session_id, session.layout)
     document = await exercises.get(session.exercise_id)
@@ -80,9 +89,11 @@ class PartAnnotationsGrader:
         self._grader = grader
         self._clock = clock
 
-    async def grade(self, session_id: SessionId, part: int, annotations: list[Annotation]) -> PartGradingOutcome:
+    async def grade(
+        self, session_id: SessionId, part: int, annotations: list[Annotation], requester: SessionOwner | None = None
+    ) -> PartGradingOutcome:
         check_annotations(annotations)
-        session, document = await parted_session(self._sessions, self._exercises, session_id, part)
+        session, document = await parted_session(self._sessions, self._exercises, session_id, part, requester)
         if (stored := session.part_grading(part)) is not None:
             return self._outcome(session, document, stored)
         if session.next_part(document.flawed_parts) != part:

@@ -4,6 +4,7 @@ from core.quizzes.domain.entities.grading import Answer, QuizGrading
 from core.quizzes.domain.values.difficulty import Difficulty
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import OwnedSession
 
 
 class QuizSubmission(BaseModel):
@@ -15,7 +16,7 @@ class QuizSubmission(BaseModel):
     created_at: float
 
 
-class QuizSession(BaseModel):
+class QuizSession(OwnedSession):
     """One student working on one quiz: the hints they opened and, once handed in, the grading.
 
     ``version`` is the optimistic-concurrency token the repository checks on save."""

@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BACKEND_DIR = ROOT_DIR / "backend"
 GENERATION_POLICIES = ("professor", "tothom")
+ACCESS_POLICIES = ("obert", "lti")
 # Each supported LLM_PROVIDER and the variable that holds its API key.
 API_KEY_VARIABLES: Mapping[str, str] = {
     "openai": "OPENAI_API_KEY",
@@ -48,6 +49,11 @@ class Config:
         # In production a missing setting refuses the start instead of a local default. The image says so itself
         # (TUTOR_PRODUCCIO=1 in the Dockerfile), and Render sets RENDER on its services.
         self.PRODUCTION: bool = bool(os.getenv("RENDER")) or os.getenv("TUTOR_PRODUCCIO") == "1"
+        # Who may open a practice session: "obert" (default), anyone; "lti", only who enters from the learning platform
+        # (and whoever holds the professor key).
+        self.ACCESS_POLICY: str = (os.getenv("TUTOR_ACCES") or "obert").lower()
+        if self.ACCESS_POLICY not in ACCESS_POLICIES:
+            raise ValueError(f"TUTOR_ACCES={self.ACCESS_POLICY!r}: must be one of {ACCESS_POLICIES}")
         # Requests per client and minute to the endpoints that call a model (each one costs money).
         self.MODEL_REQUESTS_PER_MINUTE: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE", "20"))
         # The same, all clients together: a second line when many addresses share the budget (or fake one).
@@ -99,6 +105,8 @@ class Config:
             problems.append(
                 "TUTOR_DEMO=1 is ignored: with LTI launches it would make every student whoever runs the tool"
             )
+        if self.ACCESS_POLICY == "lti" and not self.launch_url and not 0 < len(missing) < len(launch):
+            problems.append(f"TUTOR_ACCES=lti lets nobody in without LTI launches: set {', '.join(launch)}")
         if not self.PRODUCTION:
             return problems
         if self.launch_url and not self.launch_url.startswith("https://"):

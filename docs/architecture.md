@@ -20,7 +20,8 @@ importable from the server, the scripts and the tests). The reference implementa
 - `course` is read-only authored content: `domain/` and `infra/` (the YAML loader), no use cases. The endpoints read
   the `Course` aggregate directly, and the other contexts' domains build on it.
 - `core/shared/` is the shared kernel:
-  - `domain/`: ids, exceptions, clock, contract aliases, model usage, claim timeouts, single-flight.
+  - `domain/`: ids, exceptions, clock, contract aliases, model usage, claim timeouts, single-flight, and whose a
+    practice session is (`ownership.py`).
   - `llm/`: the port (`client.py`), its call scope (`call_scope.py`), and in `infra/` the provider clients, the
     per-stage configuration, the call-logging and retrying wrappers and the factory.
   - `llm_calls/`: the call log.
@@ -86,6 +87,9 @@ Two further rules are conventions:
 - **Long operations** run under `asyncio.timeout` deadlines. A turn or a grading first claims its session, with a claim
   timeout strictly above the deadline (`core.shared.domain.claims`). Concurrent generations of the same content share
   one run (`SingleFlight`).
+- **Ownership.** A session entity extends `OwnedSession`, and every use case that reads one takes the `requester` and
+  refuses a session that is not theirs as if it did not exist. Leaving the requester out means anonymous, which reaches
+  nobody's work.
 - **Repositories** are SQLModel records in the context's `infra/`. Each repository subclasses the domain `ABC` and
   `BaseSQLModelRepository`, with methods decorated `@with_session`. Table names are English, snake_case and plural.
   JSON documents use `JsonColumn`.

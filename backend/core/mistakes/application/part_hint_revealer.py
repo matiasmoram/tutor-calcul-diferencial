@@ -5,6 +5,7 @@ from core.mistakes.domain.exceptions import GradingInProgressException, MistakeP
 from core.mistakes.domain.repository import MistakeExerciseRepository, MistakeSessionRepository
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 
 
 class RevealedPartHint(BaseModel):
@@ -24,8 +25,8 @@ class PartHintRevealer:
         self._exercises = exercises
         self._clock = clock
 
-    async def reveal(self, session_id: SessionId, part: int) -> RevealedPartHint:
-        session, document = await parted_session(self._sessions, self._exercises, session_id, part)
+    async def reveal(self, session_id: SessionId, part: int, requester: SessionOwner | None = None) -> RevealedPartHint:
+        session, document = await parted_session(self._sessions, self._exercises, session_id, part, requester)
         mistake = document.part(part).mistake
         revealed = RevealedPartHint(part=part, hint=mistake.hint if mistake is not None else "")
         if session.part_grading(part) is not None or part in session.hinted_parts:

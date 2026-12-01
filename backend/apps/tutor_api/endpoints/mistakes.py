@@ -13,6 +13,7 @@ from apps.tutor_api.dependencies import (
     get_state,
     may_generate,
     model_rate_limited,
+    session_owner,
 )
 from apps.tutor_api.schemas.course import (
     ExerciseResponse,
@@ -54,6 +55,7 @@ from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository, SQLModelMistakeSessionRepository
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from settings import Config
@@ -157,6 +159,7 @@ async def start_session(
     course: Course = Depends(get_course),
     starter: MistakeSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    owner: SessionOwner | None = Depends(session_owner),
 ) -> MistakeSessionResponse:
     """Without the cost policy's permission (`may_generate`, applied by the provider), "nova" picks another ready
     document (`excepte`), and a source and difficulty with none ready is a 409: a student never starts a generation."""
@@ -167,6 +170,7 @@ async def start_session(
         fresh=body.nova,
         avoid_id=body.excepte,
         layout=body.format,
+        owner=owner,
     )
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
@@ -197,22 +201,26 @@ async def grade_annotations(
     body: GradingRequest,
     grader: AnnotationsGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> MistakeGradingResponse:
     ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        outcome = await grader.grade(sid, body.anotacions)
+        outcome = await grader.grade(sid, body.anotacions, requester)
     return MistakeGradingResponse.from_entity(outcome)
 
 
 @router.post("/api/errades/sessions/{session_id}/parts/{part}/pista")
 async def reveal_part_hint(
-    session_id: str, part: int, hints: PartHintRevealer = Depends(_get_part_hints)
+    session_id: str,
+    part: int,
+    hints: PartHintRevealer = Depends(_get_part_hints),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> PartHintResponse:
     """Per parts: the hint of the part under review, recorded once; that part then scores x0.85."""
     sid = _session_id(session_id)
     with domain_errors("La pista"):
-        revealed = await hints.reveal(sid, part)
+        revealed = await hints.reveal(sid, part, requester)
     return PartHintResponse(pista=revealed.hint)
 
 
@@ -223,6 +231,7 @@ async def grade_part(
     body: GradingRequest,
     grader: PartAnnotationsGrader = Depends(_get_part_grader),
     config: Config = Depends(get_config),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> PartGradingResponse:
     """Per parts: grades the flawed part under review once (fragment numbers are document-wide), then reveals the
     next flawed part or, after the last one, the session's result. A part with nothing marked needs no model."""
@@ -230,7 +239,7 @@ async def grade_part(
         ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        outcome = await grader.grade(sid, part, body.anotacions)
+        outcome = await grader.grade(sid, part, body.anotacions, requester)
     return PartGradingResponse.from_entity(outcome)
 
 

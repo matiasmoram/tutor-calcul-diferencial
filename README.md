@@ -115,7 +115,8 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Operations | `GET /health`; `/pdf/...` serves the course PDFs |
 
 - Students need no credentials. One who enters from a learning platform carries an access token
-  (`Authorization: Bearer`), and an unknown or expired one is a 401. The professor key travels in the `X-Clau-Professor` header; the same endpoints then
+  (`Authorization: Bearer`), and an unknown or expired one is a 401; their sessions are reachable by them only. With
+  `TUTOR_ACCES=lti` nobody else may open one. The professor key travels in the `X-Clau-Professor` header; the same endpoints then
   also return solutions and full traces.
 - Errors are `{"detail": ...}` with the status the domain exception carries, for example 404 unknown id, 409
   concurrent request or nothing ready, 422 invalid input, 429 rate limit or spent usage quota, 502 model failure, 503 missing provider key

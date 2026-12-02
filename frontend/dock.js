@@ -6,7 +6,7 @@
    const dock = createDock({ host, tabs: [{ id, label, mount(panel) -> cleanup | undefined }], storageKey, openTab });
    dock.open("teoria");  dock.close();  dock.isOpen();  dock.setTabs(tabs);  dock.destroy();
 
-   `host` is the workspace (a grid with the sheet as first child): it gets the class `dock-open` while the dock is open
+   `host` is the workspace (a grid with the sheet in it): it gets the class `dock-open` while the dock is open
    and a `dockchange` event ({ open, tab, drawer }) at every change. A tab is mounted the first time it is shown and
    stays mounted, hidden, until it is removed or the dock is destroyed; then its cleanup runs. */
 
@@ -34,7 +34,9 @@ function createDock({ host, tabs = [], storageKey = "", openTab = null }) {
 
   /* ---------- width ---------- */
 
-  const widthMax = () => Math.max(DOCK_MIN, host.clientWidth - DOCK_SHEET_MIN);
+  // Columns marked data-beside (the list of the topic) also take room from the sheet.
+  const beside = () => [...host.querySelectorAll(":scope > [data-beside]")].reduce((w, c) => w + c.offsetWidth, 0);
+  const widthMax = () => Math.max(DOCK_MIN, host.clientWidth - beside() - DOCK_SHEET_MIN);
 
   function setWidth(px) {
     const w = Math.round(Math.min(widthMax(), Math.max(DOCK_MIN, px)));

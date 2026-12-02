@@ -823,7 +823,25 @@ async function viewExercici(llistaId, exId) {
     if (actual) $("#partsel").scrollLeft = actual.offsetLeft - $("#partsel").clientWidth / 2;
   }
   $("#partsel").classList.toggle("hidden", parts.length < 2);
+  pintaLlistaLateral(l, llistaId, exId);
   await startSession(exId, req);
+}
+
+function pintaLlistaLateral(l, llistaId, exId) {
+  // Every exercise of the topic beside the sheet (style.css shows it on wide screens), the open one in view.
+  const rail = $("#rail");
+  const list = el("ol", { class: "rail-list" }, ...l.exercicis.map((e) => el("li", {},
+    el("a", { class: "rail-ex", href: `#/exercicis/${llistaId}/${e.id}`, ...(e.id === exId ? { "aria-current": "page" } : {}) },
+      el("span", { class: "rail-label", text: e.etiqueta }),
+      el("span", { class: "rail-math course" }, statement(e))))));
+  rail.replaceChildren(
+    el("a", { class: "rail-head", href: `#/exercicis/${llistaId}` }, math(el("span", { text: `${l.etiqueta}. ${l.titol}` }))),
+    list);
+  if (!rail.offsetWidth) return;  // hidden on this screen
+  // A long statement is cut after three lines, with a fade that says so.
+  for (const m of list.querySelectorAll(".rail-math")) m.classList.toggle("cut", m.scrollHeight > m.clientHeight + 2);
+  const cur = list.querySelector("[aria-current]");
+  if (cur) list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2;
 }
 
 async function startSession(id, req) {

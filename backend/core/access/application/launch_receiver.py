@@ -8,6 +8,7 @@ from core.access.domain.ports import LaunchAuthenticator
 from core.access.domain.repository import (
     AccessRepository,
     ActivityRepository,
+    ExportKeyRepository,
     LaunchNonceRepository,
     ParticipantRepository,
 )
@@ -35,6 +36,7 @@ class LaunchReceiver:
         activities: ActivityRepository,
         accesses: AccessRepository,
         nonces: LaunchNonceRepository,
+        keys: ExportKeyRepository,
         clock: Clock,
     ) -> None:
         self._authenticator = authenticator
@@ -42,6 +44,7 @@ class LaunchReceiver:
         self._activities = activities
         self._accesses = accesses
         self._nonces = nonces
+        self._keys = keys
         self._clock = clock
 
     async def receive(self, request: LaunchRequest) -> GrantedAccess:
@@ -64,4 +67,7 @@ class LaunchReceiver:
         token = AccessToken.generate()
         access = Access.grant(token, participant.id, activity.id, launch.role, now)
         await self._accesses.add(access)
+        if not access.is_professor:
+            # No longer teaching this activity: their program must not go on reading it.
+            await self._keys.revoke(access.owner)
         return GrantedAccess(token=token, access=access)

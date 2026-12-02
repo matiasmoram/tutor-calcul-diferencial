@@ -7,17 +7,17 @@ from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
-from core.access.application.review_key_resolver import ReviewKeyResolver
+from core.access.application.export_key_resolver import ExportKeyResolver
 from core.access.domain.exceptions import (
     AccessEndedException,
     ProfessorsOnlyException,
 )
-from core.access.domain.values.review_token import REVIEW_PREFIX
+from core.access.domain.values.export_token import EXPORT_PREFIX
 from core.access.domain.values.viewer import Viewer
 from core.access.infra.sqlmodel_repository import (
     SQLModelAccessRepository,
     SQLModelActivityRepository,
-    SQLModelReviewKeyRepository,
+    SQLModelExportKeyRepository,
 )
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
@@ -128,22 +128,31 @@ def is_professor(viewer: Viewer = Depends(get_viewer)) -> bool:
     return viewer.sees_solutions
 
 
-def _get_review_key_resolver(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ReviewKeyResolver:
-    return ReviewKeyResolver(SQLModelReviewKeyRepository(sessions), SystemClock())
+def _get_export_key_resolver(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ExportKeyResolver:
+    return ExportKeyResolver(SQLModelExportKeyRepository(sessions), SystemClock())
 
 
 async def export_scope(
     request: Request,
     admin: bool = Depends(runs_the_tool),
     accesses: AccessResolver = Depends(_get_access_resolver),
-    keys: ReviewKeyResolver = Depends(_get_review_key_resolver),
+    keys: ExportKeyResolver = Depends(_get_export_key_resolver),
 ) -> ReviewScope:
     """Whose sessions this caller may take out: a professor's, or those of the activity a professor's key opens."""
     header = request.headers.get("Authorization", "")
-    if not admin and header and _bearer(header).startswith(REVIEW_PREFIX):
+    if not admin and header and _bearer(header).startswith(EXPORT_PREFIX):
         return ReviewScope.of_activity((await keys.resolve(_bearer(header))).activity_id)
     entered = await entered_activity(request, accesses)
     return Viewer(operator=admin, access=entered.access if entered else None).review_scope()
+
+
+def export_rate_limited(
+    scope: ReviewScope = Depends(export_scope), state: AppState = Depends(get_state)
+) -> ReviewScope:
+    """Pages of the record per minute, per activity (or for whoever runs the tool): one page holds many sessions."""
+    if not state.export_limiter.allow(f"export {scope.activity_id or '*'}"):
+        raise HTTPException(429, "Massa pàgines seguides. Espera un minut i torna-ho a provar.")
+    return scope
 
 
 def may_generate(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> bool:
@@ -199,15 +208,6 @@ def model_rate_limited(
     not practise is refused before either: they must not spend the class' budget."""
     if not state.global_limiter.allow("*"):
         raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
-
-
-def export_rate_limited(
-    scope: ReviewScope = Depends(review_scope), state: AppState = Depends(get_state)
-) -> ReviewScope:
-    """Pages of the record per minute, per activity (or for whoever runs the tool): one page holds many sessions."""
-    if not state.export_limiter.allow(f"export {scope.activity_id or '*'}"):
-        raise HTTPException(429, "Massa pàgines seguides. Espera un minut i torna-ho a provar.")
-    return scope
 
 
 def ensure_api_key(config: Config) -> None:

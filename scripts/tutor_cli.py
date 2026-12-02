@@ -3,7 +3,7 @@
 # ///
 """Downloads the record of an activity's practice sessions, for a professor to analyse on their computer.
 
-    TUTOR_URL=https://tutor.example.edu TUTOR_CLAU=rev.XXXX python tutor_cli.py exporta [--desti dades]
+    TUTOR_URL=https://tutor.example.edu TUTOR_CLAU=exp.XXXX python tutor_cli.py exporta [--desti dades]
         [--mode tutor errades afirmacions] [--des-de 2026-12-01] [--fins 2026-12-15]
 
 The key is generated in the professors' panel, after entering from the activity. It is read from the environment, so it
@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -26,7 +27,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 MODES = ("tutor", "errades", "afirmacions")
-PAGE = 200
+PAGE = 50
+WAIT_S = 20  # a busy server (429) is asked again after this
+TRIES = 4
 TIMEOUT_S = 60
 
 Fetch = Callable[[str, dict[str, str]], tuple[int, bytes]]  # (url, headers) -> (status, body)
@@ -55,7 +58,7 @@ def _fetch(url: str, headers: dict[str, str]) -> tuple[int, bytes]:
 
 
 class Client:
-    def __init__(self, url: str, key: str, fetch: Fetch = _fetch) -> None:
+    def __init__(self, url: str, key: str, fetch: Fetch = _fetch, sleep: Callable[[float], None] = time.sleep) -> None:
         parts = urllib.parse.urlsplit(url)
         local = parts.scheme == "http" and parts.hostname in ("127.0.0.1", "localhost")
         if not (parts.scheme == "https" and parts.hostname) and not local:
@@ -63,6 +66,7 @@ class Client:
         self._url = url.rstrip("/")
         self._key = key
         self._fetch = fetch
+        self._sleep = sleep
 
     def sessions(self, mode: str, since: datetime | None, until: datetime | None) -> Iterator[object]:
         """Every session of the mode, oldest first."""
@@ -85,10 +89,14 @@ class Client:
             "despres": after,
         }
         query = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
-        status, body = self._fetch(
-            f"{self._url}/api/professor/exportacio/{mode}?{query}",
-            {"Authorization": f"Bearer {self._key}", "Accept": "application/json"},
-        )
+        url = f"{self._url}/api/professor/exportacio/{mode}?{query}"
+        headers = {"Authorization": f"Bearer {self._key}", "Accept": "application/json"}
+        status, body = self._fetch(url, headers)
+        for _ in range(TRIES - 1):
+            if status != 429:
+                break
+            self._sleep(WAIT_S)
+            status, body = self._fetch(url, headers)
         try:
             data = json.loads(body)
         except ValueError:

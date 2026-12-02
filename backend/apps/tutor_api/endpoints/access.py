@@ -8,20 +8,20 @@ from fastapi.responses import HTMLResponse, Response
 from loguru import logger
 
 from apps.tutor_api.dependencies import entered_activity, entered_professor, get_config, get_session_provider
-from apps.tutor_api.schemas.access import ReviewKeyResponse
+from apps.tutor_api.schemas.access import ExportKeyResponse
 from core.access.application.access_ender import AccessEnder
 from core.access.application.access_resolver import EnteredActivity
+from core.access.application.export_key_issuer import ExportKeyIssuer
 from core.access.application.launch_receiver import LaunchReceiver
-from core.access.application.review_key_issuer import ReviewKeyIssuer
 from core.access.domain.exceptions import LaunchRejectedException
 from core.access.domain.values.launch_request import LaunchRequest
 from core.access.infra.oauth1_launch_authenticator import OAuth1LaunchAuthenticator
 from core.access.infra.sqlmodel_repository import (
     SQLModelAccessRepository,
     SQLModelActivityRepository,
+    SQLModelExportKeyRepository,
     SQLModelLaunchNonceRepository,
     SQLModelParticipantRepository,
-    SQLModelReviewKeyRepository,
 )
 from core.shared.domain.clock import SystemClock
 from core.shared.storage.session_provider import SQLModelSessionProvider
@@ -59,12 +59,13 @@ def _get_receiver(
         SQLModelActivityRepository(sessions),
         SQLModelAccessRepository(sessions),
         SQLModelLaunchNonceRepository(sessions),
+        SQLModelExportKeyRepository(sessions),
         SystemClock(),
     )
 
 
-def _get_key_issuer(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ReviewKeyIssuer:
-    return ReviewKeyIssuer(SQLModelReviewKeyRepository(sessions), SystemClock())
+def _get_key_issuer(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ExportKeyIssuer:
+    return ExportKeyIssuer(SQLModelExportKeyRepository(sessions), SystemClock())
 
 
 @router.post("/lti/launch", include_in_schema=False)
@@ -114,17 +115,17 @@ async def _launch_request(request: Request, config: Config) -> LaunchRequest:
 async def issue_key(
     response: Response,
     professor: EnteredActivity = Depends(entered_professor),
-    issuer: ReviewKeyIssuer = Depends(_get_key_issuer),
-) -> ReviewKeyResponse:
+    issuer: ExportKeyIssuer = Depends(_get_key_issuer),
+) -> ExportKeyResponse:
     """A key for the professor's program (scripts/tutor_cli.py) to read the record of this activity. It replaces the
     previous one."""
     issued = await issuer.issue(professor.access)
     response.headers["Cache-Control"] = "no-store"
-    return ReviewKeyResponse.from_entity(issued)
+    return ExportKeyResponse.from_entity(issued)
 
 
 @router.delete("/api/professor/clau", status_code=204)
 async def revoke_key(
-    professor: EnteredActivity = Depends(entered_professor), issuer: ReviewKeyIssuer = Depends(_get_key_issuer)
+    professor: EnteredActivity = Depends(entered_professor), issuer: ExportKeyIssuer = Depends(_get_key_issuer)
 ) -> None:
     await issuer.revoke(professor.access)

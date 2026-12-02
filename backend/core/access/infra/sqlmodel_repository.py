@@ -5,14 +5,14 @@ from sqlmodel.ext.asyncio.session import AsyncSession
 
 from core.access.domain.entities.access import Access
 from core.access.domain.entities.activity import Activity
+from core.access.domain.entities.export_key import ExportKey
 from core.access.domain.entities.participant import Participant
-from core.access.domain.entities.review_key import ReviewKey
 from core.access.domain.repository import (
     AccessRepository,
     ActivityRepository,
+    ExportKeyRepository,
     LaunchNonceRepository,
     ParticipantRepository,
-    ReviewKeyRepository,
 )
 from core.shared.domain.ids import ActivityId
 from core.shared.domain.ownership import SessionOwner
@@ -57,11 +57,11 @@ class AccessRecord(SQLModel, table=True):
     expires_at: float
 
 
-class ReviewKeyRecord(SQLModel, table=True):
+class ExportKeyRecord(SQLModel, table=True):
     """One per participant and activity."""
 
-    __tablename__ = "review_keys"  # type: ignore[assignment]
-    __table_args__ = (Index("ix_review_keys_activity_id", "activity_id"),)
+    __tablename__ = "export_keys"  # type: ignore[assignment]
+    __table_args__ = (Index("ix_export_keys_activity_id", "activity_id"),)
 
     participant_id: str = Field(primary_key=True, max_length=32, foreign_key="participants.id", ondelete="CASCADE")
     activity_id: str = Field(primary_key=True, max_length=32, foreign_key="activities.id", ondelete="CASCADE")
@@ -171,23 +171,27 @@ class SQLModelLaunchNonceRepository(LaunchNonceRepository, BaseSQLModelRepositor
         return await _insert(db, LaunchNonceRecord(nonce=nonce, used_at=now))
 
 
-class SQLModelReviewKeyRepository(ReviewKeyRepository, BaseSQLModelRepository):
+class SQLModelExportKeyRepository(ExportKeyRepository, BaseSQLModelRepository):
     @with_session
-    async def replace(self, db: AsyncSession, key: ReviewKey) -> None:
-        if await _insert(db, ReviewKeyRecord(**key.model_dump())):
+    async def replace(self, db: AsyncSession, key: ExportKey) -> None:
+        if await _insert(db, ExportKeyRecord(**key.model_dump())):
             return
-        record = await db.get(ReviewKeyRecord, (key.participant_id, key.activity_id))
+        record = await db.get(ExportKeyRecord, (key.participant_id, key.activity_id))
         assert record is not None  # the insert was refused because it is there
         record.sqlmodel_update(key.model_dump())
         db.add(record)
 
     @with_session
-    async def find(self, db: AsyncSession, token_digest: str) -> ReviewKey | None:
-        record = (await db.exec(select(ReviewKeyRecord).where(ReviewKeyRecord.token_digest == token_digest))).first()
-        return ReviewKey.model_validate(record.model_dump()) if record else None
+    async def find(self, db: AsyncSession, token_digest: str) -> ExportKey | None:
+        record = (await db.exec(select(ExportKeyRecord).where(ExportKeyRecord.token_digest == token_digest))).first()
+        return ExportKey.model_validate(record.model_dump()) if record else None
+
+    @with_session
+    async def forget_ended(self, db: AsyncSession, now: float) -> None:
+        await db.exec(delete(ExportKeyRecord).where(col(ExportKeyRecord.expires_at) <= now))  # type: ignore[call-overload]
 
     @with_session
     async def revoke(self, db: AsyncSession, holder: SessionOwner) -> None:
-        record = await db.get(ReviewKeyRecord, (holder.participant_id, holder.activity_id))
+        record = await db.get(ExportKeyRecord, (holder.participant_id, holder.activity_id))
         if record is not None:
             await db.delete(record)

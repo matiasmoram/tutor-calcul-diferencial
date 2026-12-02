@@ -4,6 +4,7 @@ import pytest
 
 from core.access.application.access_ender import AccessEnder
 from core.access.application.access_resolver import AccessResolver
+from core.access.application.export_key_issuer import ExportKeyIssuer
 from core.access.application.launch_receiver import GrantedAccess, LaunchReceiver
 from core.access.domain.entities.access import ACCESS_LIFETIME_S
 from core.access.domain.exceptions import AccessEndedException, LaunchRejectedException
@@ -13,6 +14,7 @@ from core.access.infra.oauth1_launch_authenticator import OAuth1LaunchAuthentica
 from core.access.infra.sqlmodel_repository import (
     SQLModelAccessRepository,
     SQLModelActivityRepository,
+    SQLModelExportKeyRepository,
     SQLModelLaunchNonceRepository,
     SQLModelParticipantRepository,
 )
@@ -24,12 +26,14 @@ class _Tool:
     def __init__(self, sessions: SQLModelSessionProvider) -> None:
         self.clock = FixedClock()
         self.accesses = SQLModelAccessRepository(sessions)
+        self.keys = SQLModelExportKeyRepository(sessions)
         self.receiver = LaunchReceiver(
             OAuth1LaunchAuthenticator(CONSUMER_KEY, [SECRET]),
             SQLModelParticipantRepository(sessions),
             SQLModelActivityRepository(sessions),
             self.accesses,
             SQLModelLaunchNonceRepository(sessions),
+            self.keys,
             self.clock,
         )
         self.resolver = AccessResolver(self.accesses, SQLModelActivityRepository(sessions), self.clock)
@@ -67,6 +71,17 @@ async def test_a_teacher_enters_as_a_professor_only_where_they_teach(tool: _Tool
     teaching = await tool.launch(roles="Instructor")
     attending = await tool.launch(oauth_nonce="n-2", resource_link_id="90211", roles="Learner")
     assert (teaching.access.role, attending.access.role) == ("professor", "student")
+
+
+async def test_whoever_comes_back_no_longer_a_professor_loses_their_export_key(tool: _Tool) -> None:
+    """Removed from teaching the course, their program must not go on reading it."""
+    teaching = await tool.launch(roles="Instructor")
+    issued = await ExportKeyIssuer(tool.keys, tool.clock).issue(teaching.access)
+    elsewhere = await tool.launch(oauth_nonce="n-2", resource_link_id="90211", roles="Learner")
+    assert await tool.keys.find(issued.key.token_digest) is not None  # another activity says nothing of this one
+    await tool.launch(oauth_nonce="n-3", roles="Learner")
+    assert await tool.keys.find(issued.key.token_digest) is None
+    assert elsewhere.access.role == "student"
 
 
 async def test_a_launch_sent_twice_is_let_in_once(tool: _Tool) -> None:

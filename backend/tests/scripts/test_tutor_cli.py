@@ -81,18 +81,18 @@ def test_a_failure_leaves_the_previous_download_as_it_was(api: TestClient, tmp_p
     tutor_cli.download(_client(api, _key(api)), tmp_path, ["tutor"], None, None)
     before = (tmp_path / "tutor.jsonl").read_bytes()
     with pytest.raises(tutor_cli.TutorError, match="clau"):
-        tutor_cli.download(_client(api, "rev." + "A" * 43), tmp_path, ["tutor"], None, None)
+        tutor_cli.download(_client(api, "exp." + "A" * 43), tmp_path, ["tutor"], None, None)
     assert (tmp_path / "tutor.jsonl").read_bytes() == before and len(list(tmp_path.glob("*"))) == 2  # and api.db
 
 
 @pytest.mark.parametrize("url", ["http://tutor.example.edu", "ftp://tutor.example.edu", "tutor.example.edu", ""])
 def test_the_key_never_travels_in_clear(url: str) -> None:
     with pytest.raises(tutor_cli.TutorError, match="https"):
-        tutor_cli.Client(url, "rev.x", fetch=lambda *_: (200, b"{}"))
+        tutor_cli.Client(url, "exp.x", fetch=lambda *_: (200, b"{}"))
 
 
 def test_a_local_server_needs_no_https() -> None:
-    assert tutor_cli.Client("http://127.0.0.1:8000", "rev.x", fetch=lambda *_: (200, b"{}"))
+    assert tutor_cli.Client("http://127.0.0.1:8000", "exp.x", fetch=lambda *_: (200, b"{}"))
 
 
 @pytest.mark.parametrize("missing", ["TUTOR_URL", "TUTOR_CLAU"])
@@ -100,7 +100,7 @@ def test_without_the_address_or_the_key_it_says_which(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], missing: str
 ) -> None:
     monkeypatch.setenv("TUTOR_URL", "https://tutor.example.edu")
-    monkeypatch.setenv("TUTOR_CLAU", "rev.x")
+    monkeypatch.setenv("TUTOR_CLAU", "exp.x")
     monkeypatch.delenv(missing)
     assert tutor_cli.main(["exporta"]) == 1
     assert missing in capsys.readouterr().err
@@ -114,7 +114,22 @@ def test_a_day_that_is_no_day_is_refused() -> None:
 
 @pytest.mark.parametrize("answer", [b"<html>", b"[]", b'{"sessions": 1}', b'{"seguent": null}'])
 def test_an_answer_that_is_no_export_is_an_error(tmp_path: Path, answer: bytes) -> None:
-    client = tutor_cli.Client("https://tutor.example.edu", "rev.x", fetch=lambda *_: (200, answer))
+    client = tutor_cli.Client("https://tutor.example.edu", "exp.x", fetch=lambda *_: (200, answer))
     with pytest.raises(tutor_cli.TutorError):
         tutor_cli.download(client, tmp_path, ["tutor"], None, None)
     assert not list(tmp_path.iterdir())
+
+
+def test_a_busy_server_is_waited_for(tmp_path: Path) -> None:
+    answers = iter([(429, b'{"detail": "Massa pagines"}'), (200, b'{"sessions": [{"sessio": "a"}], "seguent": null}')])
+    waits: list[float] = []
+    client = tutor_cli.Client("https://tutor.example.edu", "exp.x", fetch=lambda *_: next(answers), sleep=waits.append)
+    assert tutor_cli.download(client, tmp_path, ["tutor"], None, None) == {"tutor": 1} and waits == [tutor_cli.WAIT_S]
+
+
+def test_a_server_that_stays_busy_is_an_error(tmp_path: Path) -> None:
+    client = tutor_cli.Client(
+        "https://tutor.example.edu", "exp.x", fetch=lambda *_: (429, b"{}"), sleep=lambda _s: None
+    )
+    with pytest.raises(tutor_cli.TutorError, match="429"):
+        tutor_cli.download(client, tmp_path, ["tutor"], None, None)

@@ -113,6 +113,20 @@ CREATE INDEX ix_accesses_expires_at ON accesses (expires_at);
 CREATE INDEX ix_accesses_participant_id ON accesses (participant_id);
 ALTER TABLE accesses ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE export_keys (
+	participant_id VARCHAR(32) NOT NULL, 
+	activity_id VARCHAR(32) NOT NULL, 
+	token_digest VARCHAR(64) NOT NULL, 
+	created_at FLOAT NOT NULL, 
+	expires_at FLOAT NOT NULL, 
+	PRIMARY KEY (participant_id, activity_id), 
+	FOREIGN KEY(participant_id) REFERENCES participants (id) ON DELETE CASCADE, 
+	FOREIGN KEY(activity_id) REFERENCES activities (id) ON DELETE CASCADE, 
+	UNIQUE (token_digest)
+);
+CREATE INDEX ix_export_keys_activity_id ON export_keys (activity_id);
+ALTER TABLE export_keys ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE mistake_sessions (
 	id VARCHAR(64) NOT NULL, 
 	source_kind VARCHAR(16) NOT NULL, 
@@ -150,20 +164,6 @@ CREATE TABLE quiz_sessions (
 );
 CREATE INDEX ix_quiz_sessions_activity_id ON quiz_sessions (activity_id);
 ALTER TABLE quiz_sessions ENABLE ROW LEVEL SECURITY;
-
-CREATE TABLE review_keys (
-	participant_id VARCHAR(32) NOT NULL, 
-	activity_id VARCHAR(32) NOT NULL, 
-	token_digest VARCHAR(64) NOT NULL, 
-	created_at FLOAT NOT NULL, 
-	expires_at FLOAT NOT NULL, 
-	PRIMARY KEY (participant_id, activity_id), 
-	FOREIGN KEY(participant_id) REFERENCES participants (id) ON DELETE CASCADE, 
-	FOREIGN KEY(activity_id) REFERENCES activities (id) ON DELETE CASCADE, 
-	UNIQUE (token_digest)
-);
-CREATE INDEX ix_review_keys_activity_id ON review_keys (activity_id);
-ALTER TABLE review_keys ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE transcriptions (
 	id SERIAL NOT NULL, 

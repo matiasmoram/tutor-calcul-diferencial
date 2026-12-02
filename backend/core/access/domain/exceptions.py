@@ -32,7 +32,7 @@ class ProfessorsOnlyException(AccessException):
         super().__init__("Només per al professorat.", 403)
 
 
-class ReviewKeyEndedException(AccessException):
+class ExportKeyEndedException(AccessException):
     """The key is unknown, malformed, expired or replaced by another one."""
 
     def __init__(self) -> None:

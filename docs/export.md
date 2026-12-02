@@ -36,14 +36,14 @@ Python 3.11, and can be copied out of the repository.
 
 ```
 export TUTOR_URL=https://tutor.example.edu
-export TUTOR_CLAU=rev.XXXX
+export TUTOR_CLAU=exp.XXXX
 python tutor_cli.py exporta --desti dades --des-de 2026-12-01
 ```
 
 3. Ask the questions about the files in `dades/` with whatever you use to analyse data.
 
 The key opens the export of that activity and nothing else: no chat, no panel. It lasts 30 days, a new one replaces it,
-and it can be revoked in the panel. It is read from the environment, never from the command line, and is sent over
+it can be revoked in the panel, and it ends when its owner enters that activity again without a teaching role. It is read from the environment, never from the command line, and is sent over
 https only. The database holds its SHA-256 digest only. `POST /api/professor/clau` issues it and `DELETE
 /api/professor/clau` revokes it. An agent can run the same program with the same key and the same limits.
 

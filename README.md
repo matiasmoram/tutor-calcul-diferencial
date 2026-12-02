@@ -79,7 +79,7 @@ adapters, SQLModel repositories, file sources).
 
 | Context | Responsibility | Use cases |
 |---|---|---|
-| `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder`, `ReviewKeyIssuer`, `ReviewKeyResolver` |
+| `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder`, `ExportKeyIssuer`, `ExportKeyResolver` |
 | `course` | Authored content: topics, theory items, problem sheets, exercises with their hidden solution sheets | none (read-only aggregate loaded from YAML) |
 | `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser`, `SessionExporter` |
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |

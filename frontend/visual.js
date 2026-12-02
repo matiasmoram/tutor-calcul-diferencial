@@ -1,592 +1,1258 @@
 "use strict";
 
-/* Visualitzador: three working tools for the exercises of the course.
-   - Explorador: a function f(x,y) as a surface and a contour map; click a point for f, ∇f, tangent plane and
-     Hessian; critical points; constraints and regions with the candidates for absolute extrema.
-   - Punt: local analysis at a point (limit along paths, directional derivatives, differentiability).
-   - Canvis: a map F: R² → R² deforming a grid, det JF, local invertibility.
-   Exercises open them with the functions of their statement (visual-latex.js reads the LaTeX).
-   Plotly.js draws, math.js parses and differentiates; both load lazily from cdnjs.
-   Shares el(), math(), tex(), api(), crumbs(), show(), theoryPopup(), linkCitations() and betaBadge() with app.js.
-   The tools live in visual-eines.js and register with eina({...}). */
+/* The Visualitzador: one plot for functions of two variables, maps F: R² → R² and sets, mounted in a page or inside an
+   exercise. mountVisual(container, opts) is the component; viewVisual() its full page (#/visual); visualForExercise() what
+   an exercise opens with; visualLink() a link to the page. The mathematics is in visual-core.js (Vis), the reader of
+   statements in visual-latex.js, the canvas map in visual-map.js and the surface in visual-3d.js.
 
-// Pinned versions with their Subresource Integrity hashes: a changed file on the CDN is refused, not run.
-const VIS_LIBS = [
-  { src: "https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js",
-    integrity: "sha512-PbOEC/cOHBQKshG/XgYoI+kff08IraowCgPlDT8NL91+ZPaeuvWVtC7jYTDua9Kow5QTpX+EMIM0RBKAA2Hsmg==" },
-  { src: "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.1.1/plotly.min.js",
-    integrity: "sha512-QaIUFweb9pyRnQZEYIujSDTHndibSwqsTSb69aedsfAAUpJRUE5yyYfaNAJIbTDuNECyHR/Cc0N7lQJrp0IEpA==" },
-];
-const EINES = [];
-let M = null;          // math.js instance with real-valued results (sqrt(-1) = NaN, not a complex)
-let visLibs = null;    // Promise of the loaded libraries
+   The picture and the value of f at a point are always there. Everything that answers an exercise (gradient, Hessian,
+   kinds of points, candidates, conclusions) waits for a click, and says that it is numerical. */
 
-function eina(def) { EINES.push(def); }
+(() => {
+  const PAIR = ["x", "y"];
+  const MODES = [["nivells", "Nivells"], ["limit", "Límit"], ["derivades", "Derivades"], ["extrems", "Extrems"]];
+  const FAMILIES = [
+    { id: "recta", label: "Recta", at: (t, m) => [t, m * t], x: "t", y: (m) => `${m}*t` },
+    { id: "parabola", label: "Paràbola", at: (t, m) => [t, m * t * t], x: "t", y: (m) => `${m}*t^2` },
+    { id: "parabola2", label: "x = m·y²", at: (t, m) => [m * t * t, t], x: (m) => `${m}*t^2`, y: "t" },
+  ];
+  const NOTE = "El càlcul és numèric: orienta, no demostra.";
+  const REGION_TEXT = { "màxim": "màxim", "mínim": "mínim", suprem: "suprem (no s'assoleix)", "ínfim": "ínfim (no s'assoleix)" };
 
-function loadScript({ src, integrity }) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = src;
-    s.integrity = integrity;
-    s.crossOrigin = "anonymous";
-    s.onload = resolve;
-    s.onerror = () => reject(new Error(`No s'ha pogut carregar ${src.split("/").pop()} (cal connexió a internet)`));
-    document.head.append(s);
-  });
-}
+  /* ---------- small helpers ---------- */
 
-function loadVisLibs() {
-  // math.js installs itself as window.math, which would shadow app.js's math() (KaTeX auto-render):
-  // take its instance and put the app's function back.
-  const appMath = window.math;
-  visLibs ??= Promise.all([loadScript(VIS_LIBS[0]).then(() => {
-    const mathjs = window.math;
-    window.math = appMath;
-    M = mathjs.create(mathjs.all, { predictable: true });
-  }), loadScript(VIS_LIBS[1])])
-    .catch((err) => { window.math = appMath; visLibs = null; throw err; });
-  return visLibs;
-}
+  function h(tag, attrs = {}, ...children) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) n.append(c);
+    return n;
+  }
+  const texNode = (src) => {
+    const s = h("span", { class: "vz-tex" });
+    if (window.katex) { try { window.katex.render(src, s, { throwOnError: false }); return s; } catch { /* plain text below */ } }
+    s.textContent = src;
+    return s;
+  };
+  const button = (text, onclick, cls = "btn small") => h("button", { type: "button", class: cls, text, onclick });
+  const check = (label, on, change) => {
+    const i = h("input", { type: "checkbox" });
+    i.checked = on;
+    i.addEventListener("change", () => change(i.checked));
+    return h("label", { class: "vz-check" }, i, h("span", { text: label }));
+  };
+  const txt = (v, d) => Vis.text(v, d), pl = (v, d) => Vis.plain(v, d);
+  const point2 = (p, d = 2) => `(${txt(p[0], d)}; ${txt(p[1], d)})`;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const splitTop = (s) => { const out = []; let d = 0, last = 0; for (let i = 0; i < s.length; i++) { if ("([{".includes(s[i])) d++; else if (")]}".includes(s[i])) d--; else if (s[i] === "," && d === 0) { out.push(s.slice(last, i)); last = i + 1; } } out.push(s.slice(last)); return out; };
 
-/* ---------- formulas: parse once, evaluate fast, differentiate symbolically ---------- */
+  /* ---------- strip: a small plot under the map ---------- */
 
-const NUM_H = 1e-4;
-
-class Fn {
-  // A real function of `vars` given as text. Partial derivatives are symbolic (math.js) when
-  // possible, with a central finite difference as fallback.
-  constructor(src, vars = ["x", "y"]) {
-    this.src = String(src).trim();
-    this.vars = vars;
-    if (!this.src) throw new Error("Escriu una fórmula");
-    this.node = M.parse(this.src);
-    const unknown = new Set();
-    this.node.traverse((n, path, parent) => {
-      if (!n.isSymbolNode) return;
-      if (parent?.isFunctionNode && path === "fn") return;
-      if (!vars.includes(n.name) && !(n.name in M)) unknown.add(n.name);
-    });
-    if (unknown.size) throw new Error(`Variable desconeguda: ${[...unknown].join(", ")} (fes servir ${vars.join(", ")}; escriu 2*x, no 2x)`);
-    this.f = compileNode(this.node, vars);
-    this.derivs = new Map([["", { node: this.node, f: this.f }]]);
+  function drawStrip(canvas, spec) {
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), t = Vis.theme();
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    const c = canvas.getContext("2d"), w = r.width, hh = r.height;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, hh);
+    if (!spec || !w) return null;
+    const { curves, log } = spec;
+    const all = curves.flatMap((k) => k.y.filter(Number.isFinite));
+    const fin = all.filter((v) => !log || v > 0);
+    c.font = `400 13px ${t.font}`;
+    if (!fin.length) {
+      c.fillStyle = t.ink2; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(spec.empty || "Sense dades", w / 2, hh / 2);
+      return null;
+    }
+    const L = (v) => (log ? Math.log10(v) : v);
+    // A spike next to a point where f is not defined must not flatten the rest.
+    const sorted = fin.map(L).sort((p, q) => p - q), qn = (u) => sorted[Math.round(u * (sorted.length - 1))];
+    let lo = qn(0.02), hi = qn(0.98);
+    if (spec.range) [lo, hi] = spec.range;
+    if (hi - lo < (log ? 0.8 : 0.5)) { const mid = (lo + hi) / 2; lo = mid - (log ? 0.5 : 0.25); hi = mid + (log ? 0.5 : 0.25); }
+    const pad = 0.1 * (hi - lo);
+    lo -= pad; hi += pad;
+    const x0 = 46, x1 = w - 10, y0 = 8, y1 = hh - 24;
+    const xs = curves.flatMap((k) => k.x);
+    const a = Math.min(...xs.map(L).filter(Number.isFinite)), b = Math.max(...xs.map(L).filter(Number.isFinite));
+    const X = (v) => x0 + ((L(v) - a) / (b - a || 1)) * (x1 - x0), Y = (v) => y1 - ((clamp(L(v), lo - pad, hi + pad) - lo) / (hi - lo)) * (y1 - y0);
+    c.strokeStyle = t.ink; c.lineWidth = 1; c.globalAlpha = 0.25;
+    c.beginPath();
+    for (const v of [lo, (lo + hi) / 2, hi]) { const y = y1 - ((v - lo) / (hi - lo)) * (y1 - y0); c.moveTo(x0, y); c.lineTo(x1, y); }
+    if (spec.zero != null && spec.zero >= a && spec.zero <= b) { const x = x0 + ((spec.zero - a) / (b - a || 1)) * (x1 - x0); c.moveTo(x, y0); c.lineTo(x, y1); }
+    c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = t.ink2; c.textBaseline = "middle"; c.textAlign = "right";
+    const at = (v) => (log ? `10^${txt(v, 1)}` : txt(v, 2));
+    c.fillText(at(hi), x0 - 5, y0 + 8); c.fillText(at(lo), x0 - 5, y1 - 4);
+    c.textAlign = "center";
+    if (spec.xlabel) c.fillText(spec.xlabel, (x0 + x1) / 2, hh - 10);
+    for (const k of curves) {
+      c.strokeStyle = k.color === "point" ? t.red : t.ink; c.lineWidth = 2; c.setLineDash(k.dash ? [7, 5] : []);
+      c.beginPath();
+      let on = false;
+      k.x.forEach((v, i) => { const y = k.y[i]; if (!Number.isFinite(y) || (log && !(y > 0)) || Y(y) < y0 - 30 || Y(y) > y1 + 30) { on = false; return; } c[on ? "lineTo" : "moveTo"](X(v), Y(y)); on = true; });
+      c.stroke(); c.setLineDash([]);
+      if (k.dots) k.x.forEach((v, i) => { const y = k.y[i]; if (!Number.isFinite(y) || (log && !(y > 0))) return; c.beginPath(); c.arc(X(v), Y(y), 3, 0, 7); c.fillStyle = k.color === "point" ? t.red : t.ink; c.fill(); });
+      if (k.mark) { const [mx, my] = k.mark; if (Number.isFinite(my)) { c.beginPath(); c.arc(X(mx), Y(my), 5, 0, 7); c.fillStyle = t.red; c.fill(); c.lineWidth = 2; c.strokeStyle = t.sheet; c.stroke(); } }
+    }
+    return { X, Y };
   }
 
-  d(...seq) {
-    // d("x", "y") = ∂²f/∂y∂x as { node (null if numeric), f }.
-    const key = seq.join(",");
-    if (this.derivs.has(key)) return this.derivs.get(key);
-    const parent = this.d(...seq.slice(0, -1));
-    const v = seq[seq.length - 1];
-    let out = null;
-    if (parent.node) {
+  /* ---------- the component ---------- */
+
+  function mountVisual(container, opts = {}) {
+    const S = { src: "", pieces: null, name: opts.name || "f", labels: opts.labels || PAIR, kind: "f", F: null, main: null, fns: [], thin: [], fa: null, faText: "",
+      a: null, p: [0.6, 0.4], cons: [], consText: "", curveRels: [], params: {}, spec: {}, mode: "nivells", view: "corbes", m: 1, fam: FAMILIES[0], dir: 0.3,
+      own: true, paths: null, bound: null, win: [[-2, 2], [-2, 2]], levelText: "", levelsAsked: [], open: new Set(), asked: new Set(), plane: false, taylor: false, tail: "quotient", size: 0.6, jac: false,
+      detCurve: false, linear: false, crit: null, cand: null, sample: null, lv: null, bd: null, snapT: null, shown: false, error: "" };
+    const modeGiven = opts.mode && opts.mode !== "auto" ? opts.mode : null;
+    const map = Vis.createMap({ onDrag, onPick, onView, onKey });
+    const map2 = Vis.createMap({ onView: () => drawImage() });
+    const surface = Vis.create3d();
+    const revealMode = opts.reveal || "free";
+    let alive = true, frame = 0, inputTimer = 0;
+
+    /* ---------- elements ---------- */
+
+    const el = {};
+    el.formula = h("input", { type: "text", class: "vz-input", spellcheck: "false", autocomplete: "off", autocapitalize: "off", "aria-label": "Fórmula" });
+    el.lhs = h("span", { class: "vz-lhs", "aria-hidden": "true" });
+    el.preview = h("div", { class: "vz-preview", "aria-hidden": "true" });
+    el.error = h("div", { class: "vz-error", role: "alert" });
+    el.ff = h("label", { class: "vz-ff" }, el.lhs, el.formula);
+    el.params = h("div", { class: "vz-params" });
+    el.fa = h("input", { type: "text", class: "field vz-fa", "aria-label": "Valor de la funció a a", inputmode: "decimal" });
+    el.faRow = h("label", { class: "vz-fa-row" }, h("span", { class: "vz-label" }, "Valor a ", texNode("a")), el.fa);
+    el.cons = h("textarea", { class: "field vz-cons", rows: "2", spellcheck: "false", placeholder: "x^2 + y^2 <= 1", "aria-label": "Restriccions, una per línia" });
+    el.consRow = h("label", { class: "vz-cons-row" }, h("span", { class: "vz-label", text: "Restriccions (una per línia)" }), el.cons);
+    el.consError = h("div", { class: "vz-error", role: "alert" });
+    el.others = h("div", { class: "seg vz-others", role: "group", "aria-label": "Funció" });
+    el.modes = h("div", { class: "seg vz-modes", role: "group", "aria-label": "Què mires" });
+    el.views = h("div", { class: "seg vz-views", role: "group", "aria-label": "Vista" });
+    el.stage = h("div", { class: "vz-stage" }, map.node, map2.node, surface.node);
+    el.stripBox = h("div", { class: "vz-strip" }, h("canvas", { "aria-hidden": "true" }));
+    el.strip = el.stripBox.firstChild;
+    el.ctl = h("div", { class: "vz-ctl" });
+    el.read = h("output", { class: "vz-read", "aria-live": "polite" });
+    el.actions = h("div", { class: "vz-actions" });
+    el.more = h("details", { class: "vz-more" }, h("summary", { text: "Més" }));
+    el.moreBody = h("div", { class: "vz-more-body" });
+    el.more.append(el.moreBody);
+    el.note = h("p", { class: "vz-note" });
+    el.busy = h("div", { class: "vz-busy", role: "status" });
+    const root = h("div", { class: `vz ${opts.compact ? "compact" : "full"}` },
+      h("div", { class: "vz-side" }, opts.readOnly ? null : el.ff, opts.readOnly ? null : el.preview, el.error, el.others, el.params, el.faRow, el.consRow, el.consError, examplesBox()),
+      h("div", { class: "vz-main" },
+        h("div", { class: "vz-bar" }, el.modes, el.views),
+        el.stage, el.stripBox, el.ctl,
+        h("div", { class: "vz-foot" }, el.read, el.actions), el.busy, el.more, el.note));
+    container.replaceChildren(root);
+    map.setLabel("Mapa. Fletxes: mou el punt; + i −: apropa; 0: torna a la vista inicial.");
+    map2.setLabel("Imatge de l'aplicació.");
+
+    /* ---------- formula ---------- */
+
+    const varOpts = (P = S.paramValues()) => ({ vars: S.labels, params: P, allow: !opts.readOnly || !!opts.allowParams });
+    S.paramValues = () => Object.fromEntries(Object.entries(S.params).map(([k, v]) => [k, v.value]));
+
+    function compile(text, { keepPieces = false } = {}) {
+      // Throws ParseError. Builds S.F (with the value at a), S.main (what is drawn), S.kind.
+      const src = text.trim();
+      if (!keepPieces) S.pieces = null;
+      if (S.pieces) {
+        const g = Vis.piecewise(S.pieces, varOpts());
+        for (const p of g.parts) for (const n of p.params) addParam(n);
+        const built = Vis.piecewise(S.pieces, varOpts());
+        const thin = built.parts.flatMap((p) => p.when.filter((c) => c.eq));
+        const drawn = built.parts.filter((p) => !p.when.length || p.when.some((c) => !c.eq));
+        S.kind = "f"; S.fns = built.parts; S.thin = thin;
+        S.fn = built; S.main = (x, y) => { const q = drawn.find((p) => p.when.every((c) => c.holds(x, y))); return q ? q.f(x, y) : NaN; };
+        S.jetFn = built;
+        return;
+      }
+      const isMap = /^\(/.test(src) && src.endsWith(")") && splitTop(src.slice(1, -1)).length === 2;
+      if (isMap) {
+        const parts = splitTop(src.slice(1, -1));
+        parts.forEach((p) => Vis.parse(p, { vars: S.labels }).params.forEach(addParam));
+        S.fns = parts.map((p) => Vis.fn(p, varOpts()));
+        S.kind = "map"; S.fn = null; S.main = null; S.jetFn = null; S.thin = [];
+        return;
+      }
+      const { params } = Vis.parse(src, { vars: S.labels, params: !opts.readOnly || !!opts.allowParams });
+      for (const n of params) addParam(n);
+      S.kind = "f"; S.fn = Vis.fn(src, varOpts()); S.fns = [S.fn]; S.jetFn = S.fn; S.main = S.fn.f; S.thin = [];
+    }
+
+    function addParam(n) {
+      if (S.params[n]) return;
+      S.params[n] = { min: -3, max: 3, step: 0.05, value: 1, ...(S.spec[n] || {}) };
+    }
+
+    function setF() {
+      // f with its value at the special point.
+      const a = S.a, fa = S.fa, g = S.main && S.fn ? S.fn.f : null;
+      S.F = g ? (x, y) => (a && fa != null && Math.abs(x - a[0]) < 1e-12 && Math.abs(y - a[1]) < 1e-12 ? fa : g(x, y)) : null;
+    }
+
+    function parse(text, o) {
       try {
-        const node = M.derivative(parent.node, v);
-        out = { node, f: compileNode(node, this.vars) };
-      } catch { /* not derivable symbolically: numeric below */ }
-    }
-    if (!out) {
-      const i = this.vars.indexOf(v), g = parent.f;
-      out = {
-        node: null,
-        f: (...a) => {
-          const h = NUM_H * Math.max(1, Math.abs(a[i]));
-          const p = a.slice(), q = a.slice();
-          p[i] += h; q[i] -= h;
-          return (g(...p) - g(...q)) / (2 * h);
-        },
-      };
-    }
-    this.derivs.set(key, out);
-    return out;
-  }
-
-  grad(...a) { return this.vars.map((v) => this.d(v).f(...a)); }
-  hess(...a) { return this.vars.map((u) => this.vars.map((v) => this.d(u, v).f(...a))); }
-  tex(seq = []) { const n = this.d(...seq).node; return n ? n.toTex({ parenthesis: "auto", implicit: "hide" }) : null; }
-}
-
-function compileNode(node, vars) {
-  const code = node.compile();
-  const scope = {};
-  return (...a) => {
-    for (let i = 0; i < vars.length; i++) scope[vars[i]] = a[i];
-    try {
-      const r = code.evaluate(scope);
-      return typeof r === "number" && Number.isFinite(r) ? r : NaN;
-    } catch { return NaN; }
-  };
-}
-
-function texOf(src) {
-  try { return M.parse(src).toTex({ parenthesis: "auto", implicit: "hide" }); } catch { return src; }
-}
-
-/* ---------- numerics ---------- */
-
-const linspace = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1));
-const fmt = (v, d = 3) => !Number.isFinite(v) ? "—" : Math.abs(v) < 10 ** -d / 2 ? "0" : (+v.toFixed(d)).toString();
-const tfmt = (v, d = 3) => (Number.isFinite(v) ? fmt(v, d) : "\\text{—}");  // for LaTeX
-const vfmt = (a, d = 3) => `(${a.map((v) => tfmt(v, d)).join(",\\,")})`;
-const norm = (a) => Math.hypot(...a);
-const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
-
-function grid(f, [x0, x1], [y0, y1], n = 71, m = n) {
-  // Plotly convention: z[j][i] = f(xs[i], ys[j]).
-  const xs = linspace(x0, x1, n), ys = linspace(y0, y1, m);
-  const z = ys.map((y) => xs.map((x) => f(x, y)));
-  return { xs, ys, z };
-}
-
-function robustRange(z, q = 0.02) {
-  const v = z.flat().filter(Number.isFinite).sort((a, b) => a - b);
-  if (!v.length) return [-1, 1];
-  const lo = v[Math.floor(q * (v.length - 1))], hi = v[Math.ceil((1 - q) * (v.length - 1))];
-  const pad = (hi - lo) * 0.25 || 1;
-  return [lo - pad, hi + pad];
-}
-
-function clipGrid(g, range = robustRange(g.z)) {
-  // Blow-ups (1/r near a pole) would flatten the whole picture: cut them out of the surface.
-  const [lo, hi] = range;
-  return { ...g, z: g.z.map((row) => row.map((v) => (Number.isFinite(v) && v >= lo && v <= hi ? v : null))), range };
-}
-
-function contourLines(g, level) {
-  // Marching squares with linear interpolation. Crossing points are keyed by the grid edge they
-  // lie on, so neighbouring cells share them exactly and segments chain into polylines.
-  const { xs, ys, z } = g;
-  const pts = new Map(), adj = new Map();
-  const val = (i, j) => { const v = z[j][i]; return v == null || Number.isNaN(v) ? NaN : v - level; };
-  const cross = (key, x0, y0, a, x1, y1, b) => {
-    if (!pts.has(key)) { const t = a / (a - b); pts.set(key, [x0 + t * (x1 - x0), y0 + t * (y1 - y0)]); }
-    return key;
-  };
-  const link = (p, q) => {
-    for (const [u, w] of [[p, q], [q, p]]) { if (!adj.has(u)) adj.set(u, []); adj.get(u).push(w); }
-  };
-  for (let j = 0; j < ys.length - 1; j++) {
-    for (let i = 0; i < xs.length - 1; i++) {
-      const a = val(i, j), b = val(i + 1, j), c = val(i + 1, j + 1), d = val(i, j + 1);
-      if ([a, b, c, d].some(Number.isNaN)) continue;
-      const e = [];
-      if ((a > 0) !== (b > 0)) e.push(cross(`h${i},${j}`, xs[i], ys[j], a, xs[i + 1], ys[j], b));
-      if ((b > 0) !== (c > 0)) e.push(cross(`v${i + 1},${j}`, xs[i + 1], ys[j], b, xs[i + 1], ys[j + 1], c));
-      if ((d > 0) !== (c > 0)) e.push(cross(`h${i},${j + 1}`, xs[i], ys[j + 1], d, xs[i + 1], ys[j + 1], c));
-      if ((a > 0) !== (d > 0)) e.push(cross(`v${i},${j}`, xs[i], ys[j], a, xs[i], ys[j + 1], d));
-      if (e.length === 2) link(e[0], e[1]);
-      else if (e.length === 4) {
-        // Saddle cell: the centre value decides which corners connect.
-        if ((a + b + c + d) / 4 > 0 === a > 0) { link(e[0], e[1]); link(e[2], e[3]); }
-        else { link(e[0], e[3]); link(e[1], e[2]); }
+        compile(text, o);
+        S.error = "";
+        el.error.textContent = "";
+        el.formula.setAttribute("aria-invalid", "false");
+        el.ff.classList.remove("bad");
+        root.classList.remove("stale");
+        setF();
+        return true;
+      } catch (e) {
+        if (!(e instanceof Vis.ParseError)) throw e;
+        S.error = e.message;
+        el.error.textContent = e.message;
+        el.formula.setAttribute("aria-invalid", "true");
+        el.ff.classList.add("bad");
+        if (S.fn || S.fns.length) root.classList.add("stale");
+        opts.onError?.({ field: "f", message: e.message, pos: e.pos });
+        return false;
       }
     }
-  }
-  const seen = new Set(), lines = [];
-  const walk = (start) => {
-    const line = [start];
-    seen.add(start);
-    let cur = start;
-    for (;;) {
-      const next = (adj.get(cur) || []).find((k) => !seen.has(k));
-      if (!next) break;
-      seen.add(next); line.push(next); cur = next;
+
+    function readConstraints(text) {
+      const lines = text.split("\n").map((s) => s.trim()).filter(Boolean);
+      try {
+        const rel = lines.map((l) => Vis.relation(l, varOpts()));
+        for (const r of rel) for (const n of r.g.params) addParam(n);
+        S.cons = rel;
+        el.consError.textContent = "";
+        el.cons.setAttribute("aria-invalid", "false");
+        return true;
+      } catch (e) {
+        if (!(e instanceof Vis.ParseError)) throw e;
+        el.consError.textContent = e.message;
+        el.cons.setAttribute("aria-invalid", "true");
+        return false;
+      }
     }
-    return line;
-  };
-  for (const k of adj.keys()) if (!seen.has(k) && adj.get(k).length === 1) lines.push(walk(k));
-  for (const k of adj.keys()) {
-    if (seen.has(k)) continue;
-    const line = walk(k);
-    if ((adj.get(line[line.length - 1]) || []).includes(k)) line.push(k);
-    lines.push(line);
-  }
-  return lines.map((l) => l.map((k) => pts.get(k))).filter((l) => l.length > 1);
-}
 
-function joinLines(lines, z = null) {
-  // Several polylines in one Plotly trace, separated by gaps.
-  const x = [], y = [], zz = [];
-  for (const l of lines) {
-    for (const [px, py] of l) { x.push(px); y.push(py); if (z) zz.push(typeof z === "function" ? z(px, py) : z); }
-    x.push(null); y.push(null); if (z) zz.push(null);
-  }
-  return z ? { x, y, z: zz } : { x, y };
-}
+    /* ---------- options ---------- */
 
-function newton(F, x0, { iters = 40, tol = 1e-10, h = 1e-7 } = {}) {
-  // Newton for F: R^n -> R^n with a finite-difference Jacobian; null if it does not converge.
-  let x = x0.slice();
-  const n = x.length;
-  for (let it = 0; it < iters; it++) {
-    const fx = F(x);
-    if (fx.some((v) => !Number.isFinite(v))) return null;
-    if (norm(fx) < tol) return x;
-    const J = Array.from({ length: n }, () => new Array(n));
-    for (let j = 0; j < n; j++) {
-      const xp = x.slice(); xp[j] += h;
-      const fp = F(xp);
-      for (let i = 0; i < n; i++) J[i][j] = (fp[i] - fx[i]) / h;
+    function adopt(o, first = false) {
+      const has = (k) => o[k] !== undefined;
+      if (has("labels") && o.labels) S.labels = o.labels;
+      if (has("name")) S.name = o.name || "f";
+      if (has("params") && o.params) { S.spec = o.params; S.params = {}; for (const [k, v] of Object.entries(o.params)) S.params[k] = typeof v === "number" ? { min: -3, max: 3, step: 0.05, value: v } : { min: -3, max: 3, step: 0.05, value: 1, ...v }; }
+      if (has("a") && o.a) { S.a = o.a.slice(); S.p = o.a.slice(); }
+      else if (has("a") && o.a === null && first) S.a = null;
+      if (has("fa")) { S.fa = o.fa == null || o.fa === "" ? null : number(o.fa); S.faText = o.fa == null ? "" : String(o.fa); }
+      if (has("pieces")) S.pieces = o.pieces;
+      if (has("paths")) S.paths = o.paths;
+      if (has("bound")) S.bound = o.bound;
+      if (has("direction") && o.direction) S.dir = Math.atan2(o.direction[1], o.direction[0]);
+      if (has("levels") && o.levels?.length) { S.levelsAsked = o.levels; S.levelText = o.levels.map((v) => pl(v, 4)).join("; "); }
+      if (has("constraints")) { S.consText = (o.constraints || []).join("\n"); el.cons.value = S.consText; }
+      if (has("f") || has("map")) {
+        S.src = o.map ? `(${o.map.join(", ")})` : o.f ?? "";
+        el.formula.value = pretty(S.src);
+      }
+      if (first && has("curves")) S.curvesText = o.curves || [];
     }
-    const dx = solve(J, fx.map((v) => -v));
-    if (!dx) return null;
-    x = x.map((v, i) => v + dx[i]);
-  }
-  return norm(F(x)) < 1e-7 ? x : null;
-}
 
-function solve(A, b) {
-  // Gaussian elimination with partial pivoting.
-  const n = b.length, m = A.map((r, i) => [...r, b[i]]);
-  for (let c = 0; c < n; c++) {
-    let p = c;
-    for (let r = c + 1; r < n; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
-    if (Math.abs(m[p][c]) < 1e-14) return null;
-    [m[c], m[p]] = [m[p], m[c]];
-    for (let r = 0; r < n; r++) {
-      if (r === c) continue;
-      const k = m[r][c] / m[c][c];
-      for (let k2 = c; k2 <= n; k2++) m[r][k2] -= k * m[c][k2];
+    function number(v) {
+      if (typeof v === "number") return Number.isFinite(v) ? v : null;
+      try { const n = Vis.parse(String(v), { vars: [], params: false }); const c = Vis.constant(n.ast); return c == null ? null : c; } catch { return null; }
     }
+
+    function pretty(src) {
+      // Show what a student would type: 2x²y, not 2*x^2*y.
+      try {
+        if (!src || /^\(.*,.*\)$/s.test(src)) return src;
+        Vis.parse(src, { vars: S.labels });
+        return src.replace(/\*/g, "·").replace(/\^\(?2\)?(?![\d])/g, "²").replace(/\^\(?3\)?(?![\d])/g, "³").replace(/·/g, (m, i, s) => (/[0-9a-zA-Zα-ω)]/.test(s[i - 1]) && /[a-zA-Zα-ω(]/.test(s[i + 1] || "") && !/[a-z]{2,}$/.test(s.slice(0, i)) ? "·" : m));
+      } catch { return src; }
+    }
+
+    function compileAll() {
+      // Everything depends on the formula: the window, the levels, the lists.
+      S.crit = S.cand = S.bd = null;
+      S.sample = null;
+      readConstraints(el.cons.value);
+      S.curveRels = [];
+      for (const c of S.curvesText || []) { try { S.curveRels.push(Vis.relation(c, varOpts())); } catch { /* a curve in other variables */ } }
+      if (!S.src.trim()) { S.kind = "none"; S.fn = null; S.main = null; S.F = null; return; }
+      parse(S.src, { keepPieces: !!S.pieces });
+    }
+
+    function chooseWindow() {
+      const pts = [];
+      if (S.a) pts.push(S.a);
+      if (S.kind === "map") {
+        const box = opts.a || [];
+        S.win = Vis.autoWindow(null, S.cons.filter((c) => !c.eq || S.cons.length > 1), box.length ? [box] : [[0, 0]]);
+        if (S.labels[1] === "φ" || S.labels[1] === "t") { const r = S.win[0]; S.win = [[Math.min(0, r[0]), Math.max(2, r[1])], [-4, 4]]; }
+        if (!S.cons.length && !S.a) S.win = S.labels[1] === "φ" ? [[0, 2], [0, 6.3]] : [[-2, 2], [-2, 2]];
+      } else if (S.kind === "f") {
+        const f = S.fn && !S.pieces ? S.fn : null;
+        S.win = Vis.autoWindow(f ? { jet: f.jet, hess: f.hess, f: f.f } : null, S.cons, pts);
+      } else S.win = Vis.autoWindow(null, S.cons, pts);
+      S.win = S.win.map((r) => [r[0], r[1]]);
+      map.setWindow(...S.win);
+    }
+
+    /* ---------- modes and controls ---------- */
+
+    function modeList() {
+      if (S.kind === "map") return [];
+      if (S.kind === "none") return [];
+      return MODES;
+    }
+
+    function currentMode() {
+      if (S.kind === "map") return "canvi";
+      if (S.kind === "none") return S.cons.length ? "regio" : "nivells";
+      return S.mode;
+    }
+
+    function defaultMode() {
+      if (modeGiven && modeGiven !== "canvi" && modeGiven !== "regio") return modeGiven;
+      return S.cons.length ? "extrems" : "nivells";
+    }
+
+    function controls() {
+      const m = currentMode(), kids = [];
+      const slider = (label, value, min, max, step, on, fmt = (v) => txt(v, 2)) => {
+        const i = h("input", { type: "range", min, max, step });
+        i.value = value;
+        const out = h("output", { text: fmt(value) });
+        i.addEventListener("input", () => { out.textContent = fmt(+i.value); on(+i.value); });
+        return Object.assign(h("label", { class: "vz-slider" }, h("span", { class: "vz-label", text: label }), i, out), { input: i, output: out });
+      };
+      if (m === "nivells") {
+        const f = h("input", { type: "text", class: "field vz-num", "aria-label": "Nivells", placeholder: "c", inputmode: "decimal" });
+        f.value = S.levelText;
+        f.addEventListener("change", () => { S.levelText = f.value; S.levelsAsked = f.value.split(/[;\s]+/).map(number).filter((v) => v != null); base(); overlay(); });
+        kids.push(h("label", { class: "vz-field" }, h("span", { class: "vz-label", text: "Nivell" }), f));
+        kids.push(...gradientControls());
+      } else if (m === "limit") {
+        if (S.paths) kids.push(check("Camí propi", S.own, (v) => { S.own = v; redraw(); }));
+        if (S.own) {
+          const sel = h("select", { class: "field", "aria-label": "Família de camins" }, FAMILIES.map((f) => h("option", { value: f.id, text: f.label })));
+          sel.value = S.fam.id;
+          sel.addEventListener("change", () => { S.fam = FAMILIES.find((f) => f.id === sel.value); redraw(); });
+          const s = slider("m", clamp(S.m, -4, 4), -4, 4, 0.01, (v) => { S.m = v; overlay(); strip(); readout(); link3d(); }, (v) => txt(v, 2));
+          el.mSlider = s.input;
+          el.mOut = s.output;
+          kids.push(sel, s);
+        }
+        kids.push(check("Cercles", S.tail === "cercles", (v) => { S.tail = v ? "cercles" : "quotient"; strip(); }));
+        if (S.bound) kids.push(check("Fita", S.tail === "fita", (v) => { S.tail = v ? "fita" : "quotient"; strip(); }));
+      } else if (m === "derivades") {
+        const s = slider("Direcció", (S.dir * 180 / Math.PI + 360) % 360, 0, 359, 1, (v) => { S.dir = v * Math.PI / 180; overlay(); strip(); readout(); link3d(); }, (v) => `${txt(v, 0)}°`);
+        el.dirSlider = s.input; el.dirOut = s.output;
+        kids.push(s, check("Pla tangent", S.plane, (v) => { S.plane = v; redraw(); }));
+        if (S.plane) kids.push(check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); }));
+        if (opts.taylor || S.taylorShown) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
+        if (S.a && Math.hypot(S.p[0] - S.a[0], S.p[1] - S.a[1]) > 1e-9) kids.push(button(`Torna a ${point2(S.a)}`, () => { S.p = S.a.slice(); redraw(); }));
+      } else if (m === "extrems") {
+        if (S.cons.length) kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
+      } else if (m === "canvi") {
+        kids.push(slider("Quadradet", S.size, 0.05, 2, 0.05, (v) => { S.size = v; overlay(); drawImage(); }, (v) => txt(v, 2)));
+        kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }), check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+      }
+      el.ctl.replaceChildren(...kids);
+      el.ctl.hidden = !kids.length;
+    }
+
+    function gradientControls() { return []; }
+
+    function bar() {
+      const list = modeList();
+      el.modes.hidden = list.length === 0;
+      el.modes.replaceChildren(...list.map(([id, label]) => h("button", { type: "button", "aria-pressed": String(S.mode === id), text: label, onclick: () => setMode(id) })));
+      const two = S.kind === "f";
+      el.views.hidden = !two || full3d();
+      el.views.replaceChildren(...[["corbes", "Corbes"], ["superficie", "Superfície"]].map(([id, label]) => h("button", { type: "button", "aria-pressed": String(S.view === id), text: label, onclick: () => setView(id) })));
+      el.others.hidden = !(opts.others?.length && S.kind === "f");
+      if (!el.others.hidden) {
+        const list2 = [{ name: opts.name || "f", f: opts.f, a: opts.a, fa: opts.fa, pieces: opts.pieces }, ...opts.others];
+        el.others.replaceChildren(...list2.map((d) => h("button", { type: "button", "aria-pressed": String(S.name === d.name), text: d.name, onclick: () => { adopt({ name: d.name, f: d.f, pieces: d.pieces || null, a: d.a || S.a, fa: d.fa }); rebuild({ keepWindow: false }); } })));
+      }
+    }
+
+    function setMode(id) {
+      S.mode = id;
+      S.tail = "quotient";
+      bar(); sideRows(); controls(); fillMore();
+      redraw();
+      changed("mode");
+    }
+
+    function setView(v) {
+      S.view = v;
+      bar();
+      stage();
+      redraw();
+    }
+
+    const full3d = () => !opts.compact && S.kind === "f" && root.clientWidth >= 900;
+
+    function stage() {
+      const f = S.kind === "f", both = full3d(), surf = f && (both || S.view === "superficie"), mapOn = S.kind !== "f" || both || S.view === "corbes";
+      map.node.hidden = !mapOn;
+      surface.node.hidden = !surf;
+      map2.node.hidden = S.kind !== "map";
+      el.stage.classList.toggle("both", both || S.kind === "map");
+      el.stage.classList.toggle("image", S.kind === "map");
+      root.dataset.kind = S.kind;
+    }
+
+    /* ---------- drawing ---------- */
+
+    const schedule = (fn) => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (alive) fn(); }); };
+
+    function resample(fast = false) {
+      const [X, Y] = map.window(), [w, hh] = map.size;
+      if (!w || !X.every(Number.isFinite)) return;
+      S.view2 = [X, Y];
+      const k = fast ? 7 : 5;
+      if (S.kind === "f" && S.main) {
+        S.sample = Vis.sample(S.main, X, Y, clamp(Math.round(w / k), 41, 161), clamp(Math.round(hh / k), 41, 161));
+        S.lv = Vis.levels(S.sample);
+      } else { S.sample = null; S.lv = null; }
+    }
+
+    function base() {
+      if (!alive) return;
+      if (!S.sample && S.kind === "f") resample();
+      const [X, Y] = map.window(), thin = [];
+      const line = (rel) => Vis.segments(Vis.sample(rel.g.f, X, Y, 121, 121), 0);
+      for (const r of S.thin) thin.push(line(r));
+      const curves = [];
+      const cons = S.cons.concat(S.curveRels);
+      for (const c of S.kind === "map" ? S.cons : cons) if (!c.eq || S.kind !== "f" || true) curves.push({ segs: line(c), dash: c.strict ? [4, 5] : [], width: c.eq ? 3 : 2.2 });
+      const inequalities = S.cons.filter((c) => !c.eq);
+      const inside = inequalities.length ? (x, y) => inequalities.every((c) => c.h(x, y) <= 0) : null;
+      const scene = { axes: S.labels, sample: S.sample, levels: S.lv?.list || [], lo: S.lv?.lo, hi: S.lv?.hi, veil: inside, thin, curves };
+      if (S.kind === "map") Object.assign(scene, mapScene());
+      if (S.levelsAsked.length && currentMode() === "nivells" && S.sample) scene.studied = S.levelsAsked;
+      map.draw({ ...scene, ...overlayScene() });
+    }
+
+    function overlayScene() {
+      const m = currentMode(), o = { marks: [], handles: [], paths: [], arrows: [], areas: [], levelAt: null };
+      const F = S.F;
+      if (m === "canvi") {
+        const q = square();
+        o.areas.push({ pts: q, color: "ink" });
+        o.handles.push({ id: "point", p: S.p, kind: "point", label: "a" });
+        return o;
+      }
+      if (m === "regio") { o.handles.push({ id: "point", p: S.p, kind: "point" }); return o; }
+      if (!F) { return o; }
+      const v = F(...S.p);
+      if (m === "nivells") {
+        if (Number.isFinite(v)) o.levelAt = v;
+        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point" });
+        o.handles.push({ id: "point", p: S.p, kind: "point" });
+      } else if (m === "limit") {
+        const a = limitPoint();
+        (S.paths || []).forEach((p, i) => o.paths.push({ pts: hostPath(p, a), dash: i ? [7, 5] : [], label: String(i + 1) }));
+        if (S.own) {
+          o.paths.push({ pts: ownPath(a, 8), label: S.paths?.length ? "" : "" });
+          o.handles.push({ id: "path", p: pathHandle(a), kind: "ink", r: 7 });
+        }
+        o.handles.push({ id: "point", p: a, kind: "point", fixed: !!S.a, label: "a" });
+      } else if (m === "derivades") {
+        const len = 0.28 * map.unitsPerPixel() * Math.min(...map.size);
+        const u = [Math.cos(S.dir), Math.sin(S.dir)];
+        o.arrows.push({ from: S.p, vec: u, px: len / map.unitsPerPixel(), kind: "ink" });
+        o.handles.push({ id: "dir", p: [S.p[0] + u[0] * len, S.p[1] + u[1] * len], kind: "ink", r: 6 });
+        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point" });
+        o.handles.push({ id: "point", p: S.p, kind: "point", label: "a" });
+      } else if (m === "extrems") {
+        if (S.crit && S.open.has("crit")) for (const q of S.crit.points) o.marks.push({ p: q.p, kind: q.kind });
+        if (S.cand && S.open.has("cand")) for (const q of S.cand.cands) o.marks.push({ p: q.p, kind: "candidat", label: q.ext ? REGION_TEXT[q.ext] : "" });
+        o.handles.push({ id: "point", p: S.p, kind: "point" });
+      }
+      return o;
+    }
+
+    function overlay() { map.overlay(overlayScene()); }
+
+    function redraw(recompute = true) {
+      if (!alive) return;
+      if (recompute) { S.sample = null; resample(); }
+      base(); strip(); readout(); link3d(true); if (S.kind === "map") drawImage();
+    }
+
+    function onView(kind) {
+      if (!alive || !container.isConnected) return;
+      if (kind === "pan") {
+        schedule(() => { resample(true); base(); });
+        return;
+      }
+      if (kind === "resize") { stage(); bar(); }
+      schedule(() => { resample(); base(); strip(); if (S.kind === "map") drawImage(); if (kind === "resize") link3d(true); });
+      if (kind === "settle") changed("window");
+    }
+
+    /* ---------- points and paths ---------- */
+
+    const limitPoint = () => S.a || S.p;
+    const clipPath = (a, reach) => (p) => (Math.abs(p[0] - a[0]) < reach * 1.2 && Math.abs(p[1] - a[1]) < reach * 1.2 ? p : [NaN, NaN]);
+
+    function ownPath(a, reach) {
+      const out = [];
+      for (let k = 0; k <= 160; k++) { const t = -reach + (2 * reach * k) / 160, q = S.fam.at(t, S.m); out.push(clipPath(a, reach)([a[0] + q[0], a[1] + q[1]])); }
+      return out;
+    }
+    function pathHandle(a) {
+      // At a third of the window, so the handle never touches the point.
+      const R = 0.32 * map.unitsPerPixel() * Math.min(...map.size);
+      let best = [a[0] + R, a[1]];
+      for (let k = 1; k <= 60; k++) { const t = (R * 1.6 * k) / 60, q = S.fam.at(t, S.m); if (Math.hypot(...q) >= R) { best = [a[0] + q[0], a[1] + q[1]]; break; } }
+      return best;
+    }
+    function hostPath(p, a) {
+      const x = pathFn(p.x), y = pathFn(p.y);
+      if (!x || !y) return [];
+      const out = [];
+      for (let k = 0; k <= 120; k++) {
+        const t = 1e-3 * 10 ** ((k / 120) * 3);  // t from 0.001 to 1
+        out.push([x.f(t), y.f(t)]);
+      }
+      return out.filter((q) => q.every(Number.isFinite));
+    }
+    function pathFn(src) {
+      if (src == null || String(src).trim() === "") return null;
+      try { return Vis.fn(String(src), { vars: ["t"], allow: false }); } catch { return null; }
+    }
+
+    function square() {
+      const s = S.size / 2, [x, y] = S.p;
+      return [[x - s, y - s], [x + s, y - s], [x + s, y + s], [x - s, y + s]];
+    }
+
+    function onDrag(id, p, phase) {
+      const m = currentMode();
+      if (id === "point") { movePoint(m === "extrems" ? snap(p) : p); }
+      else if (id === "path") {
+        const a = limitPoint(), d = [p[0] - a[0], p[1] - a[1]];
+        if (Math.abs(d[0]) > 1e-9 && S.fam.id === "recta") S.m = clamp(d[1] / d[0], -40, 40);
+        else if (S.fam.id === "parabola" && Math.abs(d[0]) > 1e-9) S.m = clamp(d[1] / (d[0] * d[0]), -60, 60);
+        else if (S.fam.id === "parabola2" && Math.abs(d[1]) > 1e-9) S.m = clamp(d[0] / (d[1] * d[1]), -60, 60);
+        if (el.mSlider) { el.mSlider.value = clamp(S.m, -4, 4); el.mOut.textContent = txt(S.m, 2); }
+        schedule(() => { overlay(); strip(); readout(); link3d(); });
+      } else if (id === "dir") {
+        S.dir = Math.atan2(p[1] - S.p[1], p[0] - S.p[0]);
+        if (el.dirSlider) { const d = (S.dir * 180 / Math.PI + 360) % 360; el.dirSlider.value = d; el.dirOut.textContent = `${txt(d, 0)}°`; }
+        schedule(() => { overlay(); strip(); readout(); link3d(); });
+      }
+      if (phase === "end") changed(id === "point" ? "a" : "path");
+      else if (phase === "move") changed("drag");
+    }
+
+    function movePoint(p) {
+      if (S.mode === "limit" && S.a && S.kind === "f") return;
+      S.p = p;
+      S.snapT = S.snapT && S.mode === "extrems" ? S.snapT : null;
+      if (S.mode === "limit" && !S.a) S.aAuto = p;
+      schedule(() => { overlay(); strip(); readout(); link3d(); if (S.kind === "map") drawImage(); if (S.open.size) fillMore(); });
+    }
+
+    function onPick(p) {
+      if (S.kind === "f" && currentMode() === "limit" && S.a) return;
+      if (S.kind !== "f") { movePoint(p); onDrag("point", p, "end"); return; }
+      movePoint(currentMode() === "extrems" ? snap(p) : p);
+      changed("a");
+    }
+
+    function snap(p) {
+      // A point that is close to the boundary of the region stays on it: its position there runs the strip.
+      S.snapT = null;
+      if (!S.cons.length || S.kind !== "f") return p;
+      const lines = boundary();
+      let best = null;
+      for (const [i, l] of lines.entries()) l.forEach((q, k) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!best || d < best.d) best = { d, q, i, k }; });
+      const reach = 14 * map.unitsPerPixel();
+      if (best && best.d < reach) { S.snapT = [best.i, best.k]; return best.q.slice(); }
+      return p;
+    }
+
+    function boundary() {
+      // Polylines of the constraints that are active, cut to the rest of the region.
+      if (S.bd) return S.bd;
+      const out = [];
+      S.cons.forEach((c, i) => {
+        const others = S.cons.filter((_, j) => j !== i), [X, Y] = map.window();
+        for (const l of Vis.contourLines(Vis.grid(c.g.f, X, Y, 161), 0)) {
+          let run = [];
+          for (const p of l) { if (others.every((k) => (k.eq ? Math.abs(k.g.f(...p)) < 1e-2 : k.h(...p) <= 1e-9))) run.push(p); else { if (run.length > 1) out.push(run); run = []; } }
+          if (run.length > 1) out.push(run);
+        }
+      });
+      S.bd = out;
+      return out;
+    }
+
+    function onKey(e) {
+      const step = (e.shiftKey ? 10 : 1) * map.unitsPerPixel() * 2, m = currentMode();
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (d) {
+        e.preventDefault();
+        if (m === "limit" && S.kind === "f" && S.a) {
+          S.m = clamp(S.m + (d[0] + d[1]) * (e.shiftKey ? 0.5 : 0.05), -40, 40);
+          if (el.mSlider) { el.mSlider.value = clamp(S.m, -4, 4); el.mOut.textContent = txt(S.m, 2); }
+          overlay(); strip(); readout(); link3d(); changed("path");
+        } else movePoint([S.p[0] + d[0] * step, S.p[1] + d[1] * step]);
+        if (S.kind !== "f") changed("a");
+      } else if (e.key === "[" || e.key === "]") {
+        e.preventDefault();
+        S.dir += (e.key === "[" ? 1 : -1) * Math.PI / 36;
+        if (el.dirSlider) { const q = (S.dir * 180 / Math.PI + 720) % 360; el.dirSlider.value = q; el.dirOut.textContent = `${txt(q, 0)}°`; }
+        overlay(); strip(); readout(); link3d();
+      } else if (e.key === "Enter" && m === "limit" && !S.a) { e.preventDefault(); S.a = S.p.slice(); redraw(); changed("a"); }
+    }
+
+    /* ---------- strip ---------- */
+
+    function strip() {
+      const m = currentMode();
+      let spec = null;
+      if (S.kind === "f" && S.F) {
+        if (m === "limit") spec = limitStrip();
+        else if (m === "derivades") spec = S.plane && S.tail === "error" ? errorStrip() : quotientStrip();
+        else if (m === "extrems" && S.cons.length && S.tail !== "off") spec = boundaryStrip();
+      }
+      el.stripBox.hidden = !spec;
+      if (spec) drawStrip(el.strip, spec);
+    }
+
+    function limitStrip() {
+      const a = limitPoint(), F = S.F;
+      const out = [];
+      if (S.tail === "cercles") {
+        const L = limitValue(a);
+        const rs = Vis.linspace(-5, -0.3, 25).map((e) => 10 ** e);
+        const y = rs.map((r) => { const c = Vis.circle(F, a, L ?? 0, r, 360); return c ? c.m : NaN; });
+        return { log: true, curves: [{ x: rs, y, dots: true, color: "point" }], xlabel: L == null ? "r" : `radi r: sup |f − ${txt(L, 2)}|`, empty: "Sense dades" };
+      }
+      if (S.tail === "fita" && S.bound?.G) return boundStrip(a);
+      const T = 0.45 * Math.max(0.2, (S.win[0][1] - S.win[0][0]) / 4), n = 200;
+      (S.paths || []).forEach((p, i) => {
+        const x = pathFn(p.x), y = pathFn(p.y);
+        if (!x || !y) return;
+        const ts = Vis.linspace(1e-4, 1, n);
+        out.push({ x: ts, y: ts.map((t) => F(x.f(t), y.f(t))), dash: i > 0 });
+      });
+      if (S.own) {
+        const x = [], y = [];
+        for (let k = 0; k <= n; k++) { const t = -T + (2 * T * k) / n, q = S.fam.at(t, S.m); if (Math.abs(t) < 1e-12) { x.push(0); y.push(NaN); continue; } x.push(t); y.push(F(a[0] + q[0], a[1] + q[1])); }
+        out.push({ x, y, color: "point" });
+      }
+      return { curves: out, zero: S.paths && !S.own ? 0 : 0, xlabel: "t → 0", empty: "Sense valors al camí" };
+    }
+
+    function boundStrip(a) {
+      const F = S.F, G = pathFnIn(S.bound.G, "r"), rs = Vis.linspace(-4, -0.301, 30).map((e) => 10 ** e), fa = S.fa ?? F(...a);
+      const grad = S.bound.kind === "dif" ? Vis.partials(F, a, fa) : null;
+      const sup = rs.map((r) => {
+        if (grad) { const e = Vis.planeError(F, a, fa, grad, r); return e; }
+        const c = Vis.circle(F, a, fa, r, 720);
+        return c ? c.m : NaN;
+      });
+      return { log: true, curves: [{ x: rs, y: sup, dots: true, color: "point" }, ...(G ? [{ x: rs, y: rs.map((r) => G.f(r)), dash: false }] : [])], xlabel: grad ? "radi r: |R|/r (punts) i G(r) (línia)" : "radi r: sup |f − f(a)| (punts) i G(r) (línia)", empty: "Sense dades" };
+    }
+    function pathFnIn(src, v) { if (!src) return null; try { return Vis.fn(src, { vars: [v], allow: false }); } catch { return null; } }
+
+    function quotientStrip() {
+      const a = S.p, u = [Math.cos(S.dir), Math.sin(S.dir)], F = S.F;
+      const reach = 0.35 * Math.max(0.4, S.win[0][1] - S.win[0][0]) / 2, x = [], y = [];
+      for (let k = 0; k <= 200; k++) { const t = -reach + (2 * reach * k) / 200; x.push(t); y.push(F(a[0] + t * u[0], a[1] + t * u[1])); }
+      const curves = [{ x, y, mark: [0, F(...a)] }];
+      if (S.plane || S.open.has("slope")) {
+        const fa = F(...a), g = Vis.directional(F, a, fa, u);
+        if (Number.isFinite(g.value)) curves.push({ x, y: x.map((t) => fa + g.value * t), dash: true, color: "point" });
+      }
+      return { curves, zero: 0, xlabel: "t, en la direcció u", empty: "f no està definida aquí" };
+    }
+
+    function errorStrip() {
+      const a = S.p, F = S.F, fa = F(...a), g = Vis.partials(F, a, fa), rs = Vis.linspace(-5, -0.3, 25).map((e) => 10 ** e);
+      const ok = g.every(Number.isFinite);
+      return { log: true, curves: ok ? [{ x: rs, y: rs.map((r) => Vis.planeError(F, a, fa, g, r)), dots: true, color: "point" }] : [], xlabel: "radi r: error del pla tangent / r", empty: "Sense les dues parcials no hi ha pla tangent" };
+    }
+
+    function boundaryStrip() {
+      const b = boundary(), F = S.F, x = [], y = [];
+      let s = 0;
+      const marks = [];
+      b.forEach((l, i) => {
+        if (i) { x.push(s); y.push(NaN); }
+        l.forEach((p, k) => {
+          if (k) s += Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]);
+          x.push(s); y.push(F(...p));
+          if (S.snapT && S.snapT[0] === i && S.snapT[1] === k) marks.push([s, F(...p)]);
+        });
+      });
+      return { curves: [{ x, y, mark: marks[0] }], xlabel: "f a la vora", empty: "Cap vora a la finestra" };
+    }
+
+    function limitValue(a) {
+      const r = S.own ? Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => { const q = S.fam.at(t, S.m); return S.F(a[0] + q[0], a[1] + q[1]); })) : { state: "nodef" };
+      if (r.state === "ok") return r.value;
+      const st = Vis.limit(S.F, a, S.fa);
+      return st.state === "existeix" || st.state === "evitable" || st.state === "dubtos" ? st.L : null;
+    }
+
+    /* ---------- readout ---------- */
+
+    function readout() {
+      const m = currentMode();
+      let t = "";
+      if (S.kind === "none") t = S.cons.length ? regionText() : "Escriu una funció de x i y.";
+      else if (m === "canvi") t = mapText();
+      else if (!S.F) t = S.error ? "" : "Escriu una funció de x i y.";
+      else {
+        const p = S.mode === "limit" ? limitPoint() : S.p, v = S.F(...p);
+        if (m === "limit") {
+          t = S.own ? pathText(p) : S.paths?.length ? hostText(p) : "";
+        } else if (m === "nivells") t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
+        else if (m === "derivades") {
+          t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
+          if (S.open.has("slope")) { const g = Vis.directional(S.F, p, v, [Math.cos(S.dir), Math.sin(S.dir)]); t += Number.isFinite(g.value) ? ` · pendent ≈ ${txt(g.value)}` : " · sense pendent numèric"; }
+        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapT ? " (a la vora)" : ""}`;
+      }
+      el.read.textContent = t;
+    }
+
+    function pathText(a) {
+      const r = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, 1), q = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, -1);
+      // «y = x», «y = −x», «y = 0», not «y = 1x».
+      const term = (v) => { const k = txt(S.m); return k === "0" ? "0" : k === "1" ? v : k === "−1" || k === "-1" ? `−${v}` : `${k}${v}`; };
+      const name = S.fam.id === "recta" ? `y = ${term("x")}` : S.fam.id === "parabola" ? `y = ${term("x²")}` : `x = ${term("y²")}`;
+      const say = (x) => (x.state === "ok" ? `≈ ${txt(x.value)}` : x.state === "creix" ? "creix sense parar" : "no s'estabilitza");
+      const both = r.state === q.state && r.state === "ok" && Math.abs(r.value - q.value) < 1e-3 * (1 + Math.abs(r.value));
+      return `Pel camí ${name}, f ${both ? `s'acosta a ${txt(r.value)}` : `${say(r)} (t → 0⁺) i ${say(q)} (t → 0⁻)`}`;
+    }
+
+    function hostText(a) {
+      const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => S.F(x.f(t), y.f(t)))); return r; };
+      void a;
+      return (S.paths || []).map((p, i) => { const r = one(p); return r ? `Camí ${i + 1}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
+    }
+
+    function regionText() {
+      const inn = S.cons.every((c) => c.holds(...S.p));
+      return `${point2(S.p)} ${inn ? "és del conjunt" : "no és del conjunt"}`;
+    }
+
+    function mapText() {
+      const y = S.fns.map((f) => f.f(...S.p));
+      return `F${point2(S.p)} ≈ ${point2(y)}`;
+    }
+
+    /* ---------- map F: R² → R² ---------- */
+
+    function mapScene() {
+      const [X, Y] = map.window();
+      const fam = [];
+      const nL = 12;
+      for (const which of ["v", "h"]) {
+        const lines = [];
+        for (const k of Vis.linspace(X[0], X[1], nL)) if (which === "v") lines.push(Vis.linspace(Y[0], Y[1], 60).map((t) => [k, t]));
+        for (const k of Vis.linspace(Y[0], Y[1], nL)) if (which === "h") lines.push(Vis.linspace(X[0], X[1], 60).map((t) => [t, k]));
+        fam.push({ color: which === "v" ? "a" : "b", lines });
+      }
+      const extra = {};
+      if (S.detCurve) extra.thin = [detSegments()];
+      return { families: fam, fill: false, sample: null, levels: [], ...extra };
+    }
+
+    const jacobian = (p) => { const [A, B] = S.fns; return [A.grad(...p), B.grad(...p)]; };
+    const det = (p) => { const J = jacobian(p); return J[0][0] * J[1][1] - J[0][1] * J[1][0]; };
+    function detSegments() { const [X, Y] = map.window(); return Vis.segments(Vis.sample((x, y) => det([x, y]), X, Y, 121, 121), 0); }
+
+    function drawImage() {
+      if (S.kind !== "map" || !map2.size[0]) return;
+      const [X, Y] = map.window(), F = (x, y) => S.fns.map((f) => f.f(x, y));
+      const lines = [];
+      const fam = [];
+      for (const which of ["v", "h"]) {
+        const L = [];
+        const ks = which === "v" ? Vis.linspace(X[0], X[1], 12) : Vis.linspace(Y[0], Y[1], 12);
+        for (const k of ks) {
+          const pts = (which === "v" ? Vis.linspace(Y[0], Y[1], 80).map((t) => F(k, t)) : Vis.linspace(X[0], X[1], 80).map((t) => F(t, k)));
+          L.push(pts.map((p) => (p.every(Number.isFinite) && p.every((v) => Math.abs(v) < 1e4) ? p : [NaN, NaN])));
+        }
+        fam.push({ color: which === "v" ? "a" : "b", lines: L });
+        lines.push(...L);
+      }
+      const all = lines.flat().filter((p) => p.every(Number.isFinite));
+      if (all.length && !map2.userView) {
+        const xs = all.map((p) => p[0]).sort((a, b) => a - b), ys = all.map((p) => p[1]).sort((a, b) => a - b), q = (v, t) => v[Math.round(t * (v.length - 1))];
+        const bx = [q(xs, 0.03), q(xs, 0.97)], by = [q(ys, 0.03), q(ys, 0.97)], s = Math.max(bx[1] - bx[0], by[1] - by[0], 1e-6) * 0.06;
+        map2.setWindow([bx[0] - s, bx[1] + s], [by[0] - s, by[1] + s]);
+      }
+      const dense = [], q = square(), n = 24;
+      for (let k = 0; k < 4; k++) for (let i = 0; i < n; i++) { const a = q[k], b = q[(k + 1) % 4], t = i / n; dense.push(F(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)); }
+      const areas = [{ pts: dense.filter((p) => p.every(Number.isFinite)) }];
+      if (S.linear) {
+        const f0 = F(...S.p), J = jacobian(S.p);
+        areas.push({ dash: [6, 5], pts: q.map((c) => { const d = [c[0] - S.p[0], c[1] - S.p[1]]; return [f0[0] + J[0][0] * d[0] + J[0][1] * d[1], f0[1] + J[1][0] * d[0] + J[1][1] * d[1]]; }) });
+      }
+      const thin = [];
+      if (S.detCurve) {
+        const s = detSegments(), im = [];
+        for (let k = 0; k < s.length; k += 4) { const u = F(s[k], s[k + 1]), w = F(s[k + 2], s[k + 3]); if ([...u, ...w].every(Number.isFinite)) im.push(...u, ...w); }
+        thin.push(im);
+      }
+      map2.draw({ axes: ["u", "v"], families: fam, areas, thin, handles: [{ id: "f", p: F(...S.p), kind: "point", fixed: true, label: "F(a)" }], fill: false });
+    }
+
+    /* ---------- surface ---------- */
+
+    const surfaceOn = () => S.kind === "f" && (full3d() || S.view === "superficie");
+
+    function link3d(rebuild3 = false) {
+      if (!surfaceOn() || !S.main) return;
+      const p = S.mode === "limit" ? limitPoint() : S.p;
+      if (rebuild3) { surfaceScene(); return; }
+      const v = S.F(...p);
+      surface.point(p, v);
+      if (S.mode === "limit" || S.plane) schedule3d();
+    }
+    let t3 = 0;
+    function schedule3d() { clearTimeout(t3); t3 = setTimeout(() => alive && surfaceScene(), 120); }
+
+    function surfaceScene() {
+      const [X, Y] = S.win, n = 81, xs = Vis.linspace(X[0], X[1], n), ys = Vis.linspace(Y[0], Y[1], n), { lo, hi, step, list } = S.lv || { lo: -1, hi: 1, step: 1, list: [] };
+      const pad = (hi - lo) * 0.1 || 0.5, cap = (v) => (Number.isFinite(v) ? clamp(v, lo - pad, hi + pad) : null);
+      const z = ys.map((y) => xs.map((x) => cap(S.main(x, y))));
+      const scene = { n, xs, ys, z, lo: lo - pad, hi: hi + pad, step, levels: list, X, Y, axes: S.labels, key: S.src + S.win, paths: [], plane: [] };
+      const inequalities = S.cons.filter((c) => !c.eq);
+      if (inequalities.length) scene.region = ys.map((y) => xs.map((x) => (inequalities.every((c) => c.h(x, y) <= 0) ? cap(S.main(x, y)) : null)));
+      const m = S.mode, F = S.F;
+      const p = m === "limit" ? limitPoint() : S.p;
+      if (m === "limit" && S.own) scene.paths.push(curve3(ownPath(p, (X[1] - X[0]) * 0.9)));
+      if (m === "limit") (S.paths || []).forEach((q, i) => scene.paths.push({ ...curve3(hostPath(q, p)), dash: i > 0 }));
+      if (m === "derivades" && F) {
+        const u = [Math.cos(S.dir), Math.sin(S.dir)], R = 0.4 * (X[1] - X[0]) / 2;
+        scene.paths.push(curve3(Vis.linspace(-R, R, 60).map((t) => [p[0] + t * u[0], p[1] + t * u[1]])));
+        if (S.plane || S.taylor) {
+          const fa = F(...p), g = S.jetFn.grad(...p);
+          if (Number.isFinite(fa) && g.every(Number.isFinite)) {
+            const R2 = 0.35 * (X[1] - X[0]) / 2, a = Vis.linspace(p[0] - R2, p[0] + R2, 12), b = Vis.linspace(p[1] - R2, p[1] + R2, 12);
+            if (S.plane) scene.plane.push({ xs: a, ys: b, z: b.map((y) => a.map((x) => fa + g[0] * (x - p[0]) + g[1] * (y - p[1]))), opacity: 0.3, color: "ink" });
+            if (S.taylor) { const H = S.jetFn.hess(...p); scene.plane.push({ xs: a, ys: b, color: "point", opacity: 0.3, z: b.map((y) => a.map((x) => { const d = [x - p[0], y - p[1]]; return fa + g[0] * d[0] + g[1] * d[1] + 0.5 * (H[0][0] * d[0] * d[0] + 2 * H[0][1] * d[0] * d[1] + H[1][1] * d[1] * d[1]); })) }); }
+          }
+        }
+      }
+      const f0 = F(...p);
+      surface.draw(scene).then(() => { if (!alive) return; el.busy.textContent = ""; surface.point(p, Number.isFinite(f0) ? clamp(f0, lo - pad, hi + pad) : NaN); }).catch((e) => { if (alive) el.busy.textContent = e.message; });
+      if (!surface.ready()) el.busy.textContent = "Carregant…";
+    }
+    function curve3(pts) {
+      const x = [], y = [], z = [], [X, Y] = S.win, lo = S.lv?.lo ?? -1, hi = S.lv?.hi ?? 1;
+      for (const p of pts) {
+        if (!p.every(Number.isFinite) || p[0] < X[0] || p[0] > X[1] || p[1] < Y[0] || p[1] > Y[1]) { x.push(null); y.push(null); z.push(null); continue; }
+        x.push(p[0]); y.push(p[1]); z.push(clamp(S.main(...p), lo - 1, hi + 1));
+      }
+      return { x, y, z };
+    }
+
+    /* ---------- reveals ---------- */
+
+    function fillMore() {
+      const m = currentMode(), items = [];
+      const add = (id, label, render) => items.push(reveal(id, label, render));
+      if (revealMode !== "never") {
+        if (m === "nivells" && S.F) add("grad", "Mostra el gradient", () => gradText(S.p));
+        if (m === "limit" && S.F) add("conc", "Mostra la conclusió", () => limitText());
+        if (m === "derivades" && S.F) {
+          add("slope", "Mostra el pendent", () => slopeText());
+          add("grad", "Mostra el gradient", () => gradText(S.p));
+          add("conc", "Mostra la conclusió", () => diffText());
+        }
+        if (m === "extrems" && S.F) {
+          add("crit", "Troba els punts crítics", () => critText());
+          if (S.cons.length) add("cand", "Troba els candidats", () => candText());
+          add("hess", "Mostra la hessiana", () => hessText());
+        }
+        if (m === "canvi") add("jac", "Mostra la jacobiana", () => jacText());
+      }
+      if (opts.compact && !items.length) { el.more.hidden = true; return; }
+      el.more.hidden = false;
+      const extra = [button("Adapta la finestra", () => { chooseWindow(); redraw(); })];
+      if (!opts.compact && m !== "canvi" && S.kind === "f") extra.push(button("Baixa la imatge", download));
+      el.moreBody.replaceChildren(...items, h("div", { class: "vz-tools" }, extra));
+    }
+
+    function reveal(id, label, render) {
+      const box = h("div", { class: "vz-reveal" });
+      const open = () => {
+        S.open.add(id);
+        const r = render();
+        box.replaceChildren(h("div", { class: "vz-result" }, ...[].concat(r)));
+        base(); readout();
+        if (id === "slope" || id === "grad") strip();
+        changed("reveal");
+      };
+      if (S.open.has(id)) {
+        box.append(h("div", { class: "vz-result" }, ...[].concat(render())));
+        return box;
+      }
+      const btn = button(label, () => {
+        if (revealMode !== "ask" || S.asked.has(id)) { open(); return; }
+        S.asked.add(id);
+        const i = h("input", { type: "text", class: "field", "aria-label": "Què creus que veuràs?", placeholder: "Què creus que veuràs?" });
+        const go = button("Mostra-ho", open), skip = button("Salta", open, "btn small quiet");
+        i.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); open(); } });
+        box.replaceChildren(h("div", { class: "vz-ask" }, h("span", { class: "vz-label", text: "Què creus que veuràs?" }), i, go, skip));
+        i.focus();
+      });
+      box.append(btn);
+      return box;
+    }
+
+    const vec = (v) => `(${v.map((x) => txt(x)).join("; ")})`;
+
+    function gradText(p) {
+      const g = S.jetFn.grad(...p);
+      return g.every(Number.isFinite) ? [`∇f${point2(p)} ≈ ${vec(g)}`] : [`No hi ha gradient a ${point2(p)}.`];
+    }
+    function slopeText() {
+      const v = S.F(...S.p), g = Vis.directional(S.F, S.p, v, [Math.cos(S.dir), Math.sin(S.dir)]);
+      if (!Number.isFinite(v)) return ["f no està definida a a."];
+      if (!Number.isFinite(g.value)) return [Number.isFinite(g.plus) && Number.isFinite(g.minus) ? `Per un costat ≈ ${txt(g.plus)} i per l'altre ≈ ${txt(g.minus)}: no coincideixen.` : "El quocient no s'estabilitza numèricament."];
+      return [`Pendent en la direcció de l'angle ${txt(S.dir * 180 / Math.PI, 0)}°: ≈ ${txt(g.value)}`];
+    }
+    function limitText() {
+      const a = limitPoint(), r = Vis.limit(S.F, a, S.fa), out = [];
+      if (r.state === "camins") out.push("Camins diferents donen valors diferents: sembla que el límit no existeix (Proposició 10 del Tema 2).");
+      else if (r.state === "existeix") { out.push(`Sembla que el límit existeix i val ${txt(r.L)}.`); if (r.cont) out.push("Coincideix amb f(a): sembla que f és contínua a a."); }
+      else if (r.state === "evitable") out.push(`Sembla que el límit val ${txt(r.L)}, diferent de f(a) = ${txt(r.fa)}: f no seria contínua a a.`);
+      else if (r.state === "dubtos") out.push(r.why === "camins" ? `Els camins que s'estabilitzen s'acosten a ${txt(r.L)}, però d'altres no s'estabilitzen: no es pot dir res.` : `Els camins provats coincideixen (${txt(r.L)}), però sup |f − L| no tendeix a 0: sembla que el límit no existeix.`);
+      else if (r.state === "inestable") out.push(r.creix ? "Els valors creixen sense parar: no hi ha límit finit." : "Els valors no s'estabilitzen: numèricament no es pot dir res.");
+      else out.push("No hi ha prou punts definits a prop de a.");
+      out.push("Resultat numèric: no és una demostració.");
+      return out;
+    }
+    function diffText() {
+      const a = S.p, F = S.F, fa = F(...a), out = [];
+      if (!Number.isFinite(fa)) return ["f no està definida a a."];
+      const g = Vis.partials(F, a, fa);
+      if (!g.every(Number.isFinite)) out.push("Sembla que falta alguna derivada parcial: f no seria diferenciable a a.");
+      else {
+        const es = [1e-3, 1e-4, 1e-5].map((r) => Vis.planeError(F, a, fa, g, r));
+        const small = es.every(Number.isFinite) && es[2] < 1e-2 * (1 + Math.hypot(...g)) && es[2] < es[0];
+        const smooth = small || es[2] < 1e-6;
+        out.push(smooth ? "L'error del pla tangent sembla tendir a 0: f seria diferenciable a a." : "L'error del pla tangent no sembla tendir a 0: f no seria diferenciable a a.");
+        const other = smooth ? null : [0, 1, 2].map((k) => Math.PI * (k + 1) / 5).map((t) => { const u = [Math.cos(t), Math.sin(t)], d = Vis.directional(F, a, fa, u); return Number.isFinite(d.value) ? Math.abs(d.value - (g[0] * u[0] + g[1] * u[1])) : 0; });
+        if (other && Math.max(...other) > 1e-2) out.push("Les derivades direccionals no són lineals en u.");
+      }
+      out.push("Resultat numèric: no és una demostració.");
+      return out;
+    }
+    function critText() {
+      S.crit ??= Vis.critical(S.jetFn, ...S.win);
+      if (S.crit.many && !S.crit.points.length) return ["Sembla que hi ha infinits punts crítics. Busca'n la corba."];
+      const out = S.crit.many ? ["Sembla que, a més, hi ha infinits punts crítics."] : [];
+      if (!S.crit.points.length) return [out.length ? out[0] : "Cap punt crític a la finestra.", ...out.slice(1)];
+      const label = { mínim: "mínim local", màxim: "màxim local", sella: "punt de sella", degenerat: "degenerat: la hessiana no decideix" };
+      out.push(list(S.crit.points.map((q) => ({ p: q.p, text: `${label[q.kind]}, f ≈ ${txt(q.v)}` }))));
+      return out;
+    }
+    function hessText() {
+      const H = S.jetFn.hess(...S.p), g = S.jetFn.grad(...S.p);
+      if (!H.flat().every(Number.isFinite)) return [`No hi ha hessiana a ${point2(S.p)}.`];
+      const e = Vis.eig(H), out = [`Hf${point2(S.p)} ≈ ((${txt(H[0][0])}; ${txt(H[0][1])}), (${txt(H[1][0])}; ${txt(H[1][1])})), valors propis ≈ ${txt(e[0])} i ${txt(e[1])}`];
+      if (Math.hypot(...g) > 1e-3) out.push("En aquest punt el gradient no és 0.");
+      return out;
+    }
+    function candText() {
+      const res = S.cand ??= Vis.candidates(S.jetFn, S.cons, ...S.win), out = [];
+      if (res.constant) return [`f és constant al conjunt: val ${txt(res.constant.value)} a tots els punts.`];
+      if (!res.cands.length) out.push("Cap candidat a la finestra.");
+      else out.push(list(res.cands.map((q) => ({ p: q.p, text: `${({ interior: "punt crític interior", lagrange: "Lagrange", singular: "punt singular", cantonada: "cantonada" })[q.type]}, f ≈ ${txt(q.v)}${q.ext ? `: ${REGION_TEXT[q.ext]}${res.bounded ? "" : " (a la finestra)"}` : ""}${q.open ? ", fora del conjunt (vora oberta)" : ""}` }))));
+      out.push(!res.bounded ? "El conjunt surt de la finestra: els extrems absoluts poden no existir." : !res.closed ? "El conjunt no és tancat: el màxim o el mínim poden no assolir-se." : "Conjunt compacte: f hi assoleix màxim i mínim (Teorema 23 del Tema 2).");
+      out.push("Resultat numèric: en pot faltar algun.");
+      return out;
+    }
+    function jacText() {
+      const J = jacobian(S.p), d = det(S.p);
+      return [`JF${point2(S.p)} ≈ ((${txt(J[0][0])}; ${txt(J[0][1])}), (${txt(J[1][0])}; ${txt(J[1][1])})), det ≈ ${txt(d)}`,
+        Math.abs(d) > 1e-6 ? "det ≠ 0: inversa local a prop de a (Teorema 5 del Tema 4)." : "det = 0 (numèricament): el teorema de la funció inversa no s'aplica."];
+    }
+    function list(rows) {
+      return h("ul", { class: "vz-list" }, rows.map((q) => h("li", {}, button(point2(q.p, 3), () => { S.p = q.p.slice(); S.snapT = null; redraw(false); overlay(); strip(); readout(); changed("a"); }, "btn small quiet"), h("span", { text: q.text }))));
+    }
+
+    /* ---------- tools and API ---------- */
+
+    function download() {
+      const go = (url) => { if (!url) return; const a = h("a", { href: url, download: "grafica.png" }); document.body.append(a); a.click(); a.remove(); };
+      if (surfaceOn() && !full3d()) surface.snapshot().then(go); else go(map.snapshot());
+    }
+
+    function cite() {
+      const m = currentMode();
+      const c = (v) => pl(v, 2);
+      if (S.kind === "none") return { kind: "punt", text: `El punt $(${c(S.p[0])},${c(S.p[1])})$ ${S.cons.every((k) => k.holds(...S.p)) ? "és" : "no és"} del conjunt. ` };
+      if (m === "canvi") { const y = S.fns.map((f) => f.f(...S.p)); return { kind: "punt", text: `$F(${c(S.p[0])},${c(S.p[1])})\\approx(${c(y[0])},${c(y[1])})$. ` }; }
+      const p = m === "limit" ? limitPoint() : S.p, v = S.F ? S.F(...p) : NaN;
+      if (m === "limit") {
+        const path = ownTex();
+        const r = Vis.alongPath(S.F, p, { at: (t) => S.fam.at(t, S.m) }, 1);
+        return { kind: "cami", text: `Pel camí $${path}$, $f$ ${r.state === "ok" ? `sembla acostar-se a $${c(r.value)}$` : "no s'estabilitza"} quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
+      }
+      if (m === "derivades") { const g = Vis.directional(S.F, p, v, [Math.cos(S.dir), Math.sin(S.dir)]); return { kind: "direccio", text: `A $(${c(p[0])},${c(p[1])})$, en la direcció $(${c(Math.cos(S.dir))},${c(Math.sin(S.dir))})$, ${S.open.has("slope") && Number.isFinite(g.value) ? `el pendent que veig és $\\approx ${c(g.value)}$` : "miro el pendent"}. ` }; }
+      if (m === "nivells") return { kind: "nivell", text: Number.isFinite(v) ? `La corba de nivell que passa per $(${c(p[0])},${c(p[1])})$ és la de valor $c\\approx ${c(v)}$. ` : `$f$ no està definida a $(${c(p[0])},${c(p[1])})$. ` };
+      return { kind: "punt", text: Number.isFinite(v) ? `$f(${c(p[0])},${c(p[1])})\\approx ${c(v)}$. ` : `$f$ no està definida a $(${c(p[0])},${c(p[1])})$. ` };
+    }
+    function ownTex() {
+      const m = pl(S.m, 2), a = limitPoint(), at = (v, w) => (w === 0 ? v : `(${v}${w < 0 ? "+" : "-"}${pl(Math.abs(w), 2)})`);
+      const x = at("x", a[0]), y = at("y", a[1]);
+      if (S.fam.id === "recta") return `y${a[1] ? `-${pl(a[1], 2)}` : ""}=${m}${x}`;
+      if (S.fam.id === "parabola") return `y${a[1] ? `-${pl(a[1], 2)}` : ""}=${m}${x}^2`;
+      return `x${a[0] ? `-${pl(a[0], 2)}` : ""}=${m}${y}^2`;
+    }
+
+    function path() {
+      // The path on screen in app syntax (t, m·t^k) and for the symbolic checker (t, m*t**k).
+      const a = limitPoint(), m = pl(S.m, 2), f = S.fam;
+      const bx = (typeof f.x === "function" ? f.x(m) : f.x), by = typeof f.y === "function" ? f.y(m) : f.y;
+      const shift = (e, w) => (w === 0 ? e : `${pl(w, 2)}+${e}`);
+      const x = shift(bx, a[0]), y = shift(by, a[1]);
+      return { x, y, xSym: x.replace(/\^/g, "**"), ySym: y.replace(/\^/g, "**") };
+    }
+
+    function changed(type) { opts.onChange?.(api.state(), { type }); }
+
+    function examplesBox() {
+      if (opts.compact || opts.readOnly || !opts.examples) return null;
+      const s = h("select", { class: "field", "aria-label": "Exemples" }, h("option", { value: "", text: "Exemples" }), opts.examples.map((e, i) => h("option", { value: String(i), text: e.label })));
+      s.addEventListener("change", () => { const e = opts.examples[Number(s.value)]; s.value = ""; if (e) { adopt({ f: e.f ?? "", map: e.map ?? null, pieces: null, a: e.a ?? null, fa: e.fa ?? null, constraints: e.constraints || [] }, true); rebuild({ keepWindow: false }); } });
+      return s;
+    }
+
+    function sideRows() {
+      const m = currentMode();
+      el.consRow.hidden = !(m === "extrems" || m === "regio" || el.cons.value);
+      el.faRow.hidden = !(S.kind === "f" && (m === "limit" || m === "derivades") && !opts.readOnly && (opts.fa !== undefined || S.fa != null || needsFa()));
+      el.lhs.replaceChildren(texNode(S.kind === "map" ? "F =" : `${S.name}(${S.labels.map((l) => (l === "φ" ? "\\varphi" : l)).join(",")}) =`));
+      el.params.replaceChildren(...Object.entries(S.params).map(([n, spec]) => {
+        const i = h("input", { type: "range", min: spec.min, max: spec.max, step: spec.step });
+        i.value = spec.value;
+        const out = h("output", { text: txt(spec.value, 2) });
+        i.addEventListener("input", () => { spec.value = +i.value; out.textContent = txt(spec.value, 2); if (reparam()) schedule(() => { redraw(); changed("params"); }); });
+        return h("label", { class: "vz-slider" }, texNode(n), i, out);
+      }));
+    }
+    function reparam() {
+      // New values of the parameters: same formula, same window.
+      if (S.src.trim() && !parse(S.src, { keepPieces: !!S.pieces })) return false;
+      readConstraints(el.cons.value);
+      S.crit = S.cand = S.bd = null;
+      return true;
+    }
+    const needsFa = () => S.fn && S.a && !Number.isFinite(S.fn.f(...S.a));
+
+    function previewFormula() {
+      const list = S.fns.length && !S.error ? S.fns.map((f) => f.tex()) : null;
+      el.preview.replaceChildren(list ? texNode(S.kind === "map" ? `\\left(${list.join(",\\ ")}\\right)` : S.pieces ? list[list.length - 1] : list[0]) : "");
+    }
+
+    function rebuild({ keepWindow = false } = {}) {
+      S.open.clear();
+      compileAll();
+      if (!keepWindow) chooseWindow();
+      if (S.kind === "f" && S.a) S.p = S.mode === "limit" ? S.p : S.p;
+      S.mode = S.kind === "f" ? (S.modeSet ? S.mode : defaultMode()) : S.mode;
+      S.modeSet = true;
+      stage(); bar(); sideRows(); controls(); fillMore(); previewFormula();
+      redraw();
+      setNote();
+    }
+    function setNote() {
+      const src = opts.source && opts.fromStatement !== false && S.src && !opts.readOnly ? `Fórmula llegida de l'enunciat${opts.source?.label ? ` de l'exercici ${opts.source.label}` : ""}. Comprova-la.` : "";
+      el.note.textContent = src ? `${src} ${NOTE}` : opts.compact ? NOTE : `En proves. ${NOTE}`;
+    }
+
+    el.formula.addEventListener("input", () => {
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(() => {
+        S.src = el.formula.value;
+        S.pieces = null;
+        S.spec = {};
+        S.fa = null;
+        S.faText = "";
+        rebuild({ keepWindow: S.kind !== "none" });
+        changed("f");
+      }, 150);
+    });
+    el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; S.pieces = null; rebuild({ keepWindow: true }); changed("f"); } });
+    el.cons.addEventListener("change", () => { S.consText = el.cons.value; S.crit = S.cand = S.bd = null; if (readConstraints(S.consText)) { chooseWindow(); sideRows(); controls(); fillMore(); redraw(); changed("f"); } });
+    el.fa.addEventListener("change", () => { const v = el.fa.value.trim() ? number(el.fa.value) : null; el.fa.setAttribute("aria-invalid", String(el.fa.value.trim() !== "" && v == null)); S.fa = v; S.faText = el.fa.value; setF(); redraw(); changed("f"); });
+
+    const api = {
+      set(partial) {
+        // Typing in the host changes the formula: the window stays unless the function is a new one.
+        const sameF = partial.f === undefined || partial.f === S.src || (S.src && partial.f && S.kind === "f");
+        adopt(partial);
+        if (partial.mode && partial.mode !== "auto" && MODES.some(([id]) => id === partial.mode)) { S.mode = partial.mode; S.modeSet = true; }
+        const structural = ["f", "map", "pieces", "constraints", "params", "labels"].some((k) => partial[k] !== undefined);
+        if (structural) { rebuild({ keepWindow: sameF && partial.map === undefined && partial.labels === undefined }); }
+        else if (partial.fa !== undefined) { setF(); redraw(); sideRows(); }
+        else { controls(); fillMore(); redraw(partial.a !== undefined); }
+        if (partial.fa !== undefined) el.fa.value = S.faText;
+      },
+      state() {
+        return { f: S.kind === "map" ? null : S.src || null, map: S.kind === "map" ? S.fns.map((f) => f.expr()) : null, a: S.kind === "f" && S.mode === "limit" ? limitPoint() : S.p, fa: S.fa, special: S.a,
+          window: S.win, mode: currentMode(), m: S.m, family: S.fam.id, dir: S.dir, levels: S.levelsAsked, params: S.paramValues(), constraints: S.cons.map((c) => c.src), paths: S.paths, camera: null };
+      },
+      cite, path,
+      resize() { map.resize(); map2.resize(); surface.resize(); },
+      focusPoint() { map.focus(); },
+      snapshot: () => Promise.resolve(surfaceOn() && !full3d() ? surface.snapshot() : map.snapshot()),
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(frame);
+        clearTimeout(inputTimer);
+        clearTimeout(t3);
+        ro.disconnect();
+        themeMq.removeEventListener("change", retheme);
+        themeObs.disconnect();
+        window.removeEventListener("resize", onWindow);
+        map.destroy(); map2.destroy(); surface.destroy();
+        root.remove();
+      },
+      node: root,
+    };
+
+    /* host buttons */
+    for (const act of opts.actions || []) {
+      const b = button(act.label, () => act.run({ ...cite(), state: api.state() }));
+      el.actions.append(b);
+    }
+    const ro = new ResizeObserver(() => schedule(() => { stage(); bar(); map.resize(); surface.resize(); }));
+    ro.observe(root);
+    const onWindow = () => schedule(() => { map.resize(); map2.resize(); surface.resize(); });
+    window.addEventListener("resize", onWindow);
+    // Light and dark: same state, new colours.
+    const themeMq = matchMedia("(prefers-color-scheme: dark)");
+    const retheme = () => { if (!alive) return; base(); if (S.kind === "map") drawImage(); strip(); surface.theme(); };
+    themeMq.addEventListener("change", retheme);
+    const themeObs = new MutationObserver(retheme);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    adopt(opts, true);
+    if (S.mode !== "limit" && S.a) S.p = S.a.slice();
+    if (opts.fa != null) { el.fa.value = String(opts.fa); S.faText = String(opts.fa); }
+    S.modeSet = false;
+    if (modeGiven && modeGiven !== "canvi" && modeGiven !== "regio") { S.mode = modeGiven; S.modeSet = true; }
+    if (opts.mode === "extrems" && opts.constraints?.length) S.consText = opts.constraints.join("\n");
+    S.own = opts.paths === undefined || opts.paths === null || (opts.paths && opts.paths.length > 0 ? false : true);
+    if (opts.window) S.win = opts.window;
+    S.taylorShown = /Taylor|polinomi/i.test(opts.taylorHint || "");
+    if (!S.a) {
+      // No special point: the first point is off centre, so nothing degenerate sits on it.
+      const R = S.win[0][1] - S.win[0][0];
+      S.p = [S.win[0][0] + R * 0.65, S.win[1][0] + R * 0.6];
+    }
+    rebuild();
+    if (!S.a && S.kind === "f") { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.65, Y[0] + (Y[1] - Y[0]) * 0.6]; }
+    if (S.kind === "map" && !opts.a) { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.62, Y[0] + (Y[1] - Y[0]) * 0.58]; S.size = 0.3 * Math.min(X[1] - X[0], Y[1] - Y[0]); }
+    if (S.kind === "map") S.size = Math.min(S.size, 0.35 * Math.min(S.win[0][1] - S.win[0][0], S.win[1][1] - S.win[1][0]));
+    controls();
+    redraw();
+    return api;
   }
-  return m.map((r, i) => r[n] / r[i]);
-}
 
-function dedupe(points, eps = 1e-4, key = (p) => p) {
-  const out = [];
-  for (const p of points) if (!out.some((q) => norm(key(p).map((v, i) => v - key(q)[i])) < eps)) out.push(p);
-  return out;
-}
+  /* ---------- exercise, link and page ---------- */
 
-function eig2(H) {
-  // Eigenvalues of a symmetric 2×2 matrix.
-  const [[a, b], [, d]] = H;
-  const m = (a + d) / 2, r = Math.hypot((a - d) / 2, b);
-  return [m - r, m + r];
-}
+  function visualForExercise(ex) { return Vis.latex.forExercise(ex); }
 
-/* ---------- theme: colors come from the app's CSS tokens, so light and dark both work ---------- */
+  const OLD = { explorador: 1, punt: 1, canvis: 1, grafic: 1 };
 
-function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-function dark() { return matchMedia("(prefers-color-scheme: dark)").matches; }
+  function visualLink(...args) {
+    // visualLink({ f, a, fa, g, map, mode }) or, as the old links did, visualLink("explorador", {...}).
+    const [id, params] = typeof args[0] === "string" ? args : ["", args[0] || {}];
+    const p = { ...params };
+    const flat = {};
+    for (const [k, v] of Object.entries(p)) if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) flat[k] = Array.isArray(v) ? v.join(k === "g" || k === "constraints" ? ";" : ",") : String(v);
+    if (flat.constraints) { flat.g = flat.constraints; delete flat.constraints; }
+    const q = new URLSearchParams(flat).toString();
+    return `#/visual${id && OLD[id] ? `/${id}` : ""}${q ? `?${q}` : ""}`;
+  }
 
-function pal() {
-  return {
-    ink: css("--ink"), muted: css("--muted"), line: css("--line"), panel: css("--panel"),
-    accent: css("--accent"), ok: css("--ok"), warn: css("--warn"), bad: css("--bad"), reveal: css("--reveal"),
-  };
-}
+  function optionsFrom(part) {
+    // "" | "?f=…" | "explorador?f=…&g=…" | "punt?f=…&a=…" | "canvis?F1=…&F2=…"
+    const [id, query = ""] = (part || "").replace(/^\//, "").split("?");
+    const q = new URLSearchParams(query), o = {};
+    const numbers = (s) => { const v = (s || "").split(",").map(Number); return v.length === 2 && v.every(Number.isFinite) ? v : null; };
+    if (q.get("F1") && q.get("F2")) o.map = [q.get("F1"), q.get("F2")];
+    else if (q.get("f")) o.f = q.get("f");
+    if (numbers(q.get("a"))) o.a = numbers(q.get("a"));
+    if (q.get("fa") != null) o.fa = Number.isFinite(Number(q.get("fa"))) ? Number(q.get("fa")) : q.get("fa");
+    if (q.get("g")) o.constraints = q.get("g").split(";").map((s) => s.trim()).filter(Boolean);
+    if (q.get("vars")) o.labels = q.get("vars").split(",");
+    if (q.get("ex")) o.source = { label: q.get("ex") };
+    const mode = q.get("mode");
+    if (mode && MODES.some(([m]) => m === mode)) o.mode = mode;
+    else if (id === "punt") o.mode = o.a ? "limit" : "limit";
+    else if (o.constraints?.length) o.mode = "extrems";
+    return o;
+  }
 
-// Magnitude = one hue, light to dark (sequential). Signed quantities = two hues + neutral middle.
-function seqScale() {
-  return dark()
-    ? [[0, "#16212c"], [0.5, "#3f6f9c"], [1, "#cfe4f7"]]
-    : [[0, "#e4edf6"], [0.5, "#4f7fae"], [1, "#16304a"]];
-}
-function divScale() {
-  return dark()
-    ? [[0, "#f08a82"], [0.5, "#3a3a40"], [1, "#7fb0e0"]]
-    : [[0, "#b3261e"], [0.5, "#ecebe6"], [1, "#2f5d8a"]];
-}
+  const EXAMPLES = [
+    { label: "x³ + y³ − 3xy", f: "x^3 + y^3 - 3xy" },
+    { label: "x² − y²", f: "x^2 - y^2" },
+    { label: "sin x + sin y + cos(x+y)", f: "sin(x) + sin(y) + cos(x+y)" },
+    { label: "xy / (x² + y²)", f: "x*y/(x^2 + y^2)", a: [0, 0] },
+    { label: "x − x² − y² al disc x² + y² ≤ 1", f: "x - x^2 - y^2", constraints: ["x^2 + y^2 <= 1"] },
+    { label: "x sobre l'el·lipse x² + 2y² = 3", f: "x", constraints: ["x^2 + 2*y^2 = 3"] },
+    { label: "(x²y, xy²)", map: ["x^2*y", "x*y^2"] },
+    { label: "polars (r cos φ, r sin φ)", map: ["x*cos(y)", "x*sin(y)"] },
+  ];
 
-function axis2d(extra = {}) {
-  const c = pal();
-  return { gridcolor: c.line, zerolinecolor: c.muted, linecolor: c.line, tickfont: { size: 11 }, ...extra };
-}
-function axis3d(title, extra = {}) {
-  const c = pal();
-  return { title: { text: title }, gridcolor: c.line, zerolinecolor: c.muted, showbackground: false, ...extra };
-}
+  let page = null;
 
-function layout2d(extra = {}) {
-  const c = pal();
-  return {
-    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-    font: { color: c.ink, family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12 },
-    margin: { l: 46, r: 12, t: 8, b: 40 },
-    xaxis: axis2d(), yaxis: axis2d(),
-    showlegend: true, legend: { orientation: "h", y: -0.12, font: { size: 11 } },
-    hovermode: "closest", hoverlabel: { bgcolor: c.panel, bordercolor: c.line, font: { color: c.ink } },
-    uirevision: "keep",
-    ...extra,
-  };
-}
-function layout3d(extra = {}, scene = {}) {
-  return layout2d({
-    margin: { l: 0, r: 0, t: 0, b: 0 },
-    scene: {
-      xaxis: axis3d("x"), yaxis: axis3d("y"), zaxis: axis3d("z"),
-      aspectmode: "manual", aspectratio: { x: 1, y: 1, z: 0.75 }, camera: { eye: { x: 1.5, y: -1.5, z: 1.05 } }, ...scene,
-    },
-    ...extra,
+  function viewVisual(part) {
+    if (typeof show === "function") show("visual");
+    const root = document.querySelector("#view-visual");
+    page?.destroy();
+    page = null;
+    if (typeof crumbs === "function") crumbs([["Inici", "#/"], ["Visualitzador", null]]);
+    const o = optionsFrom(part);
+    if (!o.f && !o.map && !o.constraints) o.f = "x^3 + y^3 - 3xy";
+    const host = h("div", { class: "vz-host" });
+    root.replaceChildren(h("h1", { class: "sr", text: "Visualitzador" }), host);
+    let timer = 0;
+    // The state goes to the URL without a new history entry or a route change: a reload and a link keep it.
+    const onChange = (s, { type } = {}) => {
+      if (type === "drag") return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!root.contains(host) || !location.hash.startsWith("#/visual")) return;
+        const params = { mode: s.mode === "canvi" || s.mode === "regio" ? null : s.mode };
+        if (s.map) { [params.F1, params.F2] = s.map; } else if (s.f) params.f = s.f;
+        if (s.constraints.length) params.constraints = s.constraints;
+        const a = s.special || (s.mode === "limit" ? s.a : null);
+        if (a) params.a = a.map((v) => Vis.plain(v, 4));
+        if (s.fa != null) params.fa = s.fa;
+        history.replaceState(history.state, "", visualLink(params));
+      }, 400);
+    };
+    page = mountVisual(host, { ...o, compact: false, reveal: "free", examples: EXAMPLES, onChange });
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (page && !location.hash.startsWith("#/visual")) { page.destroy(); page = null; }
   });
-}
 
-const PLOT_CFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["toImage", "sendDataToCloud", "select2d", "lasso2d", "autoScale2d"] };
-function draw(div, traces, lay) { return Plotly.react(div, traces, lay, PLOT_CFG); }
-
-function surface(g, extra = {}) {
-  return {
-    type: "surface", x: g.xs, y: g.ys, z: g.z, colorscale: seqScale(), showscale: false, opacity: 0.95,
-    contours: { z: { show: true, usecolormap: true, project: { z: false }, width: 1 } },
-    hovertemplate: "x=%{x:.3f}<br>y=%{y:.3f}<br>f=%{z:.4f}<extra></extra>",
-    lighting: { ambient: 0.75, diffuse: 0.6, specular: 0.15, roughness: 0.9 },
-    name: "f", ...extra,
-  };
-}
-function flatSurface(xs, ys, fz, color, extra = {}) {
-  // A one-color surface (tangent planes, Taylor polynomials).
-  return {
-    type: "surface", x: xs, y: ys, z: ys.map((y) => xs.map((x) => fz(x, y))),
-    colorscale: [[0, color], [1, color]], showscale: false, opacity: 0.55, hoverinfo: "skip", ...extra,
-  };
-}
-function contour2d(g, extra = {}) {
-  return {
-    type: "contour", x: g.xs, y: g.ys, z: g.z, colorscale: seqScale(), showscale: false, ncontours: 20,
-    contours: { coloring: "heatmap", showlabels: true, labelfont: { size: 10, color: pal().ink } },
-    line: { width: 0.6, color: pal().panel }, opacity: 0.85, name: "f", showlegend: false,
-    hovertemplate: "x=%{x:.3f}<br>y=%{y:.3f}<br>f=%{z:.4f}<extra></extra>",
-    ...extra,
-  };
-}
-function arrow2d(p, v, color, text = "") {
-  return {
-    x: p[0] + v[0], y: p[1] + v[1], ax: p[0], ay: p[1], xref: "x", yref: "y", axref: "x", ayref: "y",
-    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2.6, arrowcolor: color, text,
-    font: { color, size: 13 }, standoff: 0, startstandoff: 0,
-  };
-}
-function marker(p, color, name, extra = {}) {
-  const is3 = p.length === 3;
-  return {
-    type: is3 ? "scatter3d" : "scatter", mode: "markers", x: [p[0]], y: [p[1]], ...(is3 ? { z: [p[2]] } : {}),
-    marker: { color, size: is3 ? 6 : 12, line: { color: pal().panel, width: 2 } }, name, ...extra,
-  };
-}
-
-/* ---------- controls ---------- */
-
-function field(label, input, extra = null) {
-  return el("label", { class: "vt-field" }, math(el("span", { class: "vt-label", text: label })), input, extra);
-}
-
-function formulaInput({ label, value = "", vars = ["x", "y"], placeholder = "" }, onChange) {
-  // Text input for a formula: KaTeX preview, parse errors in place, onChange(fn) when it parses.
-  const input = el("input", { type: "text", value, spellcheck: "false", autocomplete: "off", placeholder });
-  const prev = el("div", { class: "vt-preview" });
-  const err = el("div", { class: "vt-error" });
-  const node = el("label", { class: "vt-field vt-formula" }, math(el("span", { class: "vt-label", text: label })), input, prev, err);
-  let fn = null;
-  const parse = (fire) => {
-    try {
-      fn = new Fn(input.value, vars);
-      prev.replaceChildren(tex(fn.node.toTex({ parenthesis: "auto", implicit: "hide" })));
-      err.textContent = "";
-      input.classList.remove("bad");
-      if (fire) onChange(fn);
-    } catch (e) {
-      fn = null;
-      err.textContent = e.message.replace(/^Error: /, "");
-      input.classList.add("bad");
-    }
-  };
-  let t = null;
-  input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => parse(true), 500); });
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { clearTimeout(t); parse(true); } });
-  parse(false);
-  return { node, input, get fn() { return fn; }, set(v) { input.value = v; parse(false); } };
-}
-
-function rangeInput(label, [a, b], onChange) {
-  // "−2, 2" style interval.
-  const input = el("input", { type: "text", value: `${a}, ${b}`, spellcheck: "false", class: "vt-range" });
-  const read = () => {
-    const v = input.value.split(/[,;]\s*|\s+/).filter(Boolean).map((s) => { try { return M.evaluate(s); } catch { return NaN; } });
-    const ok = v.length === 2 && v.every(Number.isFinite) && v[0] < v[1];
-    input.classList.toggle("bad", !ok);
-    return ok ? v : null;
-  };
-  input.addEventListener("change", () => { const v = read(); if (v) onChange(v); });
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { const v = read(); if (v) onChange(v); } });
-  return { node: field(label, input), set([x, y]) { input.value = `${+x.toFixed(4)}, ${+y.toFixed(4)}`; input.classList.remove("bad"); } };
-}
-
-function numberInput(label, value, onChange, { placeholder = "" } = {}) {
-  const input = el("input", { type: "text", value: value ?? "", spellcheck: "false", class: "vt-num", placeholder });
-  const read = () => {
-    if (!input.value.trim()) return null;
-    try { const v = M.evaluate(input.value); return Number.isFinite(v) ? v : NaN; } catch { return NaN; }
-  };
-  const fire = () => { const v = read(); input.classList.toggle("bad", Number.isNaN(v)); if (!Number.isNaN(v)) onChange(v); };
-  input.addEventListener("change", fire);
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") fire(); });
-  return { node: field(label, input), set(v) { input.value = v ?? ""; input.classList.remove("bad"); } };
-}
-
-function slider({ label, min, max, step = 0.01, value, format = (v) => fmt(v, 2) }, onInput) {
-  const out = el("output", { class: "vt-out" });
-  const input = el("input", { type: "range", min, max, step, value });
-  const sync = () => { out.textContent = format(+input.value); };
-  input.addEventListener("input", () => { sync(); onInput(+input.value); });
-  sync();
-  const node = el("label", { class: "vt-field vt-slider" }, el("span", { class: "vt-label" }, math(el("span", { text: label })), out), input);
-  return { node, input, set(v) { input.value = v; sync(); } };
-}
-
-function examples(presets, onPick) {
-  // A compact <select> of worked examples (plain-text labels).
-  const sel = el("select", { class: "vt-select" }, el("option", { value: "", text: "Exemples…" }),
-    ...presets.map((p, i) => el("option", { value: String(i), text: p.label })));
-  sel.addEventListener("change", () => { if (sel.value !== "") onPick(presets[+sel.value]); sel.value = ""; });
-  return field("Exemple", sel);
-}
-
-function toggle(label, checked, onChange) {
-  const input = el("input", { type: "checkbox" });
-  input.checked = checked;
-  input.addEventListener("change", () => onChange(input.checked));
-  return { node: el("label", { class: "vt-check" }, input, math(el("span", { text: label }))), input };
-}
-
-function segmented(options, value, onChange) {
-  // Buttons for a small choice (e.g. rectes / paràboles).
-  const wrap = el("div", { class: "vt-seg", role: "group" });
-  const set = (v) => wrap.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-  for (const [v, label] of options) {
-    const b = el("button", { type: "button", "data-v": v, text: label });
-    b.addEventListener("click", () => { set(v); onChange(v); });
-    wrap.append(b);
-  }
-  math(wrap); set(value);
-  return { node: wrap, set };
-}
-
-function card(title, ...body) {
-  return el("section", { class: "vt-card" }, math(el("h3", { text: title })), ...body);
-}
-
-function box() {
-  // Live content with math and citation links; set() re-renders it.
-  const node = el("div", { class: "vt-box" });
-  return { node, set(...children) { node.replaceChildren(...children.filter(Boolean)); math(node); linkCitations(node, null); } };
-}
-
-function row(label, value) { return el("div", { class: "vt-kv" }, el("span", { class: "vt-k", text: label }), math(el("span", { class: "vt-v", text: value }))); }
-function note(text, cls = "") { return math(el("p", { class: `vt-note ${cls}`, text })); }
-function verdict(text, kind = "") { return math(el("div", { class: `vt-verdict ${kind}`, text })); }
-
-function reveal(label, build) {
-  // Results that would give an exercise away stay behind a click.
-  const wrap = el("div", { class: "vt-reveal" });
-  let open = false;
-  const btn = el("button", { type: "button", class: "btn ghost vt-reveal-btn", text: label });
-  const body = el("div");
-  btn.addEventListener("click", () => { open = true; refresh(); });
-  const refresh = () => {
-    if (!open) { wrap.replaceChildren(btn); return; }
-    body.replaceChildren(...[].concat(build()).filter(Boolean));
-    math(body); linkCitations(body, null);
-    wrap.replaceChildren(body);
-  };
-  refresh();
-  return { node: wrap, refresh, get open() { return open; }, close() { open = false; refresh(); } };
-}
-
-function plotBox(title, cls = "") {
-  const div = el("div", { class: "vt-plot" });
-  return { node: el("figure", { class: `vt-figure ${cls}` }, title ? math(el("figcaption", { text: title })) : null, div), div };
-}
-
-/* ---------- views ---------- */
-
-function purgePlots(root) {
-  // Each 3D plot holds a WebGL context and browsers allow only a few: free them on every view change.
-  if (!window.Plotly) return;
-  root.querySelectorAll(".js-plotly-plot").forEach((d) => Plotly.purge(d));
-}
-
-function visualParams(part) {
-  // "explorador?f=...&a=0,0" -> ["explorador", URLSearchParams]
-  const [id, q = ""] = (part || "").split("?");
-  return [id, new URLSearchParams(q)];
-}
-
-function visualLink(id, params) {
-  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null && v !== "").map(([k, v]) => [k, Array.isArray(v) ? v.join(k === "g" ? ";" : ",") : String(v)]));
-  return `#/visual/${id}${q.toString() ? `?${q}` : ""}`;
-}
-
-async function viewVisual(part) {
-  show("visual");
-  const root = $("#view-visual");
-  purgePlots(root);
-  const [id, params] = visualParams(part);
-  const def = EINES.find((t) => t.id === id);
-  if (!def) return viewVisualInici();
-  crumbs([["Inici", "#/"], ["Visualitzador", "#/visual"], [def.titol, null]]);
-  root.replaceChildren(el("p", { class: "muted center", text: "Carregant les eines de visualització…" }));
-  await loadVisLibs();
-  await ensureTeoriaIndex();
-
-  const teoria = el("button", { type: "button", class: "btn ghost vt-teoria", text: "Teoria" });
-  teoria.addEventListener("click", async () => {
-    const items = await Promise.all(def.refs.map((r) => api(`/api/teoria/${r}`).catch(() => null)));
-    theoryPopup(def.titol, items.filter(Boolean));
-  });
-  const ex = params.get("ex");
-  const tabs = el("nav", { class: "vt-tabs" }, ...EINES.map((t) =>
-    el("a", { href: `#/visual/${t.id}`, class: t.id === id ? "on" : "", text: t.titol })));
-  const head = el("header", { class: "vt-head" },
-    el("div", {},
-      el("div", { class: "eyebrow" }, "Visualitzador", betaBadge()),
-      tabs,
-      math(el("p", { class: "vt-sub", text: def.resum })),
-      ex ? el("p", { class: "vt-from" }, el("span", { text: "Funcions llegides de l'enunciat de l'exercici " }), el("strong", { text: ex }),
-        el("span", { text: ". Comprova que són correctes." })) : null),
-    teoria);
-  const body = el("div", { class: "vt-body" });
-  root.replaceChildren(head, body);
-  try {
-    def.mount(body, params);
-  } catch (err) {
-    body.replaceChildren(verdict(`No s'ha pogut dibuixar la funció: ${err.message}`, "bad"));
-    console.error(err);
-  }
-}
-
-function viewVisualInici() {
-  crumbs([["Inici", "#/"], ["Visualitzador", null]]);
-  const root = $("#view-visual");
-  root.replaceChildren(
-    el("section", { class: "hero left" },
-      el("div", { class: "eyebrow" }, "Visualitzador", betaBadge()),
-      el("h2", { text: "Mira la funció abans de calcular" }),
-      math(el("p", { class: "muted", text: "Tres eines per als exercicis. Escriu la funció o obre-la des d'un exercici amb el botó «Visualitza» de l'enunciat: les fórmules es llegeixen soles." })),
-      betaNote()),
-    el("div", { class: "vt-home" }, ...EINES.map((t) =>
-      el("a", { class: "mode vt-home-card", href: `#/visual/${t.id}` },
-        el("span", { class: "mode-icon", text: t.icon }),
-        el("h3", { text: t.titol }),
-        math(el("p", { text: t.resum })),
-        el("ul", { class: "vt-uses" }, ...t.usos.map((u) => math(el("li", { text: u })))),
-        el("span", { class: "mode-cta", text: "Obre →" })))));
-  math(root);
-}
-
-function visualitzaExercici(ex) {
-  // "Visualitza" button for an exercise statement, or null if no function can be read from it.
-  if (typeof extractVisual !== "function") return null;
-  const r = extractVisual(`${ex.preambul || ""}\n${ex.enunciat || ""}`);
-  let href = null;
-  if (r.map) href = visualLink("canvis", { F1: r.map[0], F2: r.map[1], ex: ex.id });
-  else if (r.f && r.a && !r.constraints.length) href = visualLink("punt", { f: r.f, a: r.a, fa: r.fa, ex: ex.id });
-  else if (r.f) href = visualLink("explorador", { f: r.f, g: r.constraints, ex: ex.id });
-  if (!href) return null;
-  return el("a", { class: "hint-btn vt-open", href, target: "_blank", rel: "noopener",
-    title: "Obre la funció de l'enunciat al visualitzador (pestanya nova)" }, "Visualitza", betaBadge());
-}
-
-// Re-draw with the new palette when the system switches between light and dark.
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if (location.hash.startsWith("#/visual/") && window.Plotly) viewVisual(location.hash.replace(/^#\/visual\//, ""));
-});
+  Object.assign(window, { mountVisual, visualForExercise, viewVisual, visualLink });
+})();

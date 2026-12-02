@@ -1,0 +1,77 @@
+/* The Visualitzador (visual.js): the plot on the desk, the map and the strip on the sheet. Tokens of style.css. */
+
+.vz [hidden] { display: none !important; }
+.vz { display: grid; gap: var(--s3); min-height: 100%; min-width: 0; color: var(--ink); font: 400 var(--fs-16)/var(--lh-ui) var(--font-ui); }
+.vz.compact { grid-template-rows: auto minmax(0, 1fr); padding-bottom: var(--s3); }
+.vz.full { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: var(--s5); height: 100%; }
+.vz-side { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.vz-main { display: grid; grid-template-rows: auto minmax(260px, 1fr) auto auto auto; gap: var(--s2); min-width: 0; min-height: 0; }
+.vz.compact .vz-main { grid-template-rows: auto minmax(260px, 1fr) auto auto auto auto auto; }
+
+.vz-ff { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 48px; background: var(--sheet); border: var(--bw) solid var(--rule-strong); border-radius: var(--r-control); }
+.vz-ff:focus-within { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.vz-ff.bad { border-color: var(--red); }
+.vz-lhs { padding: 0 var(--s2) 0 var(--s3); color: var(--ink-2); white-space: nowrap; }
+.vz-input { min-width: 0; height: 46px; border: 0; outline: 0; background: none; color: var(--ink); font: 400 var(--fs-16) var(--font-ui); padding: 0 var(--s3) 0 0; }
+.vz-preview { min-height: 1.6em; overflow-x: auto; overflow-y: hidden; color: var(--ink); }
+.vz-preview:empty { display: none; }
+.vz-error { color: var(--red); font-size: var(--fs-14); }
+.vz-error:empty { display: none; }
+.vz-label { color: var(--ink-2); font-size: var(--fs-14); font-weight: 500; }
+.vz-params, .vz-ctl { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: center; }
+.vz-params:empty { display: none; }
+.vz-slider { display: grid; grid-template-columns: auto minmax(90px, 140px) 3.2em; gap: var(--s2); align-items: center; font-variant-numeric: tabular-nums; }
+.vz-slider input { width: 100%; accent-color: var(--blue); }
+.vz-slider output { color: var(--ink-2); font-size: var(--fs-14); }
+.vz-field, .vz-fa-row, .vz-cons-row { display: grid; gap: var(--s1); }
+.vz-field { grid-template-columns: auto 8em; align-items: center; gap: var(--s2); }
+.vz-num, .vz-fa { width: 100%; }
+.vz-cons { min-height: 64px; padding: var(--s2) var(--s3); font: 400 var(--fs-16)/1.4 var(--font-ui); resize: vertical; }
+.vz-check { display: inline-flex; gap: var(--s2); align-items: center; min-height: var(--hit); cursor: pointer; font-size: var(--fs-14); }
+.vz-check input { accent-color: var(--blue); width: 16px; height: 16px; }
+.vz-ctl select { min-height: var(--hit); }
+
+.vz-bar { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; justify-content: space-between; }
+.vz-views { margin-left: auto; }
+.vz-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-height: 260px; }
+.vz-stage.both { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vz-map, .vz-3d { position: relative; min-height: 260px; min-width: 0; background: var(--sheet); }
+.vz-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vz-ov { touch-action: none; cursor: crosshair; }
+.vz-ov:focus-visible { outline: var(--focus); outline-offset: -2px; }
+.vz-3d-plot, .vz-3d-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vz-3d-ring { pointer-events: none; }
+.vz.stale .vz-stage { opacity: .4; }
+
+.vz-strip { height: 120px; background: var(--sheet); }
+.vz.compact .vz-strip { height: 104px; }
+.vz-strip canvas { display: block; width: 100%; height: 100%; }
+.vz-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); min-height: 44px; }
+.vz-read { font-variant-numeric: tabular-nums; }
+.vz-actions { display: flex; gap: var(--s2); margin-left: auto; }
+.vz-busy { color: var(--ink-2); font-size: var(--fs-14); }
+.vz-busy:empty { display: none; }
+.vz-more > summary { cursor: pointer; color: var(--blue); font-weight: 500; min-height: var(--hit); display: flex; align-items: center; }
+.vz-more-body { display: grid; gap: var(--s3); padding: var(--s2) 0; }
+.vz-reveal .vz-result { display: grid; gap: var(--s1); }
+.vz-ask { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.vz-ask .field { flex: 1; min-width: 12em; }
+.vz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.vz-list li { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: baseline; }
+.vz-list .btn { font-variant-numeric: tabular-nums; }
+.vz-tools { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.vz-note { margin: 0; color: var(--ink-2); font-size: var(--fs-13); }
+
+/* The page #/visual: the whole height under the topbar. */
+#view-visual { padding: var(--s4) var(--gutter); min-height: calc(100dvh - var(--topbar)); background: var(--ground); }
+#view-visual .vz-host { height: calc(100dvh - var(--topbar) - 2 * var(--s4)); min-height: 560px; }
+@media (max-width: 900px) {
+  .vz.full { grid-template-columns: minmax(0, 1fr); height: auto; }
+  #view-visual .vz-host { height: auto; }
+  .vz-stage.both:not(.image) { grid-template-columns: minmax(0, 1fr); }
+  .vz-map, .vz-3d { min-height: min(70vw, 420px); }
+}
+@media (max-width: 640px) {
+  .vz-stage.image { grid-template-columns: minmax(0, 1fr); }
+  .vz-slider { grid-template-columns: auto minmax(80px, 1fr) 3em; }
+}

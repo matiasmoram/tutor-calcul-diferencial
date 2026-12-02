@@ -8,7 +8,8 @@ from pathlib import Path
 import yaml
 
 from core.course.domain.entities.course import Course
-from core.course.domain.entities.exercise import CommonMistake, Exercise, ExpectedResult, Step
+from core.course.domain.entities.exercise import CommonMistake, Exercise, ExpectedResult, Slip, Step
+from core.course.domain.entities.misconception import Misconception
 from core.course.domain.entities.problem_sheet import Problem, ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.entities.topic import Topic, TopicSection
@@ -19,14 +20,34 @@ type Raw = Mapping[str, object]
 
 
 class YamlCourseSource(CourseSource):
-    def __init__(self, exercises_dir: Path, theory_dir: Path) -> None:
+    def __init__(self, exercises_dir: Path, theory_dir: Path, misconceptions: Path | None = None) -> None:
+        """`misconceptions`: the catalogue; by default `concepcions.yaml` next to the two directories, if there is
+        one."""
         self._exercises_dir = exercises_dir
         self._theory_dir = theory_dir
+        self._misconceptions = misconceptions or exercises_dir.parent / "concepcions.yaml"
 
     def load(self) -> Course:
         topics, theory = self._load_theory()
         sheets, exercises = self._load_sheets()
-        return Course(topics=topics, theory=theory, sheets=sheets, exercises=exercises)
+        return Course(
+            topics=topics,
+            theory=theory,
+            sheets=sheets,
+            exercises=exercises,
+            misconceptions=self._load_misconceptions(),
+        )
+
+    def _load_misconceptions(self) -> dict[str, Misconception]:
+        if not self._misconceptions.exists():
+            return {}
+        out: dict[str, Misconception] = {}
+        for raw in _list(_read(self._misconceptions), "concepcions"):
+            m = Misconception.model_validate(_rename(raw, {"nom": "name", "descripcio": "description"}))
+            if m.id in out:
+                raise InvalidCourseContentException(f"duplicate misconception id {m.id}")
+            out[m.id] = m
+        return out
 
     def _load_theory(self) -> tuple[list[Topic], dict[str, TheoryItem]]:
         topics: list[Topic] = []
@@ -124,9 +145,13 @@ EXERCISE_KEYS: Mapping[str, str] = {
 }  # fmt: skip
 STEP_KEYS: Mapping[str, str] = {
     "titol": "title", "objectiu": "objective", "detall": "detail", "fuites": "leak_patterns", "teoria": "theory",
+    "comprovacions": "checks",
 }  # fmt: skip
-MISTAKE_KEYS: Mapping[str, str] = {"descripcio": "description", "pregunta": "question"}
-RESULT_KEYS: Mapping[str, str] = {"valor": "value", "fuites": "leak_patterns"}
+MISTAKE_KEYS: Mapping[str, str] = {
+    "descripcio": "description", "pregunta": "question", "edicio": "slip", "concepcio": "misconception",
+}  # fmt: skip
+SLIP_KEYS: Mapping[str, str] = {"pas": "step_id", "nou": "new", "tipus": "kind", "correccio": "correction"}
+RESULT_KEYS: Mapping[str, str] = {"valor": "value", "fuites": "leak_patterns", "comprovacions": "checks"}
 
 
 def _theory_item(raw: Raw, topic: int) -> TheoryItem:
@@ -156,8 +181,13 @@ def _exercise(sheet: ProblemSheet, problem: Problem, raw: Raw) -> Exercise:
     }
     fields = _rename(raw, EXERCISE_KEYS)
     fields["steps"] = [Step.model_validate(_rename(s, STEP_KEYS)) for s in _list(raw, "passos")]
-    fields["common_mistakes"] = [
-        CommonMistake.model_validate(_rename(m, MISTAKE_KEYS)) for m in _list(raw, "errors_comuns")
-    ]
+    fields["common_mistakes"] = [_mistake(m) for m in _list(raw, "errors_comuns")]
     fields["result"] = ExpectedResult.model_validate(_rename(_map(raw, "resultat"), RESULT_KEYS))
     return Exercise.model_validate(defaults | fields)
+
+
+def _mistake(raw: Raw) -> CommonMistake:
+    fields = _rename(_present(raw), MISTAKE_KEYS)
+    if "slip" in fields:
+        fields["slip"] = Slip.model_validate(_rename(_map(raw, "edicio"), SLIP_KEYS))
+    return CommonMistake.model_validate(fields)

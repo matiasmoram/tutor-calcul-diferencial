@@ -90,6 +90,12 @@ class TurnTrace(BaseModel):
     )
     state: SessionState = Field(validation_alias=catalan_alias("estat", "state"), serialization_alias="estat")
     calls: list[ModelCall] = Field(validation_alias=catalan_alias("crides", "calls"), serialization_alias="crides")
+    # The catalogue's misconceptions behind the mistakes detected in this turn: what a professor counts across exercises.
+    misconceptions: list[str] = Field(
+        default_factory=list,
+        validation_alias=catalan_alias("concepcions", "misconceptions"),
+        serialization_alias="concepcions",
+    )
     latency_ms: int = Field(
         validation_alias=catalan_alias("latencia_ms", "latency_ms"), serialization_alias="latencia_ms"
     )

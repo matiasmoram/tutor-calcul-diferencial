@@ -9,8 +9,10 @@ Invariants (each has a test):
   every step-targeted action uses the same escalation rule.
 - No oracle: a guess without reasoning in the same message is neither confirmed nor denied, whatever was worked
   out earlier (until every step is resolved).
-- Evidence: a step only becomes completed in a message that shows work, and only up to the current target; the
-  conclusion is never stated in the turn in which the last steps were first completed.
+- Evidence: a step only becomes completed in a message that shows work, and only up to the current target, or past
+  it while the words quoted for each step are really the student's; the conclusion is never stated in the turn in
+  which the last steps were first completed.
+- A result the code recognises in the student's message is never called wrong.
 - Closing needs a work intent and reasoning in the message (or every step resolved); then it is terminal: after
   `tancar` the session stays closed.
 - The result gate only lifts once the student's own text contains the result (regex or CAS), never on the
@@ -33,6 +35,7 @@ from core.course.domain.entities.exercise import Exercise
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.values.theory_ref import TheoryRef
 from core.shared.domain.ids import TheoryItemId
+from core.shared.domain.quotes import quote_present, squash
 from core.shared.math.latex_cas import explain
 from core.tutoring.domain.values.diagnosis import OTHER_MISTAKE, Diagnosis, Disorientation, Intent, StepState
 from core.tutoring.domain.values.plan import TEACHER_MOVES, Action, Plan
@@ -44,6 +47,7 @@ STUCK_TURNS_AT_TOP_TO_SHOW = 2  # stuck turns at level 3 after which the step is
 REPEATS_WHILE_WORKING = 2  # an on-track student mid-step gets this many turns at a level before it rises
 STUCK_INTENTS: tuple[Intent, ...] = ("demana_pista", "demana_solucio", "frustracio")
 WORK_INTENTS: tuple[Intent, ...] = ("mostra_treball", "proposa_resultat")  # intents that count as an attempt
+MIN_STEP_QUOTE = 8  # characters (squashed) of the student's words that can be the evidence of a step
 
 # Actions that deliver content of the target step: they move the hint ladder and count for escalation.
 HINT_ACTIONS: frozenset[Action] = frozenset(
@@ -78,12 +82,43 @@ class _TurnFacts(NamedTuple):
     proposes: bool
 
 
-def _merge_completed(ex: Exercise, previous: Sequence[str], diagnosis: Diagnosis, upto: str | None) -> list[str]:
+def _evidenced_limit(
+    ex: Exercise, previous: Sequence[str], diagnosis: Diagnosis, upto: int, student_texts: Sequence[str]
+) -> int:
+    """The last of the steps after `upto` that the student did too: a run of steps marked completed, each with words
+    of its own that the student really wrote. It ends at the first step without them."""
+    now, quotes = diagnosis.step_state_map(), diagnosis.step_quotes()
+    target = ex.step_ids[upto]
+    if now.get(target) != "completat":
+        return upto
+    used = [squash(quotes.get(target, ""))]
+    limit = upto
+    for i in range(upto + 1, len(ex.step_ids)):
+        step = ex.step_ids[i]
+        if step in previous:
+            limit = i
+            continue
+        quote = quotes.get(step, "")
+        own = squash(quote)
+        written = any(quote_present(quote, t, MIN_STEP_QUOTE) for t in student_texts)
+        if now.get(step) != "completat" or not written or any(own in u or (u and u in own) for u in used):
+            break
+        used.append(own)
+        limit = i
+    return limit
+
+
+def _merge_completed(
+    ex: Exercise, previous: Sequence[str], diagnosis: Diagnosis, upto: str | None, student_texts: Sequence[str]
+) -> list[str]:
     """Steps completed after this message. A step the diagnosis marks completed is only accepted when the message
-    shows work, and only up to `upto` (the target before this message): the diagnosis' word is not evidence."""
+    shows work, up to `upto` (the target before this message) and past it while there is evidence: the diagnosis'
+    word alone is not."""
     now = diagnosis.step_state_map()
     works = diagnosis.intent in WORK_INTENTS
-    limit = ex.step_ids.index(upto) if upto is not None else len(ex.step_ids)
+    limit = len(ex.step_ids)
+    if upto is not None:
+        limit = _evidenced_limit(ex, previous, diagnosis, ex.step_ids.index(upto), student_texts)
     return [
         s
         for i, s in enumerate(ex.step_ids)
@@ -183,20 +218,20 @@ def _concept_plan(ex: Exercise, diagnosis: Diagnosis, target: str, current: int)
 
 
 def decide(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_texts: Sequence[str] = ()) -> Decision:
-    facts = _read_turn(ex, diagnosis, state)
+    facts = _read_turn(ex, diagnosis, state, student_texts)
     plan = _choose_plan(ex, diagnosis, state, student_texts, facts)
     new_state = _next_state(ex, state, plan, facts)
     return Decision(_with_gates(ex, diagnosis, plan, new_state, student_texts), new_state)
 
 
-def _read_turn(ex: Exercise, diagnosis: Diagnosis, state: SessionState) -> _TurnFacts:
+def _read_turn(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_texts: Sequence[str]) -> _TurnFacts:
     d = diagnosis
     known_mistakes = [m for m in d.detected_mistakes if m in ex.mistake_ids]
     has_mistake = bool(known_mistakes) or (OTHER_MISTAKE in d.detected_mistakes and bool(d.other_mistake.strip()))
     justified = d.result_justified and not has_mistake
 
     target_before = next((s for s in ex.step_ids if s not in state.completed and s not in state.shown), None)
-    completed = _merge_completed(ex, state.completed, d, target_before)
+    completed = _merge_completed(ex, state.completed, d, target_before, student_texts)
     new_steps = [s for s in completed if s not in state.completed]
     resolved = list(dict.fromkeys(completed + state.shown))  # a shown step no longer blocks the next one
     target = next((s for s in ex.step_ids if s not in resolved), None)
@@ -348,7 +383,13 @@ def _choose_plan(
             hint_level=max(current, 1) if target else 0,
         )
 
-    elif proposes and reasoned and d.proposed_result == "incorrecte":
+    elif (
+        proposes
+        and reasoned
+        and d.proposed_result == "incorrecte"
+        # Against the diagnosis, the student's formula is the result: neither confirmed nor denied.
+        and not (student_texts and _states_result(ex, student_texts[-1]))
+    ):
         plan = Plan(
             action="questionar_resultat",
             reason="Resultat incorrecte després d'haver treballat.",
@@ -547,3 +588,9 @@ def allowed_theory(course: Course, ex: Exercise, plan: Plan, completed: Sequence
         i for i in dict.fromkeys(r.item_id for r in refs) if i in course.theory and i not in reserved
     ]
     return [course.theory[i] for i in ids]
+
+
+def misconceptions_of(ex: Exercise, mistakes: Sequence[str]) -> list[str]:
+    """The catalogue's misconceptions of the sheet's mistakes among `mistakes` ("altre" has none)."""
+    out = [ex.mistake(m).misconception for m in mistakes if m in ex.mistake_ids]
+    return list(dict.fromkeys(m for m in out if m))

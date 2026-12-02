@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import Connection, func, inspect
+from sqlalchemy import func
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.schema import CreateIndex, CreateTable
 from sqlmodel import SQLModel, select
@@ -31,6 +31,7 @@ from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepos
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
+from core.shared.storage.schema_check import stored_columns
 from core.shared.storage.session_provider import SQLModelSessionProvider, create_schema_if_sqlite, make_engine
 from core.shared.storage.table_registry import register_all_tables
 from settings import BACKEND_DIR, ROOT_DIR, Config
@@ -113,7 +114,7 @@ async def check_migrations() -> None:
     register_all_tables()
     engine = make_engine(Config().async_database_url)
     async with engine.connect() as conn:
-        found = await conn.run_sync(_reflect)
+        found = await conn.run_sync(stored_columns)
     await engine.dispose()
     expected = {t.name: {c.name: c.nullable for c in t.columns} for t in SQLModel.metadata.sorted_tables}
     problems = [f"missing table {t}" for t in expected if t not in found]
@@ -130,11 +131,6 @@ async def check_migrations() -> None:
     print("\n".join(problems) or "migrations match the code")
     if problems:
         sys.exit(1)
-
-
-def _reflect(sync_conn: Connection) -> dict[str, dict[str, bool]]:
-    inspector = inspect(sync_conn)
-    return {t: {c["name"]: c["nullable"] for c in inspector.get_columns(t)} for t in inspector.get_table_names()}
 
 
 COMMANDS = {

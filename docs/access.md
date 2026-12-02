@@ -61,7 +61,8 @@ The construeix el contraexemple mode stores nothing, so it has no owners.
 | `lti` | Only who enters from a platform, and whoever holds the professor key |
 
 The course content (statements, notes, PDFs) is public either way. The rate limits count each participant by itself, so
-a class behind the campus' address does not share one budget.
+a class behind the campus' address does not share one budget, and whoever may not practise is refused before any limit
+counts them.
 
 ## Configuration
 

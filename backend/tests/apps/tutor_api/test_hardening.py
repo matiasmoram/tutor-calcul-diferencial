@@ -1,6 +1,7 @@
 """Hostile or unlucky input at the HTTP boundary: rejected before any model call, never a 500."""
 
 import json
+import sqlite3
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -241,6 +242,23 @@ def test_production_refuses_to_start_before_any_database_work(
 def test_production_refuses_demo_mode(startup_env: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("TUTOR_DEMO", "1")
     with pytest.raises(RuntimeError, match="TUTOR_DEMO=1"), TestClient(create_app(llm=ScriptedLLMClient({}))):
+        pass
+
+
+def test_a_database_older_than_the_code_refuses_the_start(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "old.db"
+    with sqlite3.connect(path) as old:
+        old.execute(
+            "CREATE TABLE tutor_sessions (id VARCHAR(64) PRIMARY KEY, updated_at FLOAT, exercise_id VARCHAR(32))"
+        )
+    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{path.as_posix()}")
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.delenv("RENDER", raising=False)
+    with (
+        pytest.raises(RuntimeError, match=r"tutor_sessions\.participant_id"),
+        TestClient(create_app(llm=ScriptedLLMClient({}))),
+    ):
         pass
 
 

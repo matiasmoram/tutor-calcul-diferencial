@@ -15,7 +15,7 @@ from core.quizzes.domain.repository import Availability, QuizRepository, QuizSes
 from core.quizzes.domain.values.difficulty import Difficulty, difficulty_of
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.shared.domain.ids import SessionId
-from core.shared.storage.ownership import owner_columns, stored_owner
+from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -35,7 +35,7 @@ class QuizRecord(SQLModel, table=True):
 
 class QuizSessionRecord(SQLModel, table=True):
     __tablename__ = "quiz_sessions"  # type: ignore[assignment]
-    __table_args__ = (Index("ix_quiz_sessions_activity_id", "activity_id"),)
+    __table_args__ = (Index("ix_quiz_sessions_activity_id", "activity_id"), owner_check("quiz_sessions"))
 
     id: str = Field(primary_key=True, max_length=64)
     source_id: str = Field(max_length=64)

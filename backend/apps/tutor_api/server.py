@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from loguru import logger
 from sqlalchemy.engine import make_url
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from apps.tutor_api.body_limit import BodySizeLimit
 from apps.tutor_api.dependencies import AppState
@@ -40,6 +41,7 @@ from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from core.shared.llm.infra.stage_configs import stage_configs
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.math.infra.sympy_pool import SympyCheckPool
+from core.shared.storage.schema_check import lacks
 from core.shared.storage.session_provider import SQLModelSessionProvider, create_schema_if_sqlite, make_engine
 from core.shared.storage.table_registry import register_all_tables
 from settings import BACKEND_DIR, ROOT_DIR, Config
@@ -91,6 +93,17 @@ def _check_startup(cfg: Config) -> None:
     if not cfg.PROFESSOR_KEY and not cfg.DEMO_MODE:
         logger.warning("No TUTOR_CLAU_PROFESSOR and no TUTOR_DEMO=1: solutions and traces are hidden from everyone.")
     logger.info("config: {}", _effective_config(cfg))
+
+
+async def _check_schema(engine: AsyncEngine) -> None:
+    """A database older than the code refuses the start: otherwise /health would answer and every session fail."""
+    async with engine.connect() as connection:
+        missing = await connection.run_sync(lacks)
+    if missing:
+        raise RuntimeError(
+            f"The database lacks {', '.join(missing)}. Apply the pending supabase/migrations, or delete the local "
+            "SQLite file (docs/deploy.md)"
+        )
 
 
 def _effective_config(cfg: Config) -> str:
@@ -171,6 +184,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         engine = make_engine(cfg.async_database_url)
         register_all_tables()
         await create_schema_if_sqlite(engine)
+        await _check_schema(engine)
         sessions = SQLModelSessionProvider(engine)
         # The course is read-only authored content shipped in the image: loaded from the YAML on every start, so a
         # deploy with edited sheets serves them at once (the database holds only what the app produces).

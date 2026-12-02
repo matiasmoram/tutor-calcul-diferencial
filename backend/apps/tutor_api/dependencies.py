@@ -127,12 +127,6 @@ def rate_limited(
         raise HTTPException(429, "Massa peticions seguides. Espera un minut i torna-ho a provar.")
 
 
-def model_rate_limited(_: None = Depends(rate_limited), state: AppState = Depends(get_state)) -> None:
-    """For the endpoints that call a model: the per-client budget, then the budget of all clients together."""
-    if not state.global_limiter.allow("*"):
-        raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
-
-
 def require_professor(professor: bool = Depends(is_professor)) -> None:
     if not professor:
         raise HTTPException(403, "Només per al professorat.")
@@ -154,6 +148,17 @@ def session_owner(
     if must:
         raise AccessRequiredException()
     return entered.access.owner if entered else None
+
+
+def model_rate_limited(
+    _owner: SessionOwner | None = Depends(session_owner),
+    _client: None = Depends(rate_limited),
+    state: AppState = Depends(get_state),
+) -> None:
+    """For the endpoints that call a model: the per-client budget, then the budget of all clients together. Whoever may
+    not practise is refused before either: they must not spend the class' budget."""
+    if not state.global_limiter.allow("*"):
+        raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
 
 
 def ensure_api_key(config: Config) -> None:

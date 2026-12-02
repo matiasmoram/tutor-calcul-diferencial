@@ -125,3 +125,10 @@ def test_a_class_behind_one_address_does_not_share_one_budget(lti: TestClient) -
     anna, bernat = entered(lti), entered(lti, user_id="9999")
     assert [lti.post(url, json=body, headers=anna).status_code for _ in range(3)] == [200, 200, 429]
     assert lti.post(url, json=body, headers=bernat).status_code == 200
+
+
+def test_whoever_may_not_enter_spends_nothing_of_the_class(only_lti: TestClient) -> None:
+    only_lti.app.state.tutor.global_limiter = RateLimiter(per_minute=1)
+    url, body = STARTS["errades"]
+    assert [only_lti.post(url, json=body).status_code for _ in range(3)] == [401, 401, 401]
+    assert only_lti.post(url, json=body, headers=entered(only_lti)).status_code == 200

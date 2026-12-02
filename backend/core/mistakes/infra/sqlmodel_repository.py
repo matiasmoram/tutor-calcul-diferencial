@@ -20,7 +20,7 @@ from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.shared.domain.ids import SessionId
-from core.shared.storage.ownership import owner_columns, stored_owner
+from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -42,6 +42,7 @@ class MistakeSessionRecord(SQLModel, table=True):
     __table_args__ = (
         Index("ix_mistake_sessions_source_id", "source_id"),
         Index("ix_mistake_sessions_activity_id", "activity_id"),
+        owner_check("mistake_sessions"),
     )
 
     id: str = Field(primary_key=True, max_length=64)

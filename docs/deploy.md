@@ -20,7 +20,7 @@ uv run poe run            # http://127.0.0.1:8000
 ```
 
 - The database is SQLite at `data/tutor.db`, created on first start. Delete the file to start over, and after a
-  change of schema.
+  change of schema (the start says so).
 - `.env.example` sets `TUTOR_DEMO=1`: solutions, traces, the model setup and `/docs` are visible to everyone. Local use
   only.
 - Tasks: `uv run poe check` (all of the below but `format` and `schema`), `lint`, `format`, `types`, `test`, `schema`.
@@ -133,7 +133,8 @@ JSON schema, plain text with LaTeX, image) and reports what works. Run it first 
 Migrations are append-only. Change the SQLModel records, run `uv run poe schema`, and add a new
 `supabase/migrations/<timestamp>_<what>.sql` (see [architecture.md](architecture.md#persistence-and-schema-changes)).
 **Apply each migration to Supabase before merging**: the free Render plan has no pre-deploy command, so the new code
-would otherwise start against the old schema.
+would otherwise start against the old schema. It refuses to: the start names every table and column the database lacks,
+and the previous version goes on serving. Columns the code does not know are no problem, so a migration always goes first.
 
 ## Configuration reference
 

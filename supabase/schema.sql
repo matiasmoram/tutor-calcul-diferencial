@@ -89,7 +89,8 @@ CREATE TABLE tutor_sessions (
 	history JSONB NOT NULL, 
 	participant_id VARCHAR(32), 
 	activity_id VARCHAR(32), 
-	PRIMARY KEY (id)
+	PRIMARY KEY (id), 
+	CONSTRAINT ck_tutor_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL))
 );
 CREATE INDEX ix_tutor_sessions_activity_id ON tutor_sessions (activity_id);
 CREATE INDEX ix_tutor_sessions_exercise_id ON tutor_sessions (exercise_id);
@@ -124,6 +125,7 @@ CREATE TABLE mistake_sessions (
 	participant_id VARCHAR(32), 
 	activity_id VARCHAR(32), 
 	PRIMARY KEY (id), 
+	CONSTRAINT ck_mistake_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL)), 
 	FOREIGN KEY(exercise_id) REFERENCES mistake_exercises (id)
 );
 CREATE INDEX ix_mistake_sessions_activity_id ON mistake_sessions (activity_id);
@@ -143,6 +145,7 @@ CREATE TABLE quiz_sessions (
 	participant_id VARCHAR(32), 
 	activity_id VARCHAR(32), 
 	PRIMARY KEY (id), 
+	CONSTRAINT ck_quiz_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL)), 
 	FOREIGN KEY(quiz_id) REFERENCES quizzes (id)
 );
 CREATE INDEX ix_quiz_sessions_activity_id ON quiz_sessions (activity_id);

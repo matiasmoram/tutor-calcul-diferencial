@@ -260,7 +260,12 @@
         c.beginPath(); c.arc(X(h.p[0]), Y(h.p[1]), h.r || 6, 0, 7);
         c.fillStyle = h.kind === "point" ? tone.red : tone.ink; c.fill();
         c.lineWidth = 2.5; c.strokeStyle = tone.sheet; c.stroke();
-        if (h.label) { c.font = `600 14px ${tone.font}`; c.textAlign = "left"; c.textBaseline = "middle"; label(c, h.label, X(h.p[0]) + 11, Y(h.p[1]) - 11); }
+        if (h.label) {
+          c.font = `600 14px ${tone.font}`; c.textBaseline = "middle";
+          const n = h.away ? Math.hypot(...h.away) : 0;
+          if (n > 1e-9) { c.textAlign = "center"; label(c, h.label, X(h.p[0]) - (h.away[0] / n) * 17, Y(h.p[1]) + (h.away[1] / n) * 17); }
+          else { c.textAlign = "left"; label(c, h.label, X(h.p[0]) + 11, Y(h.p[1]) - 11); }
+        }
       }
     }
 
@@ -283,6 +288,7 @@
       c.beginPath(); c.moveTo(...q);
       c.lineTo(q[0] - 11 * Math.cos(t - 0.42), q[1] - 11 * Math.sin(t - 0.42));
       c.lineTo(q[0] - 11 * Math.cos(t + 0.42), q[1] - 11 * Math.sin(t + 0.42)); c.closePath(); c.fill();
+      if (a.label) { c.font = `600 14px ${tone.font}`; c.textAlign = "center"; c.textBaseline = "middle"; label(c, a.label, q[0] + d[0] * 14, q[1] + d[1] * 14); }
     }
 
     const SHAPES = { mínim: "circle", màxim: "diamond", sella: "cross", degenerat: "square", candidat: "diamond" };

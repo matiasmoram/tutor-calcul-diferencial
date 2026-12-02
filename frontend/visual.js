@@ -149,8 +149,9 @@
       h("div", { class: "vz-side" }, opts.readOnly ? null : el.ff, opts.readOnly ? null : el.preview, el.error, el.others, el.params, el.faRow, el.consRow, el.consError, examplesBox()),
       h("div", { class: "vz-main" },
         h("div", { class: "vz-bar" }, el.modes, el.views),
-        el.stage, el.stripBox, el.ctl,
-        h("div", { class: "vz-foot" }, el.read, el.actions), el.busy, el.more, el.note));
+        el.stage, el.stripBox),
+      // On the page the panel sits under the formula, beside the plot; in the dock and on a phone, under the plot.
+      h("div", { class: "vz-panel" }, el.ctl, h("div", { class: "vz-foot" }, el.read, el.actions), el.busy, el.more, el.note));
     container.replaceChildren(root);
     map.setLabel("Mapa. Fletxes: mou el punt; + i −: apropa; 0: torna a la vista inicial.");
     map2.setLabel("Imatge de l'aplicació.");
@@ -331,7 +332,7 @@
         return Object.assign(h("label", { class: "vz-slider" }, h("span", { class: "vz-label", text: label }), i, out), { input: i, output: out });
       };
       if (m === "nivells") {
-        const f = h("input", { type: "text", class: "field vz-num", "aria-label": "Nivells", placeholder: "c", inputmode: "decimal" });
+        const f = h("input", { type: "text", class: "field vz-num", "aria-label": "Nivells", placeholder: "0; 1", inputmode: "decimal" });
         f.value = S.levelText;
         f.addEventListener("change", () => { S.levelText = f.value; S.levelsAsked = f.value.split(/[;\s]+/).map(number).filter((v) => v != null); base(); overlay(); });
         kids.push(h("label", { class: "vz-field" }, h("span", { class: "vz-label", text: "Nivell" }), f));
@@ -455,7 +456,7 @@
       const v = F(...S.p);
       if (m === "nivells") {
         if (Number.isFinite(v)) o.levelAt = v;
-        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point" });
+        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point", label: "∇f" });
         o.handles.push({ id: "point", p: S.p, kind: "point" });
       } else if (m === "limit") {
         const a = limitPoint();
@@ -467,11 +468,15 @@
         o.handles.push({ id: "point", p: a, kind: "point", fixed: !!S.a, label: "a" });
       } else if (m === "derivades") {
         const len = 0.28 * map.unitsPerPixel() * Math.min(...map.size);
-        const u = [Math.cos(S.dir), Math.sin(S.dir)];
-        o.arrows.push({ from: S.p, vec: u, px: len / map.unitsPerPixel(), kind: "ink" });
+        const u = [Math.cos(S.dir), Math.sin(S.dir)], away = [u[0], u[1]];
+        o.arrows.push({ from: S.p, vec: u, px: len / map.unitsPerPixel(), kind: "ink", label: "u" });
         o.handles.push({ id: "dir", p: [S.p[0] + u[0] * len, S.p[1] + u[1] * len], kind: "ink", r: 6 });
-        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point" });
-        o.handles.push({ id: "point", p: S.p, kind: "point", label: "a" });
+        if (S.open.has("grad")) {
+          const g = S.jetFn.grad(...S.p), n = Math.hypot(...g);
+          if (n > 1e-12) { o.arrows.push({ from: S.p, vec: g, kind: "point", label: "∇f" }); away[0] += g[0] / n; away[1] += g[1] / n; }
+        }
+        // The name of the point goes on the side where no arrow leaves it.
+        o.handles.push({ id: "point", p: S.p, kind: "point", label: "a", away });
       } else if (m === "extrems") {
         if (S.crit && S.open.has("crit")) for (const q of S.crit.points) o.marks.push({ p: q.p, kind: q.kind });
         if (S.cand && S.open.has("cand")) for (const q of S.cand.cands) o.marks.push({ p: q.p, kind: "candidat", label: q.ext ? REGION_TEXT[q.ext] : "" });
@@ -895,14 +900,13 @@
       const box = h("div", { class: "vz-reveal" });
       const open = () => {
         S.open.add(id);
-        const r = render();
-        box.replaceChildren(h("div", { class: "vz-result" }, ...[].concat(r)));
+        box.replaceChildren(result(render()));
         base(); readout();
         if (id === "slope" || id === "grad") strip();
         changed("reveal");
       };
       if (S.open.has(id)) {
-        box.append(h("div", { class: "vz-result" }, ...[].concat(render())));
+        box.append(result(render()));
         return box;
       }
       const btn = button(label, () => {
@@ -917,6 +921,9 @@
       box.append(btn);
       return box;
     }
+
+    // One line per sentence: plain strings would run together («…a a.Resultat numèric…»).
+    const result = (r) => h("div", { class: "vz-result" }, ...[].concat(r).map((x) => (typeof x === "string" ? h("p", { text: x }) : x)));
 
     const vec = (v) => `(${v.map((x) => txt(x)).join("; ")})`;
 

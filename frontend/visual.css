@@ -2,11 +2,18 @@
 
 .vz [hidden] { display: none !important; }
 .vz { display: grid; gap: var(--s3); min-height: 100%; min-width: 0; color: var(--ink); font: 400 var(--fs-16)/var(--lh-ui) var(--font-ui); }
-.vz.compact { grid-template-rows: auto minmax(0, 1fr); padding-bottom: var(--s3); }
-.vz.full { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: var(--s5); height: 100%; }
+.vz.compact { grid-template-rows: auto minmax(0, 1fr) auto; padding-bottom: var(--s3); }
+/* The page: formula and panel on the left, the plot fills the right and never moves when the panel grows. */
+.vz.full { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side main" "panel main"; gap: var(--s3) var(--s5); height: 100%; }
+.vz.full > .vz-side { grid-area: side; }
+.vz.full > .vz-main { grid-area: main; }
+.vz.full > .vz-panel { grid-area: panel; overflow-y: auto; min-height: 0; padding-right: var(--s1); }
 .vz-side { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
-.vz-main { display: grid; grid-template-rows: auto minmax(260px, 1fr) auto auto auto; gap: var(--s2); min-width: 0; min-height: 0; }
-.vz.compact .vz-main { grid-template-rows: auto minmax(260px, 1fr) auto auto auto auto auto; }
+.vz-main { display: grid; grid-template-rows: auto minmax(260px, 1fr) auto; gap: var(--s2); min-width: 0; min-height: 0; }
+.vz-panel { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.vz.full .vz-panel { border-top: var(--bw) solid var(--rule); padding-top: var(--s3); }
+.vz.full .vz-ctl { flex-direction: column; align-items: stretch; gap: var(--s1); }
+.vz.full .vz-read { font-size: var(--fs-16); }
 
 .vz-ff { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 48px; background: var(--sheet); border: var(--bw) solid var(--rule-strong); border-radius: var(--r-control); }
 .vz-ff:focus-within { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
@@ -36,6 +43,7 @@
 .vz-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-height: 260px; }
 .vz-stage.both { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vz-map, .vz-3d { position: relative; min-height: 260px; min-width: 0; background: var(--sheet); }
+.vz-3d { overflow: hidden; }
 .vz-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vz-ov { touch-action: none; cursor: crosshair; }
 .vz-ov:focus-visible { outline: var(--focus); outline-offset: -2px; }
@@ -54,6 +62,7 @@
 .vz-more > summary { cursor: pointer; color: var(--blue); font-weight: 500; min-height: var(--hit); display: flex; align-items: center; }
 .vz-more-body { display: grid; gap: var(--s3); padding: var(--s2) 0; }
 .vz-reveal .vz-result { display: grid; gap: var(--s1); }
+.vz-result p { margin: 0; }
 .vz-ask { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .vz-ask .field { flex: 1; min-width: 12em; }
 .vz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -66,7 +75,8 @@
 #view-visual { padding: var(--s4) var(--gutter); min-height: calc(100dvh - var(--topbar)); background: var(--ground); }
 #view-visual .vz-host { height: calc(100dvh - var(--topbar) - 2 * var(--s4)); min-height: 560px; }
 @media (max-width: 900px) {
-  .vz.full { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .vz.full { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "side" "main" "panel"; height: auto; }
+  .vz.full > .vz-panel { overflow: visible; }
   #view-visual .vz-host { height: auto; }
   .vz-stage.both:not(.image) { grid-template-columns: minmax(0, 1fr); }
   .vz-map, .vz-3d { min-height: min(70vw, 420px); }

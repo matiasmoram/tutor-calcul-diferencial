@@ -36,7 +36,10 @@
     ring.setAttribute("r", "0"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke-width", "2.5");
     svg.append(ring);
     node.append(plot, svg);
-    let scene = null, at = null, ready = false, alive = true, hover = null;
+    let scene = null, at = null, ready = false, alive = true, hover = null, sized = 0;
+    // The plot follows its own box: the box can shrink while the page keeps its size (a panel opens under it).
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(() => api.resize()); });
+    ro.observe(node);
 
     function project(p) {
       // Scene coordinates with the camera that Plotly is using right now.
@@ -104,7 +107,7 @@
       theme() { paint(); },
       ready: () => ready,
       snapshot: () => (ready ? window.Plotly.toImage(plot, { format: "png", width: 1000, height: 800 }) : Promise.resolve(null)),
-      destroy() { alive = false; if (live === api) live = null; api.release(); node.remove(); },
+      destroy() { alive = false; ro.disconnect(); cancelAnimationFrame(sized); if (live === api) live = null; api.release(); node.remove(); },
     };
     return api;
   }

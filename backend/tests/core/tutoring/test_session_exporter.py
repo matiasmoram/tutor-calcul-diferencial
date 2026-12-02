@@ -1,3 +1,5 @@
+from sqlalchemy import text as sql
+
 from core.shared.domain.ids import ActivityId, SessionId
 from core.shared.domain.ownership import ReviewScope, SessionOwner
 from core.shared.domain.paging import PageRequest, Period
@@ -79,3 +81,20 @@ async def test_a_period_takes_its_start_and_leaves_its_end(session_provider: SQL
     ids = [await _stored(session_provider, at) for at in (1.0, 2.0, 3.0)]
     page = await _exporter(session_provider).page(HERE, PageRequest(period=Period(since=2.0, until=3.0)))
     assert [w.session.id for w in page.items] == [ids[1]]
+
+
+async def test_a_turn_whose_trace_no_longer_reads_is_left_out_and_counted(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """A trace written by an older version must not stop the export of everything after it."""
+    llm = ScriptedLLMClient(
+        {Stage.DIAGNOSIS: [diagnosis_json()] * 2, Stage.REPLY: [{"text": "Què has provat?"}] * 2, Stage.GUARD: [OK, OK]}
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id, ANNA)).session.id
+    for text in ("hola", "adéu"):
+        await t.turns.handle(TurnHandlerInput(session_id=sid, text=text, requester=ANNA))
+    async with session_provider.engine.begin() as db:
+        await db.execute(sql("UPDATE tutor_turns SET trace = '{\"vell\": 1}' WHERE number = 1"))
+    [work] = (await _exporter(session_provider).page(HERE, PageRequest())).items
+    assert [x.student_text for x in work.turns] == ["adéu"] and work.unreadable_turns == 1

@@ -52,6 +52,7 @@ SOURCES_DIR = ROOT_DIR / "sources"
 # Request bodies: a notebook photo (base64, PhotoRequest) is the only large one.
 MAX_BODY = 256 * 1024
 MAX_PHOTO_BODY = 10 * 1024 * 1024
+EXPORT_PAGES_PER_MINUTE = 60
 PHOTO_ROUTE = r"/api/sessions/[^/]+/transcripcio"
 
 
@@ -210,6 +211,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             verdict_cache=verdicts,
             quiz_generations=SingleFlight(),
             mistake_generations=SingleFlight(),
+            export_limiter=RateLimiter(EXPORT_PAGES_PER_MINUTE),
         )
         yield
         warm_up.cancel()

@@ -9,3 +9,4 @@ class TutoringWork(BaseModel):
 
     session: TutorSession
     turns: list[TutorTurn]
+    unreadable_turns: int = 0  # stored by an older version in a shape this one cannot read, left out

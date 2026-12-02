@@ -5,7 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from loguru import logger
 from pydantic import AwareDatetime, ValidationError
 
-from apps.tutor_api.dependencies import get_session_provider, review_scope
+from apps.tutor_api.dependencies import export_rate_limited, get_session_provider
 from apps.tutor_api.schemas.exports import (
     ExportedMistakeSession,
     ExportedQuizSession,
@@ -42,7 +42,7 @@ def _page_request(
     since: AwareDatetime | None = Query(None, alias="des_de"),
     until: AwareDatetime | None = Query(None, alias="fins"),
     after: str | None = Query(None, alias="despres", max_length=80),
-    limit: int = Query(100, ge=1, le=MAX_PAGE),
+    limit: int = Query(MAX_PAGE, ge=1, le=MAX_PAGE),
 ) -> PageRequest:
     """Dates carry their time zone: a day does not start at the same instant everywhere."""
     try:
@@ -57,7 +57,7 @@ def _page_request(
 @router.get("/api/professor/exportacio/tutor")
 async def export_tutor(
     exporter: SessionExporter = Depends(_get_tutor),
-    scope: ReviewScope = Depends(review_scope),
+    scope: ReviewScope = Depends(export_rate_limited),
     request: PageRequest = Depends(_page_request),
 ) -> ExportPage[ExportedTutorSession]:
     page = await exporter.page(scope, request)
@@ -67,7 +67,7 @@ async def export_tutor(
 @router.get("/api/professor/exportacio/errades")
 async def export_mistakes(
     exporter: MistakeSessionExporter = Depends(_get_mistakes),
-    scope: ReviewScope = Depends(review_scope),
+    scope: ReviewScope = Depends(export_rate_limited),
     request: PageRequest = Depends(_page_request),
 ) -> ExportPage[ExportedMistakeSession]:
     page = await exporter.page(scope, request)
@@ -77,7 +77,7 @@ async def export_mistakes(
 @router.get("/api/professor/exportacio/afirmacions")
 async def export_quizzes(
     exporter: QuizSessionExporter = Depends(_get_quizzes),
-    scope: ReviewScope = Depends(review_scope),
+    scope: ReviewScope = Depends(export_rate_limited),
     request: PageRequest = Depends(_page_request),
 ) -> ExportPage[ExportedQuizSession]:
     page = await exporter.page(scope, request)

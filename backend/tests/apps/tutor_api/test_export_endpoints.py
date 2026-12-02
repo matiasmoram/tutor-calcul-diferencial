@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from fastapi.testclient import TestClient
 
+from apps.tutor_api.rate_limiter import RateLimiter
 from core.shared.llm.client import JsonObject, Stage
 from tests.apps.tutor_api.launches import accept_launches, entered
 from tests.core.tutoring.builders import OK, diagnosis_json
@@ -165,9 +166,19 @@ def test_a_period_is_asked_for_with_its_time_zone(lti: TestClient) -> None:
         {"des_de": "2026-12-02T00:00:00Z", "fins": "2026-12-01T00:00:00Z"},
         {"despres": "no és cap cursor"},
         {"limit": 0},
-        {"limit": 1000},
+        {"limit": 51},
     ],
 )
 def test_a_malformed_request_is_a_422(lti: TestClient, params: dict[str, object]) -> None:
     out = lti.get("/api/professor/exportacio/tutor", headers=_professor(lti), params=params)  # type: ignore[arg-type]
     assert out.status_code == 422
+
+
+def test_exports_are_rate_limited(lti: TestClient) -> None:
+    lti.app.state.tutor.export_limiter = RateLimiter(per_minute=2)
+    professor = _professor(lti)
+    assert [lti.get("/api/professor/exportacio/tutor", headers=professor).status_code for _ in range(3)] == [
+        200,
+        200,
+        429,
+    ]

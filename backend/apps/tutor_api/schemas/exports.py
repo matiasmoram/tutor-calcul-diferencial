@@ -87,6 +87,7 @@ class ExportedTutorSession(ExportedSession):
     exercici: str
     resolt: bool
     torns: list[ExportedTurn]
+    torns_illegibles: int  # turns an older version stored in a shape this one cannot read, left out
 
     @classmethod
     def from_entity(cls, work: TutoringWork) -> Self:
@@ -99,6 +100,7 @@ class ExportedTutorSession(ExportedSession):
             exercici=session.exercise_id,
             resolt=session.closed,
             torns=[ExportedTurn.from_entity(t) for t in work.turns],
+            torns_illegibles=work.unreadable_turns,
         )
 
 

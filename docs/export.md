@@ -18,10 +18,12 @@ Code: `SessionExporter` (`backend/core/tutoring`), `MistakeSessionExporter` (`ba
 | Parameter | |
 |---|---|
 | `des_de`, `fins` | Sessions opened from (included) and until (excluded). ISO 8601 **with its time zone** |
-| `limit` | 1 to 200, 100 by default |
+| `limit` | 1 to 50, 50 by default |
 | `despres` | The `seguent` of the previous page |
 
-Answer: `{"sessions": [...], "seguent": "<cursor>" | null}`, oldest first. Sessions left unfinished are included. A
+Answer: `{"sessions": [...], "seguent": "<cursor>" | null}`, oldest first. 60 pages a minute per activity; a 429
+says to wait. A tutor turn an older version stored in a shape this one cannot read is left out, counted in
+`torns_illegibles` and logged. Sessions left unfinished are included. A
 session that goes on after being exported has to be exported again: the period is that of its opening.
 
 ## Who, and what does not leave

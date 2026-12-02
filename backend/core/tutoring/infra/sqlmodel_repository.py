@@ -1,3 +1,5 @@
+from loguru import logger
+from pydantic import ValidationError
 from sqlalchemy import Column, Index, or_, update
 from sqlalchemy.engine import CursorResult
 from sqlmodel import Field, SQLModel, col, select
@@ -213,8 +215,22 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
     @with_session
     async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[TutoringWork]:
         sessions = (await db.exec(page_of(select(TutorSessionRecord), TutorSessionRecord, scope, request))).all()
-        turns = await self._turns_of(db, [s.id for s in sessions])
-        return [TutoringWork(session=_session(s), turns=turns[s.id]) for s in sessions]
+        rows = await db.exec(
+            select(TutorTurnRecord)
+            .where(col(TutorTurnRecord.session_id).in_([s.id for s in sessions]))
+            .order_by(col(TutorTurnRecord.number), col(TutorTurnRecord.id))
+        )
+        turns: dict[str, list[TutorTurn]] = {s.id: [] for s in sessions}
+        unreadable: dict[str, int] = dict.fromkeys(turns, 0)
+        for r in rows:
+            try:
+                turns[r.session_id].append(_turn(r))
+            except ValidationError:
+                logger.error("export: turn {} of session {} does not read: left out", r.number, r.session_id)
+                unreadable[r.session_id] += 1
+        return [
+            TutoringWork(session=_session(s), turns=turns[s.id], unreadable_turns=unreadable[s.id]) for s in sessions
+        ]
 
     async def _turns_of(self, db: AsyncSession, session_ids: list[str]) -> dict[str, list[TutorTurn]]:
         """The turns of each session, in order."""

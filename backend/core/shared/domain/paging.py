@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from core.shared.domain.ids import SessionId
 
-MAX_PAGE = 200
+MAX_PAGE = 50  # a page of tutor sessions with their turns is held in memory at once
 
 
 class Cursor(BaseModel):
@@ -52,7 +52,7 @@ class PageRequest(BaseModel):
 
     period: Period = Period()
     after: Cursor | None = None
-    limit: int = Field(default=100, ge=1, le=MAX_PAGE)
+    limit: int = Field(default=MAX_PAGE, ge=1, le=MAX_PAGE)
 
 
 class Page[T](BaseModel):

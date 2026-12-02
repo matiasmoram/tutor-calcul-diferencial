@@ -839,7 +839,9 @@ function pintaLlistaLateral(l, llistaId, exId) {
     list);
   if (!rail.offsetWidth) return;  // hidden on this screen
   // A long statement is cut after three lines, with a fade that says so.
-  for (const m of list.querySelectorAll(".rail-math")) m.classList.toggle("cut", m.scrollHeight > m.clientHeight + 2);
+  // Measured against the box's limit, not its height: KaTeX's roots and fractions overhang a short box by a few pixels.
+  const limit = (m) => parseFloat(getComputedStyle(m).maxHeight);
+  for (const m of list.querySelectorAll(".rail-math")) m.classList.toggle("cut", m.scrollHeight > limit(m) + 4);
   const cur = list.querySelector("[aria-current]");
   if (cur) list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2;
 }

@@ -19,7 +19,7 @@
   // Colours of the art direction, with the same values if the page has not defined the tokens.
   const PALETTE = {
     light: { sheet: "#FFFFFF", ground: "#E4ECF2", ink: "#14212B", ink2: "#4A5B68", blue: "#00609C", red: "#B3202C", green: "#1B7046", c: ["#003E66", "#00609C", "#3C8ABF"] },
-    dark: { sheet: "#1F342C", ground: "#14241E", ink: "#EDF2EC", ink2: "#AEBDB4", blue: "#8FC7F2", red: "#FF9C92", green: "#8FD9A8", c: ["#CBE6FA", "#8FC7F2", "#6AA3C4"] },
+    dark: { sheet: "#172533", ground: "#0F1A24", ink: "#E8EEF3", ink2: "#A9B8C5", blue: "#8FC7F2", red: "#FF9C92", green: "#8FD9A8", c: ["#CBE6FA", "#8FC7F2", "#6AA3C4"] },
   };
   const hex = (c) => {
     if (/^#[0-9a-f]{6}$/i.test(c)) return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));

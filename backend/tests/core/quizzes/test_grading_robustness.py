@@ -23,7 +23,7 @@ from tests.core.quizzes.builders import (
     answers_grader,
     check,
     graded,
-    grader,
+    graded_answer,
     hints,
     idea,
     quiz,
@@ -45,14 +45,11 @@ async def test_partial_needs_a_quoted_idea_and_an_empty_justification_is_absent(
     llm = ScriptedLLMClient(
         {
             Stage.QUIZ_GRADING: [
-                grader(
-                    # Right verdict, "parcial", but the only quote is not in the answer.
-                    {"id": "a1", "idees": [idea(1, "inventat pel model")], "justificacio": "parcial", "feedback": ""},
-                    # Right verdict, nothing written: the model's "correcta" is not trusted.
-                    {"id": "a2", "idees": [idea(1, "res")], "justificacio": "correcta", "feedback": ""},
-                    # Right verdict, "parcial" with a real quote: kept.
-                    {"id": "a3", "idees": [idea(1, "sobre la recta")], "justificacio": "parcial", "feedback": ""},
-                )
+                # Right verdict, "parcial", but the only quote is not in the answer.
+                graded_answer("parcial", idea(1, "inventat pel model")),
+                # (a2: right verdict, nothing written: no model is asked.)
+                # Right verdict, "parcial" with a real quote: kept.
+                graded_answer("parcial", idea(1, "sobre la recta")),
             ],
             Stage.QUIZ_EXTRACTION: [transcriber()],
         }
@@ -73,7 +70,7 @@ async def test_a_failed_transcription_grades_without_student_checks(session_prov
     llm = ScriptedLLMClient(
         {
             Stage.QUIZ_GRADING: [
-                grader({"id": "a1", "idees": [idea(1, "sobre $y=mx$")], "justificacio": "correcta", "feedback": ""})
+                graded_answer("correcta", idea(1, "sobre $y=mx$")),
             ],
             Stage.QUIZ_EXTRACTION: [LLMError("model down")],
         }
@@ -191,7 +188,7 @@ async def test_a_grading_with_a_huge_power_finishes(
     llm = ScriptedLLMClient(
         {
             Stage.QUIZ_GRADING: [
-                grader({"id": "a1", "idees": [idea(1, "sobre $y=mx$")], "justificacio": "correcta", "feedback": ""})
+                graded_answer("correcta", idea(1, "sobre $y=mx$")),
             ],
             Stage.QUIZ_EXTRACTION: [
                 transcriber(a1=[check("limit", "x", "9**9**9") | {"cita_alumne": "dona $9^{9^{9}}$ = 0"}])

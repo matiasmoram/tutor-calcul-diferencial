@@ -133,3 +133,15 @@ def test_a_server_that_stays_busy_is_an_error(tmp_path: Path) -> None:
     )
     with pytest.raises(tutor_cli.TutorError, match="429"):
         tutor_cli.download(client, tmp_path, ["tutor"], None, None)
+
+
+def test_the_summary_counts_students_per_misconception(tmp_path: Path) -> None:
+    sessions = [
+        {"sessio": "s1", "alumne": "a", "exercici": "t2-4c", "torns": [{"concepcions": ["restriccions_com_a_prova"]}]},
+        {"sessio": "s2", "alumne": "a", "exercici": "t2-5a", "torns": [{"concepcions": ["restriccions_com_a_prova"]}]},
+        {"sessio": "s3", "alumne": "b", "exercici": "t2-4c", "torns": [{"concepcions": ["restriccions_com_a_prova"]}]},
+        {"sessio": "s4", "alumne": "b", "exercici": "t5-1a", "torns": [{"concepcions": ["polinomi_de_taylor"]}, {}]},
+    ]
+    path = tmp_path / "tutor.jsonl"
+    path.write_text("\n".join(json.dumps(s) for s in sessions) + "\n", encoding="utf-8")
+    assert tutor_cli.summary(path) == [("restriccions_com_a_prova", 2, 2), ("polinomi_de_taylor", 1, 1)]

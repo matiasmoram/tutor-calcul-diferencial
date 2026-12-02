@@ -82,7 +82,8 @@ GRADING_JSON = (
         f'{{"id":"{sid}",{UNANSWERED.format(verdict=verdict, counterexample=counterexample)}}}'
         for sid, verdict, counterexample in (("a2", "cert", ""), ("a3", "fals", "z"), ("a4", "cert", ""))
     )
-    + '],"resum":"r",'
+    + '],"resum":"Has encertat 1 de 4 veredictes, 0 amb la justificació completa. '
+    + 'Hi ha 1 justificació ben encaminada a la qual falta algun pas. Repassa: c.",'
     '"crida":{"model":"scripted","latency_ms":1,"input_tokens":10,"output_tokens":2,"cached_tokens":0},'
     '"teoria":{"T2.12":{item}}}'
 )

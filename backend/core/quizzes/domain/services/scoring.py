@@ -16,6 +16,7 @@ from core.quizzes.domain.entities.grading import (
 from core.quizzes.domain.entities.quiz import Quiz
 from core.quizzes.domain.values.grading_inputs import GraderEvaluation, IdeaCitation
 from core.shared.domain.model_usage import ModelUsage
+from core.shared.domain.quotes import quote_present, squash
 from core.shared.math import latex_cas
 from core.shared.math.sympy_checks import InvalidExpression, parse
 
@@ -30,19 +31,14 @@ HINT_FACTOR = 0.85
 DOWNGRADE: Mapping[Justification, Justification] = {"correcta": "parcial", "parcial": "incorrecta"}
 MAX_STUDENT_CHECKS = 3
 UNANSWERED_FEEDBACK = "No has contestat aquesta afirmació."
+UNJUSTIFIED_FEEDBACK: Mapping[bool, str] = {  # by whether the verdict is right
+    True: "Has encertat el veredicte, però no has escrit cap justificació: és el que més compta.",
+    False: "El veredicte no és correcte i no has escrit cap justificació. Compara-ho amb la resolució de referència.",
+}
+MAX_REVIEW_CONCEPTS = 3
 CAS_NOTE = "Algun càlcul de la teva resposta no és correcte (comprovat amb sympy)."
 
 _NUMBER = re.compile(r"(?<![\w$])-?\d+(?:[.,]\d+)?(?:/\d+)?(?![\w$])")
-
-
-def _squash(text: str) -> str:
-    return re.sub(r"[\s$\\{}]+", "", text).lower()
-
-
-def quote_present(quote: str, text: str) -> bool:
-    """The quote must be in the answer, ignoring spacing, `$`, braces and backslashes (LaTeX re-typed by the grader)."""
-    quote = _squash(quote)
-    return len(quote) >= 3 and quote in _squash(text)
 
 
 def ideas_with_evidence(ideas: Sequence[IdeaCitation], n: int, text: str) -> set[int]:
@@ -52,7 +48,7 @@ def ideas_with_evidence(ideas: Sequence[IdeaCitation], n: int, text: str) -> set
     for idea in ideas:
         if not 1 <= idea.num <= n:
             continue
-        quote = _squash(idea.quote)
+        quote = squash(idea.quote)
         if quote in used or not quote_present(idea.quote, text):
             continue
         used.add(quote)
@@ -89,13 +85,38 @@ def _justification(evaluation: GraderEvaluation | None) -> Justification:
     return "absent"
 
 
+def _feedback(answer: Answer | None, correct: bool, evaluation: GraderEvaluation | None) -> str:
+    if answer is None or not answer.verdict:
+        return UNANSWERED_FEEDBACK
+    if not answer.justification.strip():
+        return UNJUSTIFIED_FEEDBACK[correct]
+    return evaluation.feedback if evaluation else ""
+
+
+def summarise(quiz: Quiz, items: Sequence[StatementGrading]) -> str:
+    """The overall assessment, counted from the grading itself."""
+    n = len(items)
+    correct = sum(i.correct for i in items)
+    full = sum(i.correct and i.justification == "correcta" for i in items)
+    partial = sum(i.correct and i.justification == "parcial" for i in items)
+    parts = [f"Has encertat {correct} de {n} veredictes, {full} amb la justificació completa."]
+    if partial == 1:
+        parts.append("Hi ha 1 justificació ben encaminada a la qual falta algun pas.")
+    elif partial:
+        parts.append(f"Hi ha {partial} justificacions ben encaminades a les quals falta algun pas.")
+    graded = {i.id: i for i in items}
+    weak = [s.concept for s in quiz.statements if graded[s.id].answer and graded[s.id].justification != "correcta"]
+    if concepts := list(dict.fromkeys(c for c in weak if c))[:MAX_REVIEW_CONCEPTS]:
+        parts.append(f"Repassa: {'; '.join(concepts)}.")
+    return " ".join(parts)
+
+
 def grade_quiz(
     quiz: Quiz,
     answers: Mapping[str, Answer],
     hints: Collection[str],
     evaluations: Mapping[str, GraderEvaluation],
     checked: Mapping[str, list[StudentCheck]],
-    summary: str,
     call: ModelUsage | None,
 ) -> QuizGrading:
     """`answers` by statement id (statements of the quiz only); `checked` holds the evaluated student claims."""
@@ -109,7 +130,11 @@ def grade_quiz(
         correct = bool(r and r.verdict == s.verdict)
         if not correct and just in ("correcta", "parcial"):
             just = "incorrecta"  # a right argument for the wrong verdict cannot exist
-        present = ideas_with_evidence(v.ideas if v else [], len(s.key_ideas), text)
+        # An argument about something else is worth nothing here, and its quotes are evidence of nothing.
+        relevant = v is not None and v.addresses_statement
+        if not relevant and just in ("correcta", "parcial"):
+            just = "incorrecta"
+        present = ideas_with_evidence(v.ideas if v and relevant else [], len(s.key_ideas), text)
         if just == "correcta" and len(present) * 2 < len(s.key_ideas):
             just = "parcial"  # the rubric: a complete argument contains most of the key ideas
         if just == "parcial" and not present:
@@ -131,7 +156,7 @@ def grade_quiz(
                 verdict=s.verdict,
                 correct=correct,
                 justification=just if answered else "absent",
-                feedback=(v.feedback if v else "") if answered else UNANSWERED_FEEDBACK,
+                feedback=_feedback(r, correct, v),
                 cas_note=cas_note,
                 student_checks=cs,
                 ideas_present=sorted(present),
@@ -152,6 +177,6 @@ def grade_quiz(
         correct=sum(i.correct for i in items),
         total=n,
         statements=items,
-        summary=summary,
+        summary=summarise(quiz, items),
         call=call,
     )

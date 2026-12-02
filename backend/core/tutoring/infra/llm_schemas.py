@@ -60,9 +60,13 @@ def diagnosis_schema(ex: Exercise, theory_ids: Sequence[str] = ()) -> JsonObject
                 "items": {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["pas", "estat"],
+                    "required": ["pas", "cita", "estat"],
                     "properties": {
                         "pas": _enum(ex.step_ids, "Id del pas."),
+                        "cita": {
+                            "type": "string",
+                            "description": "Paraules EXACTES de l'alumne on fa aquest pas, copiades literalment. Buit si no l'ha completat.",
+                        },
                         "estat": _enum(STEP_STATES, "Estat del pas segons el treball ESCRIT per l'alumne."),
                     },
                 },

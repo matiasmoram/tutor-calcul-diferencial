@@ -6,8 +6,9 @@ import re
 
 from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.policy import decide
+from core.tutoring.domain.values.diagnosis import Diagnosis
 from core.tutoring.domain.values.session_state import SessionState
-from tests.core.tutoring.builders import COURSE, EX4C, diagnosis
+from tests.core.tutoring.builders import COURSE, EX4C, diagnosis, diagnosis_json
 
 ALL_DONE = dict.fromkeys(EX4C.step_ids, "completat")
 T53 = COURSE.exercise("t5-3")  # result 2.125: P_2(0.2,-0.1) = 2.125
@@ -174,3 +175,58 @@ def test_the_conclusion_is_not_shown_in_the_turn_the_last_step_is_completed_even
     d = diagnosis(steps=ALL_DONE, intencio="mostra_treball", nivell_desorientacio="perdut", errors_detectats=[mistake])
     plan, state = decide(EX4C, d, state, ["fet"])
     assert plan.action == "questionar_error" and not plan.may_state_result and not state.closed
+
+
+WORK = "Sobre les rectes y=mx surt 0, o sigui que el candidat és 0. A més |f| <= |x| perquè y^2 <= x^2+y^2."
+
+
+def _quoting(quotes: dict[str, str], **kw: object) -> Diagnosis:
+    """Every step marked completed, each with the words the diagnosis quotes for it."""
+    states = [{"pas": s, "estat": "completat", "cita": quotes.get(s, "")} for s in EX4C.step_ids]
+    return Diagnosis.model_validate(
+        diagnosis_json(estat_passos=states, intencio="mostra_treball", nivell_desorientacio="en_cami", **kw)
+    )
+
+
+def test_work_the_student_really_wrote_completes_the_next_steps_too() -> None:
+    """A student who writes two steps in one message is not asked again for the second one."""
+    first, second = EX4C.step_ids[:2]
+    d = _quoting({first: "Sobre les rectes y=mx surt 0", second: "|f| <= |x| perquè y^2 <= x^2+y^2"})
+    plan, state = decide(EX4C, d, SessionState(), [WORK])
+    assert state.completed == [first, second]
+    assert plan.target_step != second
+
+
+def test_evidence_written_in_an_earlier_message_counts() -> None:
+    first, second = EX4C.step_ids[:2]
+    d = _quoting({first: "Sobre les rectes y=mx surt 0", second: "|f| <= |x| perquè y^2 <= x^2+y^2"})
+    _, state = decide(EX4C, d, SessionState(), [WORK, "Continuo: ara vull acabar-ho."])
+    assert state.completed == [first, second]
+
+
+def test_a_step_without_real_evidence_stops_the_credit() -> None:
+    first, second = EX4C.step_ids[:2]
+    for quote in ("", "la fita del sandvitx demostra el límit", "0", "Sobre les rectes y=mx surt 0"):
+        # none; words the student never wrote; too short; the words that already prove the first step
+        d = _quoting({first: "Sobre les rectes y=mx surt 0", second: quote})
+        _, state = decide(EX4C, d, SessionState(), [WORK])
+        assert state.completed == [first], quote
+
+
+def test_evidence_does_not_count_in_a_message_that_shows_no_work() -> None:
+    first, second = EX4C.step_ids[:2]
+    d = _quoting({first: "Sobre les rectes y=mx surt 0", second: "|f| <= |x| perquè y^2 <= x^2+y^2"})
+    d = d.model_copy(update={"intent": "demana_solucio"})
+    _, state = decide(EX4C, d, SessionState(), [WORK, "dona'm la solució"])
+    assert state.completed == []
+
+
+def test_a_result_the_code_recognises_is_never_called_wrong() -> None:
+    """The diagnosis says "incorrecte" but the student's own formula is the result: neither confirmed nor denied."""
+    d = diagnosis(
+        "t5-3", steps={"polinomi": "en_curs"}, intencio="mostra_treball", nivell_desorientacio="en_cami"
+    ).model_copy(update={"proposed_result": "incorrecte"})
+    plan, _ = decide(T53, d, SessionState(), ["he desenvolupat i en el punt surt 2.125"])
+    assert plan.action != "questionar_resultat"
+    plan, _ = decide(T53, d, SessionState(), ["he desenvolupat i en el punt surt 2.2"])
+    assert plan.action == "questionar_resultat"

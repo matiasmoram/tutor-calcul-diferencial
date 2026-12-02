@@ -1,10 +1,11 @@
 from collections.abc import Sequence
 from typing import Protocol
 
+from core.course.domain.entities.theory_item import TheoryItem
 from core.quizzes.domain.entities.grading import StudentCheck
 from core.quizzes.domain.entities.quiz import Quiz
 from core.quizzes.domain.values.drafts import BatchRequest, StatementDraft, WrittenBatch
-from core.quizzes.domain.values.grading_inputs import AnsweredStatement, GraderVerdict, StudentClaims
+from core.quizzes.domain.values.grading_inputs import AnsweredStatement, GradedAnswer, StudentClaims
 from core.quizzes.domain.values.quiz_source import QuizSource
 from core.quizzes.domain.values.verification import AuditReviews, SolverAnswers
 from core.shared.math.sympy_checks import CheckResult, MathCheck
@@ -29,9 +30,11 @@ class QuizAuditor(Protocol):
 
 
 class AnswerGrader(Protocol):
-    """Judges each justification against the model solution and quotes the key ideas it contains."""
+    """Judges one justification against its statement's model solution and quotes the key ideas it contains. One
+    answer per call: a grader that sees several credits an answer with the ideas of its neighbours. `theory`: the
+    items of the notes the judgement may need."""
 
-    async def grade(self, source: QuizSource, answered: Sequence[AnsweredStatement]) -> GraderVerdict: ...
+    async def grade(self, answered: AnsweredStatement, theory: Sequence[TheoryItem]) -> GradedAnswer: ...
 
 
 class ClaimExtractor(Protocol):

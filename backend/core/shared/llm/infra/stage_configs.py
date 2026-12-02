@@ -66,7 +66,7 @@ MAX_TOKENS: Mapping[Stage, int] = {
     Stage.QUIZ_GENERATION: 20000,
     Stage.QUIZ_VERIFICATION: 20000,
     Stage.QUIZ_AUDIT: 20000,
-    Stage.QUIZ_GRADING: 20000,
+    Stage.QUIZ_GRADING: 6000,  # one answer
 }
 
 

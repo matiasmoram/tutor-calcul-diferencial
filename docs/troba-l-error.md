@@ -164,6 +164,13 @@ Verification (code on the blind reviewer's findings) requires that:
 Pas a pas needs no such rule between errors, because each part is corrupted from the correct text. Its equivalent is
 stage C: the part's consequences stay inside the part, after the error.
 
+## Documents from the sheets, with no model
+
+A sheet whose common mistakes say how they read on paper (`edicio`: the step, the original words of its detail and
+the wrong ones) gives "Pas a pas" documents by itself: `scripts/ingest.py importa` builds them from the steps' details
+and those edits (`core/mistakes/domain/services/authored_document.py`), through the same code gates as the model
+pipeline, and refuses an edit sympy finds equivalent to the original. Their verification says `origen: autor`.
+
 ## Grading and scoring
 
 Code decides where each highlight lands. The candidates are the errors in the same paragraph. A highlight that

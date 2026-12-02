@@ -7,7 +7,7 @@ from core.quizzes.domain.values.quiz_source import QuizSource
 
 # Results that can anchor a focused quiz.
 FOCUS_KINDS: tuple[str, ...] = ("teorema", "proposicio", "lema", "corollari", "definicio")
-_TOPIC_SOURCE = re.compile(r"tema-([1-6])")
+_TOPIC_SOURCE = re.compile(r"tema-([1-9]\d?)")
 
 
 def focus_items(course: Course) -> list[TheoryItem]:
@@ -28,7 +28,7 @@ def topic_source(course: Course, topic: int, focus: TheoryItem | None = None) ->
 def quiz_source(course: Course, source_id: str) -> QuizSource:
     """``tema-2`` or the id of a focusable result of the notes (``T2.12``)."""
     m = _TOPIC_SOURCE.fullmatch(source_id)
-    if m:
+    if m and any(t.number == int(m.group(1)) for t in course.topics):
         return topic_source(course, int(m.group(1)))
     item = next((it for it in focus_items(course) if it.id == source_id), None)
     if item is None:

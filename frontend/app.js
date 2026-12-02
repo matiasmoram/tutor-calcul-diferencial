@@ -75,16 +75,14 @@ function tex(src, display = false) {
   return span;
 }
 
-// Professor key: open the app once with ?prof=<key> and it is remembered in this browser.
-// The key is then stripped from the URL (history, screenshots, shared links), keeping the hash route.
+// Professor key: open the app once with #prof=<key> and it is remembered in this browser. In the fragment, not the
+// query: a fragment never reaches the server or its access log. It is then taken out of the address.
 const clauDeLaUrl = (() => {
-  const params = new URLSearchParams(location.search);
-  const k = params.get("prof");
-  if (!k) return "";
+  const m = /^#prof=(.+)$/.exec(location.hash);
+  if (!m) return "";
+  const k = decodeURIComponent(m[1]);
   try { localStorage.setItem("clauProfessor", k); } catch { /* private mode: key only for this load */ }
-  params.delete("prof");
-  const qs = params.toString();
-  history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
+  history.replaceState(history.state, "", `${location.pathname}${location.search}#/`);
   return k;
 })();
 function clauProfessor() {

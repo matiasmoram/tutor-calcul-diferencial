@@ -7,7 +7,8 @@ from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
-from core.access.domain.exceptions import AccessEndedException, AccessRequiredException
+from core.access.domain.exceptions import AccessEndedException
+from core.access.domain.values.viewer import Viewer
 from core.access.infra.sqlmodel_repository import SQLModelAccessRepository, SQLModelActivityRepository
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
@@ -97,30 +98,34 @@ def runs_the_tool(request: Request, config: Config = Depends(get_config)) -> boo
     return config.DEMO_MODE
 
 
-def is_professor(
-    admin: bool = Depends(runs_the_tool), entered: EnteredActivity | None = Depends(entered_activity)
-) -> bool:
-    """Who sees solutions and traces: whoever runs the tool, and a professor who entered from their activity."""
-    return admin or (entered is not None and entered.access.is_professor)
+def get_viewer(
+    operator: bool = Depends(runs_the_tool), entered: EnteredActivity | None = Depends(entered_activity)
+) -> Viewer:
+    return Viewer(operator=operator, access=entered.access if entered else None)
 
 
-def may_generate(admin: bool = Depends(runs_the_tool), config: Config = Depends(get_config)) -> bool:
-    """Whether this request may start a live generation (a document or a quiz): the cost policy TUTOR_GENERACIO. Whoever
-    runs the tool pays for it, so entering an activity as a professor is not enough."""
-    return admin or config.GENERATION_POLICY == "tothom"
+def is_professor(viewer: Viewer = Depends(get_viewer)) -> bool:
+    """Who sees solutions and traces."""
+    return viewer.sees_solutions
 
 
-def review_scope(
-    admin: bool = Depends(runs_the_tool),
-    professor: bool = Depends(is_professor),
-    entered: EnteredActivity | None = Depends(entered_activity),
-) -> ReviewScope:
-    """Whose sessions this professor may review."""
-    if admin:
-        return ReviewScope.everything()
-    if not professor or entered is None:
-        raise HTTPException(403, "Només per al professorat.")
-    return ReviewScope.of_activity(entered.access.activity_id)
+def may_generate(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> bool:
+    """Whether this request may start a live generation (a document or a quiz): the cost policy TUTOR_GENERACIO."""
+    return viewer.may_generate(config.GENERATION_POLICY)
+
+
+def review_scope(viewer: Viewer = Depends(get_viewer)) -> ReviewScope:
+    return viewer.review_scope()
+
+
+def must_enter(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> bool:
+    """Whether this viewer has to enter from the learning platform before practising (TUTOR_ACCES)."""
+    return viewer.must_enter(config.ACCESS_POLICY)
+
+
+def session_owner(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> SessionOwner | None:
+    """Whose the practice sessions of this request are: None for an anonymous viewer, where those are allowed."""
+    return viewer.session_owner(config.ACCESS_POLICY)
 
 
 def client_key(request: Request) -> str:
@@ -146,29 +151,6 @@ def rate_limited(
     the campus' address."""
     if not state.limiter.allow(f"participant {entered.access.participant_id}" if entered else client_key(request)):
         raise HTTPException(429, "Massa peticions seguides. Espera un minut i torna-ho a provar.")
-
-
-def require_professor(professor: bool = Depends(is_professor)) -> None:
-    if not professor:
-        raise HTTPException(403, "Només per al professorat.")
-
-
-def must_enter(
-    entered: EnteredActivity | None = Depends(entered_activity),
-    admin: bool = Depends(runs_the_tool),
-    config: Config = Depends(get_config),
-) -> bool:
-    """Whether this viewer has to enter from the learning platform before practising (TUTOR_ACCES)."""
-    return config.ACCESS_POLICY == "lti" and entered is None and not admin
-
-
-def session_owner(
-    entered: EnteredActivity | None = Depends(entered_activity), must: bool = Depends(must_enter)
-) -> SessionOwner | None:
-    """Whose the practice sessions of this request are: None for an anonymous viewer, where those are allowed."""
-    if must:
-        raise AccessRequiredException()
-    return entered.access.owner if entered else None
 
 
 def model_rate_limited(

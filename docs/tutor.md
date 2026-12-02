@@ -96,7 +96,7 @@ Failures close: a judge error or invalid output rejects the draft, and a sympy c
 
 ## Professor view
 
-For a professor who entered from their activity, and with the professor key (`?prof=<key>` once, then stored in the
+For a professor who entered from their activity, and with the professor key (`#prof=<key>` once, then stored in the
 browser and sent as `X-Clau-Professor`):
 
 - Starting a session also returns the sheet's outline, the result, the professor note and every theory item the

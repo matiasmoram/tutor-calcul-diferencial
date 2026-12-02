@@ -1,6 +1,7 @@
 import os
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Literal, cast
 from urllib.parse import urlsplit
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -51,18 +52,20 @@ class Config:
         self.PRODUCTION: bool = bool(os.getenv("RENDER")) or os.getenv("TUTOR_PRODUCCIO") == "1"
         # Who may open a practice session: "obert" (default), anyone; "lti", only who enters from the learning platform
         # (and whoever holds the professor key).
-        self.ACCESS_POLICY: str = (os.getenv("TUTOR_ACCES") or "obert").lower()
-        if self.ACCESS_POLICY not in ACCESS_POLICIES:
-            raise ValueError(f"TUTOR_ACCES={self.ACCESS_POLICY!r}: must be one of {ACCESS_POLICIES}")
+        access = (os.getenv("TUTOR_ACCES") or "obert").lower()
+        if access not in ACCESS_POLICIES:
+            raise ValueError(f"TUTOR_ACCES={access!r}: must be one of {ACCESS_POLICIES}")
+        self.ACCESS_POLICY: Literal["obert", "lti"] = cast(Literal["obert", "lti"], access)
         # Requests per client and minute to the endpoints that call a model (each one costs money).
         self.MODEL_REQUESTS_PER_MINUTE: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE", "20"))
         # The same, all clients together: a second line when many addresses share the budget (or fake one).
         self.MODEL_REQUESTS_PER_MINUTE_GLOBAL: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE_GLOBAL", "150"))
         # Who may start a live generation of a "Troba l'error" document or a "Cert o fals" quiz (minutes and
         # cents each): "professor" (default; students get the stored ones) or "tothom".
-        self.GENERATION_POLICY: str = os.getenv("TUTOR_GENERACIO", "professor").lower()
-        if self.GENERATION_POLICY not in GENERATION_POLICIES:
-            raise ValueError(f"TUTOR_GENERACIO={self.GENERATION_POLICY!r}: must be one of {GENERATION_POLICIES}")
+        generation = os.getenv("TUTOR_GENERACIO", "professor").lower()
+        if generation not in GENERATION_POLICIES:
+            raise ValueError(f"TUTOR_GENERACIO={generation!r}: must be one of {GENERATION_POLICIES}")
+        self.GENERATION_POLICY: Literal["professor", "tothom"] = cast(Literal["professor", "tothom"], generation)
         # Upper bound of one quiz generation, in seconds.
         self.QUIZ_GENERATION_DEADLINE_S: float = float(os.getenv("TUTOR_QUIZ_GENERATION_DEADLINE_S", "420"))
         # Upper bound of one "Troba l'error" document generation (every attempt and verification), in seconds.

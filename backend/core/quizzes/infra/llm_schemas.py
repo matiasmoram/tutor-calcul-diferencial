@@ -82,19 +82,18 @@ STUDENT_CHECK_SCHEMA: JsonObject = {
 }
 
 
-def grading_schema(ids: Sequence[str]) -> JsonObject:
-    evaluation = _object(
-        ["id", "idees", "justificacio", "feedback"],
+def grading_schema(n_ideas: int) -> JsonObject:
+    """One answer. The evidence comes before the judgement it supports."""
+    number: JsonObject = {"type": "integer", "enum": list(range(1, n_ideas + 1))}
+    return _object(
+        ["idees", "tracta_l_afirmacio", "justificacio", "feedback"],
         {
-            "id": {"type": "string", "enum": list(ids)},
-            "idees": _array(
-                _object(["num", "cita"], {"num": {"type": "integer"}, "cita": {"type": "string"}}),
-            ),
+            "idees": _array(_object(["num", "cita"], {"num": number, "cita": {"type": "string"}})),
+            "tracta_l_afirmacio": {"type": "boolean"},
             "justificacio": {"type": "string", "enum": list(JUSTIFICATIONS)},
             "feedback": {"type": "string"},
         },
     )
-    return _object(["avaluacions", "resum"], {"avaluacions": _array(evaluation), "resum": {"type": "string"}})
 
 
 def extraction_schema(ids: Sequence[str]) -> JsonObject:

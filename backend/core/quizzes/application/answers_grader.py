@@ -15,10 +15,11 @@ from core.quizzes.domain.exceptions import (
 )
 from core.quizzes.domain.ports import AnswerGrader, CheckEvaluator, ClaimExtractor
 from core.quizzes.domain.repository import QuizRepository, QuizSessionRepository
+from core.quizzes.domain.services.grading_scope import grading_theory, may_state_computation, needs_grader
 from core.quizzes.domain.services.scoring import MAX_STUDENT_CHECKS, grade_quiz, quoted_claims
 from core.quizzes.domain.services.sources import quiz_source
 from core.quizzes.domain.values.grading_claim import GRADING_CLAIM_TIMEOUT_S, GRADING_DEADLINE_S
-from core.quizzes.domain.values.grading_inputs import AnsweredStatement, GraderEvaluation, StudentClaims
+from core.quizzes.domain.values.grading_inputs import AnsweredStatement, GradedAnswer, StudentClaims
 from core.quizzes.domain.values.quiz_source import QuizSource
 from core.shared.domain.clock import Clock
 from core.shared.domain.exceptions import DomainException
@@ -27,6 +28,9 @@ from core.shared.domain.model_usage import ModelUsage
 from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
+# Calls of one grading in flight at once: a class submitting together must not hit the provider's rate limit.
+MAX_PARALLEL_CALLS = 4
+
 
 class AnswersGraderInput(BaseModel):
     answers: list[Answer] = Field(max_length=20)
@@ -34,8 +38,8 @@ class AnswersGraderInput(BaseModel):
 
 class AnswersGrader:
     """Grades a quiz once: the result reveals every verdict and solution, so a second submission gets the first
-    result back. The grader LLM and a transcriber of the student's computations run in parallel; sympy checks
-    those computations; code decides the score."""
+    result back. The grader LLM judges each written justification in a call of its own, in parallel with a
+    transcriber of the student's computations; sympy checks those computations; code decides the score."""
 
     def __init__(
         self,
@@ -115,21 +119,39 @@ class AnswersGrader:
             for s in quiz.statements
             if s.id in by_id and by_id[s.id].verdict
         ]
-        evaluations: dict[str, GraderEvaluation] = {}
-        transcribed: dict[str, list[StudentCheck]] = {}
-        summary: str = ""
-        call: ModelUsage | None = None
-        if answered:
-            verdict, claims = await asyncio.gather(self._grader.grade(source, answered), self._extract(answered))
-            evaluations = {e.statement_id: e for e in verdict.evaluations}
-            summary, call = verdict.summary, verdict.call
-            transcribed = {c.statement_id: c.checks for c in claims}
-        checked = await asyncio.to_thread(self._check_claims, answered, transcribed)
-        return grade_quiz(quiz, by_id, hints, evaluations, checked, summary, call)
+        justified = [a for a in answered if needs_grader(a.answer)]
+        graded, claims = await self._judge(source, justified)
+        transcribed = {c.statement_id: c.checks for c in claims}
+        checked = await asyncio.to_thread(self._check_claims, justified, transcribed)
+        evaluations = {k: g.evaluation for k, g in graded.items()}
+        call = ModelUsage.total([g.call for g in graded.values()])
+        return grade_quiz(quiz, by_id, hints, evaluations, checked, call)
+
+    async def _judge(
+        self, source: QuizSource, justified: Sequence[AnsweredStatement]
+    ) -> tuple[dict[str, GradedAnswer], list[StudentClaims]]:
+        """Every model call of the grading. One grader call that fails fails them all: a statement without a
+        judgement would count as one the student did not justify."""
+        slots = asyncio.Semaphore(MAX_PARALLEL_CALLS)
+
+        async def judge(answered: AnsweredStatement) -> GradedAnswer:
+            async with slots:
+                return await self._grader.grade(answered, grading_theory(self._course, source.topic, answered))
+
+        try:
+            async with asyncio.TaskGroup() as group:
+                judging = {a.statement.id: group.create_task(judge(a)) for a in justified}
+                extracting = group.create_task(self._extract([a for a in justified if may_state_computation(a.answer)]))
+        except ExceptionGroup as e:
+            # The other calls were cancelled: the first failure is the grading's.
+            raise e.exceptions[0] from None
+        return {k: t.result() for k, t in judging.items()}, extracting.result()
 
     async def _extract(self, answered: Sequence[AnsweredStatement]) -> list[StudentClaims]:
         """The transcription is optional: when it fails the grading goes on without student checks (it can only
         lower a grade), instead of throwing away the grader call already paid for."""
+        if not answered:
+            return []
         try:
             return await self._extractor.extract(answered)
         except DomainException as e:  # the port's failures (a failed model call)

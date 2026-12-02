@@ -92,8 +92,16 @@ def idea(num: int, quote: str) -> JsonObject:
     return {"num": num, "cita": quote}
 
 
-def grader(*evaluations: JsonObject, summary: str = "r") -> JsonObject:
-    return {"avaluacions": list(evaluations), "resum": summary}
+def graded_answer(
+    justification: str, *ideas: JsonObject, feedback: str = "", addresses_statement: bool = True
+) -> JsonObject:
+    """The grader's answer about one statement."""
+    return {
+        "idees": list(ideas),
+        "tracta_l_afirmacio": addresses_statement,
+        "justificacio": justification,
+        "feedback": feedback,
+    }
 
 
 def transcriber(**per_id: list[JsonObject]) -> JsonObject:
@@ -163,11 +171,11 @@ async def started_session(provider: SQLModelSessionProvider) -> SessionId:
     return started.session.id
 
 
-ANSWERS = AnswersGraderInput(answers=[Answer(statement_id="a1", verdict="fals", justification="sobre $y=x$")])
+ANSWERS = AnswersGraderInput(answers=[Answer(statement_id="a1", verdict="fals", justification="sobre $y=x$ val $1$")])
 
 
 def graded(feedback: str = "f") -> JsonObject:
-    return grader({"id": "a1", "idees": [idea(1, "sobre $y=x$")], "justificacio": "correcta", "feedback": feedback})
+    return graded_answer("correcta", idea(1, "sobre $y=x$"), feedback=feedback)
 
 
 class InterleavingLLM(ScriptedLLMClient):

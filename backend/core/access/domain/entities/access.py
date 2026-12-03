@@ -36,5 +36,9 @@ class Access(BaseModel):
         """Whose the sessions opened with this access are."""
         return SessionOwner(participant_id=self.participant_id, activity_id=self.activity_id)
 
+    @property
+    def is_professor(self) -> bool:
+        return self.role == "professor"
+
     def is_live(self, now: float) -> bool:
         return now < self.expires_at

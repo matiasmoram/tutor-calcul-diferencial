@@ -25,3 +25,8 @@ class AccessRequiredException(AccessException):
 
     def __init__(self) -> None:
         super().__init__("Per fer servir el tutor, obre l'activitat des d'Atenea.", 401)
+
+
+class ProfessorsOnlyException(AccessException):
+    def __init__(self) -> None:
+        super().__init__("Només per al professorat.", 403)

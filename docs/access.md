@@ -64,6 +64,20 @@ The course content (statements, notes, PDFs) is public either way. The rate limi
 a class behind the campus' address does not share one budget, and whoever may not practise is refused before any limit
 counts them.
 
+## What a professor sees
+
+| | Student | Professor of the activity | Whoever runs the tool (professor key, demo mode) |
+|---|---|---|---|
+| Their own sessions | Yes | Yes | Yes |
+| Solutions and traces while practising | No | Yes | Yes |
+| Reviews of the tutor's conversations | None | Those of their activity | Every one, the anonymous ones included |
+| The model setup | No | No | Yes |
+| Starting a live generation (`TUTOR_GENERACIO=professor`) | No | No | Yes |
+
+The scope is a value of the domain (`ReviewScope`), and the repository applies it in the query. Professors see each
+student as a code the tool gave them, the same in all their sessions, and no name. Two activities of one course are two
+scopes.
+
 ## Configuration
 
 `LTI_CONSUMER_KEY`, `LTI_SECRET` and `PUBLIC_BASE_URL`, all three or none. Without them `/lti/launch` does not exist.

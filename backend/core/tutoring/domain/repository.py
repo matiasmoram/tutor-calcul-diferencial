@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import ReviewScope
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
 from core.tutoring.domain.values.transcription import Transcription
@@ -37,8 +38,8 @@ class TutorSessionRepository(ABC):
         """In order."""
 
     @abstractmethod
-    async def recent_with_turns(self, limit: int) -> list[tuple[TutorSession, list[TutorTurn]]]:
-        """The `limit` most recently active sessions, most recent first, each with its turns in order."""
+    async def recent_with_turns(self, scope: ReviewScope, limit: int) -> list[tuple[TutorSession, list[TutorTurn]]]:
+        """The `limit` most recently active sessions of the scope, most recent first, each with its turns in order."""
 
     @abstractmethod
     async def add_transcription(

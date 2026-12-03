@@ -97,6 +97,6 @@ def test_the_transcription_and_session_list_json_is_pinned(
     scripted_llm.then(Stage.GUARD, OK)
     api.post(f"/api/sessions/{sid}/missatges", json={"text": "hola"})
     assert api.get("/api/professor/sessions").text == (
-        f'[{{"id":"{sid}","exercici":"t2-4c","inici":1700000000.0,"darrer":1700000000.0,"torns":1,"tancat":false,'
-        '"fallbacks":0,"rebutjos_guardia":0,"bucles":0,"mostrar_pas":0,"frustracio":0}]'
+        f'[{{"id":"{sid}","exercici":"t2-4c","alumne":null,"inici":1700000000.0,"darrer":1700000000.0,"torns":1,'
+        '"tancat":false,"fallbacks":0,"rebutjos_guardia":0,"bucles":0,"mostrar_pas":0,"frustracio":0}]'
     )

@@ -36,7 +36,7 @@ docker compose up --build   # http://localhost:8000
 ```
 
 - The app runs from the production image on Postgres 17, built from `supabase/migrations/`, with demo mode off.
-- The professor key is `prof-local` unless `TUTOR_CLAU_PROFESSOR` is set: open `http://localhost:8000/?prof=prof-local`
+- The professor key is `prof-local` unless `TUTOR_CLAU_PROFESSOR` is set: open `http://localhost:8000/#prof=prof-local`
   once and the browser keeps the key.
 - API keys come from `.env` when it exists. `DATABASE_URL` and `TUTOR_DEMO` from `docker-compose.yml` win over
   `.env`.
@@ -53,7 +53,7 @@ docker compose up --build   # http://localhost:8000
    - `DATABASE_URL` (see Supabase below);
    - `TUTOR_CLAU_PROFESSOR`. Generate it with `uv run python -c "import secrets; print(secrets.token_urlsafe(32))"`.
      It is not `generateValue`, because Render's base64 values may contain `+`, which arrives as a space in
-     `?prof=<key>`.
+     `#prof=<key>` (a fragment: it never reaches the server's log).
 3. Fixed in `render.yaml`: `LLM_PROVIDER=openai`, the per-stage models and efforts, `TUTOR_GENERACIO=professor` and
    `TUTOR_DEMO=0`. Production uses a small model for the tutor stages, the photo transcription and the two gradings;
    generation and verification keep the larger provider defaults (`backend/core/shared/llm/infra/stage_configs.py`).
@@ -75,8 +75,8 @@ Behaviour of the service:
   `DATABASE_URL` or `TUTOR_CLAU_PROFESSOR` is missing, or if `TUTOR_DEMO=1`. It logs one line with the effective
   configuration (provider, model per stage, database host, demo, professor key set or not, generation policy), never
   a secret.
-- `LLM_PROVIDER` defaults to `openai`. `GET /api/config` returns the provider and models only to professors (and in
-  demo mode); students get only their permissions.
+- `LLM_PROVIDER` defaults to `openai`. `GET /api/config` returns the provider and models only with the professor key
+  (and in demo mode); everyone else gets only their permissions.
 - **Client addresses.** The rate limits key on the rightmost `X-Forwarded-For` hop, the one Render's proxy appends.
   The image trusts forwarded headers only from private ranges (`FORWARDED_ALLOW_IPS`). Never set it to `*`: a client
   could then choose its own address and bypass the limit. Behind a CDN, add its ranges.

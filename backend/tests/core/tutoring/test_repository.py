@@ -2,7 +2,8 @@
 
 import pytest
 
-from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.domain.ids import ActivityId, ExerciseId, SessionId
+from core.shared.domain.ownership import ReviewScope, SessionOwner
 from core.shared.llm.client import Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application.turn_handler import TurnHandlerInput
@@ -11,6 +12,9 @@ from core.tutoring.domain.exceptions import ConcurrentTurnException, TutorSessio
 from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
 from tests.core.tutoring.builders import EX4C, OK, diagnosis_json, tutoring
 from tests.fakes.llm import ScriptedLLMClient
+from tests.owners import ACTIVITY, ANNA, BERNAT
+
+EVERYTHING = ReviewScope.everything()
 
 
 def _stuck_student_llm(turns: int) -> ScriptedLLMClient:
@@ -43,10 +47,10 @@ async def test_session_turns_and_professor_flags(session_provider: SQLModelSessi
 
     stored = await t.sessions.get(sid)
     assert stored.state.turns == 2 and stored.history[0].text == "no sé"
-    [row] = await t.browser.list_sessions()
+    [row] = await t.browser.list_sessions(EVERYTHING)
     assert row.turns == 2 and row.loops == 1 and not row.closed and row.frustration == 0
     assert row.model_dump()["bucles"] == 1 and row.model_dump()["exercici"] == "t2-4c"
-    transcript = await t.browser.transcript(sid)
+    transcript = await t.browser.transcript(sid, EVERYTHING)
     assert [turn.number for turn in transcript.turns] == [1, 2] and transcript.exercise_id == "t2-4c"
     assert transcript.turns[0].trace.model_dump()["pla"]["accio"] == "pista"
 
@@ -58,7 +62,39 @@ async def test_the_professor_view_of_an_unknown_or_empty_session_is_not_found(
     empty = (await t.starter.start(EX4C.id)).session.id
     for sid in (empty, SessionId.generate()):
         with pytest.raises(TutorSessionNotFoundException):
-            await t.browser.transcript(sid)
+            await t.browser.transcript(sid, EVERYTHING)
+
+
+async def test_a_professor_lists_and_reads_the_sessions_of_their_activity_only(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    t = tutoring(_stuck_student_llm(4), session_provider)
+    elsewhere = SessionOwner(participant_id=ANNA.participant_id, activity_id=ActivityId.generate())
+    sids: dict[SessionOwner | None, SessionId] = {}
+    for owner in (ANNA, BERNAT, elsewhere, None):
+        sids[owner] = (await t.starter.start(EX4C.id, owner)).session.id
+        await t.turns.handle(TurnHandlerInput(session_id=sids[owner], text="no sé", requester=owner))
+
+    scope = ReviewScope.of_activity(ACTIVITY)
+    rows = await t.browser.list_sessions(scope)
+    assert {r.id for r in rows} == {sids[ANNA], sids[BERNAT]}
+    assert {r.participant_id for r in rows} == {ANNA.participant_id, BERNAT.participant_id}
+    assert (await t.browser.transcript(sids[ANNA], scope)).turns
+    for hidden in (elsewhere, None):
+        with pytest.raises(TutorSessionNotFoundException):
+            await t.browser.transcript(sids[hidden], scope)
+    assert len(await t.browser.list_sessions(EVERYTHING)) == 4
+
+
+async def test_the_limit_of_the_list_counts_the_sessions_of_the_activity(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    t = tutoring(_stuck_student_llm(3), session_provider)
+    for owner in (ANNA, None, None):  # the activity's session is the oldest
+        sid = (await t.starter.start(EX4C.id, owner)).session.id
+        await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé", requester=owner))
+    [row] = await t.browser.list_sessions(ReviewScope.of_activity(ACTIVITY), limit=1)
+    assert row.participant_id == ANNA.participant_id
 
 
 async def test_saving_a_turn_on_a_stale_version_is_a_conflict(session_provider: SQLModelSessionProvider) -> None:

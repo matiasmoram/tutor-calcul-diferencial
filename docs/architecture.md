@@ -30,8 +30,9 @@ importable from the server, the scripts and the tests). The reference implementa
     `infra/`.
 - `apps/tutor_api/` is the FastAPI app and composition root. `server.py`'s lifespan builds the process-wide objects
   (course, challenge catalogue, LLM client stack, sympy pool, rate limiters, generation single-flights).
-  `endpoints/` has one module per context, `schemas/` the wire DTOs, and `dependencies.py` the shared providers,
-  professor check, rate limits and domain-error translation.
+  `endpoints/` has one module per context, `schemas/` the wire DTOs, and `dependencies.py` the shared providers, the
+  facts of each request (the `Viewer` of `core/access`, which decides what it may do), rate limits and domain-error
+  translation.
 - `settings/` holds `Config`, read from the environment. It is read only in composition roots and in the infra
   factories they hand it to (`core/shared/llm/infra/factory.py`, `stage_configs.py`).
 

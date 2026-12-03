@@ -96,14 +96,15 @@ Failures close: a judge error or invalid output rejects the draft, and a sympy c
 
 ## Professor view
 
-With the professor key (`?prof=<key>` once, then stored in the browser and sent as `X-Clau-Professor`):
+For a professor who entered from their activity, and with the professor key (`#prof=<key>` once, then stored in the
+browser and sent as `X-Clau-Professor`):
 
 - Starting a session also returns the sheet's outline, the result, the professor note and every theory item the
   sheet cites, marked reserved or not.
 - Each turn returns the full `TurnTrace`: diagnosis, plan, released content and theory, every draft with its code
   problems and judge verdict, previous and new state, and every model call with tokens and latency. Students get only
   `{"fallback": true|false}`.
-- `#/professor` lists sessions with flags (fallbacks, rejected drafts, loops, steps shown, frustration) and replays any
+- `#/professor` lists the sessions of their activity (every session, with the key) with flags (fallbacks, rejected drafts, loops, steps shown, frustration) and replays any
   session turn by turn.
 
 ## Solution sheet format

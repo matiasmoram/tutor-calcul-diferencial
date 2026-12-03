@@ -20,8 +20,10 @@ code, not a legal opinion, and ends with what is not decided.
 Names and emails are never read from a launch, so they are not in the database, the logs or the exports. The students'
 own text is kept as written, and can say anything.
 
-In the student's browser: the access token, until the tab closes (`sessionStorage`), and drafts of answers in Cert o fals
-and Construeix el contraexemple (`localStorage`, which stays on a shared computer until they are handed in).
+In the student's browser, until the tab closes (`sessionStorage`): the access token, the unsent message of each tutor
+exercise, the unsent explanations of each Troba l'error document and the last exercise opened (for «Continua»); a new
+entry from the platform clears all but the token. Drafts of answers in Cert o fals and Contraexemples are in
+`localStorage`, which stays on a shared computer until they are handed in.
 
 In the server log: the address and path of each request (the web server's own line; the professor key travels in the
 fragment, `#prof=`, which never reaches it), the activity and the role of each launch,

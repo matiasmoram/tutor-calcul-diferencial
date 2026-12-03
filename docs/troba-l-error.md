@@ -35,21 +35,28 @@ Each document has a **layout** (`format` in the API), chosen by the student:
 
 ## Student flow
 
-1. Pick a source, a difficulty and a layout. Sources with a ready document are marked per layout; "Una altra" asks
-   for a different document. If the source has none ready in the chosen layout but has in the other, the page
-   offers or opens the other one.
-2. **Document sencer**: the whole document is shown as numbered paragraphs (for a result of the notes, the
-   statement first, then the proof), with the number of errors it contains. The student highlights a span inside
-   one paragraph (a formula is selected whole) and writes why it is wrong, as many times as they want, then submits
-   once. The correction shows the score, which errors were found, the verdict and feedback on each highlight, and for
-   every error its quote, explanation and correction. A missed error first shows only its paragraph, with an optional
-   hint and a button to reveal it.
-3. **Pas a pas**: the student sees a roadmap with the title of every part and which ones they must review. The first
-   flawed part is shown; they highlight and explain inside it only (the earlier parts, shown correct, are context
-   and cannot be marked). They can ask for the part's hint, which lowers that part's score. Submitting grades that
-   part and shows its error, correction and feedback, then the correct text of the clean parts up to the next flawed
-   part, which opens. After the last flawed part comes the final result: the score of each part, the totals and the
-   whole correct resolution.
+1. `#/errades` is one page with two tabs, **Teoremes** (`#/errades/teoria`) and **Resolucions** (`#/errades/problemes`,
+   the index of the collection, then the problem sheet `#/errades/tema-N`), and the layout chosen above them (remembered
+   in the browser). Each row names the difficulties ready in that layout, or in the other one; a row with nothing ready
+   is text, not a link, unless the viewer may generate. On a document, «Un altre document» asks for a different one. If
+   the source has none ready in the chosen layout but has in the other, the page opens the other one with a notice.
+2. The document page is a workspace: the document on the sheet (paragraphs numbered in the margin), the notes on the
+   desk beside their paragraph (under 900 px, under it), and a bar at the bottom with the count and the action.
+   «Com es puntua» gives the scoring rules. **Document sencer**: the whole document is shown (for a result of the notes,
+   the statement first, then the proof). The student selects a span inside one paragraph (a formula is selected whole;
+   with the keyboard, the arrows choose a word, Shift extends and Enter marks), presses «Marca com a error» and writes
+   why it is wrong, as many times as they want, then submits once. The correction shows the score («72 / 100») with
+   the score of each error, which errors were found, the verdict and feedback on each mark, and for every error its
+   quote, explanation and correction. A missed error first shows only its paragraph, with an optional hint and a button
+   to reveal it. Unsent marks are kept per document in the tab's sessionStorage, so a reload that opens the same
+   document gives them back.
+3. **Pas a pas**: the parts are a row of numbers above the document, with the title of every part in it and the ones
+   to review marked. The first flawed part is shown; they mark and explain inside it only (the earlier parts, shown
+   correct, are context and cannot be marked; the later ones show only their title). They can ask for the part's hint
+   («Pista (−15 %)»), which lowers that part's score. Submitting grades that part and shows its error, correction and
+   feedback, then the correct text of the clean parts up to the next flawed part, which opens. After the last flawed
+   part comes the final result: the score, the score of each part, the totals and the whole correct resolution, and
+   for a problem a link to solve it with the tutor.
 4. In the theory activity, the original item of the notes is shown at the end of either layout. Until then only its
    label is shown: its original statement is the answer key.
 

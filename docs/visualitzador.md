@@ -1,79 +1,98 @@
 # Visualitzador (Beta)
 
-Code: `frontend/visual.js` (core: library loading, formulas, routing, home page), `frontend/visual-eines.js` (the three
-tools), `frontend/visual-latex.js` (the statement reader). Route: `#/visual`.
+One plot for functions of two variables, maps $F:\mathbb{R}^2\to\mathbb{R}^2$ and sets of the plane. It opens as a page
+(`#/visual`), in the **Gràfic** tab of the tutor's dock, and beside the form of each challenge of
+[Contraexemples](contraexemples.md). Everything runs in the browser: no endpoint, no model, nothing stored.
 
-Beta: the tools are in testing and their numerical results may contain errors. The UI marks the mode accordingly.
+The UI says it is in testing and numerical: «En proves. El càlcul és numèric: orienta, no demostra.»
 
-## Purpose
+## Files
 
-Plots and numerical analysis of functions of two variables, aimed at the exercises of the course: level curves,
-gradients, limits along paths, differentiability, extrema on a region, changes of variables. It runs entirely in the
-browser. There is no backend endpoint, no model and nothing stored.
+| File | What it does |
+|---|---|
+| `frontend/visual-core.js` | `Vis`: the parser of formulas as students type them, evaluation with exact first and second derivatives (forward mode, no symbolic algebra), printers (app syntax, sympy, TeX), sampling and level curves, and the numerical studies (limits, directional derivatives, critical points, extrema on a set, windows). No DOM, no libraries. |
+| `frontend/visual-latex.js` | `Vis.latex`: reads the statement of an exercise (LaTeX) and gives the options of the plot. |
+| `frontend/visual-map.js` | `Vis.createMap`: the canvas map (equal units on both axes, pan, zoom, drag, keyboard, touch). |
+| `frontend/visual-3d.js` | `Vis.create3d`: the surface, with Plotly's gl3d bundle loaded the first time a surface is shown. |
+| `frontend/visual.js` | `mountVisual`, `visualForExercise`, `viewVisual`, `visualLink`. |
+| `frontend/visual.css` | Layout and look, with the tokens of `style.css`. |
+| `scripts/frontend/*.test.mjs` | Node tests of `visual-core.js` and `visual-latex.js`: `node --test scripts/frontend/visual-core.test.mjs scripts/frontend/visual-latex.test.mjs`. |
 
-## Tools
+## What the student sees
 
-| Tool | Route | What it shows |
-|---|---|---|
-| Explorador f(x,y) | `#/visual/explorador` | Surface and contour map. Clicking a point gives $f$, $\nabla f$, the tangent plane and the Hessian. Critical points are found and classified. Constraints and regions, one per line (`x^2+y^2 <= 1`; `<` marks an open boundary), give the candidates for absolute extrema: interior critical points, Lagrange points on each boundary curve, corners where two constraints meet, and singular points of a constraint. The result is a max or min, or a sup or inf not attained on an open boundary, with a note when the region is compact |
-| Anàlisi en un punt | `#/visual/punt` | At a point $a$: the limit along the paths $y-b=m(x-a)^k$ ($k$ = 1 or 2) as a function of $m$, $\sup\lvert f-L\rvert$ on circles of radius $r$, the directional derivative by its definition against $\nabla f\cdot u$, and the tangent-plane error $E(r)$. The value $f(a)$ can be set separately, for piecewise functions |
-| Canvis de variables | `#/visual/canvis` | How $F:\mathbb{R}^2\to\mathbb{R}^2$ deforms a grid, the sign of $\det JF$ (local invertibility, fold curves), and $F$ against $DF(a)$ on a small square |
+- **Formula.** One field. It reads `2x`, `xy`, `x²`, `|x|`, `√x`, `sin x`, `sin²x`, `ln`, `tg`, `arctan`, implicit
+  products, a decimal comma and `**`; `x^(1/3)` and other odd roots are the real ones (as in Contraexemples). A pair
+  `(x²y, xy²)` is a map. Errors are in Catalan and point at the place; the last valid drawing stays, faded.
+  Other letters are parameters with a slider (`a`, `b` of $ax^2+by^2$).
+- **Chips** for a function: **Nivells** (level curves, the curve through the point in red, levels that the student
+  types), **Límit** (a path through $a$ with a handle; family recta, paràbola, $x=my^2$; the strip shows $f$ on the path
+  on both sides of $t=0$; «Cercles» shows $\sup|f-L|$ on circles), **Derivades** (direction $u$ with a handle; the strip
+  shows $t\mapsto f(a+tu)$; «Pla tangent» draws the plane and lets the strip show the error of the plane), **Extrems**
+  (restrictions, the region, $f$ along its boundary, the point snaps to the boundary). A map has no chips: domain with
+  its grid and a small square, image of both, «DF(a)» and «det JF = 0» on request. A set without $f$ shows the set.
+- **Corbes / Superfície.** In the dock one at a time; on the page side by side when there is room. The point of the map
+  is a red ring on the surface, projected with the camera: dragging does not redraw the surface.
+- **Values.** Only $f$ at the point. Gradient, slope, Hessian, Jacobian, critical points, candidates and conclusions are
+  under «Més», one button each. From an exercise each button first asks «Què creus que veuràs?» (the answer stays in the
+  page, «Salta» skips it).
+- **Cita al missatge** (dock) writes a sentence with the numbers on screen into the tutor's box, never sends it.
 
-Each tool lists the topics it serves and links the items of the notes it relies on.
+Colours: level curves from `--c1` (low values) to `--c3` (high), on a fill from a 22 % tint of `--blue` (low) to the
+sheet (high); the point, the curve through it and the gradient in `--point`; paths and constraints in `--ink` (path 2
+dashed); everything else in the text inks. Contrast of every curve with every fill: at least 3.7:1 (light) and 4.8:1
+(dark).
 
 ## Opening from an exercise
 
-The statement of an exercise gets a "Visualitza" button when `extractVisual()` can read a function from its LaTeX.
-The button opens the right tool in a new tab with the functions filled in:
+`visualForExercise(ex)` (= `Vis.latex.forExercise`) returns the options or `null` when there is nothing concrete to draw.
+It reads every definition $f(x,y)=\dots$, $F(u,v)=(\dots,\dots)$, $F_1$, $F_2$, $(r,\varphi)\mapsto(\dots)$, with variables
+$(x,y)$, $(s,t)$, $(u,v)$, $(r,\varphi)$; functions by cases (the value at a point, a curve where it is defined apart, a
+set of the statement: indicator functions), limits, points of the prose ($a=(1,0)$, «en el punt $(4,1)$»,
+$\frac{\partial f}{\partial y}(1,1)$, $F(2,1)$), directions ($\mathbf v=(2,1)$), sets $\{(x,y)\mid\dots\}$,
+$[a,b]\times[c,d]$, bare equations and inequalities, parameters with their range ($a,b\in\mathbb{R}^+$), the levels a
+statement names, and $\gamma(t)$. It skips what it cannot read: functions of three variables, abstract functions, integrals,
+the points of a question about the inverse. The chip is chosen from the statement (limit, differentiability, extrema…).
 
-- a map $F=(F_1,F_2)$ opens Canvis de variables;
-- a function and a point with no constraints (`\lim_{(x,y)\to(a,b)}`, or a `cases` definition with a special point,
-  or a formula followed by "si $(x,y)\neq a$" and $f(a)=c$) opens Anàlisi en un punt with $a$ and $f(a)$;
-- otherwise a function $f(x,y)=\dots$ opens the Explorador, with any constraints and regions
-  (`\{(x,y)\mid \dots\}`, bare inequalities) found in the statement.
+On the 333 exercises of temes 1-6: 157 open a plot (before: 121, of which 42 opened a wrong function or missed the point
+of the question).
 
-`latexToExpr()` translates LaTeX into math.js syntax (fractions, roots, powers, trigonometric and hyperbolic
-functions, `\ln`, absolute values, `cases`). Anything it cannot read is skipped, never guessed, and functions of three
-variables are left out. Statements that are proofs, or that have no concrete function, get no button.
+## Numerical studies (visual-core.js)
 
-Results that would give an exercise away stay behind a click: "Troba els punts crítics", "Calcula els candidats" and
-"Mostra la conclusió". The tab notes which exercise the functions were read from.
+- **Limit at $a$** (`Vis.limit`): 32 paths (16 lines, curves $y=\pm m t^k$ and $x=\pm m t^k$, $k=2,3,\tfrac12,\tfrac13$),
+  both sides, sampled at $t=10^{-2},\dots,10^{-8}$; a path *settles* when three samples in a row agree to $10^{-3}$
+  relative. States: `camins` (two paths settle at different values), `existeix` (all agree on $L$ and
+  $\sup_{|x-a|=r}|f-L|$ shrinks), `evitable` (the same, and $f(a)\neq L$), `dubtos` (paths agree but the circles do not
+  shrink, or a quarter of the paths do not settle), `inestable`, `nodef`. $L$ is the common value of the paths, never
+  $f(a)$. Known blind spot: a path flatter than every power ($y=e^{-1/x^2}$) is not tried.
+- **Critical points** (`Vis.critical`): Newton with the exact Hessian from a grid of seeds, within 400 ms. A point is
+  degenerate when the smallest eigenvalue is not larger than its own variation at $10^{-3}$ of the window; more than 8
+  degenerate points, or 3 in line, means a curve of critical points and no list.
+- **Extrema on a set** (`Vis.candidates`): interior critical points, Lagrange points on each boundary curve, corners and
+  singular points. Bounded if the set does not reach the edge of a window three times larger; a strict inequality opens
+  the set only where its curve meets the rest; $f$ constant on a curve is reported as such; a candidate is called máxim or
+  mínim only if no sampled point of the set does better.
 
-The [Construeix el contraexemple](contraexemples.md) mode links a submitted function to Anàlisi en un punt at the
-origin in the same way.
+## Links and the page
 
-## Deep links
+`visualLink(params)` builds `#/visual?f=…&a=…&fa=…&g=…&mode=…` (`g`: constraints separated by `;`; `F1`, `F2` for a map).
+The old links `#/visual/explorador?f=&g=`, `#/visual/punt?f=&a=&fa=` and `#/visual/canvis?F1=&F2=` still open. The page
+writes its state into the URL with `history.replaceState` (no new history entry), so a reload or a link keeps it, and a
+change of theme only repaints.
 
-Every state that can be opened from outside is a hash URL, built by `visualLink()`. Any page can link to a tool with
-its functions filled in:
+## Component
 
-| Tool | URL | Parameters (math.js syntax, URL-encoded) |
-|---|---|---|
-| Explorador | `#/visual/explorador?f=…&g=…` | `f`: the function; `g`: constraints separated by `;` |
-| Anàlisi en un punt | `#/visual/punt?f=…&a=…&fa=…` | `f`: the function off $a$; `a`: the point as `x,y`; `fa`: the value $f(a)$, optional |
-| Canvis de variables | `#/visual/canvis?F1=…&F2=…` | the two components of $F$ |
+`mountVisual(container, opts)` with `opts = { f, a, fa, pieces, constraints, curves, map, paths, direction, bound, params,
+labels, mode, compact, readOnly, reveal, source, actions, onChange, onError, others, examples }` returns
+`{ set, state, cite, path, resize, focusPoint, snapshot, destroy, node }`. `path()` gives the path on screen in app syntax
+and in sympy syntax. One WebGL context at a time: a new surface releases the previous one.
 
-Any of them may add `ex=<exercise id>`, which only labels where the functions came from.
+## Libraries
 
-## Implementation
-
-- **Libraries.** Plotly.js 3.1.1 draws and math.js 14.0.1 parses and differentiates. Both load lazily from cdnjs on
-  the first visit to `#/visual`, pinned with Subresource Integrity hashes, so a changed file on the CDN is refused,
-  not run. Without a network connection the tools show an error and the rest of the app keeps working.
-- **Formulas.** Each formula is parsed once into a real-valued math.js instance (`sqrt(-1)` is `NaN`, not complex).
-  Partial derivatives are symbolic when math.js can differentiate the expression, with central finite differences as
-  the fallback.
-- **KaTeX coexistence.** math.js installs a global `math` that would shadow the app's KaTeX `math()` helper;
-  `loadVisLibs()` takes the math.js instance and restores the app's function.
-- **Verdicts are numerical and say so** ("numèricament"). Point analysis samples circles and tries several path
-  families ($y-b=m(x-a)^k$ and $x-a=m(y-b)^k$, $k$ = 1, 2, 3) before concluding, since circles alone miss paths that
-  hug an axis.
-- Plots are redrawn with the matching palette when the system switches between light and dark mode.
+Plotly 3.1.1, gl3d bundle (437 KB brotli instead of 1.09 MB of the full bundle), from cdnjs with Subresource Integrity,
+loaded only when a surface is shown. math.js is no longer used. Without a connection the map, the strips and every number
+still work; only the surface says «No s'ha pogut carregar la superfície. Comprova la connexió.»
 
 ## Limits
 
-- Everything is floating point. A limit "exists numerically" or a function is "differentiable numerically": these are
-  strong hints, not proofs. The rigorous checker is [Construeix el contraexemple](contraexemples.md).
-- Only functions of two variables, and maps from $\mathbb{R}^2$ to $\mathbb{R}^2$.
-- The statement reader covers the common notations of the collection; unusual LaTeX leaves the button out rather than
-  opening a wrong function.
+Everything is floating point: a limit «sembla» to exist, a function «seria» differentiable. The rigorous checker is
+[Contraexemples](contraexemples.md).

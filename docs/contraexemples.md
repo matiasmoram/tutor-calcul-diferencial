@@ -1,4 +1,4 @@
-# Construeix el contraexemple (Beta)
+# Contraexemples (Beta)
 
 Code: `backend/core/counterexamples/`. Challenges: `backend/contraexemples/reptes.yaml`. Route: `#/contraexemples`.
 
@@ -15,15 +15,22 @@ computed with sympy.
 
 ## Student flow
 
-1. Pick one of the 13 challenges. Each shows its statement, the items of the notes it is about, a hint, and the
-   properties to achieve, each with what kind of certificate it needs.
-2. Write $f(x,y)$ off the origin and $f(0,0)$ in sympy syntax (`x**2*y/(x**4+y**2)`, `Abs`, `sqrt`, `cbrt`, `sin`,
-   `exp`…), plus a certificate for each property that needs one.
-3. Submit. Each property comes back with a status, a reason and the computations behind it (LaTeX lines). A failed
-   property shows the definition to review ("Repassa").
-4. Once every property passes, the challenge's authored example is revealed with its explanation and the items of the
-   notes that contain such an example. A "Visualitza" link opens the function in the point-analysis tool of the
-   [Visualitzador](visualitzador.md).
+1. Pick one of the 13 challenges (`#/contraexemples`, grouped by tema, with the difficulty as text). A challenge is a
+   workspace: on the sheet, the statement, the items of the notes it is about («Teoria:»), the fields of $f$ and the
+   properties; beside it, in the dock's **Gràfic** tab, the plot of the $f$ being written (`mountVisual` of the
+   [Visualitzador](visualitzador.md)). «Comprova» is in the bar at the bottom of the sheet.
+2. Write $f(x,y)$ off the origin and $f(0,0)$, plus a certificate for each property that needs one. One syntax for the
+   whole app: the field reads what the Visualitzador reads (`2x`, `x²`, `|x|`, `√x`, `x^2`, `**`, `Abs`, `cbrt`…) and
+   `frontend/visual-core.js` prints it in sympy syntax before the request; a formula it cannot read is reported at the
+   field and nothing is sent. «Sintaxi» opens the rules. The fields have no example values (the old ones were answers).
+3. The plot follows the property being edited: the paths typed are drawn (path 2 dashed) with $f$ along them for
+   $t	o0^+$; a bound $G(r)$ is drawn against $\sup_{|x|=r}|f-f(0,0)|$ (or $|R|/r$ for differentiability) for
+   $0<r\le0.5$, the range the checker samples; a direction is drawn as an arrow. «Fes servir aquest camí» copies the path
+   dragged on the plot into the first empty path of the property. The plot never gives a verdict.
+4. Submit. Each property comes back with a status (Demostrat, Plausible, No es compleix, No demostrat), a reason and the
+   computations behind it. A failed property shows what to review («Repassa:»). Verdicts are painted only on the
+   challenge they were asked for; a draft of every challenge stays in the browser.
+5. Once every property passes, «Una solució» shows the authored example with its explanation.
 
 ## Properties and certificates
 

@@ -51,7 +51,7 @@ applies it before any claim or model call: to anyone but its owner a session doe
 back, or opens another tab, goes on with their session; from another activity they do not.
 
 A session opened without entering from a platform has no owner, and is reachable by whoever knows its id, as before.
-The construeix el contraexemple mode stores nothing, so it has no owners.
+The Contraexemples mode stores nothing, so it has no owners.
 
 `TUTOR_ACCES` decides who may open a session:
 

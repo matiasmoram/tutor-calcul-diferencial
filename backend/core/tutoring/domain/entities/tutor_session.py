@@ -1,11 +1,12 @@
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.domain.ownership import OwnedSession, SessionOwner
 from core.tutoring.domain.values.chat_message import ChatMessage
 from core.tutoring.domain.values.session_state import SessionState
 
 
-class TutorSession(BaseModel):
+class TutorSession(OwnedSession):
     """A student working on one exercise with the tutor: the conversation and the policy's state.
 
     The database holds the only copy. ``version`` is the stored version this object was read at: saving a turn on
@@ -20,8 +21,8 @@ class TutorSession(BaseModel):
     updated_at: float
 
     @classmethod
-    def start(cls, exercise_id: ExerciseId, now: float) -> "TutorSession":
-        return cls(id=SessionId.generate(), exercise_id=exercise_id, created_at=now, updated_at=now)
+    def start(cls, exercise_id: ExerciseId, now: float, owner: SessionOwner | None = None) -> "TutorSession":
+        return cls(id=SessionId.generate(), exercise_id=exercise_id, created_at=now, updated_at=now, owner=owner)
 
     @property
     def closed(self) -> bool:

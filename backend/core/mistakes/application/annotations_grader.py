@@ -13,6 +13,7 @@ from core.mistakes.domain.exceptions import (
     MistakeGradingTimeoutException,
     MistakeLayoutMismatchException,
     MistakeSessionAlreadyGradedException,
+    MistakeSessionNotFoundException,
 )
 from core.mistakes.domain.ports import AnnotationGrader
 from core.mistakes.domain.repository import MistakeExerciseRepository, MistakeSessionRepository
@@ -22,6 +23,7 @@ from core.mistakes.domain.values.grading_claim import GRADING_CLAIM_TIMEOUT_S, G
 from core.mistakes.domain.values.mistake_source import TheorySource
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
 
@@ -49,9 +51,13 @@ class AnnotationsGrader:
         self._grader = grader
         self._clock = clock
 
-    async def grade(self, session_id: SessionId, annotations: list[Annotation]) -> AnnotationsGrading:
+    async def grade(
+        self, session_id: SessionId, annotations: list[Annotation], requester: SessionOwner | None = None
+    ) -> AnnotationsGrading:
         check_annotations(annotations)
         session = await self._sessions.get(session_id)
+        if not session.belongs_to(requester):
+            raise MistakeSessionNotFoundException(session_id)
         if session.layout != "sencer":
             raise MistakeLayoutMismatchException(session_id, session.layout)
         if session.grading is not None:

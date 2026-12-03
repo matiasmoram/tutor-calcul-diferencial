@@ -43,6 +43,27 @@ minutes, once. It is how LTI 1.1 works, and the tool shows the activity entered.
 The name and the email that a platform may send are never read. In Moodle, set both privacy options of the tool (share
 the launcher's name, share the launcher's email) to *Never*.
 
+## Whose a session is
+
+Every practice session (tutor, Troba l'error, Cert o fals) is stored with its owner: the participant and the activity
+they entered from. The rule is `OwnedSession.belongs_to` (`backend/core/shared/domain/ownership.py`), and each use case
+applies it before any claim or model call: to anyone but its owner a session does not exist (404). A student who comes
+back, or opens another tab, goes on with their session; from another activity they do not.
+
+A session opened without entering from a platform has no owner, and is reachable by whoever knows its id, as before.
+The construeix el contraexemple mode stores nothing, so it has no owners.
+
+`TUTOR_ACCES` decides who may open a session:
+
+| Value | Who |
+|---|---|
+| `obert` (default) | Anyone; who enters from a platform has their sessions as theirs |
+| `lti` | Only who enters from a platform, and whoever holds the professor key |
+
+The course content (statements, notes, PDFs) is public either way. The rate limits count each participant by itself, so
+a class behind the campus' address does not share one budget, and whoever may not practise is refused before any limit
+counts them.
+
 ## Configuration
 
 `LTI_CONSUMER_KEY`, `LTI_SECRET` and `PUBLIC_BASE_URL`, all three or none. Without them `/lti/launch` does not exist.

@@ -16,6 +16,7 @@ from apps.tutor_api.dependencies import (
     get_sympy_pool,
     may_generate,
     model_rate_limited,
+    session_owner,
 )
 from apps.tutor_api.schemas.course import TheoryIndexEntryResponse
 from apps.tutor_api.schemas.quizzes import (
@@ -44,6 +45,7 @@ from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLMo
 from core.quizzes.infra.sympy_check_evaluator import SympyCheckEvaluator
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.session_provider import SQLModelSessionProvider
@@ -124,9 +126,10 @@ async def start_quiz(
     body: NewQuizRequest,
     starter: QuizSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    owner: SessionOwner | None = Depends(session_owner),
 ) -> QuizSessionResponse:
     request = QuizSessionStarterInput(
-        source_id=body.font, difficulty=body.dificultat, fresh=body.nova, avoid_id=body.excepte
+        source_id=body.font, difficulty=body.dificultat, fresh=body.nova, avoid_id=body.excepte, owner=owner
     )
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
@@ -142,9 +145,14 @@ async def start_quiz(
 
 
 @router.post("/api/afirmacions/sessions/{session_id}/pista/{statement_id}")
-async def reveal_hint(session_id: str, statement_id: str, hints: HintRevealer = Depends(_get_hints)) -> HintResponse:
+async def reveal_hint(
+    session_id: str,
+    statement_id: str,
+    hints: HintRevealer = Depends(_get_hints),
+    requester: SessionOwner | None = Depends(session_owner),
+) -> HintResponse:
     """Hints are served one at a time and recorded: a used hint lowers that statement's score."""
-    revealed = await hints.reveal(_session_id(session_id), statement_id)
+    revealed = await hints.reveal(_session_id(session_id), statement_id, requester)
     return HintResponse(id=revealed.statement_id, pista=revealed.hint)
 
 
@@ -155,13 +163,14 @@ async def grade_answers(
     course: Course = Depends(get_course),
     grader: AnswersGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> QuizGradingResponse:
     sid = _session_id(session_id)
     if any(a.verdict for a in body.respostes):
         ensure_api_key(config)
     with domain_errors("La correcció"):
-        grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes))
-        quiz_items = await grader.cited_theory(sid)
+        grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
+        quiz_items = await grader.cited_theory(sid, requester)
     return QuizGradingResponse.from_entity(grading, [course.theory[i] for i in quiz_items if i in course.theory])
 
 

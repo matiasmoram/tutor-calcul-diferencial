@@ -6,6 +6,7 @@ from core.course.domain.entities.problem_sheet import ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import ExerciseId
+from core.shared.domain.ownership import SessionOwner
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.repository import TutorSessionRepository
 from core.tutoring.domain.services.theory_access import SheetTheoryUse, background_theory, sheet_theory
@@ -27,9 +28,9 @@ class SessionStarter:
         self._sessions = sessions
         self._clock = clock
 
-    async def start(self, exercise_id: ExerciseId) -> StartedSession:
+    async def start(self, exercise_id: ExerciseId, owner: SessionOwner | None = None) -> StartedSession:
         ex = self._course.exercise(exercise_id)
-        session = TutorSession.start(ex.id, self._clock.now())
+        session = TutorSession.start(ex.id, self._clock.now(), owner)
         await self._sessions.add(session)
         return StartedSession(
             session=session,

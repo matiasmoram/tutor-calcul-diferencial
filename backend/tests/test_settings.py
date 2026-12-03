@@ -19,6 +19,7 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "LTI_PREVIOUS_SECRET",
         "PUBLIC_BASE_URL",
         "TUTOR_PRODUCCIO",
+        "TUTOR_ACCES",
         "TUTOR_CLAU_PROFESSOR",
         "TUTOR_DEMO",
         *KEYS,
@@ -170,6 +171,25 @@ def test_the_secrets_of_a_launch_are_the_current_one_and_the_previous(monkeypatc
     assert Config().lti_secrets == ["secret"]
     monkeypatch.setenv("LTI_PREVIOUS_SECRET", "old")
     assert Config().lti_secrets == ["secret", "old"]
+
+
+def test_access_is_open_unless_it_is_closed_to_the_platform(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert Config().ACCESS_POLICY == "obert"
+    monkeypatch.setenv("TUTOR_ACCES", "LTI")
+    assert Config().ACCESS_POLICY == "lti"
+    monkeypatch.setenv("TUTOR_ACCES", "ningú")
+    with pytest.raises(ValueError, match="TUTOR_ACCES"):
+        Config()
+
+
+def test_access_from_the_platform_only_needs_its_launches(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("TUTOR_ACCES", "lti")
+    [problem] = Config().startup_problems()
+    assert problem.startswith("TUTOR_ACCES=lti")
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    assert Config().startup_problems() == []
 
 
 def test_the_sympy_worker_memory_cap(monkeypatch: pytest.MonkeyPatch) -> None:

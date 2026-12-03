@@ -7,7 +7,7 @@ from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
-from core.access.domain.exceptions import AccessEndedException
+from core.access.domain.exceptions import AccessEndedException, AccessRequiredException
 from core.access.infra.sqlmodel_repository import SQLModelAccessRepository, SQLModelActivityRepository
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
@@ -16,6 +16,7 @@ from core.mistakes.application.mistake_exercise_provider import MistakeGeneratio
 from core.quizzes.application.quiz_provider import QuizGenerations
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.exceptions import DomainException
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.session_provider import SQLModelSessionProvider
@@ -114,23 +115,50 @@ def client_key(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
-def rate_limited(request: Request, state: AppState = Depends(get_state)) -> None:
+def rate_limited(
+    request: Request,
+    state: AppState = Depends(get_state),
+    entered: EnteredActivity | None = Depends(entered_activity),
+) -> None:
     """Per client, for the endpoints that cost something (a model call, sympy workers, a stored row): a client over
-    its budget gets a 429 before any cost."""
-    if not state.limiter.allow(client_key(request)):
+    its budget gets a 429 before any cost. Who entered from the platform is their own client: a whole class may share
+    the campus' address."""
+    if not state.limiter.allow(f"participant {entered.access.participant_id}" if entered else client_key(request)):
         raise HTTPException(429, "Massa peticions seguides. Espera un minut i torna-ho a provar.")
-
-
-def model_rate_limited(request: Request, state: AppState = Depends(get_state)) -> None:
-    """For the endpoints that call a model: the per-client budget, then the budget of all clients together."""
-    rate_limited(request, state)
-    if not state.global_limiter.allow("*"):
-        raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
 
 
 def require_professor(professor: bool = Depends(is_professor)) -> None:
     if not professor:
         raise HTTPException(403, "Només per al professorat.")
+
+
+def must_enter(
+    entered: EnteredActivity | None = Depends(entered_activity),
+    professor: bool = Depends(is_professor),
+    config: Config = Depends(get_config),
+) -> bool:
+    """Whether this viewer has to enter from the learning platform before practising (TUTOR_ACCES)."""
+    return config.ACCESS_POLICY == "lti" and entered is None and not professor
+
+
+def session_owner(
+    entered: EnteredActivity | None = Depends(entered_activity), must: bool = Depends(must_enter)
+) -> SessionOwner | None:
+    """Whose the practice sessions of this request are: None for an anonymous viewer, where those are allowed."""
+    if must:
+        raise AccessRequiredException()
+    return entered.access.owner if entered else None
+
+
+def model_rate_limited(
+    _owner: SessionOwner | None = Depends(session_owner),
+    _client: None = Depends(rate_limited),
+    state: AppState = Depends(get_state),
+) -> None:
+    """For the endpoints that call a model: the per-client budget, then the budget of all clients together. Whoever may
+    not practise is refused before either: they must not spend the class' budget."""
+    if not state.global_limiter.allow("*"):
+        raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
 
 
 def ensure_api_key(config: Config) -> None:

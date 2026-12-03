@@ -12,6 +12,7 @@ from apps.tutor_api.dependencies import (
     model_rate_limited,
     rate_limited,
     require_professor,
+    session_owner,
 )
 from apps.tutor_api.schemas.course import TheoryItemResponse
 from apps.tutor_api.schemas.tutoring import (
@@ -27,6 +28,7 @@ from core.course.domain.entities.course import Course
 from core.course.domain.exceptions import ExerciseNotFoundException
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.client import LLMClient
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application.photo_transcriber import PhotoTranscriber, PhotoTranscriberInput
@@ -84,8 +86,9 @@ async def start_session(
     body: NewSessionRequest,
     starter: SessionStarter = Depends(_get_starter),
     professor: bool = Depends(is_professor),
+    owner: SessionOwner | None = Depends(session_owner),
 ) -> SessionResponse:
-    started = await starter.start(_exercise_id(body.exercici_id))
+    started = await starter.start(_exercise_id(body.exercici_id), owner)
     return SessionResponse.from_entity(started, professor)
 
 
@@ -96,10 +99,13 @@ async def send_message(
     handler: TurnHandler = Depends(_get_turn_handler),
     config: Config = Depends(get_config),
     professor: bool = Depends(is_professor),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> TurnResponse:
     sid = _session_id(session_id)
     ensure_api_key(config)
-    result = await handler.handle(TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen))
+    result = await handler.handle(
+        TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen, requester=requester)
+    )
     trace: dict[str, object] = (
         result.trace.model_dump(mode="json") if professor else {"fallback": result.trace.fallback}
     )
@@ -113,10 +119,12 @@ async def transcribe_photo(
     body: PhotoRequest,
     transcriber: PhotoTranscriber = Depends(_get_transcriber),
     config: Config = Depends(get_config),
+    requester: SessionOwner | None = Depends(session_owner),
 ) -> TranscriptionResponse:
     sid = _session_id(session_id)
     ensure_api_key(config)
-    result = await transcriber.transcribe(PhotoTranscriberInput(session_id=sid, photo=Photo.from_data_url(body.imatge)))
+    photo = Photo.from_data_url(body.imatge)
+    result = await transcriber.transcribe(PhotoTranscriberInput(session_id=sid, photo=photo, requester=requester))
     return TranscriptionResponse.from_entity(result)
 
 

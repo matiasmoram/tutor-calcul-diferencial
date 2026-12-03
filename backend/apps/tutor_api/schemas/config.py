@@ -15,6 +15,8 @@ class ConfigResponse(BaseModel):
     pot_generar: bool
     # The activity the viewer entered from (an LTI launch); null for a viewer who did not.
     acces: AccessResponse | None = None
+    # Whether this viewer has to enter from the platform before practising (TUTOR_ACCES).
+    cal_entrar: bool = False
     # The model setup, for professors and demo mode only: null for students.
     provider: str | None = None
     api_key: bool | None = None

@@ -4,6 +4,7 @@ from sqlmodel import Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
@@ -20,6 +21,8 @@ class TutorSessionRecord(SQLModel, table=True):
     __table_args__ = (
         Index("ix_tutor_sessions_exercise_id", "exercise_id"),
         Index("ix_tutor_sessions_updated_at", "updated_at"),
+        Index("ix_tutor_sessions_activity_id", "activity_id"),
+        owner_check("tutor_sessions"),
     )
 
     id: str = Field(primary_key=True, max_length=64)
@@ -31,6 +34,8 @@ class TutorSessionRecord(SQLModel, table=True):
     turn_started_at: float | None = None  # a turn in progress (see claim_turn)
     state: dict[str, object] = Field(sa_column=Column(JsonColumn, nullable=False))
     history: list[dict[str, object]] = Field(sa_column=Column(JsonColumn, nullable=False))
+    participant_id: str | None = Field(default=None, max_length=32)
+    activity_id: str | None = Field(default=None, max_length=32)
 
 
 class TutorTurnRecord(SQLModel, table=True):
@@ -72,6 +77,7 @@ def _session(r: TutorSessionRecord) -> TutorSession:
         version=r.version,
         created_at=r.created_at,
         updated_at=r.updated_at,
+        owner=stored_owner(r.participant_id, r.activity_id),
     )
 
 
@@ -118,6 +124,7 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
                 version=session.version,
                 state=session.state.model_dump(mode="json"),
                 history=[m.model_dump(mode="json") for m in session.history],
+                **owner_columns(session.owner),
             )
         )
 

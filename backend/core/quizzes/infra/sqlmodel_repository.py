@@ -15,6 +15,7 @@ from core.quizzes.domain.repository import Availability, QuizRepository, QuizSes
 from core.quizzes.domain.values.difficulty import Difficulty, difficulty_of
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.shared.domain.ids import SessionId
+from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -34,6 +35,7 @@ class QuizRecord(SQLModel, table=True):
 
 class QuizSessionRecord(SQLModel, table=True):
     __tablename__ = "quiz_sessions"  # type: ignore[assignment]
+    __table_args__ = (Index("ix_quiz_sessions_activity_id", "activity_id"), owner_check("quiz_sessions"))
 
     id: str = Field(primary_key=True, max_length=64)
     source_id: str = Field(max_length=64)
@@ -44,6 +46,8 @@ class QuizSessionRecord(SQLModel, table=True):
     updated_at: float
     version: int = 0
     grading_started_at: float | None = None  # claim of a grading in progress (see claim_grading)
+    participant_id: str | None = Field(default=None, max_length=32)
+    activity_id: str | None = Field(default=None, max_length=32)
 
 
 class QuizGradingRecord(SQLModel, table=True):
@@ -116,6 +120,7 @@ class SQLModelQuizSessionRepository(QuizSessionRepository, BaseSQLModelRepositor
                 created_at=session.created_at,
                 updated_at=session.updated_at,
                 version=session.version,
+                **owner_columns(session.owner),
             )
         )
 
@@ -137,6 +142,7 @@ class SQLModelQuizSessionRepository(QuizSessionRepository, BaseSQLModelRepositor
                 "created_at": record.created_at,
                 "updated_at": record.updated_at,
                 "version": record.version,
+                "owner": stored_owner(record.participant_id, record.activity_id),
             }
         )
 

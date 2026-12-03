@@ -283,6 +283,7 @@ function show(view) {
   $("#toggle-wrap").classList.toggle("hidden", view !== "exercici" || !PROFESSOR);
   $("#view-exercici").classList.toggle("no-prof", !PROFESSOR || !$("#toggle-prof").checked);
   $(".nav-professor")?.classList.toggle("hidden", !PROFESSOR);
+  $("#avis-entrada").classList.toggle("hidden", !CONFIG?.cal_entrar);
   const acces = CONFIG?.acces;
   $("#activitat").classList.toggle("hidden", !acces);
   $("#sortir-activitat").classList.toggle("hidden", !acces);

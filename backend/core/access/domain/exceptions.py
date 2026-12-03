@@ -18,3 +18,10 @@ class AccessEndedException(AccessException):
 
     def __init__(self) -> None:
         super().__init__("La sessió ha caducat. Torna a obrir l'activitat des d'Atenea.", 401)
+
+
+class AccessRequiredException(AccessException):
+    """The tool is open only to those who enter from the learning platform."""
+
+    def __init__(self) -> None:
+        super().__init__("Per fer servir el tutor, obre l'activitat des d'Atenea.", 401)

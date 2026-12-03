@@ -3,7 +3,9 @@ from pydantic import BaseModel, ConfigDict
 from core.course.domain.entities.course import Course
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
+from core.tutoring.domain.exceptions import TutorSessionNotFoundException
 from core.tutoring.domain.ports import Transcriber
 from core.tutoring.domain.repository import TutorSessionRepository
 from core.tutoring.domain.values.photo import Photo
@@ -16,6 +18,7 @@ class PhotoTranscriberInput(BaseModel):
 
     session_id: SessionId
     photo: Photo
+    requester: SessionOwner | None = None
 
 
 class TranscriptionResult(BaseModel):
@@ -42,6 +45,8 @@ class PhotoTranscriber:
 
     async def transcribe(self, request: PhotoTranscriberInput) -> TranscriptionResult:
         session = await self._sessions.get(request.session_id)
+        if not session.belongs_to(request.requester):
+            raise TutorSessionNotFoundException(request.session_id)
         ex = self._course.exercise(session.exercise_id)
         with call_scope(session.id):
             transcription, call = await self._transcriber.transcribe(ex, request.photo)

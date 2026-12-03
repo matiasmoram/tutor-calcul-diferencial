@@ -7,7 +7,12 @@ from pydantic import BaseModel, Field
 from core.course.domain.entities.course import Course
 from core.quizzes.domain.entities.grading import Answer, QuizGrading, StudentCheck
 from core.quizzes.domain.entities.quiz import Quiz
-from core.quizzes.domain.exceptions import ConcurrentQuizGradingException, QuizGradingTimeoutException
+from core.quizzes.domain.entities.quiz_session import QuizSession
+from core.quizzes.domain.exceptions import (
+    ConcurrentQuizGradingException,
+    QuizGradingTimeoutException,
+    QuizSessionNotFoundException,
+)
 from core.quizzes.domain.ports import AnswerGrader, CheckEvaluator, ClaimExtractor
 from core.quizzes.domain.repository import QuizRepository, QuizSessionRepository
 from core.quizzes.domain.services.scoring import MAX_STUDENT_CHECKS, grade_quiz, quoted_claims
@@ -19,6 +24,7 @@ from core.shared.domain.clock import Clock
 from core.shared.domain.exceptions import DomainException
 from core.shared.domain.ids import SessionId
 from core.shared.domain.model_usage import ModelUsage
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
 
@@ -49,8 +55,10 @@ class AnswersGrader:
         self._checks = checks
         self._clock = clock
 
-    async def grade(self, session_id: SessionId, request: AnswersGraderInput) -> QuizGrading:
-        session = await self._sessions.get(session_id)
+    async def grade(
+        self, session_id: SessionId, request: AnswersGraderInput, requester: SessionOwner | None = None
+    ) -> QuizGrading:
+        session = await self._owned(session_id, requester)
         if session.submission is not None:
             return session.submission.result
         # A second submission while the first is being graded is refused before any model is called.
@@ -80,6 +88,12 @@ class AnswersGrader:
             await self._sessions.release_grading(session_id, claimed_at)
         return result
 
+    async def _owned(self, session_id: SessionId, requester: SessionOwner | None) -> QuizSession:
+        session = await self._sessions.get(session_id)
+        if not session.belongs_to(requester):
+            raise QuizSessionNotFoundException(session_id)
+        return session
+
     async def _stored_result(self, session_id: SessionId) -> QuizGrading:
         """The grading another submission stored; ConcurrentQuizGradingException while it is still running."""
         session = await self._sessions.get(session_id)
@@ -87,9 +101,9 @@ class AnswersGrader:
             raise ConcurrentQuizGradingException(session_id)
         return session.submission.result
 
-    async def cited_theory(self, session_id: SessionId) -> set[str]:
+    async def cited_theory(self, session_id: SessionId, requester: SessionOwner | None = None) -> set[str]:
         """Items of the notes the session's solutions cite (shown with the grading)."""
-        session = await self._sessions.get(session_id)
+        session = await self._owned(session_id, requester)
         return (await self._quizzes.get(session.quiz_id)).cited_theory()
 
     async def grade_answers(

@@ -14,6 +14,7 @@ from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_source import MistakeSource
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
 
 
@@ -25,6 +26,7 @@ class MistakeSessionStarterInput(BaseModel):
     fresh: bool = False  # generate a new document even if some are ready, when the provider may generate
     avoid_id: str | None = Field(default=None, max_length=40)  # document just seen: prefer another one
     layout: Layout = "sencer"
+    owner: SessionOwner | None = None
 
 
 class StartedMistakeSession(BaseModel):
@@ -71,6 +73,7 @@ class MistakeSessionStarter:
             difficulty=request.difficulty,
             created_at=self._clock.now(),
             layout=request.layout,
+            owner=request.owner,
         )
         await self._sessions.add(session)
         return StartedMistakeSession(

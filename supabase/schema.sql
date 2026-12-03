@@ -87,8 +87,12 @@ CREATE TABLE tutor_sessions (
 	turn_started_at FLOAT, 
 	state JSONB NOT NULL, 
 	history JSONB NOT NULL, 
-	PRIMARY KEY (id)
+	participant_id VARCHAR(32), 
+	activity_id VARCHAR(32), 
+	PRIMARY KEY (id), 
+	CONSTRAINT ck_tutor_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL))
 );
+CREATE INDEX ix_tutor_sessions_activity_id ON tutor_sessions (activity_id);
 CREATE INDEX ix_tutor_sessions_exercise_id ON tutor_sessions (exercise_id);
 CREATE INDEX ix_tutor_sessions_updated_at ON tutor_sessions (updated_at);
 ALTER TABLE tutor_sessions ENABLE ROW LEVEL SECURITY;
@@ -118,9 +122,13 @@ CREATE TABLE mistake_sessions (
 	created_at FLOAT NOT NULL, 
 	grading_started_at FLOAT, 
 	layout VARCHAR(16) DEFAULT 'sencer' NOT NULL, 
+	participant_id VARCHAR(32), 
+	activity_id VARCHAR(32), 
 	PRIMARY KEY (id), 
+	CONSTRAINT ck_mistake_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL)), 
 	FOREIGN KEY(exercise_id) REFERENCES mistake_exercises (id)
 );
+CREATE INDEX ix_mistake_sessions_activity_id ON mistake_sessions (activity_id);
 CREATE INDEX ix_mistake_sessions_source_id ON mistake_sessions (source_id);
 ALTER TABLE mistake_sessions ENABLE ROW LEVEL SECURITY;
 
@@ -134,9 +142,13 @@ CREATE TABLE quiz_sessions (
 	updated_at FLOAT NOT NULL, 
 	version INTEGER NOT NULL, 
 	grading_started_at FLOAT, 
+	participant_id VARCHAR(32), 
+	activity_id VARCHAR(32), 
 	PRIMARY KEY (id), 
+	CONSTRAINT ck_quiz_sessions_owner CHECK ((participant_id IS NULL) = (activity_id IS NULL)), 
 	FOREIGN KEY(quiz_id) REFERENCES quizzes (id)
 );
+CREATE INDEX ix_quiz_sessions_activity_id ON quiz_sessions (activity_id);
 ALTER TABLE quiz_sessions ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE transcriptions (

@@ -14,6 +14,11 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "DATABASE_URL",
         "LLM_PROVIDER",
         "LITELLM_BASE_URL",
+        "LTI_CONSUMER_KEY",
+        "LTI_SECRET",
+        "LTI_PREVIOUS_SECRET",
+        "PUBLIC_BASE_URL",
+        "TUTOR_PRODUCCIO",
         "TUTOR_CLAU_PROFESSOR",
         "TUTOR_DEMO",
         *KEYS,
@@ -97,6 +102,74 @@ def test_a_litellm_proxy_needs_its_key_and_base_url(monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("LITELLM_API_KEY", "sk-proxy")
     monkeypatch.setenv("LITELLM_BASE_URL", "http://127.0.0.1:4000/v1")
     assert Config().startup_problems() == []
+
+
+LTI = {"LTI_CONSUMER_KEY": "atenea", "LTI_SECRET": "secret", "PUBLIC_BASE_URL": "https://tutor.example.edu"}
+
+
+def test_launches_are_off_by_default_and_on_with_the_whole_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    assert Config().launch_url is None and Config().startup_problems() == []
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    assert Config().launch_url == "https://tutor.example.edu/lti/launch" and Config().startup_problems() == []
+
+
+@pytest.mark.parametrize("missing", LTI)
+def test_half_a_launch_configuration_is_a_problem(monkeypatch: pytest.MonkeyPatch, missing: str) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    for name, value in LTI.items():
+        if name != missing:
+            monkeypatch.setenv(name, value)
+    assert Config().launch_url is None
+    [problem] = Config().startup_problems()
+    assert missing in problem and "secret" not in problem
+
+
+@pytest.mark.usefixtures("production")
+def test_in_production_launches_need_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in (LTI | {"PUBLIC_BASE_URL": "http://tutor.example.edu"}).items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert problem.startswith("PUBLIC_BASE_URL must be https")
+
+
+def test_production_is_render_or_said_so(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert not Config().PRODUCTION
+    monkeypatch.setenv("TUTOR_PRODUCCIO", "1")
+    assert Config().PRODUCTION and Config().startup_problems()
+    monkeypatch.setenv("TUTOR_PRODUCCIO", "0")
+    assert not Config().PRODUCTION
+    monkeypatch.setenv("RENDER", "true")  # on Render it cannot be turned off
+    assert Config().PRODUCTION
+
+
+def test_demo_mode_is_ignored_and_reported_where_students_enter(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("TUTOR_DEMO", "1")
+    assert Config().DEMO_MODE and Config().startup_problems() == []
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert not Config().DEMO_MODE and problem.startswith("TUTOR_DEMO=1 is ignored")
+
+
+@pytest.mark.parametrize("url", ["https://example.edu/tutor", "https://example.edu/tutor/"])
+def test_the_public_url_has_no_path(monkeypatch: pytest.MonkeyPatch, url: str) -> None:
+    """The pages are served from the root: a launch would open another application."""
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    for name, value in (LTI | {"PUBLIC_BASE_URL": url}).items():
+        monkeypatch.setenv(name, value)
+    [problem] = Config().startup_problems()
+    assert problem.startswith("PUBLIC_BASE_URL must have no path")
+
+
+def test_the_secrets_of_a_launch_are_the_current_one_and_the_previous(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in LTI.items():
+        monkeypatch.setenv(name, value)
+    assert Config().lti_secrets == ["secret"]
+    monkeypatch.setenv("LTI_PREVIOUS_SECRET", "old")
+    assert Config().lti_secrets == ["secret", "old"]
 
 
 def test_the_sympy_worker_memory_cap(monkeypatch: pytest.MonkeyPatch) -> None:

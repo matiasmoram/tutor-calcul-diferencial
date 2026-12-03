@@ -78,6 +78,7 @@ adapters, SQLModel repositories, file sources).
 
 | Context | Responsibility | Use cases |
 |---|---|---|
+| `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder` |
 | `course` | Authored content: topics, theory items, problem sheets, exercises with their hidden solution sheets | none (read-only aggregate loaded from YAML) |
 | `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser` |
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter` |
@@ -110,9 +111,11 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |
 | Contraexemples | `GET /api/contraexemples`, `GET /api/contraexemples/{id}`, `POST /api/contraexemples/{id}/comprova` |
+| Entrance | `POST /lti/launch`, the LTI 1.1 launch of a learning platform; `DELETE /api/acces` to leave ([docs/access.md](docs/access.md)) |
 | Operations | `GET /health`; `/pdf/...` serves the course PDFs |
 
-- Students need no credentials. The professor key travels in the `X-Clau-Professor` header; the same endpoints then
+- Students need no credentials. One who enters from a learning platform carries an access token
+  (`Authorization: Bearer`), and an unknown or expired one is a 401. The professor key travels in the `X-Clau-Professor` header; the same endpoints then
   also return solutions and full traces.
 - Errors are `{"detail": ...}` with the status the domain exception carries, for example 404 unknown id, 409
   concurrent request or nothing ready, 422 invalid input, 429 rate limit or spent usage quota, 502 model failure, 503 missing provider key

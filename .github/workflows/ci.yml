@@ -94,7 +94,7 @@ jobs:
       - name: Container starts and answers /health
         run: |
           docker run -d --name app -m 512m -p 8000:10000 -e PORT=10000 --add-host=host.docker.internal:host-gateway \
-            -e LLM_PROVIDER=openai -e OPENAI_API_KEY=sk-ci-placeholder \
+            -e LLM_PROVIDER=openai -e OPENAI_API_KEY=sk-ci-placeholder -e TUTOR_CLAU_PROFESSOR=ci \
             -e DATABASE_URL=postgresql://tutor:tutor@host.docker.internal:5432/tutor tutor-calcul
           for i in $(seq 60); do
             if curl -fsS http://127.0.0.1:8000/health; then exit 0; fi

@@ -1,5 +1,7 @@
 from pydantic import BaseModel
 
+from apps.tutor_api.schemas.access import AccessResponse
+
 
 class StageResponse(BaseModel):
     model: str
@@ -11,6 +13,8 @@ class ConfigResponse(BaseModel):
     panell_professor: bool
     # Whether this viewer may start a live generation (TUTOR_GENERACIO); otherwise only the ready ones open.
     pot_generar: bool
+    # The activity the viewer entered from (an LTI launch); null for a viewer who did not.
+    acces: AccessResponse | None = None
     # The model setup, for professors and demo mode only: null for students.
     provider: str | None = None
     api_key: bool | None = None

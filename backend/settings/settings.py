@@ -1,6 +1,7 @@
 import os
 from collections.abc import Mapping
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BACKEND_DIR = ROOT_DIR / "backend"
@@ -32,11 +33,21 @@ class Config:
         # LLM_PROVIDER=litellm: the proxy's OpenAI-compatible base URL, ending in /v1.
         self.LITELLM_BASE_URL: str | None = os.getenv("LITELLM_BASE_URL") or None
         self.PROFESSOR_KEY: str | None = os.getenv("TUTOR_CLAU_PROFESSOR") or None
+        # LTI 1.1 launches from a learning platform: the credentials shared with it and the URL students reach this
+        # server at (the platform signs it). All three or none.
+        self.LTI_CONSUMER_KEY: str | None = os.getenv("LTI_CONSUMER_KEY") or None
+        self.LTI_SECRET: str | None = os.getenv("LTI_SECRET") or None
+        self.PUBLIC_BASE_URL: str | None = (os.getenv("PUBLIC_BASE_URL") or "").rstrip("/") or None
+        # The secret before LTI_SECRET, still accepted while the platform is told the new one.
+        self.LTI_PREVIOUS_SECRET: str | None = os.getenv("LTI_PREVIOUS_SECRET") or None
         self.LOG_PROMPTS: bool = os.getenv("TUTOR_LOG_PROMPTS") == "1"
-        # Without a professor key, solutions and traces are hidden from everyone unless demo mode is explicit.
-        self.DEMO_MODE: bool = os.getenv("TUTOR_DEMO") == "1"
-        # Render sets RENDER on its services: there, a missing setting refuses the start instead of a local default.
-        self.PRODUCTION: bool = bool(os.getenv("RENDER"))
+        # Without a professor key, solutions and traces are hidden from everyone unless demo mode is explicit. Demo mode
+        # makes everyone whoever runs the tool, so it is off wherever students enter from a platform.
+        self.DEMO_REQUESTED: bool = os.getenv("TUTOR_DEMO") == "1"
+        self.DEMO_MODE: bool = self.DEMO_REQUESTED and self.launch_url is None
+        # In production a missing setting refuses the start instead of a local default. The image says so itself
+        # (TUTOR_PRODUCCIO=1 in the Dockerfile), and Render sets RENDER on its services.
+        self.PRODUCTION: bool = bool(os.getenv("RENDER")) or os.getenv("TUTOR_PRODUCCIO") == "1"
         # Requests per client and minute to the endpoints that call a model (each one costs money).
         self.MODEL_REQUESTS_PER_MINUTE: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE", "20"))
         # The same, all clients together: a second line when many addresses share the budget (or fake one).
@@ -74,15 +85,42 @@ class Config:
         problems = [] if self.api_key(variable) else [f"{variable} is not set (LLM_PROVIDER={self.LLM_PROVIDER})"]
         if self.LLM_PROVIDER == "litellm" and not self.LITELLM_BASE_URL:
             problems.append("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
+        launch = {
+            "LTI_CONSUMER_KEY": self.LTI_CONSUMER_KEY,
+            "LTI_SECRET": self.LTI_SECRET,
+            "PUBLIC_BASE_URL": self.PUBLIC_BASE_URL,
+        }
+        missing = [name for name, value in launch.items() if not value]
+        if 0 < len(missing) < len(launch):
+            problems.append(f"{', '.join(missing)} not set: LTI launches need {', '.join(launch)}")
+        if self.PUBLIC_BASE_URL and urlsplit(self.PUBLIC_BASE_URL).path:
+            problems.append("PUBLIC_BASE_URL must have no path: the pages are served from the root of the address")
+        if self.DEMO_REQUESTED and not self.DEMO_MODE and not self.PRODUCTION:
+            problems.append(
+                "TUTOR_DEMO=1 is ignored: with LTI launches it would make every student whoever runs the tool"
+            )
         if not self.PRODUCTION:
             return problems
+        if self.launch_url and not self.launch_url.startswith("https://"):
+            problems.append("PUBLIC_BASE_URL must be https: a launch answers with the student's access token")
         if not os.getenv("DATABASE_URL"):
             problems.append("DATABASE_URL is not set: in production the database is never the local SQLite file")
         if not self.PROFESSOR_KEY:
             problems.append("TUTOR_CLAU_PROFESSOR is not set: nobody could see solutions or open the professor panel")
-        if self.DEMO_MODE:
+        if self.DEMO_REQUESTED:
             problems.append("TUTOR_DEMO=1 is for local use only: it publishes the API schema and the model setup")
         return problems
+
+    @property
+    def lti_secrets(self) -> list[str]:
+        return [secret for secret in (self.LTI_SECRET, self.LTI_PREVIOUS_SECRET) if secret]
+
+    @property
+    def launch_url(self) -> str | None:
+        """Where a learning platform sends its LTI launches, exactly as it signs it; None when they are off."""
+        if not (self.LTI_CONSUMER_KEY and self.LTI_SECRET and self.PUBLIC_BASE_URL):
+            return None
+        return f"{self.PUBLIC_BASE_URL}/lti/launch"
 
     @property
     def async_database_url(self) -> str:

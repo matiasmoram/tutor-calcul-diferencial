@@ -24,7 +24,7 @@ KIND_NAMES: Mapping[str, str] = {
 
 
 class TheoryItem(BaseModel):
-    """One item of the course notes (Temes 1-6), transcribed to Markdown + LaTeX.
+    """One item of the course notes, transcribed to Markdown + LaTeX.
 
     Sheets cite items by id ("T3.12"); each stage receives only the cited items, never the whole notes."""
 

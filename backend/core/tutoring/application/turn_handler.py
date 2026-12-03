@@ -24,7 +24,7 @@ from core.tutoring.domain.ports import Diagnoser, ReplyJudge, ReplyWriter
 from core.tutoring.domain.repository import TutorSessionRepository
 from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.guard import citation_problems, deterministic_check
-from core.tutoring.domain.services.policy import allowed_content, allowed_theory, decide
+from core.tutoring.domain.services.policy import allowed_content, allowed_theory, decide, misconceptions_of
 from core.tutoring.domain.services.theory_access import concept_question_ids
 from core.tutoring.domain.values.chat_message import ChatMessage, TurnOrigin
 from core.tutoring.domain.values.guard_verdict import GuardVerdict
@@ -178,6 +178,7 @@ class TurnHandler:
             state=state,
             calls=calls,
             latency_ms=int((self._clock.monotonic() - t0) * 1000),
+            misconceptions=misconceptions_of(ex, diagnosis.detected_mistakes),
         )
         return final, trace
 

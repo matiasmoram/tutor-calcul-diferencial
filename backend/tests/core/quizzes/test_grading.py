@@ -4,7 +4,7 @@ from core.quizzes.domain.entities.grading import Answer, StudentCheck
 from core.quizzes.domain.services.scoring import faithful
 from core.shared.llm.client import Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
-from tests.core.quizzes.builders import answers_grader, check, grader, idea, quiz, source, transcriber
+from tests.core.quizzes.builders import answers_grader, check, graded_answer, idea, quiz, source, transcriber
 from tests.fakes.llm import ScriptedLLMClient
 
 
@@ -16,12 +16,10 @@ async def test_grading_is_decided_by_code_and_sympy(session_provider: SQLModelSe
     llm = ScriptedLLMClient(
         {
             Stage.QUIZ_GRADING: [
-                grader(
-                    {"id": "a1", "idees": [idea(1, "sobre $y=mx$")], "justificacio": "correcta", "feedback": "f1"},
-                    # Wrong verdict: whatever the LLM says, no points.
-                    {"id": "a2", "idees": [idea(1, "no")], "justificacio": "correcta", "feedback": "f2"},
-                    {"id": "a3", "idees": [idea(1, "Està bé")], "justificacio": "correcta", "feedback": "f3"},
-                )
+                graded_answer("correcta", idea(1, "sobre $y=mx$"), feedback="f1"),
+                # Wrong verdict: whatever the LLM says, no points.
+                graded_answer("correcta", idea(1, "no"), feedback="f2"),
+                graded_answer("correcta", idea(1, "Està bé"), feedback="f3"),
             ],
             # Right verdict, "correcta", but the student's claimed limit is false: downgraded to parcial.
             Stage.QUIZ_EXTRACTION: [
@@ -44,9 +42,9 @@ async def test_grading_is_decided_by_code_and_sympy(session_provider: SQLModelSe
     assert it["a3"].justification == "correcta" and it["a3"].points == 0.85  # hint used
     assert it["a4"].points == 0 and it["a4"].answer == ""
     assert r.grade == round(100 * (0.65 + 0 + 0.85 + 0) / 4) and r.correct == 2
-    graded = llm.requests[Stage.QUIZ_GRADING][0].user
     # Unanswered statements are not sent; key ideas go numbered to the grader.
-    assert "[a4]" not in graded and "idees clau: (1) i" in graded
+    assert llm.calls(Stage.QUIZ_GRADING) == 3
+    assert "(1) i" in llm.requests[Stage.QUIZ_GRADING][0].user
     # The transcriber never sees verdicts or solutions (nor the notes).
     extraction = llm.requests[Stage.QUIZ_EXTRACTION][0]
     assert "veredicte correcte" not in extraction.user and "resolució de referència" not in extraction.user
@@ -59,10 +57,8 @@ async def test_transcribed_value_must_be_the_one_the_student_wrote(session_provi
     llm = ScriptedLLMClient(
         {
             Stage.QUIZ_GRADING: [
-                grader(
-                    {"id": "a1", "idees": [idea(1, "sobre $y = x^2$")], "justificacio": "correcta", "feedback": ""},
-                    {"id": "a3", "idees": [idea(1, "Sobre les rectes")], "justificacio": "correcta", "feedback": ""},
-                )
+                graded_answer("correcta", idea(1, "sobre $y = x^2$")),
+                graded_answer("correcta", idea(1, "Sobre les rectes")),
             ],
             Stage.QUIZ_EXTRACTION: [
                 transcriber(
@@ -113,17 +109,11 @@ async def test_rubric_needs_real_evidence_for_each_idea(session_provider: SQLMod
         {
             # A lenient grader credits all three ideas, but with one quote (and one made-up quote).
             Stage.QUIZ_GRADING: [
-                grader(
-                    {
-                        "id": "a2",
-                        "idees": [
-                            idea(1, "Per la proposició 12"),
-                            idea(2, "Per la proposició 12"),
-                            idea(3, "per tant contradicció"),
-                        ],
-                        "justificacio": "correcta",
-                        "feedback": "",
-                    }
+                graded_answer(
+                    "correcta",
+                    idea(1, "Per la proposició 12"),
+                    idea(2, "Per la proposició 12"),
+                    idea(3, "per tant contradicció"),
                 )
             ],
             Stage.QUIZ_EXTRACTION: [transcriber(a2=[])],

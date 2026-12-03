@@ -18,13 +18,13 @@ class ActivityId(HexId):
 class ExerciseId(CheckedStr):
     """``t<topic>-<problem>[<part>]``, e.g. ``t2-4c``."""
 
-    PATTERN = re.compile(r"t[1-9]-\d+[a-z]?")
+    PATTERN = re.compile(r"t[1-9]\d?-\d+[a-z]?")
 
 
 class TheoryItemId(CheckedStr):
     """``T<topic>.<num>`` (numbered item of the notes) or ``T<topic>.x<num>`` (unnumbered), e.g. ``T3.12``."""
 
-    PATTERN = re.compile(r"T[1-9]\.x?\d+")
+    PATTERN = re.compile(r"T[1-9]\d?\.x?\d+")
 
 
 class ProblemSheetId(CheckedStr):

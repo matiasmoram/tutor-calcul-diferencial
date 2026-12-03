@@ -1,11 +1,12 @@
 import re
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from core.course.domain.exceptions import UnknownStepException
 from core.course.domain.values.theory_ref import TheoryRef
 from core.shared.domain.ids import ExerciseId, ProblemSheetId
+from core.shared.math.sympy_checks import MathCheck
 
 ExerciseKind = Literal["calcul", "teoric"]
 StatementFormat = Literal["latex", "text"]
@@ -27,6 +28,8 @@ class Step(BaseModel):
     leak_patterns: list[str] = Field(default_factory=list)
     # Course results this step uses. Shown to the reply stage once the strategy may be named (level >= 2).
     theory: list[TheoryRef] = Field(default_factory=list)
+    # Computations of the detail that sympy confirms (run by scripts/check_fitxes.py, never at run time).
+    checks: list[MathCheck] = Field(default_factory=list)
 
     @field_validator("leak_patterns")
     @classmethod
@@ -34,15 +37,29 @@ class Step(BaseModel):
         return _compile_all(v)
 
 
+class Slip(BaseModel):
+    """How a mistake reads on paper: in the detail of `step_id`, `original` would be written `new`. With it a "troba
+    l'error" document is built from the sheet alone, with no model."""
+
+    step_id: str
+    original: str  # copied from the step's detail, where it appears once
+    new: str
+    kind: str  # one of the "troba l'error" kinds of a problem
+    correction: str = ""  # what it should say; empty: `original` itself
+
+
 class CommonMistake(BaseModel):
     id: str
     description: str
     question: str  # what the tutor asks so the student finds the mistake
+    slip: Slip | None = None
+    misconception: str | None = None  # id in the course's catalogue
 
 
 class ExpectedResult(BaseModel):
     value: str
     leak_patterns: list[str] = Field(default_factory=list)
+    checks: list[MathCheck] = Field(default_factory=list)  # as a step's
 
     @field_validator("leak_patterns")
     @classmethod
@@ -83,6 +100,20 @@ class Exercise(BaseModel):
             raise ValueError(f"step ids must be non-empty and unique: {ids}")
         return v
 
+    @model_validator(mode="after")
+    def _slips_are_in_their_step(self) -> Self:
+        for m in self.common_mistakes:
+            if m.slip is None:
+                continue
+            step = next((s for s in self.steps if s.id == m.slip.step_id), None)
+            if step is None:
+                raise ValueError(f"mistake {m.id}: its slip names an unknown step {m.slip.step_id!r}")
+            if step.detail.count(m.slip.original) != 1 or not m.slip.original:
+                raise ValueError(
+                    f"mistake {m.id}: {m.slip.original!r} must appear exactly once in the detail of step {step.id}"
+                )
+        return self
+
     @property
     def step_ids(self) -> list[str]:
         return [s.id for s in self.steps]
@@ -102,6 +133,10 @@ class Exercise(BaseModel):
             if m.id == mistake_id:
                 return m
         raise UnknownStepException(self.id, mistake_id)
+
+    @property
+    def checks(self) -> list[MathCheck]:
+        return [*self.result.checks, *(c for s in self.steps for c in s.checks)]
 
     def all_refs(self) -> list[TheoryRef]:
         """Every theory reference of the sheet, in order, without duplicates."""

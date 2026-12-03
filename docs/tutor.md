@@ -50,8 +50,11 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
 - **One escalation rule.** The hint level of a step starts from the student's disorientation (1 on track, 2 stuck or
   lost) and rises when a hint produced no progress. Level 3 is the top of the ladder; level 4 (`mostrar_pas`) shows
   the full step only after the student has tried something.
-- **Evidence.** A step counts as completed only in a message that shows work, and only up to the current target: the
-  diagnosis' word alone is not evidence.
+- **Evidence.** A step counts as completed only in a message that shows work, and only up to the current target, or
+  past it while the diagnosis quotes, for each further step, words of the student's own that code finds in their
+  messages (one quote per step): the diagnosis' word alone is not evidence.
+- **Never a false "wrong".** When code recognises the result in the student's message (its leak patterns or a
+  sympy-equivalent formula), the tutor does not call it wrong, whatever the diagnosis says.
 - **No oracle.** A bare guess without reasoning is neither confirmed nor denied.
 - **Result gate.** The result may be acknowledged only once the student's own text contains it (by its leak patterns
   or a sympy-equivalent formula).
@@ -119,14 +122,21 @@ browser and sent as `X-Clau-Professor`):
 | `teoria_reservada` | Items that solve the exercise; never released to the reply |
 | `resultat.valor`, `resultat.fuites` | The result and the regexes that detect it in a reply |
 | `passos[]` | Steps: `id`, `titol`, `objectiu` (level 1), `idea` (level 2), `detall` (level 3), `teoria`, `fuites` |
-| `errors_comuns[]` | Catalogued mistakes: `id`, `descripcio`, and a Socratic `pregunta` |
+| `errors_comuns[]` | Catalogued mistakes: `id`, `descripcio`, a Socratic `pregunta`, the `concepcio` of the course's catalogue (`backend/concepcions.yaml`) and, optionally, an `edicio` (`pas`, `original`, `nou`, `tipus`, `correccio`): how the mistake reads in that step's detail, which makes a "troba l'error" document with no model |
+| `resultat.comprovacions`, `passos[].comprovacions` | Computations of the result or of a step that sympy must confirm (`scripts/check_fitxes.py`) |
 | `nota_professor` | Shown to professors only |
 
 The notes are in `backend/teoria/temaN.yaml`, one entry per numbered item (`T3.12`: tipus, num, nom, enunciat,
 demostracio, pagina…). A turn carries the few items the sheet cites, not a whole tema.
 
-Authoring checks: `uv run python scripts/check_fitxes.py` (structure, references, leak patterns, LaTeX; also run in
-CI), and `backend/tests/core/course/test_authored_content.py`, which checks on every sheet that each step's leak
+New content can also be written as a Markdown package and imported with no model: `scripts/ingest.py` (`plantilla`,
+`comprova`, `importa`, `informe`), which says for each exercise which activities it gives and what is missing.
+
+Every turn's trace lists the catalogue's misconceptions behind the mistakes it detected (`concepcions`); the export
+carries them, and `scripts/tutor_cli.py resum` counts, for a downloaded activity, how many students showed each one.
+
+Authoring checks: `uv run python scripts/check_fitxes.py` (structure, references, leak patterns, LaTeX, a misconception
+for every common mistake, and the sheets' sympy computations; also run in CI), and `backend/tests/core/course/test_authored_content.py`, which checks on every sheet that each step's leak
 regexes catch its own detail, that no level-1 or level-2 text contains banned content, and that no hint reveals the
 result. `uv run python scripts/check_cas.py` self-tests the sympy leak checker over every sheet.
 

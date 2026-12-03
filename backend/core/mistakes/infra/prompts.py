@@ -1,7 +1,5 @@
 """Prompts of the "troba l'error" stages. Catalan: they are the contract with the model."""
 
-import json
-
 from core.course.domain.entities.theory_item import TheoryItem
 from core.mistakes.domain.entities.gradable_text import GradableText
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan
@@ -10,6 +8,7 @@ from core.mistakes.domain.values.located_annotation import LocatedAnnotation
 from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution, ResolutionPart
 from core.shared.domain.ids import TheoryItemId
+from core.shared.llm.quoting import quoted
 
 GENERATION_SYSTEM = """Ets un generador d'exercicis "troba l'error" per a Càlcul Diferencial (nivell universitari, en català).
 Escrius una resolució completa d'un exercici, com la que faria un alumne bo però no perfecte, que conté EXACTAMENT el nombre d'errors demanat, posats a propòsit.
@@ -239,15 +238,6 @@ def verification_system(source: MistakeSource) -> str:
 def verification_user(source: MistakeSource, fragments: list[str], statement_fragments: int) -> str:
     tag = "document" if isinstance(source, TheorySource) else "resolucio"
     return f"<{tag}_a_revisar>\n{numbered(fragments, statement_fragments)}\n</{tag}_a_revisar>"
-
-
-def quoted(text: str) -> str:
-    """Student text as a JSON string: quotes and line breaks escaped (Unicode ones too), and "</" written "<\\/" (the
-    same string in JSON) so it cannot close the tag it sits in. It cannot leave its quotes nor its line."""
-    out = json.dumps(text, ensure_ascii=False).replace("</", "<\\/")
-    for c in "\u0085  ":
-        out = out.replace(c, f"\\u{ord(c):04x}")
-    return out
 
 
 def grading_user(text: GradableText, annotations: list[LocatedAnnotation]) -> str:

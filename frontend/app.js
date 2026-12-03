@@ -275,7 +275,7 @@ function ensureTeoriaIndex() {
 }
 
 // "Teorema 12 del Tema 3", "Definició 6 (Tema 2)", "Proposició 10 del tema 2"; tema optional (defaults to the exercise's).
-const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?[Tt]ema\s+(\d)\)|\s+del\s+[Tt]ema\s+(\d))?/g;
+const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?[Tt]ema\s+(\d{1,2})\)|\s+del\s+[Tt]ema\s+(\d{1,2}))?/g;
 
 function linkCitations(node, defaultTema) {
   // Turns citations of the notes inside rendered text into links that open the PDF at the item's page (new tab).

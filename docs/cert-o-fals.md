@@ -75,24 +75,33 @@ The quiz itself must be balanced: at least half the statements false and at leas
 
 ## Grading and scoring
 
-`AnswersGrader` (`application/answers_grader.py`) runs two model calls in parallel, then sympy, then code:
+`AnswersGrader` (`application/answers_grader.py`) runs the model calls in parallel (at most 4 at once), then sympy,
+then code:
 
-- The **grader** sees the solutions and judges each justification (`correcta`, `parcial`, `incorrecta`), quoting the
-  student's words as evidence for each key idea of the rubric. Another valid counterexample counts.
+- The **grader** judges each written justification in **a call of its own**: it sees that statement, its solution, the
+  items of the notes the solution cites and those the student names, never the other statements (a grader that saw the
+  whole quiz credited answers with their neighbours' ideas). It grades the justification (`correcta`, `parcial`,
+  `incorrecta`, `absent`), quotes the student's words as evidence for each key idea of the rubric, and says whether the
+  argument is about this statement at all (`tracta_l_afirmacio`). Another valid counterexample counts. The student's
+  text goes in as a JSON string, so it cannot pose as part of the prompt. A verdict without a justification needs no
+  call.
 - The **transcriber** never sees the solutions. It rewrites the concrete computations in the student's answer as sympy
-  checks, each with the quote it comes from. If it fails, grading goes on without student checks: they can only lower a
-  grade.
+  checks, each with the quote it comes from; only answers that may state one (a digit, an equality, a limit) are sent.
+  If it fails, grading goes on without student checks: they can only lower a grade.
 
 Code then decides (`domain/services/scoring.py`):
 
 - The verdict is compared in code. A wrong verdict scores 0, and a justification of the wrong verdict cannot be
-  `correcta` or `parcial`.
+  `correcta` or `parcial`. Neither can an argument about something else (`tracta_l_afirmacio` false), and its quotes
+  credit no key idea.
 - A key idea counts only if its quote is really in the answer (spacing, `$`, braces and backslashes ignored), and one
   quote credits one idea. `correcta` with fewer than half the key ideas becomes `parcial`, and `parcial` with none
   becomes `incorrecta`.
 - A student check is kept only if its quote is in the answer and states the value being checked, so the transcriber
   cannot silently correct a wrong value. At most 3 per statement run in sympy. A failing one lowers the grade one
   level and adds a note.
+- The overall summary is written by code from the grading: verdicts right, complete justifications, and the concepts
+  to review.
 - Points per statement: 0.3 for the right verdict plus 0.7 × (1 for `correcta`, 0.5 for `parcial`, 0 otherwise), × 0.85
   if the hint was used. The grade is the mean, from 0 to 100.
 

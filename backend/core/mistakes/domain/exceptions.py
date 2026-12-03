@@ -134,3 +134,11 @@ class MistakeGenerationFailedException(MistakesException):
         self.reasons = reasons or []
         if self.reasons:
             self.args = ("\n".join([self.message, *(f"  - {r}" for r in self.reasons)]),)
+
+
+class AuthoredDocumentException(MistakesException):
+    """A sheet cannot make a document by itself (offline authoring only)."""
+
+    def __init__(self, exercise_id: str, reasons: list[str]) -> None:
+        super().__init__(f"{exercise_id}: {'; '.join(reasons)}", 422)
+        self.reasons = reasons

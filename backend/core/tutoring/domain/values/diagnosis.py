@@ -33,6 +33,8 @@ class StepStatus(BaseModel):
 
     step_id: str = Field(validation_alias=catalan_alias("pas", "step_id"), serialization_alias="pas")
     state: StepState = Field(validation_alias=catalan_alias("estat", "state"), serialization_alias="estat")
+    # The student's own words that do this step: code checks they were written before believing them.
+    quote: str = Field(default="", validation_alias=catalan_alias("cita", "quote"), serialization_alias="cita")
 
 
 class Diagnosis(BaseModel):
@@ -75,9 +77,12 @@ class Diagnosis(BaseModel):
     def step_state_map(self) -> dict[str, StepState]:
         return {s.step_id: s.state for s in self.step_states}
 
+    def step_quotes(self) -> dict[str, str]:
+        return {s.step_id: s.quote for s in self.step_states}
+
     def normalized(self, step_ids: Sequence[str], theory_ids: Sequence[str]) -> "Diagnosis":
         """The step list complete and ordered, whatever the model returned; theory limited to `theory_ids`."""
-        by_id: dict[str, StepState] = {s.step_id: s.state for s in self.step_states if s.step_id in step_ids}
+        by_id = {s.step_id: s for s in self.step_states if s.step_id in step_ids}
         mistakes = list(dict.fromkeys(self.detected_mistakes))
         # An uncatalogued mistake needs a description to be questioned. (Step states describe the whole
         # conversation and mistakes only the last message, so a step marked wrong is NOT turned into a mistake.)
@@ -86,7 +91,7 @@ class Diagnosis(BaseModel):
         allowed = set(theory_ids)
         return self.model_copy(
             update={
-                "step_states": [StepStatus(step_id=s, state=by_id.get(s) or "no_iniciat") for s in step_ids],
+                "step_states": [by_id.get(s) or StepStatus(step_id=s, state="no_iniciat") for s in step_ids],
                 "detected_mistakes": mistakes,
                 "question_theory": [t for t in dict.fromkeys(self.question_theory) if t in allowed][:2],
             }

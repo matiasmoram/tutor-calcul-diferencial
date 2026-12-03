@@ -7,7 +7,7 @@ from core.shared.domain.ids import TheoryItemId
 # Same pattern as the web's citation linker (frontend/app.js, CITA): "Teorema 12 del Tema 3", "Definició 6 (Tema 2)".
 CITATION = re.compile(
     r"\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?"
-    r"(?:\s*\((?:del\s+)?[Tt]ema\s+(\d)\)|\s+del\s+[Tt]ema\s+(\d))?"
+    r"(?:\s*\((?:del\s+)?[Tt]ema\s+(\d{1,2})\)|\s+del\s+[Tt]ema\s+(\d{1,2}))?"
 )
 
 

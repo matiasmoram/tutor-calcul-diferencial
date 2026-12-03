@@ -33,7 +33,7 @@ def diagnosis_json(ex_id: str = "t2-4c", steps: Mapping[str, str] | None = None,
     base: JsonObject = {
         "evidencia": "",
         "resum_alumne": "",
-        "estat_passos": [{"pas": s, "estat": steps.get(s, "no_iniciat")} for s in ex.step_ids],
+        "estat_passos": [{"pas": s, "estat": steps.get(s, "no_iniciat"), "cita": ""} for s in ex.step_ids],
         "pas_actual": ex.step_ids[0],
         "errors_detectats": [],
         "error_altre": "",

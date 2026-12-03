@@ -6,9 +6,12 @@
     TUTOR_URL=https://tutor.example.edu TUTOR_CLAU=exp.XXXX python tutor_cli.py exporta [--desti dades]
         [--mode tutor errades afirmacions] [--des-de 2026-12-01] [--fins 2026-12-15]
 
+    python tutor_cli.py resum [--desti dades]
+
 The key is generated in the professors' panel, after entering from the activity. It is read from the environment, so it
 stays out of the shell's history. One file per mode, with one session per line (JSON Lines). Students are codes, but
-what they wrote is as they wrote it.
+what they wrote is as they wrote it. `resum` reads the downloaded tutor sessions and says, for each misconception of the
+course's catalogue, how many students showed it and in how many exercises.
 
 A single file that needs nothing but Python: it can be copied out of the repository.
 """
@@ -134,6 +137,21 @@ def _write(path: Path, sessions: Iterator[object]) -> int:
     return count
 
 
+def summary(path: Path) -> list[tuple[str, int, int]]:
+    """(misconception, students, exercises) over the tutor sessions of `path`, the most widespread first."""
+    students: dict[str, set[str]] = {}
+    exercises: dict[str, set[str]] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        session = json.loads(line) if line.strip() else {}
+        who = session.get("alumne") or session.get("sessio", "")
+        for turn in session.get("torns", []):
+            for name in turn.get("concepcions", []):
+                students.setdefault(name, set()).add(who)
+                exercises.setdefault(name, set()).add(session.get("exercici", ""))
+    rows = [(name, len(who), len(exercises[name])) for name, who in students.items()]
+    return sorted(rows, key=lambda r: (-r[1], -r[2], r[0]))
+
+
 def day(raw: str) -> datetime:
     """The start of a day in this computer's time zone."""
     d = date.fromisoformat(raw)
@@ -148,7 +166,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     export.add_argument("--mode", nargs="+", choices=MODES, default=list(MODES))
     export.add_argument("--des-de", type=day, metavar="AAAA-MM-DD", help="sessions obertes des d'aquest dia, inclòs")
     export.add_argument("--fins", type=day, metavar="AAAA-MM-DD", help="sessions obertes abans d'aquest dia")
+    report = commands.add_parser("resum", help="concepcions errònies del grup, a partir de les sessions baixades")
+    report.add_argument("--desti", type=Path, default=Path("dades"), help="carpeta on hi ha tutor.jsonl")
+    report.set_defaults(resum=True)
     args = parser.parse_args(argv)
+    if getattr(args, "resum", False):
+        path = args.desti / "tutor.jsonl"
+        if not path.exists():
+            print(f"No hi ha {path}: primer, exporta.", file=sys.stderr)
+            return 1
+        rows = summary(path)
+        for name, n_students, n_exercises in rows:
+            print(f"{n_students:4d} alumnes  {n_exercises:3d} exercicis  {name}")
+        if not rows:
+            print("Cap concepció errònia detectada.")
+        return 0
     missing = [name for name in ("TUTOR_URL", "TUTOR_CLAU") if not os.getenv(name)]
     if missing:
         print(f"Falta la variable d'entorn {' i '.join(missing)}.", file=sys.stderr)

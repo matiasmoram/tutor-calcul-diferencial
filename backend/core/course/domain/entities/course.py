@@ -1,6 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from core.course.domain.entities.exercise import Exercise
+from core.course.domain.entities.misconception import Misconception
 from core.course.domain.entities.problem_sheet import ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.entities.topic import Topic
@@ -23,8 +24,17 @@ class Course(BaseModel):
     theory: dict[str, TheoryItem]
     sheets: dict[str, ProblemSheet]
     exercises: dict[str, Exercise]
+    misconceptions: dict[str, Misconception] = Field(default_factory=dict)
 
     def model_post_init(self, context: object, /) -> None:
+        unknown = {
+            f"{ex.id}/{m.id}": m.misconception
+            for ex in self.exercises.values()
+            for m in ex.common_mistakes
+            if m.misconception is not None and m.misconception not in self.misconceptions
+        }
+        if unknown:
+            raise InvalidCourseContentException(f"unknown misconceptions: {unknown}")
         missing = {
             ex.id: [r for r in ex.all_refs() if r.item_id not in self.theory]
             for ex in self.exercises.values()

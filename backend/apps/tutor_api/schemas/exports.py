@@ -46,6 +46,7 @@ class ExportedTurn(BaseModel):
     intencio: str
     desorientacio: str
     errors: list[str]
+    concepcions: list[str]  # of `errors`, in the course's catalogue
     error_altre: str
     resultat_proposat: str
     resultat_justificat: bool
@@ -70,6 +71,7 @@ class ExportedTurn(BaseModel):
             intencio=trace.diagnosis.intent,
             desorientacio=trace.diagnosis.disorientation,
             errors=trace.diagnosis.detected_mistakes,
+            concepcions=trace.misconceptions,
             error_altre=trace.diagnosis.other_mistake,
             resultat_proposat=trace.diagnosis.proposed_result,
             resultat_justificat=trace.diagnosis.result_justified,

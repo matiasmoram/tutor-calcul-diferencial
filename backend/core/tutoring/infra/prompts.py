@@ -16,6 +16,7 @@ La teva única feina és classificar l'estat de l'alumne comparant el que ha esc
 Regles:
 - Basa't NOMÉS en el que l'alumne ha escrit. No suposis que ha fet un pas que no ha escrit.
 - Un pas és "completat" només si l'alumne l'ha fet explícitament i correctament (pot ser amb un mètode equivalent vàlid, p. ex. polars en lloc d'una fita directa, si és rigorós).
+- "cita" de cada pas completat: les paraules EXACTES de l'alumne on el fa (de qualsevol dels seus missatges), copiades literalment i diferents per a cada pas. Si no pots citar-les, el pas no està completat.
 - "en_curs": l'ha començat però no l'ha acabat. "erroni": l'ha intentat amb un error.
 - Els passos que ja constaven com a completats a l'estat previ es mantenen completats si l'alumne no els contradiu.
 - errors_detectats es refereix només a l'ÚLTIM missatge de l'alumne.

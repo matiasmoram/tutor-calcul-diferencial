@@ -1,4 +1,5 @@
 from collections.abc import Awaitable, Mapping
+from dataclasses import dataclass
 from typing import cast
 
 import openai
@@ -15,6 +16,7 @@ from core.shared.llm.client import (
     LLMError,
     LLMQuotaExhaustedError,
     LLMRequest,
+    LLMUsageLimitError,
     Stage,
     StageConfig,
     TruncatedOutputError,
@@ -27,6 +29,21 @@ from core.shared.llm.infra.provider_errors import provider_failure
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 
 
+@dataclass(frozen=True)
+class Gateway:
+    """Who answers an OpenAI-compatible endpoint, as far as its errors go."""
+
+    name: str  # in the log
+    budget_refusals: frozenset[str] = frozenset()  # the `type` of a 429 that refuses a spent budget
+
+
+OPENAI = Gateway("OpenAI")
+OPENROUTER = Gateway("OpenRouter")
+# LiteLLM's own refusal, or one a proxy callback reworded, which LiteLLM labels as an authentication error. A rate limit
+# is a "throttling_error".
+LITELLM = Gateway("LiteLLM", frozenset({"budget_exceeded", "auth_error"}))
+
+
 class OpenAILLMClient(LLMClient):
     """OpenAI Chat Completions with strict JSON-schema output. Also serves any OpenAI-compatible endpoint."""
 
@@ -36,11 +53,13 @@ class OpenAILLMClient(LLMClient):
         client: openai.AsyncOpenAI,
         clock: Clock | None = None,
         extra_body: dict[str, object] | None = None,
+        gateway: Gateway = OPENAI,
     ) -> None:
         self._stages = stages
         self._client = client
         self._clock = clock or SystemClock()
         self._extra_body = extra_body
+        self._gateway = gateway
 
     def model_for(self, stage: Stage) -> str:
         return self._stages[stage].model
@@ -72,7 +91,8 @@ class OpenAILLMClient(LLMClient):
                     [{"role": "system", "content": system}, {"role": "user", "content": _content(user, request.image)}],
                 ),
                 **kwargs,  # type: ignore[arg-type]
-            )
+            ),
+            self._gateway,
         )
         usage = response.usage
         details = usage.prompt_tokens_details if usage else None
@@ -109,15 +129,25 @@ def _content(user: str, image: Image | None) -> str | list[dict[str, object]]:
     ]
 
 
-async def _translated[T](call: Awaitable[T]) -> T:
+async def _translated[T](call: Awaitable[T], gateway: Gateway = OPENAI) -> T:
     try:
         return await call
     except openai.RateLimitError as e:
         if e.code == "insufficient_quota":
             logger.error("LLM quota exhausted, not retrying: {}", e.message)
             raise LLMQuotaExhaustedError(e.message) from e
-        raise provider_failure("OpenAI", e.status_code, e.message) from e
+        if e.type in gateway.budget_refusals:
+            detail = _provider_text(e)
+            logger.warning("LLM usage limit reached: {}", detail)
+            raise LLMUsageLimitError(detail) from e
+        raise provider_failure(gateway.name, e.status_code, e.message) from e
     except openai.APIStatusError as e:
-        raise provider_failure("OpenAI", e.status_code, e.message) from e
+        raise provider_failure(gateway.name, e.status_code, e.message) from e
     except openai.APIConnectionError as e:
-        raise provider_failure("OpenAI", None, str(e)) from e
+        raise provider_failure(gateway.name, None, str(e)) from e
+
+
+def _provider_text(error: openai.APIStatusError) -> str:
+    """The provider's own message, without the SDK's "Error code: 429 - {...}" around it."""
+    text = error.body.get("message") if isinstance(error.body, dict) else None
+    return text if isinstance(text, str) else error.message

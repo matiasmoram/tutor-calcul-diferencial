@@ -140,10 +140,10 @@ async def test_a_grading_past_its_deadline_fails_and_releases_its_claim(
     session_provider: SQLModelSessionProvider, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     assert answers_grader_module.GRADING_DEADLINE_S < answers_grader_module.GRADING_CLAIM_TIMEOUT_S
-    monkeypatch.setattr(answers_grader_module, "GRADING_DEADLINE_S", 0.1)
     sid = await started_session(session_provider)
     slow = SlowGraderLLM({Stage.QUIZ_GRADING: [graded()], Stage.QUIZ_EXTRACTION: [transcriber()]})
-    with pytest.raises(QuizGradingTimeoutException) as e:
+    with monkeypatch.context() as short, pytest.raises(QuizGradingTimeoutException) as e:
+        short.setattr(answers_grader_module, "GRADING_DEADLINE_S", 0.1)
         await asyncio.wait_for(answers_grader(slow, session_provider).grade(sid, ANSWERS), 10)
     assert e.value.error_code == 504
     fast = ScriptedLLMClient({Stage.QUIZ_GRADING: [graded("f")], Stage.QUIZ_EXTRACTION: [transcriber()]})

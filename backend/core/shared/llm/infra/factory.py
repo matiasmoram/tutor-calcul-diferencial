@@ -8,7 +8,7 @@ from google.genai import types
 from core.shared.llm.client import LLMClient
 from core.shared.llm.infra.anthropic_client import AnthropicLLMClient
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
-from core.shared.llm.infra.openai_client import OPENROUTER_BASE_URL, OpenAILLMClient
+from core.shared.llm.infra.openai_client import LITELLM, OPENROUTER, OPENROUTER_BASE_URL, OpenAILLMClient
 from core.shared.llm.infra.stage_configs import stage_configs
 from settings import Config
 
@@ -17,6 +17,8 @@ TIMEOUT_S = 180  # per HTTP request: a hung provider must not block a turn forev
 # (1 + MAX_RETRIES) * TIMEOUT_S plus backoff. Gemini retries in GeminiLLMClient (rate limits only, see MAX_WAIT_S).
 # The use cases bound the whole operation on top (TurnHandler's TURN_DEADLINE_S).
 MAX_RETRIES = 2
+PROXY_RETRIES = 1
+PROXY_CONNECT_TIMEOUT_S = 5
 
 
 # Stands in for a missing key when the caller allows it: the SDKs refuse to build a client without one. No call is
@@ -46,7 +48,25 @@ def make_llm_client(config: Config, *, allow_missing_key: bool = False) -> LLMCl
                 base_url=OPENROUTER_BASE_URL, api_key=key, timeout=TIMEOUT_S, max_retries=MAX_RETRIES
             )
             # Only route to providers that honour every parameter sent (the JSON schema, when there is one).
-            return OpenAILLMClient(stages, client, extra_body={"provider": {"require_parameters": True}})
+            return OpenAILLMClient(
+                stages, client, extra_body={"provider": {"require_parameters": True}}, gateway=OPENROUTER
+            )
+        case "litellm":
+            # Never None, as for OpenRouter: the SDK would fall back to OPENAI_API_KEY and send it to the proxy.
+            key = key_of("LITELLM_API_KEY")
+            if key is None:
+                raise ValueError("LITELLM_API_KEY is not set (LLM_PROVIDER=litellm)")
+            if not config.LITELLM_BASE_URL:
+                raise ValueError("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
+            # The proxy retries its providers itself; once more here is for a connection to it that breaks, which would
+            # throw away the calls of the turn already paid for. A dead proxy is noticed while connecting.
+            client = openai.AsyncOpenAI(
+                base_url=config.LITELLM_BASE_URL,
+                api_key=key,
+                timeout=openai.Timeout(TIMEOUT_S, connect=PROXY_CONNECT_TIMEOUT_S),
+                max_retries=PROXY_RETRIES,
+            )
+            return OpenAILLMClient(stages, client, gateway=LITELLM)
         case "gemini":
             http_options = types.HttpOptions(timeout=TIMEOUT_S * 1000)  # milliseconds
             return GeminiLLMClient(stages, genai.Client(api_key=key_of("GEMINI_API_KEY"), http_options=http_options))

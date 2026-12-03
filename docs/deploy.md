@@ -80,6 +80,37 @@ Behaviour of the service:
   could then choose its own address and bypass the limit. Behind a CDN, add its ranges.
 - The image runs as an unprivileged user, and uvicorn is PID 1, so `SIGTERM` runs the shutdown hooks.
 
+## Models through a LiteLLM proxy
+
+With `LLM_PROVIDER=litellm` every model call goes to a LiteLLM proxy, such as the one behind LAMB's LLM access. The
+proxy holds the provider keys, the list of models and the usage limits; the tutor only needs the proxy's URL, a key and
+the names of the models it may use.
+
+| Variable | Value |
+|---|---|
+| `LITELLM_BASE_URL` | The proxy's OpenAI-compatible URL, ending in `/v1` |
+| `LITELLM_API_KEY` | The key the proxy issued for the tutor; it stays on the server |
+| `TUTOR_MODEL`, `TUTOR_MODEL_<STAGE>` | Names from the proxy's model list. `TUTOR_MODEL_TRANSCRIPTION` needs a model that reads images |
+| `TUTOR_EFFORT_<STAGE>` | Only for models that take `reasoning_effort`: nothing is sent otherwise |
+
+On Render, `render.yaml` fixes `LLM_PROVIDER=openai` and, for six stages, a model and an effort of OpenAI's. Those
+variables win over `TUTOR_MODEL`, and a Blueprint sync writes them again, so editing the dashboard is not enough: change
+`LLM_PROVIDER` there and **remove every `TUTOR_MODEL_<STAGE>` and `TUTOR_EFFORT_<STAGE>`** from the file and from the
+dashboard (a sync does not delete variables).
+
+`uv run python scripts/check_provider.py` asks each configured model for every kind of call its stages make (strict
+JSON schema, plain text with LaTeX, image) and reports what works. Run it first with a new proxy, key or model.
+
+- **Retries** of the providers are the proxy's. The tutor asks it once more when the connection breaks, and gives up
+  connecting after 5 seconds.
+- **Usage limits.** A call refused because a token budget is spent (HTTP 429, error `type` `budget_exceeded`, or
+  `auth_error` when a proxy callback rewords the refusal) is not a busy model. The student reads that the activity's
+  quota is spent, the proxy's own text goes to the server log, and nothing of the turn is stored, so they can resend it
+  later. A 429 of any other type is a busy model.
+- **A refused or blocked key** (401) is a 503 for the student.
+- **Size of a budget.** Measured on one run of each activity with Gemini models behind the proxy: a tutor turn takes
+  about 10,000 tokens, a photo 3,000, a correction of Troba l'error 3,500 and one of Cert o fals 17,000.
+
 ## Supabase
 
 1. Create a project in an EU region (Frankfurt, as the web service).
@@ -108,8 +139,9 @@ would otherwise start against the old schema.
 
 | Variable | Default | What |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | `openai`, `anthropic`, `gemini` or `openrouter` |
-| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` / `OPENROUTER_API_KEY` | — | Only the chosen provider's key is needed |
+| `LLM_PROVIDER` | `openai` | `openai`, `anthropic`, `gemini`, `openrouter` or `litellm` |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` / `OPENROUTER_API_KEY` / `LITELLM_API_KEY` | — | Only the chosen provider's key is needed |
+| `LITELLM_BASE_URL` | — | `litellm` only: the proxy's OpenAI-compatible URL, ending in `/v1`. Its model names go in `TUTOR_MODEL` / `TUTOR_MODEL_<STAGE>`; no effort is sent unless `TUTOR_EFFORT_<STAGE>` is set |
 | `TUTOR_MODEL_<STAGE>`, `TUTOR_EFFORT_<STAGE>` | per provider | Model and effort of one stage |
 | `TUTOR_MODEL` | — | One model for every stage, generation included; leave unset in production |
 | `DATABASE_URL` | SQLite `data/tutor.db` | Required in production |

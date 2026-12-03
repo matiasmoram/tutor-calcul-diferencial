@@ -295,13 +295,13 @@ async def test_a_grading_past_its_deadline_fails_and_releases_its_claim(
             return await super().structured(stage, request)
 
     assert annotations_grader_module.GRADING_DEADLINE_S < GRADING_CLAIM_TIMEOUT_S
-    monkeypatch.setattr(annotations_grader_module, "GRADING_DEADLINE_S", 0.1)
     w = Wiring(session_provider, SlowGrader({Stage.MISTAKES_GRADING: [grader_answer()]}))
     await w.exercises.save(solution())
     started = await w.starter.start(MistakeSessionStarterInput(exercise_id="t2-4c"))
     e1 = started.exercise.mistakes[0]
     annotation = Annotation(id="a1", fragment=2, start=e1.start, end=e1.end)
-    with pytest.raises(MistakeGradingTimeoutException) as e:
+    with monkeypatch.context() as short, pytest.raises(MistakeGradingTimeoutException) as e:
+        short.setattr(annotations_grader_module, "GRADING_DEADLINE_S", 0.1)
         await asyncio.wait_for(w.grader.grade(started.session.id, [annotation]), 10)
     assert e.value.error_code == 504
     assert (await w.sessions.get(started.session.id)).grading is None

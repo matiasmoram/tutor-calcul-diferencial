@@ -115,7 +115,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 - Students need no credentials. The professor key travels in the `X-Clau-Professor` header; the same endpoints then
   also return solutions and full traces.
 - Errors are `{"detail": ...}` with the status the domain exception carries, for example 404 unknown id, 409
-  concurrent request or nothing ready, 422 invalid input, 429 rate limit, 502 model failure, 503 missing provider key
+  concurrent request or nothing ready, 422 invalid input, 429 rate limit or spent usage quota, 502 model failure, 503 missing provider key
   and 504 deadline.
 - Endpoints that call a model are rate-limited per client and globally (`TUTOR_MODEL_REQUESTS_PER_MINUTE`,
   `TUTOR_MODEL_REQUESTS_PER_MINUTE_GLOBAL`).
@@ -158,6 +158,7 @@ Content and live-model tools (the last three need an API key):
 
 - `scripts/check_fitxes.py`: structure, theory references and leak patterns of the solution sheets.
 - `scripts/check_cas.py`: self-test of the sympy leak checker over every sheet.
+- `scripts/check_provider.py`: one real call of each kind (strict JSON, plain text, image) per configured model.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.
 - `scripts/eval/model_study.py`: the same scripted conversations under several model configurations.
@@ -166,7 +167,8 @@ Content and live-model tools (the last three need an API key):
 
 All settings are environment variables; [.env.example](.env.example) lists and explains every one.
 
-- `LLM_PROVIDER`: `openai` (default), `anthropic`, `gemini` or `openrouter`, with that provider's API key.
+- `LLM_PROVIDER`: `openai` (default), `anthropic`, `gemini`, `openrouter` or `litellm` (a LiteLLM proxy, see
+  [docs/deploy.md](docs/deploy.md#models-through-a-litellm-proxy)), with that provider's API key.
 - `TUTOR_MODEL_<STAGE>` / `TUTOR_EFFORT_<STAGE>`: model and reasoning effort per stage. There are 12 stages, from
   `diagnosis`, `reply`, `guard` and `transcription` to the generation, verification and grading stages of each mode;
   defaults per provider are in `backend/core/shared/llm/infra/stage_configs.py`. Production uses a small model for the

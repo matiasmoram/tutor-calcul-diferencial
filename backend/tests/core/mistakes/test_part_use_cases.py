@@ -211,10 +211,10 @@ async def test_a_part_grading_past_its_deadline_fails_and_releases_its_claim(
             await asyncio.sleep(30)
             return await super().structured(stage, request)
 
-    monkeypatch.setattr(part_grader_module, "GRADING_DEADLINE_S", 0.1)
     w = Wiring(session_provider, SlowGrader({Stage.MISTAKES_GRADING: [found("e1")]}))
     sid = await w.start()
-    with pytest.raises(MistakeGradingTimeoutException) as e:
+    with monkeypatch.context() as short, pytest.raises(MistakeGradingTimeoutException) as e:
+        short.setattr(part_grader_module, "GRADING_DEADLINE_S", 0.1)
         await asyncio.wait_for(w.grader.grade(sid, 2, [on(parted(), 0)]), 10)
     assert e.value.error_code == 504 and (await w.sessions.get(sid)).part_gradings == []
     fast = Wiring(session_provider, ScriptedLLMClient({Stage.MISTAKES_GRADING: [found("e1")]}))

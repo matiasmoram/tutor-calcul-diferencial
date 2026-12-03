@@ -72,16 +72,27 @@ MAX_TOKENS: Mapping[Stage, int] = {
 
 def stage_configs(config: Config) -> dict[Stage, StageConfig]:
     provider = config.LLM_PROVIDER
+    # A LiteLLM proxy's model names are its own (LAMB's organisation admin chooses them), and whether a model takes
+    # `reasoning_effort` depends on what is behind the name: nothing is assumed, both come from the environment.
+    proxy = provider == "litellm"
+    if proxy and not config.TUTOR_MODEL and any(config.stage_model(stage) is None for stage in Stage):
+        raise ValueError(
+            "LLM_PROVIDER=litellm: set TUTOR_MODEL to one of the proxy's model names (TUTOR_MODEL_<STAGE> overrides "
+            "it for one stage)"
+        )
 
     def model(stage: Stage) -> str:
-        default = config.TUTOR_MODEL or STAGE_MODELS.get(provider, {}).get(stage, DEFAULT_MODELS[provider])
-        return config.stage_model(stage) or default
+        return (
+            config.stage_model(stage)
+            or config.TUTOR_MODEL
+            or STAGE_MODELS.get(provider, {}).get(stage)
+            or DEFAULT_MODELS[provider]
+        )
+
+    def effort(stage: Stage) -> str:
+        return config.stage_effort(stage) or ("" if proxy else DEFAULT_EFFORT[stage])
 
     return {
-        stage: StageConfig(
-            model=model(stage),
-            effort=config.stage_effort(stage) or DEFAULT_EFFORT[stage],
-            max_tokens=MAX_TOKENS.get(stage, 16000),
-        )
+        stage: StageConfig(model=model(stage), effort=effort(stage), max_tokens=MAX_TOKENS.get(stage, 16000))
         for stage in Stage
     }

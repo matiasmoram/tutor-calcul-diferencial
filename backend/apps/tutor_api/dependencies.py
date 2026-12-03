@@ -39,6 +39,7 @@ class AppState:
     verdict_cache: VerdictCache  # the counterexample verdicts already decided, shared by every request
     quiz_generations: QuizGenerations  # one generation per source and difficulty at a time, process-wide
     mistake_generations: MistakeGenerations  # the same for "Troba l'error" documents
+    export_limiter: RateLimiter  # export pages per scope
 
 
 def get_state(request: Request) -> AppState:
@@ -162,6 +163,15 @@ def model_rate_limited(
     not practise is refused before either: they must not spend the class' budget."""
     if not state.global_limiter.allow("*"):
         raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
+
+
+def export_rate_limited(
+    scope: ReviewScope = Depends(review_scope), state: AppState = Depends(get_state)
+) -> ReviewScope:
+    """Pages of the record per minute, per activity (or for whoever runs the tool): one page holds many sessions."""
+    if not state.export_limiter.allow(f"export {scope.activity_id or '*'}"):
+        raise HTTPException(429, "Massa pàgines seguides. Espera un minut i torna-ho a provar.")
+    return scope
 
 
 def ensure_api_key(config: Config) -> None:

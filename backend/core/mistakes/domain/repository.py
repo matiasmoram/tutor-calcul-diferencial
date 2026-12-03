@@ -7,7 +7,10 @@ from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocumen
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_work import MistakeWork
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 
 # {source id: {difficulty: number of ready documents}}, only non-zero counts.
 type Availability = dict[str, dict[str, int]]
@@ -73,3 +76,7 @@ class MistakeSessionRepository(ABC):
     @abstractmethod
     async def add_hint(self, session_id: SessionId, part: int, now: float) -> None:
         """Records that the student asked for the part's hint. Recording it again changes nothing."""
+
+    @abstractmethod
+    async def work(self, scope: ReviewScope, request: PageRequest) -> list[MistakeWork]:
+        """The sessions of the scope after the request's cursor, oldest first, read up to one past its limit."""

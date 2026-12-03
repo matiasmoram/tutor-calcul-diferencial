@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from sqlalchemy import Column, Index, UniqueConstraint, func, or_, update
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.exc import IntegrityError
@@ -19,8 +21,12 @@ from core.mistakes.domain.repository import Availability, MistakeExerciseReposit
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_work import MistakeSubmission, MistakeWork
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
+from core.shared.storage.paging import page_of
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -90,6 +96,51 @@ class MistakePartHintRecord(SQLModel, table=True):
     session_id: str = Field(primary_key=True, max_length=64, foreign_key="mistake_sessions.id", ondelete="CASCADE")
     part: int = Field(primary_key=True)
     created_at: float
+
+
+def _work(
+    record: MistakeSessionRecord,
+    whole: MistakeGradingRecord | None,
+    parts: list[MistakePartGradingRecord],
+    hinted: list[int],
+) -> MistakeWork:
+    submissions = (
+        [
+            MistakeSubmission(
+                part=None,
+                annotations=[Annotation.model_validate(a) for a in whole.annotations],
+                hint_used=False,
+                grading=MistakeGrading.model_validate(whole.result),
+                at=whole.created_at,
+            )
+        ]
+        if whole
+        else []
+    )
+    submissions += [
+        MistakeSubmission(
+            part=p.part,
+            annotations=[Annotation.model_validate(a) for a in p.annotations],
+            hint_used=p.hint_used,
+            grading=MistakeGrading.model_validate(p.result),
+            at=p.created_at,
+        )
+        for p in parts
+    ]
+    session = MistakeSession.model_validate(
+        record.model_dump(exclude={"grading_started_at", "participant_id", "activity_id"})
+        | {
+            "owner": stored_owner(record.participant_id, record.activity_id),
+            "grading": next((s.grading for s in submissions if s.part is None), None),
+            "part_gradings": [
+                PartGrading(part=s.part, hint_used=s.hint_used, grading=s.grading)
+                for s in submissions
+                if s.part is not None
+            ],
+            "hinted_parts": hinted,
+        }
+    )
+    return MistakeWork(session=session, submissions=submissions)
 
 
 class SQLModelMistakeExerciseRepository(MistakeExerciseRepository, BaseSQLModelRepository):
@@ -163,31 +214,33 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
         record = await db.get(MistakeSessionRecord, session_id)
         if record is None:
             raise MistakeSessionNotFoundException(session_id)
-        grading = (
-            await db.exec(select(MistakeGradingRecord).where(MistakeGradingRecord.session_id == session_id))
-        ).first()
-        parts = await db.exec(
+        [work] = await self._work_of(db, [record])
+        return work.session
+
+    @with_session
+    async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[MistakeWork]:
+        records = await db.exec(page_of(select(MistakeSessionRecord), MistakeSessionRecord, scope, request))
+        return await self._work_of(db, records.all())
+
+    async def _work_of(self, db: AsyncSession, records: Sequence[MistakeSessionRecord]) -> list[MistakeWork]:
+        ids = [r.id for r in records]
+        wholes = await db.exec(select(MistakeGradingRecord).where(col(MistakeGradingRecord.session_id).in_(ids)))
+        whole_of = {g.session_id: g for g in wholes}
+        parts_of: dict[str, list[MistakePartGradingRecord]] = {session_id: [] for session_id in ids}
+        for part in await db.exec(
             select(MistakePartGradingRecord)
-            .where(MistakePartGradingRecord.session_id == session_id)
+            .where(col(MistakePartGradingRecord.session_id).in_(ids))
             .order_by(col(MistakePartGradingRecord.part))
-        )
-        hints = await db.exec(
-            select(MistakePartHintRecord.part)
-            .where(MistakePartHintRecord.session_id == session_id)
+        ):
+            parts_of[part.session_id].append(part)
+        hints_of: dict[str, list[int]] = {session_id: [] for session_id in ids}
+        for hint in await db.exec(
+            select(MistakePartHintRecord)
+            .where(col(MistakePartHintRecord.session_id).in_(ids))
             .order_by(col(MistakePartHintRecord.part))
-        )
-        return MistakeSession.model_validate(
-            record.model_dump(exclude={"grading_started_at", "participant_id", "activity_id"})
-            | {
-                "owner": stored_owner(record.participant_id, record.activity_id),
-                "grading": MistakeGrading.model_validate(grading.result) if grading else None,
-                "part_gradings": [
-                    PartGrading(part=p.part, hint_used=p.hint_used, grading=MistakeGrading.model_validate(p.result))
-                    for p in parts
-                ],
-                "hinted_parts": list(hints),
-            }
-        )
+        ):
+            hints_of[hint.session_id].append(hint.part)
+        return [_work(r, whole_of.get(r.id), parts_of[r.id], hints_of[r.id]) for r in records]
 
     async def _claim(
         self, db: AsyncSession, session_id: SessionId, now: float, stale_before: float, done: Exists

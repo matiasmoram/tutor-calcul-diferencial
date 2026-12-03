@@ -2,9 +2,11 @@ from abc import ABC, abstractmethod
 
 from core.shared.domain.ids import SessionId
 from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
 from core.tutoring.domain.values.transcription import Transcription
+from core.tutoring.domain.values.tutoring_work import TutoringWork
 
 
 class TutorSessionRepository(ABC):
@@ -40,6 +42,10 @@ class TutorSessionRepository(ABC):
     @abstractmethod
     async def recent_with_turns(self, scope: ReviewScope, limit: int) -> list[tuple[TutorSession, list[TutorTurn]]]:
         """The `limit` most recently active sessions of the scope, most recent first, each with its turns in order."""
+
+    @abstractmethod
+    async def work(self, scope: ReviewScope, request: PageRequest) -> list[TutoringWork]:
+        """The sessions of the scope after the request's cursor, oldest first, read up to one past its limit."""
 
     @abstractmethod
     async def add_transcription(

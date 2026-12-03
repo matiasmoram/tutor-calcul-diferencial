@@ -5,6 +5,8 @@ from core.quizzes.domain.entities.quiz_session import QuizSession
 from core.quizzes.domain.values.difficulty import Difficulty
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 
 type Availability = dict[str, dict[Difficulty, int]]  # source id -> difficulty -> ready quizzes
 
@@ -51,3 +53,7 @@ class QuizSessionRepository(ABC):
     async def save(self, session: QuizSession) -> None:
         """Stores the session's hints and submission if nobody saved it since it was read, then bumps its
         ``version``. Raises ConcurrentQuizGradingException otherwise."""
+
+    @abstractmethod
+    async def work(self, scope: ReviewScope, request: PageRequest) -> list[QuizSession]:
+        """The sessions of the scope after the request's cursor, oldest first, read up to one past its limit."""

@@ -15,7 +15,10 @@ from core.quizzes.domain.repository import Availability, QuizRepository, QuizSes
 from core.quizzes.domain.values.difficulty import Difficulty, difficulty_of
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.shared.domain.ids import SessionId
+from core.shared.domain.ownership import ReviewScope
+from core.shared.domain.paging import PageRequest
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
+from core.shared.storage.paging import page_of
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 
 
@@ -129,22 +132,16 @@ class SQLModelQuizSessionRepository(QuizSessionRepository, BaseSQLModelRepositor
         record = await db.get(QuizSessionRecord, session_id)
         if record is None:
             raise QuizSessionNotFoundException(session_id)
-        grading = await db.get(QuizGradingRecord, session_id)
-        difficulty = difficulty_of(record.difficulty)
-        return QuizSession.model_validate(
-            {
-                "id": SessionId(record.id),
-                "source_id": record.source_id,
-                "difficulty": difficulty,
-                "quiz_id": record.quiz_id,
-                "hints_used": record.hints_used,
-                "submission": _submission(grading) if grading else None,
-                "created_at": record.created_at,
-                "updated_at": record.updated_at,
-                "version": record.version,
-                "owner": stored_owner(record.participant_id, record.activity_id),
-            }
+        return _session(record, await db.get(QuizGradingRecord, session_id))
+
+    @with_session
+    async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[QuizSession]:
+        records = (await db.exec(page_of(select(QuizSessionRecord), QuizSessionRecord, scope, request))).all()
+        gradings = await db.exec(
+            select(QuizGradingRecord).where(col(QuizGradingRecord.session_id).in_([r.id for r in records]))
         )
+        grading_of = {g.session_id: g for g in gradings}
+        return [_session(r, grading_of.get(r.id)) for r in records]
 
     @with_session
     async def claim_grading(self, db: AsyncSession, session_id: SessionId, now: float, stale_before: float) -> bool:
@@ -204,4 +201,22 @@ def _submission(record: QuizGradingRecord) -> QuizSubmission:
         hints=record.hints,
         result=QuizGrading.model_validate(record.result),
         created_at=record.created_at,
+    )
+
+
+def _session(record: QuizSessionRecord, grading: QuizGradingRecord | None) -> QuizSession:
+    difficulty = difficulty_of(record.difficulty)
+    return QuizSession.model_validate(
+        {
+            "id": SessionId(record.id),
+            "source_id": record.source_id,
+            "difficulty": difficulty,
+            "quiz_id": record.quiz_id,
+            "hints_used": record.hints_used,
+            "submission": _submission(grading) if grading else None,
+            "created_at": record.created_at,
+            "updated_at": record.updated_at,
+            "version": record.version,
+            "owner": stored_owner(record.participant_id, record.activity_id),
+        }
     )

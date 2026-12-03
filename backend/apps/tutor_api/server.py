@@ -20,6 +20,7 @@ from apps.tutor_api.endpoints import access as access_endpoints
 from apps.tutor_api.endpoints import config as config_endpoints
 from apps.tutor_api.endpoints import counterexamples as counterexample_endpoints
 from apps.tutor_api.endpoints import course as course_endpoints
+from apps.tutor_api.endpoints import exports as export_endpoints
 from apps.tutor_api.endpoints import mistakes as mistakes_endpoints
 from apps.tutor_api.endpoints import quizzes as quiz_endpoints
 from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
@@ -51,6 +52,7 @@ SOURCES_DIR = ROOT_DIR / "sources"
 # Request bodies: a notebook photo (base64, PhotoRequest) is the only large one.
 MAX_BODY = 256 * 1024
 MAX_PHOTO_BODY = 10 * 1024 * 1024
+EXPORT_PAGES_PER_MINUTE = 60
 PHOTO_ROUTE = r"/api/sessions/[^/]+/transcripcio"
 
 
@@ -209,6 +211,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             verdict_cache=verdicts,
             quiz_generations=SingleFlight(),
             mistake_generations=SingleFlight(),
+            export_limiter=RateLimiter(EXPORT_PAGES_PER_MINUTE),
         )
         yield
         warm_up.cancel()
@@ -236,6 +239,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         mistakes_endpoints,
         quiz_endpoints,
         counterexample_endpoints,
+        export_endpoints,
     ):
         app.include_router(module.router)
 

@@ -26,10 +26,31 @@ says to wait. A tutor turn an older version stored in a shape this one cannot re
 `torns_illegibles` and logged. Sessions left unfinished are included. A
 session that goes on after being exported has to be exported again: the period is that of its opening.
 
+## From a program
+
+`scripts/tutor_cli.py` downloads an activity to one file per mode, with one session per line. It needs nothing but
+Python 3.11, and can be copied out of the repository.
+
+1. Enter the tool from the activity as a professor, open *Professorat*, and generate a key. It is shown once.
+2. Run:
+
+```
+export TUTOR_URL=https://tutor.example.edu
+export TUTOR_CLAU=exp.XXXX
+python tutor_cli.py exporta --desti dades --des-de 2026-12-01
+```
+
+3. Ask the questions about the files in `dades/` with whatever you use to analyse data.
+
+The key opens the export of that activity and nothing else: no chat, no panel. It lasts 30 days, a new one replaces it,
+it can be revoked in the panel, and it ends when its owner enters that activity again without a teaching role. It is read from the environment, never from the command line, and is sent over
+https only. The database holds its SHA-256 digest only. `POST /api/professor/clau` issues it and `DELETE
+/api/professor/clau` revokes it. An agent can run the same program with the same key and the same limits.
+
 ## Who, and what does not leave
 
-A professor exports the sessions of the activity they entered from; whoever holds the professor key, every one
-(`ReviewScope`, [access.md](access.md)). Each call leaves a line in the server log.
+A professor, or the program that holds their key, exports the sessions of the activity they entered from; whoever holds
+the professor key, every one (`ReviewScope`, [access.md](access.md)). Each call leaves a line in the server log.
 
 Students are a code this tool gave them, the same in all their sessions. Their name, email and platform identifier are
 not in the export; the last one stays in the `participants` table, and the first two are never stored. **The students'

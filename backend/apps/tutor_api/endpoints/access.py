@@ -1,4 +1,4 @@
-"""The entrance from a learning platform (LTI 1.1), and the way out."""
+"""The entrance from a learning platform (LTI 1.1), the way out, and the keys of the professors who entered."""
 
 import secrets
 from urllib.parse import parse_qsl
@@ -7,9 +7,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
 from loguru import logger
 
-from apps.tutor_api.dependencies import entered_activity, get_config, get_session_provider
+from apps.tutor_api.dependencies import entered_activity, entered_professor, get_config, get_session_provider
+from apps.tutor_api.schemas.access import ExportKeyResponse
 from core.access.application.access_ender import AccessEnder
 from core.access.application.access_resolver import EnteredActivity
+from core.access.application.export_key_issuer import ExportKeyIssuer
 from core.access.application.launch_receiver import LaunchReceiver
 from core.access.domain.exceptions import LaunchRejectedException
 from core.access.domain.values.launch_request import LaunchRequest
@@ -17,6 +19,7 @@ from core.access.infra.oauth1_launch_authenticator import OAuth1LaunchAuthentica
 from core.access.infra.sqlmodel_repository import (
     SQLModelAccessRepository,
     SQLModelActivityRepository,
+    SQLModelExportKeyRepository,
     SQLModelLaunchNonceRepository,
     SQLModelParticipantRepository,
 )
@@ -56,8 +59,13 @@ def _get_receiver(
         SQLModelActivityRepository(sessions),
         SQLModelAccessRepository(sessions),
         SQLModelLaunchNonceRepository(sessions),
+        SQLModelExportKeyRepository(sessions),
         SystemClock(),
     )
+
+
+def _get_key_issuer(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ExportKeyIssuer:
+    return ExportKeyIssuer(SQLModelExportKeyRepository(sessions), SystemClock())
 
 
 @router.post("/lti/launch", include_in_schema=False)
@@ -101,3 +109,23 @@ async def _launch_request(request: Request, config: Config) -> LaunchRequest:
     except ValueError:
         raise LaunchRejectedException("the body is no form") from None
     return LaunchRequest(url=config.launch_url or "", fields=fields)
+
+
+@router.post("/api/professor/clau")
+async def issue_key(
+    response: Response,
+    professor: EnteredActivity = Depends(entered_professor),
+    issuer: ExportKeyIssuer = Depends(_get_key_issuer),
+) -> ExportKeyResponse:
+    """A key for the professor's program (scripts/tutor_cli.py) to read the record of this activity. It replaces the
+    previous one."""
+    issued = await issuer.issue(professor.access)
+    response.headers["Cache-Control"] = "no-store"
+    return ExportKeyResponse.from_entity(issued)
+
+
+@router.delete("/api/professor/clau", status_code=204)
+async def revoke_key(
+    professor: EnteredActivity = Depends(entered_professor), issuer: ExportKeyIssuer = Depends(_get_key_issuer)
+) -> None:
+    await issuer.revoke(professor.access)

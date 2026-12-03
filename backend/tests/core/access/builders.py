@@ -7,6 +7,7 @@ import hmac
 from urllib.parse import quote
 
 from core.access.domain.values.launch_request import LaunchRequest
+from core.shared.domain.clock import Clock
 
 URL = "https://tutor.example.edu/lti/launch"
 CONSUMER_KEY = "atenea"
@@ -47,3 +48,16 @@ def signed_fields(secret: str = SECRET, url: str = URL, **changes: str | None) -
 
 def launch_request(**changes: str | None) -> LaunchRequest:
     return LaunchRequest(url=URL, fields=list(signed_fields(**changes).items()))
+
+
+class FixedClock(Clock):
+    """Stands at NOW until a test moves it."""
+
+    def __init__(self) -> None:
+        self.time = NOW
+
+    def now(self) -> float:
+        return self.time
+
+    def monotonic(self) -> float:
+        return self.time

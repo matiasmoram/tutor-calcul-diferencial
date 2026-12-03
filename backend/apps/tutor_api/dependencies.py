@@ -7,9 +7,18 @@ from fastapi import Depends, HTTPException, Request
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
-from core.access.domain.exceptions import AccessEndedException
+from core.access.application.export_key_resolver import ExportKeyResolver
+from core.access.domain.exceptions import (
+    AccessEndedException,
+    ProfessorsOnlyException,
+)
+from core.access.domain.values.export_token import EXPORT_PREFIX
 from core.access.domain.values.viewer import Viewer
-from core.access.infra.sqlmodel_repository import SQLModelAccessRepository, SQLModelActivityRepository
+from core.access.infra.sqlmodel_repository import (
+    SQLModelAccessRepository,
+    SQLModelActivityRepository,
+    SQLModelExportKeyRepository,
+)
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
@@ -80,12 +89,21 @@ async def entered_activity(
     """The activity the viewer entered from a learning platform; None for a viewer who did not. A token that opens
     nothing is an error, never an anonymous viewer: the student must know their work is not being recorded as theirs."""
     header = request.headers.get("Authorization")
-    if header is None:
-        return None
+    return None if header is None else await resolver.resolve(_bearer(header))
+
+
+def _bearer(header: str) -> str:
     scheme, _, token = header.partition(" ")
     if scheme.lower() != "bearer":
         raise AccessEndedException()
-    return await resolver.resolve(token.strip())
+    return token.strip()
+
+
+def entered_professor(entered: EnteredActivity | None = Depends(entered_activity)) -> EnteredActivity:
+    """For what belongs to a professor of an activity, which whoever runs the tool is not."""
+    if entered is None or not entered.access.is_professor:
+        raise ProfessorsOnlyException()
+    return entered
 
 
 def runs_the_tool(request: Request, config: Config = Depends(get_config)) -> bool:
@@ -108,6 +126,33 @@ def get_viewer(
 def is_professor(viewer: Viewer = Depends(get_viewer)) -> bool:
     """Who sees solutions and traces."""
     return viewer.sees_solutions
+
+
+def _get_export_key_resolver(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> ExportKeyResolver:
+    return ExportKeyResolver(SQLModelExportKeyRepository(sessions), SystemClock())
+
+
+async def export_scope(
+    request: Request,
+    admin: bool = Depends(runs_the_tool),
+    accesses: AccessResolver = Depends(_get_access_resolver),
+    keys: ExportKeyResolver = Depends(_get_export_key_resolver),
+) -> ReviewScope:
+    """Whose sessions this caller may take out: a professor's, or those of the activity a professor's key opens."""
+    header = request.headers.get("Authorization", "")
+    if not admin and header and _bearer(header).startswith(EXPORT_PREFIX):
+        return ReviewScope.of_activity((await keys.resolve(_bearer(header))).activity_id)
+    entered = await entered_activity(request, accesses)
+    return Viewer(operator=admin, access=entered.access if entered else None).review_scope()
+
+
+def export_rate_limited(
+    scope: ReviewScope = Depends(export_scope), state: AppState = Depends(get_state)
+) -> ReviewScope:
+    """Pages of the record per minute, per activity (or for whoever runs the tool): one page holds many sessions."""
+    if not state.export_limiter.allow(f"export {scope.activity_id or '*'}"):
+        raise HTTPException(429, "Massa pàgines seguides. Espera un minut i torna-ho a provar.")
+    return scope
 
 
 def may_generate(viewer: Viewer = Depends(get_viewer), config: Config = Depends(get_config)) -> bool:
@@ -163,15 +208,6 @@ def model_rate_limited(
     not practise is refused before either: they must not spend the class' budget."""
     if not state.global_limiter.allow("*"):
         raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
-
-
-def export_rate_limited(
-    scope: ReviewScope = Depends(review_scope), state: AppState = Depends(get_state)
-) -> ReviewScope:
-    """Pages of the record per minute, per activity (or for whoever runs the tool): one page holds many sessions."""
-    if not state.export_limiter.allow(f"export {scope.activity_id or '*'}"):
-        raise HTTPException(429, "Massa pàgines seguides. Espera un minut i torna-ho a provar.")
-    return scope
 
 
 def ensure_api_key(config: Config) -> None:

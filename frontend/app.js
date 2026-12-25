@@ -82,6 +82,19 @@ function punctuation(node) {
   }
 }
 
+// The collection and the notes also write *term* and **term**, sometimes with formulas inside: the pieces of a text, before
+// math(). Only for them: in what a student writes, an asterisk is a product.
+function asteriscs(text) {
+  const trossos = [];
+  let last = 0;
+  for (const m of text.matchAll(/\$\$[\s\S]*?\$\$|\$[^$]*\$|\*\*(.+?)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*/g)) {
+    if (m[1] === undefined && m[2] === undefined) continue;  // a formula, whole
+    trossos.push(text.slice(last, m.index), el(m[1] ? "strong" : "em", { text: m[1] || m[2] }));
+    last = m.index + m[0].length;
+  }
+  return [...trossos, text.slice(last)];
+}
+
 // A statement of the collection: a blank line separates paragraphs, the lines that start with "- " are a list and each
 // $$…$$ is a block of its own, as wide as the sheet (the text around it keeps to the measure).
 function prose(text, cls = "") {
@@ -90,7 +103,7 @@ function prose(text, cls = "") {
     let list = null, par = [];
     const flush = () => {
       for (const chunk of par.join("\n").split(/(\$\$[\s\S]*?\$\$)/)) {
-        if (chunk.trim()) box.append(el(chunk.startsWith("$$") ? "div" : "p", { text: chunk.trim() }));
+        if (chunk.trim()) box.append(el(chunk.startsWith("$$") ? "div" : "p", {}, ...asteriscs(chunk.trim())));
       }
       par = [];
     };
@@ -98,7 +111,7 @@ function prose(text, cls = "") {
       if (line.startsWith("- ")) {
         flush();
         if (!list) box.append(list = el("ul"));
-        list.append(el("li", { text: line.slice(2) }));
+        list.append(el("li", {}, ...asteriscs(line.slice(2))));
       } else {
         list = null;
         par.push(line);
@@ -109,22 +122,22 @@ function prose(text, cls = "") {
   return math(box);
 }
 
-// Content marks emphasis as _term_ or *term*, and strong emphasis as **term**. Applied after KaTeX has taken the formulas, to the plain text only, so an
-// underscore inside math (x_1, a_n) is never touched; the marks must sit at word boundaries.
-const EMPHASIS = /(^|[^\p{L}\p{N}_*])(\*\*|[_*])([^_*\s](?:[^_*]*[^_*\s])?)\2(?![\p{L}\p{N}_*])/gu;
+// Content marks emphasis as _term_. Applied after KaTeX has taken the formulas, to the plain text only, so an
+// underscore inside math (x_1, a_n) is never touched; the underscores must sit at word boundaries.
+const EMPHASIS = /(^|[^\p{L}\p{N}_])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}_])/gu;
 function italics(node) {
   const texts = [];
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
     acceptNode: (t) => t.parentElement?.closest(".katex, code, pre") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
-  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (/[_*]/.test(t.data)) texts.push(t);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (t.data.includes("_")) texts.push(t);
   for (const t of texts) {
     const parts = [];
     let last = 0;
     for (const m of t.data.matchAll(EMPHASIS)) {
       const start = m.index + m[1].length;
-      parts.push(t.data.slice(last, start), el(m[2] === "**" ? "strong" : "em", { text: m[3] }));
-      last = m.index + m[0].length;
+      parts.push(t.data.slice(last, start), el("em", { text: m[2] }));
+      last = start + m[2].length + 2;
     }
     if (parts.length) t.replaceWith(...parts, t.data.slice(last));
   }
@@ -522,10 +535,7 @@ function theoryText(text) {
   // The notes describe their figures in a line "[Figura: …]": it reads as the caption of a figure that is in the PDF.
   return text.split(/^[ \t]*\[Figura: (.*)\][ \t]*$/m).map((part, i) => {
     if (i % 2) return math(el("p", { class: "theory-figure", text: `Figura dels apunts: ${part}` }));
-    if (!part.trim()) return null;
-    // Bold first: in the notes it can hold formulas, and math() only sees the text between them.
-    const trossos = part.trim().split(/\*\*(.+?)\*\*/).map((t, j) => (j % 2 ? el("strong", { text: t }) : t));
-    return math(el("div", { class: "theory-text" }, ...trossos));
+    return part.trim() ? math(el("div", { class: "theory-text" }, ...asteriscs(part.trim()))) : null;
   });
 }
 

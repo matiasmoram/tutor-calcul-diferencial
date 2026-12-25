@@ -109,7 +109,7 @@
     const S = { src: "", pieces: null, name: opts.name || "f", labels: opts.labels || PAIR, kind: "f", F: null, main: null, fns: [], thin: [], fa: null, faText: "",
       a: null, p: [0.6, 0.4], cons: [], consText: "", curveRels: [], params: {}, spec: {}, mode: "nivells", view: "corbes", m: 1, fam: FAMILIES[0], dir: 0.3,
       own: true, paths: null, bound: null, win: [[-2, 2], [-2, 2]], levelText: "", levelsAsked: [], open: new Set(), asked: new Set(), plane: false, taylor: false, tail: "quotient", size: 0.6, jac: false,
-      detCurve: false, linear: false, crit: null, cand: null, sample: null, lv: null, bd: null, snapT: null, shown: false, error: "" };
+      detCurve: false, linear: false, crit: null, cand: null, sample: null, lv: null, bd: null, snapped: false, shown: false, error: "" };
     const modeGiven = opts.mode && opts.mode !== "auto" ? opts.mode : null;
     const map = Vis.createMap({ onDrag, onPick, onView, onKey });
     const map2 = Vis.createMap({ onView: () => drawImage() });
@@ -566,7 +566,7 @@
     function movePoint(p) {
       if (S.mode === "limit" && S.a && S.kind === "f") return;
       S.p = p;
-      S.snapT = S.snapT && S.mode === "extrems" ? S.snapT : null;
+      S.snapped = S.snapped && S.mode === "extrems";
       if (S.mode === "limit" && !S.a) S.aAuto = p;
       schedule(() => { overlay(); strip(); readout(); link3d(); if (S.kind === "map") drawImage(); if (S.open.size) fillMore(); });
     }
@@ -580,13 +580,13 @@
 
     function snap(p) {
       // A point that is close to the boundary of the region stays on it: its position there runs the strip.
-      S.snapT = null;
+      S.snapped = false;
       if (!S.cons.length || S.kind !== "f") return p;
       const lines = boundary();
       let best = null;
       for (const [i, l] of lines.entries()) l.forEach((q, k) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (!best || d < best.d) best = { d, q, i, k }; });
       const reach = 14 * map.unitsPerPixel();
-      if (best && best.d < reach) { S.snapT = [best.i, best.k]; return best.q.slice(); }
+      if (best && best.d < reach) { S.snapped = true; return best.q.slice(); }
       return p;
     }
 
@@ -697,16 +697,17 @@
     function boundaryStrip() {
       const b = boundary(), F = S.F, x = [], y = [];
       let s = 0;
-      const marks = [];
+      let mark = null, near = Infinity;  // the vertex under the point: the polylines change with the window
       b.forEach((l, i) => {
         if (i) { x.push(s); y.push(NaN); }
         l.forEach((p, k) => {
           if (k) s += Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]);
           x.push(s); y.push(F(...p));
-          if (S.snapT && S.snapT[0] === i && S.snapT[1] === k) marks.push([s, F(...p)]);
+          const d = S.snapped ? Math.hypot(p[0] - S.p[0], p[1] - S.p[1]) : Infinity;
+          if (d < near) { near = d; mark = [s, F(...p)]; }
         });
       });
-      return { curves: [{ x, y, mark: marks[0] }], xlabel: "f a la vora", empty: "Cap vora a la finestra" };
+      return { curves: [{ x, y, mark }], xlabel: "f a la vora", empty: "Cap vora a la finestra" };
     }
 
     function limitValue(a) {
@@ -732,7 +733,7 @@
         else if (m === "derivades") {
           t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
           if (S.open.has("slope")) { const g = Vis.directional(S.F, p, v, [Math.cos(S.dir), Math.sin(S.dir)]); t += Number.isFinite(g.value) ? ` · pendent ≈ ${txt(g.value)}` : " · sense pendent numèric"; }
-        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapT ? " (a la vora)" : ""}`;
+        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapped ? " (a la vora)" : ""}`;
       }
       el.read.textContent = t;
     }
@@ -839,7 +840,7 @@
     function surfaceScene() {
       const [X, Y] = S.win, n = 81, xs = Vis.linspace(X[0], X[1], n), ys = Vis.linspace(Y[0], Y[1], n);
       // Its own heights: the map may be much wider than the square the surface is drawn on.
-      const { lo, hi, step, list } = S.lv3 = Vis.levels(Vis.grid(S.main, X, Y, n));
+      const { lo, hi, step, list } = S.lv3 = Vis.levels(Vis.sample(S.main, X, Y, n));
       const pad = (hi - lo) * 0.1 || 0.5, cap = (v) => (Number.isFinite(v) ? clamp(v, lo - pad, hi + pad) : null);
       const z = ys.map((y) => xs.map((x) => cap(S.main(x, y))));
       const scene = { n, xs, ys, z, lo: lo - pad, hi: hi + pad, step, levels: list, X, Y, axes: S.labels, key: S.src + S.win, paths: [], plane: [] };
@@ -1000,7 +1001,7 @@
         Math.abs(d) > 1e-6 ? "det ≠ 0: inversa local a prop de a (Teorema 5 del Tema 4)." : "det = 0 (numèricament): el teorema de la funció inversa no s'aplica."];
     }
     function list(rows) {
-      return h("ul", { class: "vz-list" }, rows.map((q) => h("li", {}, button(point2(q.p, 3), () => { S.p = q.p.slice(); S.snapT = null; redraw(false); overlay(); strip(); readout(); changed("a"); }, "btn small quiet"), h("span", { text: q.text }))));
+      return h("ul", { class: "vz-list" }, rows.map((q) => h("li", {}, button(point2(q.p, 3), () => { S.p = q.p.slice(); S.snapped = false; redraw(false); overlay(); strip(); readout(); changed("a"); }, "btn small quiet"), h("span", { text: q.text }))));
     }
 
     /* ---------- tools and API ---------- */

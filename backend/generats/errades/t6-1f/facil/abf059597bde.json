@@ -1,0 +1,121 @@
+{
+  "id": "abf059597bde",
+  "exercici": "t6-1f",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar funcions que satisfacin l'equació",
+      "pas": "identitat",
+      "fragments": [
+        "Suposem $a,b>0$. Com que $\\cosh^2 t-\\sinh^2 t=1$, podem prendre $\\frac{x}{a}=\\pm\\cosh t$ i $\\frac{y-1}{b}=\\pm\\sinh t$, ja que aleshores $\\frac{x^2}{a^2}-\\frac{(y-1)^2}{b^2}=1$. Per tant, aquestes funcions hiperbòliques permeten parametritzar les branques de la hipèrbola."
+      ]
+    },
+    {
+      "titol": "Imposar $x\\leq0$ i $y\\leq1$",
+      "pas": "signes",
+      "fragments": [
+        "Com que $\\cosh t\\geq1$, triem $x=-a\\cosh t$, de manera que $x\\leq-a<0$. D'altra banda, prenent $y=1-b\\sinh t$, la condició $y\\leq1$ equival a $\\sinh t\\geq0$, és a dir, a $t\\geq0$.",
+        "Així, una parametrització de tot el tros demanat és $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$, i comença al vèrtex $\\gamma(0)=(-a,1)$."
+      ]
+    },
+    {
+      "titol": "Comprovar la regularitat",
+      "pas": "regularitat",
+      "fragments": [
+        "Les funcions $\\cosh t$ i $\\sinh t$ són de classe $\\mathcal{C}^1$, i $\\gamma'(t)=(-a\\sinh t,\\,-b\\cosh t)$. Com que $b>0$ i $\\cosh t\\geq1$, la segona component compleix $-b\\cosh t\\neq0$ per a tot $t\\geq0$.",
+        "Per tant, $\\gamma$ és una parametrització de classe $\\mathcal{C}^1$ i regular en tot $[0,+\\infty)$, ja que $\\gamma'(t)\\neq(0,0)$."
+      ],
+      "fragments_errats": [
+        "Les funcions $\\cosh t$ i $\\sinh t$ són de classe $\\mathcal{C}^1$, i $\\gamma'(t)=(-a\\sinh t,\\,-b\\cosh t)$. Com que $a>0$ i $\\sinh t>0$, la primera component compleix $-a\\sinh t\\neq0$ per a tot $t\\geq0$.",
+        "Per tant, $\\gamma$ és una parametrització de classe $\\mathcal{C}^1$ i regular en tot $[0,+\\infty)$, ja que $\\gamma'(t)\\neq(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "la primera component compleix $-a\\sinh t\\neq0$ per a tot $t\\geq0$",
+        "inici": 135,
+        "fi": 200,
+        "tipus": "hipotesi",
+        "explicacio": "La hipòtesi $\\sinh t>0$ no és certa en tot l'interval: quan $t=0$, $\\sinh 0=0$. Per tant, la primera component de la derivada no permet justificar la regularitat al vèrtex.",
+        "correccio": "Cal usar la segona component: com que $b>0$ i $\\cosh t\\geq1$, es té $-b\\cosh t\\neq0$ per a tot $t\\geq0$.",
+        "pista": "Quin valor pren $\\sinh t$ a l'extrem $t=0$ de l'interval?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La derivada està ben calculada i la conclusió final és correcta. Tanmateix, la justificació mitjançant la primera component falla al punt $t=0$. Usant la segona component, $-b\\cosh t$, queda provat que $\\gamma'(t)\\neq(0,0)$ en tot l'interval.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $a>0$ i $\\sinh t>0$, la primera component compleix $-a\\sinh t\\neq0$ per a tot $t\\geq0$.",
+            "defensa": "Per a $t>0$ sí que es compleix $\\sinh t>0$ i, com que $a>0$, resulta $-a\\sinh t\\neq0$. Però l'interval també conté $t=0$, on $\\sinh 0=0$ i, per tant, la primera component de $\\gamma'(0)$ és zero. La defensa no aguanta per a tot $t\\geq0$.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "És fals que $\\sinh t>0$ per a tot $t\\geq0$: en $t=0$ val zero. La regularitat continua sent certa, però s'ha de justificar amb la segona component: $-b\\cosh t\\neq0$ per a tot $t\\geq0$, perquè $b>0$ i $\\cosh t\\geq1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9515,
+              "input_tokens": 3698,
+              "output_tokens": 1017,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5259,
+              "input_tokens": 2793,
+              "output_tokens": 576,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $a>0$ i $\\sinh t>0$, la primera component compleix $-a\\sinh t\\neq0$ per a tot $t\\geq0$.",
+                "defensa": "Per a $t>0$ sí que es compleix $\\sinh t>0$ i, com que $a>0$, resulta $-a\\sinh t\\neq0$. Però l'interval també conté $t=0$, on $\\sinh 0=0$ i, per tant, la primera component de $\\gamma'(0)$ és zero. La defensa no aguanta per a tot $t\\geq0$.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "És fals que $\\sinh t>0$ per a tot $t\\geq0$: en $t=0$ val zero. La regularitat continua sent certa, però s'ha de justificar amb la segona component: $-b\\cosh t\\neq0$ per a tot $t\\geq0$, perquè $b>0$ i $\\cosh t\\geq1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: imposa adequadament els signes i el domini del paràmetre, recorre tot el tros demanat i comprova que la derivada no s'anul·la en cap punt.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4777,
+          "input_tokens": 2066,
+          "output_tokens": 550,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2090,
+          "input_tokens": 2268,
+          "output_tokens": 141,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134598.301726
+}

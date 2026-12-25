@@ -1,0 +1,317 @@
+{
+  "id": "016ac702e693",
+  "exercici": "t6-5",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar el problema",
+      "pas": "plantejament",
+      "fragments": [
+        "La distància de $(0,b)$ a un punt $(x,y)$ de la paràbola és $\\sqrt{x^2+(y-b)^2}$. Com que l'arrel quadrada és creixent, podem minimitzar el seu quadrat $D(x,y)=x^2+(y-b)^2$ sobre $P=\\{(x,y)\\in\\mathbb{R}^2:x^2=4y\\}$.",
+        "La funció $D$ és contínua i $D(x,y)\\to+\\infty$ quan $\\|(x,y)\\|\\to\\infty$. Per tant, per a un $R$ prou gran, el mínim sobre $P$ coincideix amb el mínim sobre $P\\cap\\overline{B}(0,R)$, que és compacte per Heine-Borel; pel teorema de Weierstrass, aquest mínim existeix."
+      ],
+      "fragments_errats": [
+        "La distància de $(0,b)$ a un punt $(x,y)$ de la paràbola és $\\sqrt{x^2+(y-b)^2}$. Com que l'arrel quadrada és creixent, podem minimitzar el seu quadrat $D(x,y)=x^2+(y-b)^2$ sobre $P=\\{(x,y)\\in\\mathbb{R}^2:x^2=4y\\}$.",
+        "La funció $D$ és contínua i $D(x,y)\\to+\\infty$ quan $\\|(x,y)\\|\\to\\infty$. Per tant, per a un $R$ prou gran, el mínim sobre $P$ coincideix amb el mínim sobre $P\\cap B(0,R)$, que és compacte per Heine-Borel; pel teorema de Weierstrass, aquest mínim existeix."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$P\\cap B(0,R)$, que és compacte per Heine-Borel",
+        "inici": 157,
+        "fi": 204,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La intersecció amb la bola oberta no és tancada i, per tant, no és compacta; no s'hi pot aplicar el teorema de Weierstrass d'aquesta manera.",
+        "correccio": "Cal considerar $P\\cap\\overline{B}(0,R)$, que és tancat i fitat i, per Heine-Borel, compacte.",
+        "pista": "La bola emprada és oberta o tancada, i compleix totes les hipòtesis de Heine-Borel?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament del fragment 1 és correcte. El fragment 2 utilitza adequadament la idea de coercivitat, però aplica incorrectament Heine-Borel a la intersecció amb una bola oberta. Substituint-la per la bola tancada i explicitant l'elecció de $R$, la prova d'existència queda correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per a un $R$ prou gran, el mínim sobre $P$ coincideix amb el mínim sobre $P\\cap B(0,R)$, que és compacte per Heine-Borel",
+            "defensa": "La coercivitat de $D$ permet escollir $R$ de manera que, fora de la bola, $D(x,y)>D(0,0)=b^2$; així, els possibles minimitzadors queden dins d'una bola fitada. Tanmateix, amb la notació habitual, $B(0,R)$ és la bola oberta. Aleshores $P\\cap B(0,R)$ no és necessàriament tancat i, en aquest cas concret, no ho és: la paràbola talla l'esfera de radi $R$ i els punts de tall són punts d'acumulació exclosos de la intersecció. Per tant, la defensa no aguanta tal com està escrit.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "No es pot afirmar que $P\\cap B(0,R)$ sigui compacte per Heine-Borel si $B(0,R)$ és oberta, i per tant tampoc es pot aplicar Weierstrass a aquest conjunt. Cal emprar $P\\cap\\overline{B}(0,R)$, que és tancat i fitat. A més, per evitar donar per existent el mínim abans d'aplicar Weierstrass, convé justificar que es tria $R$ prou gran perquè $D(x,y)>b^2=D(0,0)$ quan $\\|(x,y)\\|>R$; el mínim obtingut sobre $P\\cap\\overline{B}(0,R)$ serà aleshores global sobre $P$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9062,
+              "input_tokens": 8778,
+              "output_tokens": 968,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8639,
+              "input_tokens": 7144,
+              "output_tokens": 889,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, per a un $R$ prou gran, el mínim sobre $P$ coincideix amb el mínim sobre $P\\cap B(0,R)$, que és compacte per Heine-Borel",
+                "defensa": "La coercivitat de $D$ permet escollir $R$ de manera que, fora de la bola, $D(x,y)>D(0,0)=b^2$; així, els possibles minimitzadors queden dins d'una bola fitada. Tanmateix, amb la notació habitual, $B(0,R)$ és la bola oberta. Aleshores $P\\cap B(0,R)$ no és necessàriament tancat i, en aquest cas concret, no ho és: la paràbola talla l'esfera de radi $R$ i els punts de tall són punts d'acumulació exclosos de la intersecció. Per tant, la defensa no aguanta tal com està escrit.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "No es pot afirmar que $P\\cap B(0,R)$ sigui compacte per Heine-Borel si $B(0,R)$ és oberta, i per tant tampoc es pot aplicar Weierstrass a aquest conjunt. Cal emprar $P\\cap\\overline{B}(0,R)$, que és tancat i fitat. A més, per evitar donar per existent el mínim abans d'aplicar Weierstrass, convé justificar que es tria $R$ prou gran perquè $D(x,y)>b^2=D(0,0)$ quan $\\|(x,y)\\|>R$; el mínim obtingut sobre $P\\cap\\overline{B}(0,R)$ serà aleshores global sobre $P$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Mètode 1: substitució",
+      "pas": "substitucio",
+      "fragments": [
+        "Sobre la paràbola tenim $x^2=4y$ i necessàriament $y\\geq0$. Així, cal minimitzar en $[0,\\infty)$ la funció $g(y)=4y+(y-b)^2=y^2+(4-2b)y+b^2$, que té el vèrtex en $y=b-2$.",
+        "Si $b\\geq2$, el vèrtex és admissible i $g(b-2)=4(b-2)+(-2)^2=4b-4$. Com que $x^2=4(b-2)$, el mínim s'assoleix als punts $\\left(\\pm2\\sqrt{b-2},b-2\\right)$.",
+        "Si $b<2$, tenim $g'(y)=2y+4-2b>0$ per a tot $y\\geq0$, de manera que $g$ és creixent en aquest interval. Per tant, el mínim és $g(0)=b^2$ i s'assoleix al punt $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Sobre la paràbola tenim $x^2=4y$ i necessàriament $y\\geq0$. Així, cal minimitzar en $[0,\\infty)$ la funció $g(y)=4y+(y-b)^2=y^2+(4-2b)y+b^2$, la qual, com que $g'(b-2)=0$, té el mínim en aquest punt.",
+        "Si $b\\geq2$, aquest punt és admissible i $g(b-2)=4(b-2)+(-2)^2=4b-4$. Com que $x^2=4(b-2)$, el mínim s'assoleix als punts $\\left(\\pm2\\sqrt{b-2},b-2\\right)$.",
+        "Si $b<2$, tenim $g'(y)=2y+4-2b>0$ per a tot $y\\geq0$, de manera que $g$ és creixent en aquest interval. Per tant, el mínim és $g(0)=b^2$ i s'assoleix al punt $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "com que $g'(b-2)=0$, té el mínim en aquest punt",
+        "inici": 151,
+        "fi": 198,
+        "tipus": "logica",
+        "explicacio": "Que la derivada s'anul·li és una condició necessària per a un extrem interior, però no és suficient per concloure que sigui un mínim. Cal comprovar, per exemple, la convexitat de $g$. A més, si $b<2$, el punt $b-2$ no pertany a $[0,\\infty)$.",
+        "correccio": "Com que $g''(y)=2>0$, $g$ és estrictament convexa i $y=b-2$ n'és el mínim a $\\mathbb{R}$; a $[0,\\infty)$ només ho és si $b\\geq2$.",
+        "pista": "El fet que $g'(b-2)=0$ permet distingir per si sol entre un mínim, un màxim i un punt d'inflexió?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El desenvolupament per substitució i la separació posterior dels casos són correctes, però el fragment 1 afirma prematurament que $y=b-2$ és el mínim del problema restringit, sense exigir que sigui admissible. Els fragments 2 i 3 corregeixen de fet aquesta distinció i donen correctament els punts i valors mínims.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "la qual, com que $g'(b-2)=0$, té el mínim en aquest punt.",
+            "defensa": "Com que $g(y)=(y-(b-2))^2+4b-4$, el punt $y=b-2$ és efectivament el mínim global de $g$ sobre $\\mathbb{R}$. Tanmateix, el problema plantejat restringeix $y$ a $[0,\\infty)$. Si $b<2$, aleshores $b-2<0$ i aquest punt no és admissible; en aquest cas el mínim sobre l'interval és a $y=0$. Per tant, la defensa no aguanta tal com està formulada l'afirmació.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "S'afirma sense distingir casos que el mínim en $[0,\\infty)$ és a $y=b-2$. Això només és cert si $b\\geq2$. Per a $b<2$, $b-2$ queda fora del domini admissible. Els fragments posteriors fan correctament la distinció i obtenen els mínims corresponents, però l'afirmació d'aquest fragment és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20025,
+              "input_tokens": 8784,
+              "output_tokens": 2038,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6432,
+              "input_tokens": 7395,
+              "output_tokens": 690,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "tenim $g'(y)=2y+4-2b>0$ per a tot $y\\geq0$, de manera que $g$ és convexa en aquest interval. Per tant, el mínim és $g(0)=b^2$",
+                "defensa": "Si $b<2$ i $y\\geq0$, aleshores $g'(y)=2y+4-2b>0$, de manera que $g$ és estrictament creixent a $[0,\\infty)$ i, per tant, el mínim és efectivament $g(0)=b^2$. A més, $g$ també és convexa perquè $g''(y)=2>0$. Així, la conclusió aguanta, però els connectors emprats no expressen correctament la justificació: la positivitat de $g'$ dona creixement, no convexitat, i la convexitat per si sola no implica que el mínim sigui a l'extrem esquerre.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "imprecisio",
+                "explicacio": "Cal substituir «de manera que $g$ és convexa» per «de manera que $g$ és estrictament creixent». La convexitat és certa, però s'hauria de justificar amb $g''=2>0$ i, tota sola, no permet concloure que el mínim s'assoleix a $y=0$."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 3 («$g$ és convexa en aquest interval. Per tant, el mínim és $g(0)=b^2$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 35607,
+              "input_tokens": 8892,
+              "output_tokens": 3718,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5606,
+              "input_tokens": 7402,
+              "output_tokens": 552,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "la qual, com que $g'(b-2)=0$, té el mínim en aquest punt.",
+                "defensa": "Com que $g(y)=(y-(b-2))^2+4b-4$, el punt $y=b-2$ és efectivament el mínim global de $g$ sobre $\\mathbb{R}$. Tanmateix, el problema plantejat restringeix $y$ a $[0,\\infty)$. Si $b<2$, aleshores $b-2<0$ i aquest punt no és admissible; en aquest cas el mínim sobre l'interval és a $y=0$. Per tant, la defensa no aguanta tal com està formulada l'afirmació.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "S'afirma sense distingir casos que el mínim en $[0,\\infty)$ és a $y=b-2$. Això només és cert si $b\\geq2$. Per a $b<2$, $b-2$ queda fora del domini admissible. Els fragments posteriors fan correctament la distinció i obtenen els mínims corresponents, però l'afirmació d'aquest fragment és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Mètode 2: multiplicadors de Lagrange",
+      "pas": "lagrange",
+      "fragments": [
+        "Definim la restricció $\\Phi(x,y)=x^2-4y$. Com que $\\nabla\\Phi(x,y)=(2x,-4)\\neq(0,0)$ a tot arreu, la paràbola és una varietat regular i podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "El sistema de Lagrange és $2x=2\\lambda x$, $2(y-b)=-4\\lambda$ i $x^2=4y$. De la primera equació obtenim $x=0$ o bé $\\lambda=1$, sense dividir per $x$.",
+        "Si $x=0$, la restricció dona $y=0$ i $D(0,0)=b^2$. Si $\\lambda=1$, la segona equació dona $y=b-2$ i la restricció exigeix $x^2=4(b-2)$, de manera que aquest cas només és possible si $b\\geq2$ i aleshores $D=4b-4$.",
+        "Per a $b\\geq2$, es compleix $b^2-(4b-4)=(b-2)^2\\geq0$, així que el mínim és $4b-4$; per a $b<2$, l'únic candidat és $(0,0)$ i el mínim és $b^2$."
+      ],
+      "fragments_errats": [
+        "Definim la restricció $\\Phi(x,y)=x^2-4y$. Com que $\\nabla\\Phi(x,y)=(2x,-4)\\neq(0,0)$ a tot arreu, la paràbola és una varietat regular i podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "El sistema de Lagrange és $2x=2\\lambda x$, $2(y-b)=-4\\lambda$ i $x^2=4y$. De la primera equació obtenim $x=0$ o bé $\\lambda=1$, sense dividir per $x$.",
+        "Si $x=0$, la restricció dona $y=0$ i $D(0,0)=b^2$. Si $\\lambda=1$, la segona equació dona $y=b-2$ i la restricció exigeix $x^2=4(b-2)$, de manera que aquest cas només és possible si $b\\geq2$ i aleshores $D=4b-4$; per tant, tots els candidats obtinguts són mínims locals.",
+        "Per a $b\\geq2$, es compleix $b^2-(4b-4)=(b-2)^2\\geq0$, així que el mínim és $4b-4$; per a $b<2$, l'únic candidat és $(0,0)$ i el mínim és $b^2$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "tots els candidats obtinguts són mínims locals.",
+        "inici": 223,
+        "fi": 270,
+        "tipus": "conclusio",
+        "explicacio": "Les equacions de Lagrange només proporcionen candidats, no garanteixen que siguin mínims locals. De fet, si $b>2$, la restricció permet escriure $D=b^2+(1-b/2)x^2+x^4/16$, i $(0,0)$ és un màxim local condicionat.",
+        "correccio": "Cal dir únicament que s'han obtingut els candidats; després se'n comparen els valors per determinar el mínim absolut.",
+        "pista": "El teorema dels multiplicadors de Lagrange dona una condició necessària o una condició suficient perquè un candidat sigui un mínim local?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El sistema de Lagrange, la separació dels casos i la comparació final dels valors són correctes. L'únic error és classificar tots els candidats com a mínims locals: per a $b>2$, $(0,0)$ és un màxim local condicionat.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "per tant, tots els candidats obtinguts són mínims locals.",
+            "defensa": "Sobre la paràbola podem parametritzar amb $y=x^2/4$. Aleshores $D$ restringida és $h(x)=x^2+(x^2/4-b)^2=b^2+(1-b/2)x^2+x^4/16$. Al candidat $(0,0)$, si $b>2$, el coeficient quadràtic $1-b/2$ és negatiu, de manera que $x=0$ és un màxim local estricte de $h$, no un mínim local. Si $b\\leq2$, sí que és un mínim local; els candidats amb $\\lambda=1$ són mínims quan existeixen. Per tant, la defensa de l'afirmació que tots són mínims locals no aguanta per a $b>2$.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "Quan $b>2$, el candidat $(0,0)$ és un màxim local condicionat sobre la paràbola. El teorema de Lagrange només proporciona candidats necessaris i no permet concloure que tots siguin mínims locals. Aquest error no invalida la comparació posterior dels valors, que identifica correctament el mínim absolut gràcies a l'existència ja justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10983,
+              "input_tokens": 8790,
+              "output_tokens": 1108,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5242,
+              "input_tokens": 7723,
+              "output_tokens": 547,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "així que el mínim és $4b-4$ i s'assoleix en un únic punt",
+                "defensa": "Per a $b\\geq2$, els punts candidats satisfan $y=b-2$ i $x^2=4(b-2)$. Si $b=2$, això dona únicament $(0,0)$. Però si $b>2$, dona dos punts diferents, $\\left(2\\sqrt{b-2},b-2\\right)$ i $\\left(-2\\sqrt{b-2},b-2\\right)$, i en tots dos $D=4b-4$. Per tant, la defensa només aguanta per a $b=2$, no per a tot $b\\geq2$.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "Per a $b>2$, el mínim s'assoleix en dos punts, no en un d'únic. Cal dir que s'assoleix als punts $\\left(\\pm2\\sqrt{b-2},b-2\\right)$; només quan $b=2$ aquests dos punts coincideixen en $(0,0)$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («el mínim és $4b-4$ i s'assoleix en un únic punt») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17337,
+              "input_tokens": 8892,
+              "output_tokens": 1953,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7050,
+              "input_tokens": 7727,
+              "output_tokens": 763,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "per tant, tots els candidats obtinguts són mínims locals.",
+                "defensa": "Sobre la paràbola podem parametritzar amb $y=x^2/4$. Aleshores $D$ restringida és $h(x)=x^2+(x^2/4-b)^2=b^2+(1-b/2)x^2+x^4/16$. Al candidat $(0,0)$, si $b>2$, el coeficient quadràtic $1-b/2$ és negatiu, de manera que $x=0$ és un màxim local estricte de $h$, no un mínim local. Si $b\\leq2$, sí que és un mínim local; els candidats amb $\\lambda=1$ són mínims quan existeixen. Per tant, la defensa de l'afirmació que tots són mínims locals no aguanta per a $b>2$.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "Quan $b>2$, el candidat $(0,0)$ és un màxim local condicionat sobre la paràbola. El teorema de Lagrange només proporciona candidats necessaris i no permet concloure que tots siguin mínims locals. Aquest error no invalida la comparació posterior dels valors, que identifica correctament el mínim absolut gràcies a l'existència ja justificada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "conclusio",
+      "fragments": [
+        "Prenent l'arrel quadrada del valor mínim de $D$, obtenim $d=|b|$ si $b\\leq2$, amb punt més proper $(0,0)$, i $d=2\\sqrt{b-1}$ si $b\\geq2$, amb punts més propers $\\left(\\pm2\\sqrt{b-2},b-2\\right)$. Per tant, a $b=2$ les dues expressions coincideixen i donen $d=2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència del mínim, aplica adequadament tant el mètode de substitució com el dels multiplicadors de Lagrange, tracta tots els casos segons el valor de b i obté correctament les distàncies i els punts més propers.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8569,
+          "input_tokens": 6673,
+          "output_tokens": 1162,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3805,
+          "input_tokens": 7321,
+          "output_tokens": 192,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134656.7386057
+}

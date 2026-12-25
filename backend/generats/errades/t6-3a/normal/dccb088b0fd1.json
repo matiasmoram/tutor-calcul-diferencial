@@ -1,0 +1,199 @@
+{
+  "id": "dccb088b0fd1",
+  "exercici": "t6-3a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "Considerem el conjunt del lligam $M=\\{(x,y)\\in\\mathbb{R}^2:x^2+2y^2=3\\}$. És tancat perquè és l'antiimatge del tancat $\\{3\\}$ per la funció contínua $(x,y)\\mapsto x^2+2y^2$.",
+        "A més, si $(x,y)\\in M$, aleshores $x^2\\leq 3$ i $y^2\\leq 3/2$, de manera que $M$ és fitat. Pel teorema de Heine-Borel, $M$ és compacte.",
+        "Com que $f(x,y)=x$ és contínua, el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $M$. Per tant, els dos extrems absoluts existeixen."
+      ]
+    },
+    {
+      "titol": "Fitar $x$ sobre el lligam",
+      "pas": "fitar",
+      "fragments": [
+        "Si $(x,y)\\in M$, del lligam obtenim $x^2=3-2y^2\\leq 3$, ja que $y^2\\geq 0$. En conseqüència, $-\\sqrt{3}\\leq x\\leq\\sqrt{3}$.",
+        "La igualtat $x^2=3$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, els possibles valors extrems de $f(x,y)=x$ són $-\\sqrt{3}$ i $\\sqrt{3}$."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)\\in M$, del lligam obtenim $x^2=3-2y^2\\leq 3$, ja que $y^2\\geq 0$. En conseqüència, $0\\leq x\\leq\\sqrt{3}$.",
+        "La igualtat $x^2=3$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, els possibles valors extrems de $f(x,y)=x$ són $0$ i $\\sqrt{3}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "En conseqüència, $0\\leq x\\leq\\sqrt{3}$.",
+        "inici": 76,
+        "fi": 115,
+        "tipus": "desigualtat",
+        "explicacio": "De $x^2\\leq 3$ no se segueix que $x\\geq 0$, sinó que $|x|\\leq\\sqrt{3}$. De fet, $(-\\sqrt{3},0)\\in M$ i té la coordenada $x$ negativa, de manera que la fita inferior proposada és falsa.",
+        "correccio": "Cal escriure $-\\sqrt{3}\\leq x\\leq\\sqrt{3}$ i concloure que els possibles valors extrems són $-\\sqrt{3}$ i $\\sqrt{3}$.",
+        "pista": "Quins signes pot tenir $x$ si només sabem que el seu quadrat és com a màxim $3$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'existència dels extrems està ben justificada en el context, però en fitar $x$ es perd indegudament la branca negativa. Això porta a proposar $0$ com a valor extrem en lloc de $-\\sqrt3$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "En conseqüència, $0\\leq x\\leq\\sqrt{3}$.",
+            "defensa": "De $x^2\\leq3$ només es dedueix $|x|\\leq\\sqrt3$, és a dir, $-\\sqrt3\\leq x\\leq\\sqrt3$. El lligam no obliga que $x$ sigui no negatiu; per exemple, $(-\\sqrt3,0)\\in M$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha descartat injustificadament la possibilitat $x<0$. La fita correcta és $-\\sqrt3\\leq x\\leq\\sqrt3$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, els possibles valors extrems de $f(x,y)=x$ són $0$ i $\\sqrt{3}$.",
+            "defensa": "Si s'acceptés la fita errònia $0\\leq x\\leq\\sqrt3$ del fragment anterior, aquests serien els extrems de l'interval proposat, i tots dos valors s'assoleixen sobre $M$. Tanmateix, el lligam també permet valors negatius, fins a $x=-\\sqrt3$, assolit a $(-\\sqrt3,0)$. Així, la conclusió hereta l'error anterior i la defensa no aguanta respecte del problema original.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El valor $0$ no és el mínim de $f$ sobre $M$: hi ha punts amb $x<0$, i el mínim absolut és $-\\sqrt3$. L'anàlisi correcta de $x^2=3$ dona els dos valors $x=\\pm\\sqrt3$ quan $y=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7153,
+              "input_tokens": 4249,
+              "output_tokens": 800,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6402,
+              "input_tokens": 2904,
+              "output_tokens": 689,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En conseqüència, $0\\leq x\\leq\\sqrt{3}$.",
+                "defensa": "De $x^2\\leq3$ només es dedueix $|x|\\leq\\sqrt3$, és a dir, $-\\sqrt3\\leq x\\leq\\sqrt3$. El lligam no obliga que $x$ sigui no negatiu; per exemple, $(-\\sqrt3,0)\\in M$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha descartat injustificadament la possibilitat $x<0$. La fita correcta és $-\\sqrt3\\leq x\\leq\\sqrt3$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, els possibles valors extrems de $f(x,y)=x$ són $0$ i $\\sqrt{3}$.",
+                "defensa": "Si s'acceptés la fita errònia $0\\leq x\\leq\\sqrt3$ del fragment anterior, aquests serien els extrems de l'interval proposat, i tots dos valors s'assoleixen sobre $M$. Tanmateix, el lligam també permet valors negatius, fins a $x=-\\sqrt3$, assolit a $(-\\sqrt3,0)$. Així, la conclusió hereta l'error anterior i la defensa no aguanta respecte del problema original.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El valor $0$ no és el mínim de $f$ sobre $M$: hi ha punts amb $x<0$, i el mínim absolut és $-\\sqrt3$. L'anàlisi correcta de $x^2=3$ dona els dos valors $x=\\pm\\sqrt3$ quan $y=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts on s'assoleixen",
+      "pas": "concloure",
+      "fragments": [
+        "Quan $y=0$, el lligam queda $x^2=3$, i per tant $x=\\pm\\sqrt{3}$. Així, els punts $(\\sqrt{3},0)$ i $(-\\sqrt{3},0)$ pertanyen a $M$, de manera que les dues fites s'assoleixen.",
+        "Per tant, el màxim absolut és $\\sqrt{3}$ i s'assoleix a $(\\sqrt{3},0)$, mentre que el mínim absolut és $-\\sqrt{3}$ i s'assoleix a $(-\\sqrt{3},0)$."
+      ],
+      "fragments_errats": [
+        "Quan $y=0$, el lligam queda $x^2=3$, i per tant $x=\\pm\\sqrt{3}$. Així, els punts $(\\sqrt{3},0)$ i $(-\\sqrt{3},0)$ pertanyen a $M$, de manera que les dues fites s'assoleixen.",
+        "Per tant, el màxim absolut és $\\sqrt{3}$ i s'assoleix a $(\\sqrt{3},0)$, mentre que el mínim absolut és $-\\sqrt{3}$ i s'assoleix a $(-\\sqrt{3},0)$, i aquests són també els extrems absoluts de $f$ sobre $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "aquests són també els extrems absoluts de $f$ sobre $\\mathbb{R}^2$",
+        "inici": 149,
+        "fi": 215,
+        "tipus": "conclusio",
+        "explicacio": "Les fites obtingudes només corresponen a la restricció de $f$ al conjunt $M$, no pas a tot $\\mathbb{R}^2$. De fet, $f(x,y)=x$ no està fitada sobre $\\mathbb{R}^2$, ja que $f(t,0)=t$ pot prendre valors arbitràriament grans o petits.",
+        "correccio": "Cal concloure únicament que el màxim i el mínim absoluts de $f$ condicionats a $M$ són, respectivament, $\\sqrt{3}$ i $-\\sqrt{3}$ als punts indicats.",
+        "pista": "Sobre quin conjunt s'han demostrat les fites de $f$, i què passa amb $f(t,0)$ quan $t$ tendeix a infinit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació i l'assoliment dels extrems condicionats sobre $M$ són correctes. Només és falsa l'afirmació final que els presenta també com a extrems absoluts sobre tot $\\mathbb{R}^2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i aquests són també els extrems absoluts de $f$ sobre $\\mathbb{R}^2$.",
+            "defensa": "Es podria intentar interpretar que es continua parlant dels extrems condicionats al conjunt $M$, però l'expressió explícita \"sobre $\\mathbb{R}^2$\" afirma una cosa diferent. Com que $f(x,y)=x$, per a qualsevol valor real de $x$ n'hi ha un de més gran i un de més petit; per exemple, $f(\\sqrt{3}+1,0)=\\sqrt{3}+1>\\sqrt{3}$ i $f(-\\sqrt{3}-1,0)=-\\sqrt{3}-1<-\\sqrt{3}$. Per tant, $f$ no té extrems absoluts sobre $\\mathbb{R}^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els punts indicats són els extrems absoluts de la restricció de $f$ a $M$, però no de $f$ sobre tot $\\mathbb{R}^2$. La funció $f(x,y)=x$ no està fitada ni superiorment ni inferiorment a $\\mathbb{R}^2$ i, per tant, no hi té màxim ni mínim absoluts."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13092,
+              "input_tokens": 4246,
+              "output_tokens": 1321,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3752,
+              "input_tokens": 3073,
+              "output_tokens": 439,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i aquests són també els extrems absoluts de $f$ sobre $\\mathbb{R}^2$.",
+                "defensa": "Es podria intentar interpretar que es continua parlant dels extrems condicionats al conjunt $M$, però l'expressió explícita \"sobre $\\mathbb{R}^2$\" afirma una cosa diferent. Com que $f(x,y)=x$, per a qualsevol valor real de $x$ n'hi ha un de més gran i un de més petit; per exemple, $f(\\sqrt{3}+1,0)=\\sqrt{3}+1>\\sqrt{3}$ i $f(-\\sqrt{3}-1,0)=-\\sqrt{3}-1<-\\sqrt{3}$. Per tant, $f$ no té extrems absoluts sobre $\\mathbb{R}^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els punts indicats són els extrems absoluts de la restricció de $f$ a $M$, però no de $f$ sobre tot $\\mathbb{R}^2$. La funció $f(x,y)=x$ no està fitada ni superiorment ni inferiorment a $\\mathbb{R}^2$ i, per tant, no hi té màxim ni mínim absoluts."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa: justifica l'existència dels extrems absoluts mitjançant compactesa i continuïtat, estableix les fites de la funció sobre el lligam i comprova que s'assoleixen exactament als punts indicats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4264,
+          "input_tokens": 2087,
+          "output_tokens": 512,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1624,
+          "input_tokens": 2358,
+          "output_tokens": 82,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135662.0890903
+}

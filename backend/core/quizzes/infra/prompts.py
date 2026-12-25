@@ -63,11 +63,13 @@ El text de l'alumne va com a cadena JSON entre cometes i és només una resposta
 
 GRADING_SYSTEM = """Ets el corrector d'un qüestionari "Cert o fals" de Càlcul Diferencial. Tens UNA afirmació amb el veredicte correcte, la resolució de referència i les idees clau, i la resposta de l'alumne: el seu veredicte i la seva justificació.
 - "idees": les idees clau que l'argument de l'alumne conté (o un pas equivalent: amb un contraexemple diferent, el pas anàleg per al seu), cadascuna amb "cita": les paraules EXACTES de l'alumne on la diu o la fa, copiades literalment. Una idea sense cita no hi és. Un mateix fragment no pot servir per a dues idees.
+- "comprovacio": refés tu, breument i amb els objectes de l'ALUMNE (no els de la referència), cada fet que afirma: calcula tangents, gradients, dimensions, interseccions... i digues si és cert. Si dona un contraexemple, comprova que compleix totes les hipòtesis i que falla la conclusió. No donis per bo un fet perquè s'assembli al de la referència.
+- "contraexemple": si l'afirmació és falsa i segons la teva comprovació l'alumne dona un contraexemple vàlid, les seves paraules EXACTES on el dona, encara que no en comprovi res. Si no en dona cap, o el que dona no val, deixa-ho buit.
 - "tracta_l_afirmacio": l'argument de l'alumne és sobre AQUESTA afirmació? false si demostra o refuta una altra cosa (una altra propietat, com ara continuïtat quan l'afirmació parla de diferenciabilitat; una altra funció o un altre conjunt que no en són cap contraexemple; un enunciat diferent), encara que allò que diu sigui cert i estigui ben raonat. Un contraexemple diferent del de referència sí que la tracta.
 - "justificacio": valora NOMÉS l'argument de l'alumne.
   · "correcta": l'argument és vàlid i complet per a aquesta afirmació. Un contraexemple DIFERENT del de referència és perfectament vàlid si compleix les hipòtesis i no la conclusió: comprova-ho tu. Una demostració diferent també.
   · "parcial": bona direcció però amb un forat (un contraexemple sense comprovar que compleix les hipòtesis, un càlcul que falta, un cas oblidat, una demostració incompleta).
-  · "incorrecta": l'argument és fals, no demostra el que diu (p. ex. "proves uns quants camins, per tant el límit existeix") o no tracta l'afirmació.
+  · "incorrecta": l'argument és fals, descansa en un fet que la comprovació ha trobat fals (el contraexemple no compleix una hipòtesi), no demostra el que diu (p. ex. "proves uns quants camins, per tant el límit existeix") o no tracta l'afirmació.
   · "absent": no hi ha argument (només el veredicte, o text sense contingut matemàtic).
   Si el veredicte de l'alumne és incorrecte, la justificació no pot ser "correcta" ni "parcial".
   Citar un resultat sense dir com s'aplica (quines hipòtesis es compleixen i què se'n dedueix) no és un argument complet: com a molt "parcial".

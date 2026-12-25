@@ -1,0 +1,182 @@
+{
+  "id": "c50dc60d65bc",
+  "exercici": "t6-3f",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Eliminar una variable",
+      "pas": "eliminar_z",
+      "fragments": [
+        "Del lligam lineal $2x+z=1$ aïllem $z=1-2x$. Substituint-ho en la funció, obtenim $f(x,y,z)=x+y+1-2x=1-x+y$.",
+        "Per tant, el problema es redueix a estudiar $f=1-x+y$ sobre la hipèrbola $x^2-y^2=1$ del pla $XY$."
+      ]
+    },
+    {
+      "titol": "Parametritzar la hipèrbola",
+      "pas": "parametritzar",
+      "fragments": [
+        "A la branca dreta, on $x\\geq 1$, prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Aleshores $f=1-\\cosh t+\\sinh t=1-e^{-t}$.",
+        "A la branca esquerra, on $x\\leq-1$, prenem $x=-\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Així, $f=1+\\cosh t+\\sinh t=1+e^t$."
+      ],
+      "fragments_errats": [
+        "A la branca dreta, on $x\\geq 1$, prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\geq0$. Aleshores $f=1-\\cosh t+\\sinh t=1-e^{-t}$.",
+        "A la branca esquerra, on $x\\leq-1$, prenem $x=-\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Així, $f=1+\\cosh t+\\sinh t=1+e^t$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "amb $t\\geq0$",
+        "inici": 67,
+        "fi": 79,
+        "tipus": "desigualtat",
+        "explicacio": "La restricció $t\\geq0$ només parametritza els punts de la branca dreta amb $y\\geq0$ i omet tota la part amb $y<0$. En particular, s'exclou el comportament quan $t\\to-\\infty$, essencial per veure que $f$ no és fitada inferiorment.",
+        "correccio": "Cal prendre $t\\in\\mathbb{R}$ perquè $x=\\cosh t$, $y=\\sinh t$ recorri tota la branca dreta.",
+        "pista": "Quins valors de $y=\\sinh t$ s'obtenen si només es permet $t\\geq0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La branca esquerra està ben parametritzada, però la branca dreta només es recorre parcialment perquè s'hi restringeix incorrectament el paràmetre a $t\\geq0$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\geq0$",
+            "defensa": "Per a $t\\geq0$, aquesta parametrització satisfà $x^2-y^2=\\cosh^2t-\\sinh^2t=1$ i dona punts amb $x\\geq1$. Tanmateix, com que $\\sinh t\\geq0$, només recorre la meitat superior de la branca dreta. Per exemple, el punt $(\\sqrt2,-1)$ pertany a aquesta branca però no s'obté amb cap $t\\geq0$. La defensa no aguanta com a parametrització de tota la branca dreta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "Cal prendre $t\\in\\mathbb{R}$ per recórrer tota la branca dreta. La restricció $t\\geq0$ omet tots els punts amb $x\\geq1$ i $y<0$, precisament els que permeten que $1-e^{-t}$ tendeixi a $-\\infty$ quan $t\\to-\\infty$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6059,
+              "input_tokens": 3766,
+              "output_tokens": 611,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6512,
+              "input_tokens": 2541,
+              "output_tokens": 440,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\geq0$",
+                "defensa": "Per a $t\\geq0$, aquesta parametrització satisfà $x^2-y^2=\\cosh^2t-\\sinh^2t=1$ i dona punts amb $x\\geq1$. Tanmateix, com que $\\sinh t\\geq0$, només recorre la meitat superior de la branca dreta. Per exemple, el punt $(\\sqrt2,-1)$ pertany a aquesta branca però no s'obté amb cap $t\\geq0$. La defensa no aguanta com a parametrització de tota la branca dreta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "Cal prendre $t\\in\\mathbb{R}$ per recórrer tota la branca dreta. La restricció $t\\geq0$ omet tots els punts amb $x\\geq1$ i $y<0$, precisament els que permeten que $1-e^{-t}$ tendeixi a $-\\infty$ quan $t\\to-\\infty$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el recorregut",
+      "pas": "concloure",
+      "fragments": [
+        "A la branca dreta, $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$ i $1-e^{-t}\\to1$ quan $t\\to+\\infty$; com que $e^{-t}>0$, el seu recorregut és $(-\\infty,1)$. A la branca esquerra, $1+e^t\\to1$ quan $t\\to-\\infty$ i $1+e^t\\to+\\infty$ quan $t\\to+\\infty$, de manera que el recorregut és $(1,+\\infty)$.",
+        "En particular, sobre el conjunt determinat pels lligams, $f$ no és fitada ni inferiorment ni superiorment. Per tant, $f$ no té ni mínim absolut ni màxim absolut condicionats."
+      ],
+      "fragments_errats": [
+        "A la branca dreta, $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$ i $1-e^{-t}\\to1$ quan $t\\to+\\infty$; com que el límit quan $t\\to+\\infty$ és $1$, aquest valor també s'assoleix i el seu recorregut és $(-\\infty,1]$. A la branca esquerra, $1+e^t\\to1$ quan $t\\to-\\infty$ i $1+e^t\\to+\\infty$ quan $t\\to+\\infty$, de manera que el recorregut és $(1,+\\infty)$.",
+        "En particular, sobre el conjunt determinat pels lligams, $f$ no és fitada ni inferiorment ni superiorment. Per tant, $f$ no té ni mínim absolut ni màxim absolut condicionats."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "el límit quan $t\\to+\\infty$ és $1$, aquest valor també s'assoleix",
+        "inici": 104,
+        "fi": 169,
+        "tipus": "logica",
+        "explicacio": "Que una funció tendeixi a un valor quan el paràmetre tendeix a infinit no implica que l'assoleixi per a cap valor finit del paràmetre. Aquí $e^{-t}>0$ per a tot $t$, de manera que $1-e^{-t}<1$ sempre.",
+        "correccio": "Hauria de dir: «com que $e^{-t}>0$, el seu recorregut és $(-\\infty,1)$».",
+        "pista": "El fet que el límit sigui $1$ garanteix que existeixi algun $t\\in\\mathbb{R}$ tal que $1-e^{-t}=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final és correcta: els límits ja calculats mostren que $f$ no és fitada inferiorment a la branca dreta ni superiorment a l'esquerra, de manera que no té extrems absoluts. L'únic error és incloure el valor $1$ en el recorregut de la branca dreta; de fet, $1$ no s'assoleix en cap de les dues branques.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com que el límit quan $t\\to+\\infty$ és $1$, aquest valor també s'assoleix i el seu recorregut és $(-\\infty,1]$",
+            "defensa": "Per a tot $t\\in\\mathbb{R}$ finit, $e^{-t}>0$ i, per tant, $1-e^{-t}<1$. Així, encara que $1-e^{-t}\\to1$ quan $t\\to+\\infty$, no existeix cap valor real de $t$ per al qual $1-e^{-t}=1$. Com que $e^{-t}$ recorre $(0,+\\infty)$, $1-e^{-t}$ recorre exactament $(-\\infty,1)$. La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "Un valor límit quan el paràmetre tendeix a infinit no té per què assolir-se. El recorregut de la branca dreta és $(-\\infty,1)$, no $(-\\infty,1]$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14480,
+              "input_tokens": 3766,
+              "output_tokens": 1489,
+              "cached_tokens": 1612
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4219,
+              "input_tokens": 2749,
+              "output_tokens": 454,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "com que el límit quan $t\\to+\\infty$ és $1$, aquest valor també s'assoleix i el seu recorregut és $(-\\infty,1]$",
+                "defensa": "Per a tot $t\\in\\mathbb{R}$ finit, $e^{-t}>0$ i, per tant, $1-e^{-t}<1$. Així, encara que $1-e^{-t}\\to1$ quan $t\\to+\\infty$, no existeix cap valor real de $t$ per al qual $1-e^{-t}=1$. Com que $e^{-t}$ recorre $(0,+\\infty)$, $1-e^{-t}$ recorre exactament $(-\\infty,1)$. La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "Un valor límit quan el paràmetre tendeix a infinit no té per què assolir-se. El recorregut de la branca dreta és $(-\\infty,1)$, no $(-\\infty,1]$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: elimina adequadament z, parametritza totes dues branques de la hipèrbola, calcula correctament el recorregut de f en cadascuna i conclou justificadament que f no és fitada ni superiorment ni inferiorment.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4669,
+          "input_tokens": 2019,
+          "output_tokens": 564,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1351,
+          "input_tokens": 2226,
+          "output_tokens": 79,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134803.156846
+}

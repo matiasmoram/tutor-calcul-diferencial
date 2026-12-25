@@ -8,7 +8,8 @@ from core.quizzes.application import answers_grader as answers_grader_module
 from core.quizzes.application.answers_grader import AnswersGrader
 from core.quizzes.domain.entities.grading import Answer, StudentCheck
 from core.quizzes.domain.exceptions import ConcurrentQuizGradingException, QuizGradingTimeoutException
-from core.quizzes.domain.services.scoring import faithful
+from core.quizzes.domain.services.scoring import faithful, gives_counterexample
+from core.quizzes.domain.values.grading_inputs import GraderEvaluation
 from core.quizzes.infra.llm_answer_grader import LLMAnswerGrader
 from core.quizzes.infra.llm_claim_extractor import LLMClaimExtractor
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLModelQuizSessionRepository
@@ -64,6 +65,47 @@ async def test_partial_needs_a_quoted_idea_and_an_empty_justification_is_absent(
     assert it["a1"].justification == "incorrecta" and it["a1"].points == 0.3
     assert it["a2"].justification == "absent" and it["a2"].points == 0.3
     assert it["a3"].justification == "parcial" and it["a3"].points == 0.65
+
+
+async def test_a_bare_valid_counterexample_is_partial_only_if_quoted_and_on_a_false_statement(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    given = "$f(x,y)=x^2$."
+    llm = ScriptedLLMClient(
+        {
+            Stage.QUIZ_GRADING: [
+                graded_answer("parcial", counterexample="$f(x,y)=x^2$"),
+                graded_answer("parcial", counterexample="$f(x,y)=x^2$"),  # a2 is true: it has no counterexample
+                graded_answer("parcial", counterexample="$f(x,y)=x^7$"),  # not what the student wrote
+            ],
+            Stage.QUIZ_EXTRACTION: [transcriber()],
+        }
+    )
+    answers = [answer("a1", "fals", given), answer("a2", "cert", given), answer("a3", "fals", given)]
+    r = await answers_grader(llm, session_provider).grade_answers(source(), quiz(), answers, set())
+    assert [i.justification for i in r.statements[:3]] == ["parcial", "incorrecta", "incorrecta"]
+
+
+@pytest.mark.parametrize(
+    ("quote", "counts"),
+    [
+        ("$|x|$", True),
+        ("la circumferència", True),
+        ("x=0", True),
+        ("el cercle", True),
+        ("$x$", False),
+        ("cap", False),
+        ("no", False),
+        ("", False),
+        ("$x^7$", False),  # not in the answer
+    ],
+)
+def test_a_stray_word_is_not_a_counterexample(quote: str, counts: bool) -> None:
+    text = "No, cap: mira $|x|$ en x=0, o la circumferència, o el cercle."
+    evaluation = GraderEvaluation(
+        ideas=[], counterexample=quote, addresses_statement=True, justification="parcial", feedback=""
+    )
+    assert gives_counterexample(evaluation, text) is counts
 
 
 async def test_a_failed_transcription_grades_without_student_checks(session_provider: SQLModelSessionProvider) -> None:

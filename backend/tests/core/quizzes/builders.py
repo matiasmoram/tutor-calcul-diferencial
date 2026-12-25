@@ -93,11 +93,17 @@ def idea(num: int, quote: str) -> JsonObject:
 
 
 def graded_answer(
-    justification: str, *ideas: JsonObject, feedback: str = "", addresses_statement: bool = True
+    justification: str,
+    *ideas: JsonObject,
+    feedback: str = "",
+    addresses_statement: bool = True,
+    counterexample: str = "",
 ) -> JsonObject:
     """The grader's answer about one statement."""
     return {
         "idees": list(ideas),
+        "comprovacio": "",
+        "contraexemple": counterexample,
         "tracta_l_afirmacio": addresses_statement,
         "justificacio": justification,
         "feedback": feedback,

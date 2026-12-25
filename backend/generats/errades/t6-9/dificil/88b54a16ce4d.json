@@ -1,0 +1,337 @@
+{
+  "id": "88b54a16ce4d",
+  "exercici": "t6-9",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Descriure $K$",
+      "pas": "recinte",
+      "fragments": [
+        "De $1\\leq y\\leq x^2$ i $x>0$ deduïm $x^2\\geq1$ i, per tant, $x\\geq1$. A més, com que $xy\\leq8$ i $y\\geq1$, tenim $x\\leq xy\\leq8$, de manera que $1\\leq x\\leq8$.",
+        "Les interseccions de les corbes són $y=1$ amb $y=x^2$, que dona $(1,1)$; $y=x^2$ amb $xy=8$, que dona $x^3=8$ i el punt $(2,4)$; i $y=1$ amb $xy=8$, que dona $(8,1)$.",
+        "Per tant, la frontera de $K$ consta del segment $y=1$, $x\\in[1,8]$, de l'arc $y=x^2$, $x\\in[1,2]$, i de l'arc $y=\\frac{8}{x}$, $x\\in[2,8]$, amb vèrtexs $(1,1)$, $(2,4)$ i $(8,1)$."
+      ],
+      "fragments_errats": [
+        "De $1\\leq y\\leq x^2$ i $x>0$ deduïm $x^2\\geq1$ i, per tant, $x\\geq1$. A més, com que $xy\\leq8$ i $y\\geq1$, tenim $x\\leq xy\\leq8$, de manera que $1\\leq x\\leq8$.",
+        "Les interseccions de les corbes són $y=1$ amb $y=x^2$, que dona $(1,1)$; $y=x^2$ amb $xy=8$, que dona $x^3=8$ i el punt $(2,4)$; i $y=1$ amb $xy=8$, que dona $(8,1)$.",
+        "Per tant, la frontera de $K$ consta del segment $y=1$, $x\\in[1,8]$, de l'arc $y=x^2$, que pel teorema de la funció implícita es pot prolongar dins la frontera per a $x\\in[1,8]$, i de l'arc $y=\\frac{8}{x}$, $x\\in[2,8]$, amb vèrtexs $(1,1)$, $(2,4)$ i $(8,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "l'arc $y=x^2$, que pel teorema de la funció implícita es pot prolongar dins la frontera",
+        "inici": 71,
+        "fi": 158,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció implícita permet descriure localment $y=x^2$ com una corba regular, però no garanteix que aquesta corba continuï pertanyent a la frontera de $K$. Per exemple, $(3,9)$ és a la paràbola, però no pertany a $K$ perquè $xy=27>8$.",
+        "correccio": "L'arc parabòlic de la frontera és només $y=x^2$ amb $x\\in[1,2]$; a partir de $x=2$, els punts de la paràbola incompleixen $xy\\leq8$.",
+        "pista": "Quines desigualtats que defineixen $K$ compleix el punt de la paràbola corresponent a $x=3$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 descriuen correctament el rang de $x$ i els tres vèrtexs. Al fragment 3, el segment inferior i l'arc hiperbòlic són correctes, però s'assigna a l'arc parabòlic un interval excessiu: ha de ser $x\\in[1,2]$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "de l'arc $y=x^2$, que pel teorema de la funció implícita es pot prolongar dins la frontera per a $x\\in[1,8]$",
+            "defensa": "La corba $y=x^2$ es pot expressar globalment com a gràfica, però perquè els seus punts pertanyin a $K$ també han de satisfer $xy=x^3\\leq8$. Com que $x\\geq1$, això equival a $x\\leq2$. Per a qualsevol $x>2$, el punt $(x,x^2)$ incompleix $xy\\leq8$ i, per tant, ni pertany a $K$ ni pot formar part de la seva frontera. A més, el teorema de la funció implícita només permet descriure localment la corba definida per una equació; no garanteix que aquesta continuació continuï sent frontera del recinte. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'arc parabòlic de la frontera és $y=x^2$ només per a $x\\in[1,2]$, no per a $x\\in[1,8]$. El teorema de la funció implícita no justifica prolongar-lo dins la frontera, perquè cal respectar també la restricció $xy\\leq8$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12113,
+              "input_tokens": 8957,
+              "output_tokens": 1288,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8306,
+              "input_tokens": 6943,
+              "output_tokens": 918,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Pel teorema de la funció implícita, la frontera de $K$ consta del segment $y=1$, $x\\in[1,8]$, de l'arc $y=x^2$, $x\\in[1,2]$, i de l'arc $y=\\frac{8}{x}$, $x\\in[2,8]$",
+                "defensa": "La descripció és correcta: per a cada $x\\in[1,8]$ cal tenir $1\\leq y\\leq\\min\\{x^2,8/x\\}$, i $x^2\\leq8/x$ equival a $x\\leq2$. Així, la frontera superior és $y=x^2$ per a $x\\in[1,2]$ i $y=8/x$ per a $x\\in[2,8]$, mentre que la inferior és $y=1$. La defensa de la conclusió aguanta, però no gràcies al teorema citat.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "El teorema de la funció implícita pot justificar localment que les corbes de nivell regulars es poden expressar com a gràfiques, però no determina quins trossos constitueixen la frontera de $K$ ni els intervals corresponents. Això s'ha de deduir de les desigualtats, comparant $x^2$ amb $8/x$. Com que la descripció final és correcta i aquesta comprovació és immediata amb les dades anteriors, és una imprecisió en la justificació, no un error matemàtic en el resultat."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 3 («Pel teorema de la funció implícita, la frontera de $K$ consta») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11037,
+              "input_tokens": 9058,
+              "output_tokens": 1339,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8166,
+              "input_tokens": 6955,
+              "output_tokens": 774,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "l'equació $x^3=8$, pel teorema del valor intermedi, té una única solució $x=2$",
+                "defensa": "En aquest cas concret, $x=2$ és solució i és única perquè la funció $x\\mapsto x^3$ és estrictament creixent; equivalentment, $x^3-8=(x-2)(x^2+2x+4)$ i el segon factor és sempre positiu. Per tant, la conclusió aguanta, però la unicitat no prové del teorema del valor intermedi tot sol.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "El teorema del valor intermedi pot justificar l'existència d'una solució, però no la unicitat. Caldria afegir l'estricta monotonia de $x^3$ o un argument algebraic. La intersecció obtinguda és, tanmateix, correcta."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («$x^3=8$, pel teorema del valor intermedi, té una única solució $x=2$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27609,
+              "input_tokens": 9064,
+              "output_tokens": 3099,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5689,
+              "input_tokens": 6955,
+              "output_tokens": 614,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "de l'arc $y=x^2$, que pel teorema de la funció implícita es pot prolongar dins la frontera per a $x\\in[1,8]$",
+                "defensa": "La corba $y=x^2$ es pot expressar globalment com a gràfica, però perquè els seus punts pertanyin a $K$ també han de satisfer $xy=x^3\\leq8$. Com que $x\\geq1$, això equival a $x\\leq2$. Per a qualsevol $x>2$, el punt $(x,x^2)$ incompleix $xy\\leq8$ i, per tant, ni pertany a $K$ ni pot formar part de la seva frontera. A més, el teorema de la funció implícita només permet descriure localment la corba definida per una equació; no garanteix que aquesta continuació continuï sent frontera del recinte. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'arc parabòlic de la frontera és $y=x^2$ només per a $x\\in[1,2]$, no per a $x\\in[1,8]$. El teorema de la funció implícita no justifica prolongar-lo dins la frontera, perquè cal respectar també la restricció $xy\\leq8$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Eliminar el logaritme",
+      "pas": "reduir",
+      "fragments": [
+        "Definim $g(x,y)=8xy-x^2+1$. Per a $(x,y)\\in K$, com que $y\\geq1$ i $1\\leq x\\leq8$, es compleix $8xy\\geq8x\\geq x^2$, i així $g(x,y)\\geq1>0$.",
+        "Això mostra que $f=\\log g$ està ben definida i és contínua sobre el compacte $K$, de manera que pel teorema de Weierstrass assoleix un màxim i un mínim absoluts. Com que el logaritme és estrictament creixent, els extrems de $f$ s'assoleixen als mateixos punts que els de $g$; per tant, n'hi ha prou d'estudiar $g$."
+      ]
+    },
+    {
+      "titol": "Interior",
+      "pas": "interior",
+      "fragments": [
+        "Les derivades parcials de $g$ són $g_x(x,y)=8y-2x$ i $g_y(x,y)=8x$. Com que a $K$ tenim $x\\geq1$, resulta $g_y(x,y)=8x\\geq8>0$ i les dues derivades no es poden anul·lar simultàniament.",
+        "Per la proposició que afirma que tot extrem interior d'una funció diferenciable ha de ser un punt crític, concloem que $g$ no té cap candidat a extrem a l'interior de $K$."
+      ],
+      "fragments_errats": [
+        "Les derivades parcials de $g$ són $g_x(x,y)=8y-2x$ i $g_y(x,y)=8x$. Com que a $K$ tenim $x\\geq1$, resulta $g_y(x,y)=8x\\geq8>0$ i les dues derivades no es poden anul·lar simultàniament.",
+        "Per la proposició que afirma que tot extrem interior d'una funció diferenciable ha de ser un punt crític, concloem que $g$ no té cap candidat a extrem sobre $K$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "concloem que $g$ no té cap candidat a extrem sobre $K$.",
+        "inici": 106,
+        "fi": 161,
+        "tipus": "conclusio",
+        "explicacio": "Que $g_y>0$ exclou els extrems en punts interiors, on és possible moure's localment en totes les direccions, però no exclou extrems condicionats a la frontera. Per exemple, en $(2,4)$ no es pot augmentar $y$ mantenint-se a $K$, ja que allí són actives les restriccions $y\\leq x^2$ i $xy\\leq8$.",
+        "correccio": "Cal concloure només que $g$ no té cap candidat a extrem a l'interior de $K$; encara s'han d'estudiar els punts de la frontera.",
+        "pista": "En un punt de la frontera, és sempre possible desplaçar-se en la direcció en què $g_y>0$ sense sortir de $K$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les derivades i l'exclusió de punts crítics interiors són correctes. L'únic error és estendre aquesta conclusió a tot el compacte $K$ en comptes de limitar-la al seu interior.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "concloem que $g$ no té cap candidat a extrem sobre $K$.",
+            "defensa": "El títol «Interior» permetria interpretar caritativament que es vol dir que no hi ha cap candidat a l'interior de $K$. Amb aquesta interpretació, el pas és correcte: com que $g_y=8x>0$ a $K$, no hi ha punts crítics interiors. Tanmateix, la frase escrita afirma que no hi ha cap candidat sobre tot $K$, inclosa la frontera, i aquesta afirmació no se segueix de la proposició. La defensa no aguanta amb el sentit literal del text.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La proposició dels extrems crítics només permet descartar extrems situats a l'interior de $K$. No descarta extrems a la frontera, on la condició $\\nabla g=0$ no és necessària. Cal concloure únicament que $g$ no té candidats a extrem a l'interior de $K$; encara s'han d'estudiar els tres trossos de la frontera. A més, ja s'ha establert per Weierstrass que $g$ assoleix extrems absoluts sobre $K$, de manera que necessàriament hi ha candidats fronterers."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25041,
+              "input_tokens": 8949,
+              "output_tokens": 2748,
+              "cached_tokens": 1959
+            },
+            "validacio": [
+              "els canvis són massa grans (191 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15786,
+              "input_tokens": 9012,
+              "output_tokens": 1584,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5732,
+              "input_tokens": 7233,
+              "output_tokens": 587,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "concloem que $g$ no té cap candidat a extrem sobre $K$.",
+                "defensa": "El títol «Interior» permetria interpretar caritativament que es vol dir que no hi ha cap candidat a l'interior de $K$. Amb aquesta interpretació, el pas és correcte: com que $g_y=8x>0$ a $K$, no hi ha punts crítics interiors. Tanmateix, la frase escrita afirma que no hi ha cap candidat sobre tot $K$, inclosa la frontera, i aquesta afirmació no se segueix de la proposició. La defensa no aguanta amb el sentit literal del text.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La proposició dels extrems crítics només permet descartar extrems situats a l'interior de $K$. No descarta extrems a la frontera, on la condició $\\nabla g=0$ no és necessària. Cal concloure únicament que $g$ no té candidats a extrem a l'interior de $K$; encara s'han d'estudiar els tres trossos de la frontera. A més, ja s'ha establert per Weierstrass que $g$ assoleix extrems absoluts sobre $K$, de manera que necessàriament hi ha candidats fronterers."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els tres trossos de frontera",
+      "pas": "frontera",
+      "fragments": [
+        "Sobre el segment $y=1$, amb $x\\in[1,8]$, obtenim $h_1(x)=g(x,1)=8x-x^2+1$ i $h_1'(x)=8-2x$. L'únic punt crític és $x=4$, i els valors que cal considerar són $h_1(1)=8$, $h_1(4)=17$ i $h_1(8)=1$.",
+        "Sobre l'arc $y=x^2$, amb $x\\in[1,2]$, tenim $h_2(x)=g(x,x^2)=8x^3-x^2+1$. Com que $h_2'(x)=24x^2-2x=2x(12x-1)>0$ en $[1,2]$, la funció és creixent i passa de $h_2(1)=8$ a $h_2(2)=61$.",
+        "Sobre l'arc $y=\\frac{8}{x}$, amb $x\\in[2,8]$, resulta $h_3(x)=g\\left(x,\\frac{8}{x}\\right)=65-x^2$. Com que $h_3'(x)=-2x<0$, és decreixent i passa de $h_3(2)=61$ a $h_3(8)=1$; per tant, els valors extrems de la frontera són $61$ en $(2,4)$ i $1$ en $(8,1)$."
+      ],
+      "fragments_errats": [
+        "Sobre el segment $y=1$, amb $x\\in[1,8]$, obtenim $h_1(x)=g(x,1)=8x-x^2+1$ i $h_1'(x)=8-2x$. L'únic punt crític és $x=4$, i els valors que cal considerar són $h_1(1)=8$, $h_1(4)=17$ i $h_1(8)=1$.",
+        "Sobre l'arc $y=x^2$, amb $x\\in[1,2]$, tenim $h_2(x)=g(x,x^2)=8x^3-x^2+1$. Com que $h_2'(x)=24x^2-2x=2x(12x-1)>0$ en $[1,2]$, la funció és creixent i passa de $h_2(1)=8$ a $h_2(2)=61$.",
+        "Sobre l'arc $y=\\frac{8}{x}$, amb $x\\in[2,8]$, resulta $h_3(x)=g\\left(x,\\frac{8}{x}\\right)=65-x^2$. Com que $h_3'(x)=-2x<0$, és decreixent i passa de $h_3(2)=61$ a $h_3(8)=1$; com que els dos arcs són adjacents en $(2,4)$, en tots dos es té $g(x,y)\\geq61$ prop d'aquest punt; per tant, $(2,4)$ és un mínim local sobre la frontera."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "$g(x,y)\\geq61$ prop d'aquest punt",
+        "inici": 240,
+        "fi": 273,
+        "tipus": "desigualtat",
+        "explicacio": "A l'arc parabòlic, si $1\\leq x<2$, la monotonia creixent dona $h_2(x)<h_2(2)=61$. A l'arc hiperbòlic, si $2<x\\leq8$, la monotonia decreixent dona igualment $h_3(x)<h_3(2)=61$; per tant, la desigualtat està invertida i $(2,4)$ és un màxim local, no un mínim.",
+        "correccio": "Cal dir que prop de $(2,4)$, sobre tots dos arcs adjacents, es té $g(x,y)\\leq61$. Així, els valors extrems de la frontera són $61$ en $(2,4)$ i $1$ en $(8,1)$.",
+        "pista": "Quan ens acostem a $x=2$ per l'arc parabòlic i quan ens n'allunyem per l'arc hiperbòlic, els valors de les dues funcions queden per sobre o per sota de $61$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs i l'estudi de monotonia dels tres trossos de frontera són correctes. L'únic error és la interpretació final del comportament dels dos arcs al voltant de $(2,4)$, on hi ha un màxim local sobre la frontera.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "com que els dos arcs són adjacents en $(2,4)$, en tots dos es té $g(x,y)\\geq61$ prop d'aquest punt; per tant, $(2,4)$ és un mínim local sobre la frontera.",
+            "defensa": "Sobre l'arc $y=x^2$, $h_2$ és creixent en $[1,2]$, de manera que $h_2(x)\\leq h_2(2)=61$ quan $x\\leq2$. Sobre l'arc $y=8/x$, $h_3$ és decreixent en $[2,8]$, de manera que $h_3(x)\\leq h_3(2)=61$ quan $x\\geq2$. Així, prop de $(2,4)$ sobre tots dos arcs es compleix la desigualtat contrària, $g(x,y)\\leq61$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat està invertida i la conclusió també: $(2,4)$ és un màxim local sobre la frontera, no un mínim local. De fet, en qualsevol punt proper i diferent de $(2,4)$ situat en aquests dos arcs, el valor de $g$ és estrictament menor que $61$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30847,
+              "input_tokens": 8957,
+              "output_tokens": 3349,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4453,
+              "input_tokens": 7607,
+              "output_tokens": 458,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "com que els dos arcs són adjacents en $(2,4)$, en tots dos es té $g(x,y)\\geq61$ prop d'aquest punt; per tant, $(2,4)$ és un mínim local sobre la frontera.",
+                "defensa": "Sobre l'arc $y=x^2$, $h_2$ és creixent en $[1,2]$, de manera que $h_2(x)\\leq h_2(2)=61$ quan $x\\leq2$. Sobre l'arc $y=8/x$, $h_3$ és decreixent en $[2,8]$, de manera que $h_3(x)\\leq h_3(2)=61$ quan $x\\geq2$. Així, prop de $(2,4)$ sobre tots dos arcs es compleix la desigualtat contrària, $g(x,y)\\leq61$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat està invertida i la conclusió també: $(2,4)$ és un màxim local sobre la frontera, no un mínim local. De fet, en qualsevol punt proper i diferent de $(2,4)$ situat en aquests dos arcs, el valor de $g$ és estrictament menor que $61$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "comparar",
+      "fragments": [
+        "Comparant tots els candidats de la frontera i tenint en compte que no n'hi ha cap a l'interior, obtenim $\\max_K g=61$, assolit en $(2,4)$, i $\\min_K g=1$, assolit en $(8,1)$.",
+        "Aplicant el logaritme, que és estrictament creixent, resulta $\\max_K f=\\log 61$ en $(2,4)$ i $\\min_K f=\\log 1=0$ en $(8,1)$. Per tant, aquests són respectivament el màxim i el mínim absoluts de $f$ sobre $K$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Descriu adequadament el recinte, comprova la positivitat de l'argument del logaritme, justifica la reducció a l'estudi de g, descarta correctament els extrems interiors, estudia tots els trams de la frontera incloent-ne els extrems i obté els extrems absoluts indicats a la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9349,
+          "input_tokens": 6191,
+          "output_tokens": 1332,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2936,
+          "input_tokens": 7061,
+          "output_tokens": 232,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135724.606884
+}

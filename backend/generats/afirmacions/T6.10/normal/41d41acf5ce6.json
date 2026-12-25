@@ -1,0 +1,472 @@
+{
+  "id": "41d41acf5ce6",
+  "font": "T6.10",
+  "tema": 6,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $\\mathcal{C}^1$, sigui $\\mathbf{a}\\in M$ i suposem que existeixen oberts $\\Omega\\subseteq\\mathbb{R}^m$ i $G\\subseteq\\mathbb{R}^n$ i una aplicació $\\rho:\\Omega\\to M\\cap G$ de classe $\\mathcal{C}^1$ que és un homeomorfisme. Si $\\rho(\\mathbf{b})=\\mathbf{a}$, aleshores $T_M(\\mathbf{a})$ és l'espai generat per les columnes de $D\\rho(\\mathbf{b})$.",
+      "veredicte": "fals",
+      "concepte": "Rang paramètric",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "En la circumferència unitat, preneu $\\rho(t)=(\\cos(t^3),\\sin(t^3))$ per a $t\\in(-1,1)$. És un homeomorfisme sobre un arc, però $D\\rho(0)=(0,0)^T$, mentre que $T_M(1,0)=\\langle(0,1)\\rangle$.",
+      "resolucio": "Sigui $M=\\{(x,y):x^2+y^2=1\\}$, $\\Omega=(-1,1)$, $G=\\{(x,y):x>\\cos 1\\}$ i $\\rho(t)=(\\cos(t^3),\\sin(t^3))$. Com que $t\\mapsto t^3$ és estrictament creixent, $\\rho$ és un homeomorfisme de $\\Omega$ sobre $M\\cap G$. Per a $\\mathbf{b}=0$, tenim $\\rho(0)=(1,0)=\\mathbf{a}$, però $D\\rho(0)=(0,0)^T$. D'altra banda, definint $\\Phi(x,y)=x^2+y^2-1$, resulta $D\\Phi(1,0)=(2\\ 0)$ i, per tant, $T_M(1,0)=\\ker D\\Phi(1,0)=\\langle(0,1)\\rangle$. Així, les columnes de $D\\rho(0)$ generen només $\\{0\\}$. Falta la hipòtesi $\\operatorname{rang}D\\rho=m$.",
+      "idees_clau": [
+        "$\\rho$ recorre un arc de la circumferència de manera bijectiva",
+        "la derivada de $t^3$ s'anul·la en $0$",
+        "$D\\rho(0)$ és nul·la",
+        "el tangent de la circumferència en $(1,0)$ és vertical"
+      ],
+      "pista": "Un homeomorfisme diferenciable pot recórrer una corba regular amb velocitat nul·la en algun instant?",
+      "teoria": [
+        "T6.3",
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "la imatge de $\\rho$ pertany a la circumferència unitat",
+          "tipus": "igualtat",
+          "expressio": "cos(t**3)**2+sin(t**3)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada de la primera component de $\\rho$",
+          "tipus": "igualtat",
+          "expressio": "diff(cos(t**3),t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-3*t**2*sin(t**3)",
+          "estat": "ok",
+          "calculat": "-3*t**2*sin(t**3)",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada de la segona component de $\\rho$",
+          "tipus": "igualtat",
+          "expressio": "diff(sin(t**3),t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*t**2*cos(t**3)",
+          "estat": "ok",
+          "calculat": "3*t**2*cos(t**3)",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Falta exigir que $D\\rho$ tingui rang $m$. Per exemple, $M=\\mathbb R\\subseteq\\mathbb R$, $\\rho(t)=t^3$ és un homeomorfisme de classe $\\mathcal C^1$, però $D\\rho(0)=0$, mentre que $T_M(0)=\\mathbb R$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $\\Phi:\\mathbb{R}^n\\to\\mathbb{R}^k$ una funció de classe $\\mathcal{C}^1$ i sigui $M=\\{\\mathbf{x}\\in\\mathbb{R}^n:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$. Per a $\\mathbf{a}\\in M$, definim $T_M(\\mathbf{a})$ mitjançant les velocitats de les corbes diferenciables contingudes en $M$. Aleshores $T_M(\\mathbf{a})=\\ker D\\Phi(\\mathbf{a})$.",
+      "veredicte": "fals",
+      "concepte": "Rang i tangent",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $\\Phi(x,y)=x^2+y^2$. Aleshores $M=\\{(0,0)\\}$, de manera que $T_M(0,0)=\\{(0,0)\\}$, però $D\\Phi(0,0)=(0\\ 0)$ i $\\ker D\\Phi(0,0)=\\mathbb{R}^2$.",
+      "resolucio": "Considerem $\\Phi:\\mathbb{R}^2\\to\\mathbb{R}$, $\\Phi(x,y)=x^2+y^2$. El seu conjunt de zeros és $M=\\{(0,0)\\}$. Tota corba $\\alpha:(-\\delta,\\delta)\\to M$ és constant, i per tant $\\alpha'(0)=(0,0)$; així, $T_M(0,0)=\\{(0,0)\\}$. En canvi, $D\\Phi(x,y)=(2x\\ 2y)$, de manera que $D\\Phi(0,0)=(0\\ 0)$ i $\\ker D\\Phi(0,0)=\\mathbb{R}^2$. Per tant, només es té $T_M(0,0)\\subsetneq\\ker D\\Phi(0,0)$. Hi manca la hipòtesi de rang màxim que converteix el conjunt de nivell en una varietat regular.",
+      "idees_clau": [
+        "el conjunt de zeros és el singleton $\\{(0,0)\\}$",
+        "tota corba en un singleton és constant",
+        "$D\\Phi(0,0)$ és l'aplicació nul·la",
+        "el nucli és $\\mathbb{R}^2$, no l'espai tangent"
+      ],
+      "pista": "Què pot passar si l'equació definidora té derivada nul·la en un zero aïllat?",
+      "teoria": [
+        "T6.2",
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "derivada parcial de $\\Phi$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2+y**2,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x",
+          "estat": "ok",
+          "calculat": "2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial de $\\Phi$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2+y**2,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*y",
+          "estat": "ok",
+          "calculat": "2*y",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: per $n=k=1$ i $\\Phi(x)=x^2$, tenim $M=\\{0\\}$. Tota corba continguda en $M$ és constant, de manera que $T_M(0)=\\{0\\}$, però $D\\Phi(0)=0$ i, per tant, $\\ker D\\Phi(0)=\\mathbb R$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^k$ i $\\Psi:G\\to\\mathbb{R}^{\\ell}$ funcions de classe $\\mathcal{C}^1$ tals que la matriu obtinguda apilant $D\\Phi(\\mathbf{x})$ i $D\\Psi(\\mathbf{x})$ té rang $k+\\ell$ per a tot $\\mathbf{x}\\in G$. Si $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0},\\ \\Psi(\\mathbf{x})=\\mathbf{0}\\}$ és no buit, aleshores és una varietat de dimensió $n-k-\\ell$ i, per a tot $\\mathbf{a}\\in M$, es compleix $T_M(\\mathbf{a})=T_{\\Phi^{-1}(\\mathbf{0})}(\\mathbf{a})\\cap T_{\\Psi^{-1}(\\mathbf{0})}(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Intersecció transversal",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Definim $\\Theta=(\\Phi,\\Psi):G\\to\\mathbb{R}^{k+\\ell}$. Per hipòtesi, $D\\Theta$ té rang $k+\\ell$, de manera que $M=\\Theta^{-1}(\\mathbf{0})$ és una varietat de dimensió $n-k-\\ell$. A més, les files de cadascuna de les dues submatrius són independents, i per tant els dos conjunts de nivell també són varietats. Pel teorema 10, $T_M(\\mathbf{a})=\\ker D\\Theta(\\mathbf{a})$. Finalment, $D\\Theta(\\mathbf{a})\\mathbf{v}=0$ equival simultàniament a $D\\Phi(\\mathbf{a})\\mathbf{v}=0$ i $D\\Psi(\\mathbf{a})\\mathbf{v}=0$, cosa que dona la igualtat afirmada.",
+      "idees_clau": [
+        "agrupar les restriccions en $\\Theta=(\\Phi,\\Psi)$",
+        "aplicar el teorema 10 a les tres varietats",
+        "usar que el nucli de la matriu apilada és la intersecció dels nuclis"
+      ],
+      "pista": "Quina funció permet tractar simultàniament els dos sistemes d'equacions definidores?",
+      "teoria": [
+        "T6.2",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Definint $F=(\\Phi,\\Psi):G\\to\\mathbb{R}^{k+\\ell}$, la hipòtesi diu que $DF$ té rang $k+\\ell$, de manera que $M=F^{-1}(0)$ és una varietat de dimensió $n-k-\\ell$. A més, $T_M(\\mathbf a)=\\ker DF(\\mathbf a)=\\ker D\\Phi(\\mathbf a)\\cap\\ker D\\Psi(\\mathbf a)$, que és la intersecció indicada.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $\\mathcal{C}^1$, sigui $D\\subseteq\\mathbb{R}^n$ un obert amb $M\\subseteq D$ i sigui $f:D\\to\\mathbb{R}$ de classe $\\mathcal{C}^1$. Si $\\rho:\\Omega\\to M\\cap G$ és una parametrització local, $\\rho(\\mathbf{b})=\\mathbf{a}$ i $G\\subseteq D$, aleshores $D(f\\circ\\rho)(\\mathbf{b})=0$ si i només si $\\nabla f(\\mathbf{a})\\in N_M(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Crític condicionat",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per la regla de la cadena, $D(f\\circ\\rho)(\\mathbf{b})=Df(\\mathbf{a})D\\rho(\\mathbf{b})$. Aquesta matriu és nul·la si i només si $\\nabla f(\\mathbf{a})$ és ortogonal a totes les columnes de $D\\rho(\\mathbf{b})$. Pel teorema 10, aquestes columnes generen $T_M(\\mathbf{a})$. Per tant, la condició equival a $\\nabla f(\\mathbf{a})\\in T_M(\\mathbf{a})^\\perp=N_M(\\mathbf{a})$.",
+      "idees_clau": [
+        "aplicar la regla de la cadena a $f\\circ\\rho$",
+        "les columnes de $D\\rho(\\mathbf{b})$ generen l'espai tangent",
+        "ser ortogonal a l'espai tangent equival a pertànyer a l'espai normal"
+      ],
+      "pista": "Què expressa el producte matricial $Df(\\mathbf{a})D\\rho(\\mathbf{b})$ respecte de les columnes de $D\\rho(\\mathbf{b})$?",
+      "teoria": [
+        "T6.3",
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la regla de la cadena, $D(f\\circ\\rho)(\\mathbf b)=Df(\\mathbf a)D\\rho(\\mathbf b)$. Això és zero exactament quan $\\nabla f(\\mathbf a)$ és ortogonal a totes les columnes de $D\\rho(\\mathbf b)$, les quals generen $T_M(\\mathbf a)$, és a dir, quan pertany a $N_M(\\mathbf a)$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una varietat compacta de classe $\\mathcal{C}^1$, sigui $f:\\mathbb{R}^n\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$ i sigui $\\mathbf{a}\\in M$. Si $\\nabla f(\\mathbf{a})\\in N_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Condició de Lagrange",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $M=\\{(x,y):x^2+y^2=1\\}$, $f(x,y)=x^3$ i $\\mathbf{a}=(0,1)$. Tenim $\\nabla f(\\mathbf{a})=(0,0)\\in N_M(\\mathbf{a})$, però sobre $\\alpha(t)=(t,\\sqrt{1-t^2})$ resulta $f(\\alpha(t))=t^3$, que pren valors dels dos signes prop de $0$.",
+      "resolucio": "La circumferència $M=\\{(x,y):x^2+y^2=1\\}$ és una $1$-varietat compacta. Per a $f(x,y)=x^3$ i $\\mathbf{a}=(0,1)$, tenim $\\nabla f(\\mathbf{a})=(0,0)$, que pertany a qualsevol subespai i, en particular, a $N_M(\\mathbf{a})$. Per a $|t|<1$, la corba $\\alpha(t)=(t,\\sqrt{1-t^2})$ pertany a $M$, passa per $\\mathbf{a}$ quan $t=0$ i satisfà $f(\\alpha(t))=t^3$. Aquest valor és positiu per a $t>0$ i negatiu per a $t<0$, mentre que $f(\\mathbf{a})=0$. Per tant, $\\mathbf{a}$ no és ni màxim ni mínim local condicionat. La condició de normalitat és necessària, però no suficient.",
+      "idees_clau": [
+        "la circumferència és una varietat compacta",
+        "el gradient de $f$ s'anul·la en $\\mathbf{a}$",
+        "construir una corba de $M$ que passa per $\\mathbf{a}$",
+        "$t^3$ canvia de signe al voltant de $0$"
+      ],
+      "pista": "La compactesa garanteix que hi hagi extrems absoluts, però converteix tots els punts crítics condicionats en extrems?",
+      "teoria": [
+        "T6.12",
+        "T6.13",
+        "T6.14"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "la corba $\\alpha$ està continguda en la circumferència",
+          "tipus": "igualtat",
+          "expressio": "t**2+sqrt(1-t**2)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial de $f$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**3,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*x**2",
+          "estat": "ok",
+          "calculat": "3*x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial de $f$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**3,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "restricció de $f$ a la corba $\\alpha$",
+          "tipus": "igualtat",
+          "expressio": "t**3",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "t**3",
+          "estat": "ok",
+          "calculat": "t**3",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $M=S^1$ i $f(x,y)=y^3$. En $\\mathbf a=(1,0)$, $\\nabla f(\\mathbf a)=0\\in N_M(\\mathbf a)$, però sobre la parametrització $(\\cos t,\\sin t)$ tenim $f=\\sin^3t$, que pren valors positius i negatius arbitràriament a prop de $t=0$; per tant, $\\mathbf a$ no és un extrem local.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert i sigui $\\Phi:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$ tal que $\\nabla\\Phi(\\mathbf{x})\\neq\\mathbf{0}$ per a tot $\\mathbf{x}\\in G$. Suposem que $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=0\\}$ és no buit. Per a tot $\\mathbf{a}\\in M$ i tot $\\mathbf{v}\\in\\mathbb{R}^n$, la projecció ortogonal de $\\mathbf{v}$ sobre $T_M(\\mathbf{a})$ és $\\mathbf{v}-\\frac{\\langle\\mathbf{v},\\nabla\\Phi(\\mathbf{a})\\rangle}{\\|\\nabla\\Phi(\\mathbf{a})\\|^2}\\nabla\\Phi(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Projecció sobre el tangent",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Pel teorema 10, $T_M(\\mathbf{a})=\\ker D\\Phi(\\mathbf{a})=\\nabla\\Phi(\\mathbf{a})^\\perp$ i $N_M(\\mathbf{a})=\\langle\\nabla\\Phi(\\mathbf{a})\\rangle$. Posem $\\mathbf{v}_N=\\frac{\\langle\\mathbf{v},\\nabla\\Phi(\\mathbf{a})\\rangle}{\\|\\nabla\\Phi(\\mathbf{a})\\|^2}\\nabla\\Phi(\\mathbf{a})$ i $\\mathbf{v}_T=\\mathbf{v}-\\mathbf{v}_N$. Aleshores $\\mathbf{v}_N\\in N_M(\\mathbf{a})$ i $\\langle\\mathbf{v}_T,\\nabla\\Phi(\\mathbf{a})\\rangle=0$, de manera que $\\mathbf{v}_T\\in T_M(\\mathbf{a})$. Com que $\\mathbb{R}^n=T_M(\\mathbf{a})\\oplus N_M(\\mathbf{a})$, $\\mathbf{v}_T$ és la projecció ortogonal indicada.",
+      "idees_clau": [
+        "$T_M(\\mathbf{a})=\\nabla\\Phi(\\mathbf{a})^\\perp$",
+        "la component normal és la projecció sobre $\\langle\\nabla\\Phi(\\mathbf{a})\\rangle$",
+        "la diferència és tangent i la descomposició ortogonal és única"
+      ],
+      "pista": "Com es descompon un vector en una component paral·lela a $\\nabla\\Phi(\\mathbf{a})$ i una altra d'ortogonal a aquest gradient?",
+      "teoria": [
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema 10, \\(T_M(\\mathbf a)=\\ker D\\Phi(\\mathbf a)=\\nabla\\Phi(\\mathbf a)^\\perp\\). Com que el gradient no és nul, restant de \\(\\mathbf v\\) la seva projecció sobre \\(\\langle\\nabla\\Phi(\\mathbf a)\\rangle\\) s'obté exactament la projecció ortogonal sobre \\(T_M(\\mathbf a)\\).",
+        "confianca": "alta",
+        "ronda": 3
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $U,V\\subseteq\\mathbb{R}^n$ oberts, $M\\subseteq U$ una $m$-varietat de classe $\\mathcal{C}^1$, $F:U\\to V$ un difeomorfisme de classe $\\mathcal{C}^1$ i $\\mathbf{a}\\in M$. Aleshores $N_{F(M)}(F(\\mathbf{a}))=DF(\\mathbf{a})N_M(\\mathbf{a})$.",
+      "veredicte": "fals",
+      "concepte": "Transformació de normals",
+      "trampa": "generalitzacio",
+      "contraexemple": "Prenem $M=\\{(x,0):x\\in\\mathbb{R}\\}$, $F(x,y)=(x+y,y)$ i $\\mathbf{a}=(0,0)$. Aleshores $F(M)=M$, però $DF(\\mathbf{a})(0,1)=(1,1)$ no és normal a $F(M)$ en l'origen.",
+      "resolucio": "La recta $M=\\{(x,0):x\\in\\mathbb{R}\\}$ és una 1-varietat i $T_M(0,0)=\\langle(1,0)\\rangle$, de manera que $N_M(0,0)=\\langle(0,1)\\rangle$. L'aplicació $F(x,y)=(x+y,y)$ és un difeomorfisme, amb inversa $F^{-1}(u,v)=(u-v,v)$, i $F(M)=M$. Per tant, $N_{F(M)}(0,0)=\\langle(0,1)\\rangle$. Tanmateix, $DF(0,0)(0,1)=(1,1)$, que no és ortogonal a $(1,0)$. Així, $DF(0,0)N_M(0,0)=\\langle(1,1)\\rangle\\neq N_{F(M)}(0,0)$. En general, els vectors normals es transformen mitjançant $DF(\\mathbf{a})^{-T}$.",
+      "idees_clau": [
+        "$F$ és un difeomorfisme i deixa invariant la recta $M$",
+        "l'espai normal de la recta és $\\langle(0,1)\\rangle$",
+        "$DF(0,0)(0,1)=(1,1)$ no és ortogonal al tangent"
+      ],
+      "pista": "Quina relació imposa la regla de la cadena entre les velocitats tangents abans i després d'aplicar $F$, i com es conserva l'ortogonalitat?",
+      "teoria": [
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El determinant jacobià de $F$ és 1",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y,x)*diff(y,y)-diff(x+y,y)*diff(y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "La primera component de $DF(0,0)(0,1)$ és 1",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y,x)*0+diff(x+y,y)*1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "El producte escalar de $DF(0,0)(0,1)$ amb el tangent $(1,0)$ és 1",
+          "tipus": "igualtat",
+          "expressio": "(diff(x+y,x)*0+diff(x+y,y)*1)*1+(diff(y,x)*0+diff(y,y)*1)*0",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem \\(M=\\{(x,0):x\\in\\mathbb{R}\\}\\) i \\(F(x,y)=(x+y,y)\\). Aleshores \\(F(M)=M\\), de manera que \\(N_{F(M)}(F(\\mathbf a))=\\langle(0,1)\\rangle\\), però \\(DF(\\mathbf a)N_M(\\mathbf a)=\\langle(1,1)\\rangle\\); en general, els normals es transformen mitjançant \\(DF(\\mathbf a)^{-T}\\).",
+        "confianca": "alta",
+        "ronda": 3
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $\\mathcal{C}^1$ i sigui $\\mathbf{a}\\in M$. Suposem que, en sengles entorns de $\\mathbf{a}$, dues funcions regulars $\\Phi$ i $\\Psi$, amb valors a $\\mathbb{R}^{n-m}$, defineixen el mateix conjunt $M$ com a conjunt de nivell zero. Aleshores l'espai generat per les files de $D\\Phi(\\mathbf{a})$ coincideix amb l'espai generat per les files de $D\\Psi(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Normals i equacions",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $\\Phi$ és una equació definidora regular de $M$, el Teorema 10 dona $\\langle\\text{files de }D\\Phi(\\mathbf{a})\\rangle=N_M(\\mathbf{a})$. Aplicant el mateix teorema a l'equació definidora regular $\\Psi$, obtenim $\\langle\\text{files de }D\\Psi(\\mathbf{a})\\rangle=N_M(\\mathbf{a})$. Per tant, els dos espais generats coincideixen. Les matrius poden ser diferents, però totes dues descriuen intrínsecament el mateix espai normal.",
+      "idees_clau": [
+        "aplicar el Teorema 10 a cadascuna de les equacions definidores",
+        "identificar els dos espais de files amb $N_M(\\mathbf{a})$",
+        "distingir les matrius concretes de l'espai normal intrínsec"
+      ],
+      "pista": "Quin subespai geomètric descriu l'espai de files de cadascuna de les dues derivades?",
+      "teoria": [
+        "T6.2",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema de l'espai normal, la regularitat implica que tant les files de $D\\Phi(\\mathbf a)$ com les de $D\\Psi(\\mathbf a)$ generen $N_M(\\mathbf a)$. Per tant, els dos espais generats coincideixen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 37937,
+          "input_tokens": 16747,
+          "output_tokens": 5437,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^k$ una funció de classe $\\mathcal{C}^1$ i sigui $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$. Fixem $\\mathbf{a}\\in M$ i definim com a tangent qualsevol vector $\\mathbf{v}=\\alpha'(0)$, on $\\alpha:(-\\delta,\\delta)\\to M$ és diferenciable i $\\alpha(0)=\\mathbf{a}$. Aleshores tot vector tangent $\\mathbf{v}$ compleix $D\\Phi(\\mathbf{a})\\mathbf{v}=\\mathbf{0}$, encara que $D\\Phi$ no tingui rang constant.",
+            "motius": [
+              "auditoria: la teoria citada no és correcta: La resolució és correcta per aplicació directa de la regla de la cadena, però T6.9 i T6.10 pressuposen que $M$ és una varietat; a més, T6.10 exigeix les hipòtesis de regularitat i rang que aquí no se suposen. Per tant, aquests resultats no es poden aplicar formalment a l'enunciat, encara que l'argument directe continuï sent vàlid."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7745,
+          "input_tokens": 14902,
+          "output_tokens": 952,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 17592,
+          "input_tokens": 16522,
+          "output_tokens": 1806,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 41307,
+          "input_tokens": 17666,
+          "output_tokens": 5293,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Siguin $M,N\\subseteq\\mathbb{R}^n$ dues $m$-varietats de classe $\\mathcal{C}^1$ i sigui $\\mathbf{a}\\in M\\cap N$. Si $T_M(\\mathbf{a})=T_N(\\mathbf{a})$, aleshores existeix un obert $G\\subseteq\\mathbb{R}^n$ amb $\\mathbf{a}\\in G$ tal que $M\\cap G=N\\cap G$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: suggereix directament el tipus de contraexemple —una recta i una corba no lineal amb el mateix contacte de primer ordre— i, per tant, orienta inequívocament cap al veredicte fals."
+            ]
+          },
+          {
+            "enunciat": "Sigui $M\\subseteq\\mathbb{R}^2$ una 1-varietat compacta, connexa i de classe $\\mathcal{C}^1$. Aleshores existeixen un obert no buit $\\Omega\\subseteq\\mathbb{R}$ i una aplicació $\\rho:\\Omega\\to M$ de classe $\\mathcal{C}^1$, amb $\\rho'(t)\\neq(0,0)$ per a tot $t\\in\\Omega$, que és un homeomorfisme de $\\Omega$ sobre $M$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: assenyala directament la compacitat com la propietat invariant que produeix la contradicció amb el domini obert no buit de \\(\\mathbb{R}\\), de manera que revela el veredicte fals."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 6385,
+          "input_tokens": 14791,
+          "output_tokens": 815,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 11852,
+          "input_tokens": 15907,
+          "output_tokens": 1130,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 6
+      },
+      {
+        "ronda": 3,
+        "demanades": 2,
+        "rebudes": 2,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 18517,
+          "input_tokens": 18150,
+          "output_tokens": 2549,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 4476,
+          "input_tokens": 14479,
+          "output_tokens": 490,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 3231,
+          "input_tokens": 15212,
+          "output_tokens": 184,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798134854.971955
+}

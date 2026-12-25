@@ -24,6 +24,10 @@ class TutorSessionRepository(ABC):
         called. Raises TutorSessionNotFoundException for an unknown session."""
 
     @abstractmethod
+    async def is_answering(self, session_id: SessionId, stale_before: float) -> bool:
+        """Whether a turn is in progress, by a claim not older than `stale_before`."""
+
+    @abstractmethod
     async def release_turn(self, session_id: SessionId, claimed_at: float) -> None:
         """Drops the claim made at `claimed_at`, only if it is still that one: a claim taken over after it went
         stale belongs to another turn and stays."""

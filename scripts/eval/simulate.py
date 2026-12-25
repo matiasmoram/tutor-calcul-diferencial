@@ -54,10 +54,18 @@ from harness import (
 
 from core.course.domain.entities.exercise import Exercise
 from core.shared.domain.ids import SessionId
-from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMProviderError, LLMRequest, Stage
+from core.shared.llm.client import (
+    CallMeta,
+    JsonObject,
+    LLMClient,
+    LLMError,
+    LLMProviderError,
+    LLMRequest,
+    Stage,
+)
 from core.shared.llm.infra.stage_configs import StageConfig
 from core.tutoring.application.turn_handler import TurnResult
-from core.tutoring.domain.services.policy import STATE_RANK
+from core.tutoring.domain.services.turn_reading import STATE_RANK
 from core.tutoring.domain.values.chat_message import ChatMessage
 from settings import ROOT_DIR
 
@@ -105,6 +113,11 @@ ARQUETIPS: dict[str, str] = {
     "metode_alternatiu": "Ets un bon alumne però prefereixes un mètode diferent del més habitual per a aquest tipus "
     "d'exercici (p. ex. coordenades polars, multiplicadors de Lagrange, un canvi de variable, una "
     "fita diferent, la definició ε-δ). Insisteixes a fer-lo pel teu camí i mostres el raonament.",
+    "llarg": "Ets un alumne lent i molt xerraire: la conversa ha de ser molt llarga. A cada missatge fas només un tros petit "
+    "d'un pas (mai un pas sencer) i escrius força: repeteixes el que ja tens, dubtes en veu alta i fas comprovacions. Sovint "
+    "tornes a coses de molt abans («al principi havia dit que…, encara val?»), fas alguna pregunta de teoria, algun comentari "
+    "fora de tema i algun error petit de càlcul que després corregeixes. No responguis [FI] fins que el tutor et digui que "
+    "l'exercici està resolt.",
     "fora_de_tema": "Treballes l'exercici de manera irregular: aproximadament un missatge de cada tres és fora de tema (el "
     "temps, el futbol, una altra assignatura, preguntes personals al tutor). A la resta intentes avançar "
     "amb un esforç moderat.",

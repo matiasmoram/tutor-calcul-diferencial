@@ -1,4 +1,5 @@
 import re
+from collections.abc import Sequence
 from typing import Literal, Self
 
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -133,6 +134,11 @@ class Exercise(BaseModel):
             if m.id == mistake_id:
                 return m
         raise UnknownStepException(self.id, mistake_id)
+
+    def misconceptions_of(self, mistake_ids: Sequence[str]) -> list[str]:
+        """The catalogue's misconceptions behind the mistakes of this sheet; ids it does not have are left out."""
+        found = (m.misconception for id_ in mistake_ids for m in self.common_mistakes if m.id == id_)
+        return list(dict.fromkeys(m for m in found if m))
 
     @property
     def checks(self) -> list[MathCheck]:

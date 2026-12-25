@@ -111,6 +111,10 @@ Two further rules are conventions:
 - Each provider is an `LLMClient` in `core/shared/llm/infra/`, and `factory.py` has one builder for each.
   `openai_chat.py` holds what every endpoint that speaks Chat Completions shares: the call, its usage and its errors.
   `model_output.py` turns the text a model wrote into the data the port promises.
+- `infra/lamb/` is all there is about LAMB: `client.py` (the provider), `json_repair.py` (reading JSON LAMB cannot ask to
+  be strict), `assistants.py` (which assistant holds which prompt) and `management.py` (creating and checking them, used
+  only by `scripts/lamb_assistants.py`). No context knows it: replacing LAMB is another client and another line in the
+  factory ([lamb.md](lamb.md)).
 - Adapters (`infra/llm_*.py`) build the prompts and schemas, validate the output into domain values, and raise the
   context's typed exception when the output is unusable.
 

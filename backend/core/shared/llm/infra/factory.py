@@ -10,6 +10,8 @@ from google.genai import types
 from core.shared.llm.client import LLMClient
 from core.shared.llm.infra.anthropic_client import AnthropicLLMClient
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
+from core.shared.llm.infra.lamb.assistants import Assistants
+from core.shared.llm.infra.lamb.client import LambLLMClient
 from core.shared.llm.infra.openai_client import LITELLM, OPENROUTER, OPENROUTER_BASE_URL, OpenAILLMClient
 from core.shared.llm.infra.stage_configs import stage_configs
 from settings import Config, api_key_variable
@@ -63,6 +65,12 @@ def _litellm(config: Config, key: str) -> LLMClient:
     return OpenAILLMClient(stage_configs(config), client, gateway=LITELLM)
 
 
+def _lamb(config: Config, key: str) -> LLMClient:
+    url = _set(config, "LAMB_BASE_URL", config.LAMB_BASE_URL)
+    client = openai.AsyncOpenAI(base_url=url, api_key=key, max_retries=0)  # LambLLMClient sets its limits
+    return LambLLMClient(client, Assistants.parse(_set(config, "LAMB_ASSISTANTS", config.LAMB_ASSISTANTS)))
+
+
 def _gemini(config: Config, key: str) -> LLMClient:
     http_options = types.HttpOptions(timeout=TIMEOUT_S * 1000)  # milliseconds
     return GeminiLLMClient(stage_configs(config), genai.Client(api_key=key, http_options=http_options))
@@ -76,6 +84,7 @@ def _anthropic(config: Config, key: str) -> LLMClient:
 _BUILDERS: Mapping[str, Callable[[Config, str], LLMClient]] = {
     "anthropic": _anthropic,
     "gemini": _gemini,
+    "lamb": _lamb,
     "litellm": _litellm,
     "openai": _openai,
     "openrouter": _openrouter,

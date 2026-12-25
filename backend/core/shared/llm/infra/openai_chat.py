@@ -1,5 +1,6 @@
 """One call to an endpoint that speaks OpenAI's Chat Completions: what every such provider shares."""
 
+import json
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 
@@ -39,6 +40,7 @@ class Gateway:
     # Whether a call whose connection breaks is made once more, so as not to throw away the paid calls of the turn before
     # it. For a gateway that retries its providers itself: an answer of its own, or silence, is never asked for again.
     reconnect: bool = False
+    loads: Callable[[str], object] = json.loads  # how the JSON of an answer is read
 
 
 class ChatEndpoint:
@@ -64,7 +66,7 @@ class ChatEndpoint:
         with billed(meta):
             if not response.choices:
                 raise LLMError(f"{stage}: an answer without choices")
-            return _answer(stage, request, response.choices[0]), meta
+            return _answer(stage, request, response.choices[0], self._gateway.loads), meta
 
     async def _create(self, call: Mapping[str, object]) -> ChatCompletion:
         create = self._client.chat.completions.create
@@ -111,7 +113,7 @@ def user_message(text: str, image: Image | None) -> dict[str, object]:
     }
 
 
-def _answer(stage: Stage, request: LLMRequest, choice: Choice) -> JsonObject:
+def _answer(stage: Stage, request: LLMRequest, choice: Choice, loads: Callable[[str], object]) -> JsonObject:
     if choice.message.refusal:
         raise LLMError(f"{stage}: model refused ({choice.message.refusal})")
     if choice.finish_reason == "length":
@@ -120,4 +122,4 @@ def _answer(stage: Stage, request: LLMRequest, choice: Choice) -> JsonObject:
         raise LLMError(f"{stage}: empty response (finish_reason={choice.finish_reason})")
     if request.schema is None:
         return plain_text(stage, choice.message.content)
-    return parse_json(stage, choice.message.content)
+    return parse_json(stage, choice.message.content, loads)

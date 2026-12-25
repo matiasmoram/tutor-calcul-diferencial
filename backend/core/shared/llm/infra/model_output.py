@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Callable
 
 from core.shared.domain.text import UNSTORABLE
 from core.shared.llm.client import JsonObject, MalformedOutputError
@@ -45,10 +46,11 @@ def _check_text(stage: str, value: object, answer: str) -> None:
             _check_text(stage, v, answer)
 
 
-def parse_json(stage: str, text: str) -> JsonObject:
-    """Invalid JSON from a provider is an LLMError, so every caller's fail-closed path handles it."""
+def parse_json(stage: str, text: str, loads: Callable[[str], object] = json.loads) -> JsonObject:
+    """Invalid JSON from a provider is an LLMError, so every caller's fail-closed path handles it. `loads` raises
+    json.JSONDecodeError for what it cannot read."""
     try:
-        data = json.loads(text)
+        data = loads(text)
     except json.JSONDecodeError as e:
         raise MalformedOutputError(f"{stage}: invalid JSON from the model ({e})", text) from e
     if not isinstance(data, dict):

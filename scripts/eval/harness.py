@@ -20,8 +20,10 @@ from core.course.infra.yaml_course_source import YamlCourseSource
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ExerciseId, SessionId
 from core.shared.llm.client import LLMClient, Stage
+from core.shared.llm.infra.factory import make_llm_client
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
 from core.shared.llm.infra.openai_client import OPENROUTER_BASE_URL, OpenAILLMClient
+from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from core.shared.llm.infra.stage_configs import StageConfig
 from core.shared.llm.infra.stage_router import StageRouter
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
@@ -68,6 +70,8 @@ CONFIGS: dict[str, TutorConfig] = {
         G: ("gemini", "gemini-3.5-flash-lite", "low"),
     },
     "oss20b": dict.fromkeys(STAGES, ("openrouter", "openai/gpt-oss-20b", "low")),
+    # The published assistants: LAMB decides the model. Needs LLM_PROVIDER=lamb.
+    "lamb": dict.fromkeys(STAGES, ("lamb", "lamb", "")),
 }
 
 
@@ -85,8 +89,12 @@ def stages_json(config: TutorConfig) -> dict[str, list[str]]:
 
 
 def stage_client(provider: str, stages: Mapping[Stage, StageConfig], timeout_s: float = TIMEOUT_S) -> LLMClient:
-    """One backend serving `stages`: provider "openai", "openrouter" or "gemini"."""
+    """One backend serving `stages`: provider "openai", "openrouter", "gemini" or "lamb"."""
     config = Config()
+    if provider == "lamb":
+        if config.LLM_PROVIDER != "lamb":
+            raise ValueError("the lamb configuration needs LLM_PROVIDER=lamb")
+        return RetryingLLMClient(make_llm_client(config))  # as the server: LAMB does not enforce the JSON schema
     if provider == "gemini":
         return GeminiLLMClient(stages, genai.Client(api_key=config.api_key("GEMINI_API_KEY")))
     if provider == "openrouter":

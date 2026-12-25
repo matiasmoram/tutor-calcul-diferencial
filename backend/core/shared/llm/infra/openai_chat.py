@@ -1,6 +1,6 @@
 """One call to an endpoint that speaks OpenAI's Chat Completions: what every such provider shares."""
 
-from collections.abc import Awaitable, Callable, Mapping
+from collections.abc import Awaitable, Mapping
 from dataclasses import dataclass
 
 import openai
@@ -24,18 +24,12 @@ from core.shared.llm.infra.model_output import parse_json, plain_text
 from core.shared.llm.infra.provider_errors import provider_failure
 
 
-def _error_object(body: object) -> Mapping[str, object]:
-    """Where the SDK leaves OpenAI's `error` object."""
-    return body if isinstance(body, dict) else {}
-
-
 @dataclass(frozen=True)
 class Gateway:
     """Who answers the endpoint, as far as failures go."""
 
     name: str  # in the log
     budget_refusals: frozenset[str] = frozenset()  # the `type` of a 429 that refuses a spent budget
-    error_object: Callable[[object], Mapping[str, object]] = _error_object  # its error in the body of an answer
     # Whether a call whose connection breaks is made once more, so as not to throw away the paid calls of the turn before
     # it. For a gateway that retries its providers itself: an answer of its own, or silence, is never asked for again.
     reconnect: bool = False
@@ -86,7 +80,7 @@ class ChatEndpoint:
             if e.code == "insufficient_quota":
                 logger.error("LLM quota exhausted, not retrying: {}", e.message)
                 raise LLMQuotaExhaustedError(e.message) from e
-            error = self._gateway.error_object(e.body)
+            error = e.body if isinstance(e.body, dict) else {}  # OpenAI's `error` object
             if error.get("type") in self._gateway.budget_refusals:
                 detail = str(error.get("message") or e.message)
                 logger.warning("LLM usage limit reached: {}", detail)

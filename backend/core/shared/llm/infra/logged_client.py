@@ -1,6 +1,7 @@
 from loguru import logger
 
 from core.shared.domain.clock import Clock, SystemClock
+from core.shared.domain.text import UNSTORABLE
 from core.shared.llm.call_scope import current_scope
 from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMRequest, MalformedOutputError, Stage
 from core.shared.llm_calls.domain.llm_call import LLMCall
@@ -35,7 +36,7 @@ class LoggedLLMClient(LLMClient):
                 request,
                 ok=False,
                 meta=failed,
-                response=None if unusable is None else {"text": unusable},
+                response=None if unusable is None else {"text": _storable(unusable)},
                 error=f"{type(e).__name__}: {e}",
             )
             raise
@@ -73,3 +74,8 @@ class LoggedLLMClient(LLMClient):
             await self._calls.add(call)
         except Exception as e:  # best effort by design (see class docstring)
             logger.error(f"LLM call log write failed: {e}")
+
+
+def _storable(text: str) -> str:
+    """Text with the characters no column can hold spelt out: they may be why the answer was refused."""
+    return UNSTORABLE.sub(lambda m: f"\\u{ord(m.group()):04x}", text)

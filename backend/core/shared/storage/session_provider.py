@@ -6,6 +6,7 @@ from pathlib import Path
 from types import CoroutineType
 from typing import Any, Concatenate
 
+from loguru import logger
 from sqlalchemy import JSON, event
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
@@ -64,7 +65,9 @@ async def _to_the_end(work: Coroutine[Any, Any, None]) -> None:
         except asyncio.CancelledError as e:
             cancelled = e
     if cancelled:
-        task.exception()  # read, or asyncio reports it as never retrieved; the cancellation is what the caller sees
+        # The caller sees the cancellation: what went wrong with the work, if anything did, is only told here.
+        if not task.cancelled() and (failed := task.exception()):
+            logger.error("a cancelled request's transaction did not end well ({})", type(failed).__name__)
         raise cancelled
     task.result()
 

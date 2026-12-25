@@ -115,7 +115,7 @@ def user_message(text: str, image: Image | None) -> dict[str, object]:
 
 def _answer(stage: Stage, request: LLMRequest, choice: Choice, loads: Callable[[str], object]) -> JsonObject:
     if choice.message.refusal:
-        raise LLMError(f"{stage}: model refused ({choice.message.refusal})")
+        raise LLMError(f"{stage}: model refused")  # without its words: they may quote the student
     if choice.finish_reason == "length":
         raise TruncatedOutputError(f"{stage}: output truncated by the token limit")
     if not choice.message.content:

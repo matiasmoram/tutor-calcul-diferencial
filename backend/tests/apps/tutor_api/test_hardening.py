@@ -6,10 +6,12 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from loguru import logger
 
 from apps.tutor_api import server
+from apps.tutor_api.dependencies import domain_errors
 from apps.tutor_api.rate_limiter import RateLimiter
 from apps.tutor_api.server import create_app
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
@@ -17,7 +19,7 @@ from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepos
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
-from core.shared.llm.client import Stage
+from core.shared.llm.client import LLMError, Stage
 from core.shared.llm.infra.provider_errors import provider_failure
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from settings import BACKEND_DIR
@@ -307,3 +309,16 @@ def test_a_rejected_provider_key_reaches_the_student_as_a_neutral_503(
     response = api.post(f"/api/sessions/{sid}/missatges", json={"text": "hola"})
     assert response.status_code == 503
     assert secret not in response.text and "OpenAI" not in response.text
+
+
+@pytest.mark.parametrize("action", ["La generació", "La correcció"])
+def test_the_reason_of_a_model_failure_is_logged_and_not_shown(action: str) -> None:
+    lines: list[str] = []
+    sink = logger.add(lines.append, format="{message}")
+    try:
+        with pytest.raises(HTTPException) as e, domain_errors(action):
+            raise LLMError("quiz_grading: invalid JSON")
+    finally:
+        logger.remove(sink)
+    assert e.value.status_code == 502 and "JSON" not in e.value.detail
+    assert any(action in line and "quiz_grading: invalid JSON" in line for line in lines)

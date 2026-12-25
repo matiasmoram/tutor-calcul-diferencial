@@ -1,8 +1,9 @@
 from loguru import logger
 
 from core.shared.domain.clock import Clock, SystemClock
+from core.shared.domain.text import UNSTORABLE
 from core.shared.llm.call_scope import current_scope
-from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMRequest, Stage
+from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMRequest, MalformedOutputError, Stage
 from core.shared.llm_calls.domain.llm_call import LLMCall
 from core.shared.llm_calls.domain.repository import LLMCallRepository
 
@@ -29,7 +30,15 @@ class LoggedLLMClient(LLMClient):
         except Exception as e:
             # A truncated or malformed answer was billed all the same: its tokens belong in the log.
             failed = e.meta if isinstance(e, LLMError) else None
-            await self._record(stage, request, ok=False, meta=failed, error=f"{type(e).__name__}: {e}")
+            unusable = e.answer if isinstance(e, MalformedOutputError) else None
+            await self._record(
+                stage,
+                request,
+                ok=False,
+                meta=failed,
+                response=None if unusable is None else {"text": _storable(unusable)},
+                error=f"{type(e).__name__}: {e}",
+            )
             raise
         await self._record(stage, request, ok=True, meta=meta, response=data)
         return data, meta
@@ -65,3 +74,8 @@ class LoggedLLMClient(LLMClient):
             await self._calls.add(call)
         except Exception as e:  # best effort by design (see class docstring)
             logger.error(f"LLM call log write failed: {e}")
+
+
+def _storable(text: str) -> str:
+    """Text with the characters no column can hold spelt out: they may be why the answer was refused."""
+    return UNSTORABLE.sub(lambda m: f"\\u{ord(m.group()):04x}", text)

@@ -28,7 +28,7 @@ def test_professors_see_the_model_setup(production_like: TestClient) -> None:
     body = production_like.get("/api/config", headers={"X-Clau-Professor": "secret"}).json()
     assert body["panell_professor"] is True
     assert body["provider"] == "openai" and body["api_key"] is True
-    assert set(body["stages"]["diagnosis"]) == {"model", "effort", "max_tokens"}
+    assert set(body["stages"]["diagnosis"]) == {"model"}
 
 
 def test_demo_mode_shows_the_model_setup_to_everyone(api: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:

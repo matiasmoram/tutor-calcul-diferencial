@@ -1,4 +1,5 @@
-"""The only text a provider failure may show a client: neutral, never the provider's own."""
+"""What a client reads when a call to a provider fails: neutral, never the provider's own text. A spent quota has its
+own words, in its error (`client.py`)."""
 
 from loguru import logger
 

@@ -35,11 +35,10 @@ from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
 from core.shared.domain.exceptions import DomainException
 from core.shared.domain.single_flight import SingleFlight
-from core.shared.llm.client import LLMClient
+from core.shared.llm.client import LLMClient, Stage
 from core.shared.llm.infra.factory import make_llm_client
 from core.shared.llm.infra.logged_client import LoggedLLMClient
 from core.shared.llm.infra.retrying_client import RetryingLLMClient
-from core.shared.llm.infra.stage_configs import stage_configs
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.schema_check import lacks
@@ -86,7 +85,7 @@ async def _seed_generated(sessions: SQLModelSessionProvider) -> None:
 
 def _check_startup(cfg: Config) -> None:
     """Before any database work. In production, settings it cannot serve students with refuse the start; locally they
-    are warnings. Then one line with the effective configuration."""
+    are warnings."""
     problems = cfg.startup_problems()
     if cfg.PRODUCTION and problems:
         raise RuntimeError("Refusing to start in production (TUTOR_PRODUCCIO or RENDER is set): " + "; ".join(problems))
@@ -94,7 +93,6 @@ def _check_startup(cfg: Config) -> None:
         logger.warning(problem)
     if not cfg.PROFESSOR_KEY and not cfg.DEMO_MODE:
         logger.warning("No TUTOR_CLAU_PROFESSOR and no TUTOR_DEMO=1: solutions and traces are hidden from everyone.")
-    logger.info("config: {}", _effective_config(cfg))
 
 
 async def _check_schema(engine: AsyncEngine) -> None:
@@ -108,9 +106,9 @@ async def _check_schema(engine: AsyncEngine) -> None:
         )
 
 
-def _effective_config(cfg: Config) -> str:
+def _effective_config(cfg: Config, llm: LLMClient) -> str:
     """Never an API key or a database credential."""
-    models = ",".join(f"{stage}={c.model}" for stage, c in stage_configs(cfg).items())
+    models = ",".join(f"{stage}={llm.model_for(stage)}" for stage in Stage)
     return (
         f"provider={cfg.LLM_PROVIDER} models={models} database={_database_label(cfg.async_database_url)} "
         f"production={_on(cfg.PRODUCTION)} demo={_on(cfg.DEMO_MODE)} "
@@ -183,6 +181,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         _check_startup(cfg)
         inner = llm or make_llm_client(cfg, allow_missing_key=not cfg.PRODUCTION)
+        logger.info("config: {}", _effective_config(cfg, inner))
         engine = make_engine(cfg.async_database_url)
         register_all_tables()
         if applied := await migrate_if_sqlite(engine):

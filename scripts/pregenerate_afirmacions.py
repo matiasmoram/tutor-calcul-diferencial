@@ -23,6 +23,7 @@ from core.quizzes.infra.llm_quiz_writer import LLMQuizWriter
 from core.quizzes.infra.sympy_check_evaluator import SympyCheckEvaluator
 from core.shared.domain.clock import SystemClock
 from core.shared.llm.infra.factory import make_llm_client
+from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from settings import BACKEND_DIR, ROOT_DIR, Config
 
 GENERATED_DIR = BACKEND_DIR / "generats" / "afirmacions"
@@ -63,7 +64,7 @@ async def pregenerate(specs: list[str], course: Course, generator: QuizGenerator
 
 async def main(specs: list[str]) -> None:
     load_dotenv(ROOT_DIR / ".env")
-    llm = make_llm_client(Config())
+    llm = RetryingLLMClient(make_llm_client(Config()))
     generator = QuizGenerator(
         LLMQuizWriter(llm),
         LLMBlindSolver(llm),

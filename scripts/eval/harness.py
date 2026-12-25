@@ -19,9 +19,10 @@ from core.course.domain.entities.course import Course
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ExerciseId, SessionId
-from core.shared.llm.client import LLMClient, Stage, StageConfig
+from core.shared.llm.client import LLMClient, Stage
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
 from core.shared.llm.infra.openai_client import OPENROUTER_BASE_URL, OpenAILLMClient
+from core.shared.llm.infra.stage_configs import StageConfig
 from core.shared.llm.infra.stage_router import StageRouter
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.table_registry import register_all_tables

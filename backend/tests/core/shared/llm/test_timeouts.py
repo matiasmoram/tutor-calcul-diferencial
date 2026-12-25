@@ -5,9 +5,10 @@ import pytest
 from google import genai
 from google.genai import types
 
-from core.shared.llm.client import LLMProviderError, LLMRequest, Stage, StageConfig
+from core.shared.llm.client import LLMProviderError, LLMRequest, Stage
 from core.shared.llm.infra.factory import MAX_RETRIES, TIMEOUT_S, make_llm_client
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
+from core.shared.llm.infra.stage_configs import StageConfig
 from settings import Config
 
 
@@ -16,7 +17,8 @@ def test_sdk_clients_get_a_timeout_and_a_bounded_retry_budget(monkeypatch: pytes
     monkeypatch.setenv("LLM_PROVIDER", provider)
     for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.setenv(key, "test-key")
-    sdk = make_llm_client(Config())._client  # type: ignore[attr-defined]
+    client = make_llm_client(Config())
+    sdk = getattr(client, "_endpoint", client)._client
     assert sdk.timeout == TIMEOUT_S and sdk.max_retries == MAX_RETRIES
 
 

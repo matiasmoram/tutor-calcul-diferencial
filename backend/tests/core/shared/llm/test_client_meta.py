@@ -12,19 +12,11 @@ from google import genai
 from google.genai import types
 from openai.types.chat import ChatCompletion
 
-from core.shared.llm.client import (
-    CallMeta,
-    LLMError,
-    LLMRequest,
-    MalformedOutputError,
-    Stage,
-    StageConfig,
-    TruncatedOutputError,
-)
+from core.shared.llm.client import CallMeta, LLMError, LLMRequest, MalformedOutputError, Stage, TruncatedOutputError
 from core.shared.llm.infra.anthropic_client import AnthropicLLMClient
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
 from core.shared.llm.infra.openai_client import OpenAILLMClient
-from core.shared.llm.infra.stage_configs import MAX_TOKENS
+from core.shared.llm.infra.stage_configs import MAX_TOKENS, StageConfig
 
 STAGES = {Stage.DIAGNOSIS: StageConfig(model="m", effort="", max_tokens=3000)}
 

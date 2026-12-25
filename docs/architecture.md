@@ -108,6 +108,9 @@ Two further rules are conventions:
   failures included, to `llm_calls`, attributed to the session and turn set by the use case's `call_scope`; a failure
   to write the log never breaks a request. The retrying layer asks once more when the output is malformed. Provider
   errors propagate.
+- Each provider is an `LLMClient` in `core/shared/llm/infra/`, and `factory.py` has one builder for each.
+  `openai_chat.py` holds what every endpoint that speaks Chat Completions shares: the call, its usage and its errors.
+  `model_output.py` turns the text a model wrote into the data the port promises.
 - Adapters (`infra/llm_*.py`) build the prompts and schemas, validate the output into domain values, and raise the
   context's typed exception when the output is unusable.
 

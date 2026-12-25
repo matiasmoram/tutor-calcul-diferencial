@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends
 from apps.tutor_api.dependencies import (
     entered_activity,
     get_config,
+    get_llm,
     is_professor,
     may_generate,
     must_enter,
@@ -11,7 +12,7 @@ from apps.tutor_api.dependencies import (
 from apps.tutor_api.schemas.access import AccessResponse
 from apps.tutor_api.schemas.config import ConfigResponse, StageResponse
 from core.access.application.access_resolver import EnteredActivity
-from core.shared.llm.infra.stage_configs import stage_configs
+from core.shared.llm.client import LLMClient, Stage
 from settings import Config, api_key_variable
 
 router = APIRouter()
@@ -25,6 +26,7 @@ async def get_app_config(
     generation_allowed: bool = Depends(may_generate),
     entered: EnteredActivity | None = Depends(entered_activity),
     must: bool = Depends(must_enter),
+    llm: LLMClient = Depends(get_llm),
 ) -> ConfigResponse:
     access = AccessResponse.from_entity(entered) if entered else None
     if not (admin or config.DEMO_MODE):
@@ -36,8 +38,5 @@ async def get_app_config(
         cal_entrar=must,
         provider=config.LLM_PROVIDER,
         api_key=bool(config.api_key(api_key_variable(config))),
-        stages={
-            stage: StageResponse(model=c.model, effort=c.effort, max_tokens=c.max_tokens)
-            for stage, c in stage_configs(config).items()
-        },
+        stages={stage: StageResponse(model=llm.model_for(stage)) for stage in Stage},
     )

@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 from harness import LocalTutor, load_course, scratch_database
 
 from core.shared.llm.infra.factory import make_llm_client
+from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from core.tutoring.domain.values.turn_trace import FailedDraft, TurnTrace
 from settings import ROOT_DIR, Config
 
@@ -54,7 +55,7 @@ async def main(argv: list[str] | None = None) -> None:
     if args.exercise not in course.exercises:
         ap.error(f"unknown exercise {args.exercise!r}")
     async with scratch_database() as provider:
-        tutoring = LocalTutor(course, provider, make_llm_client(Config()))
+        tutoring = LocalTutor(course, provider, RetryingLLMClient(make_llm_client(Config())))
         session_id = await tutoring.start(args.exercise)
         for m in args.messages or DEFAULT_MESSAGES:
             out = await tutoring.turn(session_id, m)

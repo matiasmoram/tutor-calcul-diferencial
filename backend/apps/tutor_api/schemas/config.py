@@ -5,8 +5,6 @@ from apps.tutor_api.schemas.access import AccessResponse
 
 class StageResponse(BaseModel):
     model: str
-    effort: str
-    max_tokens: int
 
 
 class ConfigResponse(BaseModel):

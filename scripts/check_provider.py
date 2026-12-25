@@ -26,10 +26,8 @@ from core.shared.llm.client import (
     LLMRequest,
     LLMUsageLimitError,
     Stage,
-    StageConfig,
 )
 from core.shared.llm.infra.factory import make_llm_client
-from core.shared.llm.infra.stage_configs import stage_configs
 from settings import ROOT_DIR, Config
 
 type Kind = Literal["json", "text", "image"]
@@ -78,12 +76,12 @@ class Outcome:
     tokens: int = 0
 
 
-def plan(stages: Mapping[Stage, StageConfig]) -> list[Check]:
+def plan(model_for: Callable[[Stage], str]) -> list[Check]:
     """One check per model and kind of call, in the order of the stages."""
     seen: dict[tuple[str, Kind], Check] = {}
     for stage in Stage:
         kind = KINDS.get(stage, "json")
-        model = stages[stage].model
+        model = model_for(stage)
         seen.setdefault((model, kind), Check(stage, model, kind))
     return list(seen.values())
 
@@ -179,8 +177,8 @@ def report(outcomes: list[Outcome]) -> Iterator[str]:
 
 async def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
-    config = Config()
-    outcomes = await run(make_llm_client(config), plan(stage_configs(config)))
+    llm = make_llm_client(Config())
+    outcomes = await run(llm, plan(llm.model_for))
     print("\n".join(report(outcomes)))
     return 1 if any(o.problem for o in outcomes) else 0
 

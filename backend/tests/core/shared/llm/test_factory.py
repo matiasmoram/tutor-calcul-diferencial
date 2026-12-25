@@ -9,7 +9,7 @@ def test_openrouter_uses_its_own_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "openrouter")
     monkeypatch.setenv("OPENAI_API_KEY", "sk-openai")
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-openrouter")
-    sdk = make_llm_client(Config())._client  # type: ignore[attr-defined]
+    sdk = make_llm_client(Config())._endpoint._client  # type: ignore[attr-defined]
     assert sdk.api_key == "sk-openrouter"
 
 
@@ -25,7 +25,7 @@ def test_a_missing_key_can_be_allowed_for_a_local_server(monkeypatch: pytest.Mon
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert make_llm_client(Config(), allow_missing_key=True) is not None
-    with pytest.raises(Exception, match="api_key"):
+    with pytest.raises(Exception, match="OPENAI_API_KEY is not set"):
         make_llm_client(Config())
 
 
@@ -43,7 +43,7 @@ def litellm(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.usefixtures("litellm")
 def test_litellm_calls_the_proxy_with_its_own_key() -> None:
-    sdk = make_llm_client(Config())._client  # type: ignore[attr-defined]
+    sdk = make_llm_client(Config())._endpoint._client  # type: ignore[attr-defined]
     assert sdk.api_key == "sk-proxy"
     assert str(sdk.base_url).rstrip("/") == "http://127.0.0.1:4000/v1"
 
@@ -84,9 +84,8 @@ def test_litellm_needs_a_model_name_for_every_stage(monkeypatch: pytest.MonkeyPa
 
 
 @pytest.mark.usefixtures("litellm")
-def test_litellm_is_asked_once_more_and_a_dead_proxy_is_noticed_at_once() -> None:
-    """The proxy retries its providers; what it cannot retry is a connection of ours that broke. Connecting to it is a
-    matter of seconds, however long a model takes to answer."""
-    sdk = make_llm_client(Config())._client  # type: ignore[attr-defined]
-    assert sdk.max_retries == 1
+def test_a_dead_proxy_is_noticed_at_once_and_the_sdk_retries_nothing() -> None:
+    """The proxy retries its providers. Connecting to it is a matter of seconds, however long a model takes."""
+    sdk = make_llm_client(Config())._endpoint._client  # type: ignore[attr-defined]
+    assert sdk.max_retries == 0
     assert sdk.timeout.connect == 5 and sdk.timeout.read == TIMEOUT_S

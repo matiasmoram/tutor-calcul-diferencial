@@ -208,7 +208,13 @@ async function cfCarregar({ nova = false, repren = false } = {}) {
     CF.pistes = deixat?.pistes || {};
     CF.resultat = deixat?.resultat || null;
     CF.represa = !!deixat && !CF.resultat;
-    CF.respostes = CF.resultat ? Object.fromEntries(deixat.respostes.map((r) => [r.id, r])) : cfLoadDraft();
+    CF.respostes = cfLoadDraft();
+    if (CF.resultat) {
+      // The draft of what is graded is no longer needed; a different one is of the same quiz begun again in another tab.
+      const igual = (r) => ["veredicte", "justificacio"].every((k) => (CF.respostes[r.id]?.[k] || "") === r[k]);
+      if (deixat.respostes.every(igual)) cfOblidaDraft();
+      CF.respostes = Object.fromEntries(deixat.respostes.map((r) => [r.id, r]));
+    }
     cfRender();
     if (CF.resultat) cfResultat();
   } catch (err) {

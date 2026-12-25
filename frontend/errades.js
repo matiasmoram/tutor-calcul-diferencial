@@ -776,8 +776,10 @@ function avanca() {
 async function mostraCorregit() {
   // After a reload during a correction, sending again gets the grading of what was sent before it, which may not be what
   // is on screen: the page shows what the server graded.
-  await carregar({ repren: true });
-  E.represa = false;
+  const carrega = carregar({ repren: true });
+  const req = E.req;
+  await carrega;
+  if (req === E.req) E.represa = false;  // otherwise another document has been opened since
 }
 
 function recupera(deixada) {

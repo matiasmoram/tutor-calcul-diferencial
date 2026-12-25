@@ -101,7 +101,7 @@ main:focus, .problem:focus, .dock-panel:focus { outline: none; }
 summary { display: flex; align-items: baseline; gap: var(--s2); list-style: none; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 summary::before {
-  content: ""; flex: none; align-self: center; width: 7px; height: 7px; border: solid var(--ink-2); border-width: 0 1.5px 1.5px 0;
+  content: ""; flex: none; align-self: center; width: 8px; height: 8px; border: solid var(--ink-2); border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg); transition: transform var(--t-move) var(--ease);
 }
 [open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
@@ -473,6 +473,7 @@ body.workspace { height: 100dvh; overflow: hidden; }
 .progress { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); font-size: var(--fs-14); color: var(--ink-2); }
 .progress-steps { min-width: 0; }
 .progress-steps > summary { align-items: center; min-height: var(--hit); }
+.progress-steps > summary::before { order: 1; }  /* before the marks it reads as another "next" */
 .progress-steps > ul { display: grid; gap: var(--s1); padding: 0 0 var(--s2) var(--s4); list-style: disc; color: var(--ink); }
 .progress-steps > p { padding-bottom: var(--s2); }
 .progress-marks { display: inline-flex; gap: 3px; }
@@ -589,13 +590,15 @@ pre.block { margin: 0; padding: var(--s2) var(--s3); max-height: 240px; overflow
   .seg > * { min-height: var(--hit); }
   .partsel a { min-width: var(--hit); height: var(--hit); }
 }
-/* The keyboard of a phone is open: the room is for the conversation and the message. */
+/* A phone on its side, or with the keyboard open: the room is for the conversation and the message. */
 @media (pointer: coarse) and (max-height: 520px) {
-  body.workspace:has(#input:focus) :is(.topbar, #work-head .work-bar, .progress, .partsel, .box-note) { display: none; }
-  body.workspace:has(#input:focus) .work-head { max-height: 30dvh; }
-  body.workspace:has(#input:focus) .composer { padding: var(--s1) 0; }
-  body.workspace:has(#input:focus) .log { padding: var(--s3) 0; }
-  body.workspace:has(#input:focus) .box-row { justify-content: space-between; }
+  .box-note { display: none; }
+  .composer { padding: var(--s1) 0; }
+  .log { padding: var(--s3) 0; }
+  .work-head { max-height: 30dvh; }
+  .box-row { justify-content: space-between; }
+  /* Focus within the composer, not only in the box: its buttons must not move while they are tapped. */
+  body.workspace:has(.composer:focus-within) :is(.topbar, #work-head .work-bar, .progress, .partsel) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .loading-line::before, .msg.thinking::before, .attach-status.busy strong::after { animation-duration: 3s; }

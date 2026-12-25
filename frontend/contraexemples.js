@@ -335,12 +335,19 @@ async function ceComprova() {
     CE.dock?.destroy();
     CE.dock = null;
     const { scrollTop } = $(".ce-scroll");
+    const camps = () => [...$(".ce-scroll").querySelectorAll("input, select, textarea")];
+    const camp = document.activeElement, n = camps().indexOf(camp);
+    const seleccio = n >= 0 && camp.matches("input[type=text], textarea") ? [camp.selectionStart, camp.selectionEnd] : null;
     ceRender();
     // The sheet is a new one: the student goes on where they were, and the bar says how it went.
     $(".ce-scroll").scrollTop = scrollTop;
-    $("#ce-comprova").focus({ preventScroll: true });
+    const ara = camps()[n] || $("#ce-comprova");
+    ara.focus({ preventScroll: true });
+    if (seleccio) ara.setSelectionRange(...seleccio);
     const be = resultat.veredictes.filter((v) => ["ok", "plausible"].includes(v.estat)).length;
-    $("#ce-status").textContent = resultat.superat ? "Repte superat" : `Encara no: ${be} de ${resultat.veredictes.length}`;
+    const avis = $("#ce-status");
+    // The bar is new too: a screen reader only announces what changes in it once it is there.
+    setTimeout(() => { avis.textContent = resultat.superat ? "Repte superat" : `Encara no: ${be} de ${resultat.veredictes.length}`; }, 100);
   } catch (err) {
     if (CE.repte !== r) return;
     $("#ce-status").textContent = err.message;

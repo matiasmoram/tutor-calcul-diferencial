@@ -1044,7 +1044,9 @@ function crearAnotacio() {
   paintHighlights();
   renderRail();
   renderBar();
-  $(`#view-errades [data-card="${a.id}"] textarea`)?.focus();
+  const nota = $(`#view-errades [data-card="${a.id}"]`);
+  nota?.querySelector("textarea").focus({ preventScroll: true });
+  requestAnimationFrame(() => nota?.scrollIntoView({ block: "nearest", behavior: suau() }));  // after alignRail places it
 }
 
 function esborrar(id) {
@@ -1196,7 +1198,7 @@ function acaba(original) {
   $("#er-nova").classList.add("hidden");
   renderOriginal(original);
   const box = $("#er-result");
-  $("#er-scroll").scrollTo({ top: Math.max(0, box.offsetTop - 16), behavior: suau() });
+  $("#er-scroll").scrollTo({ top: box.offsetTop - $("#er-parts").offsetHeight, behavior: suau() });
   tornaFocus = false;
   box.focus({ preventScroll: true });
 }

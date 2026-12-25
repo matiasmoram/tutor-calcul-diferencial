@@ -16,6 +16,7 @@ const LABELS = {
     questionar_resultat: "qüestionar resultat", explicar_concepte: "explicar concepte",
     validar_i_avancar: "validar i avançar", pista: "pista", mostrar_pas: "mostrar pas",
   },
+  moviment: { Generic: "genèric", Probing: "pregunta", Focus: "enfoca", Telling: "explica" },
   estat: { no_iniciat: "no iniciat", en_curs: "en curs", completat: "completat", erroni: "erroni" },
   estatIcona: { no_iniciat: "neutral", en_curs: "warn", completat: "ok", erroni: "bad" },
 };
@@ -109,10 +110,11 @@ function prose(text, cls = "") {
       par = [];
     };
     for (const line of block.split("\n")) {
-      if (line.startsWith("- ")) {
+      const punt = /^\s*- (.*)/.exec(line);
+      if (punt) {
         flush();
         if (!list) box.append(list = el("ul"));
-        list.append(el("li", {}, ...asteriscs(line.slice(2))));
+        list.append(el("li", {}, ...asteriscs(punt[1])));
       } else {
         list = null;
         par.push(line);
@@ -1175,7 +1177,7 @@ async function viewProfessorSessio(id) {
             badge(LABELS.accio[p.accio] || p.accio, "blue"),
             p.pas_objectiu ? badge(`pas ${p.pas_objectiu}`) : null,
             p.nivell_pista ? badge(`pista ${p.nivell_pista}`) : null,
-            p.moviment ? badge(p.moviment) : null,
+            p.moviment ? badge(LABELS.moviment[p.moviment] || p.moviment) : null,
             t.trace.fallback ? badge("resposta de reserva", "bad") : null,
             rebutjats > 0 ? badge(`${rebutjats} ${rebutjats > 1 ? "esborranys rebutjats" : "esborrany rebutjat"}`, "warn") : null),
           el("p", { text: p.motiu })));
@@ -1584,8 +1586,9 @@ function renderSummary() {
 
   const steps = el("ul", { class: "steps" });
   for (const p of s.passos) {
-    const st = completats.includes(p.id) ? "completat" : estats[p.id] || "no_iniciat";
-    steps.append(el("li", {},
+    // The diagnosis of one turn may call a step complete that the tutor has not accepted: it is still under way.
+    const st = completats.includes(p.id) ? "completat" : estats[p.id] === "completat" ? "en_curs" : estats[p.id] || "no_iniciat";
+    steps.append(el("li", { title: LABELS.estat[st] },
       icona(LABELS.estatIcona[st]), el("span", { class: "sr", text: `${LABELS.estat[st]}: ` }),
       math(el("span", { text: p.titol })),
       el("span", { class: "lvl", text: nivells[p.id] ? `pista ${nivells[p.id]}` : "" })));
@@ -1653,7 +1656,7 @@ function renderTrace(t, open) {
       ["Altres errors", d.error_altre],
       ["Resultat", `${d.resultat_proposat}${d.resultat_justificat ? ", justificat" : ""}`],
       ["Resum", d.resum_alumne],
-      ["Evidència", d.evidencia ? `«${d.evidencia}»` : ""],
+      ["Evidència", d.evidencia ? `«${d.evidencia.replace(/^[«"“\s]+|[»"”\s]+$/g, "")}»` : ""],
     ]),
     el("div", { class: "section-title", text: "2. Pla" }),
     kv([

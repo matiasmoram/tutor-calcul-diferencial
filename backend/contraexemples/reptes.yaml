@@ -21,6 +21,17 @@ teoria_propietats:
   no_diferenciable: [T3.8, T3.9, T3.14]
   parcial_discontinua: [T3.20, T3.18]
   creuades_diferents: [T3.31, T5.6]
+  classe_c2: [T5.3]
+  lagrange_critic: [T6.13, T6.17]
+  gradient_no_nul: [T5.22, T6.15]
+  gradient_nul: [T5.22]
+  minim_condicionat: [T6.12]
+  maxim_condicionat: [T6.12]
+  no_extrem_condicionat: [T6.12]
+  no_extrem_lliure: [T5.21, T5.25]
+  hessiana_f_positiva: [T5.32, T6.10]
+  hessiana_lagrange_nulla: [T6.16, T6.19]
+  hessiana_lagrange_indefinida: [T6.16, T6.19]
 
 reptes:
 - id: rectes-enganyoses
@@ -285,3 +296,113 @@ reptes:
         fita: r
   explicacio: |
     $|f|\le r^2/2$, així que $f$ és diferenciable amb diferencial nul·la. Però $D_yD_xf(0,0)=-1\ne1=D_xD_yf(0,0)$ (és l'Exemple 5 del Tema 5): les derivades segones no són contínues a l'origen.
+
+- id: extrem-amb-gradient
+  tema: 6
+  titol: Extrem condicionat amb gradient no nul
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ que tingui a l'origen un mínim local estricte condicionat a $M$, però amb $\nabla f(0,0)\ne(0,0)$.
+  propietats: [classe_c2, minim_condicionat, gradient_no_nul]
+  teoria: [T6.12, T6.13]
+  teoria_reservada: []
+  dificultat: facil
+  pista: |
+    La Proposició 13 del Tema 6 no demana que el gradient sigui nul, sinó que sigui normal a $M$. Quina és la direcció normal a la paràbola a l'origen? Pensa quina funció senzilla creix en aquesta direcció.
+  exemple:
+    funcio: y
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    Sobre $M$, $f(t,t^2)=t^2>0=f(0,0)$ per a $t\ne0$. I $\nabla f(0,0)=(0,1)=\nabla\Phi(0,0)$: no és nul, però és normal a $M$, amb $\lambda=1$. Buscar els punts amb $\nabla f=0$ no trobaria aquest extrem.
+
+- id: lagrange-sense-extrem
+  tema: 6
+  titol: Compleix Lagrange, però no és extrem
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)\ne(0,0)$ que compleixi la condició de Lagrange a l'origen, però que no hi tingui cap extrem local condicionat a $M$.
+  propietats: [classe_c2, lagrange_critic, gradient_no_nul, no_extrem_condicionat]
+  teoria: [T6.13, T6.17]
+  teoria_reservada: [T6.14]
+  dificultat: normal
+  pista: |
+    El Corol·lari 17 del Tema 6 dona una condició necessària, no suficient. Mira $\varphi(t)=f(t,t^2)$: la condició de Lagrange diu que $\varphi'(0)=0$. Quina funció d'una variable té derivada nul·la en un punt que no és extrem? Després busca $f$ amb aquesta restricció i amb gradient no nul.
+  exemple:
+    funcio: y - x**2 + x**3
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    $\nabla f(0,0)=(0,1)=\nabla\Phi(0,0)$, així que $\lambda=1$. Però $f(t,t^2)=t^3$ canvia de signe a $t=0$.
+
+- id: condicionat-no-lliure
+  tema: 6
+  titol: Mínim sobre M, sella al pla
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)=(0,0)$ que tingui a l'origen un mínim local estricte condicionat a $M$, però cap extrem local a $\mathbb{R}^2$.
+  propietats: [classe_c2, gradient_nul, minim_condicionat, no_extrem_lliure]
+  teoria: [T6.12, T5.25]
+  teoria_reservada: []
+  dificultat: normal
+  pista: |
+    Condicionar vol dir comparar $f(0,0)$ només amb els valors sobre $M$. Fes que $f$ decreixi en una direcció que la paràbola gairebé no segueix, com la de l'eix $y$.
+  exemple:
+    funcio: x**2 - y**2
+    valor: "0"
+    certificats:
+      no_extrem_lliure:
+        camins: [{x: t, y: "0"}, {x: "0", y: t}]
+  explicacio: |
+    Sobre $M$, $f(t,t^2)=t^2-t^4>0$ per a $0<|t|<1$. Al pla, $f(t,0)=t^2>0$ i $f(0,t)=-t^2<0$: és un punt de sella.
+
+- id: hessiana-enganyosa
+  tema: 6
+  titol: La hessiana de f no és la que mana
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ que compleixi la condició de Lagrange a l'origen i amb $q_{Hf(0,0)}$ definida positiva sobre $T_M(0,0)$, però que hi tingui un màxim local estricte condicionat a $M$.
+  propietats: [classe_c2, lagrange_critic, hessiana_f_positiva, maxim_condicionat]
+  teoria: [T6.10, T6.16, T6.19]
+  teoria_reservada: []
+  dificultat: dificil
+  pista: |
+    El Teorema 19 del Tema 6 fa servir la hessiana de $F=f-\lambda\Phi$, no la de $f$. Com que $M$ és corba, $H\Phi$ no és nul·la. Calcula $\varphi''(0)$ amb $\varphi(t)=f(t,t^2)$ en funció de $f_{xx}(0,0)$ i de $\lambda$, i tria el signe i la mida de $\lambda$.
+  exemple:
+    funcio: x**2 - 2*y
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    $\nabla f(0,0)=(0,-2)$, així que $\lambda=-2$. $Hf(0,0)$ val $2$ sobre $(1,0)$, però $HF(0,0)=Hf(0,0)+2H\Phi(0,0)$ hi val $2-4=-2$. I, en efecte, $f(t,t^2)=-t^2$ té un màxim estricte.
+
+- id: lagrange-indefinida
+  tema: 6
+  titol: Indefinida al pla, mínim sobre M
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)\ne(0,0)$ que tingui a l'origen un mínim local estricte condicionat a $M$, però amb $q_{HF(0,0)}$ indefinida a $\mathbb{R}^2$, on $F=f-\lambda\Phi$.
+  propietats: [classe_c2, lagrange_critic, gradient_no_nul, hessiana_lagrange_indefinida, minim_condicionat]
+  teoria: [T6.10, T6.16, T6.19]
+  teoria_reservada: []
+  dificultat: normal
+  pista: |
+    El Teorema 19 del Tema 6 només mira $q_{HF(0,0)}$ sobre $T_M(0,0)=\langle(1,0)\rangle$. Fes que hi sigui positiva i que en la direcció normal sigui negativa.
+  exemple:
+    funcio: y - y**2
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    $\lambda=1$ i $HF(0,0)=\begin{pmatrix}2&0\\0&-2\end{pmatrix}$: indefinida a $\mathbb{R}^2$, però definida positiva sobre $T_M(0,0)=\langle(1,0)\rangle$. Sobre $M$, $f(t,t^2)=t^2-t^4$ té un mínim estricte.
+
+- id: segon-ordre-no-decideix
+  tema: 6
+  titol: El segon ordre no decideix, però és mínim
+  enunciat: |
+    Sigui $M=\{(x,y)\in\mathbb{R}^2\mid y=x^2\}$, definida per $\Phi(x,y)=y-x^2$. Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)\ne(0,0)$ que tingui a l'origen un mínim local estricte condicionat a $M$, però amb $q_{HF(0,0)}$ nul·la sobre $T_M(0,0)$, on $F=f-\lambda\Phi$.
+  propietats: [classe_c2, lagrange_critic, gradient_no_nul, hessiana_lagrange_nulla, minim_condicionat]
+  teoria: [T6.10, T6.16, T6.19]
+  teoria_reservada: []
+  dificultat: dificil
+  pista: |
+    L'apartat (ii) del Teorema 19 del Tema 6 dona una condició suficient, i el (v) només una de necessària. Amb $\varphi(t)=f(t,t^2)$, la condició demana $\varphi''(0)=0$: quina funció d'una variable té un mínim estricte amb la segona derivada nul·la?
+  exemple:
+    funcio: y - x**2 + x**4
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    $\lambda=1$ i $HF(0,0)=Hf(0,0)-H\Phi(0,0)$ és nul·la sobre $(1,0)$: el Teorema 19 no decideix. Però $f(t,t^2)=t^4$ té un mínim estricte a $t=0$.

@@ -228,6 +228,12 @@ def test_a_huge_constant_is_refused_with_the_reason() -> None:
     assert status == "falla" and "massa gran" in detail
 
 
+@pytest.mark.parametrize("function", ["y/(1-x)", "y/(1-x**2-y**2)", "y/(1+y)", "y/(5-x*y)", "x**4/(y-x**2)"])
+def test_a_hole_far_from_the_origin_is_found_too(function: str) -> None:
+    status, detail = verdict("parcials_existeixen", function)
+    assert status == "falla" and "anul·la" in detail
+
+
 def test_a_positive_denominator_is_not_a_hole() -> None:
     # (y-x^4)^2 + x^20 > 0 off the origin; expanded, floats lose its sign. Only an exact sign change is a hole.
     assert verdict("alguna_parcial_no_existeix", "Abs(x)+x**20/((y-x**4)**2+x**20)")[0] == "ok"

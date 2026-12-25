@@ -87,7 +87,7 @@ class Ctx:
 
 def parse_expression(text: str, allowed: set[str], what: str) -> sp.Expr:
     try:
-        expr = parse(text)
+        expr = parse(text, exact_decimals=True)
     except InvalidExpression as e:
         raise BadCertificate(f"{what}: {e}") from e
     if any(str(s) not in allowed for s in expr.free_symbols):

@@ -70,6 +70,27 @@ async def parted_session(
     return session, document
 
 
+def part_outcome(
+    course: Course, session: MistakeSession, document: PartedMistakeExercise, graded: PartGrading
+) -> PartGradingOutcome:
+    """What the student gets for a graded part, given every part the session has graded."""
+    done = session.next_part(document.flawed_parts) is None
+    original = None
+    if done:
+        source = source_of(course, session.source_kind, session.source_id)
+        original = source.item if isinstance(source, TheorySource) else None
+    # From the session, not from `graded`: a replayed part may not be the last one graded.
+    last_graded = max(g.part for g in session.part_gradings)
+    return PartGradingOutcome(
+        graded=graded,
+        correct=document.part(graded.part).fragments,
+        next=None if done else document.review_after(last_graded),
+        final=aggregate_parts(session.part_gradings) if done else None,
+        resolution=document.resolution() if done else None,
+        original=original,
+    )
+
+
 class PartAnnotationsGrader:
     """Grades the flawed parts of a per-parts session one at a time, in order, each once: a later submission for a
     graded part gets the stored result. Code places the annotations inside the part, the model judges the
@@ -95,7 +116,7 @@ class PartAnnotationsGrader:
         check_annotations(annotations)
         session, document = await parted_session(self._sessions, self._exercises, session_id, part, requester)
         if (stored := session.part_grading(part)) is not None:
-            return self._outcome(session, document, stored)
+            return part_outcome(self._course, session, document, stored)
         if session.next_part(document.flawed_parts) != part:
             raise MistakePartOutOfOrderException(part)
         claimed_at = self._clock.now()
@@ -117,7 +138,7 @@ class PartAnnotationsGrader:
         finally:
             await self._sessions.release_grading(session_id, claimed_at)
         session = session.model_copy(update={"part_gradings": [*session.part_gradings, graded]})
-        return self._outcome(session, document, graded)
+        return part_outcome(self._course, session, document, graded)
 
     async def _stored_outcome(
         self, session_id: SessionId, document: PartedMistakeExercise, part: int
@@ -127,7 +148,7 @@ class PartAnnotationsGrader:
         stored = session.part_grading(part)
         if stored is None:
             raise GradingInProgressException()
-        return self._outcome(session, document, stored)
+        return part_outcome(self._course, session, document, stored)
 
     async def _grade(
         self, session: MistakeSession, document: PartedMistakeExercise, part: int, annotations: list[Annotation]
@@ -142,22 +163,3 @@ class PartAnnotationsGrader:
         with call_scope(session.id):
             report, call = await self._grader.grade(source, view, located)
         return PartGrading(part=part, hint_used=hinted, grading=grade(view, located, report, call, factor))
-
-    def _outcome(
-        self, session: MistakeSession, document: PartedMistakeExercise, graded: PartGrading
-    ) -> PartGradingOutcome:
-        done = session.next_part(document.flawed_parts) is None
-        original = None
-        if done:
-            source = source_of(self._course, session.source_kind, session.source_id)
-            original = source.item if isinstance(source, TheorySource) else None
-        # From the session, not from `graded`: a replayed part may not be the last one graded.
-        last_graded = max(g.part for g in session.part_gradings)
-        return PartGradingOutcome(
-            graded=graded,
-            correct=document.part(graded.part).fragments,
-            next=None if done else document.review_after(last_graded),
-            final=aggregate_parts(session.part_gradings) if done else None,
-            resolution=document.resolution() if done else None,
-            original=original,
-        )

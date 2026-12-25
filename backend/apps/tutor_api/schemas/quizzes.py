@@ -11,6 +11,8 @@ from apps.tutor_api.schemas.course import (
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
 from core.course.domain.entities.theory_item import TheoryItem
+from core.quizzes.application.quiz_session_reader import OpenedQuizSession
+from core.quizzes.application.quiz_session_starter import StartedQuizSession
 from core.quizzes.application.source_lister import QuizSourceIndex, TopicSources
 from core.quizzes.domain.entities.grading import Answer, QuizGrading
 from core.quizzes.domain.entities.quiz import Quiz
@@ -79,6 +81,38 @@ class QuizSessionResponse(BaseModel):
     questionari: PublicQuizResponse
     generat_ara: bool
     focus: TheoryIndexEntryResponse | None
+
+    @classmethod
+    def from_entity(cls, started: StartedQuizSession) -> "QuizSessionResponse":
+        focus = started.source.focus
+        return cls(
+            session_id=started.session.id,
+            questionari=PublicQuizResponse.from_entity(started.quiz),
+            generat_ara=started.generated_now,
+            focus=TheoryIndexEntryResponse.from_entity(focus) if focus else None,
+        )
+
+
+class ResumedQuizSessionResponse(BaseModel):
+    """A session the student opened before: the quiz, the hints they used and, once graded, what they answered and
+    its grading. Without a grading there are no answers here: the page keeps the unsent ones."""
+
+    session_id: str
+    questionari: PublicQuizResponse
+    pistes: dict[str, str]
+    respostes: list[Answer]
+    resultat: QuizGradingResponse | None
+
+    @classmethod
+    def from_entity(cls, opened: OpenedQuizSession, cited: Iterable[TheoryItem]) -> "ResumedQuizSessionResponse":
+        submission = opened.session.submission
+        return cls(
+            session_id=opened.session.id,
+            questionari=PublicQuizResponse.from_entity(opened.quiz),
+            pistes=opened.hints,
+            respostes=submission.answers if submission else [],
+            resultat=QuizGradingResponse.from_entity(submission.result, cited) if submission else None,
+        )
 
 
 class HintResponse(BaseModel):

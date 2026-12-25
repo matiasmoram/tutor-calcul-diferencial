@@ -106,6 +106,37 @@ function generant(text, passos) {
     el("p", { class: "muted small", text: passos })), () => clearInterval(rellotge)];
 }
 
+/* The session this tab has open in each activity, by source and difficulty: a reload or a return to the page goes on with
+   the same work instead of another document. In sessionStorage under "sessio:" (a new entry from Atenea clears it, app.js). */
+const feinaKey = (clau) => `sessio:feina:${clau}`;
+
+function llegeixFeina(clau) {
+  // { dificultat: the last one opened, sessions: {difficulty: session id} }
+  let f = null;
+  try { f = JSON.parse(sessionStorage.getItem(feinaKey(clau)) || "null"); } catch { /* nothing readable was kept */ }
+  return { dificultat: f?.dificultat || "", sessions: f?.sessions || {} };
+}
+
+function desaFeina(clau, dificultat, id) {
+  const { sessions } = llegeixFeina(clau);
+  if (id) sessions[dificultat] = id;
+  else delete sessions[dificultat];
+  try { sessionStorage.setItem(feinaKey(clau), JSON.stringify({ dificultat, sessions })); }
+  catch { /* storage unavailable: a reload opens another one */ }
+}
+
+async function obreFeina(clau, dificultat, path) {
+  // The session as the student left it; null if there is none or the server no longer has it.
+  const id = llegeixFeina(clau).sessions[dificultat];
+  if (!id) return null;
+  try { return await api(`${path}/${id}`); }
+  catch (err) {
+    if (err.status !== 404) throw err;
+    desaFeina(clau, dificultat, "");
+    return null;
+  }
+}
+
 function suau() { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
 
 /* ---------- Troba l'error ---------- */
@@ -206,19 +237,25 @@ function triaFormat() {
     E.format = altre;
     E.avis = `${aquestaFont()} només té «${nomFormat(altre)}».`;
   }
+  triaDocuments();
+}
+
+const erFeina = () => `errades:${(E.item || E.ex).id}:${E.format}`;
+
+function triaDocuments() {
+  // What is ready in the layout, and the difficulty: the one this tab was on, if there is any.
   E.disp = E.dispFmt[E.format];
-  E.dificultat = triaDificultat(E.disp, E.dificultat);
+  E.dificultat = triaDificultat(E.disp, llegeixFeina(erFeina()).dificultat || E.dificultat);
 }
 
 function canviaFormat(f) {
   guardaFormat(f);
   E.format = f;
   E.avis = null;
-  E.disp = E.dispFmt[f];
-  E.dificultat = triaDificultat(E.disp, E.dificultat);
+  triaDocuments();
   renderShell();
   $("#er-controls .er-formats [aria-checked=true]")?.focus({ preventScroll: true });
-  carregar(false);
+  carregar({ repren: true });
 }
 
 function selectorFormat(actual, onPick) {
@@ -332,7 +369,7 @@ async function viewErrades(llistaId, exId) {
     dispFmt: Object.fromEntries(FORMATS.map((f) => [f.id, dades[f.id]?.[ex.id] || {}])) });
   triaFormat();
   renderShell();
-  await carregar(false);
+  await carregar({ repren: true });
 }
 
 async function viewErradesTeoria(itemId) {
@@ -348,7 +385,7 @@ async function viewErradesTeoria(itemId) {
     dispFmt: Object.fromEntries(FORMATS.map((f) => [f.id, troba(dades[f.id])?.disponibles || {}])) });
   triaFormat();
   renderShell();
-  await carregar(false);
+  await carregar({ repren: true });
 }
 
 function renderShell() {
@@ -356,7 +393,7 @@ function renderShell() {
   const parts = E.format === "per_parts";
   const dificultats = segments({ label: "Dificultat", cls: "er-dificultats", actual: E.dificultat, ocupat: () => E.busy,
     options: opcionsDificultat(E.disp, (d) => parts ? PARTS_PER_DIFICULTAT[d.id] : compta(ERRORS_PER_DIFICULTAT[d.id], "error", "errors")),
-    onPick: (id) => { E.dificultat = id; carregar(false); } });
+    onPick: (id) => { E.dificultat = id; carregar({ repren: true }); } });
   const nova = el("button", { type: "button", class: "btn small", id: "er-nova", text: "Un altre document" });
   nova.addEventListener("click", unAltre);
   const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "er-genera", text: "Genera'n un de nou" }) : null;
@@ -431,12 +468,14 @@ function unAltre() {
   // With more than one ready document, "another" picks a different one (no API cost); otherwise generating a new one
   // needs an explicit click, and the document on screen stays until then.
   if (E.busy) return;
-  if ((E.disp[E.dificultat] || 0) > 1) return carregar(false);
+  if ((E.disp[E.dificultat] || 0) > 1) return deixaAMitges() ? carregar() : undefined;
   if (!E.sol) return oferirGenerar();
+  const acabat = perParts() ? !E.pp.actual : E.resultat;
   const altres = DIFICULTATS.filter((d) => E.disp[d.id] && d.id !== E.dificultat).map((d) => d.label);
   $("#er-avis").replaceChildren(
     el("p", { text: "No n'hi ha cap altre amb aquesta dificultat." }),
     ...(altres.length ? [el("p", { text: `Dificultats disponibles: ${altres.join(", ")}.` })] : []),
+    ...(acabat && E.disp[E.dificultat] ? [boto("Torna a fer aquest", () => { if (!E.busy) carregar(); })] : []),
     ...(POT_GENERAR ? [botoGenera()] : []));
   $("#er-avis").scrollIntoView({ block: "nearest", behavior: suau() });
 }
@@ -453,11 +492,14 @@ function resetDoc() {
   renderBar();
 }
 
-function generaNou() {
-  // The new document takes the place of the one on screen: whoever is halfway through it is asked first.
+function deixaAMitges() {
+  // Another document takes the place of the one on screen: whoever is halfway through it is asked first.
   const aMitges = E.resultat ? E.resultat.seguent : E.anotacions.length || (E.pp?.actual && E.pp.fets.size);
-  if (E.busy || (aMitges && !confirm("Vols deixar aquest document sense acabar?"))) return;
-  carregar(true);
+  return !aMitges || confirm("Vols deixar aquest document sense acabar?");
+}
+
+function generaNou() {
+  if (!E.busy && deixaAMitges()) carregar({ nova: true });
 }
 
 function botoGenera() {
@@ -491,9 +533,12 @@ function oferirGenerar() {
       text: teoria ? "Tria un altre resultat" : "Tria un altre exercici" })));
 }
 
-async function carregar(nova) {
-  // nova=false only opens a ready document; with none ready, the student chooses whether to generate one.
-  if (!nova && !E.disp[E.dificultat]) return oferirGenerar();
+async function carregar({ nova = false, repren = false } = {}) {
+  // `repren`: the document this tab has open for the source, or else a ready one. `nova`: a newly generated one. With
+  // none ready, the student chooses whether to generate one.
+  const feina = erFeina();
+  const oberta = repren && !!llegeixFeina(feina).sessions[E.dificultat];
+  if (!nova && !oberta && !E.disp[E.dificultat]) return oferirGenerar();
   const req = ++E.req;
   const hash = location.hash;
   const anterior = E.sol?.id || null;
@@ -506,30 +551,38 @@ async function carregar(nova) {
   erBusy(true);
   try {
     const font = E.font === "teoria" ? { teoria_id: E.item.id } : { exercici_id: E.ex.id };
-    const data = await api("/api/errades/sessions", {
+    const deixada = oberta ? await obreFeina(feina, E.dificultat, "/api/errades/sessions") : null;
+    if (erStale(req, hash)) return;
+    const data = deixada || await api("/api/errades/sessions", {
       method: "POST",
       body: JSON.stringify({ ...font, dificultat: E.dificultat, format: E.format, nova, excepte: anterior }),
     });
     if (erStale(req, hash)) return;
+    desaFeina(feina, E.dificultat, data.session_id);
     E.sessionId = data.session_id;
     E.sol = data.solucio;
     if (data.generada_ara) E.disp[E.dificultat] = (E.disp[E.dificultat] || 0) + 1;
     if (perParts()) iniciPerParts();
-    E.anotacions = llegeixMarques();
+    if (deixada) recupera(deixada);
+    if (!E.resultat) E.anotacions = llegeixMarques();
     $("#er-scroll").scrollTop = 0;
     renderDoc();
+    if (E.resultat && perParts()) vesAPart(E.resultat.part);
+    else if (E.resultat) acaba(E.resultat.original);
   } catch (err) {
     if (erStale(req, hash)) return;
     const ready = DIFICULTATS.filter((d) => E.disp[d.id]).map((d) => d.label);
     // 403/409: the server refuses to generate (not allowed, or one already being generated): its message, as is.
     const refusal = err.status === 403 || err.status === 409;
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
-    torna.addEventListener("click", () => { if (!E.busy) carregar(nova); });
+    torna.addEventListener("click", () => { if (!E.busy) carregar({ nova, repren }); });
+    // A document that does not open again must not close the exercise in this tab.
+    const deNou = oberta && E.disp[E.dificultat] ? boto("Comença'n un altre", () => { if (!E.busy) carregar(); }) : null;
     paper.replaceChildren(el("div", { class: "empty", role: "alert" },
       el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el document.` }),
       refusal ? null : el("p", { class: "muted", text: err.message }),
       ready.length && nova ? el("p", { text: `Dificultats disponibles: ${ready.join(", ")}.` }) : null,
-      refusal ? null : torna));
+      refusal ? null : torna, deNou));
   } finally {
     atura();
     if (req === E.req) erBusy(false);
@@ -699,6 +752,42 @@ function absorbeix(parts) {
   });
 }
 
+function anotaCorreccio(r) {
+  // The correction of what is on screen (in Pas a pas, of the part under review): the unsent marks are no longer needed.
+  oblidaMarques();
+  E.resultat = r;
+  E.actiu = null;
+  if (!perParts()) return;
+  E.pp.fets.set(r.part, { r, anotacions: E.anotacions });
+  if (r.correcte) E.pp.textos.set(r.part, r.correcte);
+  E.pp.final = r.final;
+}
+
+function avanca() {
+  // From the correction of a part to the next one to review, or to the end.
+  const { seguent, final } = E.resultat;
+  absorbeix(seguent ? seguent.anteriors : final.resolucio);
+  E.pp.actual = seguent;
+  Object.assign(E, { anotacions: [], actiu: null, resultat: null });
+}
+
+function recupera(deixada) {
+  // The work already corrected, gone through again in order; it stops at the last correction the student got.
+  const marques = (anotacions) => anotacions.map((a) => {
+    const text = textFrag(a.fragment);
+    const s16 = cpToU16(text, a.inici), e16 = cpToU16(text, a.fi);
+    E.seq = Math.max(E.seq, Number(a.id.slice(1)) || 0);  // the ids of the next marks are not these
+    return { id: a.id, fragment: a.fragment, s16, e16, cita: text.slice(s16, e16), comentari: a.comentari };
+  });
+  for (const [part, pista] of Object.entries(deixada.pistes)) E.pp.pistes.set(Number(part), pista);
+  for (const p of perParts() ? deixada.parts : [deixada]) {
+    if (!p.resultat) break;
+    if (E.resultat) avanca();
+    E.anotacions = marques(p.anotacions);
+    anotaCorreccio(p.resultat);
+  }
+}
+
 function estatPart(r) {
   // [class, short label, sentence] of a graded part, from its best match with the part's error.
   const best = r.anotacions.filter((a) => a.error !== "cap").sort((x, y) => y.punts - x.punts)[0];
@@ -822,13 +911,8 @@ async function enviarPart() {
       body: JSON.stringify({ anotacions: payloadAnotacions() }),
     });
     if (erStale(req, hash)) return;
-    oblidaMarques();
     E.espera = "";
-    E.resultat = r;
-    E.actiu = null;
-    E.pp.fets.set(part, { r, anotacions: E.anotacions });
-    if (r.correcte) E.pp.textos.set(part, r.correcte);
-    E.pp.final = r.final;
+    anotaCorreccio(r);
     renderDoc();
     // With nothing marked, the error may be outside the window.
     if (r.errors.length) $(`#er-paper .frag[data-frag="${r.errors[0].fragment}"]`)?.scrollIntoView({ block: "nearest", behavior: suau() });
@@ -840,17 +924,9 @@ async function enviarPart() {
 }
 
 function continuar() {
-  const r = E.resultat;
-  if (E.busy || !r) return;
+  if (E.busy || !E.resultat) return;
   const pp = E.pp;
-  if (r.seguent) {
-    absorbeix(r.seguent.anteriors);
-    pp.actual = r.seguent;
-  } else if (r.final) {
-    absorbeix(r.final.resolucio);
-    pp.actual = null;
-  } else return;
-  Object.assign(E, { anotacions: [], actiu: null, resultat: null });
+  avanca();
   if (pp.actual) E.anotacions = llegeixMarques();
   renderDoc();
   if (pp.actual) vesAPart(pp.actual.part, true);
@@ -1089,10 +1165,8 @@ async function enviar() {
       body: JSON.stringify({ anotacions: payloadAnotacions() }),
     });
     if (erStale(req, hash)) return;
-    oblidaMarques();
     E.espera = "";
-    E.resultat = resultat;
-    E.actiu = null;
+    anotaCorreccio(resultat);
     renderDoc();
     acaba(resultat.original);
   } catch (err) {

@@ -49,7 +49,27 @@ def test_hints_are_recorded_and_lower_the_score(api: TestClient) -> None:
     assert again == graded  # graded once: the result reveals every verdict
 
 
+def test_a_session_is_read_back_with_its_hints_and_once_graded_its_answers(
+    api: TestClient, scripted_llm: ScriptedLLMClient
+) -> None:
+    started = _start(api)
+    url = f"/api/afirmacions/sessions/{started['session_id']}"
+    opened = {"session_id": started["session_id"], "questionari": started["questionari"]}
+    assert api.get(url).json() == opened | {"pistes": {}, "respostes": [], "resultat": None}
+
+    first = started["questionari"]["afirmacions"][0]["id"]
+    hint = api.post(f"{url}/pista/{first}").json()["pista"]
+    assert api.get(url).json() == opened | {"pistes": {first: hint}, "respostes": [], "resultat": None}
+
+    answers = [{"id": first, "veredicte": "cert", "justificacio": ""}]
+    result = api.post(f"{url}/correccio", json={"respostes": answers}).json()
+    assert api.get(url).json() == opened | {"pistes": {first: hint}, "respostes": answers, "resultat": result}
+    assert scripted_llm.calls(Stage.QUIZ_GRADING) == 0
+
+
 def test_unknown_sources_and_sessions(api: TestClient) -> None:
+    for unknown in ("nope", "0" * 32):
+        assert api.get(f"/api/afirmacions/sessions/{unknown}").status_code == 404
     assert api.post("/api/afirmacions/sessions", json={"font": "T9.1"}).status_code == 404
     assert api.post("/api/afirmacions/sessions/" + "0" * 32 + "/correccio", json={"respostes": []}).status_code == 404
 

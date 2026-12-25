@@ -79,20 +79,20 @@ async function viewAfirmacions(fontId) {
   const temaN = tema ? tema.tema : item.tema;
   crumbs([["Inici", "#/"], ["Cert o fals", "#/afirmacions"], [tema ? `Tema ${temaN}` : item.etiqueta, null]]);
   Object.assign(CF, { font: fontId, item, tema: temaN, disp: (tema || item).disponibles || {}, mida: data.mida });
-  CF.dificultat = triaDificultat(CF.disp, CF.dificultat);
+  CF.dificultat = triaDificultat(CF.disp, llegeixFeina(cfFeina()).dificultat || CF.dificultat);
   cfShell(tema);
   ensureTeoriaIndex();  // for the citations of the correction
-  await cfCarregar(false);
+  await cfCarregar({ repren: true });
 }
 
 function cfShell(tema) {
   const dificultats = segments({ label: "Dificultat", actual: CF.dificultat, ocupat: () => CF.busy,
     options: opcionsDificultat(CF.disp, (d) => `${CF.mida[d.id]} afirmacions`),
-    onPick: (id) => { CF.dificultat = id; cfCarregar(false); } });
+    onPick: (id) => { CF.dificultat = id; cfCarregar({ repren: true }); } });
   const nova = el("button", { type: "button", class: "btn small", id: "cf-nova", text: "Un altre qüestionari" });
   nova.addEventListener("click", cfUnAltre);
   const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "cf-genera", text: "Genera'n un de nou" }) : null;
-  genera?.addEventListener("click", () => { if (!CF.busy) cfCarregar(true); });
+  genera?.addEventListener("click", () => { if (!CF.busy) cfCarregar({ nova: true }); });
   const titol = tema
     ? el("h1", { class: "title" }, math(el("span", { text: `Tema ${CF.tema}. ${tema.titol}` })))
     : el("h1", { class: "title" }, el("span", { class: "doc-label", text: etiquetaCurta(CF.item.etiqueta) }),
@@ -117,6 +117,10 @@ function cfLoadDraft() {
   try { return JSON.parse(localStorage.getItem(cfDraftKey()) || "{}") || {}; } catch { return {}; }
 }
 
+function cfOblidaDraft() {
+  try { localStorage.removeItem(cfDraftKey()); } catch { /* storage unavailable */ }
+}
+
 function cfBusy(on) {
   // While a quiz loads or a correction runs: no other paid call (difficulty, another quiz, hints) can be fired, and the
   // answers being corrected stay as they were sent. Every handler checks CF.busy.
@@ -135,18 +139,19 @@ function cfUnAltre() {
   // With more than one ready quiz, "another" picks a different one (no API cost); otherwise generating a new one needs
   // an explicit click, and the quiz on screen stays until then.
   if (CF.busy) return;
-  if ((CF.disp[CF.dificultat] || 0) > 1) return cfCarregar(false);
+  if ((CF.disp[CF.dificultat] || 0) > 1) return cfCarregar();
   if (!CF.q) return cfOferirGenerar();
   const altres = DIFICULTATS.filter((d) => CF.disp[d.id] && d.id !== CF.dificultat).map((d) => d.label);
   $("#cf-avis").replaceChildren(
     el("p", { text: "No n'hi ha cap altre amb aquesta dificultat." }),
     ...(altres.length ? [el("p", { text: `Dificultats disponibles: ${altres.join(", ")}.` })] : []),
+    ...(CF.resultat && CF.disp[CF.dificultat] ? [boto("Torna a fer aquest", () => { if (!CF.busy) cfCarregar(); })] : []),
     ...(POT_GENERAR ? [cfBotoGenera()] : []));
 }
 
 function cfBotoGenera() {
   const gen = el("button", { type: "button", class: "btn primary", text: "Genera'n un de nou" });
-  gen.addEventListener("click", () => { if (!CF.busy) cfCarregar(true); });
+  gen.addEventListener("click", () => { if (!CF.busy) cfCarregar({ nova: true }); });
   return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Sol trigar entre un i dos minuts." }));
 }
 
@@ -171,9 +176,13 @@ function cfOferirGenerar() {
     ready.length || POT_GENERAR ? null : el("a", { class: "btn", href: "#/afirmacions", text: "Tria un altre tema o resultat" })));
 }
 
-async function cfCarregar(nova) {
-  // nova=false only opens a ready quiz; with none ready, the student chooses whether to generate one.
-  if (!nova && !CF.disp[CF.dificultat]) return cfOferirGenerar();
+const cfFeina = () => `afirmacions:${CF.font}`;
+
+async function cfCarregar({ nova = false, repren = false } = {}) {
+  // `repren`: the quiz this tab has open for the source, or else a ready one. `nova`: a newly generated one. With none
+  // ready, the student chooses whether to generate one.
+  const oberta = repren && !!llegeixFeina(cfFeina()).sessions[CF.dificultat];
+  if (!nova && !oberta && !CF.disp[CF.dificultat]) return cfOferirGenerar();
   const req = ++CF.req;
   const hash = location.hash;
   const anterior = CF.q?.id || null;
@@ -184,26 +193,37 @@ async function cfCarregar(nova) {
   list.replaceChildren(el("li", {}, espera));
   cfBusy(true);
   try {
-    const data = await api("/api/afirmacions/sessions", {
+    const deixat = oberta ? await obreFeina(cfFeina(), CF.dificultat, "/api/afirmacions/sessions") : null;
+    if (cfStale(req, hash)) return;
+    const data = deixat || await api("/api/afirmacions/sessions", {
       method: "POST",
       body: JSON.stringify({ font: CF.font, dificultat: CF.dificultat, nova, excepte: anterior }),
     });
     if (cfStale(req, hash)) return;
+    desaFeina(cfFeina(), CF.dificultat, data.session_id);
     CF.sessionId = data.session_id;
     CF.q = data.questionari;
     if (data.generat_ara) CF.disp[CF.dificultat] = (CF.disp[CF.dificultat] || 0) + 1;
-    CF.respostes = cfLoadDraft();
+    CF.pistes = deixat?.pistes || {};
+    CF.resultat = deixat?.resultat || null;
+    if (CF.resultat) {
+      cfOblidaDraft();
+      CF.respostes = Object.fromEntries(deixat.respostes.map((r) => [r.id, r]));
+    } else CF.respostes = cfLoadDraft();
     cfRender();
+    if (CF.resultat) cfResultat();
   } catch (err) {
     if (cfStale(req, hash)) return;
     // 403/409: the server refuses to generate (not allowed, or one already being generated): its message, as is.
     const refusal = err.status === 403 || err.status === 409;
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
-    torna.addEventListener("click", () => { if (!CF.busy) cfCarregar(nova); });
+    torna.addEventListener("click", () => { if (!CF.busy) cfCarregar({ nova, repren }); });
+    // A quiz that does not open again must not close the page in this tab.
+    const deNou = oberta && CF.disp[CF.dificultat] ? boto("Comença'n un altre", () => { if (!CF.busy) cfCarregar(); }) : null;
     list.replaceChildren(el("li", { class: "empty", role: "alert" },
       el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el qüestionari.` }),
       refusal ? null : el("p", { class: "muted", text: err.message }),
-      refusal ? null : torna));
+      refusal ? null : torna, deNou));
   } finally {
     atura();
     if (req === CF.req) cfBusy(false);
@@ -394,7 +414,7 @@ async function cfEnviar() {
     if (cfStale(req, hash)) return;
     CF.espera = "";
     CF.resultat = resultat;
-    try { localStorage.removeItem(cfDraftKey()); } catch { /* storage unavailable */ }
+    cfOblidaDraft();
     cfRender();
     cfResultat();
   } catch (err) {

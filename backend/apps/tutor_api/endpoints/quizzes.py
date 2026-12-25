@@ -1,6 +1,7 @@
 """ "Cert o fals": quizzes on a topic or a result of the notes, with hints and a graded justification."""
 
 import random
+from collections.abc import Iterable
 
 from fastapi import APIRouter, Depends
 
@@ -18,21 +19,22 @@ from apps.tutor_api.dependencies import (
     model_rate_limited,
     session_owner,
 )
-from apps.tutor_api.schemas.course import TheoryIndexEntryResponse
 from apps.tutor_api.schemas.quizzes import (
     AnswersRequest,
     HintResponse,
     NewQuizRequest,
-    PublicQuizResponse,
     QuizGradingResponse,
     QuizSessionResponse,
     QuizSourcesResponse,
+    ResumedQuizSessionResponse,
 )
 from core.course.domain.entities.course import Course
+from core.course.domain.entities.theory_item import TheoryItem
 from core.quizzes.application.answers_grader import AnswersGrader, AnswersGraderInput
 from core.quizzes.application.hint_revealer import HintRevealer
 from core.quizzes.application.quiz_generator import QuizGenerator
 from core.quizzes.application.quiz_provider import QuizProvider
+from core.quizzes.application.quiz_session_reader import QuizSessionReader
 from core.quizzes.application.quiz_session_starter import QuizSessionStarter, QuizSessionStarterInput
 from core.quizzes.application.source_lister import SourceLister
 from core.quizzes.domain.exceptions import QuizSessionNotFoundException
@@ -88,6 +90,12 @@ def _get_starter(
     return QuizSessionStarter(course, provider, SQLModelQuizSessionRepository(sessions), SystemClock())
 
 
+def _get_reader(
+    course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
+) -> QuizSessionReader:
+    return QuizSessionReader(course, SQLModelQuizSessionRepository(sessions), SQLModelQuizRepository(sessions))
+
+
 def _get_hints(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> HintRevealer:
     return HintRevealer(SQLModelQuizSessionRepository(sessions), SQLModelQuizRepository(sessions), SystemClock())
 
@@ -135,13 +143,19 @@ async def start_quiz(
         if await starter.needs_generation(request):
             ensure_api_key(config)
         started = await starter.start(request)
-    focus = started.source.focus
-    return QuizSessionResponse(
-        session_id=started.session.id,
-        questionari=PublicQuizResponse.from_entity(started.quiz),
-        generat_ara=started.generated_now,
-        focus=TheoryIndexEntryResponse.from_entity(focus) if focus else None,
-    )
+    return QuizSessionResponse.from_entity(started)
+
+
+@router.get("/api/afirmacions/sessions/{session_id}")
+async def resume_quiz(
+    session_id: str,
+    course: Course = Depends(get_course),
+    reader: QuizSessionReader = Depends(_get_reader),
+    requester: SessionOwner | None = Depends(session_owner),
+) -> ResumedQuizSessionResponse:
+    """The session as the student left it, for a reload of the page. Calls no model."""
+    opened = await reader.read(_session_id(session_id), requester)
+    return ResumedQuizSessionResponse.from_entity(opened, _cited(course, opened.quiz.cited_theory()))
 
 
 @router.post("/api/afirmacions/sessions/{session_id}/pista/{statement_id}")
@@ -171,7 +185,11 @@ async def grade_answers(
     with domain_errors("La correcció"):
         grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
         quiz_items = await grader.cited_theory(sid, requester)
-    return QuizGradingResponse.from_entity(grading, [course.theory[i] for i in quiz_items if i in course.theory])
+    return QuizGradingResponse.from_entity(grading, _cited(course, quiz_items))
+
+
+def _cited(course: Course, items: Iterable[str]) -> list[TheoryItem]:
+    return [course.theory[i] for i in items if i in course.theory]
 
 
 def _session_id(raw: str) -> SessionId:

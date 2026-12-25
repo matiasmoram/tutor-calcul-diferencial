@@ -171,6 +171,34 @@ def test_a_hint_is_recorded_once_and_costs_its_part(api: TestClient, scripted_ll
     assert last["final"]["parts"] == [{"part": 2, "nota": 85, "pista": True}, {"part": 3, "nota": 0, "pista": False}]
 
 
+def test_a_session_is_read_back_part_by_part_as_it_was_corrected(
+    api: TestClient, scripted_llm: ScriptedLLMClient
+) -> None:
+    _store(api, DOC)
+    scripted_llm.then(Stage.MISTAKES_GRADING, _found("e1"))
+    started = api.post("/api/errades/sessions", json=START).json()
+    url = f"/api/errades/sessions/{started['session_id']}"
+    opened = {"session_id": started["session_id"], "solucio": started["solucio"], "anotacions": [], "resultat": None}
+    assert api.get(url).json() == opened | {"parts": [], "pistes": {}}
+
+    api.post(f"{url}/parts/2/pista")
+    first = {
+        "anotacions": [_on(0)],
+        "resultat": api.post(f"{url}/parts/2/correccio", json={"anotacions": [_on(0)]}).json(),
+    }
+    halfway = api.get(url).json()
+    assert halfway == opened | {"parts": [first], "pistes": {"2": "pista 2"}}
+    # Still nothing that would give away the part under review.
+    shown = "\n".join(_strings(halfway))
+    assert "pista 3" not in shown
+    assert not [f for f in PARTS[2][1] if f not in (DOC.parts[2].flawed_fragments or []) and f in shown]
+
+    # The first part comes back as it was when it was graded: with the part after it, not with the final result.
+    last = {"anotacions": [], "resultat": api.post(f"{url}/parts/3/correccio", json={"anotacions": []}).json()}
+    assert api.get(url).json() == opened | {"parts": [first, last], "pistes": {"2": "pista 2"}}
+    assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
+
+
 def test_each_layout_answers_only_on_its_own_endpoints(api: TestClient) -> None:
     _store(api, DOC)
     parts_sid = _start(api)

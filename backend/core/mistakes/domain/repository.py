@@ -45,6 +45,10 @@ class MistakeSessionRepository(ABC):
         """With its grading, its part gradings and hinted parts, if any. Raises MistakeSessionNotFoundException."""
 
     @abstractmethod
+    async def work_of(self, session_id: SessionId) -> MistakeWork:
+        """The session with what the student handed in. Raises MistakeSessionNotFoundException."""
+
+    @abstractmethod
     async def claim_grading(self, session_id: SessionId, now: float, stale_before: float) -> bool:
         """Marks the session as being graded, claimed at `now`, unless it is graded already or another claim newer
         than `stale_before` holds it. True when this caller got the claim."""

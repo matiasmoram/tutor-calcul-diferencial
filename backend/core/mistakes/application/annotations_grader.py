@@ -32,6 +32,11 @@ class AnnotationsGrading(BaseModel):
     # Theory documents: the original item of the notes, revealed with the grading.
     original: TheoryItem | None
 
+    @classmethod
+    def of(cls, course: Course, session: MistakeSession, grading: MistakeGrading) -> "AnnotationsGrading":
+        source = source_of(course, session.source_kind, session.source_id)
+        return cls(grading=grading, original=source.item if isinstance(source, TheorySource) else None)
+
 
 class AnnotationsGrader:
     """Grades a "sencer" session's annotations once; later submissions get the stored result. Per-parts sessions
@@ -61,7 +66,7 @@ class AnnotationsGrader:
         if session.layout != "sencer":
             raise MistakeLayoutMismatchException(session_id, session.layout)
         if session.grading is not None:
-            return self._outcome(session, session.grading)
+            return AnnotationsGrading.of(self._course, session, session.grading)
         claimed_at = self._clock.now()
         if not await self._sessions.claim_grading(session_id, claimed_at, claimed_at - GRADING_CLAIM_TIMEOUT_S):
             return await self._stored_outcome(session_id)
@@ -79,14 +84,14 @@ class AnnotationsGrader:
             raise
         finally:
             await self._sessions.release_grading(session_id, claimed_at)
-        return self._outcome(session, grading)
+        return AnnotationsGrading.of(self._course, session, grading)
 
     async def _stored_outcome(self, session_id: SessionId) -> AnnotationsGrading:
         """The grading another submission stored; GradingInProgressException while it is still running."""
         session = await self._sessions.get(session_id)
         if session.grading is None:
             raise GradingInProgressException()
-        return self._outcome(session, session.grading)
+        return AnnotationsGrading.of(self._course, session, session.grading)
 
     async def _grade(self, session: MistakeSession, annotations: list[Annotation]) -> MistakeGrading:
         exercise = await self._exercises.get(session.exercise_id)
@@ -99,7 +104,3 @@ class AnnotationsGrader:
         with call_scope(session.id):
             report, call = await self._grader.grade(source, exercise, located)
         return grade(exercise, located, report, call)
-
-    def _outcome(self, session: MistakeSession, grading: MistakeGrading) -> AnnotationsGrading:
-        source = source_of(self._course, session.source_kind, session.source_id)
-        return AnnotationsGrading(grading=grading, original=source.item if isinstance(source, TheorySource) else None)

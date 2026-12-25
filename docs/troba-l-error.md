@@ -231,6 +231,7 @@ The two list endpoints take `?format=sencer|per_parts` (default `sencer`) and co
 | `GET /api/errades/teoria` | — | Results of the notes by topic, with ready documents per difficulty |
 | `GET /api/errades/disponibles` | — | `{source id: {difficulty: n}}` of ready documents |
 | `POST /api/errades/sessions` | `{exercici_id` or `teoria_id, dificultat, nova, excepte, format}` | `session_id`, `font`, `solucio` (the document), the exercise (`exercici`, `llista`) or the item's label (`teoria`), `generada_ara` |
+| `GET /api/errades/sessions/{id}` | — | The session as the student left it: the document as first shown, the hints used (`pistes`) and what is graded, with its highlights (`anotacions` and `resultat`, or each of `parts`). The page asks for it on a reload |
 | `POST /api/errades/sessions/{id}/correccio` | `{anotacions: [{id, fragment, inici, fi, comentari}]}`, at most 40 | Document sencer only: score, found, total, false positives, per-highlight results, the declared errors; for theory, the original item |
 | `POST /api/errades/sessions/{id}/parts/{part}/pista` | — | Pas a pas only: `{pista}` |
 | `POST /api/errades/sessions/{id}/parts/{part}/correccio` | same as above | Pas a pas only: the part's grading, its correct text, the next part or the final result |

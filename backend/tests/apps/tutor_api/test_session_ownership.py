@@ -25,9 +25,11 @@ ACTIONS: list[tuple[str, str, JsonObject | None]] = [  # no body: it is read
     ("tutor", "/api/sessions/{id}", None),
     ("tutor", "/api/sessions/{id}/missatges", {"text": "hola"}),
     ("tutor", "/api/sessions/{id}/transcripcio", {"imatge": PHOTO}),
+    ("errades", "/api/errades/sessions/{id}", None),
     ("errades", "/api/errades/sessions/{id}/correccio", {"anotacions": []}),
     ("errades per parts", "/api/errades/sessions/{id}/parts/1/pista", {}),
     ("errades per parts", "/api/errades/sessions/{id}/parts/1/correccio", {"anotacions": []}),
+    ("afirmacions", "/api/afirmacions/sessions/{id}", None),
     ("afirmacions", "/api/afirmacions/sessions/{id}/pista/a1", {}),
     ("afirmacions", "/api/afirmacions/sessions/{id}/correccio", {"respostes": []}),
 ]

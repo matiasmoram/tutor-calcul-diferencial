@@ -21,8 +21,9 @@ Names and emails are never read from a launch, so they are not in the database, 
 own text is kept as written, and can say anything.
 
 In the student's browser, until the tab closes (`sessionStorage`): the access token, the unsent message of each tutor
-exercise, the unsent explanations of each Troba l'error document and the last exercise opened (for «Continua»); a new
-entry from the platform clears all but the token. Drafts of answers in Cert o fals and Contraexemples are in
+exercise, the unsent explanations of each Troba l'error document, the last exercise opened (for «Continua»), which
+exercises are finished and the ids of the open sessions of the tutor, Troba l'error and Cert o fals (for a reload); a
+new entry from the platform clears all but the token. Drafts of answers in Cert o fals and Contraexemples are in
 `localStorage`, which stays on a shared computer until they are handed in.
 
 In the server log: the address and path of each request (the web server's own line; the professor key travels in the

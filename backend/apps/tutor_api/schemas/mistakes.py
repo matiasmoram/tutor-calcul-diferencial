@@ -12,13 +12,17 @@ from apps.tutor_api.schemas.course import (
     pdf_url,
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
+from core.course.domain.entities.course import Course
 from core.mistakes.application.annotations_grader import AnnotationsGrading
 from core.mistakes.application.availability_lister import TopicTheoryResults
+from core.mistakes.application.mistake_session_resumer import ResumedMistakeSession, ReviewedPart
+from core.mistakes.application.mistake_session_starter import StartedMistakeSession
 from core.mistakes.application.part_annotations_grader import PartGradingOutcome
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise
 from core.mistakes.domain.entities.mistake_grading import AnnotationResult, MistakeGrading, PartScore
 from core.mistakes.domain.entities.parted_mistake_exercise import (
+    MistakeDocument,
     PartedMistakeExercise,
     PartOutline,
     PartText,
@@ -26,6 +30,7 @@ from core.mistakes.domain.entities.parted_mistake_exercise import (
 )
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
+from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.shared.domain.contract import omit_none
 from core.shared.domain.model_usage import ModelUsage
 
@@ -160,6 +165,12 @@ class MistakeGradingResponse(MistakeGrading):
         return cls(**fields, original=original)
 
 
+def _public(document: MistakeDocument) -> MistakeDocumentResponse | PartedMistakeDocumentResponse:
+    if isinstance(document, PartedMistakeExercise):
+        return PartedMistakeDocumentResponse.from_entity(document)
+    return MistakeDocumentResponse.from_entity(document)
+
+
 class MistakeSessionResponse(BaseModel):
     session_id: str
     font: str
@@ -168,6 +179,23 @@ class MistakeSessionResponse(BaseModel):
     exercici: ExerciseResponse | None = None
     llista: SheetSummaryResponse | None = None
     teoria: TheoryIndexEntryResponse | None = None
+
+    @classmethod
+    def from_entity(cls, started: StartedMistakeSession, course: Course) -> "MistakeSessionResponse":
+        out = cls(
+            session_id=started.session.id,
+            font=started.source.kind,
+            solucio=_public(started.document),
+            generada_ara=started.generated_now,
+        )
+        if isinstance(started.source, ProblemSource):
+            ex = started.source.exercise
+            out.exercici = ExerciseResponse.from_entity(ex)
+            out.llista = SheetSummaryResponse.from_entity(course.sheet(ex.sheet_id))
+        else:
+            # Only the label: the statement of the notes is the answer key until the correction.
+            out.teoria = TheoryIndexEntryResponse.from_entity(started.source.item)
+        return out
 
 
 class PartHintResponse(BaseModel):
@@ -241,6 +269,40 @@ class PartGradingResponse(BaseModel):
             correcte=outcome.correct,
             seguent=PartToReviewResponse.from_entity(outcome.next) if outcome.next else None,
             final=final,
+        )
+
+
+class ReviewedPartResponse(BaseModel):
+    anotacions: list[Annotation]
+    resultat: PartGradingResponse
+
+    @classmethod
+    def from_entity(cls, p: ReviewedPart) -> "ReviewedPartResponse":
+        return cls(anotacions=p.annotations, resultat=PartGradingResponse.from_entity(p.outcome))
+
+
+class ResumedMistakeSessionResponse(BaseModel):
+    """A session the student opened before: the document as it was first shown, then what they handed in with each
+    correction, in order, so that the page can go through them again. Before a grading there are no annotations here:
+    the page keeps the unsent ones."""
+
+    session_id: str
+    solucio: MistakeDocumentResponse | PartedMistakeDocumentResponse
+    anotacions: list[Annotation]  # Document sencer
+    resultat: MistakeGradingResponse | None  # Document sencer
+    parts: list[ReviewedPartResponse]  # Pas a pas
+    pistes: dict[int, str]  # Pas a pas
+
+    @classmethod
+    def from_entity(cls, resumed: ResumedMistakeSession) -> "ResumedMistakeSessionResponse":
+        whole = resumed.reviewed
+        return cls(
+            session_id=resumed.session.id,
+            solucio=_public(resumed.document),
+            anotacions=whole.annotations if whole else [],
+            resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
+            parts=[ReviewedPartResponse.from_entity(p) for p in resumed.reviewed_parts],
+            pistes=resumed.hints,
         )
 
 

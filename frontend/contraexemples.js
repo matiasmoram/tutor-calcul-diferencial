@@ -195,7 +195,7 @@ function ceRender() {
 function ceDock(root) {
   if (typeof createDock !== "function" || typeof mountVisual !== "function") return;
   CE.dock = createDock({ host: root, storageKey: "amplada-dock", tabs: [{ id: "grafic", label: "Gràfic", mount: (panel) => {
-    CE.plot = mountVisual(panel, { ...cePlotOptions(), compact: true, readOnly: true, reveal: "never", actions: [{ id: "cami", label: "Fes servir aquest camí", run: ceUsaCami }] });
+    CE.plot = mountVisual(panel, { ...cePlotOptions(), compact: true, readOnly: true, reveal: "never", actions: ceAmbCami() ? [{ id: "cami", label: "Fes servir aquest camí", run: ceUsaCami }] : [] });
     return () => { CE.plot?.destroy(); CE.plot = null; };
   } }] });
   // Open beside the sheet on a wide screen; on a phone the student opens it.
@@ -231,10 +231,16 @@ function cePlot(now = false) {
   ceTimer = setTimeout(() => { if (CE.plot) CE.plot.set(cePlotOptions()); }, now ? 0 : 150);
 }
 
+const CE_CAMINS = ["camins", "camins_opcionals", "parcial_cami"];
+function ceAmbCami() {
+  // The property a path of the plot can go to: the one being worked on, or else the first that takes one.
+  const amb = CE.repte.propietats.filter((q) => CE_CAMINS.includes(q.certificat));
+  return amb.find((q) => q.id === CE.activa) || amb[0];
+}
+
 function ceUsaCami() {
   // The path drawn on the plot goes to the first empty path of the property (or replaces the last one).
-  const p = CE.repte.propietats.find((q) => q.id === CE.activa && ["camins", "camins_opcionals", "parcial_cami"].includes(q.certificat))
-    || CE.repte.propietats.find((q) => ["camins", "camins_opcionals", "parcial_cami"].includes(q.certificat));
+  const p = ceAmbCami();
   if (!p || !CE.plot) return;
   const c = ceCert(p.id), path = CE.plot.path(), i = c.camins.findIndex((q) => !q.x.trim() && !q.y.trim());
   const k = i >= 0 ? i : c.camins.length - 1;

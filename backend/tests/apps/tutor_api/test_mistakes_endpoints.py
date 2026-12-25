@@ -27,7 +27,24 @@ def test_grading_without_annotations_needs_no_model_and_is_stored(
     assert again == first
 
 
+def test_a_session_is_read_back_with_its_marks_only_once_graded(
+    api: TestClient, scripted_llm: ScriptedLLMClient
+) -> None:
+    started = api.post("/api/errades/sessions", json={"teoria_id": "T2.12"}).json()
+    url = f"/api/errades/sessions/{started['session_id']}"
+    opened = {"session_id": started["session_id"], "solucio": started["solucio"], "parts": [], "pistes": {}}
+    assert api.get(url).json() == opened | {"anotacions": [], "resultat": None}
+
+    scripted_llm.then(Stage.MISTAKES_GRADING, {"avaluacions": [], "resum": "Repassa-ho."})
+    marks = [{"id": "a1", "fragment": 1, "inici": 0, "fi": 3, "comentari": "no ho veig clar"}]
+    graded = api.post(f"{url}/correccio", json={"anotacions": marks}).json()
+    assert api.get(url).json() == opened | {"anotacions": marks, "resultat": graded}
+    assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1  # reading it back calls no model
+
+
 def test_unknown_sessions_and_sources(api: TestClient) -> None:
+    for unknown in ("nope", "0" * 32):
+        assert api.get(f"/api/errades/sessions/{unknown}").status_code == 404
     assert api.post("/api/errades/sessions/nope/correccio", json={"anotacions": []}).status_code == 404
     assert api.post("/api/errades/sessions/" + "0" * 32 + "/correccio", json={"anotacions": []}).status_code == 404
     assert api.post("/api/errades/sessions", json={}).status_code == 422

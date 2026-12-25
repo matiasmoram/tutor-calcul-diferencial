@@ -49,9 +49,10 @@ What the university's server needs: Docker, a public https address, and a local 
 
 1. Build the image, or copy it there: `docker build -t tutor-calcul .`
 2. Write the settings in a file only its owner reads (`chmod 600 tutor.env`): `DATABASE_URL=sqlite:////data/tutor.db`,
-   `TUTOR_CLAU_PROFESSOR`, the model provider's key, and for Atenea `PUBLIC_BASE_URL`, `LTI_CONSUMER_KEY`, `LTI_SECRET`
-   and `TUTOR_ACCES=lti` ([access.md](access.md)).
-3. Start it: `docker run -d --name tutor --restart unless-stopped --env-file tutor.env -p 127.0.0.1:8000:8000 -v
+   `TUTOR_CLAU_PROFESSOR`, `LLM_PROVIDER` with that provider's settings ([below](#configuration-reference)), and for
+   Atenea `PUBLIC_BASE_URL`, `LTI_CONSUMER_KEY`, `LTI_SECRET` and `TUTOR_ACCES=lti` ([access.md](access.md)).
+3. To bring the record from Supabase, do it [now](#moving-the-record-from-supabase), before the first start.
+4. Start it: `docker run -d --name tutor --restart unless-stopped --env-file tutor.env -p 127.0.0.1:8000:8000 -v
    tutor-data:/data tutor-calcul`. Then put https in front ([below](#behind-a-reverse-proxy)).
 
 - **The disk.** `/data` must be a volume: without one the database dies with the container. It must be a local disk, not
@@ -60,19 +61,31 @@ What the university's server needs: Docker, a public https address, and a local 
   the old one first: some seconds without service.
 - **Migrations** run on start, all or none, after a copy of the database (`tutor.db.v<version>.bak` beside it). To go back
   to an earlier version of the code, put that copy back as below.
-- **Copies.** `docker exec tutor python scripts/db.py backup /data/copies` copies the database with the server running,
-  checks the copy, and keeps the latest 14 (`--keep N`). Run it every day from the server's cron, and take the folder to
-  another machine: a copy on the same disk does not survive the disk. Never copy `tutor.db` by hand while the server runs:
-  the latest changes are in `tutor.db-wal`.
-- **Putting a copy back.** Stop the container, delete `tutor.db-wal` and `tutor.db-shm`, replace `tutor.db` with the copy,
-  and start it.
+- **Copies.** `scripts/db.py backup` copies the database with the server running, checks the copy, and keeps the latest 14
+  (`--keep N`). Take the copies to another machine too: on the same disk they do not survive the disk. In the server's
+  crontab, for instance:
+
+  ```
+  0 4 * * * docker exec tutor python scripts/db.py backup /data/copies && docker cp tutor:/data/copies/. /srv/tutor-copies
+  ```
+
+  Never copy `tutor.db` by hand while the server runs: the latest changes are in `tutor.db-wal`.
+- **Putting a copy back.** In a container, so that the file belongs to the server's user:
+
+  ```
+  docker stop tutor
+  docker run --rm -v tutor-data:/data tutor-calcul sh -c \
+    'rm -f /data/tutor.db-wal /data/tutor.db-shm && cp /data/copies/<copy>.db /data/tutor.db'
+  docker start tutor
+  ```
 
 ### Moving the record from Supabase
 
 1. Stop the service on Render, so nothing is written meanwhile.
-2. In an empty volume, with `SOURCE_DATABASE_URL` (Supabase's URI) and `DATABASE_URL` in `tutor.env`: `docker run --rm
-   --env-file tutor.env -v tutor-data:/data tutor-calcul python scripts/db.py copy-from`. It copies every row or none,
-   refuses a database that already has some, and prints the rows of each table. It only reads from Supabase.
+2. With a volume no server has used yet (a start already loads the prepared exercises into it), `SOURCE_DATABASE_URL`
+   (Supabase's URI) and `DATABASE_URL` in `tutor.env`: `docker run --rm --env-file tutor.env -v tutor-data:/data
+   tutor-calcul python scripts/db.py copy-from`. It copies every row or none, refuses a database that already has some,
+   and prints the rows of each table. It only reads from Supabase.
 3. Remove `SOURCE_DATABASE_URL` from the file and start the container. Keep Supabase until the new service has been
    checked.
 

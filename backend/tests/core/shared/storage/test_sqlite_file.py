@@ -121,6 +121,22 @@ def test_a_database_from_before_versions_is_adopted_if_it_is_complete(tmp_path: 
     assert _run(old, "SELECT name FROM sqlite_master") == [("launch_nonces",)]
 
 
+def test_an_adopted_database_is_copied_before_its_first_migration(tmp_path: Path) -> None:
+    path = tmp_path / "t.db"
+    _run(path, FIRST)
+    _run(path, "INSERT INTO a VALUES (1, 'x')")
+    migrate(path, _folder(tmp_path, FIRST, "DELETE FROM a;\n"))
+    assert _run(tmp_path / "t.db.v0.bak", "SELECT * FROM a") == [(1, "x")]
+
+
+def test_a_database_with_broken_references_is_not_adopted(tmp_path: Path) -> None:
+    path = tmp_path / "t.db"
+    with closing(sqlite3.connect(path)) as db:
+        db.executescript(FIRST + B_POINTS_TO_A + "INSERT INTO b VALUES (1, 7);")
+    with pytest.raises(RuntimeError, match=r"1 rows pointing .* in b"):
+        migrate(path, _folder(tmp_path, FIRST + B_POINTS_TO_A))
+
+
 @pytest.mark.parametrize("names", [["0002_b.sql"], ["0001_a.sql", "0003_c.sql"], ["0001_a.sql", "0001_b.sql"]])
 def test_migrations_with_gaps_or_repeats_are_refused(tmp_path: Path, names: list[str]) -> None:
     for name in names:
@@ -137,6 +153,7 @@ def test_an_unfinished_statement_is_refused(tmp_path: Path) -> None:
 def test_a_copy_taken_with_the_database_open_is_complete_and_old_ones_go(tmp_path: Path) -> None:
     path, copies = tmp_path / "tutor.db", tmp_path / "copies"
     migrate(path, _folder(tmp_path, FIRST))
+    assert _run(path, "PRAGMA journal_mode") == [("wal",)]
     copies.mkdir()
     for stamp in ("20260101-000000", "20260102-000000"):
         (copies / f"tutor-{stamp}.db").touch()
@@ -147,6 +164,16 @@ def test_a_copy_taken_with_the_database_open_is_complete_and_old_ones_go(tmp_pat
         copy = backup(path, copies, keep=2)
     assert _run(copy, "SELECT * FROM a") == [(1, "x")]
     assert sorted(p.name for p in copies.iterdir()) == ["notes.txt", "tutor-20260102-000000.db", copy.name]
+
+
+def test_the_copy_just_made_stays_even_if_the_clock_was_ahead(tmp_path: Path) -> None:
+    path, copies = tmp_path / "tutor.db", tmp_path / "copies"
+    migrate(path, _folder(tmp_path, FIRST))
+    copies.mkdir()
+    for year in ("2998", "2999"):
+        (copies / f"tutor-{year}0101-000000.db").touch()
+    copy = backup(path, copies, keep=2)
+    assert {p.name for p in copies.iterdir()} == {copy.name, "tutor-29990101-000000.db"}
 
 
 def test_there_is_nothing_to_copy_without_a_database(tmp_path: Path) -> None:

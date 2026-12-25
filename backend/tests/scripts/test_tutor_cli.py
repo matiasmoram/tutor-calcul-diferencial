@@ -78,11 +78,12 @@ def test_a_period_is_sent_with_the_local_time_zone(api: TestClient, tmp_path: Pa
 
 def test_a_failure_leaves_the_previous_download_as_it_was(api: TestClient, tmp_path: Path) -> None:
     _start(api, entered(api))
-    tutor_cli.download(_client(api, _key(api)), tmp_path, ["tutor"], None, None)
-    before = (tmp_path / "tutor.jsonl").read_bytes()
+    folder = tmp_path / "dades"
+    tutor_cli.download(_client(api, _key(api)), folder, ["tutor"], None, None)
+    before = (folder / "tutor.jsonl").read_bytes()
     with pytest.raises(tutor_cli.TutorError, match="clau"):
-        tutor_cli.download(_client(api, "exp." + "A" * 43), tmp_path, ["tutor"], None, None)
-    assert (tmp_path / "tutor.jsonl").read_bytes() == before and len(list(tmp_path.glob("*"))) == 2  # and api.db
+        tutor_cli.download(_client(api, "exp." + "A" * 43), folder, ["tutor"], None, None)
+    assert [f.name for f in folder.iterdir()] == ["tutor.jsonl"] and (folder / "tutor.jsonl").read_bytes() == before
 
 
 @pytest.mark.parametrize("url", ["http://tutor.example.edu", "ftp://tutor.example.edu", "tutor.example.edu", ""])

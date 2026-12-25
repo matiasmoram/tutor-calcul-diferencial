@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
+from sqlalchemy.exc import OperationalError
 
 from core.shared.storage.sqlite_file import migrate
 from tests.scripts.loader import load_script
@@ -82,6 +83,25 @@ def test_copy_from_moves_every_row_to_an_empty_database_and_only_there(
     with pytest.raises(SystemExit, match="already has rows"):
         asyncio.run(db.copy_from())
     assert _dump(target) == before
+
+
+def test_copy_from_leaves_nothing_behind_when_it_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    source, target = tmp_path / "source.db", tmp_path / "target.db"
+    _filled(source)
+    with closing(sqlite3.connect(source)) as raw:
+        raw.execute("DROP TABLE mistake_sessions")  # copied after mistake_exercises
+    monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
+    _sqlite(monkeypatch, target)
+    with pytest.raises(OperationalError, match="mistake_sessions"):
+        asyncio.run(db.copy_from())
+    assert _dump(target) == []
+
+
+def test_copy_from_does_not_write_to_postgres(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SOURCE_DATABASE_URL", "sqlite:///source.db")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@localhost/x")
+    with pytest.raises(SystemExit, match="SQLite only"):
+        asyncio.run(db.copy_from())
 
 
 def test_copy_from_needs_to_know_the_source(monkeypatch: pytest.MonkeyPatch) -> None:

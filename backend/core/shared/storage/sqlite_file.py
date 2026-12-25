@@ -10,7 +10,7 @@ from contextlib import closing
 from pathlib import Path
 
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
-# How long a connection waits for another one's write. Writes are short: only a copy or a migration can hold one back.
+# How long a connection waits for another one's write.
 BUSY_TIMEOUT_S = 30.0
 
 type Columns = set[tuple[str, str]]
@@ -26,8 +26,8 @@ def migrate(path: Path, folder: Path = MIGRATIONS_DIR) -> list[str]:
     with closing(_connect(path)) as db:
         # Readers go on while one connection writes, and a copy can be taken with the server running. Kept in the file.
         db.execute("PRAGMA journal_mode = WAL")
-        if _pending(db, files) and _version(db):
-            backup_to(path, path.with_name(f"{path.name}.v{_version(db)}.bak"))
+        if _pending(db, files) and _columns(db):
+            copy_to(path, path.with_name(f"{path.name}.v{_version(db)}.bak"))
         # A migration that rebuilds a table must drop the old one without its references cascading. No effect inside a
         # transaction, so it goes before.
         db.execute("PRAGMA foreign_keys = OFF")
@@ -47,14 +47,14 @@ def backup(path: Path, folder: Path, keep: int) -> Path:
         raise ValueError("keep at least one copy")
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / f"{path.stem}-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}.db"
-    backup_to(path, target)
-    copies = sorted(folder.glob(f"{path.stem}-{'[0-9]' * 8}-{'[0-9]' * 6}.db"))
-    for old in copies[:-keep]:
+    copy_to(path, target)
+    others = sorted(set(folder.glob(f"{path.stem}-{'[0-9]' * 8}-{'[0-9]' * 6}.db")) - {target}, reverse=True)
+    for old in others[keep - 1 :]:
         old.unlink()
     return target
 
 
-def backup_to(path: Path, target: Path) -> None:
+def copy_to(path: Path, target: Path) -> None:
     """A complete, checked copy in a single file. Copying the database file by hand would miss what is still in its
     `-wal` file. `target` appears only once the copy is good."""
     if not path.is_file():
@@ -103,7 +103,9 @@ def _apply(db: sqlite3.Connection, files: dict[int, Path]) -> list[str]:
             db.execute(statement)
         db.execute(f"PRAGMA user_version = {number}")
     if pending and (broken := db.execute("PRAGMA foreign_key_check").fetchall()):
-        raise RuntimeError(f"the migrations leave {len(broken)} rows pointing to rows that do not exist")
+        raise RuntimeError(
+            f"the migrations leave {len(broken)} rows pointing to rows that do not exist, in {_tables(broken)}"
+        )
     return [files[number].name for number in pending]
 
 
@@ -114,10 +116,19 @@ def _adopt(db: sqlite3.Connection, first: Path) -> None:
         expected = _columns(empty)
     if missing := sorted(f"{table}.{column}" for table, column in expected - _columns(db)):
         raise RuntimeError(
-            f"The database is older than its first migration: it lacks {', '.join(missing)}. Delete the local SQLite "
-            "file to start over (docs/deploy.md)"
+            f"The database is older than its first migration: it lacks {', '.join(missing)}. Put a newer copy "
+            "back or, if nothing in it matters, delete the file to start over (docs/deploy.md)"
+        )
+    if broken := db.execute("PRAGMA foreign_key_check").fetchall():
+        raise RuntimeError(
+            f"The database has {len(broken)} rows pointing to rows that do not exist, in {_tables(broken)}"
         )
     db.execute("PRAGMA user_version = 1")
+
+
+def _tables(broken: list[tuple[str, int, str, int]]) -> str:
+    """The tables of what `PRAGMA foreign_key_check` found."""
+    return ", ".join(sorted({row[0] for row in broken}))
 
 
 def _columns(db: sqlite3.Connection) -> Columns:

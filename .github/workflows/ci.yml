@@ -93,7 +93,8 @@ jobs:
       # The image must start as in production: course YAML, counterexample theory citations and seeding into the database
       # run before /health answers. PORT as Render injects it, 512 MB as on its free plan, a plain postgresql:// URL as
       # Supabase gives it. The key is a placeholder: the OpenAI client needs one to be built; nothing calls the model.
-      - name: Container starts on Postgres, moves its data to SQLite, starts on it and copies it
+      - name: Container starts on Postgres, moves its data to SQLite, starts on it and on a copy
+        shell: bash # with pipefail: `stats | tee` must fail when stats does
         env:
           POSTGRES_URL: postgresql://tutor:tutor@host.docker.internal:5432/tutor
           SQLITE_URL: sqlite:////data/tutor.db
@@ -111,16 +112,23 @@ jobs:
             docker logs app
             return 1
           }
-          stats() { docker exec app python scripts/db.py stats; }
+          tool() { # scripts/db.py on the database $1, in a container of its own
+            docker run --rm -m 512m --add-host=host.docker.internal:host-gateway -v data:/data \
+              -e SOURCE_DATABASE_URL="$POSTGRES_URL" -e DATABASE_URL="$1" tutor-calcul python scripts/db.py "${@:2}"
+          }
           start "$POSTGRES_URL"
-          stats | tee postgres.txt
+          # A student's session: the start itself would load everything else into an empty database.
+          curl -fsS -X POST http://127.0.0.1:8000/api/sessions -H 'Content-Type: application/json' -d '{"exercici_id": "t2-4c"}'
           docker rm -f app
-          docker run --rm --add-host=host.docker.internal:host-gateway -v data:/data \
-            -e SOURCE_DATABASE_URL="$POSTGRES_URL" -e DATABASE_URL="$SQLITE_URL" tutor-calcul \
-            python scripts/db.py copy-from
+          tool "$POSTGRES_URL" stats | tee postgres.txt
+          grep -E '^tutor_sessions +1$' postgres.txt
+          tool "$SQLITE_URL" copy-from
+          tool "$SQLITE_URL" stats | diff postgres.txt -
           start "$SQLITE_URL"
-          stats | tee sqlite.txt
-          diff postgres.txt sqlite.txt
           docker exec app python scripts/db.py backup /data/copies --keep 2
-          start "$SQLITE_URL" # a new container on the same volume finds its data
-          stats | diff sqlite.txt -
+          docker stop app
+          docker run --rm -v data:/data tutor-calcul sh -c \
+            'rm -f /data/tutor.db-wal /data/tutor.db-shm && cp /data/copies/*.db /data/tutor.db'
+          start "$SQLITE_URL" # a new container, on the copy put back
+          docker rm -f app
+          tool "$SQLITE_URL" stats | diff postgres.txt -

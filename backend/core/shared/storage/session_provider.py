@@ -1,6 +1,6 @@
 import asyncio
 import functools
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from pathlib import Path
 from types import CoroutineType
@@ -43,8 +43,25 @@ class SQLModelSessionProvider:
     @asynccontextmanager
     async def begin(self) -> AsyncIterator[AsyncSession]:
         """One transaction: committed on success, rolled back on any exception."""
-        async with AsyncSession(self.engine, expire_on_commit=False) as session, session.begin():
-            yield session
+        async with AsyncSession(self.engine, expire_on_commit=False) as session:
+            try:
+                yield session
+            except BaseException:
+                await _to_the_end(session.rollback())
+                raise
+            await _to_the_end(session.commit())
+
+
+async def _to_the_end(work: Coroutine[Any, Any, None]) -> None:
+    """Runs `work` whole even if the caller is cancelled (a deadline, a student who leaves), and only then lets the
+    cancellation through. A connection cancelled while it goes back to the pool never gets there, and with a few of
+    those the server runs out of them."""
+    task = asyncio.ensure_future(work)
+    try:
+        await asyncio.shield(task)
+    except asyncio.CancelledError:
+        await asyncio.wait({task})
+        raise
 
 
 class BaseSQLModelRepository:

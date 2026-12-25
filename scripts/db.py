@@ -10,7 +10,7 @@ to an empty Postgres and runs `check-migrations`. The image carries this script 
     uv run python scripts/db.py import-generats   # load the pre-generated documents and quizzes (backend/generats)
     uv run python scripts/db.py stats             # row counts
     uv run python scripts/db.py backup <folder> [--keep N]   # copy the SQLite database, server running; keeps 14 copies
-    uv run python scripts/db.py copy-from         # every row of SOURCE_DATABASE_URL into an empty DATABASE_URL
+    uv run python scripts/db.py copy-from         # every row of SOURCE_DATABASE_URL into an empty SQLite DATABASE_URL
 
 DATABASE_URL defaults to SQLite at data/tutor.db (see backend/settings).
 """
@@ -122,10 +122,13 @@ def back_up(folder: Path, keep: int) -> None:
 
 
 async def copy_from() -> None:
-    """Moves the record to another database, with both servers stopped. One transaction: all the rows or none."""
+    """Moves the record to a new SQLite database, with both servers stopped. One transaction: all the rows or none.
+    Not into Postgres: its sequences would not know the ids copied."""
     source_url = os.getenv("SOURCE_DATABASE_URL")
     if not source_url:
         sys.exit("set SOURCE_DATABASE_URL to the database to read")
+    if make_url(Config().async_database_url).get_backend_name() != "sqlite":
+        sys.exit("copy-from writes to SQLite only: set DATABASE_URL to the new file")
     target = await _provider()
     source = make_engine(async_url(source_url))
     tables = SQLModel.metadata.sorted_tables  # whatever a row points to goes before it

@@ -93,10 +93,10 @@ and ports; only `infra` touches the outside. Concrete classes are built only in 
 these rules on every module. Conventions, layer rules and how to add a context or a use case:
 [docs/architecture.md](docs/architecture.md).
 
-Persistence: SQLite at `data/tutor.db` locally, Postgres (Supabase) in production. The course content is read from
-the YAML shipped with the code on every start. Pre-generated documents and quizzes (`backend/generats/`) are imported
-into the database on start. Everything the app produces (sessions, turns, gradings, transcriptions, the call log)
-lives in the database.
+Persistence: one SQLite file (`data/tutor.db` locally, a disk of the server in production). The service on Render still
+uses Postgres (Supabase), also supported. The course content is read from the YAML shipped with the code on every start.
+Pre-generated documents and quizzes (`backend/generats/`) are imported into the database on start. Everything the app
+produces (sessions, turns, gradings, transcriptions, the call log) lives in the database.
 
 ## Integration surface
 
@@ -147,7 +147,7 @@ uv run poe run            # http://127.0.0.1:8000
 ```
 
 Locally the database is SQLite at `data/tutor.db`, created on first start. `.env.example` sets `TUTOR_DEMO=1`, so
-solutions, traces and `/docs` are visible without a key. For a production-like stack on Postgres with demo mode off,
+solutions, traces and `/docs` are visible without a key. For the production image on a volume with demo mode off,
 run `docker compose up --build` (see [docs/deploy.md](docs/deploy.md)).
 
 ## Checks
@@ -160,8 +160,8 @@ The suite makes no network calls: the LLM is a scripted fake (`backend/tests/fak
 each storage test gets its own real SQLite database. Other tasks: `uv run poe lint`, `format`, `types`, `test`,
 `schema` (regenerate `supabase/schema.sql`). CI (`.github/workflows/ci.yml`) also validates the solution sheets
 (`scripts/check_fitxes.py`), checks the schema snapshot (`scripts/db.py schema --check`), applies every migration to
-Postgres 17 and compares the result with the code, reruns the storage tests on Postgres, and smoke-tests the Docker
-image.
+Postgres 17 and compares the result with the code, reruns the storage tests on Postgres, and starts the Docker image on
+Postgres and on SQLite, moving the data from one to the other.
 
 Content and live-model tools (the last three need an API key):
 
@@ -183,13 +183,14 @@ All settings are environment variables; [.env.example](.env.example) lists and e
   `diagnosis`, `reply`, `guard` and `transcription` to the generation, verification and grading stages of each mode;
   defaults per provider are in `backend/core/shared/llm/infra/stage_configs.py`. Production uses a small model for the
   tutor stages and the gradings and a larger one for generation and verification.
-- `DATABASE_URL` (unset: SQLite), `TUTOR_CLAU_PROFESSOR`, `TUTOR_DEMO`, `TUTOR_GENERACIO`, rate limits, generation
-  deadlines and the sympy worker pool.
+- `DATABASE_URL` (unset: `data/tutor.db`; required in production), `TUTOR_CLAU_PROFESSOR`, `TUTOR_DEMO`,
+  `TUTOR_GENERACIO`, rate limits, generation deadlines and the sympy worker pool.
 
 ## Deploy
 
-One Docker web service on Render plus a Supabase Postgres database, both described in the repository (`Dockerfile`,
-`render.yaml`, `supabase/migrations/`). Steps, secrets and schema changes: [docs/deploy.md](docs/deploy.md).
+One Docker container and a disk for its SQLite database (`Dockerfile`, `docker-compose.yml`). Today it runs on Render
+with a Supabase Postgres (`render.yaml`, `supabase/migrations/`). Steps, secrets and schema changes:
+[docs/deploy.md](docs/deploy.md).
 
 ## Repository layout
 
@@ -207,7 +208,7 @@ backend/
 frontend/               static UI: index.html, app.js and the scripts of each mode
 scripts/                content checks, pre-generation, offline authoring, database utilities, eval/
 sources/                course notes and problem collection (PDF), served under /pdf
-supabase/               migrations and the schema snapshot
+supabase/               Postgres migrations and schema snapshot (SQLite's are in backend/core/shared/storage/migrations/)
 docs/                   one spec per mode, architecture, deploy
 ```
 

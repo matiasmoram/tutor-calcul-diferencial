@@ -115,7 +115,9 @@ class Config:
         if self.launch_url and not self.launch_url.startswith("https://"):
             problems.append("PUBLIC_BASE_URL must be https: a launch answers with the student's access token")
         if not os.getenv("DATABASE_URL"):
-            problems.append("DATABASE_URL is not set: in production the database is never the local SQLite file")
+            problems.append(
+                "DATABASE_URL is not set: in production say where the data lives, on a disk that outlives the container"
+            )
         if not self.PROFESSOR_KEY:
             problems.append("TUTOR_CLAU_PROFESSOR is not set: nobody could see solutions or open the professor panel")
         if self.DEMO_REQUESTED:
@@ -135,13 +137,16 @@ class Config:
 
     @property
     def async_database_url(self) -> str:
-        """The configured URL with an async driver: psycopg serves both modes, plain SQLite gets aiosqlite."""
-        url = self.DATABASE_URL
-        if url.startswith("sqlite:///"):
-            return "sqlite+aiosqlite:///" + url.removeprefix("sqlite:///")
-        if url.startswith("postgresql://") or url.startswith("postgres://"):
-            return "postgresql+psycopg://" + url.split("://", 1)[1]
-        return url
+        return async_url(self.DATABASE_URL)
+
+
+def async_url(url: str) -> str:
+    """The same database with an async driver: psycopg serves both modes, plain SQLite gets aiosqlite."""
+    if url.startswith("sqlite:///"):
+        return "sqlite+aiosqlite:///" + url.removeprefix("sqlite:///")
+    if url.startswith("postgresql://") or url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.split("://", 1)[1]
+    return url
 
 
 def api_key_variable(config: Config) -> str:

@@ -113,16 +113,21 @@ Two further rules are conventions:
 
 ## Persistence and schema changes
 
-`register_all_tables()` imports every `infra` module so that `SQLModel.metadata` holds the whole schema. SQLite
-databases are created on start; Postgres is migrated with SQL files. Migrations are append-only, so an applied file is
+`register_all_tables()` imports every `infra` module so that `SQLModel.metadata` holds the whole schema. The server
+creates or migrates its own SQLite file on start (`core/shared/storage/sqlite_file.py`); Postgres is migrated by hand.
+Until the service on Render moves to SQLite, a change needs both. Migrations are append-only, so an applied file is
 never edited:
 
 1. Change the SQLModel records (`core/*/infra/sqlmodel_repository.py`).
-2. `uv run poe schema` refreshes the snapshot `supabase/schema.sql`.
-3. Add `supabase/migrations/<timestamp>_<what>.sql` with the `ALTER` / `CREATE` statements, enabling row level
+2. Add `backend/core/shared/storage/migrations/<next number>_<what>.sql` with SQLite's statements. SQLite cannot alter a
+   column: create the new table, copy the rows, drop the old one and rename. All pending files run in one transaction,
+   with references checked at the end, after a copy of the database beside it (`tutor.db.v<version>.bak`).
+3. `uv run poe schema` refreshes the snapshot `supabase/schema.sql`.
+4. Add `supabase/migrations/<timestamp>_<what>.sql` with the `ALTER` / `CREATE` statements, enabling row level
    security on any new table.
-4. CI fails if the snapshot differs from the code (`scripts/db.py schema --check`) or if the migrations, applied in
-   order to an empty Postgres, differ from the code (`scripts/db.py check-migrations`).
+5. `test_sqlite_file.py` fails if the SQLite migrations do not make exactly the schema of the code, defaults and
+   constraints included. CI also fails if the snapshot differs from the code (`scripts/db.py schema --check`) or if the
+   migrations, applied in order to an empty Postgres, differ from the code (`scripts/db.py check-migrations`).
 
 ## Tests
 

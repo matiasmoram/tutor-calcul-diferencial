@@ -1,37 +1,21 @@
-# Production-like local stack: the app with demo mode off + a Postgres built from the Supabase migrations.
+# The app as on a server of one's own: the production image with its SQLite database on a volume, demo mode off.
 #   docker compose up --build        -> http://localhost:8000 (professor view: /#prof=prof-local)
 # API keys come from .env when it exists (never committed). The settings under app.environment win over .env.
 services:
-  db:
-    image: postgres:17 # same major as CI
-    environment:
-      POSTGRES_USER: tutor
-      POSTGRES_PASSWORD: tutor
-      POSTGRES_DB: tutor
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-      # Run only on an empty volume. After pulling a new migration: docker compose down -v (local data is lost).
-      - ./supabase/migrations:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tutor"]
-      interval: 5s
-      retries: 10
-
   app:
     build: .
     env_file:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgresql+psycopg://tutor:tutor@db:5432/tutor
+      DATABASE_URL: sqlite:////data/tutor.db
       TUTOR_DEMO: "0"
       TUTOR_PRODUCCIO: "0" # plain http on this computer
       TUTOR_CLAU_PROFESSOR: ${TUTOR_CLAU_PROFESSOR:-prof-local}
     ports:
       - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
+    volumes:
+      - data:/data
 
 volumes:
-  pgdata:
+  data:

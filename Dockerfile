@@ -21,13 +21,16 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY backend/ backend/
 COPY frontend/ frontend/
 COPY sources/ sources/
+# Copies of the database, taken inside the container (docs/deploy.md).
+COPY scripts/db.py scripts/db.py
 # The project must stay an editable install: settings.ROOT_DIR resolves to /app through it, and frontend/, sources/
 # and the course YAML are found from there. No --no-editable, no stage that copies only the venv.
 # UV_COMPILE_BYTECODE covers site-packages only; backend/ is compiled here so a cold start does not do it.
 RUN uv sync --locked --no-dev && python -m compileall -q backend
 
-# Unprivileged user. /app stays owned by root: the server only reads it.
-RUN useradd --create-home tutor
+# Unprivileged user. /app stays owned by root: the server only reads it. /data is where a volume with the SQLite
+# database is mounted (DATABASE_URL=sqlite:////data/tutor.db): a new named volume takes its owner from here.
+RUN useradd --create-home --uid 1000 tutor && install -d -o tutor -g tutor /data
 USER tutor
 
 # uvicorn reads X-Forwarded-For only from these peers (Render's proxies use private addresses) and takes the rightmost

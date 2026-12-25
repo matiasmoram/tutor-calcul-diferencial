@@ -59,7 +59,7 @@ With `LLM_PROVIDER=litellm` every call goes to the proxy, and from there to what
 | What | Who | Note |
 |---|---|---|
 | Models | `LLM_PROVIDER`: OpenAI in today's `render.yaml` | See above |
-| Server and database | Wherever they are deployed ([deploy.md](deploy.md): Render and Supabase, both in Frankfurt) | Hold everything listed above |
+| Server and database | Wherever they are deployed ([deploy.md](deploy.md): Render and Supabase, both in Frankfurt) | Hold everything listed above. With SQLite there is no database company: the record is a file on the server |
 | KaTeX | cdnjs (Cloudflare) | The student's browser asks for it, so they see its address |
 | Typeface | Google Fonts | The same. Both could be served by the tool itself |
 

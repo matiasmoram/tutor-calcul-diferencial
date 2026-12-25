@@ -4,9 +4,9 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from core.counterexamples.domain.exceptions import InvalidSpecContentException, UnknownSpecException
-from core.counterexamples.domain.values.properties import PropertyKind
+from core.counterexamples.domain.values.properties import CONDITIONED, VARIETY, PropertyKind
 from core.counterexamples.domain.values.spec_id import SpecId
-from core.counterexamples.domain.values.submission import Submission
+from core.counterexamples.domain.values.submission import Path, Submission
 from core.shared.domain.contract import catalan_alias
 from core.shared.domain.ids import TheoryItemId
 
@@ -33,6 +33,11 @@ class Spec(BaseModel):
     reserved_theory: list[TheoryItemId] = Field(
         default_factory=list, validation_alias=catalan_alias("teoria_reservada", "reserved_theory")
     )
+
+    @property
+    def variety(self) -> Path | None:
+        """What the extrema of the challenge are conditioned to, as a path; None if it asks for none."""
+        return Path(x=VARIETY[0], y=VARIETY[1]) if CONDITIONED & set(self.properties) else None
 
 
 class SpecCatalog(BaseModel):

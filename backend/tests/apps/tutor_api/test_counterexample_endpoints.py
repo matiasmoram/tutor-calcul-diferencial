@@ -44,3 +44,8 @@ def test_unreadable_input_is_a_422_with_the_reason(student: TestClient) -> None:
     res = student.post(f"{SPEC}/comprova", json={"funcio": "x*y*z"})
     assert res.status_code == 422 and "només de x, y" in res.json()["detail"]
     assert student.post(f"{SPEC}/comprova", json={"funcio": "x" * 400}).status_code == 422
+
+
+def test_a_challenge_about_a_variety_says_which_one_the_plot_draws(student: TestClient) -> None:
+    assert student.get("/api/contraexemples/hessiana-enganyosa").json()["varietat"] == {"x": "t", "y": "t**2"}
+    assert student.get("/api/contraexemples/rectes-enganyoses").json()["varietat"] is None

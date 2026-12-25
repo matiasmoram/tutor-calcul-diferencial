@@ -15,7 +15,7 @@ computed with sympy.
 
 ## Student flow
 
-1. Pick one of the 13 challenges (`#/contraexemples`, grouped by tema, with the difficulty as text). A challenge is a
+1. Pick one of the 19 challenges (`#/contraexemples`, grouped by tema, with the difficulty as text). A challenge is a
    workspace: on the sheet, the statement, the items of the notes it is about («Teoria:»), the fields of $f$ and the
    properties; beside it, in the dock's **Gràfic** tab, the plot of the $f$ being written (`mountVisual` of the
    [Visualitzador](visualitzador.md)). «Comprova» is in the bar at the bottom of the sheet.
@@ -34,12 +34,14 @@ computed with sympy.
 
 ## Properties and certificates
 
-Fifteen property kinds (`domain/values/properties.py`), each with the certificate it needs:
+Twenty-six property kinds (`domain/values/properties.py`), each with the certificate it needs:
 
 | Certificate | Properties | What the student gives |
 |---|---|---|
 | none | same limit along every line, that limit equals $f(0,0)$, equal iterated limits, partials exist, some partial does not exist, every directional derivative exists, directional derivatives linear in the direction, crossed second derivatives differ | nothing |
 | paths | the limit does not exist, $f$ is not continuous | 1 or 2 paths $(x(t),y(t))\to(0,0)$ as $t\to0^+$ |
+| none (Tema 6) | $f$ is $C^2$ near the origin, the Lagrange condition holds, the gradient is or is not zero, strict conditioned minimum or maximum, no conditioned extremum, $q_{Hf}$ positive on $T_M$, $q_{HF}$ null on $T_M$ or indefinite in the plane | nothing |
+| two paths (Tema 6) | the origin is not a free local extremum | one path with $f>f(0,0)$ and one with $f<f(0,0)$ |
 | paths, optional | $f$ is not differentiable | paths if needed; often decided without (a missing partial, or a directional derivative that is not $\nabla f\cdot v$) |
 | radial bound | $f$ is continuous, $f$ is differentiable | $G(r)$ with $\lvert f(r\cos\theta, r\sin\theta)-f(0,0)\rvert\le G(r)$ (for differentiability, the same for the remainder) and $G\to0$ |
 | direction | some directional derivative does not exist | $v=(u,w)$ |
@@ -56,6 +58,12 @@ Fifteen property kinds (`domain/values/properties.py`), each with the certificat
 - **Positive properties need a radial bound.** $G\to0$ is checked exactly. The inequality is sampled on a polar grid
   whose angles hug the axes, so that a curve such as $y=x^2$ is caught, and it is also checked exactly along fixed
   rays and along every path given anywhere in the submission. Sampling makes the verdict **plausible**, not proved.
+
+- **Tema 6: extrema conditioned to $M=\{y=x^2\}$** (`deciders/conditioned.py`). $M$ is the same in every challenge
+  (`VARIETY`) and the plot draws it. On $M$, $f$ is a function of one variable, $f(t,t^2)$: the sign of
+  $f(t,t^2)-f(0,0)$ on each side is read from its first nonzero coefficient, a one-variable limit. The second
+  derivatives are only computed for an $f$ built from operations that keep it smooth (polynomials, exp, sin, cos,
+  quotients whose denominator is not 0 at the origin); any other $f$ stays undecided.
 
 Statuses (`domain/values/verdict.py`):
 

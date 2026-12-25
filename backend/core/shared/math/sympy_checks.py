@@ -22,7 +22,7 @@ from typing import Literal
 
 import sympy as sp
 from pydantic import BaseModel, ConfigDict, Field
-from sympy.parsing.sympy_parser import convert_xor, parse_expr, standard_transformations
+from sympy.parsing.sympy_parser import convert_xor, parse_expr, rationalize, standard_transformations
 
 from core.shared.domain.contract import catalan_alias
 
@@ -99,7 +99,8 @@ class CheckResult(BaseModel):
 
 def parse(text: str, evaluate: bool = True) -> sp.Expr:
     """sympy expression from an untrusted string: whitelisted characters and names only. `evaluate=False` only builds
-    the tree (cheap and bounded: safe outside a worker); `True` also computes it (`9**9**9**9`, `limit(...)`)."""
+    the tree (cheap and bounded: safe outside a worker); `True` also computes it (`9**9**9**9`, `limit(...)`). A decimal
+    is the number written: 0.1 is 1/10, not the nearest binary fraction, so that 0.1 + 0.2 - 0.3 is 0."""
     text = (text or "").strip()
     if not text:
         raise InvalidExpression("expressió buida")
@@ -115,7 +116,7 @@ def parse(text: str, evaluate: bool = True) -> sp.Expr:
             text,
             local_dict=dict(SYMBOLS) | dict(FUNCTIONS),
             global_dict=dict(_PARSER_GLOBALS),
-            transformations=(*standard_transformations, convert_xor),
+            transformations=(*standard_transformations, convert_xor, rationalize),
             evaluate=evaluate,
         )
     except Exception as e:  # sympy raises many types on malformed input

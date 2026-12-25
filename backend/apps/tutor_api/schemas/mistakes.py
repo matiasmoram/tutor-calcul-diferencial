@@ -15,7 +15,7 @@ from apps.tutor_api.schemas.student_text import StudentText, check_text
 from core.course.domain.entities.course import Course
 from core.mistakes.application.annotations_grader import AnnotationsGrading
 from core.mistakes.application.availability_lister import TopicTheoryResults
-from core.mistakes.application.mistake_session_reader import OpenedMistakeSession, ReviewedPart
+from core.mistakes.application.mistake_session_resumer import ResumedMistakeSession, ReviewedPart
 from core.mistakes.application.mistake_session_starter import StartedMistakeSession
 from core.mistakes.application.part_annotations_grader import PartGradingOutcome
 from core.mistakes.domain.entities.annotation import Annotation
@@ -294,15 +294,15 @@ class ResumedMistakeSessionResponse(BaseModel):
     pistes: dict[int, str]  # Pas a pas
 
     @classmethod
-    def from_entity(cls, opened: OpenedMistakeSession) -> "ResumedMistakeSessionResponse":
-        whole = opened.reviewed
+    def from_entity(cls, resumed: ResumedMistakeSession) -> "ResumedMistakeSessionResponse":
+        whole = resumed.reviewed
         return cls(
-            session_id=opened.session.id,
-            solucio=_public(opened.document),
+            session_id=resumed.session.id,
+            solucio=_public(resumed.document),
             anotacions=whole.annotations if whole else [],
             resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
-            parts=[ReviewedPartResponse.from_entity(p) for p in opened.reviewed_parts],
-            pistes=opened.hints,
+            parts=[ReviewedPartResponse.from_entity(p) for p in resumed.reviewed_parts],
+            pistes=resumed.hints,
         )
 
 

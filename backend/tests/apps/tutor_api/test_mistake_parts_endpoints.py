@@ -182,6 +182,7 @@ def test_a_session_is_read_back_part_by_part_as_it_was_corrected(
     assert api.get(url).json() == opened | {"parts": [], "pistes": {}}
 
     api.post(f"{url}/parts/2/pista")
+    assert api.get(url).json() == opened | {"parts": [], "pistes": {"2": "pista 2"}}
     first = {
         "anotacions": [_on(0)],
         "resultat": api.post(f"{url}/parts/2/correccio", json={"anotacions": [_on(0)]}).json(),

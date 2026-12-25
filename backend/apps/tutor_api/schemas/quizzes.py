@@ -11,7 +11,7 @@ from apps.tutor_api.schemas.course import (
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
 from core.course.domain.entities.theory_item import TheoryItem
-from core.quizzes.application.quiz_session_reader import OpenedQuizSession
+from core.quizzes.application.quiz_session_resumer import ResumedQuizSession
 from core.quizzes.application.quiz_session_starter import StartedQuizSession
 from core.quizzes.application.source_lister import QuizSourceIndex, TopicSources
 from core.quizzes.domain.entities.grading import Answer, QuizGrading
@@ -104,12 +104,12 @@ class ResumedQuizSessionResponse(BaseModel):
     resultat: QuizGradingResponse | None
 
     @classmethod
-    def from_entity(cls, opened: OpenedQuizSession, cited: Iterable[TheoryItem]) -> "ResumedQuizSessionResponse":
-        submission = opened.session.submission
+    def from_entity(cls, resumed: ResumedQuizSession, cited: Iterable[TheoryItem]) -> "ResumedQuizSessionResponse":
+        submission = resumed.session.submission
         return cls(
-            session_id=opened.session.id,
-            questionari=PublicQuizResponse.from_entity(opened.quiz),
-            pistes=opened.hints,
+            session_id=resumed.session.id,
+            questionari=PublicQuizResponse.from_entity(resumed.quiz),
+            pistes=resumed.hints,
             respostes=submission.answers if submission else [],
             resultat=QuizGradingResponse.from_entity(submission.result, cited) if submission else None,
         )

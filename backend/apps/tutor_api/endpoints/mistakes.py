@@ -31,7 +31,7 @@ from core.mistakes.application.annotations_grader import AnnotationsGrader
 from core.mistakes.application.availability_lister import AvailabilityLister
 from core.mistakes.application.mistake_exercise_generator import MistakeExerciseGenerator
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider
-from core.mistakes.application.mistake_session_reader import MistakeSessionReader
+from core.mistakes.application.mistake_session_resumer import MistakeSessionResumer
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
 from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader
 from core.mistakes.application.part_hint_revealer import PartHintRevealer
@@ -88,10 +88,10 @@ def _get_starter(
     return MistakeSessionStarter(course, provider, SQLModelMistakeSessionRepository(sessions), clock)
 
 
-def _get_reader(
+def _get_resumer(
     course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
-) -> MistakeSessionReader:
-    return MistakeSessionReader(
+) -> MistakeSessionResumer:
+    return MistakeSessionResumer(
         course, SQLModelMistakeSessionRepository(sessions), SQLModelMistakeExerciseRepository(sessions)
     )
 
@@ -183,11 +183,11 @@ async def start_session(
 @router.get("/api/errades/sessions/{session_id}")
 async def resume_session(
     session_id: str,
-    reader: MistakeSessionReader = Depends(_get_reader),
+    resumer: MistakeSessionResumer = Depends(_get_resumer),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> ResumedMistakeSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
-    return ResumedMistakeSessionResponse.from_entity(await reader.read(_session_id(session_id), requester))
+    return ResumedMistakeSessionResponse.from_entity(await resumer.resume(_session_id(session_id), requester))
 
 
 @router.post("/api/errades/sessions/{session_id}/correccio", dependencies=[Depends(model_rate_limited)])

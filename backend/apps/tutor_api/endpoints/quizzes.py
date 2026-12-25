@@ -34,7 +34,7 @@ from core.quizzes.application.answers_grader import AnswersGrader, AnswersGrader
 from core.quizzes.application.hint_revealer import HintRevealer
 from core.quizzes.application.quiz_generator import QuizGenerator
 from core.quizzes.application.quiz_provider import QuizProvider
-from core.quizzes.application.quiz_session_reader import QuizSessionReader
+from core.quizzes.application.quiz_session_resumer import QuizSessionResumer
 from core.quizzes.application.quiz_session_starter import QuizSessionStarter, QuizSessionStarterInput
 from core.quizzes.application.source_lister import SourceLister
 from core.quizzes.domain.exceptions import QuizSessionNotFoundException
@@ -90,10 +90,8 @@ def _get_starter(
     return QuizSessionStarter(course, provider, SQLModelQuizSessionRepository(sessions), SystemClock())
 
 
-def _get_reader(
-    course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
-) -> QuizSessionReader:
-    return QuizSessionReader(course, SQLModelQuizSessionRepository(sessions), SQLModelQuizRepository(sessions))
+def _get_resumer(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> QuizSessionResumer:
+    return QuizSessionResumer(SQLModelQuizSessionRepository(sessions), SQLModelQuizRepository(sessions))
 
 
 def _get_hints(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> HintRevealer:
@@ -150,12 +148,12 @@ async def start_quiz(
 async def resume_quiz(
     session_id: str,
     course: Course = Depends(get_course),
-    reader: QuizSessionReader = Depends(_get_reader),
+    resumer: QuizSessionResumer = Depends(_get_resumer),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> ResumedQuizSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
-    opened = await reader.read(_session_id(session_id), requester)
-    return ResumedQuizSessionResponse.from_entity(opened, _cited(course, opened.quiz.cited_theory()))
+    resumed = await resumer.resume(_session_id(session_id), requester)
+    return ResumedQuizSessionResponse.from_entity(resumed, _cited(course, resumed.quiz.cited_theory()))
 
 
 @router.post("/api/afirmacions/sessions/{session_id}/pista/{statement_id}")

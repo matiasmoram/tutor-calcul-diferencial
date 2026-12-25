@@ -1,15 +1,13 @@
 from pydantic import BaseModel
 
 from core.course.domain.entities.course import Course
-from core.mistakes.application.annotations_grader import AnnotationsGrading, grading_outcome
+from core.mistakes.application.annotations_grader import AnnotationsGrading
 from core.mistakes.application.part_annotations_grader import PartGradingOutcome, part_outcome
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_session import MistakeSession
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument, PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakeSessionNotFoundException
 from core.mistakes.domain.repository import MistakeExerciseRepository, MistakeSessionRepository
-from core.mistakes.domain.services.sources import source_of
-from core.mistakes.domain.values.mistake_source import MistakeSource
 from core.mistakes.domain.values.mistake_work import MistakeWork
 from core.shared.domain.ids import SessionId
 from core.shared.domain.ownership import SessionOwner
@@ -25,16 +23,15 @@ class ReviewedPart(BaseModel):
     outcome: PartGradingOutcome  # as it was when the part was graded
 
 
-class OpenedMistakeSession(BaseModel):
+class ResumedMistakeSession(BaseModel):
     session: MistakeSession
-    source: MistakeSource
     document: MistakeDocument  # of the session's layout
     reviewed: ReviewedDocument | None  # "sencer", once graded
     reviewed_parts: list[ReviewedPart]  # "per_parts", in the order of the review
     hints: dict[int, str]  # of the parts whose hint the student asked for
 
 
-class MistakeSessionReader:
+class MistakeSessionResumer:
     """A session as its student left it, so that a reload goes on with the same document instead of another one. It
     shows nothing the student has not been shown: the corrections of what is graded and the hints asked for."""
 
@@ -45,16 +42,15 @@ class MistakeSessionReader:
         self._sessions = sessions
         self._exercises = exercises
 
-    async def read(self, session_id: SessionId, requester: SessionOwner | None = None) -> OpenedMistakeSession:
+    async def resume(self, session_id: SessionId, requester: SessionOwner | None = None) -> ResumedMistakeSession:
         work = await self._sessions.work_of(session_id)
         session = work.session
         if not session.belongs_to(requester):
             raise MistakeSessionNotFoundException(session_id)
         document = await self._exercises.get(session.exercise_id)
         parted = document if isinstance(document, PartedMistakeExercise) else None
-        return OpenedMistakeSession(
+        return ResumedMistakeSession(
             session=session,
-            source=source_of(self._course, session.source_kind, session.source_id),
             document=document,
             reviewed=self._reviewed(work),
             reviewed_parts=self._reviewed_parts(work, parted) if parted else [],
@@ -66,7 +62,7 @@ class MistakeSessionReader:
         if whole is None:
             return None
         return ReviewedDocument(
-            annotations=whole.annotations, outcome=grading_outcome(self._course, work.session, whole.grading)
+            annotations=whole.annotations, outcome=AnnotationsGrading.of(self._course, work.session, whole.grading)
         )
 
     def _reviewed_parts(self, work: MistakeWork, document: PartedMistakeExercise) -> list[ReviewedPart]:

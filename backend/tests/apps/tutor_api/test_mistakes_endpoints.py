@@ -53,9 +53,15 @@ def test_unknown_sessions_and_sources(api: TestClient) -> None:
 def test_a_missing_key_is_a_503_only_when_the_model_is_needed(api: TestClient, monkeypatch) -> None:
     monkeypatch.delenv("OPENAI_API_KEY")
     api.app.state.tutor.config.__init__()  # re-read the environment
-    assert api.post("/api/errades/sessions", json={"exercici_id": "t1-10b"}).status_code == 200
+    opened = api.post("/api/errades/sessions", json={"exercici_id": "t1-10b"})
+    assert opened.status_code == 200
     r = api.post("/api/errades/sessions", json={"exercici_id": "t1-10b", "nova": True})
     assert r.status_code == 503 and "OPENAI_API_KEY" in r.json()["detail"]
+    grading = f"/api/errades/sessions/{opened.json()['session_id']}/correccio"
+    mark = {"id": "a1", "fragment": 1, "inici": 0, "fi": 3, "explicacio": "no"}
+    assert api.post(grading, json={"anotacions": [mark]}).status_code == 503
+    nothing_marked = api.post(grading, json={"anotacions": []})
+    assert nothing_marked.status_code == 200 and nothing_marked.json()["nota"] == 0
 
 
 def test_a_student_who_may_not_generate_gets_the_not_ready_409(

@@ -6,7 +6,7 @@ import httpx
 import openai
 import pytest
 
-from core.shared.llm.client import Image, LLMError, LLMRequest, Stage
+from core.shared.llm.client import Image, LLMError, LLMRequest, MalformedOutputError, Stage
 from core.shared.llm.infra.openai_client import OpenAILLMClient
 from core.shared.llm.infra.stage_configs import StageConfig
 
@@ -77,3 +77,9 @@ async def test_an_answer_without_choices_is_a_billed_failure() -> None:
     with pytest.raises(LLMError, match="without choices") as e:
         await _client([], choices=False).structured(Stage.REPLY, LLMRequest("sys", "user"))
     assert e.value.meta is not None and e.value.meta.input_tokens == 90
+
+
+async def test_an_answer_that_is_not_json_is_refused_and_not_repaired() -> None:
+    """The provider decodes strictly: broken JSON was cut short or is a fault, not a slip of the model."""
+    with pytest.raises(MalformedOutputError):
+        await _client([], '{"a": "x"}}').structured(Stage.DIAGNOSIS, LLMRequest("sys", "user", SCHEMA))

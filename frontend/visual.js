@@ -615,7 +615,7 @@
           S.m = clamp(S.m + (d[0] + d[1]) * (e.shiftKey ? 0.5 : 0.05), -40, 40);
           if (el.mSlider) { el.mSlider.value = clamp(S.m, -4, 4); el.mOut.textContent = txt(S.m, 2); }
           overlay(); strip(); readout(); link3d(); changed("path");
-        } else movePoint([S.p[0] + d[0] * step, S.p[1] + d[1] * step]);
+        } else { S.snapped = false; movePoint([S.p[0] + d[0] * step, S.p[1] + d[1] * step]); }
         if (S.kind !== "f") changed("a");
       } else if (e.key === "[" || e.key === "]") {
         e.preventDefault();
@@ -843,6 +843,11 @@
       const { lo, hi, step, list } = S.lv3 = Vis.levels(Vis.sample(S.main, X, Y, n));
       const pad = (hi - lo) * 0.1 || 0.5, cap = (v) => (Number.isFinite(v) ? clamp(v, lo - pad, hi + pad) : null);
       const z = ys.map((y) => xs.map((x) => cap(S.main(x, y))));
+      if (z.every((row) => row.every((v) => v === null))) {
+        surface.release();
+        el.busy.textContent = "La funció no està definida en aquesta finestra.";
+        return;
+      }
       const scene = { n, xs, ys, z, lo: lo - pad, hi: hi + pad, step, levels: list, X, Y, axes: S.labels, key: S.src + S.win, paths: [], plane: [] };
       const inequalities = S.cons.filter((c) => !c.eq);
       if (inequalities.length) scene.region = ys.map((y) => xs.map((x) => (inequalities.every((c) => c.h(x, y) <= 0) ? cap(S.main(x, y)) : null)));
@@ -1109,7 +1114,7 @@
       }, 150);
     });
     el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; opts.fromStatement = false; S.pieces = null; rebuild({ keepWindow: true }); changed("f"); } });
-    el.cons.addEventListener("change", () => { S.consText = el.cons.value; S.crit = S.cand = S.bd = null; if (readConstraints(S.consText)) { chooseWindow(); sideRows(); controls(); fillMore(); redraw(); changed("f"); } });
+    el.cons.addEventListener("change", () => { S.consText = el.cons.value; S.snapped = false; S.crit = S.cand = S.bd = null; if (readConstraints(S.consText)) { chooseWindow(); sideRows(); controls(); fillMore(); redraw(); changed("f"); } });
     el.fa.addEventListener("change", () => { const v = el.fa.value.trim() ? number(el.fa.value) : null; el.fa.setAttribute("aria-invalid", String(el.fa.value.trim() !== "" && v == null)); S.fa = v; S.faText = el.fa.value; setF(); redraw(); changed("f"); });
 
     const api = {

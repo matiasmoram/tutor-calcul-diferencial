@@ -272,7 +272,9 @@
       try {
         if (!src || /^\(.*,.*\)$/s.test(src)) return src;
         Vis.parse(src, { vars: S.labels });
-        return src.replace(/\*/g, "·").replace(/\^\(?2\)?(?![\d])/g, "²").replace(/\^\(?3\)?(?![\d])/g, "³").replace(/·/g, (m, i, s) => (/[0-9a-zA-Zα-ω)]/.test(s[i - 1]) && /[a-zA-Zα-ω(]/.test(s[i + 1] || "") && !/[a-z]{2,}$/.test(s.slice(0, i)) ? "·" : m));
+        // Not the 2 of x^2.5, nor a power that has another one above or below.
+        const sup = (n) => new RegExp(`(?<!\\^\\(?\\d*\\)?)\\^(?:${n}(?![\\d.^²]|,\\d)|\\(${n}\\)(?![\\^²]))`, "g");
+        return src.replace(/\*\*/g, "^").replace(/\*/g, "·").replace(sup(2), "²").replace(sup(3), "³");
       } catch { return src; }
     }
 
@@ -738,14 +740,21 @@
       el.read.textContent = t;
     }
 
+    function pathName(num, square) {
+      // The path through the point of the limit: «y = x», «y = −x», «y − 0,4 = 2(x − 0,6)²», not «y = 1x».
+      const a = limitPoint(), k = num(S.m);
+      const from = (v, w) => { const d = num(Math.abs(w)); return d === "0" ? v : `${v} ${w < 0 ? "+" : "−"} ${d}`; };
+      const x = from("x", a[0]), y = from("y", a[1]);
+      const [left, right, power] = S.fam.id === "recta" ? [y, x, ""] : S.fam.id === "parabola" ? [y, x, square] : [x, y, square];
+      const factor = /^[−-]?1$/.test(k) ? k.replace("1", "").replace("-", "−") : k;
+      return `${left} = ${k === "0" ? "0" : `${factor}${right.length > 1 && (factor || power) ? `(${right})` : right}${power}`}`;
+    }
+
     function pathText(a) {
       const r = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, 1), q = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, -1);
-      // «y = x», «y = −x», «y = 0», not «y = 1x».
-      const term = (v) => { const k = txt(S.m); return k === "0" ? "0" : k === "1" ? v : k === "−1" || k === "-1" ? `−${v}` : `${k}${v}`; };
-      const name = S.fam.id === "recta" ? `y = ${term("x")}` : S.fam.id === "parabola" ? `y = ${term("x²")}` : `x = ${term("y²")}`;
       const say = (x) => (x.state === "ok" ? `≈ ${txt(x.value)}` : x.state === "creix" ? "creix sense parar" : "no s'estabilitza");
       const both = r.state === q.state && r.state === "ok" && Math.abs(r.value - q.value) < 1e-3 * (1 + Math.abs(r.value));
-      return `Pel camí ${name}, f ${both ? `s'acosta a ${txt(r.value)}` : `${say(r)} (t → 0⁺) i ${say(q)} (t → 0⁻)`}`;
+      return `Pel camí ${pathName(txt, "²")}, f ${both ? `s'acosta a ${txt(r.value)}` : `${say(r)} (t → 0⁺) i ${say(q)} (t → 0⁻)`}`;
     }
 
     function hostText(a) {
@@ -1023,7 +1032,7 @@
       if (m === "canvi") { const y = S.fns.map((f) => f.f(...S.p)); return { kind: "punt", text: `$F(${c(S.p[0])},${c(S.p[1])})\\approx(${c(y[0])},${c(y[1])})$. ` }; }
       const p = m === "limit" ? limitPoint() : S.p, v = S.F ? S.F(...p) : NaN;
       if (m === "limit") {
-        const path = ownTex();
+        const path = pathName(c, "^2").replace(/−/g, "-");
         const r = Vis.alongPath(S.F, p, { at: (t) => S.fam.at(t, S.m) }, 1);
         return { kind: "cami", text: `Pel camí $${path}$, $f$ ${r.state === "ok" ? `sembla acostar-se a $${c(r.value)}$` : "no s'estabilitza"} quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
       }
@@ -1031,14 +1040,6 @@
       if (m === "nivells") return { kind: "nivell", text: Number.isFinite(v) ? `La corba de nivell que passa per $(${c(p[0])},${c(p[1])})$ és la de valor $c\\approx ${c(v)}$. ` : `$f$ no està definida a $(${c(p[0])},${c(p[1])})$. ` };
       return { kind: "punt", text: Number.isFinite(v) ? `$f(${c(p[0])},${c(p[1])})\\approx ${c(v)}$. ` : `$f$ no està definida a $(${c(p[0])},${c(p[1])})$. ` };
     }
-    function ownTex() {
-      const m = pl(S.m, 2), a = limitPoint(), at = (v, w) => (w === 0 ? v : `(${v}${w < 0 ? "+" : "-"}${pl(Math.abs(w), 2)})`);
-      const x = at("x", a[0]), y = at("y", a[1]);
-      if (S.fam.id === "recta") return `y${a[1] ? `-${pl(a[1], 2)}` : ""}=${m}${x}`;
-      if (S.fam.id === "parabola") return `y${a[1] ? `-${pl(a[1], 2)}` : ""}=${m}${x}^2`;
-      return `x${a[0] ? `-${pl(a[0], 2)}` : ""}=${m}${y}^2`;
-    }
-
     function path() {
       // The path on screen in app syntax (t, m·t^k) and for the symbolic checker (t, m*t**k).
       const a = limitPoint(), m = pl(S.m, 2), f = S.fam;
@@ -1144,7 +1145,6 @@
         clearTimeout(t3);
         ro.disconnect();
         themeMq.removeEventListener("change", retheme);
-        themeObs.disconnect();
         window.removeEventListener("resize", onWindow);
         map.destroy(); map2.destroy(); surface.destroy();
         root.remove();
@@ -1165,8 +1165,6 @@
     const themeMq = matchMedia("(prefers-color-scheme: dark)");
     const retheme = () => { if (!alive) return; base(); if (S.kind === "map") drawImage(); strip(); surface.theme(); };
     themeMq.addEventListener("change", retheme);
-    const themeObs = new MutationObserver(retheme);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     adopt(opts, true);
     if (S.mode !== "limit" && S.a) S.p = S.a.slice();

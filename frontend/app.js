@@ -16,7 +16,9 @@ const LABELS = {
     questionar_resultat: "qüestionar resultat", explicar_concepte: "explicar concepte",
     validar_i_avancar: "validar i avançar", pista: "pista", mostrar_pas: "mostrar pas",
   },
+  moviment: { Generic: "genèric", Probing: "pregunta", Focus: "enfoca", Telling: "explica" },
   estat: { no_iniciat: "no iniciat", en_curs: "en curs", completat: "completat", erroni: "erroni" },
+  estatIcona: { no_iniciat: "neutral", en_curs: "warn", completat: "ok", erroni: "bad" },
 };
 
 const state = { session: null, photo: null };
@@ -108,10 +110,11 @@ function prose(text, cls = "") {
       par = [];
     };
     for (const line of block.split("\n")) {
-      if (line.startsWith("- ")) {
+      const punt = /^\s*- (.*)/.exec(line);
+      if (punt) {
         flush();
         if (!list) box.append(list = el("ul"));
-        list.append(el("li", {}, ...asteriscs(line.slice(2))));
+        list.append(el("li", {}, ...asteriscs(punt[1])));
       } else {
         list = null;
         par.push(line);
@@ -535,7 +538,7 @@ function theoryText(text) {
   // The notes describe their figures in a line "[Figura: …]": it reads as the caption of a figure that is in the PDF.
   return text.split(/^[ \t]*\[Figura: (.*)\][ \t]*$/m).map((part, i) => {
     if (i % 2) return math(el("p", { class: "theory-figure", text: `Figura dels apunts: ${part}` }));
-    return part.trim() ? math(el("div", { class: "theory-text" }, ...asteriscs(part.trim()))) : null;
+    return part.trim() ? prose(part.trim(), "theory-text") : null;
   });
 }
 
@@ -680,7 +683,7 @@ async function viewLanding() {
   root.replaceChildren(
     el("div", { class: "home-sheet" },
       el("h1", { class: "title", text: "Càlcul Diferencial" }),
-      ultimBloc,
+      ultimBloc || el("p", { class: "lede", text: "Tria un exercici de la col·lecció i resol-lo amb el tutor, pas a pas." }),
       ...llistes.map((l) => indexTema(l, {
         href: `#/exercicis/${l.id}`,
         items: rang(l.n_problemes).map((n) => ({ text: String(n), href: `#/exercicis/${l.id}/p${n}` })),
@@ -913,12 +916,12 @@ async function startSession(id, req) {
   desaUltimExercici(ex);
   renderEnunciat(ex);
   muntaDock(ex, data);
+  pintaProgres();  // before the messages: the head takes its height and the conversation goes to its real end
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
     addResposta(t, ex.tema);
   }
-  pintaProgres();
   renderProf();
   ompleCompositor(llegeixEsborrany(ex.id));
   if (enCurs) {
@@ -1174,7 +1177,7 @@ async function viewProfessorSessio(id) {
             badge(LABELS.accio[p.accio] || p.accio, "blue"),
             p.pas_objectiu ? badge(`pas ${p.pas_objectiu}`) : null,
             p.nivell_pista ? badge(`pista ${p.nivell_pista}`) : null,
-            p.moviment ? badge(p.moviment) : null,
+            p.moviment ? badge(LABELS.moviment[p.moviment] || p.moviment) : null,
             t.trace.fallback ? badge("resposta de reserva", "bad") : null,
             rebutjats > 0 ? badge(`${rebutjats} ${rebutjats > 1 ? "esborranys rebutjats" : "esborrany rebutjat"}`, "warn") : null),
           el("p", { text: p.motiu })));
@@ -1273,13 +1276,25 @@ function addResposta({ missatge: text, referencies }, tema) {
 
 function baixaConversa(node) {
   // A reply taller than the window shows from its beginning; the rest, up to the last line.
-  const log = $("#log");
-  const tall = node.offsetHeight > log.clientHeight;
-  const top = tall ? node.offsetTop - 16 : log.scrollHeight;
-  log.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   // On a phone the first exchange folds the statement.
   if ($("#messages").children.length === 2) doblegaEnunciat(true);
+  const log = $("#log");
+  const tall = node.offsetHeight > log.clientHeight;
+  alFinal = !tall;
+  const top = tall ? node.offsetTop - 16 : log.scrollHeight;
+  log.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
+
+// The conversation stays at its last line when its window changes height: the message box grows, the keyboard opens, the
+// statement folds. Not if the student has scrolled up to read.
+let alFinal = false, ultimScroll = 0;
+$("#log").addEventListener("scroll", (e) => {
+  const log = e.currentTarget;
+  if (log.scrollHeight - log.clientHeight - log.scrollTop < 4) alFinal = true;
+  else if (log.scrollTop < ultimScroll) alFinal = false;
+  ultimScroll = log.scrollTop;
+});
+new ResizeObserver(() => { if (alFinal) $("#log").scrollTop = $("#log").scrollHeight; }).observe($("#log"));
 
 async function send(text) {
   // Everything below belongs to the session that was open when the message was sent: a reply that
@@ -1305,10 +1320,10 @@ async function send(text) {
     if (state.session !== sess) return;  // the page that is waiting for this reply finds it on the server
     desaEnviant(sess.exercici.id, "");
     pending.remove();
-    addResposta(data, sess.exercici.tema);
     sess.traces.push(data.trace);
     sess.progres = data.progres;
     pintaProgres();
+    addResposta(data, sess.exercici.tema);
     renderProf();
   } catch (err) {
     if (state.session !== sess) return;
@@ -1571,9 +1586,10 @@ function renderSummary() {
 
   const steps = el("ul", { class: "steps" });
   for (const p of s.passos) {
-    const st = completats.includes(p.id) ? "completat" : estats[p.id] || "no_iniciat";
-    steps.append(el("li", {},
-      el("span", { class: `dot ${st}`, title: LABELS.estat[st] }),
+    // The diagnosis of one turn may call a step complete that the tutor has not accepted: it is still under way.
+    const st = completats.includes(p.id) ? "completat" : estats[p.id] === "completat" ? "en_curs" : estats[p.id] || "no_iniciat";
+    steps.append(el("li", { title: LABELS.estat[st] },
+      icona(LABELS.estatIcona[st]), el("span", { class: "sr", text: `${LABELS.estat[st]}: ` }),
       math(el("span", { text: p.titol })),
       el("span", { class: "lvl", text: nivells[p.id] ? `pista ${nivells[p.id]}` : "" })));
   }
@@ -1640,7 +1656,7 @@ function renderTrace(t, open) {
       ["Altres errors", d.error_altre],
       ["Resultat", `${d.resultat_proposat}${d.resultat_justificat ? ", justificat" : ""}`],
       ["Resum", d.resum_alumne],
-      ["Evidència", d.evidencia ? `«${d.evidencia}»` : ""],
+      ["Evidència", d.evidencia ? `«${d.evidencia.replace(/^[«"“\s]+|[»"”\s]+$/g, "")}»` : ""],
     ]),
     el("div", { class: "section-title", text: "2. Pla" }),
     kv([
@@ -1680,5 +1696,7 @@ function renderProf() {
   $("#prof-traces").replaceChildren(...traces.map((t, i) => renderTrace(t, i === 0)));
 }
 
+// A button, not a link to an anchor: the fragment is the route.
+$("#skip").addEventListener("click", () => document.querySelector("main:not(.hidden)")?.focus());
 window.addEventListener("hashchange", route);
 window.addEventListener("load", route);

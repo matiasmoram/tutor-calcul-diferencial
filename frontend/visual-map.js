@@ -13,8 +13,7 @@
 
 (() => {
   const css = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-  const dark = () => (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
   // Colours of the art direction, with the same values if the page has not defined the tokens.
   const PALETTE = {

@@ -88,7 +88,8 @@ def test_a_failed_diagnosis_leaves_the_session_unchanged(api: TestClient, script
     sid = _start(api)
     scripted_llm.then(Stage.DIAGNOSIS, LLMError("boom"))
     r = api.post(f"/api/sessions/{sid}/missatges", json={"text": "hola"})
-    assert r.status_code == 502 and "La diagnosi ha fallat" in r.json()["detail"]
+    assert r.status_code == 502
+    assert r.json()["detail"] == "No s'ha pogut preparar la resposta. Torna-ho a provar."  # not "boom"
     scripted_llm.then(Stage.DIAGNOSIS, diagnosis_json())
     scripted_llm.then(Stage.REPLY, {"text": "Què has provat?"})
     scripted_llm.then(Stage.GUARD, OK)

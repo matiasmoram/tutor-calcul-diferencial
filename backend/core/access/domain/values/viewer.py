@@ -22,10 +22,6 @@ class Viewer(BaseModel):
     def sees_solutions(self) -> bool:
         return self.operator or (self.access is not None and self.access.is_professor)
 
-    @property
-    def sees_model_setup(self) -> bool:
-        return self.operator
-
     def may_generate(self, policy: GenerationPolicy) -> bool:
         """Whoever runs the tool pays for a generation, so entering an activity as a professor is not enough."""
         return self.operator or policy == "tothom"

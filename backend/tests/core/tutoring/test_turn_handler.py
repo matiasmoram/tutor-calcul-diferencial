@@ -133,7 +133,8 @@ async def test_a_failed_diagnosis_does_not_record_the_turn(session_provider: SQL
     sid = (await t.starter.start(EX4C.id)).session.id
     with pytest.raises(ModelOutputException) as e:
         await t.turns.handle(TurnHandlerInput(session_id=sid, text="hola"))
-    assert e.value.error_code == 502 and e.value.message.startswith("La diagnosi ha fallat")
+    assert e.value.error_code == 502 and "JSON" not in e.value.message
+    assert str(e.value) == "La diagnosi ha fallat: diagnosis: invalid JSON from the model"
     stored = await t.sessions.get(sid)
     assert stored.history == [] and stored.state.turns == 0
 

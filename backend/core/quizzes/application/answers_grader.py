@@ -155,7 +155,7 @@ class AnswersGrader:
         try:
             return await self._extractor.extract(answered)
         except DomainException as e:  # the port's failures (a failed model call)
-            logger.warning("quiz grading without student checks: transcription failed ({})", e.message)
+            logger.warning("quiz grading without student checks: transcription failed ({})", e)
             return []
 
     def _check_claims(

@@ -27,7 +27,8 @@ class UnknownStepException(CourseException):
     """A step or mistake id that the sheet does not define: a programming error, not a user one."""
 
     def __init__(self, exercise_id: str, step_id: str) -> None:
-        super().__init__(f"{exercise_id}: no step or mistake {step_id!r}", 500)
+        super().__init__("Aquest exercici ha canviat. Torna'l a començar.", 500)
+        self.args = (f"{exercise_id}: no step or mistake {step_id!r}",)
         self.exercise_id = exercise_id
         self.step_id = step_id
 

@@ -8,6 +8,7 @@
                 earlier one."""
 
 import re
+from collections.abc import Sequence
 
 from pydantic import BaseModel
 
@@ -16,6 +17,7 @@ from core.mistakes.domain.services.locate import locate, overlap
 from core.mistakes.domain.values.llm_outputs import (
     SEVERITY_CONSEQUENCE,
     SEVERITY_ERROR,
+    DraftMistake,
     GenerationDraft,
     VerifierFinding,
 )
@@ -64,68 +66,79 @@ def fragment_problems(fragments: list[str], where: str = "") -> list[str]:
     return problems
 
 
+def _declared_mistake(
+    k: int, e: DraftMistake, fragments: list[str], used: set[int], valid_kinds: Sequence[str]
+) -> tuple[DeclaredMistake | None, list[str]]:
+    """The k-th declared error placed on its fragment, None if it cannot be, and what is wrong with it. `used`: the
+    fragments that have an error already; this one's is added."""
+    explained = [("explicacio", e.explanation), ("correccio", e.correction), ("pista", e.hint)]
+    problems = [
+        f"el camp '{field}' de l'error {k} {unknown_message(unknown)}"
+        for field, value in [("cita", e.quote), *explained]
+        if (unknown := unknown_commands(value))
+    ]
+    fi = e.fragment
+    if not isinstance(fi, int) or not 1 <= fi <= len(fragments):
+        return None, [*problems, f"l'error {k} apunta a un fragment inexistent ({fi})"]
+    if fi in used:
+        problems.append(f"hi ha dos errors al fragment {fi}; han de ser en fragments diferents")
+    used.add(fi)
+    if e.kind not in valid_kinds:
+        problems.append(f"l'error {k} té un tipus no vàlid ({e.kind}); tipus vàlids: {', '.join(valid_kinds)}")
+    problems += [f"l'error {k} no té '{field}'" for field, value in explained if not value.strip()]
+    span = locate(fragments[fi - 1], e.quote)
+    if span is None:
+        return None, [*problems, f"la cita de l'error {k} no apareix literalment al fragment {fi}: «{e.quote}»"]
+    start, end = span
+    mistake = DeclaredMistake(
+        id=f"e{k}",
+        fragment=fi,
+        quote=fragments[fi - 1][start:end],
+        start=start,
+        end=end,
+        kind=e.kind if e.kind is not None else "logica",
+        explanation=e.explanation,
+        correction=e.correction,
+        hint=e.hint,
+    )
+    return mistake, problems
+
+
+def _placement_problems(fragments: list[int], n_statement: int, n: int) -> list[str]:
+    """Theory only: the errors of the document, by fragment, shared between the statement and the proof."""
+    problems: list[str] = []
+    if not any(f <= n_statement for f in fragments):
+        problems.append("cal com a mínim un error a l'enunciat (els primers n_enunciat fragments)")
+    if n >= 2 and not any(f > n_statement for f in fragments):
+        problems.append("amb 2 o més errors, com a mínim un ha de ser a la demostració")
+    return problems
+
+
 def validate_generation(draft: GenerationDraft, n: int, theory: bool = False) -> GenerationCheck:
     # Never drop an empty fragment: the declared errors are numbered by the fragments as sent.
     fragments = [f.strip() for f in draft.fragments]
+    n_statement = draft.statement_fragments if theory else 0
     problems: list[str] = []
     if not 4 <= len(fragments) <= 14:
         problems.append(f"el nombre de fragments ha de ser entre 4 i 14 (n'hi ha {len(fragments)})")
     problems += fragment_problems(fragments)
-    n_statement = draft.statement_fragments if theory else 0
     if theory and (not isinstance(n_statement, int) or not 1 <= n_statement <= 3 or n_statement > len(fragments) - 3):
         problems.append(
             f"n_enunciat ha de ser entre 1 i 3 i deixar com a mínim 3 fragments de demostració (n_enunciat={n_statement})"
         )
-    raw = draft.mistakes
-    if len(raw) != n:
-        problems.append(f"calen exactament {n} errors (n'hi ha {len(raw)})")
-    valid_kinds = THEORY_MISTAKE_KINDS if theory else PROBLEM_MISTAKE_KINDS
+    if len(draft.mistakes) != n:
+        problems.append(f"calen exactament {n} errors (n'hi ha {len(draft.mistakes)})")
     mistakes: list[DeclaredMistake] = []
     used: set[int] = set()
-    for k, e in enumerate(raw, 1):
-        for field, value in (
-            ("cita", e.quote),
-            ("explicacio", e.explanation),
-            ("correccio", e.correction),
-            ("pista", e.hint),
-        ):
-            if unknown := unknown_commands(value):
-                problems.append(f"el camp '{field}' de l'error {k} {unknown_message(unknown)}")
-        fi = e.fragment
-        if not isinstance(fi, int) or not 1 <= fi <= len(fragments):
-            problems.append(f"l'error {k} apunta a un fragment inexistent ({fi})")
-            continue
-        if fi in used:
-            problems.append(f"hi ha dos errors al fragment {fi}; han de ser en fragments diferents")
-        used.add(fi)
-        if e.kind not in valid_kinds:
-            problems.append(f"l'error {k} té un tipus no vàlid ({e.kind}); tipus vàlids: {', '.join(valid_kinds)}")
-        for field, value in (("explicacio", e.explanation), ("correccio", e.correction), ("pista", e.hint)):
-            if not value.strip():
-                problems.append(f"l'error {k} no té '{field}'")
-        pos = locate(fragments[fi - 1], e.quote)
-        if pos is None:
-            problems.append(f"la cita de l'error {k} no apareix literalment al fragment {fi}: «{e.quote}»")
-            continue
-        mistakes.append(
-            DeclaredMistake(
-                id=f"e{k}",
-                fragment=fi,
-                quote=fragments[fi - 1][pos[0] : pos[1]],
-                start=pos[0],
-                end=pos[1],
-                kind=e.kind if e.kind is not None else "logica",
-                explanation=e.explanation,
-                correction=e.correction,
-                hint=e.hint,
-            )
-        )
-    if theory and isinstance(n_statement, int) and n_statement >= 1 and raw:
-        frags = [e.fragment for e in raw if isinstance(e.fragment, int)]
-        if not any(f <= n_statement for f in frags):
-            problems.append("cal com a mínim un error a l'enunciat (els primers n_enunciat fragments)")
-        if n >= 2 and not any(f > n_statement for f in frags):
-            problems.append("amb 2 o més errors, com a mínim un ha de ser a la demostració")
+    valid_kinds = THEORY_MISTAKE_KINDS if theory else PROBLEM_MISTAKE_KINDS
+    for k, e in enumerate(draft.mistakes, 1):
+        mistake, found = _declared_mistake(k, e, fragments, used, valid_kinds)
+        problems += found
+        if mistake:
+            mistakes.append(mistake)
+    if theory and isinstance(n_statement, int) and n_statement >= 1 and draft.mistakes:
+        placed = [e.fragment for e in draft.mistakes if isinstance(e.fragment, int)]
+        problems += _placement_problems(placed, n_statement, n)
     return GenerationCheck(
         fragments=fragments,
         mistakes=mistakes,

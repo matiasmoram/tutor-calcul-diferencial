@@ -36,7 +36,7 @@ from typing import Any
 
 import yaml
 from check_fitxes import run_checks, sheet_problems
-from errades_offline import GENERATED_DIR, reference_hash
+from errades_offline import GENERATED_DIR
 from pydantic import ValidationError
 
 from core.course.domain.entities.course import Course
@@ -49,6 +49,7 @@ from core.mistakes.domain.exceptions import AuthoredDocumentException
 from core.mistakes.domain.services.authored_document import ORIGIN, authored_document, possible_difficulties
 from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
+from core.mistakes.infra.prompts import reference_hash
 from core.shared.math.latex_vocabulary import dollars_balanced, unknown_commands
 from settings import BACKEND_DIR
 

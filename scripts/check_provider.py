@@ -97,7 +97,7 @@ async def _run(llm: LLMClient, check: Check) -> Outcome:
     except (LLMUsageLimitError, LLMQuotaExhaustedError) as e:
         return Outcome(check, f"{type(e).__name__}: {e.detail}")
     except LLMError as e:
-        return Outcome(check, f"{type(e).__name__}: {e.message}")
+        return Outcome(check, f"{type(e).__name__}: {e}")
     return Outcome(check, problem_of(data), meta.latency_ms, meta.input_tokens + meta.output_tokens)
 
 

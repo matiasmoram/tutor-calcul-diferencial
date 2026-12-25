@@ -9,6 +9,7 @@ import pytest
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.services.parted_document import choose_parts
 from core.mistakes.infra import prompts
+from core.mistakes.infra.prompts import reference_hash
 from core.shared.llm.client import JsonObject
 from tests.core.mistakes.builders import (
     PARTS,
@@ -286,7 +287,7 @@ def test_import_saves_documents_whose_every_part_passes_and_check_cache_accepts_
     assert raw["format"] == "per_parts" and saved["t2-4c/normal"].stem == problem.id
     assert problem.flawed_parts == [2, 3] and [m.id for m in problem.mistakes] == ["e1", "e2"]
     assert problem.fragments == [f for _, fragments in PARTS for f in fragments]
-    reference = errades_offline.reference_hash(problem_source())
+    reference = reference_hash(problem_source())
     assert raw["verificacio"] == {
         "origen": "offline",
         "lot": "lot.json",

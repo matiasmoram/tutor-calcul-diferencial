@@ -359,10 +359,7 @@ function renderShell() {
   const nova = el("button", { type: "button", class: "btn small", id: "er-nova", text: "Un altre document" });
   nova.addEventListener("click", unAltre);
   const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "er-genera", text: "Genera'n un de nou" }) : null;
-  genera?.addEventListener("click", () => {
-    if (E.busy || (E.anotacions.length && !E.resultat && !confirm("Vols deixar aquest document? Se'n perdran les marques."))) return;
-    carregar(true);
-  });
+  genera?.addEventListener("click", generaNou);
 
   const cami = teoria
     ? el("a", { href: "#/errades/teoria", text: "Teoremes" })
@@ -455,9 +452,16 @@ function resetDoc() {
   renderBar();
 }
 
+function generaNou() {
+  // The new document takes the place of the one on screen: whoever is halfway through it is asked first.
+  const aMitges = E.resultat ? E.resultat.seguent : E.anotacions.length || (E.pp?.actual && E.pp.fets.size);
+  if (E.busy || (aMitges && !confirm("Vols deixar aquest document sense acabar?"))) return;
+  carregar(true);
+}
+
 function botoGenera() {
   const gen = el("button", { type: "button", class: "btn primary", text: "Genera'n un de nou" });
-  gen.addEventListener("click", () => { if (!E.busy) carregar(true); });
+  gen.addEventListener("click", generaNou);
   return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Sol trigar entre mig minut i un minut i mig." }));
 }
 

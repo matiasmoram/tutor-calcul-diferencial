@@ -57,48 +57,63 @@ def lines_at_value(ctx: Ctx) -> tuple[VerdictStatus, str]:
     return status, detail
 
 
+class _LineWithoutLimit(Exception):
+    pass
+
+
+def _along(ctx: Ctx, m: sp.Expr, label: str) -> sp.Expr:
+    """The limit along y=mx. Raises _LineWithoutLimit when it does not exist, Undecided when sympy cannot tell."""
+    return _value(limit(at(ctx.g, H, m * H), H), label)
+
+
+def _value(lim: Limit, label: str) -> sp.Expr:
+    if lim.exists is False:
+        raise _LineWithoutLimit(f"Per la recta ${label}$ el límit no existeix.")
+    if lim.exists is None or lim.value is None:
+        raise Undecided(f"sympy no ha pogut calcular el límit per la recta ${label}$.")
+    return lim.value
+
+
+def _different(first: sp.Expr, label: str, value: sp.Expr) -> tuple[VerdictStatus, str]:
+    return "falla", f"Per $x=0$ el límit és ${tex(first)}$ i per ${label}$ és ${tex(value)}$."
+
+
 def lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
+    try:
+        return _lines_agree(ctx)
+    except _LineWithoutLimit as e:
+        return "falla", str(e)
+
+
+def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     vertical = limit(at(ctx.g, 0, H), H)
     ctx.log(f"\\text{{Recta }} x=0: {describe(vertical)}")
-    values: list[tuple[str, sp.Expr]] = []
-    for label, lim in [("x=0", vertical)] + [(_line_label(m), limit(at(ctx.g, H, m * H), H)) for m in SLOPES]:
-        if lim.exists is False:
-            return "falla", f"Per la recta ${label}$ el límit no existeix."
-        if lim.exists is None or lim.value is None:
-            raise Undecided(f"sympy no ha pogut calcular el límit per la recta ${label}$.")
-        values.append((label, lim.value))
-    for label, value in values[1:]:
-        if compare(value, values[0][1]) is False:
-            return "falla", (
-                f"Per ${values[0][0]}$ el límit és ${tex(values[0][1])}$ i per ${label}$ és ${tex(value)}$."
-            )
+    first = _value(vertical, "x=0")
+    # Every fixed line has to have its limit before any two are compared.
+    fixed = [(_line_label(m), _along(ctx, m, _line_label(m))) for m in SLOPES]
+    for label, value in fixed:
+        if compare(value, first) is False:
+            return _different(first, label, value)
     special, complete = special_slopes(at(ctx.g, H, M * H))
     for m in dict.fromkeys([*special, *path_slopes(ctx)]):
-        lim = limit(at(ctx.g, H, m * H), H)
         label = f"y={sp.latex(m)}\\,x"
-        if lim.exists is False:
-            return "falla", f"Per la recta ${label}$ el límit no existeix."
-        if lim.exists is None or lim.value is None:
-            raise Undecided(f"sympy no ha pogut calcular el límit per la recta ${label}$.")
-        if compare(lim.value, values[0][1]) is False:
-            return (
-                "falla",
-                f"Per ${values[0][0]}$ el límit és ${tex(values[0][1])}$ i per ${label}$ és ${tex(lim.value)}$.",
-            )
+        value = _along(ctx, m, label)
+        if compare(value, first) is False:
+            return _different(first, label, value)
     generic = limit(at(ctx.g, H, M * H), H)
     shown = Limit(generic.exists, generic.value.subs(M, sp.Symbol("m"))) if generic.value is not None else generic
     ctx.log(f"\\text{{Recta }} y=mx: {describe(shown)}")
     if generic.exists is True and generic.value is not None:
-        same = compare(generic.value, values[0][1])
+        same = compare(generic.value, first)
         if same is False:
             return "falla", f"Per la recta $y=mx$ el límit és ${tex(generic.value)}$: depèn de $m$."
         # "ok" only when every slope where sympy's generic answer could change has been tried.
         if same is True and complete:
-            return "ok", f"Per totes les rectes el límit és ${tex(values[0][1])}$."
+            return "ok", f"Per totes les rectes el límit és ${tex(first)}$."
     if not complete:
-        raise Undecided(_INCOMPLETE_LINES.format(value=tex(values[0][1])))
+        raise Undecided(_INCOMPLETE_LINES.format(value=tex(first)))
     return "plausible", (
-        f"Per les rectes provades el límit és ${tex(values[0][1])}$; sympy no ha pogut fer el càlcul per a $m$ qualsevol."
+        f"Per les rectes provades el límit és ${tex(first)}$; sympy no ha pogut fer el càlcul per a $m$ qualsevol."
     )
 
 

@@ -228,7 +228,10 @@ def test_a_huge_constant_is_refused_with_the_reason() -> None:
     assert status == "falla" and "massa gran" in detail
 
 
-@pytest.mark.parametrize("function", ["y/(1-x)", "y/(1-x**2-y**2)", "y/(1+y)", "y/(5-x*y)", "x**4/(y-x**2)"])
+@pytest.mark.parametrize(
+    "function",
+    ["y/(1-x)", "y/(1-x**2-y**2)", "y/(1+y)", "y/(5-x*y)", "x**4/(y-x**2)", "y/(x**2+y**2-100)", "y/(x**2+y**2-9/4)"],
+)
 def test_a_hole_far_from_the_origin_is_found_too(function: str) -> None:
     status, detail = verdict("parcials_existeixen", function)
     assert status == "falla" and "anul·la" in detail
@@ -238,3 +241,15 @@ def test_a_positive_denominator_is_not_a_hole() -> None:
     # (y-x^4)^2 + x^20 > 0 off the origin; expanded, floats lose its sign. Only an exact sign change is a hole.
     assert verdict("alguna_parcial_no_existeix", "Abs(x)+x**20/((y-x**4)**2+x**20)")[0] == "ok"
     assert verdict("parcials_existeixen", "x**2*y/(x**4+y**2)")[0] == "ok"
+
+
+@pytest.mark.parametrize(
+    ("function", "expected"),
+    [
+        ("y/(1/2-floor(x**2+y**2))", "indeterminat"),  # never zero: it jumps from 1/2 to -1/2
+        ("y/(2*sign(x**2+y**2-1)+1)", "indeterminat"),
+        ("y/cbrt(1-x)", "falla"),  # cbrt is written with sign, and does vanish
+    ],
+)
+def test_a_denominator_that_jumps_over_zero_is_not_called_a_hole(function: str, expected: str) -> None:
+    assert verdict("parcials_existeixen", function)[0] == expected

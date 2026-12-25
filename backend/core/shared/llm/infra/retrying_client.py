@@ -25,5 +25,5 @@ class RetryingLLMClient(LLMClient):
             except MalformedOutputError as e:
                 if attempt == self._attempts:
                     raise
-                logger.warning(f"{e.message}; asking again ({attempt + 1}/{self._attempts})")
+                logger.warning(f"{e.detail}; asking again ({attempt + 1}/{self._attempts})")
         raise AssertionError("unreachable")

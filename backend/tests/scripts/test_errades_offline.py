@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from core.mistakes.infra import prompts
+from core.mistakes.infra.prompts import reference_hash
 from core.shared.llm.client import JsonObject
 from tests.core.mistakes.builders import finding, gen, tgen
 from tests.scripts.builders import (
@@ -134,7 +135,7 @@ def test_offline_import_saves_only_reviewed_documents_and_check_cache_accepts_th
         "lot": "lot.json",
         "valoracio": "bé",
         "problemes": PROBLEM_FINDINGS,
-        "hash_referencia": errades_offline.reference_hash(errades_offline.source_of(batch_doc(PROBLEM_ERRORS))),
+        "hash_referencia": reference_hash(errades_offline.source_of(batch_doc(PROBLEM_ERRORS))),
     }
     assert [e["cita"] for e in doc["errors"]] == ["$x^4 \\ge x^4+y^2$", "demostra que el límit existeix"]
 

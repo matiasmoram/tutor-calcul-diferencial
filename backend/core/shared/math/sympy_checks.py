@@ -158,47 +158,64 @@ def _undecided(detail: str, computed: str = "") -> CheckResult:
     return CheckResult(status="indeterminat", computed=computed, detail=detail)
 
 
+class _Undecidable(Exception):
+    """sympy cannot tell; the reason is the message."""
+
+
+def _check_equality(check: MathCheck) -> CheckResult:
+    expr = parse(check.expression)
+    same = equal(expr, parse(check.value))
+    if same is None:
+        raise _Undecidable("sympy no ho pot decidir")
+    return CheckResult(status="ok" if same else "falla", computed=str(sp.simplify(expr)))
+
+
+def _limit(check: MathCheck) -> sp.Expr | None:
+    """The check's limit, infinite or not; None if it does not exist."""
+    expr = parse(check.expression)
+    var = check.variable.strip()
+    if var not in SYMBOLS:
+        raise InvalidExpression(f"variable no vàlida «{var}»")
+    point = parse(check.point)
+    try:
+        lim = sp.limit(expr, SYMBOLS[var], point, _direction(check.side))
+    except ValueError:
+        # sympy: "The limit does not exist since left hand limit = a and right hand limit = b"
+        return None
+    except (NotImplementedError, TypeError) as e:
+        raise _Undecidable(f"sympy no pot calcular el límit ({type(e).__name__})") from e
+    if lim.has(sp.Limit):
+        raise _Undecidable("sympy no avalua el límit")
+    return None if lim is sp.zoo or lim.has(sp.AccumBounds, sp.nan) else lim
+
+
+def _check_no_limit(lim: sp.Expr | None) -> CheckResult:
+    if lim is None:
+        return CheckResult(status="ok", computed="no existeix")
+    if lim.is_finite is False:
+        return CheckResult(status="ok", computed=str(lim))
+    return CheckResult(status="falla", computed=str(lim), detail=f"el límit existeix i val {lim}")
+
+
+def _check_limit(lim: sp.Expr | None, value: str) -> CheckResult:
+    if lim is None:
+        return CheckResult(status="falla", computed="no existeix", detail="el límit no existeix")
+    same = equal(sp.simplify(lim), parse(value))
+    if same is None:
+        return _undecided("sympy no pot comparar el valor", computed=str(lim))
+    return CheckResult(status="ok" if same else "falla", computed=str(sp.simplify(lim)))
+
+
 def evaluate_one(check: MathCheck) -> CheckResult:
     """Evaluates one check in this process. Never raises: problems become 'indeterminat' with a reason."""
     try:
         if check.kind not in CHECK_KINDS:
             raise InvalidExpression(f"tipus desconegut «{check.kind}»")
-        expr = parse(check.expression)
         if check.kind == "igualtat":
-            r = equal(expr, parse(check.value))
-            if r is None:
-                return _undecided("sympy no ho pot decidir")
-            return CheckResult(status="ok" if r else "falla", computed=str(sp.simplify(expr)))
-
-        var = check.variable.strip()
-        if var not in SYMBOLS:
-            raise InvalidExpression(f"variable no vàlida «{var}»")
-        point = parse(check.point)
-        try:
-            lim = sp.limit(expr, SYMBOLS[var], point, _direction(check.side))
-            exists = not isinstance(lim, sp.AccumBounds) and not lim.has(sp.AccumBounds, sp.nan) and lim is not sp.zoo
-        except ValueError:
-            # sympy: "The limit does not exist since left hand limit = a and right hand limit = b"
-            lim, exists = None, False
-        except (NotImplementedError, TypeError) as e:
-            return _undecided(f"sympy no pot calcular el límit ({type(e).__name__})")
-
-        if check.kind == "no_limit":
-            if exists and lim is not None and lim.is_finite is not False and not lim.has(sp.Limit):
-                return CheckResult(status="falla", computed=str(lim), detail=f"el límit existeix i val {lim}")
-            if lim is not None and lim.has(sp.Limit):
-                return _undecided("sympy no avalua el límit")
-            return CheckResult(status="ok", computed="no existeix" if lim is None or not exists else str(lim))
-
-        if lim is None or not exists:
-            return CheckResult(status="falla", computed="no existeix", detail="el límit no existeix")
-        if lim.has(sp.Limit):
-            return _undecided("sympy no avalua el límit")
-        r = equal(sp.simplify(lim), parse(check.value))
-        if r is None:
-            return _undecided("sympy no pot comparar el valor", computed=str(lim))
-        return CheckResult(status="ok" if r else "falla", computed=str(sp.simplify(lim)))
-    except InvalidExpression as e:
+            return _check_equality(check)
+        lim = _limit(check)
+        return _check_no_limit(lim) if check.kind == "no_limit" else _check_limit(lim, check.value)
+    except (InvalidExpression, _Undecidable) as e:
         return _undecided(str(e))
     except Exception as e:  # a sympy bug must not take the request down
         return _undecided(f"error de sympy ({type(e).__name__})")

@@ -272,7 +272,7 @@
       try {
         if (!src || /^\(.*,.*\)$/s.test(src)) return src;
         Vis.parse(src, { vars: S.labels });
-        return src.replace(/\*/g, "·").replace(/\^\(?2\)?(?![\d])/g, "²").replace(/\^\(?3\)?(?![\d])/g, "³").replace(/·/g, (m, i, s) => (/[0-9a-zA-Zα-ω)]/.test(s[i - 1]) && /[a-zA-Zα-ω(]/.test(s[i + 1] || "") && !/[a-z]{2,}$/.test(s.slice(0, i)) ? "·" : m));
+        return src.replace(/\*/g, "·").replace(/\^(?:2(?!\d)|\(2\))/g, "²").replace(/\^(?:3(?!\d)|\(3\))/g, "³").replace(/·/g, (m, i, s) => (/[0-9a-zA-Zα-ω)]/.test(s[i - 1]) && /[a-zA-Zα-ω(]/.test(s[i + 1] || "") && !/[a-z]{2,}$/.test(s.slice(0, i)) ? "·" : m));
       } catch { return src; }
     }
 

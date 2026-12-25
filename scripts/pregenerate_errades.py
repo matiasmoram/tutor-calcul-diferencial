@@ -35,6 +35,7 @@ from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
 from core.shared.domain.clock import SystemClock
 from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMQuotaExhaustedError, LLMRequest, Stage
 from core.shared.llm.infra.factory import make_llm_client
+from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from settings import BACKEND_DIR, ROOT_DIR, Config
 
 GENERATED_DIR = BACKEND_DIR / "generats" / "errades"
@@ -170,7 +171,7 @@ async def main(specs: list[str], layout: Layout) -> None:
     load_dotenv(ROOT_DIR / ".env")
     calls = CallLog(make_llm_client(Config()))
     files = JsonFileMistakeSource(GENERATED_DIR)
-    await pregenerate(specs, load_course(), make_generator(layout, calls), files, calls)
+    await pregenerate(specs, load_course(), make_generator(layout, RetryingLLMClient(calls)), files, calls)
 
 
 if __name__ == "__main__":

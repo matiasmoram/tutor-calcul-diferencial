@@ -56,11 +56,11 @@ async def test_every_call_is_logged_with_its_scope_even_failures(session_provide
 
 async def test_a_malformed_answer_is_logged_as_it_was_written(session_provider: SQLModelSessionProvider) -> None:
     calls = SQLModelLLMCallRepository(session_provider)
-    llm = LoggedLLMClient(ScriptedLLMClient({Stage.GUARD: [MalformedOutputError("bad", "{not json")]}), calls)
+    llm = LoggedLLMClient(ScriptedLLMClient({Stage.GUARD: [MalformedOutputError("bad", "{a\x00b\ud800")]}), calls)
     with call_scope("s9", turn=1), pytest.raises(MalformedOutputError):
         await llm.structured(Stage.GUARD, LLMRequest("sys", "user", {}))
     [logged] = await calls.of_session("s9")
-    assert not logged.ok and logged.response == {"text": "{not json"}
+    assert not logged.ok and logged.response == {"text": r"{a\u0000b\ud800"}
 
 
 async def test_a_failing_log_never_breaks_the_call() -> None:

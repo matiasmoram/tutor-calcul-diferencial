@@ -1144,7 +1144,6 @@
         clearTimeout(t3);
         ro.disconnect();
         themeMq.removeEventListener("change", retheme);
-        themeObs.disconnect();
         window.removeEventListener("resize", onWindow);
         map.destroy(); map2.destroy(); surface.destroy();
         root.remove();
@@ -1165,8 +1164,6 @@
     const themeMq = matchMedia("(prefers-color-scheme: dark)");
     const retheme = () => { if (!alive) return; base(); if (S.kind === "map") drawImage(); strip(); surface.theme(); };
     themeMq.addEventListener("change", retheme);
-    const themeObs = new MutationObserver(retheme);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     adopt(opts, true);
     if (S.mode !== "limit" && S.a) S.p = S.a.slice();

@@ -25,6 +25,7 @@ const CF = {
   respostes: {}, pistes: {}, resultat: null,
   req: 0, busy: false,  // req numbers each quiz load: only the latest one may touch the page
   espera: "",  // what the bar says while the correction runs
+  represa: false,  // read back from the server, not graded then: a correction may have been running at the reload
 };
 
 async function getCfFonts(fresh = false) {
@@ -206,10 +207,8 @@ async function cfCarregar({ nova = false, repren = false } = {}) {
     if (data.generat_ara) CF.disp[CF.dificultat] = (CF.disp[CF.dificultat] || 0) + 1;
     CF.pistes = deixat?.pistes || {};
     CF.resultat = deixat?.resultat || null;
-    if (CF.resultat) {
-      cfOblidaDraft();
-      CF.respostes = Object.fromEntries(deixat.respostes.map((r) => [r.id, r]));
-    } else CF.respostes = cfLoadDraft();
+    CF.represa = !!deixat && !CF.resultat;
+    CF.respostes = CF.resultat ? Object.fromEntries(deixat.respostes.map((r) => [r.id, r])) : cfLoadDraft();
     cfRender();
     if (CF.resultat) cfResultat();
   } catch (err) {
@@ -412,9 +411,12 @@ async function cfEnviar() {
       body: JSON.stringify({ respostes: CF.q.afirmacions.map((a) => ({ id: a.id, ...cfResposta(a.id) })) }),
     });
     if (cfStale(req, hash)) return;
+    cfOblidaDraft();
+    // Sending again after a reload during a correction gets the grading of what was sent before it, which may not be what
+    // is on screen: the page shows what the server graded.
+    if (CF.represa) return await cfCarregar({ repren: true });
     CF.espera = "";
     CF.resultat = resultat;
-    cfOblidaDraft();
     cfRender();
     cfResultat();
   } catch (err) {

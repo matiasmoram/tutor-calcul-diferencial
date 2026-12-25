@@ -170,6 +170,7 @@ const E = {
   notes: [],  // the notes on screen, in order: on the desk or under their paragraphs
   req: 0, busy: false,  // req numbers each document load: only the latest one may touch the page
   espera: "",  // what the bar says while a request of this document runs
+  represa: false,  // read back from the server, and nothing sent since: a correction may have been running at the reload
 };
 
 /* ---------- offsets: backend counts code points, JS strings count UTF-16 units ---------- */
@@ -564,6 +565,7 @@ async function carregar({ nova = false, repren = false } = {}) {
     if (data.generada_ara) E.disp[E.dificultat] = (E.disp[E.dificultat] || 0) + 1;
     if (perParts()) iniciPerParts();
     if (deixada) recupera(deixada);
+    E.represa = !!deixada;
     if (!E.resultat) E.anotacions = llegeixMarques();
     $("#er-scroll").scrollTop = 0;
     renderDoc();
@@ -771,6 +773,13 @@ function avanca() {
   Object.assign(E, { anotacions: [], actiu: null, resultat: null });
 }
 
+async function mostraCorregit() {
+  // After a reload during a correction, sending again gets the grading of what was sent before it, which may not be what
+  // is on screen: the page shows what the server graded.
+  await carregar({ repren: true });
+  E.represa = false;
+}
+
 function recupera(deixada) {
   // The work already corrected, gone through again in order; it stops at the last correction the student got.
   const marques = (anotacions) => anotacions.map((a) => {
@@ -911,6 +920,7 @@ async function enviarPart() {
       body: JSON.stringify({ anotacions: payloadAnotacions() }),
     });
     if (erStale(req, hash)) return;
+    if (E.represa) return await mostraCorregit();
     E.espera = "";
     anotaCorreccio(r);
     renderDoc();
@@ -1165,6 +1175,7 @@ async function enviar() {
       body: JSON.stringify({ anotacions: payloadAnotacions() }),
     });
     if (erStale(req, hash)) return;
+    if (E.represa) return await mostraCorregit();
     E.espera = "";
     anotaCorreccio(resultat);
     renderDoc();

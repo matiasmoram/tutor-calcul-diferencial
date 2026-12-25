@@ -122,3 +122,27 @@ def test_back_up_is_not_for_postgres(tmp_path: Path, monkeypatch: pytest.MonkeyP
     monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@localhost/x")
     with pytest.raises(SystemExit, match="pg_dump"):
         db.back_up(tmp_path, 3)
+
+
+def test_a_database_that_drifted_from_the_code_is_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "t.db"
+    migrate(path)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{path.as_posix()}")
+    asyncio.run(db.check_migrations())
+    assert "migrations match the code" in capsys.readouterr().out
+
+    with closing(sqlite3.connect(path)) as stored:
+        stored.execute("ALTER TABLE tutor_sessions RENAME COLUMN version TO revision")
+        stored.execute("DROP TABLE llm_calls")
+        stored.execute("CREATE TABLE left_over (id INTEGER)")
+    with pytest.raises(SystemExit) as e:
+        asyncio.run(db.check_migrations())
+    assert e.value.code == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "missing table llm_calls",
+        "extra table left_over",
+        "tutor_sessions: missing column version",
+        "tutor_sessions: extra column revision",
+    ]

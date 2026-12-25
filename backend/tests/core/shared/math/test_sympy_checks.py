@@ -29,6 +29,20 @@ def test_checks_never_eval_untrusted_python(expr: str) -> None:
     assert r.status == "indeterminat" and r.detail
 
 
+@pytest.mark.parametrize(
+    ("c", "status"),
+    [
+        (check("limit", "1/x**2", "oo"), "ok"),
+        (check("limit", "1/x**2", "0"), "falla"),
+        (check("no_limit", "1/x**2"), "ok"),  # infinite: no limit in the reals
+        (check("limit", "Abs(x)/x", "1"), "falla"),  # each side has its own
+        (check("limit", "x*z", "0", variable="t0"), "indeterminat"),
+    ],
+)
+def test_infinite_and_missing_limits(c: MathCheck, status: str) -> None:
+    assert evaluate_one(c).status == status
+
+
 def test_unknown_kind_is_undecided_not_an_error() -> None:
     assert evaluate_one(check("derivada", "x")).status == "indeterminat"
 

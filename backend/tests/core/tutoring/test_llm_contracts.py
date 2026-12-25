@@ -1,9 +1,13 @@
 """The JSON contracts with the model: closed enums, Catalan keys, normalization of what comes back."""
 
+import pytest
+
 from core.tutoring.domain.services.theory_access import concept_question_ids
 from core.tutoring.domain.values.guard_verdict import GuardVerdict
+from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.infra.llm_schemas import DIAGNOSIS_KEYS, diagnosis_schema, guard_schema
+from core.tutoring.infra.prompts import plan_text
 from tests.core.tutoring.builders import COURSE, EX4C, diagnosis, diagnosis_json
 
 
@@ -59,3 +63,22 @@ def test_inconsistent_guard_verdicts_fail_closed() -> None:
     assert not v.consistent().approved
     v = GuardVerdict.model_validate({"veredicte": "rebutjat", "infraccions": [], "explicacio": ""})
     assert v.consistent().violations == ["no_segueix_l_accio"]
+
+
+@pytest.mark.parametrize(
+    ("changes", "expected"),
+    [
+        ({"may_state_result": True}, "sí"),
+        ({"result_stated_by_student": True}, "l'alumne l'ha dit i és correcte"),
+        ({"action": "questionar_resultat"}, "NO: digues que el que proposa no és correcte"),
+        ({}, "NO (ni confirmar ni desmentir"),
+    ],
+)
+def test_the_writer_is_told_what_it_may_say_about_the_result(changes: dict[str, object], expected: str) -> None:
+    plan = Plan.model_validate(
+        {"action": "demanar_raonament", "reason": "", "target_step": None, "hint_level": 0} | changes
+    )
+    [line] = [
+        line for line in plan_text(plan, "").splitlines() if "resultat final" in line.lower() and expected in line
+    ]
+    assert line.split(": ", 1)[1].startswith(expected)

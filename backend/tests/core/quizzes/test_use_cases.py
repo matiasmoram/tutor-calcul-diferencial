@@ -19,7 +19,7 @@ from core.quizzes.domain.exceptions import (
 )
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
-from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
+from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLModelQuizSessionRepository
 from core.shared.domain.ids import SessionId
 from core.shared.llm.client import LLMError, Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
@@ -142,6 +142,20 @@ async def test_a_second_submission_while_grading_is_refused_before_any_model_cal
     assert llm.calls(Stage.QUIZ_GRADING) == 1 and llm.calls(Stage.QUIZ_EXTRACTION) == 1
     assert await grading.grade(sid, ANSWERS) == first  # done: the stored result, no model call
     assert llm.calls(Stage.QUIZ_GRADING) == 1
+
+
+async def test_a_hint_waits_for_the_grading_that_is_running(session_provider: SQLModelSessionProvider) -> None:
+    """Recorded now, it would lower a grade that is being decided without it."""
+    sid = await started_session(session_provider)
+    sessions = SQLModelQuizSessionRepository(session_provider)
+    now = FixedClock().now()
+    assert await sessions.claim_grading(sid, now, now - GRADING_CLAIM_TIMEOUT_S)
+    with pytest.raises(ConcurrentQuizGradingException):
+        await hints(session_provider).reveal(sid, "a1")
+    assert (await sessions.get(sid)).hints_used == []
+    await sessions.release_grading(sid, now)
+    assert (await hints(session_provider).reveal(sid, "a1")).hint == "p"
+    assert (await sessions.get(sid)).hints_used == ["a1"]
 
 
 async def test_a_failed_grading_releases_its_claim(session_provider: SQLModelSessionProvider) -> None:

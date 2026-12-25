@@ -73,6 +73,20 @@ DIAGONAL = {"camins": [{"x": "t", "y": "t"}]}
         ("limit_no_existeix", "x*y/(x-y)", "0", DIAGONAL, "falla"),
         ("alguna_parcial_no_existeix", "1/x", "0", {}, "falla"),
         ("limit_no_existeix", "x*y/(y-x**2)", "0", {"camins": [{"x": "t", "y": "t**2"}]}, "falla"),
+        # The lines agree on 0, and f(0,0) is 1.
+        ("rectes_limit_f0", "x**2+y**2", "1", {}, "falla"),
+        # No limit along the first iterated limit, a partial or a direction the property needs.
+        ("iterats_iguals", "sin(1/(x**2+y**2))", "0", {}, "falla"),
+        ("rectes_mateix_limit", "sin(1/(x**2+y**2))", "0", {}, "falla"),
+        ("direccionals_lineals", "Abs(x)", "0", {}, "falla"),
+        ("direccionals_lineals", "x*y/(x**2+y**2)", "0", {}, "falla"),
+        ("creuades_diferents", "Abs(x)", "0", {}, "falla"),
+        ("parcial_discontinua", "Abs(x)", "0", {"parcial": "x", **DIAGONAL}, "falla"),
+        # The direction given has its derivative; the certificate is missing or is no direction.
+        ("alguna_direccional_no_existeix", "x**2+y**2", "0", {"direccio": {"u": "1", "w": "0"}}, "indeterminat"),
+        ("alguna_direccional_no_existeix", "Abs(x)", "0", {}, "indeterminat"),
+        ("alguna_direccional_no_existeix", "Abs(x)", "0", {"direccio": {"u": "1/0", "w": "0"}}, "indeterminat"),
+        ("parcial_discontinua", "x**2+y**2", "0", {}, "indeterminat"),
     ],
 )
 def test_wrong_submissions_never_pass(

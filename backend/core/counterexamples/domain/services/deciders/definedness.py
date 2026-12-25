@@ -1,10 +1,11 @@
 """f must be a real function defined on the whole plane minus the origin."""
 
 import math
+from collections.abc import Callable
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import BadFunction, X, Y, at
+from core.counterexamples.domain.services.deciders.context import BadFunction, Undecided, X, Y, at
 from core.counterexamples.domain.services.deciders.numeric import float_function, number, real, safe
 from core.counterexamples.domain.services.deciders.sampling import (
     HUG_POWERS,
@@ -14,6 +15,7 @@ from core.counterexamples.domain.services.deciders.sampling import (
 )
 
 DENOMINATOR_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
+BISECTIONS = 50
 _HOLE = (
     "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Si la fórmula té un forat (p. ex. "
     "$\\sin(1/x)$), canvia-la per una definida a tot arreu (p. ex. $\\sin(1/(x^2+y^2))$)."
@@ -74,7 +76,8 @@ def _check_denominator(g: sp.Expr) -> None:
     relied on to hit. Near the origin first, then away from it.
 
     The denominator is kept as written (no expansion: (y-x^4)^2+x^20 expanded loses its sign to rounding), floats
-    only find candidates, and a sign change counts only once confirmed at exact points to 50 digits."""
+    only find candidates, and a sign change counts only once confirmed at exact points to 50 digits. One that jumps over
+    zero (floor, sign) proves nothing."""
     try:
         den = sp.fraction(sp.together(g))[1]
     except Exception:
@@ -99,8 +102,32 @@ def _check_denominator(g: sp.Expr) -> None:
             exact = number(sp.N(den.subs({X: sp.Rational(x), Y: sp.Rational(y)}), 50))
             if exact is not None and exact != 0:
                 seen[exact > 0] = (x, y)
+            if len(seen) == 2 and _jumps(d_num, seen[True], seen[False]):
+                raise Undecided(
+                    f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe fent un salt, i no s'ha pogut decidir "
+                    "si s'anul·la en algun punt."
+                )
             if len(seen) == 2:
                 raise BadFunction(
                     f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe, així que s'anul·la en alguna "
                     f"corba, i $f$ {_HOLE}"
                 )
+
+
+def _jumps(f: Callable[..., object], a: tuple[float, float], b: tuple[float, float]) -> bool:
+    """Whether f, of opposite signs at a and b, goes from one to the other without getting close to zero: the sign
+    change is followed by bisection along the segment."""
+    start_a, start_b = real(safe(f, *a)), real(safe(f, *b))
+    if start_a is None or start_b is None:
+        return False
+    at_a, at_b = start_a, start_b
+    for _ in range(BISECTIONS):
+        middle = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        value = real(safe(f, *middle))
+        if value is None or value == 0:
+            return False
+        if (value > 0) == (at_a > 0):
+            a, at_a = middle, value
+        else:
+            b, at_b = middle, value
+    return max(abs(at_a), abs(at_b)) > 0.01 * min(abs(start_a), abs(start_b))

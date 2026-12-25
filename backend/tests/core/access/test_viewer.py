@@ -26,19 +26,17 @@ VIEWERS = {
 
 
 @pytest.mark.parametrize(
-    ("viewer", "solutions", "setup", "generates", "must_enter_under_lti"),
+    ("viewer", "solutions", "generates", "must_enter_under_lti"),
     [
-        ("anonymous", False, False, False, True),
-        ("student", False, False, False, False),
-        ("professor", True, False, False, False),
-        ("operator", True, True, True, False),
+        ("anonymous", False, False, True),
+        ("student", False, False, False),
+        ("professor", True, False, False),
+        ("operator", True, True, False),
     ],
 )
-def test_what_each_viewer_may_do(
-    viewer: str, solutions: bool, setup: bool, generates: bool, must_enter_under_lti: bool
-) -> None:
+def test_what_each_viewer_may_do(viewer: str, solutions: bool, generates: bool, must_enter_under_lti: bool) -> None:
     v = VIEWERS[viewer]
-    assert (v.sees_solutions, v.sees_model_setup, v.may_generate("professor")) == (solutions, setup, generates)
+    assert (v.sees_solutions, v.may_generate("professor")) == (solutions, generates)
     assert v.must_enter("lti") == must_enter_under_lti and not v.must_enter("obert")
     assert v.may_generate("tothom")
 

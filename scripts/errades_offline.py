@@ -52,7 +52,6 @@ check-cache   re-validates every cached document (both layouts) against the curr
 """
 
 import argparse
-import hashlib
 import io
 import json
 import random
@@ -140,11 +139,6 @@ def source_of(doc: BatchDoc) -> MistakeSource:
     if doc["id"] not in course.exercises:
         raise KeyError(f"{doc['id']}: unknown exercise")
     return ProblemSource.of(course, course.exercises[doc["id"]])
-
-
-def reference_hash(source: MistakeSource) -> str:
-    """Of the reference the reviewer compared the document against (the sheet or the item of the notes)."""
-    return hashlib.sha256(prompts.reference(source).encode("utf-8")).hexdigest()
 
 
 def key(doc: BatchDoc) -> str:
@@ -338,7 +332,7 @@ def import_whole(path: Path, docs: list[BatchDoc], files: JsonFileMistakeSource)
                     batch=path.name,
                     assessment=assessment,
                     findings=findings,
-                    reference_hash=reference_hash(source_of(doc)),
+                    reference_hash=prompts.reference_hash(source_of(doc)),
                 ),
                 created_at=now,
             )
@@ -707,7 +701,7 @@ def parted_document(
     net_report: ResolutionReport,
     part_reports: dict[int, PartReport],
 ) -> PartedMistakeExercise:
-    reference = reference_hash(net.source)
+    reference = prompts.reference_hash(net.source)
 
     def verification(report: VerificationReport) -> Verification:
         return Verification(
@@ -807,7 +801,7 @@ def cmd_check_cache(directory: Path = GENERATED_DIR) -> int:
             stored = document.verification.reference_hash
             if stored is None:
                 unhashed += 1
-            elif stored != reference_hash(source):
+            elif stored != prompts.reference_hash(source):
                 problems.append("the sheet / notes changed since the document was reviewed")
         if problems:
             bad += 1

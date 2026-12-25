@@ -108,16 +108,16 @@ class QuizGenerator:
                     # Asking for as much again would be cut again: this round is retried with half the batch.
                     batch_size //= 2
                     number -= 1
-                    logger.warning("quiz {} ({}): {}; batches of {} now", source.id, difficulty, e.message, batch_size)
+                    logger.warning("quiz {} ({}): {}; batches of {} now", source.id, difficulty, e.detail, batch_size)
                     continue
-                logger.warning("quiz {} ({}): round {} lost: {}", source.id, difficulty, number, e.message)
+                logger.warning("quiz {} ({}): round {} lost: {}", source.id, difficulty, number, e.detail)
             except LLMProviderError:
                 raise
             except LLMError as e:
                 # One unusable output (still malformed after the client's retry) costs this round only: the
                 # statements already verified stay, and the unverified ones are tried again.
                 backups = [*to_verify, *backups]
-                logger.warning("quiz {} ({}): round {} lost: {}", source.id, difficulty, number, e.message)
+                logger.warning("quiz {} ({}): round {} lost: {}", source.id, difficulty, number, e.detail)
 
             kept = trim(kept, n)
             round_log.rejected = [RejectedStatement(statement=d.statement, reasons=p) for d, p in rejected]

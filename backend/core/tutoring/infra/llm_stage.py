@@ -33,7 +33,7 @@ async def call_stage(
         failed = e.meta
         call = model_call(failed) if isinstance(failed, CallMeta) else None
         kind = TruncatedModelOutputException if isinstance(e, TruncatedOutputError) else ModelOutputException
-        raise kind(stage_name, e.message, call) from e
+        raise kind(stage_name, e.detail, call) from e
     return data, model_call(meta)
 
 
@@ -41,4 +41,6 @@ def validate_output[M: BaseModel](model: type[M], data: JsonObject, call: ModelC
     try:
         return model.model_validate(data)
     except ValidationError as e:
-        raise ModelOutputException(stage_name, str(e), call) from e
+        # Where and why, without the values: they may quote the student.
+        problems = "; ".join(f"{'.'.join(map(str, p['loc']))}: {p['msg']}" for p in e.errors(include_input=False))
+        raise ModelOutputException(stage_name, problems, call) from e

@@ -228,43 +228,24 @@ def _on_edit(span: tuple[int, int], start: int, end: int) -> bool:
     return span[0] <= start <= span[1]
 
 
-def check_corruption(
-    clean: list[str],
-    draft: CorruptionDraft,
-    first_fragment: int,
-    mistake_id: str,
-    theory: bool,
-    required: bool = False,
-) -> CorruptionCheck:
-    """Stage B, by code. `clean`: the part's correct fragments; `first_fragment`: the document-wide number of its
-    first one, which numbers the declared error like every fragment of the document. `required`: the part cannot be
-    swapped (theory's statement, or no unused part is left), so answering it unfit is a rejected attempt."""
-    if draft.fit is False:
-        if not required:
-            return CorruptionCheck(
-                unfit=True, flawed_fragments=clean, mistake=None, problems=["la part no és apta per a un error"]
-            )
-        statement = theory and first_fragment == 1
-        reason = (
-            "l'enunciat sempre admet un error («apte» ha de ser true): fes-lo fals canviant-ne una hipòtesi, la "
-            "conclusió, un quantificador o una desigualtat"
-            if statement
-            else "aquesta part ha de tenir un error («apte» ha de ser true): fes un error versemblant en un càlcul, "
-            "una regla o una justificació d'aquesta part"
+def _unfit(clean: list[str], statement: bool, required: bool) -> CorruptionCheck:
+    """The writer says the part admits no error: another part is tried, or the answer is rejected if it has to be this."""
+    if not required:
+        return CorruptionCheck(
+            unfit=True, flawed_fragments=clean, mistake=None, problems=["la part no és apta per a un error"]
         )
-        return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=[reason])
-    edits, problems = _edits(clean, draft)
-    if problems:
-        return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=problems)
+    reason = (
+        "l'enunciat sempre admet un error («apte» ha de ser true): fes-lo fals canviant-ne una hipòtesi, la "
+        "conclusió, un quantificador o una desigualtat"
+        if statement
+        else "aquesta part ha de tenir un error («apte» ha de ser true): fes un error versemblant en un càlcul, "
+        "una regla o una justificació d'aquesta part"
+    )
+    return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=[reason])
 
-    flawed = _apply(clean, edits)
-    problems += fragment_problems(flawed)
-    for e in edits:
-        if _MARKERS.search(e.new):
-            problems.append(f"el canvi {e.number} assenyala l'error («{e.new}»): el text ha de sonar convençut")
-    valid_kinds = THEORY_MISTAKE_KINDS if theory else PROBLEM_MISTAKE_KINDS
-    if draft.kind not in valid_kinds:
-        problems.append(f"el tipus no és vàlid ({draft.kind}); tipus vàlids: {', '.join(valid_kinds)}")
+
+def _field_problems(draft: CorruptionDraft) -> list[str]:
+    problems: list[str] = []
     for field, value in (
         ("cita", draft.quote),
         ("explicacio", draft.explanation),
@@ -277,6 +258,35 @@ def check_corruption(
             problems.append(f"el camp '{field}' {unknown_message(unknown)}")
         if INTERNAL_CODE.search(value):
             problems.append(f"el camp '{field}' {INTERNAL_CODE_MESSAGE}")
+    return problems
+
+
+def check_corruption(
+    clean: list[str],
+    draft: CorruptionDraft,
+    first_fragment: int,
+    mistake_id: str,
+    theory: bool,
+    required: bool = False,
+) -> CorruptionCheck:
+    """Stage B, by code. `clean`: the part's correct fragments; `first_fragment`: the document-wide number of its
+    first one, which numbers the declared error like every fragment of the document. `required`: the part cannot be
+    swapped (theory's statement, or no unused part is left), so answering it unfit is a rejected attempt."""
+    if draft.fit is False:
+        return _unfit(clean, statement=theory and first_fragment == 1, required=required)
+    edits, problems = _edits(clean, draft)
+    if problems:
+        return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=problems)
+
+    flawed = _apply(clean, edits)
+    problems += fragment_problems(flawed)
+    for e in edits:
+        if _MARKERS.search(e.new):
+            problems.append(f"el canvi {e.number} assenyala l'error («{e.new}»): el text ha de sonar convençut")
+    valid_kinds = THEORY_MISTAKE_KINDS if theory else PROBLEM_MISTAKE_KINDS
+    if draft.kind not in valid_kinds:
+        problems.append(f"el tipus no és vàlid ({draft.kind}); tipus vàlids: {', '.join(valid_kinds)}")
+    problems += _field_problems(draft)
 
     error = edits[0]
     text = flawed[error.fragment - 1]

@@ -36,10 +36,12 @@ class InvalidPhotoException(TutoringException):
 class ModelOutputException(TutoringException):
     """A stage's model answered, but not with something usable (invalid JSON or schema, empty text, refusal).
 
+    ``message`` is for the student; the stage and what was wrong are in ``detail`` and ``str(e)``, for traces and logs.
     ``call`` is the call that produced it, when there was one, so the turn trace still accounts for it."""
 
     def __init__(self, stage_name: str, detail: str, call: ModelCall | None = None) -> None:
-        super().__init__(f"{stage_name} ha fallat: {detail}", 502)
+        super().__init__("No s'ha pogut preparar la resposta. Torna-ho a provar.", 502)
+        self.args = (f"{stage_name} ha fallat: {detail}",)
         self.detail = detail
         self.call = call
 

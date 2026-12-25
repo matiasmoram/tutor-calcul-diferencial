@@ -11,14 +11,20 @@ from core.shared.domain.model_usage import ModelUsage
 type JsonObject = dict[str, object]
 
 
+UNUSABLE_ANSWER = "El model no ha donat una resposta que es pugui fer servir. Torna-ho a provar."
+
+
 class LLMError(DomainException):
-    """Any failed model call: transport, refusal, truncation, invalid JSON. Callers fail closed on it."""
+    """Any failed model call: transport, refusal, truncation, invalid JSON. Callers fail closed on it.
+    `message` is safe for any user; what went wrong is in `detail`, which is also `str(e)`, for the logs."""
 
     # Set when the provider answered (and billed) before the answer turned out unusable, so the tokens still count.
     meta: "CallMeta | None" = None
 
-    def __init__(self, message: str, error_code: int = 502) -> None:
+    def __init__(self, detail: str, message: str = UNUSABLE_ANSWER, error_code: int = 502) -> None:
         super().__init__(message, error_code)
+        self.detail = detail
+        self.args = (detail,)
 
 
 class TruncatedOutputError(LLMError):
@@ -30,8 +36,8 @@ class MalformedOutputError(LLMError):
     """The model answered, but the text is unusable: invalid JSON, or characters no text can carry (NUL and other
     control characters, lone surrogates). A sampling glitch, not a provider failure: asking again usually works."""
 
-    def __init__(self, message: str, answer: str | None = None) -> None:
-        super().__init__(message)
+    def __init__(self, detail: str, answer: str | None = None) -> None:
+        super().__init__(detail)
         self.answer = answer  # what the model wrote, for the call log only: it may quote the student
 
 
@@ -39,28 +45,29 @@ class LLMProviderError(LLMError):
     """The provider rejected or could not serve the call (bad key 401, rate limit 429, outage 502).
     Clients translate their SDK's exceptions into this, so no other layer depends on an SDK."""
 
+    def __init__(self, message: str, error_code: int = 502, detail: str = "") -> None:
+        super().__init__(detail or message, message, error_code)
+
 
 class LLMQuotaExhaustedError(LLMProviderError):
     """The account has no credit or quota left (OpenAI 429 `insufficient_quota`). Unlike a rate limit it does not
-    clear by waiting: never retried. `message` is generic, safe for any user; the provider's text is in `detail`."""
+    clear by waiting: never retried."""
 
     def __init__(self, detail: str) -> None:
-        super().__init__("El servei d'IA no està disponible ara mateix. Torna-ho a provar més tard.", 503)
-        self.detail = detail
+        super().__init__("El servei d'IA no està disponible ara mateix. Torna-ho a provar més tard.", 503, detail)
 
 
 class LLMUsageLimitError(LLMProviderError):
     """The gateway refused the call because a token budget (a time slot, a student's allowance, an activity's pool) is
-    spent. Waiting a moment does not help, unlike a rate limit. `message` is safe for any user; the gateway's text is
-    in `detail`."""
+    spent. Waiting a moment does not help, unlike a rate limit."""
 
     def __init__(self, detail: str) -> None:
         super().__init__(
             "S'ha esgotat la quota d'ús de la IA per a aquesta activitat. Torna-ho a provar més tard o parla'n amb el "
             "teu professor o professora.",
             429,
+            detail,
         )
-        self.detail = detail
 
 
 class Stage(StrEnum):

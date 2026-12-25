@@ -53,3 +53,21 @@ async def test_a_request_cancelled_as_its_transaction_ends_gives_the_connection_
     pool = provider.engine.sync_engine.pool
     assert isinstance(pool, QueuePool) and pool.checkedout() == 0
     assert await _rows(provider) == (0 if fails else 1)
+
+
+async def test_a_second_cancellation_waits_for_the_end_too(provider: SQLModelSessionProvider) -> None:
+    async def request() -> None:
+        async with provider.begin() as db:
+            await db.execute(INSERT)
+
+    def cancel_twice(*_: object) -> None:
+        task.cancel()
+        asyncio.get_running_loop().call_soon(task.cancel)
+
+    task = asyncio.create_task(request())
+    event.listen(provider.engine.sync_engine, "commit", cancel_twice, once=True)
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    pool = provider.engine.sync_engine.pool
+    assert isinstance(pool, QueuePool) and pool.checkedout() == 0
+    assert await _rows(provider) == 1

@@ -1,5 +1,7 @@
 """Prompts of the "troba l'error" stages. Catalan: they are the contract with the model."""
 
+import hashlib
+
 from core.course.domain.entities.theory_item import TheoryItem
 from core.mistakes.domain.entities.gradable_text import GradableText
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan
@@ -241,6 +243,11 @@ def reference(source: MistakeSource) -> str:
         f"ÍTEM DELS APUNTS (versió CORRECTA, la referència):\n{source.item.render(with_proof=True)}\n\n"
         f"RESULTATS DELS APUNTS QUE CITA:\n{theory_text(source.cited)}"
     )
+
+
+def reference_hash(source: MistakeSource) -> str:
+    """Of the reference a document was reviewed against: it changes when the sheet or the notes do."""
+    return hashlib.sha256(reference(source).encode("utf-8")).hexdigest()
 
 
 def context(source: MistakeSource) -> str:

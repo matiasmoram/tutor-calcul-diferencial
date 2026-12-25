@@ -1,8 +1,7 @@
 """The tutor's HTTP API and static frontend. Composition root: the only place that builds concretes."""
 
 import asyncio
-from collections import defaultdict
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
@@ -29,8 +28,10 @@ from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import PoolPropertyChecker, VerdictCache
 from core.counterexamples.infra.yaml_spec_source import YamlSpecSource
 from core.course.infra.yaml_course_source import YamlCourseSource
+from core.mistakes.application.pregenerated_importer import PregeneratedImporter as MistakesImporter
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
+from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
 from core.shared.domain.exceptions import DomainException
@@ -56,31 +57,14 @@ PHOTO_ROUTE = r"/api/sessions/[^/]+/transcripcio"
 
 
 async def _seed_generated(sessions: SQLModelSessionProvider) -> None:
-    """Pre-generated documents and quizzes (backend/generats) seed the generated-content tables.
-
-    Every start imports the files whose id the database lacks (a first start, or a deploy that added files): one
-    query per source and difficulty (and layout, for documents), one write per missing document. Counting rows instead
-    would let the documents generated at run time hide new files forever. Assumes one server process (the Dockerfile
-    runs one worker); with several, run `scripts/db.py import-generats` as a deploy step instead."""
+    """Every start imports the pre-generated documents and quizzes (backend/generats) the database lacks: a first start,
+    or a deploy that added files. Assumes one server process (the Dockerfile runs one worker); with several, run
+    `scripts/db.py import-generats` as a deploy step instead."""
     generated = BACKEND_DIR / "generats"
-    mistakes = SQLModelMistakeExerciseRepository(sessions)
-    documents_by_group = _grouped(
-        JsonFileMistakeSource(generated / "errades").load_all(), lambda d: (d.source_id, d.difficulty, d.layout)
-    )
-    for (source_id, difficulty, layout), documents in documents_by_group.items():
-        stored = {e.id for e in await mistakes.of_source(source_id, difficulty, layout)}
-        for document in documents:
-            if document.id not in stored:
-                await mistakes.save(document)
-    quizzes = SQLModelQuizRepository(sessions)
-    quizzes_by_group = _grouped(
-        JsonQuizFiles(generated / "afirmacions").load_all(), lambda q: (q.source_id, q.difficulty)
-    )
-    for (source_id, difficulty), group in quizzes_by_group.items():
-        stored = {q.id for q in await quizzes.of_source(source_id, difficulty)}
-        for quiz in group:
-            if quiz.id not in stored:
-                await quizzes.save(quiz)
+    await MistakesImporter(
+        JsonFileMistakeSource(generated / "errades"), SQLModelMistakeExerciseRepository(sessions)
+    ).import_missing()
+    await QuizzesImporter(JsonQuizFiles(generated / "afirmacions"), SQLModelQuizRepository(sessions)).import_missing()
 
 
 def _check_startup(cfg: Config) -> None:
@@ -142,16 +126,11 @@ async def _warm_sympy(pool: SympyCheckPool, verdicts: VerdictCache, catalog: Spe
         logger.info("sympy warm-up done")
 
 
-def _grouped[K, T](items: list[T], key: Callable[[T], K]) -> dict[K, list[T]]:
-    out: dict[K, list[T]] = defaultdict(list)
-    for item in items:
-        out[key(item)].append(item)
-    return out
-
-
 def _domain_error(request: Request, exc: Exception) -> JSONResponse:
-    """A domain exception's `error_code` is its HTTP status."""
+    """A domain exception's `error_code` is its HTTP status. The reason of a fault goes to the log, not to the page."""
     assert isinstance(exc, DomainException)
+    if exc.error_code >= 500:
+        logger.warning("{} {} failed: {}", request.method, request.url.path, exc)
     return JSONResponse({"detail": exc.message}, status_code=exc.error_code)
 
 

@@ -53,15 +53,20 @@ class SQLModelSessionProvider:
 
 
 async def _to_the_end(work: Coroutine[Any, Any, None]) -> None:
-    """Runs `work` whole even if the caller is cancelled (a deadline, a student who leaves), and only then lets the
-    cancellation through. A connection cancelled while it goes back to the pool never gets there, and with a few of
-    those the server runs out of them."""
+    """Runs `work` whole even if the caller is cancelled, once or more (a deadline, a student who leaves), and only then
+    lets the cancellation through. A connection cancelled while it goes back to the pool never gets there, and with a
+    few of those the server runs out of them."""
     task = asyncio.ensure_future(work)
-    try:
-        await asyncio.shield(task)
-    except asyncio.CancelledError:
-        await asyncio.wait({task})
-        raise
+    cancelled: asyncio.CancelledError | None = None
+    while not task.done():
+        try:
+            await asyncio.wait({task})
+        except asyncio.CancelledError as e:
+            cancelled = e
+    if cancelled:
+        task.exception()  # read, or asyncio reports it as never retrieved; the cancellation is what the caller sees
+        raise cancelled
+    task.result()
 
 
 class BaseSQLModelRepository:

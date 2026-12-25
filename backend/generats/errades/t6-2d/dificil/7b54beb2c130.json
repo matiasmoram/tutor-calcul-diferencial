@@ -1,0 +1,238 @@
+{
+  "id": "7b54beb2c130",
+  "exercici": "t6-2d",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Coordenades esfèriques",
+      "pas": "esferiques",
+      "fragments": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera es troba a l'altura $z=R\\sin v$ i és una circumferència de radi $R\\cos v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\|\\varphi(u,v)\\|^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$, i tots els punts de l'esfera s'obtenen prenent aquests dos angles. Com que les funcions trigonomètriques són de classe $\\mathcal C^\\infty$, per tant, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$ i, en particular, de classe $\\mathcal C^1$."
+      ],
+      "fragments_errats": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera es troba a l'altura $z=R\\sin v$ i és una circumferència de radi $R\\cos v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\|\\varphi(u,v)\\|^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$, i tots els punts de l'esfera s'obtenen prenent aquests dos angles. Com que les funcions trigonomètriques són de classe $\\mathcal C^\\infty$, pel teorema de la funció inversa, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$ i, en particular, de classe $\\mathcal C^1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "pel teorema de la funció inversa, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$",
+        "inici": 225,
+        "fi": 321,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa no és aplicable a $\\varphi\\colon\\mathbb R^2\\to\\mathbb R^3$, ja que no és una aplicació entre espais de la mateixa dimensió amb derivada invertible. A més, aquest teorema no és el que permet deduir que $\\varphi$ és de classe $\\mathcal C^\\infty$.",
+        "correccio": "Ha de dir que, com que totes les components de $\\varphi$ són combinacions de funcions trigonomètriques de classe $\\mathcal C^\\infty$, per tant $\\varphi$ és de classe $\\mathcal C^\\infty$.",
+        "pista": "Quines hipòtesis dimensionals i sobre la derivada exigeix el teorema de la funció inversa?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La fórmula, la comprovació que la imatge és dins l'esfera i la cobertura de tota l'esfera són correctes. L'únic problema és la justificació mitjançant el teorema de la funció inversa; caldria afirmar directament la suavitat i, si es vol regularitat com a carta, calcular el rang i restringir el domini.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que les funcions trigonomètriques són de classe $\\mathcal C^\\infty$, pel teorema de la funció inversa, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$ i, en particular, de classe $\\mathcal C^1$.",
+            "defensa": "La fórmula de $\\varphi$ és efectivament de classe $\\mathcal C^\\infty$ perquè és la restricció d'una aplicació suau definida a $\\mathbb R^2$, i els càlculs anteriors mostren que la seva imatge és l'esfera. Això permet defensar la conclusió en el sentit ampli de parametrització suau. Tanmateix, el teorema de la funció inversa no justifica aquest fet: $D\\varphi$ és una matriu $3\\times2$, no una matriu quadrada invertible, i ni tan sols té rang $2$ als pols, on $\\cos v=0$. A més, sobre el rectangle tancat l'aplicació no és injectiva, ja que $u=0$ i $u=2\\pi$ donen els mateixos punts. Per tant, la defensa de la invocació del teorema no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "S'aplica indegudament el teorema de la funció inversa. La suavitat de les funcions trigonomètriques prova directament que $\\varphi$ és $\\mathcal C^\\infty$, però no prova per si sola que sigui una carta o parametrització regular. Per obtenir una carta cal estudiar el rang i la injectivitat: el rang baixa a $1$ quan $v=\\pm\\pi/2$, i al domini indicat també hi ha identificació entre $u=0$ i $u=2\\pi$. La fórmula sí que és una parametrització suau global en el sentit ampli, però aquesta conclusió no deriva del teorema citat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10293,
+              "input_tokens": 4382,
+              "output_tokens": 1032,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8082,
+              "input_tokens": 2957,
+              "output_tokens": 922,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que les funcions trigonomètriques són de classe $\\mathcal C^\\infty$, pel teorema de la funció inversa, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$ i, en particular, de classe $\\mathcal C^1$.",
+                "defensa": "La fórmula de $\\varphi$ és efectivament de classe $\\mathcal C^\\infty$ perquè és la restricció d'una aplicació suau definida a $\\mathbb R^2$, i els càlculs anteriors mostren que la seva imatge és l'esfera. Això permet defensar la conclusió en el sentit ampli de parametrització suau. Tanmateix, el teorema de la funció inversa no justifica aquest fet: $D\\varphi$ és una matriu $3\\times2$, no una matriu quadrada invertible, i ni tan sols té rang $2$ als pols, on $\\cos v=0$. A més, sobre el rectangle tancat l'aplicació no és injectiva, ja que $u=0$ i $u=2\\pi$ donen els mateixos punts. Per tant, la defensa de la invocació del teorema no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "S'aplica indegudament el teorema de la funció inversa. La suavitat de les funcions trigonomètriques prova directament que $\\varphi$ és $\\mathcal C^\\infty$, però no prova per si sola que sigui una carta o parametrització regular. Per obtenir una carta cal estudiar el rang i la injectivitat: el rang baixa a $1$ quan $v=\\pm\\pi/2$, i al domini indicat també hi ha identificació entre $u=0$ i $u=2\\pi$. La fórmula sí que és una parametrització suau global en el sentit ampli, però aquesta conclusió no deriva del teorema citat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les derivades respecte dels paràmetres són $\\varphi_u=R(-\\sin u\\cos v,\\ \\cos u\\cos v,\\ 0)$ i $\\varphi_v=R(-\\cos u\\sin v,\\ -\\sin u\\sin v,\\ \\cos v)$. Així, $D\\varphi(u,v)=R\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\0&\\cos v\\end{pmatrix}$.",
+        "Les dues columnes són ortogonals, ja que $\\varphi_u\\cdot\\varphi_v=0$, i les seves normes són $\\|\\varphi_u\\|=R|\\cos v|$ i $\\|\\varphi_v\\|=R$. Per consegüent, si $\\cos v\\neq0$, les dues columnes són no nul·les i linealment independents, de manera que $\\operatorname{rang}D\\varphi=2$.",
+        "Quan $v=\\pm\\pi/2$, tenim $\\varphi_u=0$ mentre que $\\|\\varphi_v\\|=R>0$, i, per tant, $\\operatorname{rang}D\\varphi=1$ als pols.",
+        "En l'obert $\\Omega=(0,2\\pi)\\times(-\\pi/2,\\pi/2)$, la restricció és bijectiva sobre la seva imatge i la inversa ve donada contínuament per $v=\\arcsin(z/R)$ i per l'argument $u\\in(0,2\\pi)$ de $x+iy$. Si $M$ és l'esfera i $G=\\mathbb R^3\\setminus\\{(x,0,z):x\\geq0\\}$, aleshores $G$ és obert i $\\varphi(\\Omega)=M\\cap G$; per tant, segons la Definició 3 del Tema 6, aquesta restricció és una carta regular que cobreix l'esfera llevat d'un meridià."
+      ],
+      "fragments_errats": [
+        "Les derivades respecte dels paràmetres són $\\varphi_u=R(-\\sin u\\cos v,\\ \\cos u\\cos v,\\ 0)$ i $\\varphi_v=R(-\\cos u\\sin v,\\ -\\sin u\\sin v,\\ \\cos v)$. Així, $D\\varphi(u,v)=R\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\0&\\cos v\\end{pmatrix}$.",
+        "Les dues columnes són ortogonals, ja que $\\varphi_u\\cdot\\varphi_v=0$, i les seves normes són $\\|\\varphi_u\\|=R|\\cos v|$ i $\\|\\varphi_v\\|=R$. Per consegüent, si $\\cos v\\neq0$, les dues columnes són no nul·les i linealment independents, de manera que $\\operatorname{rang}D\\varphi=2$.",
+        "Quan $v=\\pm\\pi/2$, tenim $\\varphi_u=0$ mentre que $\\|\\varphi_v\\|=R>0$, i, per tant, $\\operatorname{rang}D\\varphi=1$ als pols.",
+        "En l'obert $\\Omega=(0,2\\pi)\\times(-\\pi/2,\\pi/2)$, la restricció és bijectiva sobre la seva imatge i la inversa ve donada contínuament per $v=\\arcsin(z/R)$ i per l'argument $u\\in(0,2\\pi)$ de $x+iy$. Si $M$ és l'esfera i $G=\\mathbb R^3\\setminus\\{(x,0,z):x>0\\}$, aleshores $G$ és obert i $\\varphi(\\Omega)=M\\cap G$; per tant, segons la Definició 3 del Tema 6, aquesta restricció és una carta regular que cobreix l'esfera llevat d'un meridià."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Si $M$ és l'esfera i $G=\\mathbb R^3\\setminus\\{(x,0,z):x>0\\}$",
+        "inici": 198,
+        "fi": 258,
+        "tipus": "hipotesi",
+        "explicacio": "El conjunt eliminat no és tancat, de manera que $G$ no és obert, com exigeix la Definició 3 del Tema 6. A més, $M\\cap G$ conté els pols, però aquests no pertanyen a $\\varphi(\\Omega)$.",
+        "correccio": "Cal prendre $G=\\mathbb R^3\\setminus\\{(x,0,z):x\\geq0\\}$; així, $G$ és obert i $\\varphi(\\Omega)=M\\cap G$.",
+        "pista": "El conjunt $\\{(x,0,z):x>0\\}$ conté tots els seus punts límit? Què passa amb els pols en calcular $M\\cap G$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades, l'ortogonalitat, les normes i els rangs són correctes. La bijectivitat sobre la imatge i la continuïtat de la inversa també són correctes. L'únic problema és l'elecció final de $G$: cal eliminar el semiplà tancat $\\{(x,0,z):x\\geq0\\}$, inclosos els pols, perquè el complement sigui obert i coincideixi amb la imatge sobre l'esfera.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "Si $M$ és l'esfera i $G=\\mathbb R^3\\setminus\\{(x,0,z):x>0\\}$, aleshores $G$ és obert i $\\varphi(\\Omega)=M\\cap G$",
+            "defensa": "El conjunt eliminat $A=\\{(x,0,z):x>0\\}$ no és tancat: per exemple, $(1/n,0,0)\\in A$ convergeix a $(0,0,0)\\notin A$. Per tant, el seu complement $G$ no és obert. A més, els pols $(0,0,\\pm R)$ pertanyen a $M\\cap G$, però no pertanyen a $\\varphi(\\Omega)$ perquè $v$ no pot valer $\\pm\\pi/2$. Així, tampoc no és certa la igualtat afirmada. La defensa no aguanta. Es pot corregir prenent $G=\\mathbb R^3\\setminus\\{(x,0,z):x\\geq0\\}$, que sí que és obert i satisfà $\\varphi(\\Omega)=M\\cap G$.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "El conjunt $G$ proposat no és obert i no compleix $\\varphi(\\Omega)=M\\cap G$, ja que $M\\cap G$ conté els pols mentre que la imatge de la restricció no els conté. Per tant, aquest $G$ no permet aplicar la Definició 3, tot i que la conclusió que la restricció és una carta regular és correcta amb una elecció adequada de $G$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11399,
+              "input_tokens": 4387,
+              "output_tokens": 1250,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11000,
+              "input_tokens": 3374,
+              "output_tokens": 1158,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "per tant, segons la Definició 3 del Tema 6, aquesta restricció és una carta regular",
+                "defensa": "La conclusió és certa en aquest cas: la inversa sobre la imatge ve donada per v=\\arcsin(z/R) i per l'argument únic u\\in(0,2\\pi) de x+iy amb el tall sobre el semiplà retirat. Aquestes funcions són contínues a M\\cap G, de manera que la restricció és efectivament un homeomorfisme i la defensa de la conclusió aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "imprecisio",
+                "explicacio": "S'ha comprovat la bijectivitat, la regularitat i la igualtat de la imatge amb M\\cap G, però no s'ha justificat explícitament que la inversa sigui contínua, condició exigida per considerar la parametrització una carta segons la definició citada. És una omissió menor perquè, amb aquest tall concret, la continuïtat de la inversa es comprova rutinàriament mitjançant les funcions angulars indicades."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 4 («la restricció és bijectiva sobre la seva imatge. Si $M$ és l'esfera») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9291,
+              "input_tokens": 4491,
+              "output_tokens": 1042,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12371,
+              "input_tokens": 3413,
+              "output_tokens": 1299,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "Si $M$ és l'esfera i $G=\\mathbb R^3\\setminus\\{(x,0,z):x>0\\}$, aleshores $G$ és obert i $\\varphi(\\Omega)=M\\cap G$",
+                "defensa": "El conjunt eliminat $A=\\{(x,0,z):x>0\\}$ no és tancat: per exemple, $(1/n,0,0)\\in A$ convergeix a $(0,0,0)\\notin A$. Per tant, el seu complement $G$ no és obert. A més, els pols $(0,0,\\pm R)$ pertanyen a $M\\cap G$, però no pertanyen a $\\varphi(\\Omega)$ perquè $v$ no pot valer $\\pm\\pi/2$. Així, tampoc no és certa la igualtat afirmada. La defensa no aguanta. Es pot corregir prenent $G=\\mathbb R^3\\setminus\\{(x,0,z):x\\geq0\\}$, que sí que és obert i satisfà $\\varphi(\\Omega)=M\\cap G$.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "El conjunt $G$ proposat no és obert i no compleix $\\varphi(\\Omega)=M\\cap G$, ja que $M\\cap G$ conté els pols mentre que la imatge de la restricció no els conté. Per tant, aquest $G$ no permet aplicar la Definició 3, tot i que la conclusió que la restricció és una carta regular és correcta amb una elecció adequada de $G$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: dona la parametrització indicada, comprova que la imatge és l'esfera, n'estableix la regularitat, calcula correctament el diferencial i el seu rang, detecta la degeneració als pols i justifica adequadament la restricció a una carta regular que omet un meridià.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4984,
+          "input_tokens": 2316,
+          "output_tokens": 677,
+          "cached_tokens": 2313
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 10938,
+          "input_tokens": 2651,
+          "output_tokens": 1151,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "Per la Definició 3 del Tema 6, la restricció de $\\varphi$ a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, ja que $\\operatorname{rang}D\\varphi=2$ en tot aquest obert.",
+            "gravetat": "error",
+            "explicacio": "Tenir rang $2$ és necessari, però no és suficient per aplicar la Definició 3: també cal justificar que la restricció és bijectiva sobre la seva imatge, que és un homeomorfisme i que aquesta imatge es pot escriure com $M\\cap G$ per a algun obert $G\\subseteq\\mathbb R^3$. En aquest cas la conclusió és certa, però no se segueix només del càlcul del rang."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 2, fragment 3: «Per la Definició 3 del Tema 6, la restricció de $\\varphi$ a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, ja que $\\operatorname{rang}D\\varphi=2$ en tot aquest obert.» — Tenir rang $2$ és necessari, però no és suficient per aplicar la Definició 3: també cal justificar que la restricció és bijectiva sobre la seva imatge, que és un homeomorfisme i que aquesta imatge es pot escriure com $M\\cap G$ per a algun obert $G\\subseteq\\mathbb R^3$. En aquest cas la conclusió és certa, però no se segueix només del càlcul del rang."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 11392,
+          "input_tokens": 2531,
+          "output_tokens": 1398,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3592,
+          "input_tokens": 2819,
+          "output_tokens": 269,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135098.4590075
+}

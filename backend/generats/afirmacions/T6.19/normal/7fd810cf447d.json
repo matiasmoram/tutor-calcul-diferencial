@@ -1,0 +1,450 @@
+{
+  "id": "7fd810cf447d",
+  "font": "T6.19",
+  "tema": 6,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $\\mathbf{a}\\in M$ és un mínim local estricte de $f$ condicionat a $M$ i $\\boldsymbol{\\lambda}$ és el multiplicador de Lagrange corresponent, aleshores la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és definida positiva sobre $T_M(\\mathbf{a})$.",
+      "veredicte": "fals",
+      "concepte": "Segon ordre condicionat",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $M=\\{(x,y)\\in\\mathbb{R}^2:y=0\\}$, definit per $\\Phi(x,y)=y$, $f(x,y)=x^4$ i $\\mathbf{a}=(0,0)$. És un mínim estricte condicionat, però la forma quadràtica de la hessiana de Lagrange és nul·la sobre tot l'espai tangent.",
+      "resolucio": "Com que $D\\Phi=(0,1)$ té rang $1$, $M$ és una $1$-varietat i $T_M(0,0)=\\{(v,0):v\\in\\mathbb{R}\\}$. Sobre $M$, $f(x,0)=x^4>0=f(0,0)$ si $x\\neq0$, de manera que $(0,0)$ és un mínim local estricte condicionat. La condició de Lagrange dona $\\lambda=0$, i per tant $F=f$. Ara bé, $HF(0,0)$ és la matriu nul·la, així que $q_{HF(0,0)}(v,0)=0$ per a tot $v$. Per tant, la forma no és definida positiva sobre $T_M(0,0)$.",
+      "idees_clau": [
+        "$D\\Phi=(0,1)$ garanteix la regularitat de la restricció",
+        "$f|_M(x)=x^4$ té un mínim estricte a $0$",
+        "el multiplicador corresponent és $\\lambda=0$",
+        "la hessiana s'anul·la a l'origen i només és semidefinida positiva"
+      ],
+      "pista": "Un mínim estricte ha de tenir necessàriament curvatura quadràtica estrictament positiva, o pot aparèixer per un terme d'ordre superior?",
+      "teoria": [
+        "T6.10",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La restricció és regular perquè la derivada de l'equació respecte de $y$ val $1$",
+          "tipus": "igualtat",
+          "expressio": "diff(y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "La derivada de la funció restringida s'anul·la a l'origen",
+          "tipus": "limit",
+          "expressio": "diff(x**4,x)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La segona derivada de la funció restringida",
+          "tipus": "igualtat",
+          "expressio": "diff(diff(x**4,x),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "12*x**2",
+          "estat": "ok",
+          "calculat": "12*x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "La segona derivada també s'anul·la a l'origen",
+          "tipus": "limit",
+          "expressio": "diff(diff(x**4,x),x)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem $M=\\{(x,y):y=0\\}$, $\\Phi(x,y)=y$, $f(x,y)=x^4$ i $\\mathbf a=(0,0)$. La restricció és $f|_M=x^4$, amb mínim local estricte a $\\mathbf a$, però $\\boldsymbol\\lambda=0$ i la hessiana de $F=f$ és nul·la sobre $T_M(\\mathbf a)=\\langle(1,0)\\rangle$, no definida positiva.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $(\\mathbf{a},\\boldsymbol{\\lambda})$ és un punt crític de la funció de Lagrange i la forma quadràtica de la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és indefinida sobre $\\mathbb{R}^n$, aleshores $\\mathbf{a}$ és un punt de sella de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Hessiana sobre el tangent",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M=\\{(x,0):x\\in\\mathbb{R}\\}$, $f(x,y)=x^2-y^2$, $\\mathbf{a}=(0,0)$ i $\\lambda=0$.",
+      "resolucio": "La restricció és regular perquè $D\\Phi=(0,1)$ té rang $1$ en tot $G$, i $T_M(0,0)=\\langle(1,0)\\rangle$. Com que $\\nabla f(0,0)=(0,0)$, $((0,0),0)$ és un punt crític de la funció de Lagrange i $F=f$. La forma quadràtica ambiental és $2v_1^2-2v_2^2$, que és indefinida sobre $\\mathbb{R}^2$. En canvi, sobre el tangent, on $v_2=0$, val $2v_1^2$ i és definida positiva. De fet, $f(x,0)=x^2$, de manera que $(0,0)$ és un mínim local estricte condicionat a $M$, no un punt de sella.",
+      "idees_clau": [
+        "la hessiana ambiental té signes oposats",
+        "les direccions negatives són normals a la varietat",
+        "sobre $T_M(0,0)$ la forma és definida positiva",
+        "la restricció $f|_M=x^2$ té un mínim estricte"
+      ],
+      "pista": "Les direccions que fan negativa la forma quadràtica són necessàriament direccions admissibles dins la varietat?",
+      "teoria": [
+        "T6.10",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Segona derivada respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**2,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**2,y,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2",
+          "estat": "ok",
+          "calculat": "-2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Restricció de $f$ a $M$",
+          "tipus": "igualtat",
+          "expressio": "x**2-0**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "x**2",
+          "estat": "ok",
+          "calculat": "x**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem \\(\\Phi(x,y)=y\\), \\(M=\\{y=0\\}\\), \\(f(x,y)=x^2-y^2\\), \\(\\mathbf a=(0,0)\\) i \\(\\lambda=0\\). La hessiana de \\(F=f\\) és \\(\\operatorname{diag}(2,-2)\\), indefinida sobre \\(\\mathbb{R}^2\\), però sobre \\(M\\) tenim \\(f(x,0)=x^2\\), de manera que l'origen és un mínim local estricte condicionat.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Sigui $(\\mathbf{a},\\boldsymbol{\\lambda})$ un punt crític de la funció de Lagrange, posem $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$, i sigui $\\rho:\\Omega\\subseteq\\mathbb{R}^m\\to M$ una parametrització local de classe $\\mathcal{C}^2$ amb $\\rho(\\mathbf{b})=\\mathbf{a}$. Aleshores $H(f\\circ\\rho)(\\mathbf{b})=D\\rho(\\mathbf{b})^T HF(\\mathbf{a})D\\rho(\\mathbf{b})$.",
+      "veredicte": "cert",
+      "concepte": "Hessiana en coordenades",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $\\rho(\\mathbf{u})\\in M$, tenim $\\Phi(\\rho(\\mathbf{u}))=0$ i, per tant, $f\\circ\\rho=F\\circ\\rho$. La regla de la cadena de segon ordre dona $H(F\\circ\\rho)(\\mathbf{b})=D\\rho(\\mathbf{b})^T HF(\\mathbf{a})D\\rho(\\mathbf{b})+\\sum_{k=1}^n F_{x_k}(\\mathbf{a})H\\rho_k(\\mathbf{b})$. Com que $(\\mathbf{a},\\boldsymbol{\\lambda})$ és crític per a la funció de Lagrange, $\\nabla F(\\mathbf{a})=0$ i el sumatori s'anul·la. Això prova la igualtat afirmada.",
+      "idees_clau": [
+        "sobre la varietat es compleix $f\\circ\\rho=F\\circ\\rho$",
+        "la regla de la cadena de segon ordre conté un terme amb $\\nabla F(\\mathbf{a})$",
+        "la criticalitat de Lagrange anul·la aquest terme"
+      ],
+      "pista": "Quin terme addicional apareix en calcular la hessiana d'una composició, i què li passa en un punt crític de la funció de Lagrange?",
+      "teoria": [
+        "T6.10",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que \\(\\Phi\\circ\\rho=0\\), tenim \\(F\\circ\\rho=f\\circ\\rho\\). La regla de la cadena de segon ordre dona el terme \\(D\\rho(\\mathbf b)^T HF(\\mathbf a)D\\rho(\\mathbf b)\\) més termes que contenen \\(\\nabla F(\\mathbf a)\\), els quals s'anul·len perquè \\((\\mathbf a,\\boldsymbol\\lambda)\\) és crític de Lagrange.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $\\mathbf{a}\\in M$ és un mínim local, no necessàriament estricte, de $f$ condicionat a $M$, i $\\boldsymbol{\\lambda}$ és el multiplicador de Lagrange corresponent, aleshores la forma quadràtica de la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és semidefinida positiva sobre $T_M(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Necessitat de segon ordre",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Sigui $\\rho$ una parametrització local de $M$ amb $\\rho(\\mathbf{b})=\\mathbf{a}$. Aleshores $\\mathbf{b}$ és un mínim local de $g=f\\circ\\rho=F\\circ\\rho$. Per la condició necessària de segon ordre, $q_{Hg(\\mathbf{b})}(\\mathbf{v})\\geq0$ per a tot $\\mathbf{v}\\in\\mathbb{R}^m$. Com que $\\nabla F(\\mathbf{a})=0$, tenim $q_{Hg(\\mathbf{b})}(\\mathbf{v})=q_{HF(\\mathbf{a})}(D\\rho(\\mathbf{b})\\mathbf{v})$. Finalment, $\\operatorname{Im}D\\rho(\\mathbf{b})=T_M(\\mathbf{a})$, i per tant $q_{HF(\\mathbf{a})}$ és semidefinida positiva sobre l'espai tangent.",
+      "idees_clau": [
+        "traslladar el mínim condicionat a una parametrització local",
+        "aplicar la condició necessària de segon ordre",
+        "usar la identitat entre les formes quadràtiques",
+        "la imatge de $D\\rho$ és l'espai tangent"
+      ],
+      "pista": "Quina condició de segon ordre satisfà necessàriament la funció $f\\circ\\rho$ en les coordenades locals de la varietat?",
+      "teoria": [
+        "T6.10",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema 19(v), tot mínim local condicionat implica que la forma quadràtica de la hessiana del Lagrangià amb el multiplicador corresponent és semidefinida positiva sobre l'espai tangent. Això també resulta d'aplicar la condició necessària de segon ordre a una parametrització local de $M$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $\\mathcal{C}^2$, $\\mathbf{a}\\in M$ i $f$ una funció de classe $\\mathcal{C}^2$ en un entorn de $\\mathbf{a}$. Suposem que, prop de $\\mathbf{a}$, $M$ està definida regularment, amb funcions de classe $\\mathcal{C}^2$, tant per $\\Phi:\\mathbb{R}^n\\to\\mathbb{R}^{n-m}$ com per $\\Psi:\\mathbb{R}^n\\to\\mathbb{R}^{n-m}$. Si $\\boldsymbol{\\lambda}$ i $\\boldsymbol{\\mu}$ són els multiplicadors corresponents a un mateix punt crític condicionat $\\mathbf{a}$, aleshores les formes quadràtiques de $H(f-\\boldsymbol{\\lambda}\\cdot\\Phi)(\\mathbf{a})$ i $H(f-\\boldsymbol{\\mu}\\cdot\\Psi)(\\mathbf{a})$ coincideixen sobre $T_M(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Invariància de la hessiana",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Prenem una parametrització local $\\rho$ amb $\\rho(\\mathbf{b})=\\mathbf{a}$ i posem $F_\\Phi=f-\\boldsymbol{\\lambda}\\cdot\\Phi$ i $F_\\Psi=f-\\boldsymbol{\\mu}\\cdot\\Psi$. Sobre la varietat, $F_\\Phi\\circ\\rho=f\\circ\\rho=F_\\Psi\\circ\\rho$. A més, $\\nabla F_\\Phi(\\mathbf{a})=\\nabla F_\\Psi(\\mathbf{a})=0$. Per la regla de la cadena, per a tot $\\mathbf{v}\\in\\mathbb{R}^m$, les dues formes aplicades a $D\\rho(\\mathbf{b})\\mathbf{v}$ coincideixen amb $q_{H(f\\circ\\rho)(\\mathbf{b})}(\\mathbf{v})$. Com que $\\operatorname{Im}D\\rho(\\mathbf{b})=T_M(\\mathbf{a})$, coincideixen sobre tot l'espai tangent.",
+      "idees_clau": [
+        "les dues funcions de Lagrange coincideixen amb $f$ sobre $M$",
+        "els seus gradients s'anul·len al punt crític",
+        "la composició amb una mateixa parametrització dona la mateixa hessiana",
+        "$D\\rho$ recorre tot l'espai tangent"
+      ],
+      "pista": "Què obtenim en compondre amb una mateixa parametrització local les dues funcions de Lagrange amb els multiplicadors fixats?",
+      "teoria": [
+        "T6.3",
+        "T6.10",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si $\\rho$ és una carta amb $\\rho(\\mathbf b)=\\mathbf a$, les dues funcions de Lagrange coincideixen amb $f$ sobre $M$ i tenen gradient nul a $\\mathbf a$. Per tant, $D\\rho(\\mathbf b)^T H(f-\\boldsymbol\\lambda\\cdot\\Phi)(\\mathbf a)D\\rho(\\mathbf b)=H(f\\circ\\rho)(\\mathbf b)=D\\rho(\\mathbf b)^T H(f-\\boldsymbol\\mu\\cdot\\Psi)(\\mathbf a)D\\rho(\\mathbf b)$; com que la imatge de $D\\rho(\\mathbf b)$ és $T_M(\\mathbf a)$, les formes hi coincideixen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $(\\mathbf{a},\\boldsymbol{\\lambda})$ és un punt crític de la funció de Lagrange i la forma quadràtica de la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és definida positiva sobre $T_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$ condicionat a $M$.",
+      "veredicte": "cert",
+      "concepte": "Suficiència de segon ordre",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Prenem una parametrització local $\\rho$ de $M$ amb $\\rho(\\mathbf{b})=\\mathbf{a}$. Com que $F\\circ\\rho=f\\circ\\rho$ i $\\nabla F(\\mathbf{a})=0$, la regla de la cadena dona $H(F\\circ\\rho)(\\mathbf{b})=D\\rho(\\mathbf{b})^T HF(\\mathbf{a})D\\rho(\\mathbf{b})$. La imatge de $D\\rho(\\mathbf{b})$ és $T_M(\\mathbf{a})$ i $D\\rho(\\mathbf{b})$ és injectiva. Per tant, aquesta hessiana és definida positiva. El criteri de segon ordre aplicat a $f\\circ\\rho$ dona un mínim local estricte en $\\mathbf{b}$, que correspon a un mínim local estricte condicionat en $\\mathbf{a}$.",
+      "idees_clau": [
+        "parametritzar localment la varietat",
+        "usar que $F\\circ\\rho=f\\circ\\rho$",
+        "relacionar les hessianes mitjançant $D\\rho^T HF D\\rho$",
+        "aplicar el criteri de segon ordre en les coordenades locals"
+      ],
+      "pista": "Com es transforma la forma quadràtica de $HF(\\mathbf{a})$ quan es compon $F$ amb una parametrització local de $M$?",
+      "teoria": [
+        "T6.3",
+        "T6.10",
+        "T6.19"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "És exactament la condició suficient del teorema 19(ii): en una carta local, la hessiana de la restricció és congruent a la restricció de $HF(\\mathbf a)$ a $T_M(\\mathbf a)$. La positivitat definida implica, pel criteri de la segona derivada, un mínim local estricte condicionat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $(\\mathbf{a},\\boldsymbol{\\lambda})$ és un punt crític de la funció de Lagrange i la forma quadràtica de la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és semidefinida positiva sobre $T_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Semidefinitud condicionada",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M=\\{(x,0):x\\in\\mathbb{R}\\}$, $f(x,y)=x^3$, $\\mathbf{a}=(0,0)$ i $\\lambda=0$.",
+      "resolucio": "Tenim $D\\Phi(x,y)=(0,1)$, de rang $1$ en tot $G$, i $T_M(0,0)=\\langle(1,0)\\rangle$. Com que $\\nabla f(0,0)=(0,0)$, el parell $((0,0),0)$ és crític per a la funció de Lagrange. Ara $F=f$ i $HF(0,0)$ és la matriu nul·la, de manera que la seva forma quadràtica és semidefinida positiva sobre el tangent. Però $f(t,0)=t^3$: en qualsevol entorn de l'origen pren valors positius per a $t>0$ i negatius per a $t<0$. Així, $(0,0)$ no és un mínim local condicionat, sinó un punt de sella condicionat.",
+      "idees_clau": [
+        "la restricció és $t\\mapsto t^3$",
+        "el parell amb $\\lambda=0$ és crític",
+        "la hessiana restringida és nul·la i, per tant, semidefinida positiva",
+        "la semidefinitud no és una condició suficient"
+      ],
+      "pista": "Què passa en una variable quan la primera i la segona derivades s'anul·len en un punt?",
+      "teoria": [
+        "T6.12",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Primera derivada de la restricció",
+          "tipus": "igualtat",
+          "expressio": "diff(x**3,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*x**2",
+          "estat": "ok",
+          "calculat": "3*x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de la restricció",
+          "tipus": "igualtat",
+          "expressio": "diff(x**3,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "6*x",
+          "estat": "ok",
+          "calculat": "6*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la restricció al costat negatiu",
+          "tipus": "igualtat",
+          "expressio": "(-t)**3",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-t**3",
+          "estat": "ok",
+          "calculat": "-t**3",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem \\(\\Phi(x,y)=y\\), \\(M=\\{y=0\\}\\), \\(f(x,y)=x^3\\), \\(\\mathbf a=(0,0)\\) i \\(\\lambda=0\\). És un punt crític de Lagrange i la hessiana restringida al tangent és nul·la, per tant semidefinida positiva, però \\(f(x,0)=x^3\\) pren valors dels dos signes prop de l'origen.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $\\mathbf{a}\\in M$ i existeix $\\boldsymbol{\\lambda}\\in\\mathbb{R}^{n-m}$ tal que la forma quadràtica de la hessiana de $F(\\mathbf{x})=f(\\mathbf{x})-\\boldsymbol{\\lambda}\\cdot\\Phi(\\mathbf{x})$ és definida positiva sobre $T_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Criticalitat de Lagrange",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M=\\{(x,0):x\\in\\mathbb{R}\\}$, $f(x,y)=x+x^2$, $\\mathbf{a}=(0,0)$ i $\\lambda=0$.",
+      "resolucio": "La funció $\\Phi$ és de classe $\\mathcal{C}^2$ i $D\\Phi(x,y)=(0,1)$ té rang $1$ en tot $G$. A més, $T_M(0,0)=\\langle(1,0)\\rangle$. Per a $\\lambda=0$ tenim $F=f$ i, si $\\mathbf{v}=(v_1,0)\\in T_M(0,0)$, $q_{HF(0,0)}(\\mathbf{v})=2v_1^2>0$ quan $\\mathbf{v}\\neq0$. Tanmateix, sobre $M$ és $f(x,0)=x+x^2$, i $f(-1/k,0)=(1-k)/k^2<0=f(0,0)$ per a tot enter $k>1$, amb $(-1/k,0)\\to(0,0)$. Per tant, $\\mathbf{a}$ no és un mínim local. La hipòtesi que falta és que $(\\mathbf{a},\\boldsymbol{\\lambda})$ sigui un punt crític de la funció de Lagrange; de fet, $\\nabla F(0,0)=(1,0)\\neq0$.",
+      "idees_clau": [
+        "$D\\Phi=(0,1)$ té rang complet en tot $G$",
+        "la hessiana restringida al tangent dona $2v_1^2$",
+        "el punt no és crític per a la funció de Lagrange",
+        "els punts $(-1/k,0)$ tenen valors menors i convergeixen a l'origen"
+      ],
+      "pista": "La informació de segon ordre pot garantir un extrem si el terme de primer ordre no s'anul·la?",
+      "teoria": [
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Primera derivada de la restricció de $f$ a $M$",
+          "tipus": "igualtat",
+          "expressio": "diff(x+x**2,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1+2*x",
+          "estat": "ok",
+          "calculat": "2*x + 1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de la restricció de $f$ a $M$",
+          "tipus": "igualtat",
+          "expressio": "diff(x+x**2,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de $f$ en els punts $(-1/k,0)$",
+          "tipus": "igualtat",
+          "expressio": "-1/k+1/k**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "(1-k)/k**2",
+          "estat": "ok",
+          "calculat": "(1 - k)/k**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem \\(G=\\mathbb{R}^2\\), \\(\\Phi(x,y)=y\\), \\(M=\\{y=0\\}\\), \\(f(x,y)=x+x^2\\), \\(\\mathbf a=(0,0)\\) i \\(\\lambda=0\\). La hessiana de \\(F=f\\) és definida positiva sobre \\(T_M(\\mathbf a)=\\langle(1,0)\\rangle\\), però \\(f(x,0)=x+x^2<0=f(0,0)\\) per a \\(x<0\\) prou petit.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 44435,
+          "input_tokens": 18567,
+          "output_tokens": 6205,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot punt, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ no buit, i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $(\\mathbf{a},\\boldsymbol{\\lambda})$ és un punt crític de la funció de Lagrange i la forma quadràtica de $Hf(\\mathbf{a})$ és definida positiva sobre $T_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$ condicionat a $M$.",
+            "motius": [
+              "auditoria: la resolució o el contraexemple no és correcte: El contraexemple no especifica l'obert G i només comprova que \\Phi és regular sobre M. Si s'entén que \\Phi(x,y)=x^2+y^2-1 està definida en G=\\mathbb{R}^2, aleshores D\\Phi(0,0)=(0,0) i no té rang 1 en tot punt de G, com exigeix l'afirmació. El contraexemple es podria completar prenent, per exemple, G=\\mathbb{R}^2\\setminus\\{(0,0)\\}, però aquesta elecció no consta en la resolució."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8215,
+          "input_tokens": 17029,
+          "output_tokens": 1045,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 11575,
+          "input_tokens": 18613,
+          "output_tokens": 1249,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 34514,
+          "input_tokens": 19834,
+          "output_tokens": 4709,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8506,
+          "input_tokens": 16869,
+          "output_tokens": 1123,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 3807,
+          "input_tokens": 18189,
+          "output_tokens": 346,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798135211.6703377
+}

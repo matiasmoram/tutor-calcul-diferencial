@@ -1,0 +1,229 @@
+{
+  "id": "5be87427203c",
+  "exercici": "t6-2g",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de l'eix",
+      "pas": "direccio",
+      "fragments": [
+        "La recta és la intersecció dels plans amb vectors normals $\\mathbf n_1=(1,1,0)$ i $\\mathbf n_2=(0,2,-1)$. Un vector director és perpendicular a tots dos i es pot calcular fent $\\mathbf n_1\\times\\mathbf n_2=(-1,1,2)$.",
+        "En efecte, $(-1)+1=0$ i $2\\cdot1-2=0$, de manera que aquest vector satisfà les equacions homogènies associades als dos plans. Per tant, podem prendre com a direcció de l'eix $\\mathbf d=(-1,1,2)$."
+      ]
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "L'equació de l'el·lipse es pot escriure en forma canònica com $\\frac{(x-1)^2}{4}+y^2=1$. Així, els seus semieixos tenen longituds $2$ i $1$, i el centre és $(1,0)$.",
+        "Prenent $x-1=2\\cos\\theta$ i $y=\\sin\\theta$, i tenint en compte que la base és al pla $XY$, obtenim $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$. Per tant, una parametrització de la base és $\\beta(\\theta)$, amb $\\theta\\in[0,2\\pi]$."
+      ],
+      "fragments_errats": [
+        "L'equació de l'el·lipse es pot escriure en forma canònica com $\\frac{(x-1)^2}{4}+y^2=1$. Així, els seus semieixos tenen longituds $2$ i $1$, i el centre és $(1,0)$.",
+        "Prenent $x-1=2\\cos\\theta$ i $y=\\sin(2\\theta)$, i tenint en compte que la base és al pla $XY$, obtenim $\\beta(\\theta)=(1+2\\cos\\theta,\\sin(2\\theta),0)$. Per tant, una parametrització de la base és $\\beta(\\theta)$, amb $\\theta\\in[0,2\\pi]$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Prenent $x-1=2\\cos\\theta$ i $y=\\sin(2\\theta)$",
+        "inici": 0,
+        "fi": 45,
+        "tipus": "calcul",
+        "explicacio": "Aquesta tria no satisfà en general l’equació de l’el·lipse, ja que en substituir-hi s’obté $\\cos^2\\theta+\\sin^2(2\\theta)$, que no és sempre igual a $1$.",
+        "correccio": "Cal prendre $x-1=2\\cos\\theta$ i $y=\\sin\\theta$, de manera que $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$.",
+        "pista": "Quin resultat s’obté en substituir les expressions proposades per a $x-1$ i $y$ en l’equació canònica de l’el·lipse?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. Al fragment 2, l'ús de $\\sin(2\\theta)$ fa que la corba proposada no sigui l'el·lipse base.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Prenent $x-1=2\\cos\\theta$ i $y=\\sin(2\\theta)$",
+            "defensa": "En substituir aquestes expressions a l'equació canònica s'obté $\\frac{(x-1)^2}{4}+y^2=\\cos^2\\theta+\\sin^2(2\\theta)$, que no és idènticament igual a $1$. Per exemple, per a $\\theta=\\frac{\\pi}{2}$ val $0$, i el punt obtingut és el centre $(1,0)$, que no pertany a l'el·lipse. La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "Cal prendre $y=\\sin\\theta$, amb el mateix angle emprat en $x-1=2\\cos\\theta$. L'elecció $y=\\sin(2\\theta)$ no satisfà en general l'equació de l'el·lipse."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, una parametrització de la base és $\\beta(\\theta)$, amb $\\theta\\in[0,2\\pi]$.",
+            "defensa": "La corba proposada no té la base com a imatge: conté punts que no són a l'el·lipse i n'omet d'altres. Per exemple, $\\beta(\\frac{\\pi}{2})=(1,0,0)$ no pertany a la base; a més, el punt $(1,1,0)$ de l'el·lipse no s'assoleix, perquè $x=1$ obliga $\\cos\\theta=0$ i aleshores $\\sin(2\\theta)=0$. La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'elecció errònia $y=\\sin(2\\theta)$. La parametrització correcta és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6318,
+              "input_tokens": 3785,
+              "output_tokens": 694,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7479,
+              "input_tokens": 2626,
+              "output_tokens": 834,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Prenent $x-1=2\\cos\\theta$ i $y=\\sin(2\\theta)$",
+                "defensa": "En substituir aquestes expressions a l'equació canònica s'obté $\\frac{(x-1)^2}{4}+y^2=\\cos^2\\theta+\\sin^2(2\\theta)$, que no és idènticament igual a $1$. Per exemple, per a $\\theta=\\frac{\\pi}{2}$ val $0$, i el punt obtingut és el centre $(1,0)$, que no pertany a l'el·lipse. La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "Cal prendre $y=\\sin\\theta$, amb el mateix angle emprat en $x-1=2\\cos\\theta$. L'elecció $y=\\sin(2\\theta)$ no satisfà en general l'equació de l'el·lipse."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, una parametrització de la base és $\\beta(\\theta)$, amb $\\theta\\in[0,2\\pi]$.",
+                "defensa": "La corba proposada no té la base com a imatge: conté punts que no són a l'el·lipse i n'omet d'altres. Per exemple, $\\beta(\\frac{\\pi}{2})=(1,0,0)$ no pertany a la base; a més, el punt $(1,1,0)$ de l'el·lipse no s'assoleix, perquè $x=1$ obliga $\\cos\\theta=0$ i aleshores $\\sin(2\\theta)=0$. La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'elecció errònia $y=\\sin(2\\theta)$. La parametrització correcta és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base en la direcció $\\mathbf d$ i definim $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d$. Així, $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$.",
+        "Aquesta aplicació és de classe $\\mathcal C^1$, i la seva matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&-1\\\\ \\cos\\theta&1\\\\ 0&2\\end{pmatrix}$. La primera columna $(-2\\sin\\theta,\\cos\\theta,0)$ no s'anul·la mai, mentre que la segona $(-1,1,2)$ té tercera component no nul·la; per tant, són linealment independents i $\\operatorname{rang}D\\varphi=2$."
+      ],
+      "fragments_errats": [
+        "Desplacem cada punt de la base en la direcció $\\mathbf d$ i definim $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d$. Així, $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$.",
+        "Aquesta aplicació és de classe $\\mathcal C^1$, i la seva matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&-1\\\\ \\cos\\theta&1\\\\ 0&2\\end{pmatrix}$. La primera columna $(-2\\sin\\theta,\\cos\\theta,0)$ no s'anul·la mai, mentre que la segona $(-1,1,2)$ té tercera component no nul·la; per tant, són ortogonals i $\\operatorname{rang}D\\varphi=2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "són ortogonals",
+        "inici": 307,
+        "fi": 321,
+        "tipus": "logica",
+        "explicacio": "Tenir components terceres diferents no implica que els vectors siguin ortogonals; de fet, el seu producte escalar és $2\\sin\\theta+\\cos\\theta$, que no és sempre zero.",
+        "correccio": "Ha de dir «per tant, són linealment independents»: en una combinació lineal nul·la, la tercera component obliga que el coeficient de $(-1,1,2)$ sigui zero, i l'altre també ho és perquè la primera columna no s'anul·la mai.",
+        "pista": "Quin és el producte escalar de les dues columnes, per exemple quan $\\theta=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La parametrització, el diferencial i la conclusió que el rang és $2$ són correctes. L'únic error és afirmar que les columnes són ortogonals; en realitat només cal observar que són linealment independents.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per tant, són ortogonals i $\\operatorname{rang}D\\varphi=2$",
+            "defensa": "El producte escalar de les columnes és $(-2\\sin\\theta)(-1)+(\\cos\\theta)(1)+0\\cdot2=2\\sin\\theta+\\cos\\theta$, que no és zero per a tot $\\theta$; per exemple, per a $\\theta=0$ val $1$. Per tant, la defensa de l'ortogonalitat no aguanta. Tanmateix, el rang sí que és $2$: la primera columna és no nul·la i té tercera component zero, mentre que la segona té tercera component $2$, de manera que no poden ser linealment dependents.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "És fals que les dues columnes siguin ortogonals. La conclusió sobre el rang és correcta, però s'obté per independència lineal a partir de les terceres components, no pas per ortogonalitat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 5849,
+              "input_tokens": 3789,
+              "output_tokens": 605,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5627,
+              "input_tokens": 2851,
+              "output_tokens": 613,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La primera columna $(-2\\sin\\theta,\\cos\\theta,0)$ no s'anul·la mai, mentre que la segona $(-1,1,2)$ també és sempre no nul·la; per tant, són linealment independents i $\\operatorname{rang}D\\varphi=2$.",
+                "defensa": "En general, que dos vectors siguin no nuls no implica que siguin linealment independents. Tanmateix, per als vectors concrets mostrats, el segon té tercera component igual a $2$, mentre que el primer té tercera component $0$ i no és mai nul perquè $\\sin\\theta$ i $\\cos\\theta$ no poden anul·lar-se simultàniament. Per tant, no poden ser proporcionals i sí que són linealment independents. La defensa de la conclusió aguanta, però no exactament amb la justificació explícita donada.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "imprecisio",
+                "explicacio": "La conclusió $\\operatorname{rang}D\\varphi=2$ és correcta, però el connector «per tant» sembla deduir la independència només del fet que les dues columnes són no nul·les, cosa que no és suficient en general. Cal esmentar la diferència en la tercera component."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («la segona $(-1,1,2)$ també és sempre no nul·la; per tant, són linealment independents») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 5288,
+              "input_tokens": 3899,
+              "output_tokens": 464,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5074,
+              "input_tokens": 2849,
+              "output_tokens": 536,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per tant, són ortogonals i $\\operatorname{rang}D\\varphi=2$",
+                "defensa": "El producte escalar de les columnes és $(-2\\sin\\theta)(-1)+(\\cos\\theta)(1)+0\\cdot2=2\\sin\\theta+\\cos\\theta$, que no és zero per a tot $\\theta$; per exemple, per a $\\theta=0$ val $1$. Per tant, la defensa de l'ortogonalitat no aguanta. Tanmateix, el rang sí que és $2$: la primera columna és no nul·la i té tercera component zero, mentre que la segona té tercera component $2$, de manera que no poden ser linealment dependents.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "És fals que les dues columnes siguin ortogonals. La conclusió sobre el rang és correcta, però s'obté per independència lineal a partir de les terceres components, no pas per ortogonalitat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: troba la direcció de l'eix, parametritza adequadament l'el·lipse, construeix el cilindre per translació i comprova que la diferencial té rang 2 a tot arreu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5324,
+          "input_tokens": 2018,
+          "output_tokens": 685,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2378,
+          "input_tokens": 2341,
+          "output_tokens": 175,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134606.2227547
+}

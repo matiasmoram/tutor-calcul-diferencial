@@ -86,9 +86,12 @@ def grading_schema(n_ideas: int) -> JsonObject:
     """One answer. The evidence comes before the judgement it supports."""
     number: JsonObject = {"type": "integer", "enum": list(range(1, n_ideas + 1))}
     return _object(
-        ["idees", "tracta_l_afirmacio", "justificacio", "feedback"],
+        ["idees", "comprovacio", "contraexemple", "tracta_l_afirmacio", "justificacio", "feedback"],
         {
             "idees": _array(_object(["num", "cita"], {"num": number, "cita": {"type": "string"}})),
+            # Written out before judging: a false claim is otherwise taken for the reference's true one.
+            "comprovacio": {"type": "string"},
+            "contraexemple": {"type": "string"},
             "tracta_l_afirmacio": {"type": "boolean"},
             "justificacio": {"type": "string", "enum": list(JUSTIFICATIONS)},
             "feedback": {"type": "string"},

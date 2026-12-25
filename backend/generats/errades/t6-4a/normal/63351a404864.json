@@ -1,0 +1,106 @@
+{
+  "id": "63351a404864",
+  "exercici": "t6-4a",
+  "font": "problema",
+  "dificultat": "normal",
+  "fragments": [
+    "El recinte $K$ és la intersecció dels quatre semiespais tancats determinats per $x\\geq0$, $y\\geq0$, $z\\geq0$ i $x+y+z\\leq\\frac{\\pi}{2}$, i és fitat perquè $0\\leq x,y,z\\leq\\frac{\\pi}{2}$. Per Heine-Borel és compacte i, com que $f$ és contínua, el teorema de Weierstrass garanteix que assoleix màxim i mínim absoluts a $K$.",
+    "En tot punt de $K$, els tres sinus són no negatius, de manera que $f(x,y,z)\\geq0$. A més, dins l'interval $[0,\\frac{\\pi}{2}]$ el sinus només s'anul·la a $0$, així que el mínim absolut és $0$ i s'assoleix exactament quan alguna coordenada és nul·la.",
+    "A l'interior de $K$ tenim $0<x,y,z<\\frac{\\pi}{2}$ i, per tant, $f_x=\\cos x\\sin y\\sin z>0$. A més, $D_{(1,-1,0)}f=f_x-f_y$ també és positiu, perquè tots els sinus i cosinus que hi intervenen són positius; en qualsevol cas, $f_x>0$ implica que no hi ha punts crítics interiors.",
+    "El màxim és estrictament positiu, per exemple perquè $f(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{8})>0$. Com que no pot estar a l'interior i a les cares $x=0$, $y=0$ o $z=0$ la funció val $0$, s'ha de trobar a la cara $x+y+z=\\frac{\\pi}{2}$ amb les tres coordenades positives.",
+    "A l'interior relatiu d'aquesta cara apliquem el teorema dels multiplicadors de Lagrange amb $\\Phi(x,y,z)=x+y+z-\\frac{\\pi}{2}$. Obtenim $\\cos x\\sin y\\sin z=\\sin x\\cos y\\sin z=\\sin x\\sin y\\cos z=\\lambda$, i dividint pels sinus, que són positius, resulta $\\cot x=\\cot y=\\cot z$.",
+    "Tenint en compte la restricció $x+y+z=\\frac{\\pi}{2}$, això dona dues possibilitats: $x=y=z=\\frac{\\pi}{6}$ o $(x,y,z)=(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$, llevat de permutacions.",
+    "En el primer punt, $f=(\\frac12)^3=\\frac18$, mentre que en el segon tipus de punt $f=\\sin^2(\\frac{\\pi}{8})\\sin(\\frac{\\pi}{4})=\\frac{\\sqrt2-1}{4}<\\frac18$. A les arestes de la cara obliqua alguna coordenada és nul·la i $f=0$; per tant, el màxim absolut és $\\frac18$, assolit només a $(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6})$, i el mínim absolut és $0$ a les tres cares coordenades."
+  ],
+  "n_enunciat": 0,
+  "errors": [
+    {
+      "id": "e1",
+      "fragment": 3,
+      "cita": "$D_{(1,-1,0)}f=f_x-f_y$ també és positiu",
+      "inici": 98,
+      "fi": 138,
+      "tipus": "desigualtat",
+      "explicacio": "La positivitat de $f_x$ i $f_y$ no determina el signe de la seva diferència. Per exemple, en el punt interior $(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{8})$ es té $f_x=f_y$ i, per tant, aquesta derivada direccional val $0$.",
+      "correccio": "Cal ometre aquesta afirmació; n'hi ha prou amb observar que $f_x>0$, de manera que $\\nabla f\\neq0$ en tot l'interior.",
+      "pista": "Quin valor pren $f_x-f_y$ en un punt interior on $x=y$?"
+    },
+    {
+      "id": "e2",
+      "fragment": 6,
+      "cita": "això dona dues possibilitats: $x=y=z=\\frac{\\pi}{6}$ o $(x,y,z)=(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$",
+      "inici": 54,
+      "fi": 161,
+      "tipus": "logica",
+      "explicacio": "La funció $\\cot$ és injectiva a $(0,\\frac{\\pi}{2})$, així que la igualtat de les tres cotangents obliga a tenir $x=y=z$. De fet, el segon punt proposat no compleix $\\cot x=\\cot z$, perquè $\\cot(\\frac{\\pi}{8})\\neq\\cot(\\frac{\\pi}{4})$.",
+      "correccio": "De $\\cot x=\\cot y=\\cot z$ se segueix $x=y=z$, i la restricció dona l'única possibilitat $x=y=z=\\frac{\\pi}{6}$.",
+      "pista": "El segon punt proposat satisfà realment les tres igualtats obtingudes amb els multiplicadors de Lagrange?"
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució arriba als extrems absoluts correctes i identifica correctament tots els punts on s'assoleixen. Tanmateix, conté una afirmació falsa sobre una derivada direccional i introdueix indegudament una segona família de candidats de Lagrange. Aquests errors no alteren el resultat final perquè la derivada parcial positiva ja descarta l'interior i el candidat espuri dona un valor inferior al màxim correcte.",
+    "problemes": [
+      {
+        "fragment": 3,
+        "cita": "A més, $D_{(1,-1,0)}f=f_x-f_y$ també és positiu, perquè tots els sinus i cosinus que hi intervenen són positius",
+        "gravetat": "error",
+        "explicacio": "La diferència de dues quantitats positives no ha de ser positiva. De fet, $f_x-f_y=\\sin z(\\cos x\\sin y-\\sin x\\cos y)=\\sin z\\sin(y-x)$, que és positiva si $y>x$, nul·la si $y=x$ i negativa si $y<x$. Aquest error no afecta la conclusió posterior, ja que $f_x>0$ ja basta per descartar punts crítics interiors."
+      },
+      {
+        "fragment": 6,
+        "cita": "Tenint en compte la restricció $x+y+z=\\frac{\\pi}{2}$, això dona dues possibilitats: $x=y=z=\\frac{\\pi}{6}$ o $(x,y,z)=(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$, llevat de permutacions.",
+        "gravetat": "error",
+        "explicacio": "Com que $x,y,z\\in(0,\\frac{\\pi}{2})$ i la cotangent és injectiva en aquest interval, $\\cot x=\\cot y=\\cot z$ implica necessàriament $x=y=z$. La restricció dona aleshores únicament $x=y=z=\\frac{\\pi}{6}$. El punt $(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$ compleix la restricció, però no les equacions de Lagrange, perquè $\\cot(\\frac{\\pi}{8})\\ne\\cot(\\frac{\\pi}{4})$."
+      },
+      {
+        "fragment": 7,
+        "cita": "mentre que en el segon tipus de punt $f=\\sin^2(\\frac{\\pi}{8})\\sin(\\frac{\\pi}{4})=\\frac{\\sqrt2-1}{4}<\\frac18$",
+        "gravetat": "consequencia",
+        "explicacio": "El càlcul del valor de $f$ i la desigualtat són correctes, però aquest punt és considerat com una possibilitat només a causa de l'error del fragment anterior: no és una solució de les equacions de Lagrange i, per tant, no és un candidat estacionari de la cara."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.379",
+          "latency_ms": 31801,
+          "input_tokens": 3979,
+          "output_tokens": 3660,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.381",
+          "latency_ms": 10438,
+          "input_tokens": 3751,
+          "output_tokens": 1170,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 3,
+            "cita": "A més, $D_{(1,-1,0)}f=f_x-f_y$ també és positiu, perquè tots els sinus i cosinus que hi intervenen són positius",
+            "gravetat": "error",
+            "explicacio": "La diferència de dues quantitats positives no ha de ser positiva. De fet, $f_x-f_y=\\sin z(\\cos x\\sin y-\\sin x\\cos y)=\\sin z\\sin(y-x)$, que és positiva si $y>x$, nul·la si $y=x$ i negativa si $y<x$. Aquest error no afecta la conclusió posterior, ja que $f_x>0$ ja basta per descartar punts crítics interiors."
+          },
+          {
+            "fragment": 6,
+            "cita": "Tenint en compte la restricció $x+y+z=\\frac{\\pi}{2}$, això dona dues possibilitats: $x=y=z=\\frac{\\pi}{6}$ o $(x,y,z)=(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$, llevat de permutacions.",
+            "gravetat": "error",
+            "explicacio": "Com que $x,y,z\\in(0,\\frac{\\pi}{2})$ i la cotangent és injectiva en aquest interval, $\\cot x=\\cot y=\\cot z$ implica necessàriament $x=y=z$. La restricció dona aleshores únicament $x=y=z=\\frac{\\pi}{6}$. El punt $(\\frac{\\pi}{8},\\frac{\\pi}{8},\\frac{\\pi}{4})$ compleix la restricció, però no les equacions de Lagrange, perquè $\\cot(\\frac{\\pi}{8})\\ne\\cot(\\frac{\\pi}{4})$."
+          },
+          {
+            "fragment": 7,
+            "cita": "mentre que en el segon tipus de punt $f=\\sin^2(\\frac{\\pi}{8})\\sin(\\frac{\\pi}{4})=\\frac{\\sqrt2-1}{4}<\\frac18$",
+            "gravetat": "consequencia",
+            "explicacio": "El càlcul del valor de $f$ i la desigualtat són correctes, però aquest punt és considerat com una possibilitat només a causa de l'error del fragment anterior: no és una solució de les equacions de Lagrange i, per tant, no és un candidat estacionari de la cara."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135681.562744
+}

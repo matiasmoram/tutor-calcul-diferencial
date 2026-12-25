@@ -1,0 +1,246 @@
+{
+  "id": "511de6255e83",
+  "exercici": "t6-14",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El recinte",
+      "pas": "recinte",
+      "fragments": [
+        "Completant quadrats, $x^2+y^2-2x\\leq 0$ equival a $(x-1)^2+y^2\\leq 1$. Juntament amb $x\\geq 1$, això mostra que $D$ és el semidisc dret del disc de centre $(1,0)$ i radi $1$, i en particular $1\\leq x\\leq 2$.",
+        "Com que $D$ està definit per desigualtats no estrictes de funcions contínues, és tancat, i també és fitat; pel teorema de Heine-Borel, és compacte. La funció $f$ és polinòmica i, per tant, contínua, de manera que el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts a $D$.",
+        "Per tant, els extrems absoluts existeixen i només cal estudiar l'interior i la frontera de $D$."
+      ]
+    },
+    {
+      "titol": "Punts crítics interiors",
+      "pas": "interior",
+      "fragments": [
+        "Les derivades parcials són $f_x=4x^3+2xy^2+2y^2$ i $f_y=2x^2y+4xy+24y=2y(x^2+2x+12)$. Com que $x^2+2x+12=(x+1)^2+11>0$, la condició $f_y=0$ obliga que $y=0$.",
+        "Substituint $y=0$ en $f_x=0$, obtenim $4x^3=0$ i, per tant, $x=0$; però $(0,0)\\notin D$ perquè no compleix $x\\geq 1$. Així, no hi ha cap punt crític de $f$ a l'interior de $D$."
+      ]
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Podem agrupar els termes de la funció com $f(x,y)=x^4+y^2(x^2+2x+12)$. En tot punt de $D$ tenim $x\\geq 1$, $y^2\\geq 0$ i $x^2+2x+12>0$, de manera que $f(x,y)\\geq x^4\\geq 1$.",
+        "Perquè hi hagi igualtat cal simultàniament $y=0$ i $x^4=1$; com que $x\\geq 1$, això només passa per $x=1$. Per tant, el mínim absolut és $f(1,0)=1$ i s'assoleix únicament en $(1,0)$."
+      ],
+      "fragments_errats": [
+        "Podem agrupar els termes de la funció com $f(x,y)=x^4+y^2(x^2+2x+12)$. En tot punt de $D$ tenim $x\\geq 1$, $y^2\\geq 0$ i $x^2+2x+12>0$, de manera que $f(x,y)\\geq x^4\\geq 1$.",
+        "Perquè hi hagi igualtat només cal que $x^4=1$; com que $x\\geq 1$, això només passa per $x=1$. Per tant, el mínim absolut és $1$ i s'assoleix en tots els punts $(1,y)$ amb $-1\\leq y\\leq 1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 7,
+        "cita": "només cal que $x^4=1$",
+        "inici": 24,
+        "fi": 45,
+        "tipus": "desigualtat",
+        "explicacio": "Per tenir igualtat a $f(x,y)\\geq x^4\\geq 1$, han de ser igualtats tots dos passos. Com que $x^2+2x+12>0$, el terme afegit només s'anul·la quan $y=0$; no n'hi ha prou que $x^4=1$.",
+        "correccio": "Cal dir que la igualtat exigeix simultàniament $y=0$ i $x^4=1$; com que $x\\geq 1$, el mínim s'assoleix únicament en $(1,0)$.",
+        "pista": "Quan $x=1$ però $y\\neq 0$, el terme $y^2(x^2+2x+12)$ s'anul·la o és estrictament positiu?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte i prova la cota inferior $f\\geq1$. En el fragment 2 s'omet la condició $y=0$ necessària per assolir la igualtat; per això identifica erròniament tot el segment $x=1$ com a conjunt de minimitzadors. El valor mínim $1$ sí que és correcte, però només s'assoleix en $(1,0)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Perquè hi hagi igualtat només cal que $x^4=1$",
+            "defensa": "La igualtat $f(x,y)=1$ exigeix simultàniament $x^4=1$ i $y^2(x^2+2x+12)=0$. Com que el segon coeficient és estrictament positiu, també cal $y=0$. Per exemple, si $x=1$ i $y=1$, aleshores $f(1,1)=1+15=16$, no pas $1$. La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "La condició $x^4=1$ és necessària però no suficient per tenir igualtat en $f(x,y)\\geq x^4\\geq1$; també cal que el terme no negatiu $y^2(x^2+2x+12)$ sigui zero, és a dir, $y=0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, el mínim absolut és $1$ i s'assoleix en tots els punts $(1,y)$ amb $-1\\leq y\\leq 1$.",
+            "defensa": "Els punts $(1,y)$ amb $-1\\leq y\\leq1$ pertanyen a $D$, però en aquests punts $f(1,y)=1+15y^2$. Aquest valor és $1$ únicament quan $y=0$ i és estrictament superior a $1$ quan $y\\neq0$. Així, la defensa de tots aquests punts com a minimitzadors no aguanta; només es manté correcta l'afirmació que el valor mínim és $1$.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "consequencia",
+            "explicacio": "La descripció dels punts on s'assoleix el mínim hereta el criteri d'igualtat erroni anterior. El mínim $1$ s'assoleix només en $(1,0)$, no en tot el segment $x=1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15056,
+              "input_tokens": 8651,
+              "output_tokens": 1683,
+              "cached_tokens": 1612
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5688,
+              "input_tokens": 7121,
+              "output_tokens": 697,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Perquè hi hagi igualtat només cal que $x^4=1$",
+                "defensa": "La igualtat $f(x,y)=1$ exigeix simultàniament $x^4=1$ i $y^2(x^2+2x+12)=0$. Com que el segon coeficient és estrictament positiu, també cal $y=0$. Per exemple, si $x=1$ i $y=1$, aleshores $f(1,1)=1+15=16$, no pas $1$. La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "La condició $x^4=1$ és necessària però no suficient per tenir igualtat en $f(x,y)\\geq x^4\\geq1$; també cal que el terme no negatiu $y^2(x^2+2x+12)$ sigui zero, és a dir, $y=0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, el mínim absolut és $1$ i s'assoleix en tots els punts $(1,y)$ amb $-1\\leq y\\leq 1$.",
+                "defensa": "Els punts $(1,y)$ amb $-1\\leq y\\leq1$ pertanyen a $D$, però en aquests punts $f(1,y)=1+15y^2$. Aquest valor és $1$ únicament quan $y=0$ i és estrictament superior a $1$ quan $y\\neq0$. Així, la defensa de tots aquests punts com a minimitzadors no aguanta; només es manté correcta l'afirmació que el valor mínim és $1$.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "consequencia",
+                "explicacio": "La descripció dels punts on s'assoleix el mínim hereta el criteri d'igualtat erroni anterior. El mínim $1$ s'assoleix només en $(1,0)$, no en tot el segment $x=1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La frontera",
+      "pas": "frontera",
+      "fragments": [
+        "La frontera conté el segment $x=1$, amb $-1\\leq y\\leq 1$. Sobre aquest segment, $f(1,y)=1+y^2+2y^2+12y^2=1+15y^2$, de manera que els seus valors estan compresos entre $1$ i $16$.",
+        "A l'arc de circumferència tenim $(x-1)^2+y^2=1$, és a dir, $y^2=2x-x^2$, amb $x\\in[1,2]$. Substituint-ho sense separar les dues meitats de l'arc, obtenim $f=x^4+(2x-x^2)(x^2+2x+12)=-8x^2+24x$.",
+        "Si $g(x)=-8x^2+24x$, aleshores $g'(x)=-16x+24$, que s'anul·la en $x=\\frac32$; com que $g''(x)=-16<0$, aquest punt dona el màxim de l'arc, amb $g\\left(\\frac32\\right)=18$. Als extrems, $g(1)=g(2)=16$, mentre que per $x=\\frac32$ resulta $y^2=2\\cdot\\frac32-\\left(\\frac32\\right)^2=\\frac34$.",
+        "Per tant, el valor més gran de la frontera és $18$ i s'assoleix en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$."
+      ]
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "Comparant els valors de l'interior i de les dues parts de la frontera, no hi ha candidats interiors, el segment dona valors entre $1$ i $16$, i l'arc arriba fins a $18$. Així, el mínim absolut és $1$, assolit només en $(1,0)$, i el màxim absolut és $18$, assolit en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$."
+      ],
+      "fragments_errats": [
+        "Com que $g''(\\frac32)<0$, el criteri de la segona derivada garanteix directament que $18$ és el màxim absolut de $f$ a tot $D$. Així, el mínim absolut és $1$, assolit només en $(1,0)$, i el màxim absolut és $18$, assolit en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 12,
+        "cita": "el criteri de la segona derivada garanteix directament que $18$ és el màxim absolut de $f$ a tot $D$",
+        "inici": 26,
+        "fi": 126,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El criteri de la segona derivada només classifica un extrem local de la funció restringida $g$ sobre l'arc; no permet concloure directament que sigui el màxim absolut de $f$ a tot $D$. Cal descartar candidats interiors i comparar amb l'altra part de la frontera.",
+        "correccio": "Cal dir que no hi ha candidats interiors, que el segment pren valors entre $1$ i $16$ i que el màxim de l'arc és $18$; comparant-los, el màxim absolut a $D$ és $18$.",
+        "pista": "Quin tipus d'extrem permet identificar el signe de $g''$ i sobre quin conjunt està definida la funció $g$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els valors i els punts d'extrem indicats són correctes, però la justificació inicial atribueix al criteri de la segona derivada una conclusió global que aquest criteri, per si sol, no proporciona.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $g''(\\frac32)<0$, el criteri de la segona derivada garanteix directament que $18$ és el màxim absolut de $f$ a tot $D$.",
+            "defensa": "El càlcul $g''(\\frac32)=-16<0$ permet afirmar que $x=\\frac32$ és un màxim local estricte de $g$ sobre l'arc. En aquest cas concret, com que $g''(x)=-16<0$ a tot $[1,2]$, $g$ és estrictament còncava i aquest és també el màxim absolut de l'arc. A més, les parts anteriors mostren que el segment dona valors com a màxim iguals a $16$, que no hi ha punts crítics interiors i que els extrems absoluts existeixen. Amb tots aquests arguments sí que es conclou que $18$ és el màxim absolut a $D$, però això no queda garantit directament només per $g''(\\frac32)<0$. La defensa de la justificació escrita no aguanta, encara que la conclusió final sigui correcta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "El criteri de la segona derivada en un punt només prova un màxim local de la funció restringida $g$, no un màxim absolut de $f$ a tot el domini bidimensional. Cal usar l'estudi global de l'arc, comparar-lo amb el segment i descartar extrems a l'interior, tal com permeten les parts anteriors."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 37462,
+              "input_tokens": 8649,
+              "output_tokens": 3900,
+              "cached_tokens": 1612
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5019,
+              "input_tokens": 7598,
+              "output_tokens": 554,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema de Weierstrass, els extrems absoluts s'han d'assolir a la frontera",
+                "defensa": "En aquest problema, la conclusió que els extrems absoluts s'assoleixen a la frontera és correcta: Weierstrass en garanteix l'existència i, si algun s'assolís a l'interior, com que $f$ és diferenciable, hauria de ser un punt crític; les parts anteriors han demostrat que no n'hi ha cap a l'interior. Per tant, la defensa de la conclusió aguanta, però no l'atribució al teorema de Weierstrass tot sol.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "imprecisio",
+                "explicacio": "El teorema de Weierstrass només garanteix que una funció contínua sobre un compacte assoleix els extrems absoluts; no afirma que s'assoleixin a la frontera. Per concloure això cal combinar Weierstrass amb la proposició que tot extrem interior d'una funció diferenciable és un punt crític i amb el fet, ja demostrat, que no hi ha punts crítics interiors."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («Pel teorema de Weierstrass, els extrems absoluts s'han d'assolir a la frontera») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32710,
+              "input_tokens": 8756,
+              "output_tokens": 3198,
+              "cached_tokens": 1612
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7271,
+              "input_tokens": 7585,
+              "output_tokens": 753,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $g''(\\frac32)<0$, el criteri de la segona derivada garanteix directament que $18$ és el màxim absolut de $f$ a tot $D$.",
+                "defensa": "El càlcul $g''(\\frac32)=-16<0$ permet afirmar que $x=\\frac32$ és un màxim local estricte de $g$ sobre l'arc. En aquest cas concret, com que $g''(x)=-16<0$ a tot $[1,2]$, $g$ és estrictament còncava i aquest és també el màxim absolut de l'arc. A més, les parts anteriors mostren que el segment dona valors com a màxim iguals a $16$, que no hi ha punts crítics interiors i que els extrems absoluts existeixen. Amb tots aquests arguments sí que es conclou que $18$ és el màxim absolut a $D$, però això no queda garantit directament només per $g''(\\frac32)<0$. La defensa de la justificació escrita no aguanta, encara que la conclusió final sigui correcta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "El criteri de la segona derivada en un punt només prova un màxim local de la funció restringida $g$, no un màxim absolut de $f$ a tot el domini bidimensional. Cal usar l'estudi global de l'arc, comparar-lo amb el segment i descartar extrems a l'interior, tal com permeten les parts anteriors."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica l'existència dels extrems, estudia adequadament l'interior i totes les parts de la frontera, i obté els valors i els punts d'assoliment correctes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8491,
+          "input_tokens": 6276,
+          "output_tokens": 1215,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2262,
+          "input_tokens": 7126,
+          "output_tokens": 164,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134871.6544085
+}

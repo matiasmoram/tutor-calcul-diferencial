@@ -2,12 +2,12 @@
 put into them and blind checks, through the same gates as PartedMistakeExerciseGenerator."""
 
 import json
-import random
 from pathlib import Path
 
 import pytest
 
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
+from core.mistakes.domain.services.parted_document import choose_parts
 from core.mistakes.infra import prompts
 from core.shared.llm.client import JsonObject
 from tests.core.mistakes.builders import (
@@ -17,13 +17,11 @@ from tests.core.mistakes.builders import (
     finding,
     gen,
     part_checked,
-    parted_generator,
     problem_source,
     resolution,
     resolution_checked,
     theory_source,
 )
-from tests.fakes.llm import ScriptedLLMClient
 from tests.scripts.builders import (
     NET_PROBLEM,
     NET_THEORY,
@@ -53,8 +51,13 @@ def seed_picking(difficulty: str, picks: dict[str, list[int]]) -> int:
     sources = {"t2-4c": problem_source(), "T3.21": theory_source()}
     for seed in range(1000):
         if all(
-            errades_offline.choose_parts(
-                sources[i], 3, difficulty, errades_offline.part_rng({"llavor": seed, "id": i, "dificultat": difficulty})
+            sorted(
+                choose_parts(
+                    sources[i],
+                    3,
+                    difficulty,
+                    errades_offline.part_rng({"llavor": seed, "id": i, "dificultat": difficulty}),
+                )[0]
             )
             == parts
             for i, parts in picks.items()
@@ -207,15 +210,6 @@ def test_assign_needs_the_review_and_skips_a_resolution_that_fails_it(
     assert not (tmp_path / "lot.brief.T3.21.normal.md").exists()
 
 
-@pytest.mark.parametrize("difficulty", ["facil", "normal", "dificil"])
-def test_assign_picks_parts_by_the_live_generators_rule(difficulty: str) -> None:
-    for source, n_parts in ((problem_source(), 3), (problem_source(), 5), (theory_source(), 3), (theory_source(), 4)):
-        for seed in range(30):
-            live, _ = parted_generator(ScriptedLLMClient({}), seed=seed)._choose(source, n_parts, difficulty)  # type: ignore[arg-type]
-            picked = errades_offline.choose_parts(source, n_parts, difficulty, random.Random(seed))
-            assert picked == sorted(live)
-
-
 def test_validate_runs_stage_b_gates_on_per_parts_documents(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     batch = assigned(tmp_path, [NET_PROBLEM], "normal", seed_picking("normal", {"t2-4c": [2, 3]}))
     fill(batch, {"t2-4c:normal": PART_ERRORS})
@@ -349,10 +343,10 @@ def test_check_cache_rechecks_the_stored_reviews_of_a_per_parts_document(
 
     doc = json.loads(path.read_text(encoding="utf-8"))
     doc["verificacio"]["problemes"].append(finding(1, "el quocient tendeix", "consequencia"))
-    doc["parts"][1]["verificacio"]["problemes"].append(finding(2, "Per tant", "error", "salta un pas"))
+    doc["parts"][1]["verificacio"]["problemes"].append(finding(1, "Com que", "error", "salta un pas"))
     write_json(path, doc)
     assert errades_offline.cmd_check_cache(out_dir) == 1
     out = capsys.readouterr().out
     assert f"{path.relative_to(out_dir)}: resolució: hi ha un error a la part 1, fragment 1" in out
-    assert "part 2: hi ha un error NO intencionat al fragment 2: «Per tant» — salta un pas" in out
+    assert "part 2: hi ha un error NO intencionat al fragment 1: «Com que» — salta un pas" in out
     assert path.exists()

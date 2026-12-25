@@ -22,3 +22,7 @@ class GradableText(Protocol):
     def annotatable(self) -> range:
         """The fragment numbers an annotation may land on; annotations elsewhere are dropped."""
         ...
+
+    def mistakes_in(self, fragment: int) -> list[DeclaredMistake]:
+        """The errors an annotation on this fragment can be about."""
+        ...

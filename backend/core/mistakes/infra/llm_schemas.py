@@ -1,6 +1,6 @@
 """JSON schemas of the model stages. Keys and enum values are Catalan: the contract with the model."""
 
-from core.mistakes.domain.values.llm_outputs import EXPLANATION_GRADES, NO_MISTAKE, SEVERITIES
+from core.mistakes.domain.values.llm_outputs import EXPLANATION_GRADES, NO_MISTAKE, SEVERITIES, WAYS_TO_SEE
 from core.mistakes.domain.values.mistake_kind import PROBLEM_MISTAKE_KINDS, THEORY_MISTAKE_KINDS
 from core.shared.llm.client import JsonObject
 
@@ -95,16 +95,19 @@ def resolution_schema(step_ids: list[str] | None) -> JsonObject:
     }
 
 
-def _findings(n_fragments: int) -> JsonObject:
+def _findings(n_fragments: int, defended: bool = False) -> JsonObject:
+    """`defended`: each problem is argued against, and how it shows is said, before its severity is decided."""
+    first: JsonObject = {"defensa": {"type": "string"}, "com_es_veu": {"type": "string", "enum": list(WAYS_TO_SEE)}}
     return {
         "type": "array",
         "items": {
             "type": "object",
             "additionalProperties": False,
-            "required": ["fragment", "cita", "gravetat", "explicacio"],
+            "required": ["fragment", "cita", *(first if defended else ()), "gravetat", "explicacio"],
             "properties": {
                 "fragment": {"type": "integer", "enum": list(range(1, n_fragments + 1))},
                 "cita": {"type": "string"},
+                **(first if defended else {}),
                 "gravetat": {"type": "string", "enum": list(SEVERITIES)},
                 "explicacio": {"type": "string"},
             },
@@ -164,7 +167,7 @@ def part_verification_schema(n_fragments: int) -> JsonObject:
         "additionalProperties": False,
         "required": ["problemes", "valoracio", "context_correcte", "alerta_context"],
         "properties": {
-            "problemes": _findings(n_fragments),
+            "problemes": _findings(n_fragments, defended=True),
             "valoracio": {"type": "string"},
             "context_correcte": {"type": "boolean"},
             "alerta_context": {"type": "string"},

@@ -93,15 +93,17 @@ function fila({ href, etiqueta, nom = "", llest, buit }) {
   return llest || POT_GENERAR ? el("a", { class: "pick", href }, ...cos) : el("div", { class: "pick", title: buit }, ...cos);
 }
 
-function generant(text) {
-  // A generation takes minutes: the line says what is being made and for how long. Returns [node, stop].
+function generant(text, passos) {
+  // A generation takes a minute or two: what is being made, how it is made and for how long. Returns [node, stop].
   const inici = Date.now();
   const temps = el("span", { class: "elapsed", "aria-hidden": "true", text: "0:00" });
   const rellotge = setInterval(() => {
     const s = Math.floor((Date.now() - inici) / 1000);
     temps.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   }, 1000);
-  return [el("p", { class: "muted loading-line" }, el("span", { role: "status", text }), temps), () => clearInterval(rellotge)];
+  return [el("div", { class: "generating" },
+    el("p", { class: "muted loading-line" }, el("span", { role: "status", text }), temps),
+    el("p", { class: "muted small", text: passos })), () => clearInterval(rellotge)];
 }
 
 function suau() { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
@@ -356,6 +358,11 @@ function renderShell() {
     onPick: (id) => { E.dificultat = id; carregar(false); } });
   const nova = el("button", { type: "button", class: "btn small", id: "er-nova", text: "Un altre document" });
   nova.addEventListener("click", unAltre);
+  const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "er-genera", text: "Genera'n un de nou" }) : null;
+  genera?.addEventListener("click", () => {
+    if (E.busy || (E.anotacions.length && !E.resultat && !confirm("Vols deixar aquest document? Se'n perdran les marques."))) return;
+    carregar(true);
+  });
 
   const cami = teoria
     ? el("a", { href: "#/errades/teoria", text: "Teoremes" })
@@ -370,7 +377,7 @@ function renderShell() {
       el("div", { class: "marks-grid" },
         el("section", { class: "marks-sheet" },
           el("div", { class: "work-col" },
-            el("div", { class: "work-bar" }, el("span", { class: "work-path" }, cami), nova),
+            el("div", { class: "work-bar" }, el("span", { class: "work-path" }, cami), genera, nova),
             titol,
             // Not the original statement of a result: it is the answer key.
             teoria ? null : el("section", { class: "doc-statement" },
@@ -451,11 +458,11 @@ function resetDoc() {
 function botoGenera() {
   const gen = el("button", { type: "button", class: "btn primary", text: "Genera'n un de nou" });
   gen.addEventListener("click", () => { if (!E.busy) carregar(true); });
-  return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Pot trigar uns minuts." }));
+  return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Sol trigar entre mig minut i un minut i mig." }));
 }
 
 function oferirGenerar() {
-  // Generating a document is a paid, minutes-long call: it only starts on an explicit click.
+  // Generating a document is a paid call of about a minute: it only starts on an explicit click.
   E.req++;  // a load still in flight for another difficulty must not replace this
   erBusy(false);
   resetDoc();
@@ -488,7 +495,8 @@ async function carregar(nova) {
   resetDoc();
   if (!E.avis) $("#er-avis").replaceChildren();
   const paper = $("#er-paper");
-  const [espera, atura] = nova ? generant("Generant un document nou… Pot trigar uns minuts.") : [carregant(), () => {}];
+  const [espera, atura] = nova ? generant("Generant un document nou… Sol trigar entre mig minut i un minut i mig.",
+    "Primer s'escriu la resolució correcta, després s'hi amaguen els errors i, al final, es comprova que ho siguin de debò.") : [carregant(), () => {}];
   paper.replaceChildren(espera);
   erBusy(true);
   try {
@@ -513,7 +521,7 @@ async function carregar(nova) {
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!E.busy) carregar(nova); });
     paper.replaceChildren(el("div", { class: "empty", role: "alert" },
-      el("p", { text: refusal ? err.message : "No s'ha pogut obrir el document." }),
+      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el document.` }),
       refusal ? null : el("p", { class: "muted", text: err.message }),
       ready.length && nova ? el("p", { text: `Dificultats disponibles: ${ready.join(", ")}.` }) : null,
       refusal ? null : torna));

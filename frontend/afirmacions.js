@@ -90,12 +90,14 @@ function cfShell(tema) {
     onPick: (id) => { CF.dificultat = id; cfCarregar(false); } });
   const nova = el("button", { type: "button", class: "btn small", id: "cf-nova", text: "Un altre qüestionari" });
   nova.addEventListener("click", cfUnAltre);
+  const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "cf-genera", text: "Genera'n un de nou" }) : null;
+  genera?.addEventListener("click", () => { if (!CF.busy) cfCarregar(true); });
   const titol = tema
     ? el("h1", { class: "title" }, math(el("span", { text: `Tema ${CF.tema}. ${tema.titol}` })))
     : el("h1", { class: "title" }, el("span", { class: "doc-label", text: etiquetaCurta(CF.item.etiqueta) }),
         CF.item.nom ? math(el("span", { text: ` ${CF.item.nom}` })) : null);
   $("#view-afirmacions").replaceChildren(
-    el("header", { class: "page-head" }, titol, el("div", { class: "tools", id: "cf-controls" }, dificultats, nova)),
+    el("header", { class: "page-head" }, titol, el("div", { class: "tools", id: "cf-controls" }, dificultats, genera, nova)),
     // Not through math(): «$…$» is the syntax, not a formula.
     el("p", { class: "lede", text: "Encertar val el 30 %; justificar-ho, el 70 %. Fórmules entre $…$." }),
     el("div", { class: "doc-notice", id: "cf-avis", role: "status" }),
@@ -144,7 +146,7 @@ function cfUnAltre() {
 function cfBotoGenera() {
   const gen = el("button", { type: "button", class: "btn primary", text: "Genera'n un de nou" });
   gen.addEventListener("click", () => { if (!CF.busy) cfCarregar(true); });
-  return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Pot trigar uns minuts." }));
+  return el("div", { class: "empty-action" }, gen, el("span", { class: "muted small", text: "Sol trigar entre un i dos minuts." }));
 }
 
 function cfReset() {
@@ -156,7 +158,7 @@ function cfReset() {
 }
 
 function cfOferirGenerar() {
-  // Generating a quiz is a paid, minutes-long call: it only starts on an explicit click.
+  // Generating a quiz is a paid call of a minute or two: it only starts on an explicit click.
   CF.req++;  // a load still in flight for another difficulty must not replace this
   cfBusy(false);
   cfReset();
@@ -176,7 +178,8 @@ async function cfCarregar(nova) {
   const anterior = CF.q?.id || null;
   cfReset();
   const list = $("#cf-list");
-  const [espera, atura] = nova ? generant("Generant un qüestionari nou… Pot trigar uns minuts.") : [carregant(), () => {}];
+  const [espera, atura] = nova ? generant("Generant un qüestionari nou… Sol trigar entre un i dos minuts.",
+    "S'escriuen les afirmacions i, a part, es resolen sense saber la resposta: només queden les que es confirmen.") : [carregant(), () => {}];
   list.replaceChildren(el("li", {}, espera));
   cfBusy(true);
   try {
@@ -197,7 +200,7 @@ async function cfCarregar(nova) {
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!CF.busy) cfCarregar(nova); });
     list.replaceChildren(el("li", { class: "empty", role: "alert" },
-      el("p", { text: refusal ? err.message : "No s'ha pogut obrir el qüestionari." }),
+      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el qüestionari.` }),
       refusal ? null : el("p", { class: "muted", text: err.message }),
       refusal ? null : torna));
   } finally {

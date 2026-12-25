@@ -5,8 +5,9 @@ A  RESOLUTION  the correct resolution: the parts follow the sheet's steps in ord
                and the resolution reaches the result.
 B  CORRUPTION  one part's error as small edits of its correct text, applied by code: the first edit is the error,
                the later ones its local consequences; the quote is located on the edited text.
-C  PART CHECK  a blind check of the corrupted part, with the earlier parts as correct context, finds exactly that
-               error and nothing else wrong; its consequences come after it."""
+C  PART CHECK  a blind check of the corrupted part, with the earlier parts as correct context, finds that error and
+               nothing else wrong. What it finds wrong after the error in text the edits left alone, which stage A
+               had verified, can only come from the error: a consequence."""
 
 import re
 
@@ -16,19 +17,24 @@ from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake
 from core.mistakes.domain.entities.parted_mistake_exercise import STATEMENT_TITLE
 from core.mistakes.domain.exceptions import MistakePartsUnavailableException
 from core.mistakes.domain.services.generation_checks import (
+    INTERNAL_CODE,
+    INTERNAL_CODE_MESSAGE,
     fragment_problems,
     located_before,
     same_problem,
     unknown_message,
 )
-from core.mistakes.domain.services.locate import locate_all, occurrences, overlap
+from core.mistakes.domain.services.locate import locate, locate_all, occurrences, overlap
 from core.mistakes.domain.values.llm_outputs import (
+    SEEN_BY_COMPARING,
+    SEEN_BY_RECALL,
     SEVERITY_CONSEQUENCE,
     SEVERITY_ERROR,
     CorruptionDraft,
     PartReport,
     ResolutionDraft,
     ResolutionReport,
+    VerifierFinding,
 )
 from core.mistakes.domain.values.mistake_kind import PROBLEM_MISTAKE_KINDS, THEORY_MISTAKE_KINDS
 from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
@@ -269,6 +275,8 @@ def check_corruption(
             problems.append(f"falta el camp '{field}'")
         if unknown := unknown_commands(value):
             problems.append(f"el camp '{field}' {unknown_message(unknown)}")
+        if INTERNAL_CODE.search(value):
+            problems.append(f"el camp '{field}' {INTERNAL_CODE_MESSAGE}")
 
     error = edits[0]
     text = flawed[error.fragment - 1]
@@ -298,12 +306,31 @@ def check_corruption(
     return CorruptionCheck(unfit=False, flawed_fragments=flawed, mistake=mistake, problems=problems)
 
 
+def _inherited(finding: VerifierFinding, mistake: DeclaredMistake, clean: list[str], flawed: list[str]) -> bool:
+    """Whether something found wrong is text of the verified correct part that comes after the declared error."""
+    fragment = finding.fragment
+    if not isinstance(fragment, int) or isinstance(fragment, bool) or not 1 <= fragment <= len(flawed):
+        return False
+    quote = finding.quote.strip()
+    if not quote or locate(flawed[fragment - 1], quote) is None or locate(clean[fragment - 1], quote) is None:
+        return False
+    return not located_before(finding, mistake, flawed)
+
+
 def part_verification_problems(
-    mistake: DeclaredMistake, first_fragment: int, flawed: list[str], report: PartReport
+    mistake: DeclaredMistake,
+    first_fragment: int,
+    clean: list[str],
+    flawed: list[str],
+    report: PartReport,
+    statement: bool = False,
+    needs_reasoning: bool = False,
 ) -> list[str]:
-    """Stage C passes with exactly one error, the declared one, every consequence after it and the earlier parts
-    judged correct. The verifier numbers the part's fragments from 1; imprecisions are ignored. The reasons go back
-    to stage B, so they say what to change."""
+    """Stage C passes when the declared error is found, nothing else is wrong but its consequences, which come after
+    it, and the earlier parts are judged correct. The verifier numbers the part's fragments from 1; imprecisions are
+    ignored. `statement`: theory's statement, whose error is found against the notes and not against earlier text.
+    `needs_reasoning`: an error seen by recalling a definition or a theorem is not enough.
+    The reasons go back to stage B, so they say what to change."""
     local = mistake.model_copy(update={"fragment": mistake.fragment - first_fragment + 1})
     errors = [p for p in report.findings if p.severity == SEVERITY_ERROR]
     found = [p for p in errors if same_problem(local, p, flawed)]
@@ -314,10 +341,19 @@ def part_verification_problems(
             "potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, "
             "o tria'n un altre."
         )
-    elif len(found) > 1:
-        issues.append("el verificador hi veu més d'un error a la cita: l'error ha de ser un de sol i local")
+    elif not statement and all(p.seen_by == SEEN_BY_COMPARING for p in found):
+        issues.append(
+            f"l'error («{local.quote}») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap "
+            "pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part."
+        )
+    elif needs_reasoning and all(p.seen_by == SEEN_BY_RECALL for p in found):
+        issues.append(
+            f"l'error («{local.quote}») es troba només recordant un enunciat, sense raonar. Tria'n un que demani "
+            "combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una "
+            "conclusió més forta que el que s'ha provat."
+        )
     for p in errors:
-        if p not in found:
+        if p not in found and not _inherited(p, local, clean, flawed):
             issues.append(
                 f"hi ha un error NO intencionat al fragment {p.fragment}: «{p.quote}» — "
                 f"{p.explanation.strip().rstrip('.')}. Si és un pas que depèn del teu error, actualitza'l amb un "

@@ -1,4 +1,5 @@
 import asyncio
+import random
 import re
 from collections.abc import Mapping, Sequence
 
@@ -10,6 +11,7 @@ from core.mistakes.domain.exceptions import (
     MistakeGenerationTimeoutException,
     MistakePartsUnavailableException,
 )
+from core.mistakes.domain.services.parted_document import choose_parts
 from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.shared.llm.client import CallMeta, JsonObject, LLMError, LLMRequest, Stage
 from tests.core.mistakes.builders import (
@@ -154,7 +156,7 @@ async def test_a_resolution_that_never_passes_fails_the_generation() -> None:
     )
     with pytest.raises(MistakeGenerationFailedException) as e:
         await parted_generator(llm).generate(problem_source(), "normal")
-    assert e.value.error_code == 502 and llm.log == []
+    assert e.value.error_code == 503 and llm.log == []
 
 
 async def test_a_corruption_refused_by_the_gates_is_retried_with_the_reasons() -> None:
@@ -171,7 +173,7 @@ async def test_a_corruption_refused_by_the_gates_is_retried_with_the_reasons() -
 
 
 async def test_a_part_the_blind_check_keeps_refusing_is_swapped_for_an_unused_one() -> None:
-    unintended = part_checked(finding(1, "x^4 \\ge"), finding(2, "Per tant", "error", "salt"))
+    unintended = part_checked(finding(1, "x^4 \\ge"), finding(1, "Com que", "error", "salt"))
     llm = PartRouter(stage_a(), {2: chain(*[(PART2_ERROR, unintended)] * 3), 1: chain((PART1_ERROR, PART1_FOUND))})
     doc = await parted_generator(llm, seed=seed_choosing(2, 1)).generate(problem_source(), "facil")
     assert doc.flawed_parts == [1] and doc.mistakes[0].id == "e1" and doc.mistakes[0].fragment == 1
@@ -236,7 +238,7 @@ async def test_a_generation_past_its_deadline_fails() -> None:
     generator = parted_generator(llm, seed=seed_choosing(2, 1), deadline_s=0.05)
     with pytest.raises(MistakeGenerationTimeoutException) as e:
         await asyncio.wait_for(generator.generate(problem_source(), "facil"), 10)
-    assert e.value.error_code == 502
+    assert e.value.error_code == 504
 
 
 async def test_theory_always_puts_an_error_in_the_statement_and_never_swaps_it() -> None:
@@ -259,6 +261,44 @@ async def test_an_unfit_statement_is_asked_again_within_its_attempts() -> None:
     with pytest.raises(MistakeGenerationFailedException):
         await parted_generator(llm).generate(theory_source(), "facil")
     assert [part for _, part in llm.log] == [1, 1, 1]
+
+
+async def test_a_document_with_fewer_errors_goes_out_rather_than_none() -> None:
+    bad = corruption([edit(1, "no hi és", "x")], "x")
+    llm = PartRouter(
+        stage_a(),
+        {
+            1: chain((PART1_ERROR, PART1_FOUND)),
+            2: chain(*[(bad, None)] * 3),
+            3: chain((PART3_ERROR, PART3_FOUND)),
+        },
+    )
+    doc = await parted_generator(llm).generate(problem_source(), "dificil")
+    assert doc.flawed_parts == [1, 3] and [m.id for m in doc.mistakes] == ["e1", "e2"]
+
+
+async def test_theory_without_an_error_in_its_statement_fails_even_if_the_proof_has_one() -> None:
+    bad = corruption([edit(1, "no hi és", "x")], "x")
+    source = theory_source()
+    chosen, _ = choose_parts(source, len(THEORY_TITLES), "normal", random.Random(0))
+    proof = theory_written()["parts"][chosen[1] - 2]["fragments"][0]  # type: ignore[index]
+    word = proof.split()[0]
+    error = corruption([edit(1, word, "Fals")], "Fals")
+    parts = {1: chain(*[(bad, None)] * 3), chosen[1]: chain((error, part_checked(finding(1, "Fals"))))}
+    with pytest.raises(MistakeGenerationFailedException) as e:
+        await parted_generator(PartRouter(theory_a(), parts, THEORY_TITLES), seed=0).generate(source, "normal")
+    assert "part 1, intent 3" in str(e.value) and f"part {chosen[1]}," not in str(e.value)
+
+
+async def test_an_error_found_by_recall_is_only_taken_when_no_better_one_came() -> None:
+    recalled = part_checked(finding(1, "x^4 \\ge") | {"com_es_veu": "recordant_un_enunciat"})
+    llm = PartRouter(stage_a(), {2: chain(*[(PART2_ERROR, recalled)] * 3), 3: chain((PART3_ERROR, PART3_FOUND))})
+    doc = await parted_generator(llm, seed=seed_choosing(2, 3)).generate(problem_source(), "normal")
+    assert doc.flawed_parts == [2, 3]
+    assert [part for stage, part in llm.log if stage == Stage.MISTAKES_VERIFICATION].count(2) == 3
+    llm = PartRouter(stage_a(), {2: chain((PART2_ERROR, recalled))})
+    doc = await parted_generator(llm, seed=seed_choosing(2, 1)).generate(problem_source(), "facil")
+    assert doc.flawed_parts == [2]
 
 
 async def test_a_source_without_two_parts_is_refused_before_any_call() -> None:

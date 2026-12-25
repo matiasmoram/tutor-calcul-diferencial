@@ -71,6 +71,6 @@ async def test_generation_gives_up_after_too_many_rounds() -> None:
     llm = ScriptedLLMClient({Stage.QUIZ_GENERATION: [bad] * 10})
     with pytest.raises(QuizGenerationFailedException) as e:
         await generator(llm).generate(source(), "facil")
-    assert e.value.error_code == 502 and llm.calls(Stage.QUIZ_GENERATION) == 5
-    assert e.value.message == "no s'ha pogut generar un qüestionari verificat de 6 afirmacions després de 5 rondes"
+    assert e.value.error_code == 503 and llm.calls(Stage.QUIZ_GENERATION) == 5
+    assert (e.value.size, e.value.rounds) == (6, 5) and "Torna-ho a provar" in e.value.message
     assert llm.calls(Stage.QUIZ_VERIFICATION) == 0  # nothing reached the verification

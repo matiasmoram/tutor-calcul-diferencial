@@ -66,7 +66,7 @@ from typing import Any
 from core.course.domain.entities.course import Course
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise, Verification
-from core.mistakes.domain.entities.parted_mistake_exercise import MistakePart, PartedMistakeExercise
+from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakePartsUnavailableException
 from core.mistakes.domain.services.generation_checks import (
     GenerationCheck,
@@ -81,6 +81,7 @@ from core.mistakes.domain.services.part_checks import (
     require_parts,
     resolution_verification_problems,
 )
+from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
 from core.mistakes.domain.services.sources import theory_results
 from core.mistakes.domain.values.difficulty import DIFFICULTIES, MISTAKES_PER_DIFFICULTY, Difficulty
 from core.mistakes.domain.values.llm_outputs import (
@@ -469,19 +470,6 @@ def cmd_blind_net(path: Path) -> int:
     return 1 if left_out else 0
 
 
-def choose_parts(source: MistakeSource, n_parts: int, difficulty: Difficulty, rng: random.Random) -> list[int]:
-    """The parts to corrupt, by PartedMistakeExerciseGenerator's rule: k = min(the difficulty's errors, parts) drawn
-    by `rng`; theory's statement (part 1) always."""
-    k = min(MISTAKES_PER_DIFFICULTY[difficulty], n_parts)
-    if isinstance(source, TheorySource):
-        proof = list(range(2, n_parts + 1))
-        rng.shuffle(proof)
-        return sorted([1, *proof[: k - 1]])
-    parts = list(range(1, n_parts + 1))
-    rng.shuffle(parts)
-    return sorted(parts[:k])
-
-
 def part_rng(doc: BatchDoc) -> random.Random:
     """The document's own draw from the batch seed: its parts do not depend on the other documents."""
     return random.Random(f"{doc['llavor']}:{doc['id']}:{doc['dificultat']}")
@@ -545,7 +533,7 @@ def cmd_assign(path: Path, difficulty_name: str, seed: int | None = None) -> int
         if key(doc) in assigned:
             print(f"{key(doc)}: already in {batch_path.name}, left as it is")
             continue
-        parts = choose_parts(net.source, len(net.resolution.parts), difficulty, part_rng(doc))
+        parts = sorted(choose_parts(net.source, len(net.resolution.parts), difficulty, part_rng(doc))[0])
         doc |= {"parts_amb_error": parts, "corrupcions": {str(p): None for p in parts}}
         batch.append(doc)
         assigned.add(key(doc))
@@ -557,7 +545,7 @@ def cmd_assign(path: Path, difficulty_name: str, seed: int | None = None) -> int
 
 
 @dataclass
-class FlawedPart:
+class CheckedPart:
     part: int
     flawed_fragments: list[str]
     mistake: DeclaredMistake
@@ -569,7 +557,7 @@ class PartedCheck:
     corruption passed."""
 
     net: Net | None
-    flawed: list[FlawedPart]
+    flawed: list[CheckedPart]
     problems: list[str]
 
 
@@ -588,7 +576,7 @@ def check_parted(doc: BatchDoc, nets: dict[str, BatchDoc], net_name: str) -> Par
     net, problems = check_net(net_doc)
     if net is None or problems:
         return rejected(*(f"resolució: {p}" for p in problems))
-    parts = choose_parts(net.source, len(net.resolution.parts), difficulty, part_rng(doc))
+    parts = sorted(choose_parts(net.source, len(net.resolution.parts), difficulty, part_rng(doc))[0])
     if doc.get("parts_amb_error") != parts:
         return rejected(f"parts_amb_error must be the parts its llavor picks: {parts}")
     corruptions = doc.get("corrupcions")
@@ -596,7 +584,7 @@ def check_parted(doc: BatchDoc, nets: dict[str, BatchDoc], net_name: str) -> Par
         return rejected("corrupcions must be an object with one answer per part to corrupt")
     wanted = {str(p) for p in parts}
     problems = [f"corrupcions has part {p}, which is not to corrupt" for p in corruptions if p not in wanted]
-    flawed: list[FlawedPart] = []
+    flawed: list[CheckedPart] = []
     theory = isinstance(net.source, TheorySource)
     for rank, part in enumerate(parts, 1):
         answer = corruptions.get(str(part))
@@ -608,7 +596,7 @@ def check_parted(doc: BatchDoc, nets: dict[str, BatchDoc], net_name: str) -> Par
         check = check_corruption(clean, draft, net.resolution.first_fragment(part), f"e{rank}", theory)
         problems += [f"part {part}: {p}" for p in check.problems]
         if check.mistake is not None:
-            flawed.append(FlawedPart(part, check.flawed_fragments, check.mistake))
+            flawed.append(CheckedPart(part, check.flawed_fragments, check.mistake))
     return PartedCheck(net, flawed, problems)
 
 
@@ -693,7 +681,14 @@ def import_parted(path: Path, docs: list[BatchDoc], files: JsonFileMistakeSource
                     continue
                 part_reports[f.part] = PartReport.model_validate(answer)
                 first = net.resolution.first_fragment(f.part)
-                issues = part_verification_problems(f.mistake, first, f.flawed_fragments, part_reports[f.part])
+                issues = part_verification_problems(
+                    f.mistake,
+                    first,
+                    net.resolution.parts[f.part - 1].fragments,
+                    f.flawed_fragments,
+                    part_reports[f.part],
+                    statement=isinstance(net.source, TheorySource) and f.part == 1,
+                )
                 problems += [f"part {f.part}: {p}" for p in issues]
         if net is None or net_report is None or problems:
             bad += 1
@@ -708,7 +703,7 @@ def parted_document(
     path: Path,
     doc: BatchDoc,
     net: Net,
-    flawed: list[FlawedPart],
+    flawed: list[CheckedPart],
     net_report: ResolutionReport,
     part_reports: dict[int, PartReport],
 ) -> PartedMistakeExercise:
@@ -723,23 +718,10 @@ def parted_document(
             reference_hash=reference,
         )
 
-    by_part = {f.part: f for f in flawed}
-    parts: list[MistakePart] = []
-    for i, p in enumerate(net.resolution.parts, 1):
-        f = by_part.get(i)
-        if f is None:
-            parts.append(MistakePart(title=p.title, step=p.step, fragments=p.fragments))
-            continue
-        parts.append(
-            MistakePart(
-                title=p.title,
-                step=p.step,
-                fragments=p.fragments,
-                flawed_fragments=f.flawed_fragments,
-                mistake=f.mistake,
-                verification=verification(part_reports[i]),
-            )
-        )
+    parts = parts_with(
+        net.resolution,
+        {f.part: FlawedPart(f.flawed_fragments, f.mistake, verification(part_reports[f.part])) for f in flawed},
+    )
     now = SystemClock().now()
     return PartedMistakeExercise(
         id=MistakeExerciseId.new(net.resolution.fragments, now),
@@ -807,7 +789,9 @@ def cached_parted_problems(document: PartedMistakeExercise) -> tuple[list[str], 
         problems += [f"part {i}: {p}" for p in fragment_problems(part.flawed_fragments)]
         report = PartReport(findings=part.verification.findings, assessment=part.verification.assessment)
         first = document.part_range(i).start
-        issues = part_verification_problems(part.mistake, first, part.flawed_fragments, report)
+        issues = part_verification_problems(
+            part.mistake, first, part.fragments, part.flawed_fragments, report, statement=theory and i == 1
+        )
         problems += [f"part {i}: {p}" for p in issues]
     return problems, net.source
 

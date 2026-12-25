@@ -194,7 +194,8 @@ def test_students_get_ready_quizzes_only(production_api: TestClient, monkeypatch
     _reconfigure(api)
     assert api.get("/api/config").json()["pot_generar"] is True
     r = api.post("/api/afirmacions/sessions", json={"font": "T2.12", "dificultat": _missing(ready)})
-    assert r.status_code == 502  # a generation was attempted: the empty script fails every round
+    assert r.status_code == 503  # a generation was attempted: the empty script fails every round
+    assert "Torna-ho a provar" in r.json()["detail"]
 
 
 async def test_seeding_imports_files_by_missing_id(

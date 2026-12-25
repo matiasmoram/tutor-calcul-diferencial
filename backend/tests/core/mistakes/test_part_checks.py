@@ -246,7 +246,7 @@ def checked_part(*findings: JsonObject, context_ok: bool = True, alert: str = ""
     part = doc.parts[1]
     assert part.mistake is not None and part.flawed_fragments is not None
     report = PartReport.model_validate(part_checked(*findings, context_ok=context_ok, alert=alert))
-    return part_verification_problems(part.mistake, 3, part.flawed_fragments, report)
+    return part_verification_problems(part.mistake, 3, part.fragments, part.flawed_fragments, report)
 
 
 def test_the_blind_part_check_must_find_exactly_the_declared_error() -> None:
@@ -255,12 +255,47 @@ def test_the_blind_part_check_must_find_exactly_the_declared_error() -> None:
     assert "no l'ha detectat" in checked_part(finding(1, "el quocient està fitat per $|x|$"))[0]
     (missing,) = checked_part()
     assert missing.endswith("Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre.")
-    unintended = checked_part(finding(1, "x^4 \\ge"), finding(2, "Per tant", "error", "Salt injustificat."))
+    unintended = checked_part(finding(1, "x^4 \\ge"), finding(1, "Com que", "error", "Salt injustificat."))
     assert unintended == [
-        "hi ha un error NO intencionat al fragment 2: «Per tant» — Salt injustificat. Si és un pas que depèn del teu "
+        "hi ha un error NO intencionat al fragment 1: «Com que» — Salt injustificat. Si és un pas que depèn del teu "
         "error, actualitza'l amb un canvi posterior; si no, tria un altre error."
     ]
-    assert "més d'un error" in checked_part(finding(1, "x^4 \\ge"), finding(1, "\\ge x^4"))[0]
+    # Text of the correct part, untouched, that is wrong after the error follows from it.
+    assert checked_part(finding(1, "x^4 \\ge"), finding(2, "Per tant", "error", "Ja no se segueix.")) == []
+
+
+def test_new_text_that_is_wrong_is_never_a_consequence_of_the_error() -> None:
+    """Only what stage A verified and the edits left alone can be excused."""
+    doc = parted()
+    part = doc.parts[1]
+    assert part.mistake is not None and part.flawed_fragments is not None
+    flawed = [part.flawed_fragments[0], part.flawed_fragments[1] + " A més, $f$ és lineal."]
+    report = PartReport.model_validate(part_checked(finding(1, "x^4 \\ge"), finding(2, "$f$ és lineal")))
+    (issue,) = part_verification_problems(part.mistake, 3, part.fragments, flawed, report)
+    assert "NO intencionat al fragment 2" in issue
+
+
+def test_an_error_seen_by_comparing_with_the_text_above_is_refused() -> None:
+    doc = parted()
+    part = doc.parts[1]
+    assert part.mistake is not None and part.flawed_fragments is not None
+    compared = PartReport.model_validate(part_checked(finding(1, "x^4 \\ge") | {"com_es_veu": "comparant_textos"}))
+    (issue,) = part_verification_problems(part.mistake, 3, part.fragments, part.flawed_fragments, compared)
+    assert "només comparant-lo" in issue
+    # Theory's statement has nothing above it: it is compared with the notes.
+    checked = part_verification_problems(
+        part.mistake, 3, part.fragments, part.flawed_fragments, compared, statement=True
+    )
+    assert checked == []
+
+
+def test_the_prompts_own_numbering_never_reaches_a_student() -> None:
+    coded = [PARTS[0][1][0] + " (T6.3)", *PARTS[0][1][1:]]
+    assert any("codi intern" in p for p in resolution_problems(written([(PARTS[0][0], coded), *PARTS[1:]])))
+    draft = CorruptionDraft.model_validate(
+        corruption([edit(1, "x^4 \\le", "x^4 \\ge")], "$x^4 \\ge x^4+y^2$", pista="mira T2.12")
+    )
+    assert any("el camp" in p and "codi intern" in p for p in check_corruption(CLEAN, draft, 3, "e1", False).problems)
 
 
 def test_consequences_come_after_the_error() -> None:

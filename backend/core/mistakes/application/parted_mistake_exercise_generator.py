@@ -1,12 +1,12 @@
 import asyncio
 import random
+from dataclasses import dataclass
 
 from loguru import logger
-from pydantic import BaseModel
 
 from core.mistakes.application.mistake_exercise_generator import GENERATION_DEADLINE_S, MAX_ATTEMPTS
-from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, GenerationAttempt, Verification
-from core.mistakes.domain.entities.parted_mistake_exercise import MistakePart, PartedMistakeExercise
+from core.mistakes.domain.entities.mistake_exercise import GenerationAttempt, Verification
+from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakeGenerationFailedException, MistakeGenerationTimeoutException
 from core.mistakes.domain.ports import PartCorrupter, PartVerifier, ResolutionVerifier, ResolutionWriter
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan, plan_corruptions
@@ -17,25 +17,30 @@ from core.mistakes.domain.services.part_checks import (
     require_parts,
     resolution_verification_problems,
 )
-from core.mistakes.domain.values.difficulty import MISTAKES_PER_DIFFICULTY, Difficulty
+from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
+from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_source import MistakeSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
 from core.shared.domain.clock import Clock
 
 
-class _FlawedPart(BaseModel):
-    part: int
-    flawed_fragments: list[str]
-    mistake: DeclaredMistake
-    verification: Verification
+@dataclass(frozen=True)
+class _Chain:
+    """What became of one chosen part: its error, or why neither it nor the unused parts gave one."""
+
+    part: int  # the one chosen, or the last it was swapped for
+    flawed: FlawedPart | None
+    failures: list[str]
 
 
 class PartedMistakeExerciseGenerator:
     """A "per_parts" document: the correct resolution first (stage A: write, code gates, blind check), then k parts
     chosen by code, each given one local error (stage B: edits, code gates) checked blind (stage C). The k parts are
     corrupted in parallel, each from the correct text, so their errors never compound. A part that keeps failing is
-    swapped for an unused one; theory's statement (part 1) is always one of the k and is never swapped."""
+    swapped for an unused one; theory's statement (part 1) is always one of the k and is never swapped. When no unused
+    part is left the document goes out with the errors that were verified, at least one (theory: the statement's): every
+    part says what it has, and a student is waiting."""
 
     def __init__(
         self,
@@ -68,7 +73,7 @@ class PartedMistakeExerciseGenerator:
 
     async def _generate(self, source: MistakeSource, difficulty: Difficulty) -> PartedMistakeExercise:
         resolution, verification = await self._resolution(source)
-        chosen, reserve = self._choose(source, len(resolution.parts), difficulty)
+        chosen, reserve = choose_parts(source, len(resolution.parts), difficulty, self._rng)
         # Decided before the chains run in parallel: each corrupter prefers a distinct kind.
         plans = plan_corruptions(self._rng, chosen, isinstance(source, TheorySource))
         try:
@@ -90,23 +95,19 @@ class PartedMistakeExerciseGenerator:
         except ExceptionGroup as e:
             # One chain failed and the others were cancelled: its exception is the generation's.
             raise e.exceptions[0] from None
-        flawed = {t.result().part: t.result() for t in tasks}
-        parts: list[MistakePart] = []
-        for i, p in enumerate(resolution.parts, 1):
-            f = flawed.get(i)
-            if f is None:
-                parts.append(MistakePart(title=p.title, step=p.step, fragments=p.fragments))
-                continue
-            mistake_id = f"e{sum(1 for q in parts if q.mistake is not None) + 1}"
-            parts.append(
-                MistakePart(
-                    title=p.title,
-                    step=p.step,
-                    fragments=p.fragments,
-                    flawed_fragments=f.flawed_fragments,
-                    mistake=f.mistake.model_copy(update={"id": mistake_id}),
-                    verification=f.verification,
-                )
+        chains = [t.result() for t in tasks]
+        flawed = {c.part: c.flawed for c in chains if c.flawed is not None}
+        failures = [reason for c in chains if c.flawed is None for reason in c.failures]
+        if not flawed or (isinstance(source, TheorySource) and 1 not in flawed):
+            raise MistakeGenerationFailedException(MAX_ATTEMPTS, failures)
+        if failures:
+            logger.warning(
+                "mistakes: {} ({}) goes out with {} errors of {}:\n{}",
+                source.id,
+                difficulty,
+                len(flawed),
+                len(chosen),
+                "\n".join(failures),
             )
         now = self._clock.now()
         return PartedMistakeExercise(
@@ -115,7 +116,7 @@ class PartedMistakeExerciseGenerator:
             source_kind=source.kind,
             difficulty=difficulty,
             statement_fragments=resolution.statement_fragments,
-            parts=parts,
+            parts=parts_with(resolution, flawed),
             verification=verification,
             created_at=now,
         )
@@ -156,17 +157,6 @@ class PartedMistakeExerciseGenerator:
             )
         raise MistakeGenerationFailedException(MAX_ATTEMPTS, failures)
 
-    def _choose(self, source: MistakeSource, n_parts: int, difficulty: Difficulty) -> tuple[list[int], list[int]]:
-        """The k parts to corrupt, and the unused ones in the order a failing part is swapped for them."""
-        k = min(MISTAKES_PER_DIFFICULTY[difficulty], n_parts)
-        if isinstance(source, TheorySource):
-            proof = list(range(2, n_parts + 1))
-            self._rng.shuffle(proof)
-            return [1, *proof[: k - 1]], proof[k - 1 :]
-        parts = list(range(1, n_parts + 1))
-        self._rng.shuffle(parts)
-        return parts[:k], parts[k:]
-
     async def _flawed_part(
         self,
         source: MistakeSource,
@@ -176,15 +166,13 @@ class PartedMistakeExerciseGenerator:
         reserve: list[int],
         swappable: bool,
         plan: CorruptionPlan,
-    ) -> _FlawedPart:
-        """One chosen part's error; `reserve` is shared by the k chains."""
+    ) -> _Chain:
+        """`reserve` is shared by the k chains."""
         failures: list[str] = []
         while True:
             flawed = await self._corrupt(source, resolution, difficulty, part, reserve, swappable, plan, failures)
-            if flawed is not None:
-                return flawed
-            if not swappable or not reserve:
-                raise MistakeGenerationFailedException(MAX_ATTEMPTS, failures)
+            if flawed is not None or not swappable or not reserve:
+                return _Chain(part, flawed, failures)
             logger.info("mistakes: part {} of {} failed, trying part {}", part, source.id, reserve[0])
             part = reserve.pop(0)
 
@@ -198,7 +186,7 @@ class PartedMistakeExerciseGenerator:
         swappable: bool,
         plan: CorruptionPlan,
         failures: list[str],
-    ) -> _FlawedPart | None:
+    ) -> FlawedPart | None:
         """Stages B and C on one part, retried with the reasons; None when the part gives no verified error. A part
         answered unfit is given up at once only when it can be swapped; otherwise that answer is a rejected attempt."""
         clean = resolution.parts[part - 1]
@@ -225,7 +213,17 @@ class PartedMistakeExerciseGenerator:
                 continue
             shown = clean.model_copy(update={"fragments": check.flawed_fragments})
             report, verification_call = await self._part_verifier.verify(source, resolution.parts[: part - 1], shown)
-            issues = part_verification_problems(check.mistake, first, check.flawed_fragments, report)
+            # A sound error found by recall is still an exercise: on the last attempt it is better than none.
+            needs_reasoning = difficulty != "facil" and attempt < MAX_ATTEMPTS
+            issues = part_verification_problems(
+                check.mistake,
+                first,
+                clean.fragments,
+                check.flawed_fragments,
+                report,
+                statement=theory and part == 1,
+                needs_reasoning=needs_reasoning,
+            )
             attempts.append(
                 GenerationAttempt(
                     attempt=attempt,
@@ -240,9 +238,8 @@ class PartedMistakeExerciseGenerator:
                 rejections = issues
                 failures += _reasons(f"part {part}", attempt, rejections)
                 continue
-            return _FlawedPart(
-                part=part,
-                flawed_fragments=check.flawed_fragments,
+            return FlawedPart(
+                fragments=check.flawed_fragments,
                 mistake=check.mistake,
                 verification=Verification(
                     origin="llm", assessment=report.assessment, findings=report.findings, attempts=attempts

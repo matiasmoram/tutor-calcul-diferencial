@@ -100,6 +100,12 @@ the document.
 | B. Corruption | LLM corrupter, code gates (`check_corruption`) | For each chosen part, one error as small edits of its correct text, applied by code |
 | C. Part check | Blind LLM check, code (`part_verification_problems`) | Checks the corrupted part with the earlier parts as correct context |
 
+The part check also says how the error is seen: `raonant` (ideas have to be combined), `recordant_un_enunciat` (a word
+changed in something known by heart) or `comparant_textos` (it contradicts text already written). The last one is always
+rejected, except in a theory statement. The second one is rejected at `normal` and `dificil`, except on the last attempt.
+What the check finds wrong after the planted error, in text the edits left alone, counts as its consequence. When a part
+gives no verified error and no unused part is left, the document goes out with the errors that were verified, at least one.
+
 Stage A gates, in code:
 
 - the parts follow the sheet's steps in order, at most two per step (theory: 1 to 3 statement fragments, 2 to 5 proof
@@ -138,7 +144,7 @@ The reasons of a rejection go back to stage B.
 compound. A chain tries its part up to 3 times (B then C, with the reasons of the last rejection). A part that keeps
 failing, or that the corrupter answers is unfit, is swapped for an unused part of the reserve (shared by the
 chains). The theory statement is never swapped and cannot be answered unfit: if it fails or the reserve is empty,
-the generation fails (502). The whole generation runs under the same deadline as above. Every stage's attempts are
+the generation fails (503). The whole generation runs under the same deadline as above. Every stage's attempts are
 stored with the resolution (stage A) and with each flawed part (B and C).
 
 ## Gates
@@ -254,8 +260,8 @@ A part with nothing marked is graded 0 with no model call.
 
 **Errors**: 404 unknown session, part without an error, or document; 409 a grading running for the session, a part
 sent out of order, a session of the other layout (each layout is graded only through its own endpoints), or nothing
-ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed generation; 504
-grading deadline.
+ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed model call; 503 no
+attempt to generate a document was good enough; 504 generation or grading deadline.
 
 ## Storage
 
@@ -308,4 +314,4 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   dependence the verifier misses can survive.
 - The grader judges explanations in free text; only placement and arithmetic are deterministic.
 - A problem with a single-step solution sheet is not available as Pas a pas.
-- Live generation takes minutes and costs money, which is why students are served from the ready pool.
+- Live generation takes about 30 to 100 seconds and costs money, which is why students are served from the ready pool.

@@ -145,8 +145,8 @@ async def test_the_generation_has_a_deadline() -> None:
     )
     with pytest.raises(QuizGenerationTimeoutException) as e:
         await gen.generate(source(), "facil")
-    assert e.value.error_code == 502
-    assert e.value.message == "no s'ha pogut generar el qüestionari en 0 s: torna-ho a provar més tard"
+    assert e.value.error_code == 504
+    assert e.value.message == "La generació ha trigat massa. Torna-ho a provar."
 
 
 async def test_concurrent_requests_share_one_generation(session_provider: SQLModelSessionProvider) -> None:

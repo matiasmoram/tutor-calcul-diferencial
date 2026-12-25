@@ -13,7 +13,7 @@ class LocatedAnnotation(BaseModel):
     end: int
     text: str  # the underlined passage
     comment: str
-    candidates: list[str]  # errors of the same fragment
+    candidates: list[str]  # errors of the same fragment, or whose consequences it carries
     overlapping: list[str]  # candidates whose quote the underline touches
     # Candidates hit on their quoted words, not by a highlight of the whole fragment that happens to contain them.
     precise: list[str]

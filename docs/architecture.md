@@ -171,7 +171,9 @@ never edited:
    `<Context>Exception(DomainException)` base, `ports.py`), `application/` and, if needed, `infra/`. Use
    `core.course.domain` for anything about the course content, and the shared kernel for ids, contracts, the LLM
    port and sympy.
-2. If it calls a model, add its stages to `Stage` and their defaults to `stage_configs.py`.
+2. If it calls a model, add its stages to `Stage` and their defaults to `stage_configs.py`. For LAMB, add its prompts to
+   `catalogue()` in `scripts/lamb_assistants.py`, and to `GENERATION_STAGES` (`infra/lamb/client.py`) any stage that
+   writes whole documents.
 3. If it persists data, add its records in `infra/sqlmodel_repository.py` (they are registered automatically) and a
    migration as above.
 4. Add `apps/tutor_api/endpoints/<context>.py` and `schemas/<context>.py`, and include the router in `server.py`.

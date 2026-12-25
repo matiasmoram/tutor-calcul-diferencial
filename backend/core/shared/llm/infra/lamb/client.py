@@ -21,8 +21,7 @@ from core.shared.llm.infra.lamb.assistants import Assistants, model_name
 from core.shared.llm.infra.openai_chat import ChatEndpoint, Gateway, user_message
 
 # LAMB drops `max_completion_tokens`, so only time stops a model stuck in a loop, and a call that runs out of it is not
-# made again. The slowest answer to a student
-# measured was 15 s; the generation stages write whole documents.
+# made again. The slowest answer to a student measured was 15 s; the generation stages write whole documents.
 STUDENT_TIMEOUT_S = 60
 GENERATION_TIMEOUT_S = 180
 CONNECT_TIMEOUT_S = 5

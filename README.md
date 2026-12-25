@@ -212,7 +212,7 @@ frontend/               static UI: index.html, app.js and the scripts of each mo
 scripts/                content checks, pre-generation, offline authoring, database utilities, eval/
 sources/                course notes and problem collection (PDF), served under /pdf
 supabase/               Postgres migrations and schema snapshot (SQLite's are in backend/core/shared/storage/migrations/)
-docs/                   one spec per mode, architecture, deploy
+docs/                   one spec per mode, architecture, deploy, the interface (ui.md)
 ```
 
 ## Course material

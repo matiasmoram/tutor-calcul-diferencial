@@ -1,0 +1,138 @@
+{
+  "id": "77f2151e5ba0",
+  "exercici": "t6-11",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència i parametrització",
+      "pas": "existencia_param",
+      "fragments": [
+        "La circumferència $C=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ és tancada i fitada i, pel teorema de Heine-Borel, és compacta. Com que $f(x,y)=x^3-3xy^2$ és un polinomi, és contínua i, pel teorema de Weierstrass, assoleix un màxim absolut i un mínim absolut sobre $C$.",
+        "Parametritzem la circumferència mitjançant $(x,y)=(\\cos t,\\sin t)$, amb $t\\in[0,2\\pi]$. Aleshores $f(\\cos t,\\sin t)=\\cos^3t-3\\cos t\\sin^2t=4\\cos^3t-3\\cos t=\\cos 3t$; per tant, el problema es redueix a estudiar $F(t)=\\cos 3t$."
+      ]
+    },
+    {
+      "titol": "Extrems de la funció d'una variable",
+      "pas": "extrems",
+      "fragments": [
+        "Com que $-1\\leq\\cos 3t\\leq1$, el màxim possible és $1$ i el mínim possible és $-1$. En l'interval $[0,2\\pi)$, $\\cos 3t=1$ si i només si $3t=2k\\pi$, de manera que $t\\in\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+        "D'altra banda, $\\cos 3t=-1$ si i només si $3t=(2k+1)\\pi$, i això dona $t\\in\\left\\{\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}\\right\\}$. Per tant, el màxim absolut és $1$ en els tres primers angles i el mínim absolut és $-1$ en els tres darrers."
+      ],
+      "fragments_errats": [
+        "Com que $-1\\leq\\cos 3t\\leq1$, el màxim possible és $1$ i el mínim possible és $-1$. En l'interval $[0,2\\pi)$, $\\cos 3t=1$ si i només si $3t=2k\\pi$ per a $0<k<3$, de manera que $t\\in\\left\\{\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+        "D'altra banda, $\\cos 3t=-1$ si i només si $3t=(2k+1)\\pi$, i això dona $t\\in\\left\\{\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}\\right\\}$. Per tant, el màxim absolut és $1$ en els dos primers angles i el mínim absolut és $-1$ en els tres darrers."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$3t=2k\\pi$ per a $0<k<3$",
+        "inici": 136,
+        "fi": 160,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat exclou incorrectament $k=0$, tot i que $t=0$ pertany a l'interval i satisfà $\\cos 3t=1$. Això fa perdre un dels punts on s'assoleix el màxim.",
+        "correccio": "Cal imposar $0\\leq k<3$, de manera que $t\\in\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+        "pista": "Quins valors enters de $k$ fan que $t=\\frac{2k\\pi}{3}$ pertanyi a $[0,2\\pi)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El valor màxim $1$ i el valor mínim $-1$ estan ben determinats, i els angles de mínim són correctes. Falta, però, un dels tres angles de màxim: $t=0$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "En l'interval $[0,2\\pi)$, $\\cos 3t=1$ si i només si $3t=2k\\pi$ per a $0<k<3$, de manera que $t\\in\\left\\{\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+            "defensa": "En $[0,2\\pi)$, l'equació $\\cos 3t=1$ equival a $3t=2k\\pi$ amb $k\\in\\mathbb{Z}$. La condició $0\\leq t<2\\pi$ dona $0\\leq k<3$, és a dir, $k\\in\\{0,1,2\\}$. Per tant, també cal incloure $k=0$, que dona $t=0$. La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "S'ha imposat incorrectament $0<k<3$ en lloc de $0\\leq k<3$, i això elimina la solució $t=0$. El conjunt correcte és $\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, el màxim absolut és $1$ en els dos primers angles i el mínim absolut és $-1$ en els tres darrers.",
+            "defensa": "Els dos angles enumerats per al màxim, $\\frac{2\\pi}{3}$ i $\\frac{4\\pi}{3}$, satisfan efectivament $\\cos 3t=1$, i els tres angles del mínim satisfan $\\cos 3t=-1$. Tanmateix, la conclusió presentada com a llista completa dels angles de màxim hereta l'omissió anterior: $t=0$ també dona $\\cos 0=1$. La defensa no aguanta com a determinació exhaustiva dels punts on s'assoleix el màxim.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió sobre els angles de màxim omet $t=0$ com a conseqüència de l'error del fragment 1. La llista dels angles de mínim sí que és completa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12099,
+              "input_tokens": 7723,
+              "output_tokens": 1337,
+              "cached_tokens": 1612
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8010,
+              "input_tokens": 6530,
+              "output_tokens": 946,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En l'interval $[0,2\\pi)$, $\\cos 3t=1$ si i només si $3t=2k\\pi$ per a $0<k<3$, de manera que $t\\in\\left\\{\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+                "defensa": "En $[0,2\\pi)$, l'equació $\\cos 3t=1$ equival a $3t=2k\\pi$ amb $k\\in\\mathbb{Z}$. La condició $0\\leq t<2\\pi$ dona $0\\leq k<3$, és a dir, $k\\in\\{0,1,2\\}$. Per tant, també cal incloure $k=0$, que dona $t=0$. La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "S'ha imposat incorrectament $0<k<3$ en lloc de $0\\leq k<3$, i això elimina la solució $t=0$. El conjunt correcte és $\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, el màxim absolut és $1$ en els dos primers angles i el mínim absolut és $-1$ en els tres darrers.",
+                "defensa": "Els dos angles enumerats per al màxim, $\\frac{2\\pi}{3}$ i $\\frac{4\\pi}{3}$, satisfan efectivament $\\cos 3t=1$, i els tres angles del mínim satisfan $\\cos 3t=-1$. Tanmateix, la conclusió presentada com a llista completa dels angles de màxim hereta l'omissió anterior: $t=0$ també dona $\\cos 0=1$. La defensa no aguanta com a determinació exhaustiva dels punts on s'assoleix el màxim.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió sobre els angles de màxim omet $t=0$ com a conseqüència de l'error del fragment 1. La llista dels angles de mínim sí que és completa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tornar als punts del pla",
+      "pas": "punts",
+      "fragments": [
+        "Substituint $t=0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}$ en $(\\cos t,\\sin t)$ obtenim $(1,0)$, $\\left(-\\frac12,\\frac{\\sqrt3}{2}\\right)$ i $\\left(-\\frac12,-\\frac{\\sqrt3}{2}\\right)$, respectivament. Així, en aquests tres punts s'assoleix el màxim absolut $1$.",
+        "Per als angles $t=\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}$ obtenim $\\left(\\frac12,\\frac{\\sqrt3}{2}\\right)$, $(-1,0)$ i $\\left(\\frac12,-\\frac{\\sqrt3}{2}\\right)$, respectivament. Per tant, en aquests tres punts s'assoleix el mínim absolut $-1$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Justifica l'existència dels extrems absoluts, parametritza adequadament la circumferència, aplica correctament la identitat de l'angle triple, determina tots els angles on s'assoleixen els valors 1 i -1 i els transforma en els sis punts corresponents.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6072,
+          "input_tokens": 5807,
+          "output_tokens": 830,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1760,
+          "input_tokens": 6208,
+          "output_tokens": 95,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134806.380176
+}

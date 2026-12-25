@@ -1,0 +1,184 @@
+{
+  "id": "ac5a1c4f4927",
+  "exercici": "t6-6",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les corbes no es tallen",
+      "pas": "no_es_tallen",
+      "fragments": [
+        "Per a qualsevol punt $(x,y)$ de l’el·lipse, de $x^2+4y^2=4$ obtenim $|x|\\leq 2$ i $|y|\\leq 1$; per tant, $x+y\\leq 3<4$. Així, l’el·lipse i la recta $x+y=4$ no es tallen.",
+        "La distància d’un punt $(x,y)$ a la recta és $\\frac{|x+y-4|}{\\sqrt2}=\\frac{4-x-y}{\\sqrt2}$. Com que l’el·lipse és tancada i fitada, és compacta pel teorema de Heine-Borel, i el teorema de Weierstrass garanteix que aquesta funció hi assoleix un mínim; per tant, cal maximitzar $x+y$ sobre l’el·lipse."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol punt $(x,y)$ de l’el·lipse, de $x^2+4y^2=4$ obtenim $|x|\\leq 2$ i $|y|\\leq 1$; per tant, $x+y\\leq 3<4$. Així, l’el·lipse i la recta $x+y=4$ no es tallen.",
+        "La distància d’un punt $(x,y)$ a la recta és $\\frac{|x+y-4|}{\\sqrt2}=\\frac{4-x-y}{\\sqrt2}$. Com que l’el·lipse és fitada, és compacta pel teorema de Heine-Borel, i el teorema de Weierstrass garanteix que aquesta funció hi assoleix un mínim; per tant, cal maximitzar $x+y$ sobre l’el·lipse."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l’el·lipse és fitada, és compacta pel teorema de Heine-Borel",
+        "inici": 100,
+        "fi": 160,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El fet que un subconjunt de \\(\\mathbb{R}^2\\) sigui fitat no garanteix que sigui compacte. Per aplicar el teorema de Heine-Borel també cal comprovar que és tancat.",
+        "correccio": "Cal dir que l’el·lipse és tancada i fitada i que, per tant, és compacta pel teorema de Heine-Borel.",
+        "pista": "Quines dues propietats exigeix el teorema de Heine-Borel per concloure que un subconjunt de \\(\\mathbb{R}^2\\) és compacte?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La comprovació que les corbes no es tallen i la reducció del problema a maximitzar \\(x+y\\) són correctes. L’únic problema és la justificació incompleta de la compacitat de l’el·lipse.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que l’el·lipse és fitada, és compacta pel teorema de Heine-Borel",
+            "defensa": "L’el·lipse és efectivament compacta: és fitada i també és tancada, perquè és la preimatge de \\(\\{4\\}\\) per la funció contínua \\((x,y)\\mapsto x^2+4y^2\\). Tanmateix, el text només acredita que és fitada, i Heine-Borel exigeix simultàniament que sigui tancada i fitada. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "S’aplica el teorema de Heine-Borel sense comprovar una de les seves hipòtesis: ser tancada. Cal afegir que l’el·lipse \\(\\{(x,y):x^2+4y^2=4\\}\\) és tancada, per exemple perquè és la preimatge d’un conjunt tancat per una funció contínua."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6247,
+              "input_tokens": 4868,
+              "output_tokens": 591,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6267,
+              "input_tokens": 3432,
+              "output_tokens": 587,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que l’el·lipse és fitada, és compacta pel teorema de Heine-Borel",
+                "defensa": "L’el·lipse és efectivament compacta: és fitada i també és tancada, perquè és la preimatge de \\(\\{4\\}\\) per la funció contínua \\((x,y)\\mapsto x^2+4y^2\\). Tanmateix, el text només acredita que és fitada, i Heine-Borel exigeix simultàniament que sigui tancada i fitada. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "S’aplica el teorema de Heine-Borel sense comprovar una de les seves hipòtesis: ser tancada. Cal afegir que l’el·lipse \\(\\{(x,y):x^2+4y^2=4\\}\\) és tancada, per exemple perquè és la preimatge d’un conjunt tancat per una funció contínua."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Extrems de $x+y$ sobre l'el·lipse",
+      "pas": "maxim_suma",
+      "fragments": [
+        "Considerem $f(x,y)=x+y$ i la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi=(2x,8y)\\neq(0,0)$ sobre l’el·lipse, podem aplicar el teorema dels multiplicadors de Lagrange: $(1,1)=\\lambda(2x,8y)$.",
+        "De les equacions $1=2\\lambda x$ i $1=8\\lambda y$ resulta $x=4y$. Substituint-ho a la restricció, $16y^2+4y^2=4$, de manera que $y=\\pm\\frac1{\\sqrt5}$ i $x=\\pm\\frac4{\\sqrt5}$, amb els signes corresponents.",
+        "Els valors de $f$ en aquests punts són $\\sqrt5$ i $-\\sqrt5$. Per tant, el màxim és $\\sqrt5<4$ i s’assoleix al punt $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$."
+      ],
+      "fragments_errats": [
+        "Considerem $f(x,y)=x+y$ i la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi=(2x,8y)\\neq(0,0)$ sobre l’el·lipse, podem aplicar el teorema dels multiplicadors de Lagrange: $(1,1)=\\lambda(2x,8y)$.",
+        "De les equacions $1=2\\lambda x$ i $1=8\\lambda y$ resulta $x=4y$. Substituint-ho a la restricció, $16y^2+4y^2=4$, de manera que $y=\\pm\\frac1{\\sqrt5}$ i $x=\\pm\\frac4{\\sqrt5}$, amb els signes corresponents.",
+        "Els valors de $f$ en aquests punts són $\\sqrt5$ i $-\\sqrt5$. Com que Lagrange només dona condicions necessàries, aquests valors no permeten decidir quin és el màxim global."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "aquests valors no permeten decidir quin és el màxim global",
+        "inici": 113,
+        "fi": 171,
+        "tipus": "conclusio",
+        "explicacio": "L’el·lipse és compacta, de manera que el màxim global existeix, i qualsevol extrem ha de ser un dels punts obtinguts amb Lagrange. Per tant, comparar els dos valors trobats sí que permet determinar el màxim global.",
+        "correccio": "Per tant, el màxim és $\\sqrt5<4$ i s’assoleix al punt $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$.",
+        "pista": "Què se sap de l'existència del màxim sobre l'el·lipse, i on es pot assolir?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 apliquen correctament Lagrange i calculen tots els candidats. L’únic error és negar que aquests candidats permetin identificar el màxim global, malgrat que la seva existència ja està garantida.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que Lagrange només dona condicions necessàries, aquests valors no permeten decidir quin és el màxim global.",
+            "defensa": "És cert que el teorema de Lagrange només proporciona una condició necessària. Tanmateix, ja se sap per Weierstrass que el màxim global existeix, i tot màxim global és també un extrem local condicionat. Com que \\(\\nabla\\Phi\\neq(0,0)\\) a tota l’el·lipse, aquest màxim ha de satisfer les equacions de Lagrange. Els únics candidats obtinguts tenen valors \\(\\sqrt5\\) i \\(-\\sqrt5\\), de manera que el màxim global és necessàriament \\(\\sqrt5\\). La defensa no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "La conclusió és falsa: la condició necessària de Lagrange, combinada amb l’existència del màxim global i amb el fet que s’han resolt totes les equacions de Lagrange, sí que permet decidir el màxim. És \\(\\sqrt5\\), assolit a \\(\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)\\)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14782,
+              "input_tokens": 4877,
+              "output_tokens": 1602,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4733,
+              "input_tokens": 3675,
+              "output_tokens": 509,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que Lagrange només dona condicions necessàries, aquests valors no permeten decidir quin és el màxim global.",
+                "defensa": "És cert que el teorema de Lagrange només proporciona una condició necessària. Tanmateix, ja se sap per Weierstrass que el màxim global existeix, i tot màxim global és també un extrem local condicionat. Com que \\(\\nabla\\Phi\\neq(0,0)\\) a tota l’el·lipse, aquest màxim ha de satisfer les equacions de Lagrange. Els únics candidats obtinguts tenen valors \\(\\sqrt5\\) i \\(-\\sqrt5\\), de manera que el màxim global és necessàriament \\(\\sqrt5\\). La defensa no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa: la condició necessària de Lagrange, combinada amb l’existència del màxim global i amb el fet que s’han resolt totes les equacions de Lagrange, sí que permet decidir el màxim. És \\(\\sqrt5\\), assolit a \\(\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)\\)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la distància",
+      "pas": "distancia",
+      "fragments": [
+        "Substituint el màxim a la fórmula de la distància, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$.",
+        "El peu de la perpendicular sobre la recta s’obté avançant des de $P$ en la direcció normal $(1,1)$: $Q=P+t(1,1)$, on $\\sqrt5+2t=4$, és a dir, $t=\\frac{4-\\sqrt5}{2}$. Així, la distància s’assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(\\frac4{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac1{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Comprova que les corbes no es tallen, justifica l’existència del mínim mitjançant compacitat i Weierstrass, aplica correctament els multiplicadors de Lagrange, calcula la distància mínima i identifica els dos punts on s’assoleix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8307,
+          "input_tokens": 2859,
+          "output_tokens": 1067,
+          "cached_tokens": 2856
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2301,
+          "input_tokens": 3286,
+          "output_tokens": 142,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135053.509334
+}

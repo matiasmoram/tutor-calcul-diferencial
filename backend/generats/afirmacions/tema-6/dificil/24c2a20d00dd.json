@@ -1,0 +1,566 @@
+{
+  "id": "24c2a20d00dd",
+  "font": "tema-6",
+  "tema": 6,
+  "dificultat": "dificil",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $1$, $a\\in M$ i $h:\\mathbb{R}^n\\to\\mathbb{R}^n$ un difeomorfisme de classe $\\mathcal{C}^1$. Aleshores $N_{h(M)}(h(a))=Dh(a)N_M(a)$.",
+      "veredicte": "fals",
+      "concepte": "Transformació de normals",
+      "trampa": "generalitzacio",
+      "contraexemple": "Prenem $M=\\{(x,0):x\\in\\mathbb{R}\\}$, $a=(0,0)$ i $h(x,y)=(x,x+y)$. Aleshores $Dh(a)N_M(a)=\\langle(0,1)\\rangle$, però $h(M)=\\{(t,t):t\\in\\mathbb{R}\\}$ té espai normal $\\langle(1,-1)\\rangle$.",
+      "resolucio": "La funció $h(x,y)=(x,x+y)$ és un difeomorfisme, amb inversa $h^{-1}(u,v)=(u,v-u)$. Per a l'eix horitzontal $M$, tenim $T_M(a)=\\langle(1,0)\\rangle$ i $N_M(a)=\\langle(0,1)\\rangle$. La matriu $Dh(a)=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$ envia $(0,1)$ a $(0,1)$, de manera que $Dh(a)N_M(a)=\\langle(0,1)\\rangle$. En canvi, $h(M)=\\{(t,t):t\\in\\mathbb{R}\\}$, el seu tangent és $\\langle(1,1)\\rangle$ i el seu normal és $\\langle(1,-1)\\rangle$. Aquests dos espais normals no coincideixen. En general, els normals es transformen mitjançant $Dh(a)^{-T}$, no mitjançant $Dh(a)$.",
+      "idees_clau": [
+        "Calcular $N_M(a)=\\langle(0,1)\\rangle$",
+        "$Dh(a)(0,1)=(0,1)$",
+        "El normal de la recta $y=x$ és $\\langle(1,-1)\\rangle$",
+        "Una transformació lineal general no preserva l'ortogonalitat"
+      ],
+      "pista": "Una diferencial invertible preserva necessàriament el producte escalar i els complements ortogonals?",
+      "teoria": [
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Primera component de la imatge de $(0,1)$ per $Dh$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona component de la imatge de $(0,1)$ per $Dh$",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de cada component de la corba $t\\mapsto(t,t)$",
+          "tipus": "igualtat",
+          "expressio": "diff(t,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "El vector transformat $(0,1)$ no és ortogonal al tangent $(1,1)$",
+          "tipus": "igualtat",
+          "expressio": "1*0+1*1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "En general els normals es transformen mitjançant $Dh(a)^{-T}$, no mitjançant $Dh(a)$. Per exemple, si $M=\\{(x,0)\\}$ i $h(x,y)=(x+y,y)$, aleshores $h(M)=M$ i tots dos espais normals són $\\langle(0,1)\\rangle$, però $Dh(0)N_M(0)=\\langle(1,1)\\rangle$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^m$ un obert i sigui $g:G\\to\\mathbb{R}^k$ una funció de classe $\\mathcal{C}^1$. Si $M=\\operatorname{Gr}(g)\\subseteq\\mathbb{R}^{m+k}$, aleshores, per a tot $a\\in G$, es compleix $T_M((a,g(a)))=\\{(v,Dg(a)v):v\\in\\mathbb{R}^m\\}$.",
+      "veredicte": "cert",
+      "concepte": "Tangent a una gràfica",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Definim $\\Phi:G\\times\\mathbb{R}^k\\to\\mathbb{R}^k$ per $\\Phi(x,y)=y-g(x)$. Aleshores $M=\\Phi^{-1}(0)$ i $D\\Phi(a,g(a))=(-Dg(a)\\ \\ I_k)$, que té rang $k$. Pel teorema de l'espai tangent, $T_M((a,g(a)))=\\ker D\\Phi(a,g(a))$. Ara, $(v,w)$ pertany a aquest nucli si i només si $-Dg(a)v+w=0$, és a dir, si i només si $w=Dg(a)v$. Això dona exactament la igualtat afirmada.",
+      "idees_clau": [
+        "Definir $\\Phi(x,y)=y-g(x)$, o bé la parametrització $\\rho(x)=(x,g(x))$",
+        "Usar $T_M=\\ker D\\Phi$, o bé $T_M=\\operatorname{Im}D\\rho$",
+        "Resoldre $-Dg(a)v+w=0$, o bé calcular $D\\rho(a)v=(v,Dg(a)v)$"
+      ],
+      "pista": "Quina equació implícita descriu la gràfica i quin és el nucli de la seva diferencial?",
+      "teoria": [
+        "T6.8",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La gràfica té la parametrització $\\rho(x)=(x,g(x))$, i $D\\rho(a)v=(v,Dg(a)v)$. Pel teorema de l'espai tangent, $T_M((a,g(a)))=\\operatorname{Im}D\\rho(a)$, que és exactament el conjunt indicat.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $1$, sigui $D\\subseteq\\mathbb{R}^n$ un obert amb $M\\subseteq D$ i sigui $g:D\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$ tal que $g(x)=0$ per a tot $x\\in M$. Aleshores $\\nabla g(a)\\in N_M(a)$ per a tot $a\\in M$.",
+      "veredicte": "cert",
+      "concepte": "Espai normal",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Fixem $a\\in M$ i $v\\in T_M(a)$. Per definició, existeix una corba diferenciable $\\alpha:(-\\delta,\\delta)\\to M$ tal que $\\alpha(0)=a$ i $\\alpha'(0)=v$. Com que $g$ s'anul·la sobre $M$, $g(\\alpha(t))=0$ per a tot $t$. Derivant en $t=0$, obtenim $0=(g\\circ\\alpha)'(0)=\\langle\\nabla g(a),v\\rangle$. Això val per a tot $v\\in T_M(a)$ i, per tant, $\\nabla g(a)\\in T_M(a)^\\perp=N_M(a)$.",
+      "idees_clau": [
+        "Representar cada vector tangent com la velocitat d'una corba continguda en $M$.",
+        "La composició $g\\circ\\alpha$ és constant.",
+        "Aplicar la regla de la cadena i la definició d'espai normal."
+      ],
+      "pista": "Si $v$ és tangent, què es pot dir de la derivada de $g(\\alpha(t))$ per a una corba $\\alpha$ continguda en $M$ amb $\\alpha'(0)=v$?",
+      "teoria": [
+        "T6.9"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si $v\\in T_M(a)$, existeix una corba $\\alpha$ en $M$ amb $\\alpha(0)=a$ i $\\alpha'(0)=v$. Com que $g\\circ\\alpha=0$, la regla de la cadena dona $\\langle\\nabla g(a),v\\rangle=0$; per tant, $\\nabla g(a)\\in T_M(a)^\\perp=N_M(a)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $M,N\\subseteq\\mathbb{R}^n$ varietats de classe $1$ de dimensions $p$ i $q$, respectivament, amb $p+q\\geq n$ i $M\\cap N\\neq\\varnothing$. Aleshores $M\\cap N$ és una $(p+q-n)$-varietat i, per a tot $a\\in M\\cap N$, es compleix $T_{M\\cap N}(a)=T_M(a)\\cap T_N(a)$.",
+      "veredicte": "fals",
+      "concepte": "Intersecció de varietats",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "A $\\mathbb{R}^2$, prenem $M=\\{(x,0):x\\in\\mathbb{R}\\}$ i $N=\\{(x,x^2):x\\in\\mathbb{R}\\}$. Es tallen només a l'origen, però hi tenen la mateixa recta tangent.",
+      "resolucio": "Els conjunts $M$ i $N$ són $1$-varietats perquè són les gràfiques de les funcions $0$ i $x^2$. La igualtat $0=x^2$ mostra que $M\\cap N=\\{(0,0)\\}$, que és una $0$-varietat i té $T_{M\\cap N}(0,0)=\\{(0,0)\\}$. Les parametritzacions $\\rho(t)=(t,0)$ i $\\sigma(t)=(t,t^2)$ tenen derivades $\\rho'(0)=(1,0)$ i $\\sigma'(0)=(1,0)$. Així, $T_M(0,0)=T_N(0,0)=\\langle(1,0)\\rangle$, i per tant $T_M(0,0)\\cap T_N(0,0)=\\langle(1,0)\\rangle\\neq\\{(0,0)\\}$.",
+      "idees_clau": [
+        "Les dues corbes són varietats perquè són gràfiques regulars.",
+        "La recta i la paràbola es tallen només a l'origen.",
+        "Les dues tangents coincideixen, però la tangent de la intersecció puntual és nul·la.",
+        "Falta una condició de transversalitat."
+      ],
+      "pista": "Què pot passar si dues corbes es tallen en un únic punt però hi són tangents?",
+      "teoria": [
+        "T6.8",
+        "T6.9",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de la primera component de la parametrització de $M$",
+          "tipus": "igualtat",
+          "expressio": "diff(t,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada en zero de la segona component de la parametrització de $N$",
+          "tipus": "limit",
+          "expressio": "diff(t**2,t)",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: en $\\mathbb{R}^2$, prenguem $M=N=\\{(x,0):x\\in\\mathbb{R}\\}$, amb $p=q=1$. Aleshores $p+q-n=0$, però $M\\cap N=M$ és una varietat de dimensió $1$, no de dimensió $0$; falta una hipòtesi de transversalitat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una $m$-varietat de classe $2$, sigui $D\\subseteq\\mathbb{R}^n$ un obert amb $M\\subseteq D$ i sigui $f:D\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Suposem que $a\\in M$ satisfà $\\nabla f(a)\\in N_M(a)$. Si la forma quadràtica associada a $Hf(a)$ és definida positiva sobre $T_M(a)$, aleshores $a$ és un mínim local estricte de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Hessiana condicionada",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $M=\\{(x,y)\\in\\mathbb{R}^2:y=x^2\\}$, $a=(0,0)$ i $f(x,y)=x^2-2y$. L'hessiana de $f$ és positiva sobre $T_M(a)$, però $f(x,x^2)=-x^2$, de manera que $a$ és un màxim condicionat estricte.",
+      "resolucio": "Posem $\\Phi(x,y)=y-x^2$, de manera que $M=\\Phi^{-1}(0)$ i $\\nabla\\Phi(0,0)=(0,1)\\neq0$. Així, $T_M(a)=\\ker D\\Phi(a)=\\langle(1,0)\\rangle$. Com que $\\nabla f(a)=(0,-2)=-2\\nabla\\Phi(a)$, es compleix $\\nabla f(a)\\in N_M(a)$. A més, $Hf(a)=\\begin{pmatrix}2&0\\\\0&0\\end{pmatrix}$ i $q_{Hf(a)}(v,0)=2v^2>0$ si $v\\neq0$. Tanmateix, sobre $M$ tenim $f(x,x^2)=-x^2<0=f(a)$ per a tot $x\\neq0$; per tant, $a$ és un màxim local estricte condicionat, no un mínim. Cal estudiar l'hessiana de la funció de Lagrange, no necessàriament $Hf(a)$.",
+      "idees_clau": [
+        "$T_M(0,0)=\\langle(1,0)\\rangle$",
+        "$\\nabla f(0,0)=-2\\nabla\\Phi(0,0)$",
+        "$Hf(0,0)$ és definida positiva sobre el tangent",
+        "La restricció és $f(x,x^2)=-x^2$"
+      ],
+      "pista": "En el criteri de segon ordre condicionat, quina funció s'ha de derivar dues vegades i com intervé la curvatura de la restricció?",
+      "teoria": [
+        "T6.10",
+        "T6.13",
+        "T6.16",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de $f$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-2*y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x",
+          "estat": "ok",
+          "calculat": "2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de $f$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-2*y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2",
+          "estat": "ok",
+          "calculat": "-2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Restricció de $f$ a la paràbola $y=x^2$",
+          "tipus": "igualtat",
+          "expressio": "x**2-2*(x**2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-x**2",
+          "estat": "ok",
+          "calculat": "-x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de $f$ en la direcció tangent",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-2*y,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $M=S^1$, $a=(1,0)$ i $f(x,y)=x+\\frac14y^2$. Aleshores $\\nabla f(a)=(1,0)\\in N_M(a)$ i $q_{Hf(a)}(0,t)=\\frac12t^2>0$, però sobre $M$ prop d'$a$, $f(\\sqrt{1-y^2},y)=1-\\frac14y^2+O(y^4)$, de manera que $a$ és un màxim local estricte, no un mínim.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^2$ i amb rang $n-m$ sobre $M=\\Phi^{-1}(0)$, i sigui $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Siguin $a\\in M$, $\\lambda\\in\\mathbb{R}^{n-m}$ tals que $\\nabla f(a)=\\sum_{j=1}^{n-m}\\lambda_j\\nabla\\Phi_j(a)$, i una parametrització local $\\rho:\\Omega\\subseteq\\mathbb{R}^m\\to M$ de classe $\\mathcal{C}^2$ amb $\\rho(b)=a$. Si $F=f-\\sum_{j=1}^{n-m}\\lambda_j\\Phi_j$, aleshores $H(f\\circ\\rho)(b)=D\\rho(b)^T HF(a)D\\rho(b)$.",
+      "veredicte": "cert",
+      "concepte": "Segona variació",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $\\Phi_j\\circ\\rho=0$ per a tot $j$, tenim $f\\circ\\rho=F\\circ\\rho$. La regla de la cadena de segon ordre dona $H(F\\circ\\rho)(b)=D\\rho(b)^THF(a)D\\rho(b)+\\sum_{i=1}^n \\partial_iF(a)\\,H\\rho_i(b)$. La condició de Lagrange implica $\\nabla F(a)=\\nabla f(a)-\\sum_j\\lambda_j\\nabla\\Phi_j(a)=0$, de manera que el segon sumand s'anul·la. Combinant les dues igualtats s'obté $H(f\\circ\\rho)(b)=D\\rho(b)^THF(a)D\\rho(b)$.",
+      "idees_clau": [
+        "Sobre la parametrització, $f\\circ\\rho=F\\circ\\rho$",
+        "Aplicar la regla de la cadena de segon ordre",
+        "La condició de Lagrange implica $\\nabla F(a)=0$"
+      ],
+      "pista": "Quins termes addicionals apareixen en l'hessiana d'una composició i per què podrien anul·lar-se en aquest punt?",
+      "teoria": [
+        "T6.3",
+        "T6.16",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que $\\Phi\\circ\\rho=0$, tenim $f\\circ\\rho=F\\circ\\rho$, i la hipòtesi de Lagrange dona $\\nabla F(a)=0$. Aplicant la regla de la cadena de segon ordre a $F\\circ\\rho$, desapareixen els termes que contenen les segones derivades de $\\rho$ i queda $H(f\\circ\\rho)(b)=D\\rho(b)^T HF(a)D\\rho(b)$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert, sigui $1\\leq m<n$ i sigui $\\Phi:G\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^r$, amb $r\\geq1$. Suposem que $M=\\{x\\in G\\mid\\Phi(x)=0\\}$ és no buit i que $\\operatorname{rang}D\\Phi(a)=n-m$ per a tot $a\\in M$, sense imposar cap condició sobre el rang als punts de $G\\setminus M$. Aleshores $M$ és una $m$-varietat de classe $r$ a $\\mathbb{R}^n$.",
+      "veredicte": "cert",
+      "concepte": "Valor regular",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Fixem $a\\in M$. Com que $D\\Phi(a)$ té rang $n-m$, algun menor d'ordre $n-m$ del jacobià té determinant no nul en $a$. Aquest determinant és continu perquè $\\Phi\\in\\mathcal{C}^r$; per tant, existeix un entorn obert $G_a\\subseteq G$ de $a$ on continua essent no nul. Així, $\\operatorname{rang}D\\Phi(x)=n-m$ per a tot $x\\in G_a$. A més, $M\\cap G_a=\\{x\\in G_a\\mid\\Phi(x)=0\\}$. Com que això es compleix per a cada $a\\in M$, la definició implícita mostra que $M$ és una $m$-varietat de classe $r$.",
+      "idees_clau": [
+        "En cada punt de $M$ hi ha un menor maximal no nul de $D\\Phi$.",
+        "La continuïtat del menor conserva la no-anul·lació en un entorn del punt.",
+        "La definició de varietat és local i no exigeix controlar simultàniament tot $G$."
+      ],
+      "pista": "Com es pot convertir la no-anul·lació d'un menor del jacobià en una propietat vàlida en tot un entorn del punt?",
+      "teoria": [
+        "T6.2"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per continuïtat de $D\\Phi$, el menor no nul que garanteix rang $n-m$ en cada $a\\in M$ continua sent no nul en algun entorn obert de $a$. Restringint $G$ a aquest entorn, es compleixen exactament les condicions de la definició implícita de $m$-varietat.",
+        "confianca": "alta",
+        "ronda": 3
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^1$ amb $\\operatorname{rang}D\\Phi(x)=n-m$ per a tot $x\\in G$, i suposem que $M=\\{x\\in G\\mid\\Phi(x)=0\\}$ és no buit i compacte. Per a tota funció $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^1$, existeixen punts $a_{\\min},a_{\\max}\\in M$, no necessàriament diferents, i vectors únics $\\lambda^{\\min},\\lambda^{\\max}\\in\\mathbb{R}^{n-m}$ tals que $a_{\\min}$ és un mínim absolut, $a_{\\max}$ és un màxim absolut de $f|_M$, i ambdós punts, amb els multiplicadors corresponents, satisfan les equacions de Lagrange.",
+      "veredicte": "cert",
+      "concepte": "Extrems en compactes",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $M$ és no buit i compacte i $f|_M$ és contínua, el teorema de Weierstrass dona punts $a_{\\min},a_{\\max}\\in M$ on s'assoleixen el mínim i el màxim absoluts. Aquests punts són també extrems locals condicionats. Pel teorema dels multiplicadors de Lagrange, existeixen multiplicadors que satisfan $\\nabla f(a)=D\\Phi(a)^T\\lambda$. Finalment, com que $D\\Phi(a)$ té rang $n-m$, les columnes de $D\\Phi(a)^T$ són linealment independents; per tant, el vector $\\lambda$ és únic en cadascun dels dos punts.",
+      "idees_clau": [
+        "Aplicar Weierstrass a la restricció contínua $f|_M$.",
+        "Un extrem absolut és també un extrem local condicionat.",
+        "Aplicar el teorema dels multiplicadors de Lagrange.",
+        "El rang màxim garanteix la unicitat dels multiplicadors."
+      ],
+      "pista": "Quins dos teoremes es poden aplicar consecutivament un cop se sap que $M$ és compacte i que la restricció és regular?",
+      "teoria": [
+        "T6.13",
+        "T6.17",
+        "T6.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La continuïtat de $f$ i la compacitat no buida de $M$ garanteixen l'existència d'un mínim i un màxim absoluts. Tots dos són extrems locals condicionats i satisfan les equacions de Lagrange; els multiplicadors són únics perquè les files de $D\\Phi(a)$ són linealment independents.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a9",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^n$ un obert i siguin $\\Phi,\\Psi:G\\to\\mathbb{R}^{n-m}$ funcions de classe $\\mathcal{C}^1$ amb rang $n-m$ en tot $G$. Suposem que defineixen exactament la mateixa varietat no buida $M=\\Phi^{-1}(0)=\\Psi^{-1}(0)$. Aleshores existeix una única matriu invertible constant $A\\in\\mathcal{M}_{n-m}(\\mathbb{R})$ tal que $D\\Psi(a)=A D\\Phi(a)$ per a tot $a\\in M$.",
+      "veredicte": "fals",
+      "concepte": "Equacions definidores",
+      "trampa": "quantificadors",
+      "contraexemple": "Prenem $G=\\{(x,y)\\in\\mathbb{R}^2\\mid 3/4<\\sqrt{x^2+y^2}<5/4\\}$, $\\Phi(x,y)=x^2+y^2-1$ i $\\Psi(x,y)=(2+x)(x^2+y^2-1)$. Ambdues són submersions a $G$ i defineixen la circumferència unitat, però sobre aquesta $D\\Psi(x,y)=(2+x)D\\Phi(x,y)$, i el factor no és constant.",
+      "resolucio": "En $G$ es té $2+x>3/4$, de manera que $\\Phi$ i $\\Psi$ tenen el mateix conjunt de zeros, $M=\\{x^2+y^2=1\\}$. A més, $D\\Phi=(2x,2y)$ no s'anul·la a $G$. Si $D\\Psi=0$, la component $2y(2+x)$ obliga $y=0$, i l'altra component dona $3x^2+4x-1=0$, amb arrels $(-2\\pm\\sqrt7)/3$; els seus valors absoluts són, respectivament, menors que $3/4$ i majors que $5/4$. Per tant, $D\\Psi$ tampoc no s'anul·la a $G$. Sobre $M$, la regla del producte dona $D\\Psi=(2+x)D\\Phi$. Com que aquí $n-m=1$, la matriu $A$ seria un escalar: en $(1,0)$ hauria de valer $3$, mentre que en $(-1,0)$ hauria de valer $1$. No pot existir un únic $A$ constant.",
+      "idees_clau": [
+        "Les dues funcions defineixen la mateixa circumferència i tenen rang $1$ en tot $G$.",
+        "Sobre $M$, els jacobians són proporcionals amb factor $2+x$.",
+        "El factor val $3$ en $(1,0)$ i $1$ en $(-1,0)$, de manera que no és possible triar una sola matriu constant."
+      ],
+      "pista": "Que els espais normals coincideixin en cada punt obliga que la matriu que relaciona els dos jacobians sigui la mateixa en tots els punts?",
+      "teoria": [
+        "T6.2",
+        "T6.10"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Càlcul simultani de les dues components del gradient de $\\Psi$ mitjançant la seva norma al quadrat",
+          "tipus": "igualtat",
+          "expressio": "diff((2+x)*(x**2+y**2-1),x)**2+diff((2+x)*(x**2+y**2-1),y)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "(3*x**2+y**2+4*x-1)**2+(2*y*(2+x))**2",
+          "estat": "ok",
+          "calculat": "4*y**2*(x + 2)**2 + (3*x**2 + 4*x + y**2 - 1)**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Factorització del polinomi que apareix quan $y=0$ i $D\\Psi=0$",
+          "tipus": "igualtat",
+          "expressio": "3*x**2+4*x-1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*(x-(-2+sqrt(7))/3)*(x-(-2-sqrt(7))/3)",
+          "estat": "ok",
+          "calculat": "3*x**2 + 4*x - 1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Factor de proporcionalitat entre els jacobians en $(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "6/2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3",
+          "estat": "ok",
+          "calculat": "3",
+          "detall": ""
+        },
+        {
+          "descripcio": "Factor de proporcionalitat entre els jacobians en $(-1,0)$",
+          "tipus": "igualtat",
+          "expressio": "(-2)/(-2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: en $G=\\mathbb{R}^2$, prenguem $\\Phi(x,y)=y$ i $\\Psi(x,y)=e^x y$; ambdues tenen rang $1$ arreu i el mateix conjunt de zeros $M=\\{y=0\\}$. Però $D\\Psi(x,0)=(0,e^x)=e^xD\\Phi(x,0)$, de manera que la matriu de canvi depèn de $x$ i no pot ser constant.",
+        "confianca": "alta",
+        "ronda": 3
+      }
+    },
+    {
+      "id": "a10",
+      "enunciat": "Tota $1$-varietat $M\\subseteq\\mathbb{R}^n$ de classe $1$ que sigui compacta i connexa admet una parametrització global: existeixen un interval obert no buit $I\\subseteq\\mathbb{R}$ i una funció $\\rho:I\\to\\mathbb{R}^n$ de classe $\\mathcal{C}^1$, amb $\\operatorname{rang}D\\rho(t)=1$ per a tot $t\\in I$, tals que $\\rho:I\\to M$ és un homeomorfisme.",
+      "veredicte": "fals",
+      "concepte": "Parametrització global",
+      "trampa": "quantificadors",
+      "contraexemple": "La circumferència $M=S^1=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ és una $1$-varietat compacta i connexa, però no és homeomorfa a cap interval obert no buit.",
+      "resolucio": "El conjunt $S^1$ és una $1$-varietat de classe $\\mathcal{C}^\\infty$: és el nivell zero de $\\Phi(x,y)=x^2+y^2-1$, i $D\\Phi(x,y)=(2x,2y)\\neq(0,0)$ sobre $S^1$. També és compacte i connex. Si existís l'homeomorfisme $\\rho:I\\to S^1$, com que $S^1$ és compacte, $I=\\rho^{-1}(S^1)$ seria compacte. Però cap interval obert no buit de $\\mathbb{R}$ és compacte. Per tant, les parametritzacions garantides per la definició de varietat són locals i no necessàriament es poden substituir per una única parametrització global.",
+      "idees_clau": [
+        "$S^1$ és una $1$-varietat compacta i connexa",
+        "Un homeomorfisme preserva la compacitat",
+        "Cap interval obert no buit de $\\mathbb{R}$ és compacte"
+      ],
+      "pista": "Quina propietat topològica hauria de compartir el domini d'una parametrització global amb una varietat compacta?",
+      "teoria": [
+        "T6.3",
+        "T6.4",
+        "T6.6"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La parametrització trigonomètrica pren valors a la circumferència",
+          "tipus": "igualtat",
+          "expressio": "cos(t)**2+sin(t)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "La derivada de la parametrització trigonomètrica no s'anul·la",
+          "tipus": "igualtat",
+          "expressio": "diff(cos(t),t)**2+diff(sin(t),t)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "És fals, per exemple per a la circumferència $M=S^1$. Si existís aquest homeomorfisme, l'interval obert no buit $I$ seria compacte perquè $S^1$ ho és i la compacitat és invariant per homeomorfismes, però cap interval obert no buit de $\\mathbb{R}$ és compacte.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 47259,
+          "input_tokens": 15199,
+          "output_tokens": 6426,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $M=\\{x\\in\\mathbb{R}^n\\mid\\Phi(x)=0\\}$ una $m$-varietat de classe $2$, on $\\Phi:\\mathbb{R}^n\\to\\mathbb{R}^{n-m}$ és de classe $\\mathcal{C}^2$ i té rang $n-m$ sobre $M$. Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Si $a\\in M$ satisfà les equacions de Lagrange i la forma quadràtica associada a $Hf(a)$ és definida positiva sobre $T_M(a)$, aleshores $a$ és un mínim local estricte de $f$ condicionat a $M$.",
+            "motius": [
+              "cal entre 1 i 4 idees clau"
+            ]
+          },
+          {
+            "enunciat": "Sigui $M\\subseteq\\mathbb{R}^2$ una $1$-varietat de classe $1$. Si $\\Psi:\\mathbb{R}^2\\to\\mathbb{R}$ és de classe $\\mathcal{C}^1$ i $M=\\{(x,y)\\in\\mathbb{R}^2\\mid \\Psi(x,y)=0\\}$, aleshores $\\operatorname{rang}D\\Psi(a)=1$ per a tot $a\\in M$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: revela directament el mecanisme del contraexemple, és a dir, substituir una equació regular \\(\\Phi=0\\) per l'equació equivalent \\(\\Phi^3=0\\), que és precisament la construcció emprada en la resolució."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7045,
+          "input_tokens": 13240,
+          "output_tokens": 923,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 9673,
+          "input_tokens": 14386,
+          "output_tokens": 938,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 3
+      },
+      {
+        "ronda": 2,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 44655,
+          "input_tokens": 16120,
+          "output_tokens": 5863,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 10429,
+          "input_tokens": 13389,
+          "output_tokens": 1348,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 9967,
+          "input_tokens": 14984,
+          "output_tokens": 1010,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 8
+      },
+      {
+        "ronda": 3,
+        "demanades": 2,
+        "rebudes": 2,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 25210,
+          "input_tokens": 16454,
+          "output_tokens": 3085,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 4905,
+          "input_tokens": 12968,
+          "output_tokens": 428,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5234,
+          "input_tokens": 13680,
+          "output_tokens": 491,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 10
+      }
+    ]
+  },
+  "creat": 1798134597.6946683
+}

@@ -1,0 +1,282 @@
+{
+  "id": "f99780592318",
+  "exercici": "t6-10a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "critics",
+      "fragments": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics són els que satisfan $\\nabla f=0$. Les derivades parcials són $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$.",
+        "Sumant les equacions $f_x=0$ i $f_y=0$ obtenim $2\\cos(x+y)=0$, i restant-les obtenim $-2\\sin(x-y)=0$. Així, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, amb $k,m\\in\\mathbb{Z}$.",
+        "Resolent aquest sistema lineal, resulta $x=\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2}$ i $y=\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}$. Per tant, els punts crítics són $\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics són els que satisfan $\\nabla f=0$. Les derivades parcials són $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$.",
+        "Sumant les equacions $f_x=0$ i $f_y=0$ obtenim $2\\cos(x+y)=0$, i restant-les obtenim $-2\\sin(x-y)=0$. Així, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$.",
+        "Resolent aquest sistema lineal, resulta $x=\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2}$ i $y=\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}$. Per tant, els punts crítics són $\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$",
+        "inici": 151,
+        "fi": 190,
+        "tipus": "conclusio",
+        "explicacio": "Les dues equacions trigonomètriques són independents i no imposen que $k$ i $m$ tinguin la mateixa paritat. Aquesta restricció elimina, entre d'altres, tots els punts crítics corresponents a paritats diferents.",
+        "correccio": "Cal dir simplement que $k,m\\in\\mathbb{Z}$, sense cap condició de paritat.",
+        "pista": "Què impedeix prendre, per exemple, $k=0$ i $m=1$ en les dues equacions obtingudes?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les derivades parcials i la separació de les equacions són correctes, així com les fórmules que resolen el sistema. L'únic error originari és imposar una relació de paritat inexistent entre $k$ i $m$; la conclusió final n'hereta l'omissió de solucions.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$",
+            "defensa": "Les equacions $\\cos(x+y)=0$ i $\\sin(x-y)=0$ donen, respectivament, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, però són condicions independents i no imposen cap relació entre les paritats de $k$ i $m$. Per exemple, $k=0$ i $m=1$ produeixen $x+y=\\frac{\\pi}{2}$ i $x-y=\\pi$, i en aquest punt les dues components del gradient són zero. Per tant, la defensa de la restricció de paritat no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "La condició $k\\equiv m\\pmod 2$ no es dedueix del sistema i elimina totes les solucions en què $k$ i $m$ tenen paritats diferents, que també són punts crítics."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, els punts crítics són $\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$.",
+            "defensa": "Les fórmules de $x$ i $y$ s'obtenen correctament sumant i restant les dues equacions lineals. També descriuen punts crítics per a tots els índexs que s'hi admeten. Tanmateix, en conservar la restricció errònia de paritat del fragment 2, la llista no inclou els punts corresponents a índexs de paritat diferent. La defensa aguanta per als punts llistats, però no com a enumeració de tots els punts crítics.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "consequencia",
+            "explicacio": "La resolució del sistema lineal és correcta, però la conclusió hereta la restricció injustificada del fragment 2 i, per això, omet una part dels punts crítics."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11218,
+              "input_tokens": 5683,
+              "output_tokens": 1161,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6936,
+              "input_tokens": 4126,
+              "output_tokens": 791,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$",
+                "defensa": "Les equacions $\\cos(x+y)=0$ i $\\sin(x-y)=0$ donen, respectivament, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, però són condicions independents i no imposen cap relació entre les paritats de $k$ i $m$. Per exemple, $k=0$ i $m=1$ produeixen $x+y=\\frac{\\pi}{2}$ i $x-y=\\pi$, i en aquest punt les dues components del gradient són zero. Per tant, la defensa de la restricció de paritat no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "La condició $k\\equiv m\\pmod 2$ no es dedueix del sistema i elimina totes les solucions en què $k$ i $m$ tenen paritats diferents, que també són punts crítics."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, els punts crítics són $\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$ i $k\\equiv m\\pmod 2$.",
+                "defensa": "Les fórmules de $x$ i $y$ s'obtenen correctament sumant i restant les dues equacions lineals. També descriuen punts crítics per a tots els índexs que s'hi admeten. Tanmateix, en conservar la restricció errònia de paritat del fragment 2, la llista no inclou els punts corresponents a índexs de paritat diferent. La defensa aguanta per als punts llistats, però no com a enumeració de tots els punts crítics.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "consequencia",
+                "explicacio": "La resolució del sistema lineal és correcta, però la conclusió hereta la restricció injustificada del fragment 2 i, per això, omet una part dels punts crítics."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La hessiana als punts crítics",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. A més, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-\\sin(x+y)+\\cos(x-y)$.",
+        "Posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$; en un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$. Per tant, la hessiana és $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$.",
+        "El seu determinant és $\\det Hf=(s+c)^2-(c-s)^2=4sc$, mentre que la traça és $\\operatorname{tr}Hf=-2(s+c)$. Així, als punts crítics tenim $\\det Hf=4(-1)^{k+m}$ i $\\operatorname{tr}Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "fragments_errats": [
+        "Les derivades segones són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. A més, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-\\sin(x+y)+\\cos(x-y)$.",
+        "Posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$; en un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$. Per tant, la hessiana és $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$.",
+        "El seu determinant és $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$, mentre que la traça és $\\operatorname{tr}Hf=-2(s+c)$. Així, als punts crítics tenim $\\det Hf=4$ i $\\operatorname{tr}Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "El seu determinant és $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$",
+        "inici": 0,
+        "fi": 58,
+        "tipus": "calcul",
+        "explicacio": "En calcular un determinant $2\\times2$ cal restar el producte dels elements no diagonals, no sumar-lo. L'error fa que el determinant sembli sempre positiu als punts crítics.",
+        "correccio": "Ha de dir $\\det Hf=(s+c)^2-(c-s)^2=4sc$ i, per tant, $\\det Hf=4(-1)^{k+m}$.",
+        "pista": "Quina és la fórmula del determinant d'una matriu de la forma $\\begin{pmatrix}a&b\\\\b&a\\end{pmatrix}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 són correctes, i el càlcul de la traça del fragment 3 també ho és. L'únic error de base és el signe en la fórmula del determinant; la conclusió que aquest sempre val $4$ n'és una conseqüència.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "El seu determinant és $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$",
+            "defensa": "Per a la matriu $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$, el determinant es calcula com el producte dels elements diagonals menys el producte dels elements no diagonals: $(-s-c)^2-(c-s)^2=(s+c)^2-(c-s)^2=4sc$. Per tant, la defensa no aguanta: entre els dos quadrats hi ha d'haver un signe menys, no un signe més.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "El determinant està mal calculat. El valor correcte és $\\det Hf=4sc$, que depèn de les paritats de $k$ i $m$ i pot valer $4$ o $-4$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, als punts crítics tenim $\\det Hf=4$",
+            "defensa": "Com que als punts crítics $s,c\\in\\{-1,1\\}$, la fórmula anterior escrita en el fragment donaria efectivament $2(s^2+c^2)=4$. Tanmateix, amb el determinant correcte s'obté $\\det Hf=4sc=4(-1)^{k+m}$: val $4$ si $k$ i $m$ tenen la mateixa paritat, però $-4$ si tenen paritats diferents. La defensa només aguanta com a deducció de la fórmula errònia anterior, no com a valor real del determinant.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió que el determinant sempre és $4$ hereta l'error anterior. En realitat, és $4$ quan $k,m$ tenen la mateixa paritat i $-4$ quan tenen paritats diferents."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16929,
+              "input_tokens": 5686,
+              "output_tokens": 1783,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5918,
+              "input_tokens": 4370,
+              "output_tokens": 691,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "El seu determinant és $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$",
+                "defensa": "Per a la matriu $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$, el determinant es calcula com el producte dels elements diagonals menys el producte dels elements no diagonals: $(-s-c)^2-(c-s)^2=(s+c)^2-(c-s)^2=4sc$. Per tant, la defensa no aguanta: entre els dos quadrats hi ha d'haver un signe menys, no un signe més.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "El determinant està mal calculat. El valor correcte és $\\det Hf=4sc$, que depèn de les paritats de $k$ i $m$ i pot valer $4$ o $-4$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, als punts crítics tenim $\\det Hf=4$",
+                "defensa": "Com que als punts crítics $s,c\\in\\{-1,1\\}$, la fórmula anterior escrita en el fragment donaria efectivament $2(s^2+c^2)=4$. Tanmateix, amb el determinant correcte s'obté $\\det Hf=4sc=4(-1)^{k+m}$: val $4$ si $k$ i $m$ tenen la mateixa paritat, però $-4$ si tenen paritats diferents. La defensa només aguanta com a deducció de la fórmula errònia anterior, no com a valor real del determinant.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que el determinant sempre és $4$ hereta l'error anterior. En realitat, és $4$ quan $k,m$ tenen la mateixa paritat i $-4$ quan tenen paritats diferents."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar",
+      "pas": "classificar",
+      "fragments": [
+        "Si $k$ i $m$ són parells, aleshores $s=c=1$, de manera que $\\det Hf=4>0$ i $\\operatorname{tr}Hf=-4<0$. La hessiana és definida negativa i, com que $f=s+c=2$, per tant aquests punts són màxims locals estrictes amb valor $2$.",
+        "Si $k$ i $m$ són senars, tenim $s=c=-1$, i per això $\\det Hf=4>0$ i $\\operatorname{tr}Hf=4>0$. La hessiana és definida positiva i $f=s+c=-2$; per tant, aquests punts són mínims locals estrictes amb valor $-2$.",
+        "Si $k$ i $m$ tenen paritat diferent, llavors $sc=-1$ i $\\det Hf=-4<0$, de manera que la hessiana és indefinida. A més, $f=s+c=0$ i, per tant, aquests punts són punts de sella.",
+        "Finalment, com que $-1\\leq\\sin(x+y)\\leq1$ i $-1\\leq\\cos(x-y)\\leq1$, es compleix $-2\\leq f(x,y)\\leq2$ a tot $\\mathbb{R}^2$. Així, els màxims de valor $2$ i els mínims de valor $-2$ són també absoluts."
+      ],
+      "fragments_errats": [
+        "Si $k$ i $m$ són parells, aleshores $s=c=1$, de manera que $\\det Hf=4>0$ i $\\operatorname{tr}Hf=-4<0$. La hessiana és definida negativa i, com que $f=s+c=2$, per tant aquests punts són màxims locals estrictes amb valor $2$.",
+        "Si $k$ i $m$ són senars, tenim $s=c=-1$, i per això $\\det Hf=4>0$ i $\\operatorname{tr}Hf=4>0$. La hessiana és definida positiva i $f=s+c=-2$; per tant, aquests punts són mínims locals estrictes amb valor $-2$.",
+        "Si $k$ i $m$ tenen paritat diferent, llavors $sc=-1$ i $\\det Hf=-4<0$, de manera que la hessiana és indefinida. A més, $f=s+c=0$ i, per tant, aquests punts són punts de sella.",
+        "Finalment, com que $-1\\leq\\sin(x+y)\\leq1$ i $-1\\leq\\cos(x-y)\\leq1$, es compleix $-2\\leq f(x,y)\\leq2$ a tot $\\mathbb{R}^2$. Així, els màxims de valor $2$ i els mínims de valor $-2$ són també extrems absoluts estrictes."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "els màxims de valor $2$ i els mínims de valor $-2$ són també extrems absoluts estrictes",
+        "inici": 129,
+        "fi": 216,
+        "tipus": "logica",
+        "explicacio": "Les cotes demostren que aquests extrems són absoluts, però no que siguin estrictes. La periodicitat proporciona múltiples punts diferents on s'assoleixen els valors $2$ i $-2$.",
+        "correccio": "Hauria de dir que els màxims de valor $2$ i els mínims de valor $-2$ són també absoluts, sense afirmar que siguin absoluts estrictes.",
+        "pista": "Pot un màxim ser absolut estricte si hi ha un altre punt diferent on la funció pren també el valor $2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La classificació mitjançant la hessiana i els valors de la funció és correcta. L'únic error és qualificar els extrems absoluts d'estrictes; són absoluts i localment estrictes, però no globalment estrictes.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "Així, els màxims de valor $2$ i els mínims de valor $-2$ són també extrems absoluts estrictes.",
+            "defensa": "Les desigualtats anteriors demostren correctament que els punts amb valor $2$ són màxims absoluts i que els punts amb valor $-2$ són mínims absoluts. A més, els fragments 1 i 2 ja han demostrat que són extrems locals estrictes. Tanmateix, no són extrems absoluts estrictes: si $(x,y)$ és un d'aquests punts, el punt diferent $(x+\\pi,y+\\pi)$ té el mateix valor, perquè $x+y$ augmenta en $2\\pi$ i $x-y$ no canvia. Per tant, la defensa no aguanta si \"absolut estricte\" s'entén en el sentit global habitual.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "La fita $-2\\leq f\\leq2$ només permet concloure que aquests extrems són absoluts, no que siguin absoluts estrictes. Hi ha múltiples punts diferents on s'assoleix cadascun dels valors extrems. Cal dir que són màxims o mínims absoluts i, separadament, que són locals estrictes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12355,
+              "input_tokens": 5683,
+              "output_tokens": 1285,
+              "cached_tokens": 1644
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8240,
+              "input_tokens": 4702,
+              "output_tokens": 858,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "Així, els màxims de valor $2$ i els mínims de valor $-2$ són també extrems absoluts estrictes.",
+                "defensa": "Les desigualtats anteriors demostren correctament que els punts amb valor $2$ són màxims absoluts i que els punts amb valor $-2$ són mínims absoluts. A més, els fragments 1 i 2 ja han demostrat que són extrems locals estrictes. Tanmateix, no són extrems absoluts estrictes: si $(x,y)$ és un d'aquests punts, el punt diferent $(x+\\pi,y+\\pi)$ té el mateix valor, perquè $x+y$ augmenta en $2\\pi$ i $x-y$ no canvia. Per tant, la defensa no aguanta si \"absolut estricte\" s'entén en el sentit global habitual.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "La fita $-2\\leq f\\leq2$ només permet concloure que aquests extrems són absoluts, no que siguin absoluts estrictes. Hi ha múltiples punts diferents on s'assoleix cadascun dels valors extrems. Cal dir que són màxims o mínims absoluts i, separadament, que són locals estrictes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta: determina tots els punts crítics, calcula correctament la hessiana, els classifica segons les paritats de k i m, n'obté els valors corresponents i justifica que els màxims i mínims són absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7955,
+          "input_tokens": 3447,
+          "output_tokens": 1115,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1991,
+          "input_tokens": 4119,
+          "output_tokens": 77,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135056.2410076
+}

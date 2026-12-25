@@ -36,9 +36,11 @@ UNJUSTIFIED_FEEDBACK: Mapping[bool, str] = {  # by whether the verdict is right
     False: "El veredicte no és correcte i no has escrit cap justificació. Compara-ho amb la resolució de referència.",
 }
 MAX_REVIEW_CONCEPTS = 3
+MIN_NAMED_EXAMPLE = 10  # characters of a counterexample given in words
 CAS_NOTE = "Algun càlcul de la teva resposta no és correcte (comprovat amb sympy)."
 
 _NUMBER = re.compile(r"(?<![\w$])-?\d+(?:[.,]\d+)?(?:/\d+)?(?![\w$])")
+_MATHS = re.compile(r"[\d$=^|]")
 
 
 def ideas_with_evidence(ideas: Sequence[IdeaCitation], n: int, text: str) -> set[int]:
@@ -54,6 +56,13 @@ def ideas_with_evidence(ideas: Sequence[IdeaCitation], n: int, text: str) -> set
         used.add(quote)
         out.add(idea.num)
     return out
+
+
+def gives_counterexample(evaluation: GraderEvaluation, text: str) -> bool:
+    """Whether the counterexample the grader accepts is really in the answer. A stray word («cap», «no») is not one:
+    it has to hold a formula or a number, or be long enough to name an object («la circumferència»)."""
+    quote = evaluation.counterexample
+    return quote_present(quote, text, 1 if _MATHS.search(quote) else MIN_NAMED_EXAMPLE)
 
 
 def faithful(check: StudentCheck) -> bool:
@@ -137,8 +146,9 @@ def grade_quiz(
         present = ideas_with_evidence(v.ideas if v and relevant else [], len(s.key_ideas), text)
         if just == "correcta" and len(present) * 2 < len(s.key_ideas):
             just = "parcial"  # the rubric: a complete argument contains most of the key ideas
-        if just == "parcial" and not present:
-            just = "incorrecta"  # and a partial one at least one, quoted from the answer
+        gives_example = v is not None and s.verdict == "fals" and gives_counterexample(v, text)
+        if just == "parcial" and not present and not gives_example:
+            just = "incorrecta"  # and a partial one at least one, or a valid counterexample, quoted from the answer
         cs = checked.get(s.id, [])
         cas_note = ""
         if just in DOWNGRADE and any(c.failed for c in cs):

@@ -1,0 +1,94 @@
+{
+  "id": "f6f747b9aa64",
+  "exercici": "t6-9",
+  "font": "problema",
+  "dificultat": "normal",
+  "fragments": [
+    "De $1\\leq y\\leq x^2$ i $x>0$ obtenim $x\\geq1$, mentre que $xy\\leq8$ i $y\\geq1$ impliquen $x\\leq8$. Les interseccions rellevants de $y=1$, $y=x^2$ i $xy=8$ són, respectivament, $(1,1)$, $(2,4)$ i $(8,1)$.",
+    "Així, la frontera de $K$ consta del segment $y=1$ amb $x\\in[1,8]$, de l'arc $y=x^2$ amb $x\\in[1,2]$ i de l'arc $y=\\frac8x$ amb $x\\in[2,8]$.",
+    "Com que $K$ és fitat, pel teorema de Heine-Borel és compacte. Si posem $g(x,y)=8xy-x^2+1$, a $K$ tenim $8xy\\geq8x\\geq x^2$, i per tant $g\\geq1>0$. Així, $f=\\log g$ és contínua i, com que el logaritme és estrictament creixent, els extrems de $f$ s'assoleixen als mateixos punts que els de $g$.",
+    "A l'interior de $K$, les derivades parcials són $g_x=8y-2x$ i $g_y=8x$. Com que $x\\geq1$, tenim $g_y\\neq0$, de manera que no hi ha punts crítics interiors.",
+    "Sobre $y=1$, definim $h(x)=8x-x^2+1$ per a $x\\in[1,8]$. Tenim $h'(x)=8-2x$, de manera que l'únic punt crític és $x=4$; com que $h''(4)=-2<0$, aquest punt és un mínim local, i els valors candidats són $h(1)=8$, $h(4)=17$ i $h(8)=1$.",
+    "Sobre $y=x^2$, obtenim $p(x)=8x^3-x^2+1$ per a $x\\in[1,2]$, amb $p'(x)=24x^2-2x>0$; per tant, és creixent i passa de $p(1)=8$ a $p(2)=61$. Sobre $y=\\frac8x$, resulta $q(x)=65-x^2$ per a $x\\in[2,8]$, que és decreixent i passa de $q(2)=61$ a $q(8)=1$.",
+    "Comparant tots els valors candidats, obtenim $\\max_K g=61$ en $(2,4)$ i $\\min_K g=1$ en $(8,1)$. En conseqüència, el màxim absolut de $f$ és $\\log61$, assolit en $(2,4)$, i el mínim absolut és $\\log1=0$, assolit en $(8,1)$."
+  ],
+  "n_enunciat": 0,
+  "errors": [
+    {
+      "id": "e1",
+      "fragment": 3,
+      "cita": "Com que $K$ és fitat, pel teorema de Heine-Borel és compacte.",
+      "inici": 0,
+      "fi": 61,
+      "tipus": "teorema_mal_aplicat",
+      "explicacio": "El teorema de Heine-Borel exigeix que el conjunt sigui alhora tancat i fitat; ser fitat no basta per concloure que és compacte.",
+      "correccio": "Cal afegir que $K$ és tancat, per exemple reescrivint-lo amb $1\\leq x\\leq8$ i observant que queda definit per desigualtats no estrictes de funcions contínues; aleshores Heine-Borel implica que és compacte.",
+      "pista": "Quines dues propietats ha de tenir un subconjunt de $\\mathbb{R}^2$ per aplicar-hi el teorema de Heine-Borel?"
+    },
+    {
+      "id": "e2",
+      "fragment": 5,
+      "cita": "com que $h''(4)=-2<0$, aquest punt és un mínim local",
+      "inici": 119,
+      "fi": 171,
+      "tipus": "conclusio",
+      "explicacio": "Una derivada segona negativa en un punt crític indica concavitat cap avall i, per tant, un màxim local, no un mínim.",
+      "correccio": "Cal dir que, com que $h''(4)=-2<0$, el punt $x=4$ és un màxim local de $h$.",
+      "pista": "Quin tipus d'extrem correspon a una derivada segona estrictament negativa?"
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució obté correctament el recinte, estudia tots els trossos de la frontera i arriba als extrems absoluts correctes. Hi ha dos errors puntuals: una aplicació incompleta de Heine-Borel i la classificació invertida del punt crític $x=4$ sobre $y=1$. Cap dels dos altera els valors finals.",
+    "problemes": [
+      {
+        "fragment": 3,
+        "cita": "Com que $K$ és fitat, pel teorema de Heine-Borel és compacte.",
+        "gravetat": "error",
+        "explicacio": "Ser fitat no és suficient per aplicar Heine-Borel: també cal que $K$ sigui tancat. En aquest cas $K$ sí que és tancat, perquè les restriccions impliquen $1\\leq x\\leq8$ i, per tant, la condició $x>0$ és redundant; així, $K$ es pot descriure mitjançant desigualtats no estrictes de funcions contínues. Tanmateix, aquesta justificació falta i la implicació escrita és falsa en general."
+      },
+      {
+        "fragment": 5,
+        "cita": "com que $h''(4)=-2<0$, aquest punt és un mínim local",
+        "gravetat": "error",
+        "explicacio": "El criteri de la segona derivada dona la conclusió contrària: si $h'(4)=0$ i $h''(4)<0$, aleshores $x=4$ és un màxim local, no un mínim local. Els valors calculats i la comparació final continuen sent correctes."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.379",
+          "latency_ms": 18468,
+          "input_tokens": 6504,
+          "output_tokens": 2384,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.381",
+          "latency_ms": 5445,
+          "input_tokens": 6560,
+          "output_tokens": 569,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 3,
+            "cita": "Com que $K$ és fitat, pel teorema de Heine-Borel és compacte.",
+            "gravetat": "error",
+            "explicacio": "Ser fitat no és suficient per aplicar Heine-Borel: també cal que $K$ sigui tancat. En aquest cas $K$ sí que és tancat, perquè les restriccions impliquen $1\\leq x\\leq8$ i, per tant, la condició $x>0$ és redundant; així, $K$ es pot descriure mitjançant desigualtats no estrictes de funcions contínues. Tanmateix, aquesta justificació falta i la implicació escrita és falsa en general."
+          },
+          {
+            "fragment": 5,
+            "cita": "com que $h''(4)=-2<0$, aquest punt és un mínim local",
+            "gravetat": "error",
+            "explicacio": "El criteri de la segona derivada dona la conclusió contrària: si $h'(4)=0$ i $h''(4)<0$, aleshores $x=4$ és un màxim local, no un mínim local. Els valors calculats i la comparació final continuen sent correctes."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134600.5255659
+}

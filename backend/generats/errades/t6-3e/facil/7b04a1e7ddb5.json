@@ -1,0 +1,123 @@
+{
+  "id": "7b04a1e7ddb5",
+  "exercici": "t6-3e",
+  "font": "problema",
+  "dificultat": "facil",
+  "fragments": [
+    "Considerem el conjunt del lligam $M=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$. És tancat, perquè és l'antiimatge de $\\{2\\}$ per una funció contínua, i és fitat, ja que tots els seus punts tenen norma $\\sqrt2$; per Heine-Borel, $M$ és compacte.",
+    "La funció $f$ és contínua perquè $M$ és compacte. Per tant, el teorema de Weierstrass garanteix que $f$ assoleix un màxim i un mínim absoluts sobre $M$.",
+    "Podem escriure la funció com el producte escalar $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. El vector fix té norma $\\|(1,-1,1)\\|=\\sqrt3$.",
+    "Per la desigualtat de Cauchy-Schwarz i perquè $\\|(x,y,z)\\|=\\sqrt2$ sobre $M$, obtenim $|f(x,y,z)|\\leq\\sqrt3\\,\\sqrt2=\\sqrt6$. Així, $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$.",
+    "La igualtat en Cauchy-Schwarz s'assoleix quan els vectors són proporcionals, és a dir, quan $(x,y,z)=t(1,-1,1)$. En imposar el lligam resulta $3t^2=2$, de manera que $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$.",
+    "Per $t=\\frac{\\sqrt6}{3}$ tenim $f=3t=\\sqrt6$, mentre que per $t=-\\frac{\\sqrt6}{3}$ tenim $f=3t=-\\sqrt6$. Per tant, el màxim absolut és $\\sqrt6$ a $\\left(\\sqrt{\\frac23},-\\sqrt{\\frac23},\\sqrt{\\frac23}\\right)$, i el mínim absolut és $-\\sqrt6$ al punt oposat."
+  ],
+  "n_enunciat": 0,
+  "errors": [
+    {
+      "id": "e1",
+      "fragment": 2,
+      "cita": "La funció $f$ és contínua perquè $M$ és compacte.",
+      "inici": 0,
+      "fi": 49,
+      "tipus": "logica",
+      "explicacio": "La compacitat del domini no implica que qualsevol funció definida sobre aquest domini sigui contínua. En aquest cas, $f$ sí que és contínua, però perquè és una funció lineal.",
+      "correccio": "La funció $f(x,y,z)=x-y+z$ és contínua perquè és lineal. Com que $M$ és compacte, el teorema de Weierstrass garanteix que hi assoleix un màxim i un mínim absoluts.",
+      "pista": "Quines hipòtesis demana el teorema de Weierstrass, i com es justifica cadascuna?"
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resta de la resolució és correcta: es prova adequadament que $M$ és compacte, s'aplica Cauchy-Schwarz, es determinen correctament els casos d'igualtat i s'obtenen el màxim $\\sqrt6$ i el mínim $-\\sqrt6$ als punts corresponents.",
+    "problemes": [
+      {
+        "fragment": 2,
+        "cita": "La funció $f$ és contínua perquè $M$ és compacte.",
+        "gravetat": "error",
+        "explicacio": "La compacitat del domini no implica que una funció definida sobre aquest domini sigui contínua. En aquest cas, $f(x,y,z)=x-y+z$ és contínua perquè és una funció lineal (o una suma de funcions coordenades contínues). Amb aquesta justificació correcta, sí que es pot aplicar el teorema de Weierstrass sobre el compacte $M$."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.379",
+          "latency_ms": 14634,
+          "input_tokens": 2579,
+          "output_tokens": 1655,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.381",
+          "latency_ms": 10989,
+          "input_tokens": 2384,
+          "output_tokens": 1333,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 4,
+            "cita": "Com que sobre el lligam tenim $\\|(x,y,z)\\|=2$",
+            "gravetat": "error",
+            "explicacio": "Del lligam $x^2+y^2+z^2=2$ se segueix $\\|(x,y,z)\\|=\\sqrt2$, no pas $2$. S'ha confós el quadrat de la norma amb la norma."
+          },
+          {
+            "fragment": 4,
+            "cita": "obtenim $|f(x,y,z)|\\leq 2\\sqrt3$",
+            "gravetat": "consequencia",
+            "explicacio": "Aquesta fita s'obté emprant la norma errònia del pas anterior. Cauchy-Schwarz dona la fita precisa $|f(x,y,z)|\\leq\\sqrt3\\,\\sqrt2=\\sqrt6$. La desigualtat $|f|\\leq2\\sqrt3$ és certa però no és la fita que resulta d'aplicar correctament Cauchy-Schwarz sobre el lligam, ni permet identificar els extrems."
+          },
+          {
+            "fragment": 5,
+            "cita": "Imposant el lligam resulta $3t^2=4$, de manera que $t=\\pm\\frac{2}{\\sqrt3}$.",
+            "gravetat": "error",
+            "explicacio": "Si $(x,y,z)=t(1,-1,1)$, aleshores $x^2+y^2+z^2=3t^2$. En imposar el lligam cal obtenir $3t^2=2$, i per tant $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$."
+          },
+          {
+            "fragment": 6,
+            "cita": "Per a $t=\\frac{2}{\\sqrt3}$ tenim $f=3t=2\\sqrt3$, mentre que per a $t=-\\frac{2}{\\sqrt3}$ tenim $f=-2\\sqrt3$.",
+            "gravetat": "consequencia",
+            "explicacio": "Els càlculs $f=3t$ són correctes per als valors de $t$ indicats, però aquests valors provenen de l'error anterior i generen punts que no compleixen el lligam: la suma dels quadrats de les coordenades és $4$, no $2$."
+          },
+          {
+            "fragment": 6,
+            "cita": "Així, el màxim absolut és $2\\sqrt3$ a $\\frac{2}{\\sqrt3}(1,-1,1)$ i el mínim absolut és $-2\\sqrt3$ al punt oposat.",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta els valors erronis de $t$. Els punts indicats no pertanyen a $M$ i, per tant, no poden ser extrems condicionats. Els valors correctes són màxim $\\sqrt6$ a $\\frac{\\sqrt6}{3}(1,-1,1)$ i mínim $-\\sqrt6$ al punt oposat."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error NO intencionat al fragment 5: «Imposant el lligam resulta $3t^2=4$, de manera que $t=\\pm\\frac{2}{\\sqrt3}$.» — Si $(x,y,z)=t(1,-1,1)$, aleshores $x^2+y^2+z^2=3t^2$. En imposar el lligam cal obtenir $3t^2=2$, i per tant $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.379",
+          "latency_ms": 11841,
+          "input_tokens": 2732,
+          "output_tokens": 1381,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.381",
+          "latency_ms": 4573,
+          "input_tokens": 2440,
+          "output_tokens": 369,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "La funció $f$ és contínua perquè $M$ és compacte.",
+            "gravetat": "error",
+            "explicacio": "La compacitat del domini no implica que una funció definida sobre aquest domini sigui contínua. En aquest cas, $f(x,y,z)=x-y+z$ és contínua perquè és una funció lineal (o una suma de funcions coordenades contínues). Amb aquesta justificació correcta, sí que es pot aplicar el teorema de Weierstrass sobre el compacte $M$."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134618.7014325
+}

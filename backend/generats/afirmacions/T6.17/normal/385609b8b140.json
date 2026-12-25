@@ -1,0 +1,495 @@
+{
+  "id": "385609b8b140",
+  "font": "T6.17",
+  "tema": 6,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^2$ un obert, $\\Phi:G\\to\\mathbb{R}$ i $f:G\\to\\mathbb{R}$ funcions de classe $\\mathcal{C}^2$, amb $\\nabla\\Phi(\\mathbf{x})\\neq\\mathbf{0}$ per a tot $\\mathbf{x}\\in G$, i sigui $M=\\Phi^{-1}(0)\\neq\\varnothing$. Si $\\mathbf{a}\\in M$ és un mínim local estricte de $f$ condicionat a $M$, aleshores la forma quadràtica associada a $Hf(\\mathbf{a})$ és semidefinida positiva sobre $T_M(\\mathbf{a})$.",
+      "veredicte": "fals",
+      "concepte": "Hessià en la tangent",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y+2x^2$, $M=\\{(x,-2x^2):x\\in\\mathbb{R}\\}$, $f(x,y)=-x^2-y$ i $\\mathbf{a}=(0,0)$. El punt $\\mathbf{a}$ és un mínim condicionat estricte, però $q_{Hf(\\mathbf{a})}$ és definida negativa sobre $T_M(\\mathbf{a})$.",
+      "resolucio": "Tenim $\\nabla\\Phi(x,y)=(4x,1)\\neq(0,0)$ arreu, de manera que $M=\\Phi^{-1}(0)$ és una $1$-varietat. La parametrització $\\rho(t)=(t,-2t^2)$ dona $f(\\rho(t))=-t^2+2t^2=t^2$; per tant, $\\mathbf{a}=\\rho(0)$ és un mínim local estricte de $f|_M$. A més, $T_M(\\mathbf{a})=\\ker D\\Phi(0,0)=\\{(v_1,0):v_1\\in\\mathbb{R}\\}$. Com que $Hf(0,0)=\\begin{pmatrix}-2&0\\\\0&0\\end{pmatrix}$, per a tot vector tangent no nul $(v_1,0)$ tenim $q_{Hf(\\mathbf{a})}(v_1,0)=-2v_1^2<0$. La condició de Lagrange sí que es compleix amb $\\lambda=-1$, ja que $\\nabla f(0,0)=(0,-1)=-\\nabla\\Phi(0,0)$. En les condicions de segon ordre cal emprar l'hessià de la funció de Lagrange, no necessàriament el de $f$.",
+      "idees_clau": [
+        "$\\nabla\\Phi(x,y)=(4x,1)$ no s'anul·la mai",
+        "sobre $M$, la funció queda reduïda a $f(t,-2t^2)=t^2$",
+        "$T_M(0,0)=\\{(v_1,0):v_1\\in\\mathbb{R}\\}$",
+        "$q_{Hf(0,0)}(v_1,0)=-2v_1^2<0$ si $v_1\\neq0$"
+      ],
+      "pista": "En les condicions de segon ordre per a extrems condicionats, quin hessià incorpora també la curvatura de la restricció?",
+      "teoria": [
+        "T6.10",
+        "T6.12",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La parametrització satisfà la restricció",
+          "tipus": "igualtat",
+          "expressio": "(-2*x**2)+2*x**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Restricció de f a la paràbola",
+          "tipus": "igualtat",
+          "expressio": "-x**2-(-2*x**2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "x**2",
+          "estat": "ok",
+          "calculat": "x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de f en la direcció tangent",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2-y,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2",
+          "estat": "ok",
+          "calculat": "-2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Forma quadràtica de l'hessià de f sobre vectors tangents",
+          "tipus": "igualtat",
+          "expressio": "-2*t**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2*t**2",
+          "estat": "ok",
+          "calculat": "-2*t**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y-x^2$ i $f(x,y)=y-\\frac12x^2$. Aleshores $M=\\{(x,x^2)\\}$, $f|_M(x,x^2)=\\frac12x^2$ té un mínim local estricte a $(0,0)$, però $T_M(0,0)=\\langle(1,0)\\rangle$ i $q_{Hf(0,0)}(v,0)=-v^2<0$ si $v\\neq0$.",
+        "confianca": "alta",
+        "ronda": 3
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^q$ una aplicació de classe $\\mathcal{C}^1$ amb rang $q$ en tot $G$, $M=\\Phi^{-1}(\\mathbf{0})\\neq\\varnothing$, $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^1$ i $A\\in\\mathbb{R}^{q\\times q}$ una matriu invertible. Si $\\mathbf{a}\\in M$ és un extrem local condicionat i $\\boldsymbol{\\lambda}$ és el multiplicador corresponent a les restriccions $\\Phi$, aleshores, per a les restriccions equivalents $\\Psi=A\\Phi$, el multiplicador és $\\boldsymbol{\\mu}=A^{-T}\\boldsymbol{\\lambda}$.",
+      "veredicte": "cert",
+      "concepte": "Canvi de restriccions",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $A$ és invertible, $\\Psi(\\mathbf{x})=0$ si i només si $\\Phi(\\mathbf{x})=0$, i $D\\Psi=A\\,D\\Phi$ té rang $q$. Per a $\\Phi$, l'equació és $\\nabla f(\\mathbf{a})=D\\Phi(\\mathbf{a})^T\\boldsymbol{\\lambda}$. Com que $D\\Psi(\\mathbf{a})^T=D\\Phi(\\mathbf{a})^TA^T$, prenent $\\boldsymbol{\\mu}=A^{-T}\\boldsymbol{\\lambda}$ obtenim $D\\Psi(\\mathbf{a})^T\\boldsymbol{\\mu}=D\\Phi(\\mathbf{a})^T\\boldsymbol{\\lambda}=\\nabla f(\\mathbf{a})$. La unicitat dels multiplicadors mostra que aquest és precisament el nou multiplicador.",
+      "idees_clau": [
+        "Una matriu invertible no altera el conjunt de zeros de les restriccions.",
+        "Es compleix $D(A\\Phi)=A\\,D\\Phi$.",
+        "La relació entre els multiplicadors és $A^T\\boldsymbol{\\mu}=\\boldsymbol{\\lambda}$."
+      ],
+      "pista": "Com es transforma la jacobiana quan es multiplica el vector de restriccions per una matriu constant invertible?",
+      "teoria": [
+        "T6.10",
+        "T6.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que D\\Psi=A D\\Phi, l'equació amb les noves restriccions és \\nabla f=D\\Phi^T A^T\\boldsymbol\\mu. Comparant-la amb \\nabla f=D\\Phi^T\\boldsymbol\\lambda i usant que D\\Phi^T és injectiva, resulta A^T\\boldsymbol\\mu=\\boldsymbol\\lambda i, per tant, \\boldsymbol\\mu=A^{-T}\\boldsymbol\\lambda.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$ amb $\\nabla\\Phi(\\mathbf{x})\\neq\\mathbf{0}$ per a tot $\\mathbf{x}\\in G$, $M=\\Phi^{-1}(0)\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Si $\\mathbf{a}\\in M$ i existeix un multiplicador $\\lambda>0$ tal que $\\nabla f(\\mathbf{a})=\\lambda\\nabla\\Phi(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Signe del multiplicador",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M=\\{(x,0):x\\in\\mathbb{R}\\}$ i $f(x,y)=-x^2+y$. En $(0,0)$, el multiplicador és $\\lambda=1>0$, però el punt és un màxim estricte condicionat.",
+      "resolucio": "Tenim $\\nabla\\Phi=(0,1)\\neq(0,0)$ i $M=\\{y=0\\}$. En $\\mathbf{a}=(0,0)$, $\\nabla f(0,0)=(0,1)=1\\nabla\\Phi(0,0)$, de manera que el multiplicador és positiu. Ara bé, sobre $M$ resulta $f(x,0)=-x^2$, i per a tot $x\\neq0$ prou proper a $0$ es compleix $f(x,0)<f(0,0)=0$. Així, $(0,0)$ és un màxim local estricte condicionat, no un mínim.",
+      "idees_clau": [
+        "$\\nabla f(0,0)=\\nabla\\Phi(0,0)$ i $\\lambda=1>0$",
+        "La restricció és $f(x,0)=-x^2$",
+        "$(0,0)$ és un màxim estricte condicionat"
+      ],
+      "pista": "Com es relaciona el multiplicador amb la informació de segon ordre de $f$ restringida a la varietat?",
+      "teoria": [
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de $f$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2*x",
+          "estat": "ok",
+          "calculat": "-2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Les components verticals dels gradients coincideixen per a $\\lambda=1$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y,y)-diff(y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La segona derivada de $f$ restringida a $M$ és negativa",
+          "tipus": "igualtat",
+          "expressio": "diff(-t**2,t,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2",
+          "estat": "ok",
+          "calculat": "-2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem $\\Phi(x,y)=y-x^3$, $f(x,y)=y$ i $\\mathbf a=(0,0)$. Tenim $\\nabla f(\\mathbf a)=\\nabla\\Phi(\\mathbf a)=(0,1)$ amb $\\lambda=1>0$, però sobre $M$ resulta $f(x,x^3)=x^3$, que no té un mínim local en $x=0$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^q$ una funció de classe $\\mathcal{C}^1$ amb $\\operatorname{rang}D\\Phi(\\mathbf{x})=q$ per a tot $\\mathbf{x}\\in G$, $M=\\Phi^{-1}(\\mathbf{0})\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Si $\\mathbf{a}\\in M$ és un extrem local de $f$ condicionat a $M$, aleshores $\\nabla f(\\mathbf{a})=\\mathbf{0}$.",
+      "veredicte": "fals",
+      "concepte": "Gradient condicionat",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Prenem $G=\\mathbb{R}^2\\setminus\\{(0,0)\\}$, $\\Phi(x,y)=x^2+y^2-1$, $M=\\Phi^{-1}(0)$ i $f(x,y)=x$. El punt $(1,0)$ és un màxim condicionat, però $\\nabla f(1,0)=(1,0)\\neq(0,0)$.",
+      "resolucio": "En $G$, $D\\Phi(x,y)=(2x,2y)$ té rang $1$. La parametrització $\\rho(t)=(\\cos t,\\sin t)$ dona $f(\\rho(t))=\\cos t$, que té un màxim local en $t=0$; per tant, $(1,0)$ és un màxim local condicionat. Tanmateix, $\\nabla f(1,0)=(1,0)\\neq(0,0)$. De fet, la conclusió correcta és $\\nabla f(1,0)=\\frac12\\nabla\\Phi(1,0)$: el gradient ha de ser normal a $M$, però no necessàriament nul.",
+      "idees_clau": [
+        "$D\\Phi(x,y)=(2x,2y)$ té rang $1$ en $G$",
+        "$f(\\cos t,\\sin t)=\\cos t$ té un màxim local en $t=0$",
+        "$\\nabla f(1,0)=(1,0)\\neq\\mathbf{0}$"
+      ],
+      "pista": "En un extrem condicionat, quines direccions de variació estan realment permeses?",
+      "teoria": [
+        "T6.13",
+        "T6.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El punt $(1,0)$ compleix la restricció",
+          "tipus": "igualtat",
+          "expressio": "1**2+0**2-1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de la restricció de $f$ a la circumferència",
+          "tipus": "igualtat",
+          "expressio": "diff(cos(t),t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-sin(t)",
+          "estat": "ok",
+          "calculat": "-sin(t)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de la restricció en $t=0$",
+          "tipus": "igualtat",
+          "expressio": "-cos(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Primera component no nul·la del gradient de $f$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem $\\Phi(x,y)=y$, $M=\\{y=0\\}$ i $f(x,y)=y$. La restricció $f|_M$ és constant, de manera que cada punt de $M$ és màxim i mínim locals, però $\\nabla f=(0,1)\\neq(0,0)$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^q$ una funció de classe $\\mathcal{C}^1$ amb $\\operatorname{rang}D\\Phi(\\mathbf{x})=q$ per a tot $\\mathbf{x}\\in G$, $M=\\Phi^{-1}(\\mathbf{0})$ una varietat compacta no buida i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Aleshores existeixen punts $\\mathbf{a}_{\\min},\\mathbf{a}_{\\max}\\in M$ i multiplicadors $\\boldsymbol{\\lambda}_{\\min},\\boldsymbol{\\lambda}_{\\max}\\in\\mathbb{R}^q$ que satisfan el sistema de Lagrange i tals que $f(\\mathbf{a}_{\\min})\\leq f(\\mathbf{x})\\leq f(\\mathbf{a}_{\\max})$ per a tot $\\mathbf{x}\\in M$; els dos punts poden coincidir.",
+      "veredicte": "cert",
+      "concepte": "Compactesa i Lagrange",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $M$ és compacte i $f|_M$ és contínua, el teorema de Weierstrass proporciona un mínim absolut $\\mathbf{a}_{\\min}$ i un màxim absolut $\\mathbf{a}_{\\max}$ de $f|_M$. Tots dos són, en particular, extrems locals condicionats. Com que $D\\Phi$ té rang $q$, el teorema dels multiplicadors de Lagrange proporciona els multiplicadors corresponents en cadascun dels dos punts. Si $f|_M$ és constant, es poden prendre $\\mathbf{a}_{\\min}=\\mathbf{a}_{\\max}$.",
+      "idees_clau": [
+        "La compactesa garanteix màxim i mínim absoluts",
+        "Els extrems absoluts són extrems locals condicionats",
+        "La regularitat permet aplicar el teorema de Lagrange"
+      ],
+      "pista": "Què aporten, respectivament, la compactesa de $M$ i la hipòtesi de rang sobre $D\\Phi$?",
+      "teoria": [
+        "T6.13",
+        "T6.17",
+        "T6.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que $M$ és compacte i $f|_M$ és contínua, el teorema de Weierstrass proporciona un mínim i un màxim absoluts, que també són extrems locals condicionats. La hipòtesi de rang complet permet aplicar el teorema de Lagrange a tots dos i obtenir els multiplicadors corresponents; poden coincidir, per exemple, si $f|_M$ és constant.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^1$ amb $\\operatorname{rang}D\\Phi(\\mathbf{x})=n-m$ per a tot $\\mathbf{x}\\in G$, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Si $\\mathbf{a}\\in M$ és un extrem local de $f$ condicionat a $M$, aleshores els multiplicadors $\\lambda_1,\\ldots,\\lambda_{n-m}$ que satisfan $\\nabla f(\\mathbf{a})=\\sum_{i=1}^{n-m}\\lambda_i\\nabla\\Phi_i(\\mathbf{a})$ són únics.",
+      "veredicte": "cert",
+      "concepte": "Unicitat dels multiplicadors",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $\\mathbf{a}$ és un extrem condicionat, $\\nabla f(\\mathbf{a})\\in N_M(\\mathbf{a})$. A més, $N_M(\\mathbf{a})=\\langle\\nabla\\Phi_1(\\mathbf{a}),\\ldots,\\nabla\\Phi_{n-m}(\\mathbf{a})\\rangle$. La condició $\\operatorname{rang}D\\Phi(\\mathbf{a})=n-m$ implica que aquests gradients són linealment independents. Per tant, formen una base de $N_M(\\mathbf{a})$, i les coordenades de $\\nabla f(\\mathbf{a})$ en aquesta base, que són els multiplicadors, són úniques.",
+      "idees_clau": [
+        "En un extrem condicionat, $\\nabla f(\\mathbf{a})$ és normal a $M$.",
+        "Els gradients de les restriccions generen l'espai normal.",
+        "El rang màxim implica independència lineal i, per tant, unicitat dels coeficients."
+      ],
+      "pista": "Quina propietat dels vectors $\\nabla\\Phi_i(\\mathbf{a})$ permet garantir que un vector de l'espai normal només té una expressió com a combinació lineal seva?",
+      "teoria": [
+        "T6.10",
+        "T6.13",
+        "T6.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que \\operatorname{rang}D\\Phi(\\mathbf a)=n-m, els vectors \\nabla\\Phi_1(\\mathbf a),\\ldots,\\nabla\\Phi_{n-m}(\\mathbf a) són linealment independents. Per tant, la representació de \\nabla f(\\mathbf a) com a combinació lineal seva, garantida pel teorema de Lagrange, té coeficients únics.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^q$ i $f:G\\to\\mathbb{R}$ funcions de classe $\\mathcal{C}^1$, i $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}\\neq\\varnothing$. Si $\\mathbf{a}\\in M$ és un extrem local de $f$ condicionat a $M$, aleshores existeix $\\boldsymbol{\\lambda}\\in\\mathbb{R}^q$ tal que $\\nabla f(\\mathbf{a})=D\\Phi(\\mathbf{a})^T\\boldsymbol{\\lambda}$, encara que $D\\Phi(\\mathbf{a})$ no tingui rang $q$.",
+      "veredicte": "fals",
+      "concepte": "Regularitat de restriccions",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $G=\\mathbb{R}^2$, $\\Phi(x,y)=x^2+y^2$, $M=\\{(0,0)\\}$ i $f(x,y)=x$. El punt $(0,0)$ és un extrem condicionat perquè és l'únic punt de $M$, però $\\nabla\\Phi(0,0)=(0,0)$ i $\\nabla f(0,0)=(1,0)$.",
+      "resolucio": "El conjunt de nivell és $M=\\{(x,y):x^2+y^2=0\\}=\\{(0,0)\\}$. Com que $M$ només conté aquest punt, $(0,0)$ és simultàniament màxim i mínim de $f|_M$. Ara bé, $D\\Phi(0,0)=(0,0)$, mentre que $\\nabla f(0,0)=(1,0)$. Per a tot $\\lambda\\in\\mathbb{R}$, $D\\Phi(0,0)^T\\lambda=(0,0)\\neq(1,0)$. Per tant, no existeix cap multiplicador; la hipòtesi de rang no es pot suprimir d'aquesta representació de la restricció.",
+      "idees_clau": [
+        "El conjunt restringit és el singleton $\\{(0,0)\\}$.",
+        "Qualsevol funció té màxim i mínim condicionats en un singleton.",
+        "El gradient de la restricció s'anul·la, però el de $f$ no."
+      ],
+      "pista": "Pot una equació amb gradient nul descriure un conjunt molt petit? En aquest cas, quins vectors es poden obtenir com a combinacions dels gradients de les restriccions?",
+      "teoria": [
+        "T6.12",
+        "T6.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La derivada de $f(x,y)=x$ respecte de $x$ és $1$.",
+          "tipus": "igualtat",
+          "expressio": "diff(x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "La primera component del gradient de la restricció val $0$ a l'origen.",
+          "tipus": "limit",
+          "expressio": "diff(x**2+y**2,x)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La segona component del gradient de la restricció val $0$ a l'origen.",
+          "tipus": "limit",
+          "expressio": "diff(x**2+y**2,y)",
+          "variable": "y",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: a G=\\mathbb R, posem \\Phi(x)=x^2 i f(x)=x; aleshores M=\\{0\\}, i 0 és alhora màxim i mínim condicionat perquè M és un singleton. Tanmateix, D\\Phi(0)=0 i f'(0)=1, així que no existeix cap \\lambda amb 1=D\\Phi(0)^T\\lambda.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ amb $\\det D\\Phi(\\mathbf{x})\\neq0$ per a tot $\\mathbf{x}\\in G$, $M=\\Phi^{-1}(\\mathbf{0})\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Aleshores, cada punt $\\mathbf{a}\\in M$ és simultàniament un màxim local i un mínim local de $f$ condicionat a $M$.",
+      "veredicte": "cert",
+      "concepte": "Restriccions de dimensió zero",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $D\\Phi(\\mathbf{a})$ és invertible, el teorema de la funció inversa implica que $\\Phi$ és injectiva en algun entorn obert $U$ de $\\mathbf{a}$. Com que $\\Phi(\\mathbf{a})=\\mathbf{0}$, se'n dedueix que $M\\cap U=\\{\\mathbf{a}\\}$. Per tant, per a tot $\\mathbf{x}\\in M\\cap U$ tenim necessàriament $\\mathbf{x}=\\mathbf{a}$ i $f(\\mathbf{x})=f(\\mathbf{a})$. Això compleix alhora les definicions de màxim local i de mínim local condicionats.",
+      "idees_clau": [
+        "La invertibilitat de $D\\Phi(\\mathbf{a})$ aïlla localment la solució",
+        "$M\\cap U=\\{\\mathbf{a}\\}$",
+        "Les dues desigualtats d'extrem són automàtiques en aquest entorn"
+      ],
+      "pista": "Com és localment el conjunt de zeros quan el nombre de restriccions independents coincideix amb la dimensió de l'espai ambient?",
+      "teoria": [
+        "T6.2",
+        "T6.12",
+        "T6.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema de la funció inversa, cada zero $\\mathbf a$ de $\\Phi$ és aïllat perquè $D\\Phi(\\mathbf a)$ és invertible. Per tant, existeix un entorn $U$ amb $M\\cap U=\\{\\mathbf a\\}$, i les desigualtats de màxim i mínim condicionats s'hi compleixen simultàniament.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 37003,
+          "input_tokens": 15828,
+          "output_tokens": 5535,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^1$ amb rang $n-m$ en tot $G$, $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Si $\\mathbf{a}\\in M$ i existeixen multiplicadors $\\lambda_1,\\ldots,\\lambda_{n-m}$ tals que $\\nabla f(\\mathbf{a})=\\sum_{i=1}^{n-m}\\lambda_i\\nabla\\Phi_i(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: esmenta explícitament una corba cúbica, que és precisament el tipus de contraexemple emprat en la resolució, i orienta directament cap al fet que la condició només és necessària."
+            ]
+          },
+          {
+            "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^1$ amb rang $n-m$ en tot $G$, $M=\\Phi^{-1}(\\mathbf{0})$ una varietat compacta no buida i $f:G\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1$. Aleshores, el sistema de multiplicadors de Lagrange associat a $f$ i $\\Phi$ té un nombre finit de solucions $(\\mathbf{a},\\boldsymbol{\\lambda})\\in M\\times\\mathbb{R}^{n-m}$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: indicar que s'estudiï una funció constant proporciona directament el mecanisme del contraexemple, ja que aleshores tots els punts de la varietat satisfan el sistema amb multiplicador nul."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8172,
+          "input_tokens": 14190,
+          "output_tokens": 1011,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 11277,
+          "input_tokens": 15750,
+          "output_tokens": 1041,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 3
+      },
+      {
+        "ronda": 2,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 43996,
+          "input_tokens": 16967,
+          "output_tokens": 6066,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert i $\\Phi=(\\Phi_1,\\ldots,\\Phi_n):G\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ tal que $\\nabla\\Phi_i(\\mathbf{x})\\neq\\mathbf{0}$ per a tot $\\mathbf{x}\\in G$ i per a tot $i\\in\\{1,\\ldots,n\\}$. Si $M=\\Phi^{-1}(\\mathbf{0})$ és no buit, aleshores $M$ és una $0$-varietat de classe $1$ a $\\mathbb{R}^n$.",
+            "motius": [
+              "auditoria: la teoria citada no és correcta: La resolució és correcta, però les citacions T6.10 i T6.17 no s'apliquen amb les seves hipòtesis: T6.10 parteix del fet que M ja és una varietat, que és precisament el que aquí es discuteix, i T6.17 tracta d'extrems condicionats d'una funció f sobre una varietat regular, mentre que en aquest ítem no hi ha cap f ni cap problema d'extrems i la Φ del contraexemple no té rang complet."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8002,
+          "input_tokens": 14140,
+          "output_tokens": 973,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 16909,
+          "input_tokens": 15491,
+          "output_tokens": 1827,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 7
+      },
+      {
+        "ronda": 3,
+        "demanades": 1,
+        "rebudes": 1,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 22267,
+          "input_tokens": 17518,
+          "output_tokens": 2610,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 3724,
+          "input_tokens": 13399,
+          "output_tokens": 386,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 2877,
+          "input_tokens": 13923,
+          "output_tokens": 224,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798135104.64978
+}

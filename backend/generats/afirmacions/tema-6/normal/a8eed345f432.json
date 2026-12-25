@@ -1,0 +1,477 @@
+{
+  "id": "a8eed345f432",
+  "font": "tema-6",
+  "tema": 6,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $M=\\Phi^{-1}(\\mathbf{0})\\subseteq\\mathbb{R}^n$ una varietat de classe $\\mathcal{C}^2$ definida regularment i $f$ una funció de classe $\\mathcal{C}^2$ en un obert que conté $M$. Suposem que $(\\mathbf{a},\\boldsymbol{\\lambda})$ satisfà el sistema de Lagrange. Si la forma quadràtica associada a $Hf(\\mathbf{a})$ és definida positiva sobre $T_M(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Hessiana condicionada",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $M=\\{(x,y):x^2+y^2=1\\}$, $f(x,y)=x+\\frac14y^2$ i $\\mathbf{a}=(1,0)$. La Hessiana de $f$ és positiva sobre la recta tangent, però $\\mathbf{a}$ és un màxim local estricte condicionat.",
+      "resolucio": "Posem $\\Phi(x,y)=x^2+y^2-1$. En $\\mathbf{a}=(1,0)$, $\\nabla f(\\mathbf{a})=(1,0)=\\frac12(2,0)=\\frac12\\nabla\\Phi(\\mathbf{a})$, de manera que és un punt de Lagrange amb $\\lambda=1/2$. A més, $T_M(\\mathbf{a})=\\{(0,v):v\\in\\mathbb{R}\\}$ i $Hf=\\operatorname{diag}(0,1/2)$; així, $q_{Hf}(0,v)=v^2/2>0$ si $v\\neq0$. Tanmateix, amb $\\rho(t)=(\\cos t,\\sin t)$, tenim $g(t)=f(\\rho(t))=\\cos t+\\frac14\\sin^2t$ i $g''(0)=-1/2<0$. Per tant, $(1,0)$ és un màxim local estricte condicionat. Cal estudiar la Hessiana de $f-\\lambda\\Phi$, no només la de $f$.",
+      "idees_clau": [
+        "Comprovar la condició de Lagrange amb $\\lambda=1/2$.",
+        "La tangent en $(1,0)$ és la direcció vertical i $q_{Hf}(0,v)=v^2/2$.",
+        "La restricció a la circumferència té segona derivada negativa.",
+        "La Hessiana correcta és la de la funció de Lagrange amb el multiplicador fixat."
+      ],
+      "pista": "En el criteri de segon ordre, s'ha d'estudiar la Hessiana de la funció original o la de la funció que incorpora la curvatura de les restriccions?",
+      "teoria": [
+        "T6.10",
+        "T6.16",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Primera component del gradient de $f$",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y**2/4,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona component del gradient de $f$ en $y=0$",
+          "tipus": "limit",
+          "expressio": "diff(x+y**2/4,y)",
+          "variable": "y",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la Hessiana de $f$ en la direcció tangent",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y**2/4,y,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1/2",
+          "estat": "ok",
+          "calculat": "1/2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de la restricció en $t=0$",
+          "tipus": "limit",
+          "expressio": "diff(cos(t)+sin(t)**2/4,t,2)",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "-1/2",
+          "estat": "ok",
+          "calculat": "-1/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui $M=\\{(x,y):\\Phi(x,y)=y-x^2=0\\}$, $f(x,y)=x^2-2y$ i $\\mathbf{a}=(0,0)$. Es compleix Lagrange amb $\\lambda=-2$ i $Hf(\\mathbf{a})$ és definida positiva sobre $T_M(\\mathbf{a})=\\langle(1,0)\\rangle$, però $f(x,x^2)=-x^2$, de manera que $\\mathbf{a}$ és un màxim estricte condicionat; cal estudiar l'hessiana de la funció de Lagrange, no només $Hf$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^m$ un obert i sigui $f:G\\to\\mathbb{R}^k$ una funció de classe $\\mathcal{C}^1$. Per a tot $\\mathbf{a}\\in G$, l'espai tangent a la gràfica $\\operatorname{Gr}(f)$ en $(\\mathbf{a},f(\\mathbf{a}))$ és $T_{\\operatorname{Gr}(f)}(\\mathbf{a},f(\\mathbf{a}))=\\{(\\mathbf{v},Df(\\mathbf{a})\\mathbf{v}):\\mathbf{v}\\in\\mathbb{R}^m\\}$.",
+      "veredicte": "cert",
+      "concepte": "Tangent a una gràfica",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Definim $\\Phi:G\\times\\mathbb{R}^k\\to\\mathbb{R}^k$ per $\\Phi(\\mathbf{x},\\mathbf{y})=\\mathbf{y}-f(\\mathbf{x})$. Aleshores $\\operatorname{Gr}(f)=\\Phi^{-1}(\\mathbf{0})$ i $D\\Phi(\\mathbf{a},f(\\mathbf{a}))=(-Df(\\mathbf{a})\\mid I_k)$, que té rang $k$. Pel teorema de l'espai tangent, $T_{\\operatorname{Gr}(f)}(\\mathbf{a},f(\\mathbf{a}))=\\ker D\\Phi(\\mathbf{a},f(\\mathbf{a}))$. Ara, $(\\mathbf{v},\\mathbf{w})$ pertany a aquest nucli si i només si $-Df(\\mathbf{a})\\mathbf{v}+\\mathbf{w}=\\mathbf{0}$, és a dir, si i només si $\\mathbf{w}=Df(\\mathbf{a})\\mathbf{v}$.",
+      "idees_clau": [
+        "Definir $\\Phi(\\mathbf{x},\\mathbf{y})=\\mathbf{y}-f(\\mathbf{x})$, o bé la parametrització $\\rho(\\mathbf{x})=(\\mathbf{x},f(\\mathbf{x}))$.",
+        "Observar que el bloc identitat garanteix el rang: $k$ per a $D\\Phi$, o bé $m$ per a $D\\rho$.",
+        "Calcular el nucli de $(-Df(\\mathbf{a})\\mid I_k)$, o bé la imatge de $D\\rho(\\mathbf{a})$."
+      ],
+      "pista": "Quina funció implícita té la gràfica com a conjunt de zeros, i quin és el nucli de la seva diferencial?",
+      "teoria": [
+        "T6.8",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La parametrització $\\rho(\\mathbf{x})=(\\mathbf{x},f(\\mathbf{x}))$ té derivada $D\\rho(\\mathbf{a})\\mathbf{v}=(\\mathbf{v},Df(\\mathbf{a})\\mathbf{v})$. Pel teorema de l'espai tangent, aquest és precisament la imatge de $D\\rho(\\mathbf{a})$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Tota $1$-varietat $M\\subseteq\\mathbb{R}^n$ de classe $\\mathcal{C}^1$ que sigui connexa admet una parametrització global: existeixen un interval obert no buit $I\\subseteq\\mathbb{R}$ i una aplicació $\\rho:I\\to\\mathbb{R}^n$ de classe $\\mathcal{C}^1$, amb $\\operatorname{rang}D\\rho(t)=1$ per a tot $t\\in I$, tal que $\\rho:I\\to M$ és un homeomorfisme.",
+      "veredicte": "fals",
+      "concepte": "Parametritzacions locals",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "La circumferència $S^1=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ és una $1$-varietat connexa, però no és homeomorfa a cap interval obert no buit de $\\mathbb{R}$.",
+      "resolucio": "El conjunt $S^1$ és una $1$-varietat de classe $\\mathcal{C}^1$: és el nivell zero de $\\Phi(x,y)=x^2+y^2-1$, i $D\\Phi(x,y)=(2x,2y)$ té rang $1$ en tot punt de $S^1$. També és connex. Suposem que existís un homeomorfisme $\\rho:I\\to S^1$ amb $I$ un interval obert no buit. Com que $S^1$ és compacte i $\\rho^{-1}:S^1\\to I$ és contínua, $I=\\rho^{-1}(S^1)$ seria compacte. Però cap interval obert no buit de $\\mathbb{R}$ és compacte. Per tant, $S^1$ no admet aquesta parametrització global. La definició de varietat només exigeix parametritzacions locals.",
+      "idees_clau": [
+        "$S^1$ és una varietat regular perquè $D\\Phi$ no s'anul·la sobre $S^1$",
+        "la definició de varietat proporciona cartes locals, no necessàriament una carta global",
+        "un homeomorfisme preserva la compacitat",
+        "cap interval obert no buit és compacte"
+      ],
+      "pista": "La definició de varietat exigeix una única carta per a tot el conjunt o només cartes al voltant de cada punt? Què passaria amb una varietat compacta?",
+      "teoria": [
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.6"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: la circumferència $M=S^1\\subseteq\\mathbb{R}^2$ és una $1$-varietat connexa de classe $\\mathcal{C}^1$. No pot ser homeomorfa a cap interval obert no buit, perquè $S^1$ és compacte i qualsevol interval obert no buit de $\\mathbb{R}$ no ho és.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^k$ i $\\Psi:G\\to\\mathbb{R}^{\\ell}$ funcions de classe $\\mathcal{C}^1$, amb $k+\\ell\\leq n$. Suposem que la funció $\\Theta=(\\Phi,\\Psi):G\\to\\mathbb{R}^{k+\\ell}$ té rang $k+\\ell$ en tot $G$ i que $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0},\\ \\Psi(\\mathbf{x})=\\mathbf{0}\\}$ és no buit. Aleshores $M$ és una varietat de dimensió $n-k-\\ell$ i, per a tot $\\mathbf{a}\\in M$, es compleix $T_M(\\mathbf{a})=\\ker D\\Phi(\\mathbf{a})\\cap\\ker D\\Psi(\\mathbf{a})$.",
+      "veredicte": "cert",
+      "concepte": "Intersecció de restriccions",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $\\Theta=(\\Phi,\\Psi)$ és de classe $\\mathcal{C}^1$, té rang $k+\\ell$ i $M=\\Theta^{-1}(\\mathbf{0})$, la definició implícita mostra que $M$ és una varietat de dimensió $n-(k+\\ell)$. Pel teorema de l'espai tangent, $T_M(\\mathbf{a})=\\ker D\\Theta(\\mathbf{a})$. Ara bé, $D\\Theta(\\mathbf{a})\\mathbf{v}=(D\\Phi(\\mathbf{a})\\mathbf{v},D\\Psi(\\mathbf{a})\\mathbf{v})$. Per tant, $D\\Theta(\\mathbf{a})\\mathbf{v}=\\mathbf{0}$ si i només si $D\\Phi(\\mathbf{a})\\mathbf{v}=\\mathbf{0}$ i $D\\Psi(\\mathbf{a})\\mathbf{v}=\\mathbf{0}$, cosa que dona la igualtat afirmada.",
+      "idees_clau": [
+        "considerar la funció conjunta $\\Theta=(\\Phi,\\Psi)$",
+        "aplicar la definició implícita amb codimensió $k+\\ell$",
+        "usar $T_M(\\mathbf{a})=\\ker D\\Theta(\\mathbf{a})$",
+        "el nucli de la derivada conjunta és la intersecció dels dos nuclis"
+      ],
+      "pista": "Quina única funció permet escriure simultàniament les equacions $\\Phi=\\mathbf{0}$ i $\\Psi=\\mathbf{0}$, i quin és el nucli de la seva derivada?",
+      "teoria": [
+        "T6.2",
+        "T6.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Aplicada a $\\Theta=(\\Phi,\\Psi)$, la definició implícita dona una varietat de dimensió $n-k-\\ell$ i $T_M(\\mathbf{a})=\\ker D\\Theta(\\mathbf{a})$. Com que $D\\Theta$ apila $D\\Phi$ i $D\\Psi$, el seu nucli és $\\ker D\\Phi(\\mathbf{a})\\cap\\ker D\\Psi(\\mathbf{a})$.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^2$ i de rang $n-m$ en tot $G$, $M=\\Phi^{-1}(\\mathbf{0})\\neq\\varnothing$ i $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^2$. Suposem que $(\\mathbf{a},\\boldsymbol{\\lambda})$ satisfà el sistema de Lagrange i definim $F(\\mathbf{x})=f(\\mathbf{x})-\\sum_j\\lambda_j\\Phi_j(\\mathbf{x})$. Si existeix una base $\\{\\mathbf{v}_1,\\ldots,\\mathbf{v}_m\\}$ de $T_M(\\mathbf{a})$ tal que $\\mathbf{v}_i^{T}HF(\\mathbf{a})\\mathbf{v}_i>0$ per a tot $i$, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Hessiana sobre el tangent",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $M=\\{(x,y,z)\\in\\mathbb{R}^3:z=0\\}$, $f(x,y,z)=x^2+y^2+4xy$ i $\\mathbf{a}=(0,0,0)$. Sobre la base canònica del tangent la forma quadràtica val $2>0$, però sobre $(1,-1,0)$ val $-4$.",
+      "resolucio": "Definim $\\Phi(x,y,z)=z$. Té rang $1$ arreu i $M=\\Phi^{-1}(0)$ és una $2$-varietat amb $T_M(\\mathbf{a})=\\{(u,v,0):u,v\\in\\mathbb{R}\\}$. Com que $\\nabla f(0,0,0)=\\mathbf{0}$, el punt $(\\mathbf{a},0)$ satisfà el sistema de Lagrange i $F=f$. La matriu hessiana és $HF=\\begin{pmatrix}2&4&0\\\\4&2&0\\\\0&0&0\\end{pmatrix}$. Per a la base $\\mathbf{e}_1,\\mathbf{e}_2$ del tangent, $\\mathbf{e}_1^THF\\mathbf{e}_1=\\mathbf{e}_2^THF\\mathbf{e}_2=2>0$. Tanmateix, els punts $(t,-t,0)\\in M$ satisfan $f(t,-t,0)=-2t^2<0=f(\\mathbf{a})$ quan $t\\neq0$. Així, $\\mathbf{a}$ no és un mínim local. Cal que la forma sigui positiva per a tots els vectors tangents no nuls, no només per als vectors d'una base.",
+      "idees_clau": [
+        "$\\Phi(x,y,z)=z$ defineix regularment el pla $M$",
+        "l'origen satisfà el sistema de Lagrange amb $\\lambda=0$",
+        "la forma quadràtica és positiva sobre cada vector de la base canònica",
+        "els termes creuats fan que sigui negativa en la direcció $(1,-1,0)$"
+      ],
+      "pista": "Conèixer el signe d'una forma quadràtica només sobre els vectors d'una base permet controlar-ne el signe sobre totes les combinacions lineals?",
+      "teoria": [
+        "T6.10",
+        "T6.17",
+        "T6.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Segona derivada de la restricció a la direcció $\\mathbf{e}_1$",
+          "tipus": "igualtat",
+          "expressio": "diff(t**2,t,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona derivada de la restricció a la direcció $\\mathbf{e}_2$",
+          "tipus": "igualtat",
+          "expressio": "diff(t**2,t,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de $f$ sobre la direcció tangent $(1,-1,0)$",
+          "tipus": "igualtat",
+          "expressio": "t**2+(-t)**2+4*t*(-t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2*t**2",
+          "estat": "ok",
+          "calculat": "-2*t**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada parcial de $f$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2+y**2+4*x*y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x+4*y",
+          "estat": "ok",
+          "calculat": "2*x + 4*y",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $G=\\mathbb{R}^3$, $\\Phi(x,y,z)=z$, $M=\\{z=0\\}$, $f(x,y,z)=x^2+y^2-4xy$, $\\mathbf{a}=0$ i $\\lambda=0$. Per a la base estàndard de $T_M(0)$ els dos valors quadràtics de $HF(0)$ són $2>0$, però $f(t,t,0)=-2t^2<0=f(0)$, de manera que $0$ no és un mínim condicionat.",
+        "confianca": "alta",
+        "ronda": 2
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $M\\subseteq\\mathbb{R}^n$ una varietat definida regularment per $\\Phi:G\\to\\mathbb{R}^{n-m}$, i sigui $f:G\\to\\mathbb{R}$ de classe $\\mathcal{C}^1$. Si existeix $\\boldsymbol{\\lambda}\\in\\mathbb{R}^{n-m}$ tal que $\\Phi(\\mathbf{a})=\\mathbf{0}$ i $\\nabla f(\\mathbf{a})=\\sum_{j=1}^{n-m}\\lambda_j\\nabla\\Phi_j(\\mathbf{a})$, aleshores $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M$.",
+      "veredicte": "fals",
+      "concepte": "Condició de Lagrange",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $M=\\{(x,y)\\in\\mathbb{R}^2:y=x^3\\}$, $f(x,y)=y$ i $\\mathbf{a}=(0,0)$. La condició de Lagrange es compleix, però $f|_M(t,t^3)=t^3$ no té un extrem en $t=0$.",
+      "resolucio": "Definim $\\Phi(x,y)=y-x^3$. Com que $\\nabla\\Phi(x,y)=(-3x^2,1)$ no s'anul·la mai, $M=\\Phi^{-1}(0)$ és una $1$-varietat. Per a $f(x,y)=y$ i $\\mathbf{a}=(0,0)$, tenim $\\nabla f(\\mathbf{a})=(0,1)=\\nabla\\Phi(\\mathbf{a})$, de manera que la condició de Lagrange es compleix amb $\\lambda=1$. No obstant això, la parametrització $\\rho(t)=(t,t^3)$ dona $(f\\circ\\rho)(t)=t^3$. Per a tot $t>0$, $(f\\circ\\rho)(-t)=-t^3<0<(f\\circ\\rho)(t)=t^3$; per tant, $(0,0)$ no és ni màxim ni mínim local condicionat.",
+      "idees_clau": [
+        "Comprovar que $M$ és regular perquè $\\nabla\\Phi=(-3x^2,1)$.",
+        "La condició de Lagrange es compleix amb $\\lambda=1$.",
+        "La restricció és $t^3$ i pren valors dels dos signes prop de zero."
+      ],
+      "pista": "La condició dels multiplicadors és només necessària o també classifica el comportament de la restricció al llarg de la varietat?",
+      "teoria": [
+        "T6.13",
+        "T6.14",
+        "T6.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Primera component del gradient de $\\Phi$ en l'origen",
+          "tipus": "limit",
+          "expressio": "diff(y-x**3,x)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona component del gradient de $\\Phi$",
+          "tipus": "igualtat",
+          "expressio": "diff(y-x**3,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de la restricció $t^3$",
+          "tipus": "igualtat",
+          "expressio": "diff(t**3,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*t**2",
+          "estat": "ok",
+          "calculat": "3*t**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la restricció en el paràmetre oposat",
+          "tipus": "igualtat",
+          "expressio": "(-t)**3",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-t**3",
+          "estat": "ok",
+          "calculat": "-t**3",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui $M=\\{(x,y):y-x^3=0\\}$ i $f(x,y)=y$. En $(0,0)$, $\\nabla f=(0,1)=\\nabla\\Phi$, però $f(x,x^3)=x^3$ pren valors de tots dos signes arbitràriament a prop de zero, de manera que no hi ha cap extrem local condicionat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^1$ i de rang $n-m$ en tot $G$, i $M=\\Phi^{-1}(\\mathbf{0})$ una varietat compacta no buida. Si $f:G\\to\\mathbb{R}$ és de classe $\\mathcal{C}^1$, aleshores el màxim i el mínim absoluts de $f|_M$ s'assoleixen en punts que satisfan el sistema dels multiplicadors de Lagrange.",
+      "veredicte": "cert",
+      "concepte": "Extrems en compactes",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $M$ és compacte i $f|_M$ és contínua, el teorema de Weierstrass assegura l'existència de punts $\\mathbf{a}_{\\min},\\mathbf{a}_{\\max}\\in M$ on s'assoleixen el mínim i el màxim absoluts. Aquests punts són, en particular, extrems locals condicionats a $M$. Com que $D\\Phi$ té rang $n-m$, el teorema dels multiplicadors de Lagrange proporciona, per a cadascun d'ells, un vector $\\boldsymbol{\\lambda}$ tal que $\\nabla f(\\mathbf{a})=\\sum_j\\lambda_j\\nabla\\Phi_j(\\mathbf{a})$ i $\\Phi(\\mathbf{a})=\\mathbf{0}$.",
+      "idees_clau": [
+        "La compacitat i la continuïtat garanteixen els extrems absoluts.",
+        "Tot extrem absolut és també un extrem local condicionat.",
+        "Aplicar la condició necessària de Lagrange als punts extrems."
+      ],
+      "pista": "Quin teorema garanteix primer l'existència dels extrems, i quina condició necessària satisfà després cadascun d'ells?",
+      "teoria": [
+        "T6.1",
+        "T6.13",
+        "T6.17",
+        "T6.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per compacitat de $M$ i continuïtat de $f|_M$, els dos extrems absoluts s'assoleixen. Cada extrem absolut és local i, com que $D\\Phi$ té rang màxim, la condició necessària de Lagrange garanteix que satisfà el sistema corresponent.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Siguin $G\\subseteq\\mathbb{R}^n$ un obert, $\\Phi:G\\to\\mathbb{R}^k$ una funció de classe $\\mathcal{C}^1$ i $M=\\{\\mathbf{x}\\in G:\\Phi(\\mathbf{x})=\\mathbf{0}\\}\\neq\\varnothing$. Si existeix $\\mathbf{a}\\in M$ tal que $\\operatorname{rang}D\\Phi(\\mathbf{a})<k$, aleshores $M$ no pot ser una varietat de dimensió $n-k$ a $\\mathbb{R}^n$.",
+      "veredicte": "fals",
+      "concepte": "Equacions definidores",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $\\Phi(x,y)=(x^2+y^2-1)^2$. El seu conjunt de zeros és la circumferència unitat, que és una $1$-varietat, malgrat que $D\\Phi$ s'anul·la en tots els seus punts.",
+      "resolucio": "Sigui $\\Phi(x,y)=(x^2+y^2-1)^2$. Aleshores $M=\\Phi^{-1}(0)=\\{(x,y):x^2+y^2=1\\}$. Com que $\\nabla\\Phi(x,y)=4(x^2+y^2-1)(x,y)$, tenim $D\\Phi(x,y)=(0,0)$ per a tot $(x,y)\\in M$, i el rang és $0<1$. Tanmateix, el mateix conjunt és el nivell zero de $\\Psi(x,y)=x^2+y^2-1$. En cada punt de $M$, $\\nabla\\Psi(x,y)=2(x,y)\\neq(0,0)$; per tant, localment $D\\Psi$ té rang $1$ i $M$ és una $1$-varietat. La singularitat d'una equació concreta no impedeix que n'existeixi una altra de regular.",
+      "idees_clau": [
+        "El rang deficient correspon només a la funció definidora escollida.",
+        "$\\Phi^{-1}(0)$ és la circumferència unitat.",
+        "La mateixa circumferència es defineix regularment amb $\\Psi=x^2+y^2-1$."
+      ],
+      "pista": "La regularitat d'una varietat depèn d'una equació concreta o de l'existència d'alguna equació definidora adequada?",
+      "teoria": [
+        "T6.2",
+        "T6.6",
+        "T6.7"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada parcial de $\\Phi$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff((x**2+y**2-1)**2,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "4*x*(x**2+y**2-1)",
+          "estat": "ok",
+          "calculat": "4*x*(x**2 + y**2 - 1)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada parcial de $\\Phi$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff((x**2+y**2-1)**2,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "4*y*(x**2+y**2-1)",
+          "estat": "ok",
+          "calculat": "4*y*(x**2 + y**2 - 1)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Anul·lació de la primera component del gradient en $(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "4*1*(1**2+0**2-1)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La funció definidora regular s'anul·la en $(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "1**2+0**2-1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $\\Phi(x,y)=y^2$ a $G=\\mathbb{R}^2$, amb $k=1$. Aleshores $D\\Phi(x,0)=(0,0)$, però $M=\\{y=0\\}$ sí que és una varietat de dimensió $2-1=1$, definida regularment, per exemple, per $\\widetilde\\Phi(x,y)=y$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 49050,
+          "input_tokens": 15189,
+          "output_tokens": 6304,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 9691,
+          "input_tokens": 13391,
+          "output_tokens": 1178,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6441,
+          "input_tokens": 15054,
+          "output_tokens": 584,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 36399,
+          "input_tokens": 15965,
+          "output_tokens": 4606,
+          "cached_tokens": 1123
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7423,
+          "input_tokens": 13255,
+          "output_tokens": 850,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5788,
+          "input_tokens": 14372,
+          "output_tokens": 350,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798134710.838392
+}

@@ -21,7 +21,7 @@ class LLMError(DomainException):
     # Set when the provider answered (and billed) before the answer turned out unusable, so the tokens still count.
     meta: "CallMeta | None" = None
 
-    def __init__(self, detail: str, message: str = UNUSABLE_ANSWER, error_code: int = 502) -> None:
+    def __init__(self, detail: str, *, message: str = UNUSABLE_ANSWER, error_code: int = 502) -> None:
         super().__init__(message, error_code)
         self.detail = detail
         self.args = (detail,)
@@ -43,10 +43,12 @@ class MalformedOutputError(LLMError):
 
 class LLMProviderError(LLMError):
     """The provider rejected or could not serve the call (bad key 401, rate limit 429, outage 502).
-    Clients translate their SDK's exceptions into this, so no other layer depends on an SDK."""
+    Clients translate their SDK's exceptions into this, so no other layer depends on an SDK.
+    `str(e)` is `message` here: it is stored with the call, and the provider's own text may carry a key fragment."""
 
-    def __init__(self, message: str, error_code: int = 502, detail: str = "") -> None:
-        super().__init__(detail or message, message, error_code)
+    def __init__(self, message: str, error_code: int = 502, *, detail: str = "") -> None:
+        super().__init__(detail or message, message=message, error_code=error_code)
+        self.args = (message,)
 
 
 class LLMQuotaExhaustedError(LLMProviderError):
@@ -54,7 +56,9 @@ class LLMQuotaExhaustedError(LLMProviderError):
     clear by waiting: never retried."""
 
     def __init__(self, detail: str) -> None:
-        super().__init__("El servei d'IA no està disponible ara mateix. Torna-ho a provar més tard.", 503, detail)
+        super().__init__(
+            "El servei d'IA no està disponible ara mateix. Torna-ho a provar més tard.", 503, detail=detail
+        )
 
 
 class LLMUsageLimitError(LLMProviderError):
@@ -66,7 +70,7 @@ class LLMUsageLimitError(LLMProviderError):
             "S'ha esgotat la quota d'ús de la IA per a aquesta activitat. Torna-ho a provar més tard o parla'n amb el "
             "teu professor o professora.",
             429,
-            detail,
+            detail=detail,
         )
 
 

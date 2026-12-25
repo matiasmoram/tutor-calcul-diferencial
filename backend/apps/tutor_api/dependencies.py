@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from fastapi import Depends, HTTPException, Request
+from loguru import logger
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
@@ -227,4 +228,5 @@ def domain_errors(action: str) -> Iterator[None]:
     except DomainException as exc:
         if exc.error_code != 502:
             raise
+        logger.warning("{} failed: {}", action, exc)
         raise HTTPException(status_code=502, detail=f"{action} ha fallat: {exc.message}") from exc

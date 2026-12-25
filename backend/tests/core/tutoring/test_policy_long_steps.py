@@ -59,8 +59,11 @@ def test_a_mistake_repeated_after_showing_its_step_never_climbs_the_ladder_of_an
     shown = seen.index(("mostrar_pas", FIRST))
     assert set(seen[shown + 1 :]) == {("questionar_error", FIRST)}
     assert SECOND not in state.level_per_step and state.shown == [FIRST]
-    plan, _ = decide(EX4C, d.model_copy(update={"intent": "demana_pista"}), state, WORK[:2])
-    assert (plan.action, plan.target_step) == ("pista", SECOND)  # asking for help goes on
+    asked = []  # asking for help goes on to the next step, and up its ladder, however often the mistake is diagnosed
+    for _ in range(12):
+        plan, state = decide(EX4C, d.model_copy(update={"intent": "demana_pista"}), state, WORK[:2])
+        asked.append((plan.action, plan.target_step))
+    assert ("mostrar_pas", SECOND) in asked and "questionar_error" not in [action for action, _ in asked]
 
 
 def test_turns_of_new_work_do_not_count_as_failed_hints() -> None:
@@ -102,3 +105,19 @@ def test_the_transcript_keeps_the_latest_messages_whole_and_counts_the_rest() ->
 def test_a_single_message_over_the_budget_is_still_sent_whole() -> None:
     long = "x" * (prompts.MAX_TRANSCRIPT + 1)
     assert long in prompts.transcript([ChatMessage.from_student("abans"), ChatMessage.from_student(long)])
+
+
+def _completed_with(quotes: dict[str, str], texts: list[str]) -> list[str]:
+    states = [
+        {"pas": s, "estat": "completat" if s in quotes else "no_iniciat", "cita": quotes.get(s, "")}
+        for s in EX4C.step_ids
+    ]
+    d = diagnosis_json(estat_passos=states, intencio="mostra_treball", nivell_desorientacio="en_cami")
+    return decide(EX4C, Diagnosis.model_validate(d), SessionState(), texts)[1].completed
+
+
+def test_the_words_kept_from_several_messages_prove_a_step_when_quoted_together() -> None:
+    texts = [*WORK[:2], "i amb això ja ho tinc tot, per tant el límit és zero"]
+    assert _completed_with({FIRST: texts[2], SECOND: QUOTES_APART.join(WORK[:2])}, texts) == [FIRST, SECOND]
+    invented = QUOTES_APART.join([WORK[0], "això no ho ha escrit ningú enlloc"])
+    assert _completed_with({FIRST: texts[2], SECOND: invented}, texts) == [FIRST]

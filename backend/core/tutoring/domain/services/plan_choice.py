@@ -112,7 +112,7 @@ def _mistake_at_the_top(turn: TurnReading) -> Plan | None:
 
 
 def _mistake(turn: TurnReading) -> Plan | None:
-    if not turn.has_mistake or (_already_shown(turn) and turn.stuck):
+    if not turn.has_mistake or (_already_shown(turn) and turn.asks_help):
         return None
     d, level = turn.diagnosis, _mistake_level(turn)
     known = turn.exercise.mistake(turn.known_mistakes[0]) if turn.known_mistakes else None

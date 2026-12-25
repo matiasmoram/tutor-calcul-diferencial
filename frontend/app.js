@@ -182,22 +182,28 @@ async function surtActivitat() {
 }
 
 /* What this tab remembers of the student's work: the last exercise opened (home's «Continua»), the message not sent yet
-   in each exercise, its conversation (the server keeps it; here only which one it is) and whether it is finished.
+   in each exercise, the one sent that the server has not answered, its conversation (the server keeps it; here only which one it is) and whether it is finished.
    sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
 function oblidaFeina() {
   try {
-    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
+    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|enviant|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
   } catch { /* storage unavailable: nothing was kept */ }
 }
-function desaEsborrany(exId, text) {
+function desaText(clau, text) {
   try {
-    if (text.trim()) sessionStorage.setItem(`esborrany:${exId}`, text);
-    else sessionStorage.removeItem(`esborrany:${exId}`);
+    if (text.trim()) sessionStorage.setItem(clau, text);
+    else sessionStorage.removeItem(clau);
   } catch { /* storage unavailable: the text stays in the box */ }
 }
-function llegeixEsborrany(exId) {
-  try { return sessionStorage.getItem(`esborrany:${exId}`) || ""; } catch { return ""; }
+function llegeixText(clau) {
+  try { return sessionStorage.getItem(clau) || ""; } catch { return ""; }
 }
+const desaEsborrany = (exId, text) => desaText(`esborrany:${exId}`, text);
+const llegeixEsborrany = (exId) => llegeixText(`esborrany:${exId}`);
+const desaEnviant = (exId, text) => desaText(`enviant:${exId}`, text);
+const llegeixEnviant = (exId) => llegeixText(`enviant:${exId}`);
+// A message that was not sent goes back to the box, before whatever the student has written since.
+const abansDe = (text, escrit) => [text, escrit].filter((t) => t.trim()).join("\n\n");
 function desaSessio(exId, id) {
   try {
     if (id) sessionStorage.setItem(`sessio:${exId}`, id);
@@ -890,20 +896,24 @@ async function startSession(id, req) {
   }
   pintaProgres();
   renderProf();
-  // The draft of a message the server did answer is the message itself.
-  if (torns.length && torns[torns.length - 1].alumne === llegeixEsborrany(ex.id).trim()) desaEsborrany(ex.id, "");
+  ompleCompositor(llegeixEsborrany(ex.id));
   if (enCurs) {
     esperaTorn(id, req);
     return;
   }
-  ompleCompositor(llegeixEsborrany(ex.id));
+  const enviat = llegeixEnviant(ex.id);
+  if (enviat && torns[torns.length - 1]?.alumne !== enviat.trim()) {
+    ompleCompositor(abansDe(enviat, $("#input").value));
+    desaEsborrany(ex.id, $("#input").value);
+  }
+  desaEnviant(ex.id, "");
   // On a touch screen the focus would bring the keyboard up over the statement.
   if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
 }
 
 function esperaTorn(exId, req) {
   // The student left (or reloaded) while the tutor was answering: the conversation is painted again when it has.
-  const text = llegeixEsborrany(exId);
+  const text = llegeixEnviant(exId);
   if (text) addMessage("alumne", text);
   addMessage("thinking", "El tutor està escrivint…");
   $("#send").disabled = true;
@@ -1260,15 +1270,16 @@ async function send(text) {
   if (photo) bubble.prepend(el("img", { class: "msg-photo", src: photo.dataUrl, alt: "Foto de la llibreta" }));
   ompleCompositor("");
   clearPhoto();
-  desaEsborrany(sess.exercici.id, text);  // until the server has it: a reload meanwhile must not lose it
+  desaEsborrany(sess.exercici.id, "");
+  desaEnviant(sess.exercici.id, text);  // until the server has it: a reload meanwhile must not lose it
   const pending = addMessage("thinking", "El tutor està escrivint…");
   try {
     const data = await api(`/api/sessions/${sess.session_id}/missatges`, {
       method: "POST",
       body: JSON.stringify({ text, origen: photo ? "foto" : "text" }),
     });
-    desaEsborrany(sess.exercici.id, state.session === sess ? $("#input").value : "");
-    if (state.session !== sess) return;
+    if (state.session !== sess) return;  // the page that is waiting for this reply finds it on the server
+    desaEnviant(sess.exercici.id, "");
     pending.remove();
     addResposta(data, sess.exercici.tema);
     sess.traces.push(data.trace);
@@ -1279,10 +1290,9 @@ async function send(text) {
     if (state.session !== sess) return;
     pending.remove();
     bubble.remove();
-    // What was not sent goes back to the box, before whatever the student has written since.
-    const escrit = $("#input").value.trim();
-    ompleCompositor(escrit ? `${text}\n\n${escrit}` : text);
+    ompleCompositor(abansDe(text, $("#input").value));
     desaEsborrany(sess.exercici.id, $("#input").value);
+    desaEnviant(sess.exercici.id, "");
     if (photo && !state.photo) {
       state.photo = photo;
       renderAttachment(photo.dataUrl, [el("strong", { text: "Revisa la transcripció abans d'enviar-la." })], "ok");

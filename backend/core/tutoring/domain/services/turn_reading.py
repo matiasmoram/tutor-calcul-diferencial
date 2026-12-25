@@ -46,7 +46,8 @@ class TurnReading:
     current: int  # the hint level reached on the target
     repeats: int  # hints given at that level
     level: int  # the hint level of a hint on the target now
-    stuck: bool
+    asks_help: bool  # what the message says
+    stuck: bool  # asks for help, and has earned more of it
     advancing: bool  # new work of the student inside the target step
     no_progress: bool
     attempt: bool
@@ -80,7 +81,7 @@ def read_turn(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_t
     current = state.level_per_step.get(target, 0) if target else 0
     repeats = state.repetitions.get(target, 0) if target else 0
 
-    stuck = d.intent in STUCK_INTENTS or d.disorientation in ("encallat", "perdut")
+    asks_help = d.intent in STUCK_INTENTS or d.disorientation in ("encallat", "perdut")
     progress = bool(target) and STATE_RANK.get(states_now.get(target or "", "no_iniciat"), 0) > STATE_RANK.get(
         state.step_states.get(target or "", "no_iniciat"), 0
     )
@@ -99,7 +100,7 @@ def read_turn(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_t
     attempt = d.intent in WORK_INTENTS or bool(new_steps) or progress
     # Help abuse: without an attempt this turn, the level only climbs after repeating it once at the same level.
     earned = attempt or repeats >= 2 or current == 0
-    stuck = stuck and earned
+    stuck = asks_help and earned
     no_progress = no_progress and earned
     level = hint_level(current, d.disorientation, stuck or no_progress) if target else 0
     reasoned = d.intent == "mostra_treball" or bool(new_steps) or progress or target is None
@@ -122,6 +123,7 @@ def read_turn(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_t
         current=current,
         repeats=repeats,
         level=level,
+        asks_help=asks_help,
         stuck=stuck,
         advancing=advancing,
         no_progress=no_progress,
@@ -174,7 +176,9 @@ def _evidenced_limit(
             continue
         quote = quotes.get(step, "")
         own = squash(quote)
-        written = any(quote_present(quote, t, MIN_STEP_QUOTE) for t in student_texts)
+        # The words kept from earlier messages come back joined as the prompt shows them: each part has its message.
+        parts = quote.split(QUOTES_APART)
+        written = all(any(quote_present(p, t, MIN_STEP_QUOTE) for t in student_texts) for p in parts)
         if now.get(step) != "completat" or not written or any(own in u or (u and u in own) for u in used):
             break
         used.append(own)
@@ -210,9 +214,10 @@ def _evidence(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_t
     kept = dict(state.evidence)
     quotes = diagnosis.step_quotes()
     for step in ex.step_ids:
-        quote = quotes.get(step, "").strip()[:MAX_QUOTE]
-        if any(quote_present(quote, t, MIN_STEP_QUOTE) for t in student_texts):
-            kept[step] = _with_quote(kept.get(step, ""), quote)
+        for part in quotes.get(step, "").split(QUOTES_APART):
+            quote = part.strip()[:MAX_QUOTE]
+            if any(quote_present(quote, t, MIN_STEP_QUOTE) for t in student_texts):
+                kept[step] = _with_quote(kept.get(step, ""), quote)
     return kept
 
 

@@ -209,20 +209,23 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
             )
         )
 
+    async def get(self, session_id: SessionId) -> MistakeSession:
+        return (await self.work_of(session_id)).session
+
     @with_session
-    async def get(self, db: AsyncSession, session_id: SessionId) -> MistakeSession:
+    async def work_of(self, db: AsyncSession, session_id: SessionId) -> MistakeWork:
         record = await db.get(MistakeSessionRecord, session_id)
         if record is None:
             raise MistakeSessionNotFoundException(session_id)
-        [work] = await self._work_of(db, [record])
-        return work.session
+        [work] = await self._works(db, [record])
+        return work
 
     @with_session
     async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[MistakeWork]:
         records = await db.exec(page_of(select(MistakeSessionRecord), MistakeSessionRecord, scope, request))
-        return await self._work_of(db, records.all())
+        return await self._works(db, records.all())
 
-    async def _work_of(self, db: AsyncSession, records: Sequence[MistakeSessionRecord]) -> list[MistakeWork]:
+    async def _works(self, db: AsyncSession, records: Sequence[MistakeSessionRecord]) -> list[MistakeWork]:
         ids = [r.id for r in records]
         wholes = await db.exec(select(MistakeGradingRecord).where(col(MistakeGradingRecord.session_id).in_(ids)))
         whole_of = {g.session_id: g for g in wholes}

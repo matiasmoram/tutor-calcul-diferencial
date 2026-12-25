@@ -15,20 +15,14 @@ from apps.tutor_api.dependencies import (
     model_rate_limited,
     session_owner,
 )
-from apps.tutor_api.schemas.course import (
-    ExerciseResponse,
-    SheetSummaryResponse,
-    TheoryIndexEntryResponse,
-)
 from apps.tutor_api.schemas.mistakes import (
     GradingRequest,
-    MistakeDocumentResponse,
     MistakeGradingResponse,
     MistakeSessionResponse,
     NewMistakeSessionRequest,
-    PartedMistakeDocumentResponse,
     PartGradingResponse,
     PartHintResponse,
+    ResumedMistakeSessionResponse,
     TheoryResultsResponse,
     TopicTheoryResultsResponse,
 )
@@ -37,14 +31,13 @@ from core.mistakes.application.annotations_grader import AnnotationsGrader
 from core.mistakes.application.availability_lister import AvailabilityLister
 from core.mistakes.application.mistake_exercise_generator import MistakeExerciseGenerator
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider
+from core.mistakes.application.mistake_session_resumer import MistakeSessionResumer
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
 from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader
 from core.mistakes.application.part_hint_revealer import PartHintRevealer
 from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
-from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakeSessionNotFoundException
 from core.mistakes.domain.values.layout import Layout
-from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.mistakes.infra.llm_annotation_grader import LLMAnnotationGrader
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
@@ -93,6 +86,14 @@ def _get_starter(
         parted_generator=parted_generator,
     )
     return MistakeSessionStarter(course, provider, SQLModelMistakeSessionRepository(sessions), clock)
+
+
+def _get_resumer(
+    course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
+) -> MistakeSessionResumer:
+    return MistakeSessionResumer(
+        course, SQLModelMistakeSessionRepository(sessions), SQLModelMistakeExerciseRepository(sessions)
+    )
 
 
 def _get_grader(
@@ -176,23 +177,17 @@ async def start_session(
         if await starter.needs_generation(request):
             ensure_api_key(config)
         started = await starter.start(request)
-    document = started.document
-    out = MistakeSessionResponse(
-        session_id=started.session.id,
-        font=started.source.kind,
-        solucio=PartedMistakeDocumentResponse.from_entity(document)
-        if isinstance(document, PartedMistakeExercise)
-        else MistakeDocumentResponse.from_entity(document),
-        generada_ara=started.generated_now,
-    )
-    if isinstance(started.source, ProblemSource):
-        ex = started.source.exercise
-        out.exercici = ExerciseResponse.from_entity(ex)
-        out.llista = SheetSummaryResponse.from_entity(course.sheet(ex.sheet_id))
-    else:
-        # Only the label: the statement of the notes is the answer key until the correction.
-        out.teoria = TheoryIndexEntryResponse.from_entity(started.source.item)
-    return out
+    return MistakeSessionResponse.from_entity(started, course)
+
+
+@router.get("/api/errades/sessions/{session_id}")
+async def resume_session(
+    session_id: str,
+    resumer: MistakeSessionResumer = Depends(_get_resumer),
+    requester: SessionOwner | None = Depends(session_owner),
+) -> ResumedMistakeSessionResponse:
+    """The session as the student left it, for a reload of the page. Calls no model."""
+    return ResumedMistakeSessionResponse.from_entity(await resumer.resume(_session_id(session_id), requester))
 
 
 @router.post("/api/errades/sessions/{session_id}/correccio", dependencies=[Depends(model_rate_limited)])

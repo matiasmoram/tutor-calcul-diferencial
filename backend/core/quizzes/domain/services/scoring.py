@@ -36,7 +36,7 @@ UNJUSTIFIED_FEEDBACK: Mapping[bool, str] = {  # by whether the verdict is right
     False: "El veredicte no és correcte i no has escrit cap justificació. Compara-ho amb la resolució de referència.",
 }
 MAX_REVIEW_CONCEPTS = 3
-MIN_NAMED_EXAMPLE = 10  # characters of a counterexample given in words
+MIN_NAMED_EXAMPLE = 8  # letters of a counterexample given in words
 CAS_NOTE = "Algun càlcul de la teva resposta no és correcte (comprovat amb sympy)."
 
 _NUMBER = re.compile(r"(?<![\w$])-?\d+(?:[.,]\d+)?(?:/\d+)?(?![\w$])")
@@ -62,7 +62,7 @@ def gives_counterexample(evaluation: GraderEvaluation, text: str) -> bool:
     """Whether the counterexample the grader accepts is really in the answer. A stray word («cap», «no») is not one:
     it has to hold a formula or a number, or be long enough to name an object («la circumferència»)."""
     quote = evaluation.counterexample
-    return quote_present(quote, text, 1 if _MATHS.search(quote) else MIN_NAMED_EXAMPLE)
+    return quote_present(quote, text) and (bool(_MATHS.search(quote)) or len(squash(quote)) >= MIN_NAMED_EXAMPLE)
 
 
 def faithful(check: StudentCheck) -> bool:

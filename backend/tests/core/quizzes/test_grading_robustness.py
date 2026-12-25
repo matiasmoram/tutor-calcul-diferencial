@@ -92,6 +92,8 @@ async def test_a_bare_valid_counterexample_is_partial_only_if_quoted_and_on_a_fa
         ("$|x|$", True),
         ("la circumferència", True),
         ("x=0", True),
+        ("el cercle", True),
+        ("$x$", False),
         ("cap", False),
         ("no", False),
         ("", False),
@@ -99,7 +101,7 @@ async def test_a_bare_valid_counterexample_is_partial_only_if_quoted_and_on_a_fa
     ],
 )
 def test_a_stray_word_is_not_a_counterexample(quote: str, counts: bool) -> None:
-    text = "No, cap: mira $|x|$ en x=0, o la circumferència."
+    text = "No, cap: mira $|x|$ en x=0, o la circumferència, o el cercle."
     evaluation = GraderEvaluation(
         ideas=[], counterexample=quote, addresses_statement=True, justification="parcial", feedback=""
     )

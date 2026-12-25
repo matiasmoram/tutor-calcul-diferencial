@@ -23,13 +23,13 @@ HUGE = [
 
 @pytest.mark.parametrize("text", HUGE)
 def test_huge_numbers_are_unparseable_not_a_hang(text: str) -> None:
-    t0 = time.perf_counter()
+    t0 = time.process_time()  # not wall time: another process may be using the machine
     for side in [s for f in cas.formulas(text) or [text] for s in cas.sides(f)]:
         cas.parse(side)
     # A student message in the permitted pool, and as a draft, as the guard reads them.
     cas.explain(r"La idea és $x^2+1$ i $\frac{3}{7}$.", [r"$\frac{3}{7}$"], [text])
     cas.explain(text, [r"$\frac{3}{7}$"], [])
-    assert time.perf_counter() - t0 < 1.0
+    assert time.process_time() - t0 < 1.0
 
 
 def test_large_but_reasonable_numbers_still_parse() -> None:

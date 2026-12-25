@@ -54,6 +54,15 @@ def test_the_provider_defaults_to_openai(monkeypatch: pytest.MonkeyPatch) -> Non
     assert Config().LLM_PROVIDER == "openrouter"
 
 
+@pytest.mark.parametrize(("name", "value"), [("TUTOR_ACCES", "ltii"), ("TUTOR_GENERACIO", "ningu")])
+def test_a_misspelt_policy_is_refused_and_not_taken_for_the_open_one(
+    monkeypatch: pytest.MonkeyPatch, name: str, value: str
+) -> None:
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ValueError, match=f"{name}='{value}'"):
+        Config()
+
+
 def test_an_unknown_provider_is_refused_naming_the_supported_ones(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "opneai")
     with pytest.raises(ValueError, match="LLM_PROVIDER='opneai'") as error:

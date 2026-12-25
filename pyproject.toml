@@ -33,6 +33,8 @@ dev = [
     "pytest-timeout>=2.4.0",
     "poethepoet>=0.49.0",
     "types-jsonschema>=4.26.0.20261224",
+    "pytest-xdist>=3.9.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [build-system]
@@ -46,7 +48,8 @@ packages = ["backend/core", "backend/apps", "backend/settings"]
 # Dev tasks: `uv run poe <task>` (`uv run poe` lists them). Extra arguments go to the command, e.g. `poe test -k quiz`.
 [tool.poe.tasks]
 run = { cmd = "uvicorn apps.tutor_api.server:app --reload --port 8000", help = "Serve the app at http://127.0.0.1:8000" }
-test = { cmd = "pytest -q", help = "Run the test suite" }
+test = { cmd = "pytest -q", help = "Run the test suite (`-n auto` in parallel)" }
+coverage = { cmd = "pytest -q --cov --cov-report=term-missing:skip-covered", help = "Run the test suite and list the lines and branches it does not reach" }
 types = { cmd = "pyright", help = "Type-check" }
 schema = { cmd = "python scripts/db.py schema --write", help = "Regenerate supabase/schema.sql from the SQLModel tables" }
 
@@ -69,6 +72,11 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 # pytest-timeout: a check hung in-process (sympy in a hard limit) fails its test instead of holding CI for hours.
 timeout = 300
+markers = ["storage: uses the database; CI runs these on Postgres too (set by conftest.py)"]
+
+[tool.coverage.run]
+branch = true
+source = ["backend/core", "backend/apps", "backend/settings", "scripts"]
 
 [tool.ruff]
 line-length = 120

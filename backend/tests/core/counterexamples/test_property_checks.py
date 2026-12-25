@@ -65,6 +65,8 @@ DIAGONAL = {"camins": [{"x": "t", "y": "t"}]}
         ("parcial_discontinua", "x**2+y**2", "0", {"parcial": "x", **DIAGONAL}, "indeterminat"),
         ("direccionals_existeixen", "Abs(x)", "0", {}, "falla"),
         ("alguna_direccional_no_existeix", "x**2", "0", {"direccio": {"u": "0", "w": "0"}}, "indeterminat"),
+        # Constant 1, but its quotient has no value along the zero vector.
+        ("alguna_direccional_no_existeix", "sign(x**2+y**2)", "1", {"direccio": {"u": "0", "w": "0"}}, "indeterminat"),
         ("alguna_parcial_no_existeix", "x**2+y**2", "0", {}, "falla"),
         ("parcials_existeixen", "Abs(x)", "0", {}, "falla"),
         # A slope sympy's generic-m limit hides: along y = 7x the limit is 0, along every other line 1.
@@ -73,12 +75,39 @@ DIAGONAL = {"camins": [{"x": "t", "y": "t"}]}
         ("limit_no_existeix", "x*y/(x-y)", "0", DIAGONAL, "falla"),
         ("alguna_parcial_no_existeix", "1/x", "0", {}, "falla"),
         ("limit_no_existeix", "x*y/(y-x**2)", "0", {"camins": [{"x": "t", "y": "t**2"}]}, "falla"),
+        # The lines agree on 0, and f(0,0) is 1.
+        ("rectes_limit_f0", "x**2+y**2", "1", {}, "falla"),
+        # No limit along the first iterated limit, a partial or a direction the property needs.
+        ("iterats_iguals", "sin(1/(x**2+y**2))", "0", {}, "falla"),
+        ("rectes_mateix_limit", "sin(1/(x**2+y**2))", "0", {}, "falla"),
+        ("direccionals_lineals", "Abs(x)", "0", {}, "falla"),
+        ("direccionals_lineals", "x*y/(x**2+y**2)", "0", {}, "falla"),
+        ("creuades_diferents", "Abs(x)", "0", {}, "falla"),
+        ("creuades_diferents", "x*cbrt(y)", "0", {}, "falla"),
+        ("parcial_discontinua", "Abs(x)", "0", {"parcial": "x", **DIAGONAL}, "falla"),
+        # The direction given has its derivative.
+        ("alguna_direccional_no_existeix", "x**2+y**2", "0", {"direccio": {"u": "1", "w": "0"}}, "indeterminat"),
     ],
 )
 def test_wrong_submissions_never_pass(
     kind: PropertyKind, function: str, value: str, certificate: dict[str, object], expected: VerdictStatus
 ) -> None:
     assert verdict(kind, function, value, **certificate)[0] == expected
+
+
+@pytest.mark.parametrize(
+    ("kind", "certificate", "reason"),
+    [
+        ("alguna_direccional_no_existeix", {}, "Falta el certificat"),
+        ("alguna_direccional_no_existeix", {"direccio": {"u": "1/0", "w": "0"}}, "vector de nombres reals"),
+        ("parcial_discontinua", {}, "Falta el certificat"),
+    ],
+)
+def test_a_missing_or_unusable_certificate_is_named(
+    kind: PropertyKind, certificate: dict[str, object], reason: str
+) -> None:
+    status, detail = verdict(kind, "Abs(x)", **certificate)
+    assert status == "indeterminat" and reason in detail
 
 
 def test_decisions_that_need_no_certificate() -> None:

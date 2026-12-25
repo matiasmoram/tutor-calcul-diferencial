@@ -126,6 +126,21 @@ async def test_rubric_needs_real_evidence_for_each_idea(session_provider: SQLMod
     assert a2.ideas_present == [1] and a2.justification == "parcial" and a2.points == 0.65
 
 
+async def test_a_grader_that_credits_an_idea_that_does_not_exist_gives_nothing_for_it(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    llm = ScriptedLLMClient(
+        {
+            Stage.QUIZ_GRADING: [graded_answer("correcta", idea(2, "Per la proposició"), idea(0, "Per la proposició"))],
+            Stage.QUIZ_EXTRACTION: [transcriber(a2=[])],
+        }
+    )
+    answers = [answer("a2", "cert", "Per la proposició 12.")]
+    r = await answers_grader(llm, session_provider).grade_answers(source(), quiz(), answers, set())
+    a2 = next(i for i in r.statements if i.id == "a2")
+    assert a2.ideas_present == [] and a2.justification == "incorrecta" and a2.points == 0.3
+
+
 async def test_grading_without_answers_makes_no_call(session_provider: SQLModelSessionProvider) -> None:
     r = await answers_grader(ScriptedLLMClient({}), session_provider).grade_answers(source(), quiz(), [], set())
     assert r.grade == 0 and r.call is None

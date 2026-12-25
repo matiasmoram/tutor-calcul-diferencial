@@ -137,8 +137,7 @@ def test_head_on_the_index_for_uptime_monitors(api: TestClient) -> None:
 
 
 @pytest.fixture
-def production_api(tmp_path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{(tmp_path / 'api.db').as_posix()}")
+def production_api(ready_to_start: None, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setenv("TUTOR_CLAU_PROFESSOR", "secret")
@@ -265,7 +264,7 @@ def test_a_database_older_than_the_code_refuses_the_start(tmp_path: Path, monkey
         pass
 
 
-def test_a_local_start_without_a_key_warns_and_logs_its_configuration(
+def test_a_whole_local_start_without_a_key_seeds_warns_and_logs_its_configuration(
     startup_env: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("RENDER")
@@ -275,6 +274,8 @@ def test_a_local_start_without_a_key_warns_and_logs_its_configuration(
     try:
         with TestClient(create_app(llm=ScriptedLLMClient({}))) as client:
             assert client.get("/health").status_code == 200
+            assert client.get("/api/errades/disponibles").json()["t1-10b"]
+            assert client.post("/api/sessions", json={"exercici_id": "t2-4c"}).status_code == 200
     finally:
         logger.remove(sink)
     assert "WARNING OPENAI_API_KEY is not set (LLM_PROVIDER=openai)" in lines
@@ -285,7 +286,7 @@ def test_a_local_start_without_a_key_warns_and_logs_its_configuration(
 
 @pytest.mark.parametrize("provider", ["openai", "gemini", "openrouter", "anthropic"])
 def test_a_local_start_builds_the_real_client_without_a_key(
-    startup_env: Path, monkeypatch: pytest.MonkeyPatch, provider: str
+    startup_env: Path, ready_to_start: None, monkeypatch: pytest.MonkeyPatch, provider: str
 ) -> None:
     monkeypatch.delenv("RENDER")
     for variable in ("OPENAI_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY"):

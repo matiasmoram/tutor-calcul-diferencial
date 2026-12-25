@@ -79,3 +79,16 @@ def test_the_key_of_whoever_runs_the_tool_wins_over_an_activity(
 ) -> None:
     _conversation(lti, scripted_llm, entered(lti, resource_link_id=OTHER))
     assert len(lti.get("/api/professor/sessions", headers=entered(lti) | ADMIN).json()) == 1
+
+
+def test_every_professor_route_is_closed_to_students_and_strangers(lti: TestClient) -> None:
+    routes = [
+        (method, path.format(session_id="0" * 32))
+        for path, methods in lti.app.openapi()["paths"].items()
+        if path.startswith("/api/professor/")
+        for method in methods
+    ]
+    assert len(routes) >= 7
+    for method, path in routes:
+        for headers in ({}, entered(lti), {"X-Clau-Professor": "wrong"}):
+            assert lti.request(method, path, headers=headers).status_code in (401, 403), (method, path, headers)

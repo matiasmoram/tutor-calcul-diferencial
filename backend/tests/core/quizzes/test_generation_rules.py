@@ -31,6 +31,11 @@ def test_valid_item_passes() -> None:
         ({"enunciat": "$$f$$"}, "LaTeX"),
         ({"teoria": ["T9.99"]}, "inexistents"),
         ({"idees_clau": []}, "idees clau"),
+        ({"idees_clau": ["a", "b", "c", "d", "e"]}, "idees clau"),
+        ({"veredicte": "potser"}, "veredicte no vàlid"),
+        ({"resolucio": " "}, "falta 'resolucio'"),
+        ({"concepte": "Un contraexemple clàssic"}, "concepte revela"),
+        ({"resolucio": r"$\limm f$"}, "ordres LaTeX que no existeixen"),
     ],
 )
 def test_item_validation_rejects(changes: JsonObject, expected: str) -> None:

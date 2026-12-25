@@ -44,7 +44,8 @@ name a step the sheet does not have. The static part of their prompts (sheet, th
 The models keep nothing between calls: each one gets what it needs again. `transcript()` sends the latest messages whole
 up to `MAX_TRANSCRIPT` characters (about 60 ordinary messages). What came before lives in `SessionState`: steps done and
 shown, hint levels, mistakes already questioned, and `evidencies`, the student's own words for each step, kept only if
-code finds them in a message of theirs. The size of a call therefore stops growing, and early work is never asked again.
+code finds them in a message of theirs (a long step is done in several messages: the words of each one are added, up to
+`MAX_EVIDENCE` characters). The size of a call therefore stops growing, and early work is never asked again.
 
 ### Policy
 
@@ -62,7 +63,8 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
   past it while the diagnosis quotes, for each further step, words of the student's own that code finds in their
   messages (one quote per step): the diagnosis' word alone is not evidence.
 - **A mistake is questioned on its own step.** The target is the step the diagnosis marks wrong, not the first open one:
-  with the two apart, the plan contradicts itself and no draft can pass the guard.
+  with the two apart, the plan contradicts itself and no draft can pass the guard. That holds for a step already shown
+  too, unless the student asks for help: then the hints go on with the next step.
 - **Never a false "wrong".** When code recognises the result in the student's message (its leak patterns or a
   sympy-equivalent formula), the tutor does not call it wrong, whatever the diagnosis says.
 - **No oracle.** A bare guess without reasoning is neither confirmed nor denied.
@@ -70,7 +72,8 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
   or a sympy-equivalent formula).
 - **Anti-gaming.** Requests for help without any attempt climb the ladder at half speed; `demanar_intent` asks for a
   concrete first attempt.
-- **Terminal closing.** `tancar` needs reasoning in the message; after it the session stays closed.
+- **Terminal closing.** `tancar` needs reasoning in the message; after it the session stays closed. A right result
+  given before its justification counts at the end, unless the student has given another one since (`resultat_donat`).
 - **No dead end.** A mistake repeated at the top of the ladder, or a request for the solution after an attempt, shows
   the step.
 
@@ -156,8 +159,8 @@ result. `uv run python scripts/check_cas.py` self-tests the sympy leak checker o
 | Endpoint | Body | Returns |
 |---|---|---|
 | `POST /api/sessions` | `{exercici_id}` | `session_id`, exercise, list, background theory (+ professor fields) |
-| `GET /api/sessions/{id}` | | `{sessio, torns}`: the conversation again after a reload, for its own student (404 for anyone else) |
-| `POST /api/sessions/{id}/missatges` | `{text, origen: "text" or "foto"}`, at most 4000 characters | `{missatge, referencies, trace}` |
+| `GET /api/sessions/{id}` | | `{sessio, torns, en_curs}`: the conversation again after a reload, for its own student (404 for anyone else); `en_curs` while a reply is still being written |
+| `POST /api/sessions/{id}/missatges` | `{text, origen: "text" or "foto"}`, at most 4000 characters | `{missatge, referencies, progres, trace}`; `progres` names only the steps already done |
 | `POST /api/sessions/{id}/transcripcio` | `{imatge: "data:image/...;base64,..."}`, body up to 10 MB | transcription, legibility, content type, doubts, call usage |
 | `GET /api/professor/sessions` | — | session summaries with flags (professor only) |
 | `GET /api/professor/sessions/{id}` | — | every turn with its trace (professor only) |

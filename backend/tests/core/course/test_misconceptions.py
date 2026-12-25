@@ -2,7 +2,7 @@
 
 import pytest
 
-from core.course.domain.entities.misconception import Misconception
+from core.course.domain.entities.course import Course
 from core.course.domain.exceptions import InvalidCourseContentException
 from tests.fixtures.course import authored_course
 
@@ -22,9 +22,17 @@ def test_every_common_mistake_names_a_misconception_of_the_catalogue() -> None:
 
 def test_an_unknown_misconception_does_not_load() -> None:
     course = authored_course()
+    exercise = course.exercise("t2-4c")
+    known = dict(course.misconceptions)
+    del known[exercise.common_mistakes[0].misconception]
     with pytest.raises(InvalidCourseContentException, match="unknown misconceptions"):
-        course.model_copy(update={"misconceptions": {}}).model_post_init(None)
-    course.model_copy(update={"misconceptions": {"x": Misconception(id="x", name="x", description="")}})
+        Course(
+            topics=course.topics,
+            theory=course.theory,
+            sheets={},
+            exercises={exercise.id: exercise},
+            misconceptions=known,
+        )
 
 
 def test_a_turns_mistakes_become_misconceptions() -> None:

@@ -1,5 +1,6 @@
 import base64
 import json
+from functools import partial
 
 import pytest
 from fastapi.testclient import TestClient
@@ -73,14 +74,16 @@ def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
     assert not any(json.dumps(secret)[1:-1] in text for s in pending for secret in (s.title, s.idea, s.detail))
 
 
-async def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:
+def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:
     sid = _start(api)
     sessions = SQLModelTutorSessionRepository(api.app.state.tutor.sessions)
     now = SystemClock().now()
-    assert await sessions.claim_turn(SessionId(sid), now, stale_before=0)
+    assert api.portal is not None  # the app's event loop
+    assert api.portal.call(partial(sessions.claim_turn, SessionId(sid), now, stale_before=0))
     assert api.get(f"/api/sessions/{sid}").json()["en_curs"] is True
-    await sessions.release_turn(SessionId(sid), now)
-    assert await sessions.claim_turn(SessionId(sid), now - TURN_CLAIM_TIMEOUT_S - 1, stale_before=0)
+    api.portal.call(sessions.release_turn, SessionId(sid), now)
+    dead = now - TURN_CLAIM_TIMEOUT_S - 1
+    assert api.portal.call(partial(sessions.claim_turn, SessionId(sid), dead, stale_before=0))
     assert api.get(f"/api/sessions/{sid}").json()["en_curs"] is False  # that turn died without releasing it
 
 

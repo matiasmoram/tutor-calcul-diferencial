@@ -16,8 +16,7 @@ tutor_cli = load_script("tutor_cli")
 
 
 @pytest.fixture
-def api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{(tmp_path / 'api.db').as_posix()}")
+def api(ready_to_start: None, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     for name in ("RENDER", "TUTOR_DEMO", "TUTOR_CLAU_PROFESSOR"):

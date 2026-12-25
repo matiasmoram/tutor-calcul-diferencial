@@ -3,10 +3,10 @@ import asyncio
 import pytest
 
 from core.mistakes.application import part_annotations_grader as part_grader_module
-from core.mistakes.application.annotations_grader import AnnotationsGrader
+from core.mistakes.application.annotations_grader import GRADING_CLAIM_TIMEOUT_S, AnnotationsGrader
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
-from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader
+from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader, PartGradingOutcome
 from core.mistakes.application.part_hint_revealer import PartHintRevealer
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
@@ -219,3 +219,26 @@ async def test_a_part_grading_past_its_deadline_fails_and_releases_its_claim(
     assert e.value.error_code == 504 and (await w.sessions.get(sid)).part_gradings == []
     fast = Wiring(session_provider, ScriptedLLMClient({Stage.MISTAKES_GRADING: [found("e1")]}))
     assert (await fast.grader.grade(sid, 2, [on(parted(), 0)])).graded.grading.score == 100
+
+
+async def test_a_part_grading_whose_claim_was_taken_over_returns_the_stored_one(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """The first grading outlives its claim; a resubmission takes the part over and stores its grading first."""
+
+    class SlowGrader(ScriptedLLMClient):
+        interrupted = False
+
+        async def structured(self, stage: Stage, request: LLMRequest) -> tuple[JsonObject, CallMeta]:
+            if not self.interrupted:
+                self.interrupted = True
+                w.clock.t += GRADING_CLAIM_TIMEOUT_S + 1
+                resubmitted.append(await w.grader.grade(sid, 2, [on(parted(), 0)]))
+            return await super().structured(stage, request)
+
+    resubmitted: list[PartGradingOutcome] = []
+    w = Wiring(session_provider, SlowGrader({Stage.MISTAKES_GRADING: [found("e1", "parcial"), found("e1")]}))
+    sid = await w.start()
+    first = await w.grader.grade(sid, 2, [on(parted(), 0)])
+    assert [r.graded for r in resubmitted] == [first.graded]
+    assert (await w.sessions.get(sid)).part_gradings == [first.graded] and first.graded.grading.score == 60

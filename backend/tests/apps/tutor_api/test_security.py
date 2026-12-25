@@ -38,5 +38,15 @@ def test_rate_limiter_window_slides() -> None:
     assert limiter.allow("a", now=61)
 
 
+def test_the_rate_limiter_forgets_idle_clients_and_nobody_else() -> None:
+    limiter = RateLimiter(per_minute=1)
+    for i in range(10_000):
+        assert limiter.allow(f"idle {i}", now=0)
+    assert limiter.allow("active", now=50)
+    assert limiter.allow("newcomer", now=70)
+    assert set(limiter._hits) == {"active", "newcomer"}
+    assert not limiter.allow("active", now=71)
+
+
 def test_health(api: TestClient) -> None:
     assert api.get("/health").json() == {"status": "ok"}

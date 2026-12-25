@@ -2,7 +2,6 @@
 the cost policy of the provider."""
 
 import asyncio
-from collections.abc import Mapping, Sequence
 from random import Random
 
 import pytest
@@ -16,31 +15,17 @@ from core.quizzes.infra.llm_quiz_auditor import LLMQuizAuditor
 from core.quizzes.infra.llm_quiz_writer import LLMQuizWriter
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
 from core.quizzes.infra.sympy_check_evaluator import SympyCheckEvaluator
-from core.shared.domain.single_flight import SingleFlight
 from core.shared.llm.client import (
-    CallMeta,
     JsonObject,
     LLMProviderError,
-    LLMRequest,
     MalformedOutputError,
     Stage,
     TruncatedOutputError,
 )
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.quizzes.builders import QUIZ_ID, FixedClock, generator, item, ok_audit, ok_solver, quiz, source
-from tests.fakes.llm import ScriptedLLMClient
-
-
-class SlowLLM(ScriptedLLMClient):
-    """The scripted model, answering after `delay` seconds."""
-
-    def __init__(self, script: Mapping[Stage, Sequence[JsonObject | Exception]], delay: float) -> None:
-        super().__init__(script)
-        self._delay = delay
-
-    async def structured(self, stage: Stage, request: LLMRequest) -> tuple[JsonObject, CallMeta]:
-        await asyncio.sleep(self._delay)
-        return await super().structured(stage, request)
+from tests.fakes.llm import ScriptedLLMClient, SlowLLM
+from tests.fakes.single_flight import FullFlight
 
 
 def batch(*statements: tuple[str, str]) -> JsonObject:
@@ -150,11 +135,11 @@ async def test_the_generation_has_a_deadline() -> None:
 
 
 async def test_concurrent_requests_share_one_generation(session_provider: SQLModelSessionProvider) -> None:
-    llm = SlowLLM(surplus_script(), delay=0.05)  # scripted for one generation only
+    llm = ScriptedLLMClient(surplus_script())  # scripted for one generation only
     repo = SQLModelQuizRepository(session_provider)
-    generations = SingleFlight()
+    generations = FullFlight(callers=3)
     providers = [QuizProvider(repo, generator(llm), Random(i), generations=generations) for i in range(3)]
-    provided = await asyncio.gather(*(p.get_or_generate(source(), "facil") for p in providers))
+    provided = await asyncio.wait_for(asyncio.gather(*(p.get_or_generate(source(), "facil") for p in providers)), 30)
     assert len({p.quiz.id for p in provided}) == 1 and all(p.generated_now for p in provided)
     assert llm.calls(Stage.QUIZ_GENERATION) == 1
     assert len(await repo.of_source(source().id, "facil")) == 1

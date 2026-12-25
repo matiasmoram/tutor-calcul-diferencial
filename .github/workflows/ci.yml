@@ -12,18 +12,17 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# No job needs a secret: the suite uses scripted models. Actions are pinned to a commit, with its version beside it.
 jobs:
   checks:
+    name: Lint, types and content
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: "0.11.15" # same uv as the Dockerfile's base image
-          python-version: "3.13"
-          enable-cache: true
-      - run: uv sync --locked
+          persist-credentials: false
+      - uses: ./.github/actions/setup
       - run: uv run poe lint
       - run: uv run poe types
       - run: uv run python scripts/check_fitxes.py
@@ -33,11 +32,25 @@ jobs:
         run: uv run python scripts/db.py schema --check
 
   tests:
+    name: Tests
+    needs: checks
     runs-on: ubuntu-latest
     # Each test also has a 300 s pytest-timeout (pyproject.toml).
-    timeout-minutes: 30
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: uv run poe test -n auto --dist worksteal
+
+  postgres: # the service on Render still uses it
+    name: Storage on Postgres
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
-      postgres:
+      postgres: &postgres
         image: postgres:17
         env:
           POSTGRES_USER: tutor
@@ -49,44 +62,33 @@ jobs:
     env:
       PGPASSWORD: tutor
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: "0.11.15"
-          python-version: "3.13"
-          enable-cache: true
-      - run: uv sync --locked
-      # No API keys: the suite uses scripted LLMs. First on SQLite, then the storage-backed tests again on
-      # Postgres, which the service on Render still uses.
-      - run: uv run poe test
+          persist-credentials: false
+      - uses: ./.github/actions/setup
       - name: Migrations, applied in order to an empty Postgres, match the code
         run: |
           psql -h localhost -U tutor -d tutor -c "create database migrated"
           for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -h localhost -U tutor -d migrated -f "$f"; done
           DATABASE_URL=postgresql+psycopg://tutor:tutor@localhost:5432/migrated uv run python scripts/db.py check-migrations
-      - name: Tests on Postgres
+      - name: Tests that use the database
         env:
           TEST_DATABASE_URL: postgresql+psycopg://tutor:tutor@localhost:5432/tutor
-        run: uv run poe test backend/tests/core backend/tests/scripts
+        run: uv run poe test -m storage -n auto --dist worksteal
 
   docker:
+    name: Docker image starts
     runs-on: ubuntu-latest
-    needs: [checks, tests]
+    needs: checks
     timeout-minutes: 20
     services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: tutor
-          POSTGRES_PASSWORD: tutor
-          POSTGRES_DB: tutor
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U tutor" --health-interval 5s --health-timeout 5s --health-retries 10
+      postgres: *postgres
     env:
       PGPASSWORD: tutor
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: docker build -t tutor-calcul .
       - name: Apply the migrations
         run: for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -h localhost -U tutor -d tutor -f "$f"; done

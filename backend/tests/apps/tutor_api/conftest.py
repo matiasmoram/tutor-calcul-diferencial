@@ -13,14 +13,13 @@ def scripted_llm() -> ScriptedLLMClient:
 
 
 @pytest.fixture
-def api(tmp_path, monkeypatch: pytest.MonkeyPatch, scripted_llm: ScriptedLLMClient) -> Iterator[TestClient]:
+def api(ready_to_start: None, monkeypatch: pytest.MonkeyPatch, scripted_llm: ScriptedLLMClient) -> Iterator[TestClient]:
     """The real app on a throwaway SQLite database, with the scripted model."""
-    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{(tmp_path / 'api.db').as_posix()}")
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.delenv("TUTOR_CLAU_PROFESSOR", raising=False)
     monkeypatch.delenv("RENDER", raising=False)
-    monkeypatch.delenv("TUTOR_GENERACIO", raising=False)  # a developer's .env may open it to everyone
+    monkeypatch.delenv("TUTOR_GENERACIO", raising=False)
     monkeypatch.setenv("TUTOR_DEMO", "1")  # tests see solutions unless they set a professor key
     with TestClient(create_app(llm=scripted_llm)) as client:
         yield client

@@ -32,7 +32,7 @@ def _error_object(body: object) -> Mapping[str, object]:
 
 @dataclass(frozen=True)
 class Gateway:
-    """Who answers the endpoint, as far as failures go."""
+    """What differs between the endpoints: their failures, and how the JSON of their answers is read."""
 
     name: str  # in the log
     budget_refusals: frozenset[str] = frozenset()  # the `type` of a 429 that refuses a spent budget

@@ -99,7 +99,7 @@ class AssistantManager:
                 if name.startswith(self._prefix):
                     data = self._call("GET", f"get_assistant/{listed['id']}")
                     name = name.removeprefix(self._prefix)
-                    if name in found:  # LAMB shows assistants of other accounts too: never change a stranger's
+                    if name in found:  # a copy somebody made: which one to update is their choice
                         raise LambApiError(f"two assistants are called {self._prefix}{name}: remove or rename one")
                     found[name] = PublishedAssistant.from_json(data)
             offset += PAGE

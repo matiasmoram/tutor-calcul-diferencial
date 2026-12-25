@@ -91,7 +91,7 @@ class FakeTutor:
             }
         )
         self.completed[session_id] = list(completats)
-        return TurnResult(message=f"tutor {accio}", references=[], trace=trace)
+        return TurnResult(exercise=EX1, message=f"tutor {accio}", references=[], trace=trace)
 
 
 class FakeJudge:

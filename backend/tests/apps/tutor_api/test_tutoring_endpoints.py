@@ -1,12 +1,17 @@
 import base64
+import json
 
 import pytest
 from fastapi.testclient import TestClient
 
 from core.shared.domain.clock import SystemClock
+from core.shared.domain.ids import SessionId
 from core.shared.llm.client import LLMError, Stage
+from core.tutoring.application.turn_handler import TURN_CLAIM_TIMEOUT_S
+from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
 from tests.core.tutoring.builders import OK, diagnosis_json
 from tests.fakes.llm import ScriptedLLMClient
+from tests.fixtures.course import authored_course
 
 
 def _start(api: TestClient, exercise: str = "t2-4c") -> str:
@@ -45,6 +50,38 @@ def test_a_turn_is_stored_and_logged_and_students_get_no_trace(
     [summary] = api.get("/api/professor/sessions", headers={"X-Clau-Professor": "k"}).json()
     assert summary["torns"] == 2
     assert api.get("/api/professor/sessions").status_code == 403
+
+
+def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
+    api: TestClient, scripted_llm: ScriptedLLMClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TUTOR_CLAU_PROFESSOR", "k")
+    api.app.state.tutor.config.__init__()
+    opened = api.post("/api/sessions", json={"exercici_id": "t2-4c"}).json()
+    done, *pending = authored_course().exercise("t2-4c").steps
+    scripted_llm.then(Stage.DIAGNOSIS, diagnosis_json(steps={done.id: "completat"}, nivell_desorientacio="en_cami"))
+    scripted_llm.then(Stage.REPLY, {"text": "Bé. Mira la Proposició 10 del Tema 2: i ara?"}).then(Stage.GUARD, OK)
+    url = f"/api/sessions/{opened['session_id']}"
+    answer = api.post(f"{url}/missatges", json={"text": "per les rectes surt 0"}).json()
+    progress = {"fets": [done.title], "total": 1 + len(pending), "tancat": False}
+    assert answer["progres"] == progress
+    resumed = api.get(url).json()
+    past = {"alumne": "per les rectes surt 0"} | {k: answer[k] for k in ("missatge", "referencies", "trace")}
+    assert resumed == {"sessio": opened | {"progres": progress}, "torns": [past], "en_curs": False}
+    assert past["trace"] == {"fallback": False}
+    text = api.get(url).text
+    assert not any(json.dumps(secret)[1:-1] in text for s in pending for secret in (s.title, s.idea, s.detail))
+
+
+async def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:
+    sid = _start(api)
+    sessions = SQLModelTutorSessionRepository(api.app.state.tutor.sessions)
+    now = SystemClock().now()
+    assert await sessions.claim_turn(SessionId(sid), now, stale_before=0)
+    assert api.get(f"/api/sessions/{sid}").json()["en_curs"] is True
+    await sessions.release_turn(SessionId(sid), now)
+    assert await sessions.claim_turn(SessionId(sid), now - TURN_CLAIM_TIMEOUT_S - 1, stale_before=0)
+    assert api.get(f"/api/sessions/{sid}").json()["en_curs"] is False  # that turn died without releasing it
 
 
 def test_a_failed_diagnosis_leaves_the_session_unchanged(api: TestClient, scripted_llm: ScriptedLLMClient) -> None:

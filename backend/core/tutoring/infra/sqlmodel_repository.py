@@ -161,6 +161,11 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
         return False
 
     @with_session
+    async def is_answering(self, db: AsyncSession, session_id: SessionId, stale_before: float) -> bool:
+        record = await db.get(TutorSessionRecord, session_id)
+        return record is not None and record.turn_started_at is not None and record.turn_started_at >= stale_before
+
+    @with_session
     async def release_turn(self, db: AsyncSession, session_id: SessionId, claimed_at: float) -> None:
         await db.exec(
             update(TutorSessionRecord)  # type: ignore[call-overload]

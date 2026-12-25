@@ -58,6 +58,18 @@ class SessionState(BaseModel):
         validation_alias=catalan_alias("resultat_confirmat", "result_confirmed"),
         serialization_alias="resultat_confirmat",
     )
+    # The last result the student gave is the right one, even if its justification was still missing.
+    result_given: bool = Field(
+        default=False,
+        validation_alias=catalan_alias("resultat_donat", "result_given"),
+        serialization_alias="resultat_donat",
+    )
+    # The student's own words on each step (verified quotes), for when the message that holds them is out of the prompt.
+    evidence: dict[str, str] = Field(
+        default_factory=dict,
+        validation_alias=catalan_alias("evidencies", "evidence"),
+        serialization_alias="evidencies",
+    )
     # Turns in which the student showed work or made progress (anti-gaming).
     student_attempts: int = Field(
         default=0,

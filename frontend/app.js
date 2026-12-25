@@ -109,22 +109,22 @@ function prose(text, cls = "") {
   return math(box);
 }
 
-// Content marks emphasis as _term_. Applied after KaTeX has taken the formulas, to the plain text only, so an
-// underscore inside math (x_1, a_n) is never touched; the underscores must sit at word boundaries.
-const EMPHASIS = /(^|[^\p{L}\p{N}_])_([^_\s](?:[^_]*[^_\s])?)_(?![\p{L}\p{N}_])/gu;
+// Content marks emphasis as _term_ or *term*, and strong emphasis as **term**. Applied after KaTeX has taken the formulas, to the plain text only, so an
+// underscore inside math (x_1, a_n) is never touched; the marks must sit at word boundaries.
+const EMPHASIS = /(^|[^\p{L}\p{N}_*])(\*\*|[_*])([^_*\s](?:[^_*]*[^_*\s])?)\2(?![\p{L}\p{N}_*])/gu;
 function italics(node) {
   const texts = [];
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
     acceptNode: (t) => t.parentElement?.closest(".katex, code, pre") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
-  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (t.data.includes("_")) texts.push(t);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) if (/[_*]/.test(t.data)) texts.push(t);
   for (const t of texts) {
     const parts = [];
     let last = 0;
     for (const m of t.data.matchAll(EMPHASIS)) {
       const start = m.index + m[1].length;
-      parts.push(t.data.slice(last, start), el("em", { text: m[2] }));
-      last = start + m[2].length + 2;
+      parts.push(t.data.slice(last, start), el(m[2] === "**" ? "strong" : "em", { text: m[3] }));
+      last = m.index + m[0].length;
     }
     if (parts.length) t.replaceWith(...parts, t.data.slice(last));
   }
@@ -296,15 +296,16 @@ function ensureTeoriaIndex() {
   return getTeoria().then((t) => t.byKey || indexTeoria(t)).catch(() => null);
 }
 
-// "Teorema 12 del Tema 3", "Definició 6 (Tema 2)", "Proposició 10 del tema 2"; tema optional (defaults to the exercise's).
-const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?[Tt]ema\s+(\d{1,2})\)|\s+del\s+[Tt]ema\s+(\d{1,2}))?/g;
+// "Teorema 12 del Tema 3", "Definició 6 (Tema 2)", "la proposició 10 del tema 2"; tema optional (defaults to the exercise's).
+const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?tema\s+(\d{1,2})\)|\s+del\s+tema\s+(\d{1,2}))?/gi;
 
 function linkCitations(node, defaultTema) {
-  // Turns citations of the notes inside rendered text into links that open the PDF at the item's page (new tab).
+  // Turns citations of the notes inside rendered text into links that open the PDF at the item's page (new tab). What
+  // the student wrote or marked stays as it is.
   const byKey = cache.teoria?.byKey;
   if (!byKey) return node;
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
-    acceptNode: (t) => t.parentElement.closest(".katex, a") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    acceptNode: (t) => t.parentElement.closest(".katex, a, button, .note-student, .note-quote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
   const texts = [];
   while (walker.nextNode()) texts.push(walker.currentNode);
@@ -317,7 +318,9 @@ function linkCitations(node, defaultTema) {
     let last = 0;
     for (const m of s.matchAll(CITA)) {
       const tema = Number(m[3] || m[4] || defaultTema);
-      const item = byKey[`${m[1]} ${m[2]}|${tema}`];  // the type must match: "Teorema 17" is not "Proposició 17"
+      if (m[1] === "exercici") continue;  // in lower case it is one of the collection, not of the notes
+      const tipus = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
+      const item = byKey[`${tipus} ${m[2]}|${tema}`];  // the type must match: "Teorema 17" is not "Proposició 17"
       if (!item) continue;
       frag.append(s.slice(last, m.index));
       frag.append(el("a", { class: "cita", href: item.pdf, target: "_blank", rel: "noopener",
@@ -515,12 +518,23 @@ function statement(ex, display = false, full = false) {
     hint);
 }
 
+function theoryText(text) {
+  // The notes describe their figures in a line "[Figura: …]": it reads as the caption of a figure that is in the PDF.
+  return text.split(/^[ \t]*\[Figura: (.*)\][ \t]*$/m).map((part, i) => {
+    if (i % 2) return math(el("p", { class: "theory-figure", text: `Figura dels apunts: ${part}` }));
+    if (!part.trim()) return null;
+    // Bold first: in the notes it can hold formulas, and math() only sees the text between them.
+    const trossos = part.trim().split(/\*\*(.+?)\*\*/).map((t, j) => (j % 2 ? el("strong", { text: t }) : t));
+    return math(el("div", { class: "theory-text" }, ...trossos));
+  });
+}
+
 function theoryContent(item) {
   // Statement, proof (if any) and link to the notes of an item.
-  const body = el("div", {}, math(el("div", { class: "theory-text", text: item.enunciat })));
+  const body = el("div", {}, ...theoryText(item.enunciat));
   if (item.demostracio) {
     body.append(el("details", { class: "theory-proof" },
-      el("summary", { text: "Demostració" }), math(el("div", { class: "theory-text", text: item.demostracio }))));
+      el("summary", { text: "Demostració" }), ...theoryText(item.demostracio)));
   }
   body.append(el("a", { class: "theory-src", href: item.pdf, target: "_blank", rel: "noopener",
     text: `Apunts del Tema ${item.tema}${item.pagina ? `, pàg. ${item.pagina}` : ""}` }));

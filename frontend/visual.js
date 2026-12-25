@@ -495,6 +495,7 @@
 
     function onView(kind) {
       if (!alive || !container.isConnected) return;
+      S.bd = null;  // the boundary is cut to the window
       if (kind === "pan") {
         schedule(() => { resample(true); base(); });
         return;
@@ -836,7 +837,9 @@
     function schedule3d() { clearTimeout(t3); t3 = setTimeout(() => alive && surfaceScene(), 120); }
 
     function surfaceScene() {
-      const [X, Y] = S.win, n = 81, xs = Vis.linspace(X[0], X[1], n), ys = Vis.linspace(Y[0], Y[1], n), { lo, hi, step, list } = S.lv || { lo: -1, hi: 1, step: 1, list: [] };
+      const [X, Y] = S.win, n = 81, xs = Vis.linspace(X[0], X[1], n), ys = Vis.linspace(Y[0], Y[1], n);
+      // Its own heights: the map may be much wider than the square the surface is drawn on.
+      const { lo, hi, step, list } = S.lv3 = Vis.levels(Vis.grid(S.main, X, Y, n));
       const pad = (hi - lo) * 0.1 || 0.5, cap = (v) => (Number.isFinite(v) ? clamp(v, lo - pad, hi + pad) : null);
       const z = ys.map((y) => xs.map((x) => cap(S.main(x, y))));
       const scene = { n, xs, ys, z, lo: lo - pad, hi: hi + pad, step, levels: list, X, Y, axes: S.labels, key: S.src + S.win, paths: [], plane: [] };
@@ -863,7 +866,7 @@
       if (!surface.ready()) el.busy.textContent = "Carregant…";
     }
     function curve3(pts) {
-      const x = [], y = [], z = [], [X, Y] = S.win, lo = S.lv?.lo ?? -1, hi = S.lv?.hi ?? 1;
+      const x = [], y = [], z = [], [X, Y] = S.win, { lo, hi } = S.lv3;
       for (const p of pts) {
         if (!p.every(Number.isFinite) || p[0] < X[0] || p[0] > X[1] || p[1] < Y[0] || p[1] > Y[1]) { x.push(null); y.push(null); z.push(null); continue; }
         x.push(p[0]); y.push(p[1]); z.push(clamp(S.main(...p), lo - 1, hi + 1));
@@ -1095,6 +1098,7 @@
       clearTimeout(inputTimer);
       inputTimer = setTimeout(() => {
         S.src = el.formula.value;
+        opts.fromStatement = false;
         S.pieces = null;
         S.spec = {};
         S.fa = null;
@@ -1103,7 +1107,7 @@
         changed("f");
       }, 150);
     });
-    el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; S.pieces = null; rebuild({ keepWindow: true }); changed("f"); } });
+    el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; opts.fromStatement = false; S.pieces = null; rebuild({ keepWindow: true }); changed("f"); } });
     el.cons.addEventListener("change", () => { S.consText = el.cons.value; S.crit = S.cand = S.bd = null; if (readConstraints(S.consText)) { chooseWindow(); sideRows(); controls(); fillMore(); redraw(); changed("f"); } });
     el.fa.addEventListener("change", () => { const v = el.fa.value.trim() ? number(el.fa.value) : null; el.fa.setAttribute("aria-invalid", String(el.fa.value.trim() !== "" && v == null)); S.fa = v; S.faText = el.fa.value; setF(); redraw(); changed("f"); });
 

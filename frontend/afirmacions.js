@@ -81,6 +81,7 @@ async function viewAfirmacions(fontId) {
   Object.assign(CF, { font: fontId, item, tema: temaN, disp: (tema || item).disponibles || {}, mida: data.mida });
   CF.dificultat = triaDificultat(CF.disp, CF.dificultat);
   cfShell(tema);
+  ensureTeoriaIndex();  // for the citations of the correction
   await cfCarregar(false);
 }
 
@@ -324,6 +325,7 @@ function cfCorregida(a, i) {
   if (items.length) sol.append(theoryButton(`Teoria (${items.length})`, "Teoria", items));
   if (!res.encert) sol.open = true;
   body.append(sol);
+  linkCitations(body, CF.tema);
   return el("li", { class: "quiz-item", id: `cf-${a.id}` },
     el("span", { class: "quiz-num", "aria-hidden": "true" }, String(i + 1), icona(res.encert ? "ok" : res.resposta ? "bad" : "neutral")),
     body);
@@ -336,7 +338,7 @@ function cfChecks(title, checks) {
       const [cls, diu] = estat[c.estat] || estat.indeterminat;
       return el("li", { class: "check" }, icona(cls), el("span", { class: "sr", text: `${diu}: ` }),
         el("span", {}, math(el("span", { text: c.descripcio || c.tipus })), " ",
-          el("code", { text: c.tipus === "igualtat" ? `${c.expressio} = ${c.valor}`
+          c.descripcio && c.estat === "ok" ? null : el("code", { text: c.tipus === "igualtat" ? `${c.expressio} = ${c.valor}`
             : c.tipus === "no_limit" ? `lim ${c.variable}→${c.punt} ${c.expressio} no existeix`
             : `lim ${c.variable}→${c.punt} ${c.expressio} = ${c.valor}` }),
           c.estat === "falla" && c.calculat ? el("span", { class: "muted", text: ` (calculat: ${c.calculat})` }) : null));

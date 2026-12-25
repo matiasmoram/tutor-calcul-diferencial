@@ -307,6 +307,7 @@ async function llistaResolucions() {
 function obreTaula() {
   show("errades");
   workspace(true);
+  ensureTeoriaIndex();  // for the citations of the corrections
   // A load of the previous page that is still running must not touch this one. A document left half done may be the one
   // this page opens again: only a finished one is avoided (`excepte`).
   E.req++;
@@ -716,7 +717,7 @@ function liniaCorreccio(err) {
   // A part already reviewed: what it said, struck through, and the correction.
   return el("div", { class: "er-fix" },
     math(el("del", { text: err.cita })),
-    el("p", {}, el("span", { class: "er-fix-label", text: "Correcció: " }), math(el("span", { text: err.correccio }))));
+    ambCites(el("p", {}, el("span", { class: "er-fix-label", text: "Correcció: " }), math(el("span", { text: err.correccio })))));
 }
 
 function renderParts() {
@@ -739,7 +740,7 @@ function renderParts() {
       n = pp.actual.primer_fragment + pp.actual.fragments.length;
       if (E.resultat) {
         sec.append(el("div", { class: "part-result" },
-          E.resultat.resum ? math(el("p", { text: E.resultat.resum })) : null,
+          E.resultat.resum ? ambCites(math(el("p", { text: E.resultat.resum }))) : null,
           el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA })));
       }
     } else if (p.part < actual && pp.textos.has(p.part)) {
@@ -1133,7 +1134,7 @@ function renderResult() {
     el("div", { class: "result-body-text" },
       el("p", { class: "result-found", text: trobats(r) }),
       r.falsos_positius ? el("p", { text: `${falsos(r.falsos_positius)} (−${10 * r.falsos_positius} punts)` }) : null,
-      r.resum ? math(el("p", { text: r.resum })) : null),
+      r.resum ? ambCites(math(el("p", { text: r.resum }))) : null),
     el("table", { class: "score-table" },
       el("caption", { class: "sr", text: perParts() ? "Nota de cada part" : "Nota de cada error" }),
       el("tbody", {}, ...files.map(([nom, v, pista, nota]) => el("tr", {},
@@ -1238,6 +1239,8 @@ function notesAnotacions() {
   });
 }
 
+const ambCites = (node) => linkCitations(node, (E.item || E.ex).tema);
+
 function notesResultat(r, anotacions) {
   const cards = [];
   for (const [k, err] of r.errors.entries()) {
@@ -1279,7 +1282,7 @@ function notesResultat(r, anotacions) {
     if (mine) card.dataset.frag = String(mine.fragment);
     cards.push(card);
   }
-  return cards;
+  return cards.map(ambCites);
 }
 
 function focusNota(errId) {

@@ -1,5 +1,6 @@
 """The LLM boundary fake: replays scripted JSON outputs per stage. The model is the one thing we mock."""
 
+import asyncio
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 
@@ -31,3 +32,15 @@ class ScriptedLLMClient(LLMClient):
 
     def calls(self, stage: Stage) -> int:
         return len(self.requests[stage])
+
+
+class SlowLLM(ScriptedLLMClient):
+    """The scripted model, answering after `delay` seconds."""
+
+    def __init__(self, script: Mapping[Stage, Sequence[JsonObject | Exception]], delay: float) -> None:
+        super().__init__(script)
+        self._delay = delay
+
+    async def structured(self, stage: Stage, request: LLMRequest) -> tuple[JsonObject, CallMeta]:
+        await asyncio.sleep(self._delay)
+        return await super().structured(stage, request)

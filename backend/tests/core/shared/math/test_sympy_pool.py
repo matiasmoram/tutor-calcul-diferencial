@@ -147,10 +147,16 @@ async def test_a_runaway_check_fails_in_its_worker_and_the_pool_goes_on() -> Non
         p.close()
 
 
+@posix_only
 def test_no_cap_leaves_the_limit_alone() -> None:
-    limit_memory(0)  # also a no-op on Windows for any value
-    if sys.platform == "win32":
-        limit_memory(256)
+    before = address_space_limit(0)
+    limit_memory(0)
+    assert address_space_limit(0) == before
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows has no RLIMIT_AS")
+def test_a_cap_is_ignored_on_windows() -> None:
+    limit_memory(256)
 
 
 def nap(seconds: float) -> float:
@@ -176,17 +182,17 @@ async def test_start_spawns_every_worker() -> None:
 
 
 async def test_queue_time_behind_another_call_does_not_count() -> None:
-    """Call B waits ~1.6 s behind call A, then each of its items runs 0.5 s: over 2 s in all, but each item is well
-    within its own 2 s budget. One deadline over the whole call (from submission) would time B out."""
-    p = SympyCheckPool(max_workers=1, timeout_s=2.0)
+    """Call B waits ~2.3 s behind call A, then each of its items runs 0.5 s: over 3.5 s in all, but each item is well
+    within its own 3.5 s budget. One deadline over the whole call (from submission) would time B out."""
+    p = SympyCheckPool(max_workers=1, timeout_s=3.5)
     try:
         await p.start()
         executor = p._executor
-        a = asyncio.create_task(p.map(nap, [1.8], _why))
+        a = asyncio.create_task(p.map(nap, [2.5], _why))
         await asyncio.sleep(0.2)
-        b = await p.map(nap, [0.5, 0.5], _why)
-        assert b == [0.5, 0.5]
-        assert await a == [1.8]
+        b = await p.map(nap, [0.5, 0.5, 0.5], _why)
+        assert b == [0.5, 0.5, 0.5]
+        assert await a == [2.5]
         assert p._executor is executor
     finally:
         p.close()

@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from pydantic import ValidationError
 
 from core.course.domain.entities.course import Course
 from core.course.domain.entities.exercise import Exercise
@@ -25,8 +26,14 @@ def test_all_sheets_load_and_cite_existing_theory() -> None:
 def test_an_unknown_theory_reference_is_rejected() -> None:
     ex = COURSE.exercise("t2-4c")
     broken = Exercise.model_validate(ex.model_dump() | {"theory": [*ex.theory, "T2.999"]})
-    with pytest.raises(InvalidCourseContentException):
-        Course(topics=COURSE.topics, theory=COURSE.theory, sheets=COURSE.sheets, exercises={ex.id: broken})
+    with pytest.raises(InvalidCourseContentException, match=r"unknown theory references.*T2\.999"):
+        Course(
+            topics=COURSE.topics,
+            theory=COURSE.theory,
+            sheets=COURSE.sheets,
+            exercises={ex.id: broken},
+            misconceptions=COURSE.misconceptions,
+        )
 
 
 @pytest.mark.parametrize("ex_id", EXERCISE_IDS)
@@ -63,6 +70,20 @@ def test_sheets_group_their_exercises_by_problem() -> None:
     ex = COURSE.exercise("t2-4c")
     assert ex.problem == 4 and ex.part == "c" and ex.label == "4(c)"
     assert ex.statement_md().startswith(ex.preamble.strip()) and "(c)" in ex.statement_md()
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [({"step_id": "cap"}, "unknown step 'cap'"), ({"original": "no hi és"}, "must appear exactly once")],
+)
+def test_a_slip_that_is_not_in_its_step_does_not_load(change: dict[str, str], reason: str) -> None:
+    raw = COURSE.exercise("t2-4c").model_dump()
+    slip = {"step_id": raw["steps"][0]["id"], "original": raw["steps"][0]["detail"], "new": "x", "kind": "calcul"}
+    raw["common_mistakes"][0]["slip"] = slip
+    assert Exercise.model_validate(raw).common_mistakes[0].slip
+    slip.update(change)
+    with pytest.raises(ValidationError, match=reason):
+        Exercise.model_validate(raw)
 
 
 def test_unknown_ids_raise_not_found() -> None:

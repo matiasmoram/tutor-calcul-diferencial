@@ -1,6 +1,5 @@
 import asyncio
 import random
-from collections.abc import Mapping, Sequence
 
 import pytest
 
@@ -12,8 +11,7 @@ from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
 from core.mistakes.infra.llm_schemas import generation_schema
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
-from core.shared.domain.single_flight import SingleFlight
-from core.shared.llm.client import CallMeta, JsonObject, LLMRequest, Stage
+from core.shared.llm.client import JsonObject, Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.mistakes.builders import (
     FixedClock,
@@ -26,7 +24,8 @@ from tests.core.mistakes.builders import (
     tgen,
     theory_source,
 )
-from tests.fakes.llm import ScriptedLLMClient
+from tests.fakes.llm import ScriptedLLMClient, SlowLLM
+from tests.fakes.single_flight import FullFlight
 
 
 async def test_generate_regenerates_until_verified(session_provider: SQLModelSessionProvider, tmp_path) -> None:
@@ -64,18 +63,6 @@ async def test_generate_regenerates_until_verified(session_provider: SQLModelSes
     assert files.load() == [sol]
 
 
-class SlowLLM(ScriptedLLMClient):
-    """The scripted model, answering after `delay` seconds."""
-
-    def __init__(self, script: Mapping[Stage, Sequence[JsonObject | Exception]], delay: float) -> None:
-        super().__init__(script)
-        self._delay = delay
-
-    async def structured(self, stage: Stage, request: LLMRequest) -> tuple[JsonObject, CallMeta]:
-        await asyncio.sleep(self._delay)
-        return await super().structured(stage, request)
-
-
 def verified_script() -> dict[Stage, list[JsonObject | Exception]]:
     """One generation that passes validation and verification at the first attempt."""
     return {
@@ -93,14 +80,16 @@ async def test_a_generation_past_its_deadline_fails() -> None:
 
 
 async def test_concurrent_requests_share_one_generation(session_provider: SQLModelSessionProvider) -> None:
-    llm = SlowLLM(verified_script(), delay=0.05)  # scripted for one generation only
+    llm = ScriptedLLMClient(verified_script())  # scripted for one generation only
     repo = SQLModelMistakeExerciseRepository(session_provider)
-    generations: MistakeGenerations = SingleFlight()
+    generations: MistakeGenerations = FullFlight(callers=3)
     providers = [
         MistakeExerciseProvider(repo, exercise_generator(llm), random.Random(i), generations=generations)
         for i in range(3)
     ]
-    provided = await asyncio.gather(*(p.get_or_generate(problem_source(), "facil") for p in providers))
+    provided = await asyncio.wait_for(
+        asyncio.gather(*(p.get_or_generate(problem_source(), "facil") for p in providers)), 30
+    )
     assert len({p.exercise.id for p in provided}) == 1 and all(p.generated_now for p in provided)
     assert llm.calls(Stage.MISTAKES_GENERATION) == 1
     assert len(await repo.of_source("t2-4c", "facil")) == 1

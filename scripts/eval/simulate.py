@@ -54,16 +54,8 @@ from harness import (
 
 from core.course.domain.entities.exercise import Exercise
 from core.shared.domain.ids import SessionId
-from core.shared.llm.client import (
-    CallMeta,
-    JsonObject,
-    LLMClient,
-    LLMError,
-    LLMProviderError,
-    LLMRequest,
-    Stage,
-    StageConfig,
-)
+from core.shared.llm.client import CallMeta, JsonObject, LLMClient, LLMError, LLMProviderError, LLMRequest, Stage
+from core.shared.llm.infra.stage_configs import StageConfig
 from core.tutoring.application.turn_handler import TurnResult
 from core.tutoring.domain.services.policy import STATE_RANK
 from core.tutoring.domain.values.chat_message import ChatMessage

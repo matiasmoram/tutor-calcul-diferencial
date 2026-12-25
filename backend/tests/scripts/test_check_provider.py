@@ -1,10 +1,11 @@
 """scripts/check_provider.py: one real call of each kind per configured model, judged by code."""
 
 import zlib
+from collections.abc import Callable
 
 import pytest
 
-from core.shared.llm.client import LLMUsageLimitError, Stage, StageConfig
+from core.shared.llm.client import LLMUsageLimitError, Stage
 from tests.fakes.llm import ScriptedLLMClient
 from tests.scripts.loader import load_script
 
@@ -13,8 +14,8 @@ check_provider = load_script("check_provider")
 GOOD_JSON = {"veredicte": "no_existeix", "passos": [{"id": "p1", "fet": True}]}
 
 
-def _stages(**models: str) -> dict[Stage, StageConfig]:
-    return {stage: StageConfig(models.get(stage, "main"), "") for stage in Stage}
+def _stages(**models: str) -> Callable[[Stage], str]:
+    return lambda stage: models.get(stage, "main")
 
 
 def test_each_model_is_asked_once_for_each_kind_of_call_its_stages_make() -> None:

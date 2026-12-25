@@ -1,7 +1,18 @@
 from collections.abc import Mapping
+from dataclasses import dataclass
 
-from core.shared.llm.client import Stage, StageConfig
+from core.shared.llm.client import Stage
 from settings import Config
+
+
+@dataclass(frozen=True)
+class StageConfig:
+    """What a client that chooses the model sends with every call of a stage."""
+
+    model: str
+    effort: str
+    max_tokens: int = 16000
+
 
 DEFAULT_MODELS: Mapping[str, str] = {
     "anthropic": "claude-opus-5-5",

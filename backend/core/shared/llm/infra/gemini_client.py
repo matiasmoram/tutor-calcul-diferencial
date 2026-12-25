@@ -13,13 +13,12 @@ from core.shared.llm.client import (
     LLMError,
     LLMRequest,
     Stage,
-    StageConfig,
     TruncatedOutputError,
     billed,
-    parse_json,
-    plain_text,
 )
+from core.shared.llm.infra.model_output import parse_json, plain_text
 from core.shared.llm.infra.provider_errors import provider_failure
+from core.shared.llm.infra.stage_configs import StageConfig
 
 # Anthropic-style effort names mapped onto Gemini thinking levels.
 THINKING: Mapping[str, types.ThinkingLevel] = {

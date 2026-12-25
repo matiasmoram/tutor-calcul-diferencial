@@ -6,9 +6,6 @@ from core.shared.llm.client import (
     LLMRequest,
     MalformedOutputError,
     Stage,
-    parse_json,
-    plain_text,
-    repair_latex,
 )
 from core.shared.llm.infra.logged_client import LoggedLLMClient
 from core.shared.llm.infra.retrying_client import RetryingLLMClient
@@ -18,44 +15,6 @@ from core.shared.llm_calls.domain.repository import LLMCallRepository
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.fakes.llm import ScriptedLLMClient
-
-
-def test_repair_latex_undoes_json_escape_damage() -> None:
-    damaged = {"m": "Fixa't en $\frac{1}{2}$ i $x \neq 0$", "l": ["\theta"], "n": 3}
-    assert repair_latex(damaged) == {"m": "Fixa't en $\\frac{1}{2}$ i $x \\neq 0$", "l": ["\\theta"], "n": 3}
-    assert repair_latex("línia\nnova fora de fórmules") == "línia\nnova fora de fórmules"
-
-
-def test_invalid_json_is_an_llm_error() -> None:
-    with pytest.raises(LLMError):
-        parse_json("diagnosis", "{not json")
-    with pytest.raises(LLMError):
-        parse_json("diagnosis", "[1, 2]")
-
-
-def test_text_no_column_can_store_is_malformed_output() -> None:
-    # A NUL inside a formula: Postgres cannot store it, so the output is malformed.: a NUL inside a formula.
-    with pytest.raises(MalformedOutputError, match=r"U\+0000"):
-        parse_json("quiz_verification", r'{"r": [{"j": "Si $f\\neq$ \u00e9s $\u0000ab$"}]}')
-    with pytest.raises(MalformedOutputError, match=r"U\+D800"):
-        parse_json("quiz_grading", r'{"f": "\ud800"}')
-    with pytest.raises(MalformedOutputError):
-        plain_text("reply", "Fixa't en $\x00ab$")
-    # What repair_latex turns back into LaTeX, and plain newlines, stay valid.
-    assert parse_json("reply", r'{"m": "$\frac{1}{2}$\nl\u00ednia"}') == {"m": "$\\frac{1}{2}$\nlínia"}
-    assert plain_text("reply", "línia\nnova") == {"text": "línia\nnova"}
-
-
-def test_plain_text_keeps_tabs_and_carriage_returns() -> None:
-    # No JSON escaping happened, so a tab or a CRLF is what the model wrote: asking again would only pay twice.
-    assert plain_text("reply", "a\tb\r\nc") == {"text": "a\tb\r\nc"}
-    for bad in ("\x00", "\x07", "\x0b", "\x0c", "\x1b", "\ud800"):
-        with pytest.raises(MalformedOutputError):
-            plain_text("reply", f"x{bad}y")
-    # In JSON a tab is escape damage ("\\theta"), which repair_latex maps back to the LaTeX backslash.
-    assert parse_json("reply", r'{"m": "$\theta$"}') == {"m": "$\\theta$"}
-    with pytest.raises(MalformedOutputError):
-        parse_json("reply", r'{"m": "a\u0007b"}')
 
 
 async def test_a_malformed_answer_is_asked_again_once() -> None:
@@ -93,6 +52,15 @@ async def test_every_call_is_logged_with_its_scope_even_failures(session_provide
     assert [(c.stage, c.ok, c.turn) for c in reversed(logged)] == [("reply", True, 3), ("guard", False, 3)]
     assert logged[1].response == {"text": "hola"} and logged[1].input_tokens == 10
     assert logged[0].error == "RuntimeError: boom" and logged[0].prompt is None  # prompts only with LOG_PROMPTS
+
+
+async def test_a_malformed_answer_is_logged_as_it_was_written(session_provider: SQLModelSessionProvider) -> None:
+    calls = SQLModelLLMCallRepository(session_provider)
+    llm = LoggedLLMClient(ScriptedLLMClient({Stage.GUARD: [MalformedOutputError("bad", "{not json")]}), calls)
+    with call_scope("s9", turn=1), pytest.raises(MalformedOutputError):
+        await llm.structured(Stage.GUARD, LLMRequest("sys", "user", {}))
+    [logged] = await calls.of_session("s9")
+    assert not logged.ok and logged.response == {"text": "{not json"}
 
 
 async def test_a_failing_log_never_breaks_the_call() -> None:

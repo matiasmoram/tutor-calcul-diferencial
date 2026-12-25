@@ -1,15 +1,12 @@
 import base64
-import json
-import re
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import StrEnum
 
 from core.shared.domain.exceptions import DomainException
 from core.shared.domain.model_usage import ModelUsage
-from core.shared.domain.text import UNSTORABLE
 
 type JsonObject = dict[str, object]
 
@@ -32,6 +29,10 @@ class TruncatedOutputError(LLMError):
 class MalformedOutputError(LLMError):
     """The model answered, but the text is unusable: invalid JSON, or characters no text can carry (NUL and other
     control characters, lone surrogates). A sampling glitch, not a provider failure: asking again usually works."""
+
+    def __init__(self, message: str, answer: str | None = None) -> None:
+        super().__init__(message)
+        self.answer = answer  # what the model wrote, for the call log only: it may quote the student
 
 
 class LLMProviderError(LLMError):
@@ -116,13 +117,6 @@ class Image:
         return base64.b64encode(self.data).decode("ascii")
 
 
-@dataclass(frozen=True)
-class StageConfig:
-    model: str
-    effort: str
-    max_tokens: int = 16000
-
-
 @dataclass
 class LLMRequest:
     system: str
@@ -131,7 +125,6 @@ class LLMRequest:
     image: Image | None = None
     # Static per-exercise prefix (sheet, theory). Sent before `user` so providers serve it from their prompt cache.
     context: str | None = None
-    extra: dict[str, str] = field(default_factory=dict)
 
 
 class LLMClient(ABC):
@@ -144,62 +137,3 @@ class LLMClient(ABC):
 
     @abstractmethod
     def model_for(self, stage: Stage) -> str: ...
-
-
-# A model that writes "\\frac" unescaped inside a JSON string gets "\f" (form feed) + "rac" back; the same
-# happens with \b, \t, \r, and \n before a letter ("\\neq" -> newline + "eq"). These characters never appear
-# in legitimate tutor text, so they are mapped back to the LaTeX backslash.
-_JSON_ESCAPES = {"\b": "\\b", "\f": "\\f", "\t": "\\t", "\r": "\\r"}
-
-
-def repair_latex[T](value: T) -> T:
-    """Undo JSON-escape damage to LaTeX in every string of a structured output."""
-    if isinstance(value, str):
-        repaired = value
-        for ch, rep in _JSON_ESCAPES.items():
-            repaired = repaired.replace(ch, rep)
-        # newline directly followed by a LaTeX command name inside $...$, e.g. "\nabla", "\neq", "\nu"
-        parts = repaired.split("$")
-        for i in range(1, len(parts), 2):
-            parts[i] = re.sub(r"\n(?=[a-zA-Z])", r"\\n", parts[i])
-        return "$".join(parts)  # type: ignore[return-value]
-    if isinstance(value, list):
-        return [repair_latex(v) for v in value]  # type: ignore[return-value]
-    if isinstance(value, dict):
-        return {k: repair_latex(v) for k, v in value.items()}  # type: ignore[return-value]
-    return value
-
-
-def _check_text(stage: str, value: object) -> None:
-    """A NUL in model text comes from a corrupted escape: the text around it is already broken. In structured output
-    repair_latex has turned tab, carriage return, backspace and form feed back into LaTeX before this check, so only
-    newlines remain below U+0020 there; in plain text a tab or a carriage return is what the model meant."""
-    if isinstance(value, str):
-        if m := UNSTORABLE.search(value):
-            raise MalformedOutputError(f"{stage}: character U+{ord(m.group()):04X} in the model's output")
-    elif isinstance(value, list):
-        for v in value:
-            _check_text(stage, v)
-    elif isinstance(value, dict):
-        for v in value.values():
-            _check_text(stage, v)
-
-
-def parse_json(stage: str, text: str) -> JsonObject:
-    """Invalid JSON from a provider is an LLMError, so every caller's fail-closed path handles it."""
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as e:
-        raise MalformedOutputError(f"{stage}: invalid JSON from the model ({e})") from e
-    if not isinstance(data, dict):
-        raise MalformedOutputError(f"{stage}: expected a JSON object, got {type(data).__name__}")
-    data = repair_latex(data)
-    _check_text(stage, data)
-    return data
-
-
-def plain_text(stage: str, text: str) -> JsonObject:
-    """A plain-text answer, held to the same rule as structured output; never JSON, so there is no escape damage to
-    repair."""
-    _check_text(stage, text)
-    return {"text": text}

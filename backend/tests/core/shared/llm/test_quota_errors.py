@@ -13,10 +13,10 @@ from core.shared.llm.client import (
     LLMRequest,
     MalformedOutputError,
     Stage,
-    StageConfig,
 )
 from core.shared.llm.infra.openai_client import OpenAILLMClient
 from core.shared.llm.infra.retrying_client import RetryingLLMClient
+from core.shared.llm.infra.stage_configs import StageConfig
 
 QUOTA = "You exceeded your current quota, please check your plan and billing details."
 

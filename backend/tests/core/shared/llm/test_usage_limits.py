@@ -2,14 +2,17 @@
 help, so it is its own error. The bodies are the ones LiteLLM 1.102.1 sends: its own refusal keeps
 `type: budget_exceeded`; one reworded by a callback that answers with an HTTPException arrives as `auth_error`."""
 
+from collections.abc import Callable
+
 import httpx
 import openai
 import pytest
 from loguru import logger
 
-from core.shared.llm.client import LLMProviderError, LLMRequest, LLMUsageLimitError, Stage, StageConfig
+from core.shared.llm.client import LLMProviderError, LLMRequest, LLMUsageLimitError, Stage
 from core.shared.llm.infra.openai_client import LITELLM, OPENAI, Gateway, OpenAILLMClient
 from core.shared.llm.infra.provider_errors import PROVIDER_BUSY, PROVIDER_UNAVAILABLE
+from core.shared.llm.infra.stage_configs import StageConfig
 
 REWORDED = "Token limit for this time slot reached: 3,100 of 3,000 tokens used in the current 10-minute slot."
 
@@ -75,21 +78,40 @@ async def test_a_failure_is_logged_under_the_name_of_the_gateway() -> None:
     assert any("LiteLLM call failed" in line for line in lines)
 
 
-async def test_a_broken_connection_is_retried_and_the_call_goes_on() -> None:
+async def _calls(failure: Callable[[httpx.Request], httpx.Response], gateway: Gateway) -> tuple[int, bool]:
+    """How many times the first answer is asked for when it fails so, and whether the call ends well."""
     attempts: list[httpx.Request] = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         attempts.append(request)
         if len(attempts) == 1:
-            raise httpx.ConnectError("reset", request=request)
+            return failure(request)
         choice = {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "hola"}}
-        return httpx.Response(
-            200, json={"id": "x", "object": "chat.completion", "created": 1, "model": "m", "choices": [choice]}
-        )
+        body = {"id": "x", "object": "chat.completion", "created": 1, "model": "m", "choices": [choice]}
+        return httpx.Response(200, json=body)
 
     sdk = openai.AsyncOpenAI(
-        api_key="k", max_retries=1, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        api_key="k", max_retries=0, http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))
     )
-    client = OpenAILLMClient({Stage.REPLY: StageConfig("m", "")}, sdk, gateway=LITELLM)
-    data, _ = await client.structured(Stage.REPLY, LLMRequest("sys", "user"))
-    assert data == {"text": "hola"} and len(attempts) == 2
+    client = OpenAILLMClient({Stage.REPLY: StageConfig("m", "")}, sdk, gateway=gateway)
+    try:
+        await client.structured(Stage.REPLY, LLMRequest("sys", "user"))
+    except LLMProviderError:
+        return len(attempts), False
+    return len(attempts), True
+
+
+def _broken(request: httpx.Request) -> httpx.Response:
+    raise httpx.RemoteProtocolError("reset", request=request)
+
+
+def _silent(request: httpx.Request) -> httpx.Response:
+    raise httpx.ReadTimeout("nothing", request=request)
+
+
+async def test_only_a_broken_connection_to_a_proxy_is_tried_again() -> None:
+    assert await _calls(_broken, LITELLM) == (2, True)
+    assert await _calls(_broken, OPENAI) == (1, False)  # its SDK does it
+    assert await _calls(_silent, LITELLM) == (1, False)
+    assert await _calls(lambda _: httpx.Response(429, json={}), LITELLM) == (1, False)
+    assert await _calls(lambda _: httpx.Response(500, json={}), LITELLM) == (1, False)

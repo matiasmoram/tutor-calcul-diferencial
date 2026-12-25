@@ -100,6 +100,12 @@ the document.
 | B. Corruption | LLM corrupter, code gates (`check_corruption`) | For each chosen part, one error as small edits of its correct text, applied by code |
 | C. Part check | Blind LLM check, code (`part_verification_problems`) | Checks the corrupted part with the earlier parts as correct context |
 
+The part check also says how the error is seen: `raonant` (ideas have to be combined), `recordant_un_enunciat` (a word
+changed in something known by heart) or `comparant_textos` (it contradicts text already written). The last one is always
+rejected, except in a theory statement. The second one is rejected at `normal` and `dificil`, except on the last attempt.
+What the check finds wrong after the planted error, in text the edits left alone, counts as its consequence. When a part
+gives no verified error and no unused part is left, the document goes out with the errors that were verified, at least one.
+
 Stage A gates, in code:
 
 - the parts follow the sheet's steps in order, at most two per step (theory: 1 to 3 statement fragments, 2 to 5 proof
@@ -308,4 +314,4 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   dependence the verifier misses can survive.
 - The grader judges explanations in free text; only placement and arithmetic are deterministic.
 - A problem with a single-step solution sheet is not available as Pas a pas.
-- Live generation takes minutes and costs money, which is why students are served from the ready pool.
+- Live generation takes about 30 to 100 seconds and costs money, which is why students are served from the ready pool.

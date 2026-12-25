@@ -17,6 +17,9 @@ SEVERITY_ERROR = "error"  # the step is wrong
 SEVERITY_CONSEQUENCE = "consequencia"  # the step is right, but inherits the wrong result of an earlier error
 SEVERITY_IMPRECISION = "imprecisio"  # a minor lack of rigour that leaves the mathematics right
 SEVERITIES: tuple[str, ...] = (SEVERITY_ERROR, SEVERITY_CONSEQUENCE, SEVERITY_IMPRECISION)
+SEEN_BY_COMPARING = "comparant_textos"  # it contradicts something already written: no mathematics needed
+SEEN_BY_RECALL = "recordant_un_enunciat"  # a word missing or changed in something known by heart: no reasoning
+WAYS_TO_SEE: tuple[str, ...] = ("raonant", SEEN_BY_RECALL, SEEN_BY_COMPARING)
 NO_EXPLANATION = "absent"
 EXPLANATION_GRADES: tuple[str, ...] = ("correcta", "parcial", "incorrecta", NO_EXPLANATION)
 NO_MISTAKE = "cap"  # the grader's answer for an annotation on no real error
@@ -59,6 +62,19 @@ class VerifierFinding(BaseModel):
 
     fragment: JsonScalar = Field(default=None, exclude_if=omit_none)
     quote: str = Field(default="", validation_alias=catalan_alias("cita", "quote"), serialization_alias="cita")
+    # Asked only of the check of one part: the best case for the step, and one of WAYS_TO_SEE.
+    defence: str | None = Field(
+        default=None,
+        validation_alias=catalan_alias("defensa", "defence"),
+        serialization_alias="defensa",
+        exclude_if=omit_none,
+    )
+    seen_by: str | None = Field(
+        default=None,
+        validation_alias=catalan_alias("com_es_veu", "seen_by"),
+        serialization_alias="com_es_veu",
+        exclude_if=omit_none,
+    )
     # One of SEVERITIES.
     severity: str = Field(
         default="", validation_alias=catalan_alias("gravetat", "severity"), serialization_alias="gravetat"

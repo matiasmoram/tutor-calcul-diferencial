@@ -91,10 +91,16 @@ class PartView(BaseModel):
     mistakes: list[DeclaredMistake]  # this part's error, if any
     statement_fragments: int
     first_fragment: int  # of this part: the earlier fragments are context, not annotatable
+    altered: list[int]  # the fragments of this part that differ from the correct text
 
     @property
     def annotatable(self) -> range:
         return range(self.first_fragment, len(self.fragments) + 1)
+
+    def mistakes_in(self, fragment: int) -> list[DeclaredMistake]:
+        """The part's error, on its own fragment and on those that carry its consequences (a wrong value written
+        again further on): a student who explains it there has found it."""
+        return self.mistakes if fragment in self.altered else []
 
 
 class PartedMistakeExercise(BaseModel):
@@ -203,12 +209,15 @@ class PartedMistakeExercise(BaseModel):
     def view(self, number: int) -> PartView:
         part = self.part(number)
         earlier = [f for p in self.parts[: number - 1] for f in p.fragments]
+        shown = part.flawed_fragments if part.flawed_fragments is not None else part.fragments
+        first = len(earlier) + 1
         return PartView(
             part=number,
-            fragments=[*earlier, *(part.flawed_fragments if part.flawed_fragments is not None else part.fragments)],
+            fragments=[*earlier, *shown],
             mistakes=[part.mistake] if part.mistake is not None else [],
             statement_fragments=self.statement_fragments,
-            first_fragment=len(earlier) + 1,
+            first_fragment=first,
+            altered=[i for i, (s, c) in enumerate(zip(shown, part.fragments, strict=True), first) if s != c],
         )
 
     def outline(self) -> list[PartOutline]:

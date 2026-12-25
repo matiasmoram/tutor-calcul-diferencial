@@ -7,6 +7,8 @@
                 nothing else is wrong and, with 2 or more errors, that no error inherits the consequence of an
                 earlier one."""
 
+import re
+
 from pydantic import BaseModel
 
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake
@@ -37,6 +39,13 @@ def unknown_message(commands: set[str]) -> str:
     return f"fa servir ordres LaTeX que no existeixen ({listed}); fes servir només ordres estàndard de LaTeX/KaTeX"
 
 
+# "[T6.3]" is how the prompts number the notes; the student knows "Definició 3".
+INTERNAL_CODE = re.compile(r"\bT\d+\.x?\d+\b")
+INTERNAL_CODE_MESSAGE = (
+    "cita els apunts amb un codi intern (T6.3); cal dir-ho com als apunts («la Definició 3 del Tema 6»)"
+)
+
+
 def fragment_problems(fragments: list[str], where: str = "") -> list[str]:
     """Each fragment not empty, with balanced $...$ so KaTeX renders, no $$, and no LaTeX command outside the known
     vocabulary. `where` follows the fragment's number in the messages (" de la part 2")."""
@@ -50,6 +59,8 @@ def fragment_problems(fragments: list[str], where: str = "") -> list[str]:
             problems.append(f"el fragment {i}{where} fa servir $$...$$; cal $...$")
         if unknown := unknown_commands(f):
             problems.append(f"el fragment {i}{where} {unknown_message(unknown)}")
+        if INTERNAL_CODE.search(f):
+            problems.append(f"el fragment {i}{where} {INTERNAL_CODE_MESSAGE}")
     return problems
 
 

@@ -170,6 +170,27 @@ def test_a_part_is_graded_on_its_own_fragments_only() -> None:
     assert hinted.score == 85
 
 
+def test_the_error_counts_on_a_paragraph_that_repeats_it_and_not_on_an_untouched_one() -> None:
+    doc = parted()
+    part = doc.part(2)
+    assert part.flawed_fragments is not None and len(part.fragments) >= 2
+    marks = [Annotation(id="next", fragment=4, start=0, end=5)]
+    assert doc.view(2).altered == [3] and locate_annotations(doc.view(2), marks)[0].candidates == []
+
+    repeated = part.model_copy(update={"flawed_fragments": [part.flawed_fragments[0], "Per tant, el valor erroni."]})
+    view = doc.model_copy(update={"parts": [doc.parts[0], repeated, *doc.parts[2:]]}).view(2)
+    located = locate_annotations(view, marks)
+    assert located[0].candidates == ["e1"] and located[0].overlapping == []
+
+    def graded(claim: str) -> tuple[int, int]:
+        verdict = {"anotacio": "a1", "error": claim, "explicacio": "correcta", "feedback": ""}
+        result = grade(view, located, GraderReport.model_validate({"avaluacions": [verdict]}), None)
+        return result.score, result.false_positives
+
+    assert graded("e1") == (80, 0)  # found, away from the quoted words
+    assert graded("cap") == (0, 1)
+
+
 def test_the_session_score_is_the_mean_of_the_part_scores() -> None:
     doc = parted()
     nothing = grade(doc.view(3), [], None, None)

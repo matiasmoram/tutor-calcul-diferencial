@@ -23,7 +23,7 @@ from core.shared.domain.model_usage import ModelUsage
 # The points of each grade, in the order of EXPLANATION_GRADES. Finding the error is worth something on its own; a
 # wrong reason must never score below no reason at all.
 EXPLANATION_POINTS: Mapping[str, float] = dict(zip(EXPLANATION_GRADES, (1.0, 0.6, 0.35, 0.3), strict=True))
-APPROXIMATE_FACTOR = 0.8  # annotation in the right fragment but not on the quoted words
+APPROXIMATE_FACTOR = 0.8  # annotation in the right fragment (or one that repeats the error), not on the quoted words
 FALSE_POSITIVE_PENALTY = 0.1
 HINT_FACTOR = 0.85  # a per-parts part whose hint the student asked for
 
@@ -54,7 +54,8 @@ def locate_annotations(text: GradableText, annotations: list[Annotation]) -> lis
         i0, i1 = max(0, a.start), min(len(fragment), a.end)
         if i1 <= i0:
             continue
-        candidates = [e for e in text.mistakes if e.fragment == a.fragment]
+        candidates = text.mistakes_in(a.fragment)
+        on_quote = [e for e in candidates if e.fragment == a.fragment and overlap(i0, i1, e.start, e.end)]
         located.append(
             LocatedAnnotation(
                 id=a.id,
@@ -65,8 +66,8 @@ def locate_annotations(text: GradableText, annotations: list[Annotation]) -> lis
                 text=fragment[i0:i1],
                 comment=a.comment.strip(),
                 candidates=[e.id for e in candidates],
-                overlapping=[e.id for e in candidates if overlap(i0, i1, e.start, e.end)],
-                precise=[e.id for e in candidates if overlap(i0, i1, e.start, e.end) and _tight(fragment, i0, i1, e)],
+                overlapping=[e.id for e in on_quote],
+                precise=[e.id for e in on_quote if _tight(fragment, i0, i1, e)],
             )
         )
     return located

@@ -9,10 +9,11 @@ from collections.abc import Callable, Sequence
 
 from core.course.domain.entities.exercise import CommonMistake, Exercise, Slip
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, Verification
-from core.mistakes.domain.entities.parted_mistake_exercise import MistakePart, PartedMistakeExercise
+from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import AuthoredDocumentException
 from core.mistakes.domain.services.locate import occurrences, selectable_span
 from core.mistakes.domain.services.part_checks import MAX_FRAGMENTS_PER_PART, check_corruption, check_resolution
+from core.mistakes.domain.services.parted_document import FlawedPart, parts_with
 from core.mistakes.domain.values.difficulty import MISTAKES_PER_DIFFICULTY, Difficulty
 from core.mistakes.domain.values.llm_outputs import (
     SEVERITY_ERROR,
@@ -73,30 +74,22 @@ def authored_document(
             origin=ORIGIN, assessment="Error declarat a la fitxa.", findings=findings, reference_hash=reference_hash
         )
 
-    parts: list[MistakePart] = []
-    for p in check.resolution.parts:
-        if p.step not in flawed:
-            parts.append(MistakePart(title=p.title, step=p.step, fragments=p.fragments))
-            continue
-        fragments, mistake = flawed[p.step]
-        mistake = mistake.model_copy(update={"id": f"e{sum(q.mistake is not None for q in parts) + 1}"})
-        first = check.resolution.first_fragment(len(parts) + 1)
-        finding = VerifierFinding(
-            fragment=mistake.fragment - first + 1,
+    def found(number: int, mistake: DeclaredMistake) -> VerifierFinding:
+        return VerifierFinding(
+            fragment=mistake.fragment - check.resolution.first_fragment(number) + 1,
             quote=mistake.quote,
             severity=SEVERITY_ERROR,
             explanation=mistake.explanation,
         )
-        parts.append(
-            MistakePart(
-                title=p.title,
-                step=p.step,
-                fragments=p.fragments,
-                flawed_fragments=fragments,
-                mistake=mistake,
-                verification=verification([finding]),
-            )
-        )
+
+    parts = parts_with(
+        check.resolution,
+        {
+            number: FlawedPart(*flawed[p.step], verification([found(number, flawed[p.step][1])]))
+            for number, p in enumerate(check.resolution.parts, 1)
+            if p.step in flawed
+        },
+    )
     return PartedMistakeExercise(
         id=MistakeExerciseId.new([f for p in parts for f in (p.flawed_fragments or p.fragments)], now),
         source_id=ex.id,

@@ -130,4 +130,5 @@ def _jumps(f: Callable[..., object], a: tuple[float, float], b: tuple[float, flo
             a, at_a = middle, value
         else:
             b, at_b = middle, value
-    return max(abs(at_a), abs(at_b)) > 0.01 * min(abs(start_a), abs(start_b))
+    # Against the larger start: a starting point on the curve itself has only rounding noise for a value.
+    return max(abs(at_a), abs(at_b)) > 0.01 * max(abs(start_a), abs(start_b))

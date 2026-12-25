@@ -454,7 +454,7 @@ function resetDoc() {
 
 function generaNou() {
   // The new document takes the place of the one on screen: whoever is halfway through it is asked first.
-  const aMitges = E.anotacions.length ? !E.resultat : E.pp?.actual && E.pp.fets.size;
+  const aMitges = E.resultat ? E.resultat.seguent : E.anotacions.length || (E.pp?.actual && E.pp.fets.size);
   if (E.busy || (aMitges && !confirm("Vols deixar aquest document sense acabar?"))) return;
   carregar(true);
 }

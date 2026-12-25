@@ -1,6 +1,6 @@
 import pytest
 
-from core.shared.math.sympy_checks import MathCheck, evaluate_one
+from core.shared.math.sympy_checks import MathCheck, Side, evaluate_one
 from tests.core.shared.math.builders import ITERATED, check
 
 
@@ -36,11 +36,22 @@ def test_checks_never_eval_untrusted_python(expr: str) -> None:
         (check("limit", "1/x**2", "0"), "falla"),
         (check("no_limit", "1/x**2"), "ok"),  # infinite: no limit in the reals
         (check("limit", "Abs(x)/x", "1"), "falla"),  # each side has its own
-        (check("limit", "x*z", "0", variable="t0"), "indeterminat"),
     ],
 )
 def test_infinite_and_missing_limits(c: MathCheck, status: str) -> None:
     assert evaluate_one(c).status == status
+
+
+@pytest.mark.parametrize(("side", "limit"), [("dreta", "1"), ("esquerra", "-1")])
+def test_a_limit_from_one_side(side: Side, limit: str) -> None:
+    one_sided = check("limit", "Abs(x)/x", limit).model_copy(update={"side": side})
+    assert evaluate_one(one_sided).status == "ok"
+    assert evaluate_one(one_sided.model_copy(update={"value": "0"})).status == "falla"
+
+
+def test_a_variable_outside_the_course_is_named() -> None:
+    result = evaluate_one(check("limit", "x*z", "0", variable="t0"))
+    assert result.status == "indeterminat" and "variable no vàlida «t0»" in result.detail
 
 
 def test_unknown_kind_is_undecided_not_an_error() -> None:

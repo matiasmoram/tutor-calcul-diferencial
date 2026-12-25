@@ -32,6 +32,14 @@ def test_a_missing_item_fails_the_check() -> None:
         broken.check_theory(authored_course().theory)
 
 
+def test_a_missing_item_of_a_challenge_fails_the_check() -> None:
+    catalog = authored_challenges()
+    spec = next(iter(catalog.specs.values())).model_copy(update={"theory": ["T9.99"]})
+    broken = SpecCatalog(specs={**catalog.specs, spec.id: spec}, property_theory=catalog.property_theory)
+    with pytest.raises(InvalidSpecContentException, match=r"T9.99"):
+        broken.check_theory(authored_course().theory)
+
+
 def test_a_property_without_its_definition_in_the_notes_fails_the_check() -> None:
     catalog = authored_challenges()
     used = next(iter(catalog.specs.values())).properties[0]
@@ -49,4 +57,7 @@ def test_a_repeated_or_incomplete_challenge_does_not_load(tmp_path: Path) -> Non
         YamlSpecSource(path).load()
     path.write_text(yaml.safe_dump(raw | {"reptes": [{"id": first["id"]}]}), encoding="utf-8")
     with pytest.raises(InvalidSpecContentException, match=f"«{first['id']}» invàlid"):
+        YamlSpecSource(path).load()
+    path.write_text(yaml.safe_dump(raw | {"teoria_propietats": {"cap": ["T1.1"]}}), encoding="utf-8")
+    with pytest.raises(InvalidSpecContentException, match="teoria_propietats invàlid"):
         YamlSpecSource(path).load()

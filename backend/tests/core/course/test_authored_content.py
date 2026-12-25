@@ -86,6 +86,16 @@ def test_a_slip_that_is_not_in_its_step_does_not_load(change: dict[str, str], re
         Exercise.model_validate(raw)
 
 
+def test_a_slip_whose_text_is_twice_in_its_step_does_not_load() -> None:
+    raw = COURSE.exercise("t2-4c").model_dump()
+    step = raw["steps"][0]
+    slip = {"step_id": step["id"], "original": step["detail"], "new": "x", "kind": "calcul"}
+    raw["common_mistakes"][0]["slip"] = slip
+    step["detail"] *= 2
+    with pytest.raises(ValidationError, match="must appear exactly once"):
+        Exercise.model_validate(raw)
+
+
 def test_unknown_ids_raise_not_found() -> None:
     with pytest.raises(ExerciseNotFoundException) as e:
         COURSE.exercise("t9-99")

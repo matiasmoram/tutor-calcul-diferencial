@@ -45,7 +45,7 @@ async function viewContraexemplesInici() {
   const temes = [...new Set(reptes.map((r) => r.tema))].sort();
   $("#view-contraexemples").replaceChildren(
     el("h1", { class: "title", text: "Contraexemples" }),
-    el("p", { class: "lead", text: "Escriu una funció que compleixi les propietats de cada repte." }),
+    el("p", { class: "lede", text: "Escriu una funció que compleixi les propietats de cada repte." }),
     ...temes.map((t) => el("section", { class: "ce-tema" },
       el("h2", { text: `Tema ${t}` }),
       el("ul", { class: "ce-items" }, ...reptes.filter((r) => r.tema === t).map((r) => el("li", {},
@@ -134,8 +134,9 @@ function ceTheoryChips(items, prefix = "") {
 function ceVerdict(v, prop) {
   if (!v) return null;
   const [cls, label, title] = CE_ESTATS[v.estat] || CE_ESTATS.indeterminat;
-  return el("div", { class: `ce-verdict ${cls}` },
-    el("span", { class: `ce-word ${cls}`, text: label, ...(title ? { title } : {}) }),
+  const word = verdicte(cls, label);
+  if (title) word.title = title;
+  return el("div", { class: `ce-verdict ${cls}` }, word,
     ceNotes(CE.repte, math(el("span", { class: "ce-detail", text: v.detall }))),
     ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(prop.teoria, "Repassa:"),
     v.calculs.length ? el("details", { class: "ce-calculs" },
@@ -333,7 +334,13 @@ async function ceComprova() {
     CE.plot = null;
     CE.dock?.destroy();
     CE.dock = null;
+    const { scrollTop } = $(".ce-scroll");
     ceRender();
+    // The sheet is a new one: the student goes on where they were, and the bar says how it went.
+    $(".ce-scroll").scrollTop = scrollTop;
+    $("#ce-comprova").focus({ preventScroll: true });
+    const be = resultat.veredictes.filter((v) => ["ok", "plausible"].includes(v.estat)).length;
+    $("#ce-status").textContent = resultat.superat ? "Repte superat" : `Encara no: ${be} de ${resultat.veredictes.length}`;
   } catch (err) {
     if (CE.repte !== r) return;
     $("#ce-status").textContent = err.message;

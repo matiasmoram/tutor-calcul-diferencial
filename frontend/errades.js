@@ -884,7 +884,7 @@ function renderPartsNav() {
     if (!p.revisar) b.classList.add("clean");
     if (estat) b.append(icona(estat[0]));
   });
-  box.replaceChildren(nav);
+  box.replaceChildren(el("span", { class: "parts-nav-label", "aria-hidden": "true", text: "Parts" }), nav);
 }
 
 async function demanaPista() {

@@ -1,5 +1,6 @@
+from core.tutoring.domain.services.content_gate import allowed_content
 from core.tutoring.domain.services.guard import deterministic_check
-from core.tutoring.domain.services.policy import allowed_content, decide
+from core.tutoring.domain.services.policy import decide
 from core.tutoring.domain.values.session_state import SessionState
 from tests.core.tutoring.builders import EX4C, diagnosis
 

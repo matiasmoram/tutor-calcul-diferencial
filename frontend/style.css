@@ -293,6 +293,7 @@ img { max-width: 100%; }
 .part-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .measuring .part-body { width: max-content; overflow: visible; }
 .part-ready { margin-left: var(--s3); color: var(--ink-2); font: 400 var(--fs-14)/1 var(--font-ui); white-space: nowrap; }
+.part-ready.done { color: var(--green); }
 a.part:hover { background: var(--tint); text-decoration: none; }
 a.part:visited .part-label { color: var(--ink-2); }
 div.part { color: var(--ink-2); }
@@ -370,12 +371,13 @@ body.workspace { height: 100dvh; overflow: hidden; }
    with the plot open it stays from 1400 px up. */
 .rail { display: none; }
 @media (min-width: 1100px) {
-  .work { --rail-w: 264px; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
-  .work.dock-open { grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--dock-w, 46%); }
+  /* Only the workspace that has the list: the other activities share .work and would lose a column. */
+  .work:has(> .rail) { --rail-w: 264px; grid-template-columns: var(--rail-w) minmax(0, 1fr); }
+  .work.dock-open:has(> .rail) { grid-template-columns: var(--rail-w) minmax(0, 1fr) var(--dock-w, 46%); }
   .rail { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; border-right: var(--bw) solid var(--rule); background: var(--ground); }
 }
 @media (min-width: 1100px) and (max-width: 1399px) {
-  .work.dock-open { grid-template-columns: minmax(0, 1fr) var(--dock-w, 46%); }
+  .work.dock-open:has(> .rail) { grid-template-columns: minmax(0, 1fr) var(--dock-w, 46%); }
   .work.dock-open .rail { display: none; }
 }
 .rail-head { padding: var(--s4) var(--s4) var(--s2); font: 600 var(--fs-14)/1.3 var(--font-ui); color: var(--blue); text-decoration: none; }
@@ -463,6 +465,17 @@ body.workspace { height: 100dvh; overflow: hidden; }
 .prof-export { margin-top: var(--s7); }
 .prof-export > * + * { margin-top: var(--s3); }
 .prof-export code { overflow-wrap: anywhere; user-select: all; }
+/* How far the student is in an exercise, over the conversation. */
+.progress { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); font-size: var(--fs-14); color: var(--ink-2); }
+.progress-steps { min-width: 0; }
+.progress-steps > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--hit); cursor: pointer; }
+.progress-steps > ul { display: grid; gap: var(--s1); padding: 0 0 var(--s2) var(--s4); list-style: disc; color: var(--ink); }
+.progress-steps > p { padding-bottom: var(--s2); }
+.progress-marks { display: inline-flex; gap: 3px; }
+.progress-marks span { width: 18px; height: 6px; border: 1px solid var(--rule-strong); }
+.progress-marks span.on { border-color: var(--green); background: var(--green); }
+.progress > .link-btn { flex: none; min-height: var(--hit); }
+
 .transcript > li { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--s5); padding: var(--s5) 0; border-top: var(--bw) solid var(--rule); }
 .transcript > li:first-child { border-top: 0; }
 .transcript-turn { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }

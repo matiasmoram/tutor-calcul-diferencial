@@ -20,6 +20,7 @@ def api(tmp_path, monkeypatch: pytest.MonkeyPatch, scripted_llm: ScriptedLLMClie
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.delenv("TUTOR_CLAU_PROFESSOR", raising=False)
     monkeypatch.delenv("RENDER", raising=False)
+    monkeypatch.delenv("TUTOR_GENERACIO", raising=False)  # a developer's .env may open it to everyone
     monkeypatch.setenv("TUTOR_DEMO", "1")  # tests see solutions unless they set a professor key
     with TestClient(create_app(llm=scripted_llm)) as client:
         yield client

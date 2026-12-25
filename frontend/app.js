@@ -181,21 +181,43 @@ async function surtActivitat() {
   location.reload();
 }
 
-/* What this tab remembers of the student's work: the last exercise opened (home's «Continua») and the message not sent
-   yet in each exercise. sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
+/* What this tab remembers of the student's work: the last exercise opened (home's «Continua»), the message not sent yet
+   in each exercise, the one sent that the server has not answered, its conversation (the server keeps it; here only which one it is) and whether it is finished.
+   sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
 function oblidaFeina() {
   try {
-    for (const k of Object.keys(sessionStorage)) if (k.startsWith("esborrany:") || k === "ultimExercici") sessionStorage.removeItem(k);
+    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|enviant|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
   } catch { /* storage unavailable: nothing was kept */ }
 }
-function desaEsborrany(exId, text) {
+function desaText(clau, text) {
   try {
-    if (text.trim()) sessionStorage.setItem(`esborrany:${exId}`, text);
-    else sessionStorage.removeItem(`esborrany:${exId}`);
+    if (text.trim()) sessionStorage.setItem(clau, text);
+    else sessionStorage.removeItem(clau);
   } catch { /* storage unavailable: the text stays in the box */ }
 }
-function llegeixEsborrany(exId) {
-  try { return sessionStorage.getItem(`esborrany:${exId}`) || ""; } catch { return ""; }
+function llegeixText(clau) {
+  try { return sessionStorage.getItem(clau) || ""; } catch { return ""; }
+}
+const desaEsborrany = (exId, text) => desaText(`esborrany:${exId}`, text);
+const llegeixEsborrany = (exId) => llegeixText(`esborrany:${exId}`);
+const desaEnviant = (exId, text) => desaText(`enviant:${exId}`, text);
+const llegeixEnviant = (exId) => llegeixText(`enviant:${exId}`);
+// A message that was not sent goes back to the box, before whatever the student has written since.
+const abansDe = (text, escrit) => [text, escrit].filter((t) => t.trim()).join("\n\n");
+function desaSessio(exId, id) {
+  try {
+    if (id) sessionStorage.setItem(`sessio:${exId}`, id);
+    else sessionStorage.removeItem(`sessio:${exId}`);
+  } catch { /* storage unavailable: a reload starts a new conversation */ }
+}
+function llegeixSessio(exId) {
+  try { return sessionStorage.getItem(`sessio:${exId}`) || ""; } catch { return ""; }
+}
+function desaAcabat(exId) {
+  try { sessionStorage.setItem(`acabat:${exId}`, "1"); } catch { /* storage unavailable: the sheet shows no mark */ }
+}
+function acabat(exId) {
+  try { return sessionStorage.getItem(`acabat:${exId}`) === "1"; } catch { return false; }
 }
 function desaUltimExercici(ex) {
   // Only where it is: the statement is read again from the list.
@@ -721,7 +743,8 @@ async function viewLlista(mode, id, problema = null) {
     const body = [
       ex.apartat ? el("span", { class: "part-label", text: `(${ex.apartat})` }) : null,
       el("span", { class: "part-body" }, enunciat(ex)),
-      llest ? el("span", { class: "part-ready", text: llest }) : null];
+      llest ? el("span", { class: "part-ready", text: llest }) : null,
+      mode === "exercicis" && acabat(ex.id) ? el("span", { class: "part-ready done", text: "Acabat" }) : null];
     // Nothing to open: text, not a link.
     if (preparats && !llest && !POT_GENERAR) return el("div", { ...attrs, title: "Encara no hi ha cap document" }, ...body);
     return el("a", { ...attrs, href: `#/${mode}/${id}/${ex.id}`, ...(actual && ex.id === ultim.id ? { "aria-current": "true" } : {}) }, ...body);
@@ -799,6 +822,7 @@ async function viewExercici(llistaId, exId) {
   $("#dock-tools").replaceChildren();
   $("#statement").replaceChildren(carregant());
   $("#messages").replaceChildren();
+  $("#progres").classList.add("hidden");
   ompleCompositor("");
   clearPhoto();
   const l = await getLlista(llistaId);
@@ -849,18 +873,16 @@ function pintaLlistaLateral(l, llistaId, exId) {
 async function startSession(id, req) {
   $("#send").disabled = true;
   $("#attach").disabled = true;
-  let data;
+  let data, torns, enCurs;
   try {
-    [data] = await Promise.all([
-      api("/api/sessions", { method: "POST", body: JSON.stringify({ exercici_id: id }) }),
-      ensureTeoriaIndex(),
-    ]);
+    [{ sessio: data, torns, en_curs: enCurs }] = await Promise.all([obreSessio(id), ensureTeoriaIndex()]);
   } catch (err) {
     if (req !== sessionReq) return;  // the student already left: don't throw them back to the error page
     throw err;
   }
   if (req !== sessionReq) return;
-  state.session = { ...data, traces: [] };
+  state.session = { ...data, traces: torns.map((t) => t.trace) };
+  desaSessio(id, data.session_id);
   const ex = data.exercici;
   $("#send").disabled = false;
   $("#attach").disabled = false;  // a transcription of the previous exercise may have left it disabled
@@ -868,10 +890,87 @@ async function startSession(id, req) {
   renderEnunciat(ex);
   muntaDock(ex, data);
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
+  for (const t of torns) {
+    addMessage("alumne", t.alumne);
+    addResposta(t, ex.tema);
+  }
+  pintaProgres();
   renderProf();
   ompleCompositor(llegeixEsborrany(ex.id));
+  if (enCurs) {
+    esperaTorn(id, req);
+    return;
+  }
+  const enviat = llegeixEnviant(ex.id);
+  if (enviat && torns[torns.length - 1]?.alumne !== enviat.trim()) {
+    ompleCompositor(abansDe(enviat, $("#input").value));
+    desaEsborrany(ex.id, $("#input").value);
+  }
+  desaEnviant(ex.id, "");
   // On a touch screen the focus would bring the keyboard up over the statement.
   if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
+}
+
+function esperaTorn(exId, req) {
+  // The student left (or reloaded) while the tutor was answering: the conversation is painted again when it has.
+  const text = llegeixEnviant(exId);
+  if (text) addMessage("alumne", text);
+  addMessage("thinking", "El tutor està escrivint…");
+  $("#send").disabled = true;
+  $("#attach").disabled = true;
+  const sess = state.session;
+  sess.sending = true;
+  const mira = async () => {
+    if (req !== sessionReq) return;
+    try {
+      if ((await api(`/api/sessions/${sess.session_id}`)).en_curs) { setTimeout(mira, 3000); return; }
+    } catch (err) {
+      if (!err.status || err.status === 429) { setTimeout(mira, 3000); return; }  // the connection may come back
+    }
+    if (req === sessionReq) route();
+  };
+  setTimeout(mira, 3000);
+}
+
+async function obreSessio(exId) {
+  // The conversation this tab had on the exercise, if the server still has it; otherwise a new one.
+  const id = llegeixSessio(exId);
+  if (id) {
+    try { return await api(`/api/sessions/${id}`); }
+    catch (err) {
+      if (err.status !== 404) {
+        err.sessio = exId;  // the error page offers to leave it: otherwise the exercise could stay closed in this tab
+        throw err;
+      }
+      desaSessio(exId, "");
+    }
+  }
+  return { sessio: await api("/api/sessions", { method: "POST", body: JSON.stringify({ exercici_id: exId }) }), torns: [], en_curs: false };
+}
+
+function pintaProgres() {
+  // How far the student is: one mark per step, and by name only those already done (a pending one could give the way away).
+  const s = state.session;
+  const { fets, total, tancat } = s.progres;
+  const root = $("#progres");
+  root.classList.toggle("hidden", !s.traces.length);
+  if (!s.traces.length) return;
+  if (tancat) desaAcabat(s.exercici.id);
+  const nou = el("button", { type: "button", class: "link-btn", text: "Comença de nou" });
+  nou.addEventListener("click", () => {
+    if (!confirm("Vols deixar aquesta conversa i començar l'exercici de nou?")) return;
+    desaSessio(s.exercici.id, "");
+    route();
+  });
+  const text = tancat ? "Exercici acabat" : `${fets.length} de ${total} passos`;
+  root.replaceChildren(
+    el("details", { class: "progress-steps" },
+      el("summary", {}, el("span", { class: "progress-marks", "aria-hidden": "true" },
+        ...rang(total).map((n) => el("span", { class: n <= fets.length ? "on" : "" }))), el("span", { text })),
+      fets.length
+        ? el("ul", {}, ...fets.map((t) => math(el("li", { text: t }))))
+        : el("p", { text: "Aquí sortiran els passos que vagis resolent." })),
+    nou);
 }
 
 function renderEnunciat(ex) {
@@ -1063,11 +1162,13 @@ function viewError(err) {
   crumbs([["Inici", "#/"], ["Error", null]]);
   const retry = el("button", { type: "button", class: "btn primary", text: "Torna-ho a provar" });
   retry.addEventListener("click", route);
+  const nova = err?.sessio ? el("button", { type: "button", class: "btn", text: "Comença l'exercici de nou" }) : null;
+  nova?.addEventListener("click", () => { desaSessio(err.sessio, ""); route(); });
   const atHome = !location.hash.replace(/^#\/?/, "");
   $("#view-error").replaceChildren(
     el("h1", { class: "title", text: "No s'ha pogut carregar la pàgina" }),
     el("p", { role: "alert", text: err?.message || String(err) }),
-    el("div", { class: "tools" }, retry, atHome ? null : el("a", { class: "btn", href: "#/", text: "Torna a l'inici" })));
+    el("div", { class: "tools" }, retry, nova, atHome ? null : el("a", { class: "btn", href: "#/", text: "Torna a l'inici" })));
 }
 
 // Each navigation gets a number: an error from a page the student already left is not shown.
@@ -1139,6 +1240,13 @@ function addMessage(rol, text, ...extra) {
   return node;
 }
 
+function addResposta({ missatge: text, referencies }, tema) {
+  const refs = referencies.length
+    ? el("div", { class: "msg-refs" }, ...referencies.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it])))
+    : null;
+  linkCitations(addMessage("tutor", text, refs).querySelector(".msg-text"), tema);
+}
+
 function baixaConversa(node) {
   // A reply taller than the window shows from its beginning; the rest, up to the last line.
   const log = $("#log");
@@ -1162,31 +1270,29 @@ async function send(text) {
   if (photo) bubble.prepend(el("img", { class: "msg-photo", src: photo.dataUrl, alt: "Foto de la llibreta" }));
   ompleCompositor("");
   clearPhoto();
-  desaEsborrany(sess.exercici.id, text);  // until the server has it: a reload meanwhile must not lose it
+  desaEsborrany(sess.exercici.id, "");
+  desaEnviant(sess.exercici.id, text);  // until the server has it: a reload meanwhile must not lose it
   const pending = addMessage("thinking", "El tutor està escrivint…");
   try {
     const data = await api(`/api/sessions/${sess.session_id}/missatges`, {
       method: "POST",
       body: JSON.stringify({ text, origen: photo ? "foto" : "text" }),
     });
-    desaEsborrany(sess.exercici.id, state.session === sess ? $("#input").value : "");
-    if (state.session !== sess) return;
+    if (state.session !== sess) return;  // the page that is waiting for this reply finds it on the server
+    desaEnviant(sess.exercici.id, "");
     pending.remove();
-    const refs = data.referencies.length
-      ? el("div", { class: "msg-refs" }, ...data.referencies.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it])))
-      : null;
-    const node = addMessage("tutor", data.missatge, refs);
-    linkCitations(node.querySelector(".msg-text"), sess.exercici.tema);
+    addResposta(data, sess.exercici.tema);
     sess.traces.push(data.trace);
+    sess.progres = data.progres;
+    pintaProgres();
     renderProf();
   } catch (err) {
     if (state.session !== sess) return;
     pending.remove();
     bubble.remove();
-    // What was not sent goes back to the box, before whatever the student has written since.
-    const escrit = $("#input").value.trim();
-    ompleCompositor(escrit ? `${text}\n\n${escrit}` : text);
+    ompleCompositor(abansDe(text, $("#input").value));
     desaEsborrany(sess.exercici.id, $("#input").value);
+    desaEnviant(sess.exercici.id, "");
     if (photo && !state.photo) {
       state.photo = photo;
       renderAttachment(photo.dataUrl, [el("strong", { text: "Revisa la transcripció abans d'enviar-la." })], "ok");

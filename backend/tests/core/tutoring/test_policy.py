@@ -3,7 +3,8 @@
 import re
 from itertools import pairwise
 
-from core.tutoring.domain.services.policy import allowed_content, allowed_theory, decide
+from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
+from core.tutoring.domain.services.policy import decide
 from core.tutoring.domain.values.session_state import SessionState
 from tests.core.tutoring.builders import COURSE, EX4C, diagnosis, run_policy
 

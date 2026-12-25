@@ -22,9 +22,10 @@ from core.tutoring.domain.exceptions import (
 )
 from core.tutoring.domain.ports import Diagnoser, ReplyJudge, ReplyWriter
 from core.tutoring.domain.repository import TutorSessionRepository
+from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
 from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.guard import citation_problems, deterministic_check
-from core.tutoring.domain.services.policy import allowed_content, allowed_theory, decide, misconceptions_of
+from core.tutoring.domain.services.policy import decide
 from core.tutoring.domain.services.theory_access import concept_question_ids
 from core.tutoring.domain.values.chat_message import ChatMessage, TurnOrigin
 from core.tutoring.domain.values.guard_verdict import GuardVerdict
@@ -48,6 +49,7 @@ class TurnHandlerInput(BaseModel):
 
 
 class TurnResult(BaseModel):
+    exercise: Exercise
     message: str
     references: list[TheoryItem]  # the allowed items the message cites, for the web to link
     trace: TurnTrace
@@ -118,7 +120,10 @@ class TurnHandler:
         session.record_turn(text, reply.message, trace.state, turn.created_at)
         await self._sessions.save_turn(session, turn, claimed_at)
         return TurnResult(
-            message=reply.message, references=[self._course.theory[i] for i in reply.references], trace=trace
+            exercise=ex,
+            message=reply.message,
+            references=[self._course.theory[i] for i in reply.references],
+            trace=trace,
         )
 
     async def _run(
@@ -158,7 +163,10 @@ class TurnHandler:
             if attempt.approved:
                 final = _Reply(message=attempt.message, references=attempt.references)
                 break
-            feedback = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
+            reasons = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
+            # Every rejected draft, not only the last: the writer keeps nothing between calls, and a rewrite that
+            # only knows the last reasons falls back into the first ones.
+            feedback = "\n\n".join(filter(None, [feedback, f"«{attempt.message}»\nMotius:\n{reasons}"]))
 
         used_fallback = final is None
         if final is None:
@@ -178,7 +186,7 @@ class TurnHandler:
             state=state,
             calls=calls,
             latency_ms=int((self._clock.monotonic() - t0) * 1000),
-            misconceptions=misconceptions_of(ex, diagnosis.detected_mistakes),
+            misconceptions=ex.misconceptions_of(diagnosis.detected_mistakes),
         )
         return final, trace
 

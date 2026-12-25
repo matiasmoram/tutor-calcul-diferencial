@@ -14,12 +14,12 @@ from apps.tutor_api.dependencies import (
     review_scope,
     session_owner,
 )
-from apps.tutor_api.schemas.course import TheoryItemResponse
 from apps.tutor_api.schemas.tutoring import (
     MessageRequest,
     NewSessionRequest,
     PhotoRequest,
     ProfessorTurnResponse,
+    ResumedSessionResponse,
     SessionResponse,
     TranscriptionResponse,
     TurnResponse,
@@ -33,6 +33,7 @@ from core.shared.llm.client import LLMClient
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application.photo_transcriber import PhotoTranscriber, PhotoTranscriberInput
 from core.tutoring.application.session_browser import SessionBrowser
+from core.tutoring.application.session_resumer import SessionResumer
 from core.tutoring.application.session_starter import SessionStarter
 from core.tutoring.application.turn_handler import TurnHandler, TurnHandlerInput
 from core.tutoring.domain.exceptions import TutorSessionNotFoundException
@@ -77,6 +78,12 @@ def _get_transcriber(
     return PhotoTranscriber(course, SQLModelTutorSessionRepository(sessions), LLMTranscriber(llm), SystemClock())
 
 
+def _get_resumer(
+    course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
+) -> SessionResumer:
+    return SessionResumer(course, SQLModelTutorSessionRepository(sessions), SystemClock())
+
+
 def _get_browser(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> SessionBrowser:
     return SessionBrowser(SQLModelTutorSessionRepository(sessions))
 
@@ -90,6 +97,17 @@ async def start_session(
 ) -> SessionResponse:
     started = await starter.start(_exercise_id(body.exercici_id), owner)
     return SessionResponse.from_entity(started, professor)
+
+
+@router.get("/api/sessions/{session_id}", response_model_exclude_unset=True)
+async def resume_session(
+    session_id: str,
+    resumer: SessionResumer = Depends(_get_resumer),
+    professor: bool = Depends(is_professor),
+    requester: SessionOwner | None = Depends(session_owner),
+) -> ResumedSessionResponse:
+    resumed = await resumer.resume(_session_id(session_id), requester)
+    return ResumedSessionResponse.from_entity(resumed, professor)
 
 
 @router.post("/api/sessions/{session_id}/missatges", dependencies=[Depends(model_rate_limited)])
@@ -106,11 +124,7 @@ async def send_message(
     result = await handler.handle(
         TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen, requester=requester)
     )
-    trace: dict[str, object] = (
-        result.trace.model_dump(mode="json") if professor else {"fallback": result.trace.fallback}
-    )
-    references = [TheoryItemResponse.from_entity(it) for it in result.references]
-    return TurnResponse(missatge=result.message, referencies=references, trace=trace)
+    return TurnResponse.from_entity(result, professor)
 
 
 @router.post("/api/sessions/{session_id}/transcripcio", dependencies=[Depends(model_rate_limited)])

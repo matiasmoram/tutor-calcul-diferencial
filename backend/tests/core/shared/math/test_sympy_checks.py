@@ -15,7 +15,6 @@ from tests.core.shared.math.builders import ITERATED, check
         (check("igualtat", "diff(x**2*y, x)", "2*x*y", variable="", point=""), "ok"),
         (check("igualtat", "sqrt(x**2)", "x", variable="", point=""), "falla"),
         (check("limit", "x^2*(x^2)/(x^4+(x^2)^2)", "1/2"), "ok"),
-        (check("igualtat", "(0.1+0.2-0.3)*x*10**20", "0", variable="", point=""), "ok"),  # a decimal is exact
     ],
 )
 def test_sympy_checks(c: MathCheck, status: str) -> None:

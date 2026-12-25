@@ -28,6 +28,7 @@ class LLMAnswerGrader(AnswerGrader):
                 ideas=parse_all(
                     IdeaCitation, [i for i in objects(data, "idees") if _integer(i.get("num"))], Stage.QUIZ_GRADING
                 ),
+                counterexample=_text(data.get("contraexemple")) or "",
                 addresses_statement=data.get("tracta_l_afirmacio") is True,
                 justification=_text(data.get("justificacio")),
                 feedback=str(data.get("feedback", "")),

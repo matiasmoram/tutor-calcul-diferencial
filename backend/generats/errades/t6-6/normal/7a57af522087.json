@@ -1,0 +1,200 @@
+{
+  "id": "7a57af522087",
+  "exercici": "t6-6",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les corbes no es tallen",
+      "pas": "no_es_tallen",
+      "fragments": [
+        "Per a qualsevol punt $(x,y)$, la distància a la recta $x+y=4$ és $\\frac{|x+y-4|}{\\sqrt2}$. L’el·lipse $E=\\{(x,y):x^2+4y^2=4\\}$ és tancada i fitada i, per Heine-Borel, és compacta; per tant, el teorema de Weierstrass garanteix que aquesta distància hi assoleix un mínim.",
+        "Si $(x,y)\\in E$, aleshores $|x|\\leq2$ i $|y|\\leq1$, de manera que $x+y\\leq3<4$. Així, les corbes no es tallen i minimitzar $\\frac{|x+y-4|}{\\sqrt2}=\\frac{4-x-y}{\\sqrt2}$ equival a maximitzar $x+y$ sobre $E$."
+      ]
+    },
+    {
+      "titol": "Extrems de $x+y$ sobre l'el·lipse",
+      "pas": "maxim_suma",
+      "fragments": [
+        "Considerem $f(x,y)=x+y$ amb la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi(x,y)=(2x,8y)$ no es pot anul·lar sobre $E$, podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "Les equacions $\\nabla f=\\lambda\\nabla\\Phi$ són $(1,1)=\\lambda(2x,8y)$, i d’aquí obtenim $2\\lambda x=8\\lambda y$, és a dir, $x=4y$. Substituint-ho a la restricció resulta $16y^2+4y^2=4$, de manera que $y=\\pm\\frac1{\\sqrt5}$ i $x=\\pm\\frac4{\\sqrt5}$, amb els signes corresponents.",
+        "Els valors de $f$ en aquests punts són $\\sqrt5$ i $-\\sqrt5$. Per tant, el màxim és $\\sqrt5<4$ i s’assoleix en $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$."
+      ],
+      "fragments_errats": [
+        "Considerem $f(x,y)=x+y$ amb la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi(x,y)=(2x,8y)$ no es pot anul·lar sobre $E$, podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "Les equacions $\\nabla f=\\lambda\\nabla\\Phi$ són $(1,1)=\\lambda(2x,8y)$, i d’aquí obtenim $2\\lambda x=8\\lambda y$, és a dir, $x=4y$. Substituint-ho a la restricció resulta $16y^2+4y^2=4$, de manera que $y=\\pm\\frac1{\\sqrt5}$ i $x=\\pm\\frac4{\\sqrt5}$, amb els signes corresponents.",
+        "Els valors de $f$ en aquests punts són $\\sqrt5$ i $-\\sqrt5$. Com que són solucions de Lagrange, tots dos són màxims locals. Per tant, el màxim és $\\sqrt5<4$ i s’assoleix en $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "Com que són solucions de Lagrange, tots dos són màxims locals.",
+        "inici": 61,
+        "fi": 123,
+        "tipus": "conclusio",
+        "explicacio": "Les equacions de Lagrange només proporcionen una condició necessària per als extrems condicionats; ser-ne solució no implica ser un màxim local. De fet, el punt on $f=-\\sqrt5$ és el mínim global sobre l’el·lipse, no un màxim local.",
+        "correccio": "Cal dir que tots dos punts són candidats a extrem i comparar-ne els valors: el punt amb valor $\\sqrt5$ és el màxim, mentre que el punt amb valor $-\\sqrt5$ és el mínim.",
+        "pista": "Què garanteix exactament el teorema de Lagrange: que tot extrem és una solució del sistema, o també que tota solució és un màxim?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament i els càlculs de Lagrange són correctes, i també ho és el màxim global obtingut. L’únic error és classificar totes les solucions de Lagrange com a màxims locals; el punt de valor \\(-\\sqrt5\\) és un mínim.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que són solucions de Lagrange, tots dos són màxims locals.",
+            "defensa": "Les solucions trobades són \\(P_+=(4/\\sqrt5,1/\\sqrt5)\\) i \\(P_-=(-4/\\sqrt5,-1/\\sqrt5)\\). Sobre l’el·lipse, \\(f\\) pren respectivament els valors \\(\\sqrt5\\) i \\(-\\sqrt5\\). De fet, \\(P_+\\) és un màxim i \\(P_-\\) és un mínim: per exemple, la parametrització \\((x,y)=(2\\cos t,\\sin t)\\) dona \\(f=2\\cos t+\\sin t\\), amb rang \\([-\\sqrt5,\\sqrt5]\\). A més, el teorema de Lagrange només afirma que els extrems condicionats regulars són solucions de les equacions, no que tota solució sigui un màxim local. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S’aplica incorrectament el recíproc del teorema de Lagrange. Ser solució de les equacions de Lagrange no implica ser un màxim local, i concretament el punt amb signes negatius és un mínim, no un màxim. Tanmateix, la conclusió posterior que el màxim global és \\(\\sqrt5\\) sí que es pot justificar: pel context anterior el màxim existeix, per Lagrange ha de ser un dels dos candidats trobats i, comparant-ne els valors, el més gran és \\(\\sqrt5\\)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9801,
+              "input_tokens": 5227,
+              "output_tokens": 1046,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8091,
+              "input_tokens": 3823,
+              "output_tokens": 774,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que són solucions de Lagrange, tots dos són màxims locals.",
+                "defensa": "Les solucions trobades són \\(P_+=(4/\\sqrt5,1/\\sqrt5)\\) i \\(P_-=(-4/\\sqrt5,-1/\\sqrt5)\\). Sobre l’el·lipse, \\(f\\) pren respectivament els valors \\(\\sqrt5\\) i \\(-\\sqrt5\\). De fet, \\(P_+\\) és un màxim i \\(P_-\\) és un mínim: per exemple, la parametrització \\((x,y)=(2\\cos t,\\sin t)\\) dona \\(f=2\\cos t+\\sin t\\), amb rang \\([-\\sqrt5,\\sqrt5]\\). A més, el teorema de Lagrange només afirma que els extrems condicionats regulars són solucions de les equacions, no que tota solució sigui un màxim local. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S’aplica incorrectament el recíproc del teorema de Lagrange. Ser solució de les equacions de Lagrange no implica ser un màxim local, i concretament el punt amb signes negatius és un mínim, no un màxim. Tanmateix, la conclusió posterior que el màxim global és \\(\\sqrt5\\) sí que es pot justificar: pel context anterior el màxim existeix, per Lagrange ha de ser un dels dos candidats trobats i, comparant-ne els valors, el més gran és \\(\\sqrt5\\)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la distància",
+      "pas": "distancia",
+      "fragments": [
+        "Substituint el màxim de $x+y$ en la fórmula de la distància, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$. Per tant, aquesta és la distància entre les dues corbes.",
+        "El peu de la perpendicular des de $P$ fins a la recta té la forma $Q=P+t(1,1)$; imposant que $Q$ pertanyi a la recta, tenim $\\sqrt5+2t=4$ i, per tant, $t=\\frac{4-\\sqrt5}{2}$. Així, la distància s’assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(\\frac4{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac1{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$."
+      ],
+      "fragments_errats": [
+        "Substituint el màxim de $x+y$ en la fórmula de la distància, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$. Per tant, aquesta és la distància entre les dues corbes.",
+        "El peu de la perpendicular des de $P$ fins a la recta té la forma $Q=P+t(1,0)$; imposant que $Q$ pertanyi a la recta, tenim $\\sqrt5+t=4$ i, per tant, $t=4-\\sqrt5$. Així, la distància s’assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(4-\\frac1{\\sqrt5},\\frac1{\\sqrt5}\\right)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "té la forma $Q=P+t(1,0)$",
+        "inici": 54,
+        "fi": 78,
+        "tipus": "logica",
+        "explicacio": "El vector $(1,0)$ no és perpendicular a la recta $x+y=4$, perquè un vector normal d’aquesta recta és $(1,1)$. El punt obtingut és a la recta, però la seva distància a $P$ és $4-\\sqrt5$, no pas $\\frac{4-\\sqrt5}{\\sqrt2}$, i per tant no és el peu de la perpendicular.",
+        "correccio": "Cal escriure $Q=P+t(1,1)$; aleshores $\\sqrt5+2t=4$, de manera que $t=\\frac{4-\\sqrt5}{2}$ i s’obté el punt $Q$ correcte.",
+        "pista": "Quina direcció ha de tenir el segment que uneix un punt amb el seu peu sobre la recta $x+y=4$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del valor de la distància del fragment 1 és correcte. El fragment 2 identifica incorrectament el peu de la perpendicular i, en conseqüència, dona un punt de la recta que no forma amb $P$ un parell de distància mínima.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El peu de la perpendicular des de $P$ fins a la recta té la forma $Q=P+t(1,0)$",
+            "defensa": "La recta $x+y=4$ té vector tangent $(1,-1)$ i vector normal $(1,1)$. El vector proposat $(1,0)$ no és perpendicular a la recta, ja que $(1,0)\\cdot(1,-1)=1\\neq0$. Per tant, el peu de la perpendicular ha de tenir la forma $P+s(1,1)$, no $P+t(1,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha triat una direcció que no és normal a la recta. Encara que imposar després que $Q$ pertanyi a la recta determina correctament la intersecció de la recta horitzontal que passa per $P$ amb $x+y=4$, aquest punt no és el peu de la perpendicular. El peu correcte és $Q=P+\\frac{4-\\sqrt5}{2}(1,1)$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, la distància s’assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(4-\\frac1{\\sqrt5},\\frac1{\\sqrt5}\\right)$.",
+            "defensa": "El punt $Q$ indicat sí que pertany a la recta, perquè les seves coordenades sumen $4$. Tanmateix, $Q-P=(4-\\sqrt5,0)$, de manera que $\\|Q-P\\|=4-\\sqrt5$, mentre que la distància mínima ja obtinguda és $(4-\\sqrt5)/\\sqrt2$. Com que $4-\\sqrt5>0$, aquestes quantitats no coincideixen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'elecció errònia de la direcció $(1,0)$. El parell indicat no assoleix la distància mínima; el punt correcte de la recta és $P+\\frac{4-\\sqrt5}{2}(1,1)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24723,
+              "input_tokens": 5216,
+              "output_tokens": 2696,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8957,
+              "input_tokens": 3989,
+              "output_tokens": 947,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El peu de la perpendicular des de $P$ fins a la recta té la forma $Q=P+t(1,0)$",
+                "defensa": "La recta $x+y=4$ té vector tangent $(1,-1)$ i vector normal $(1,1)$. El vector proposat $(1,0)$ no és perpendicular a la recta, ja que $(1,0)\\cdot(1,-1)=1\\neq0$. Per tant, el peu de la perpendicular ha de tenir la forma $P+s(1,1)$, no $P+t(1,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha triat una direcció que no és normal a la recta. Encara que imposar després que $Q$ pertanyi a la recta determina correctament la intersecció de la recta horitzontal que passa per $P$ amb $x+y=4$, aquest punt no és el peu de la perpendicular. El peu correcte és $Q=P+\\frac{4-\\sqrt5}{2}(1,1)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, la distància s’assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(4-\\frac1{\\sqrt5},\\frac1{\\sqrt5}\\right)$.",
+                "defensa": "El punt $Q$ indicat sí que pertany a la recta, perquè les seves coordenades sumen $4$. Tanmateix, $Q-P=(4-\\sqrt5,0)$, de manera que $\\|Q-P\\|=4-\\sqrt5$, mentre que la distància mínima ja obtinguda és $(4-\\sqrt5)/\\sqrt2$. Com que $4-\\sqrt5>0$, aquestes quantitats no coincideixen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'elecció errònia de la direcció $(1,0)$. El parell indicat no assoleix la distància mínima; el punt correcte de la recta és $P+\\frac{4-\\sqrt5}{2}(1,1)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, rigorosa i completa. Justifica l’existència del mínim, comprova que les corbes no es tallen, aplica correctament els multiplicadors de Lagrange, calcula la distància exacta i identifica els punts on s’assoleix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7930,
+          "input_tokens": 2859,
+          "output_tokens": 1003,
+          "cached_tokens": 2856
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2368,
+          "input_tokens": 3321,
+          "output_tokens": 148,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135683.281477
+}

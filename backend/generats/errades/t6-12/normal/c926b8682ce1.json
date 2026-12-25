@@ -1,0 +1,200 @@
+{
+  "id": "c926b8682ce1",
+  "exercici": "t6-12",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "$M$ és varietat prop de $p$",
+      "pas": "varietat",
+      "fragments": [
+        "Definim $\\Phi(x,y,z)=2x^2+y^2+z^3-5xz-2$. Com que $\\Phi(p)=2+4+1-5-2=0$, tenim $p=(1,2,1)\\in M$.",
+        "El seu gradient és $\\nabla\\Phi(x,y,z)=(4x-5z,2y,3z^2-5x)$ i, per tant, $\\nabla\\Phi(p)=(-1,4,-2)\\neq\\mathbf{0}$. Per continuïtat, $D\\Phi$ té rang $1$ en algun obert $G$ que conté $p$; així, $M\\cap G$ és una varietat $\\mathcal{C}^{\\infty}$ de dimensió $2$."
+      ]
+    },
+    {
+      "titol": "Punt crític de la funció de Lagrange",
+      "pas": "lagrange",
+      "fragments": [
+        "Calculem $\\nabla f(x,y,z)=(4x^3-2xy,\\frac y2-x^2,2z-2)$. En el punt $p$ obtenim $\\nabla f(p)=(0,0,0)$.",
+        "La condició de Lagrange queda $\\nabla f(p)=\\lambda\\nabla\\Phi(p)$ i, com que $\\nabla\\Phi(p)\\neq\\mathbf{0}$, resulta $\\lambda=0$. Per tant, $(p,0)$ és un punt crític de $L=f-\\lambda\\Phi$ i la funció $F=L(\\cdot,0)$ coincideix amb $f$."
+      ]
+    },
+    {
+      "titol": "Hessiana de $F$",
+      "pas": "hessiana",
+      "fragments": [
+        "Com que $F=f$, la seva hessiana en $p$ és $HF(p)=Hf(p)=\\begin{pmatrix}8&-2&0\\\\-2&\\frac12&0\\\\0&0&2\\end{pmatrix}$. La forma quadràtica associada és $q(v)=8v_1^2-4v_1v_2+\\frac12v_2^2+2v_3^2$.",
+        "El determinant del bloc principal de mida $2$ és $8\\cdot\\frac12-(-2)^2=0$, i de fet $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$. Com que $q(1,4,0)=0$, la forma només és semidefinida positiva a $\\mathbb{R}^3$ i, per tant, el criteri d'extrems lliures no permet concloure que el mínim sigui estricte."
+      ],
+      "fragments_errats": [
+        "Com que $F=f$, la seva hessiana en $p$ és $HF(p)=Hf(p)=\\begin{pmatrix}8&-2&0\\\\-2&\\frac12&0\\\\0&0&2\\end{pmatrix}$. La forma quadràtica associada és $q(v)=8v_1^2-4v_1v_2+\\frac12v_2^2+2v_3^2$.",
+        "El determinant del bloc principal de mida $2$ és $8\\cdot\\frac12-(-2)^2=0$, i de fet $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$. Com que $q(1,4,0)=0$, la forma només és semidefinida positiva a $\\mathbb{R}^3$ i, per tant, el criteri d'extrems lliures permet concloure que $p$ és un mínim local."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "el criteri d'extrems lliures permet concloure que $p$ és un mínim local",
+        "inici": 216,
+        "fi": 287,
+        "tipus": "hipotesi",
+        "explicacio": "La semidefinitud positiva de la hessiana és una condició necessària, però no suficient, per tenir un mínim local. La condició suficient del criteri requereix que la forma sigui definida positiva.",
+        "correccio": "Hauria de dir que, com que la forma només és semidefinida positiva, el criteri d'extrems lliures no permet concloure que $p$ sigui un mínim local.",
+        "pista": "Quin signe ha de tenir la forma hessiana perquè el criteri de segon ordre garanteixi un mínim local?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de la hessiana i de la forma quadràtica són correctes, així com la seva classificació com a semidefinida positiva. L'únic error és l'aplicació final del criteri d'extrems lliures, que no dona cap conclusió quan la hessiana és només semidefinida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la forma només és semidefinida positiva a $\\mathbb{R}^3$ i, per tant, el criteri d'extrems lliures permet concloure que $p$ és un mínim local.",
+            "defensa": "La forma és efectivament semidefinida positiva, ja que $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$, i no és definida positiva perquè s'anul·la en $(1,4,0)\\neq0$. A més, en aquest cas concret $p$ sí que és un mínim de $f$ a $\\mathbb{R}^3$, perquè $f=(x^2-\\frac y2)^2+(z-1)^2\\geq0=f(p)$. Tanmateix, això no se segueix del criteri de la hessiana semidefinida: el teorema només afirma que ser mínim implica que la hessiana és semidefinida positiva, no el recíproc. Per tant, la defensa del pas tal com està justificat no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "Una hessiana semidefinida positiva no permet concloure, mitjançant el criteri de segon ordre per a extrems lliures, que hi ha un mínim local; el criteri és inconcloent en aquest cas. La conclusió que $p$ és mínim lliure és certa per una altra raó, concretament perquè $f$ és una suma de quadrats, però aquest argument no és el que s'ha donat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6475,
+              "input_tokens": 7506,
+              "output_tokens": 715,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6013,
+              "input_tokens": 6149,
+              "output_tokens": 645,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la forma només és semidefinida positiva a $\\mathbb{R}^3$ i, per tant, el criteri d'extrems lliures permet concloure que $p$ és un mínim local.",
+                "defensa": "La forma és efectivament semidefinida positiva, ja que $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$, i no és definida positiva perquè s'anul·la en $(1,4,0)\\neq0$. A més, en aquest cas concret $p$ sí que és un mínim de $f$ a $\\mathbb{R}^3$, perquè $f=(x^2-\\frac y2)^2+(z-1)^2\\geq0=f(p)$. Tanmateix, això no se segueix del criteri de la hessiana semidefinida: el teorema només afirma que ser mínim implica que la hessiana és semidefinida positiva, no el recíproc. Per tant, la defensa del pas tal com està justificat no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "Una hessiana semidefinida positiva no permet concloure, mitjançant el criteri de segon ordre per a extrems lliures, que hi ha un mínim local; el criteri és inconcloent en aquest cas. La conclusió que $p$ és mínim lliure és certa per una altra raó, concretament perquè $f$ és una suma de quadrats, però aquest argument no és el que s'ha donat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Restringir a l'espai tangent",
+      "pas": "tangent",
+      "fragments": [
+        "Pel teorema de càlcul de l'espai tangent, $T_M(p)=\\ker D\\Phi(p)=\\{v\\in\\mathbb{R}^3:-v_1+4v_2-2v_3=0\\}$. Sobre aquest espai continuem tenint $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$.",
+        "Si $v\\in T_M(p)$ i $q(v)=0$, aleshores $v_3=0$ i $v_2=4v_1$. Substituint-ho en la condició tangent obtenim $-v_1+16v_1=15v_1=0$, de manera que $v_1=v_2=v_3=0$.",
+        "Així, $q_{HF(p)}$ és definida positiva sobre $T_M(p)$ i, pel teorema de condicions suficients d'extrem condicionat, $p$ és un mínim local estricte de $f|_M$."
+      ],
+      "fragments_errats": [
+        "Pel teorema de càlcul de l'espai tangent, $T_M(p)=\\ker D\\Phi(p)=\\{v\\in\\mathbb{R}^3:-v_1+4v_2-2v_3=0\\}$. Sobre aquest espai continuem tenint $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$.",
+        "Si $v\\in T_M(p)$ i $q(v)=0$, aleshores $v_3=0$ i $v_2=4v_1$. Substituint-ho en la condició tangent obtenim $-v_1+16v_1=15v_1=0$, de manera que $v_1=v_2=v_3=0$.",
+        "Així, $q_{HF(p)}$ és definida positiva sobre $T_M(p)$ i, pel teorema de condicions suficients d'extrem condicionat, $p$ és un mínim absolut de $f|_M$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "pel teorema de condicions suficients d'extrem condicionat, $p$ és un mínim absolut",
+        "inici": 57,
+        "fi": 139,
+        "tipus": "logica",
+        "explicacio": "La positivitat definida de la hessiana restringida al tangent només permet concloure que $p$ és un mínim local estricte. El teorema no aporta informació global sobre tots els punts de $M$.",
+        "correccio": "Ha de dir que $p$ és un mínim local estricte de $f|_M$.",
+        "pista": "El criteri de segon ordre condicionat dona una conclusió local o una conclusió sobre tot el conjunt $M$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 són correctes i demostren que la forma hessiana restringida a l'espai tangent és definida positiva. El fragment 3 aplica bé el criteri pel que fa al signe, però n'exagera la conclusió: només dona un mínim local estricte, no un mínim absolut.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Així, $q_{HF(p)}$ és definida positiva sobre $T_M(p)$ i, pel teorema de condicions suficients d'extrem condicionat, $p$ és un mínim absolut de $f|_M$.",
+            "defensa": "Els fragments anteriors demostren correctament que la forma hessiana és definida positiva sobre $T_M(p)$. Aplicant el teorema de condicions suficients d'extrem condicionat, això permet concloure que $p$ és un mínim local estricte de $f|_M$. Tanmateix, el teorema no proporciona cap conclusió global sobre tots els punts de $M$. Encara que en aquest exercici $p$ sigui efectivament un mínim absolut, cal justificar-ho separadament, per exemple mitjançant $f(x,y,z)=\\left(x^2-\\frac y2\\right)^2+(z-1)^2\\geq0=f(p)$. La defensa de la conclusió absoluta a partir del teorema invocat no aguanta.",
+            "com_es_veu": "entenent_el_pas",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït indegudament la conclusió local estricta del criteri de segon ordre per una conclusió absoluta. D'aquest criteri només se segueix que $p$ és un mínim local estricte de $f|_M$; l'absolutesa necessita un argument global addicional."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11812,
+              "input_tokens": 7510,
+              "output_tokens": 1211,
+              "cached_tokens": 1525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5269,
+              "input_tokens": 6395,
+              "output_tokens": 577,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, $q_{HF(p)}$ és definida positiva sobre $T_M(p)$ i, pel teorema de condicions suficients d'extrem condicionat, $p$ és un mínim absolut de $f|_M$.",
+                "defensa": "Els fragments anteriors demostren correctament que la forma hessiana és definida positiva sobre $T_M(p)$. Aplicant el teorema de condicions suficients d'extrem condicionat, això permet concloure que $p$ és un mínim local estricte de $f|_M$. Tanmateix, el teorema no proporciona cap conclusió global sobre tots els punts de $M$. Encara que en aquest exercici $p$ sigui efectivament un mínim absolut, cal justificar-ho separadament, per exemple mitjançant $f(x,y,z)=\\left(x^2-\\frac y2\\right)^2+(z-1)^2\\geq0=f(p)$. La defensa de la conclusió absoluta a partir del teorema invocat no aguanta.",
+                "com_es_veu": "entenent_el_pas",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït indegudament la conclusió local estricta del criteri de segon ordre per una conclusió absoluta. D'aquest criteri només se segueix que $p$ és un mínim local estricte de $f|_M$; l'absolutesa necessita un argument global addicional."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "És mínim absolut?",
+      "pas": "absolut",
+      "fragments": [
+        "Completem quadrats en l'expressió de $f$: $f(x,y,z)=x^4-x^2y+\\frac{y^2}{4}+z^2-2z+1=\\left(x^2-\\frac y2\\right)^2+(z-1)^2\\geq0$ per a tot $(x,y,z)\\in\\mathbb{R}^3$.",
+        "D'altra banda, $f(p)=1+1+1-2-2+1=0$. Per tant, $f(q)\\geq f(p)$ per a tot $q\\in M$, i $p$ també és un mínim absolut de la restricció $f|_M$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova que M és una varietat prop de p, determina correctament el multiplicador de Lagrange, estudia la hessiana sobre l'espai tangent i conclou que p és un mínim local estricte. Finalment, la descomposició de f com a suma de quadrats justifica correctament que p és també un mínim absolut de la restricció.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9568,
+          "input_tokens": 5308,
+          "output_tokens": 1342,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2076,
+          "input_tokens": 6048,
+          "output_tokens": 113,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798134605.3916469
+}

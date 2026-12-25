@@ -1,0 +1,181 @@
+{
+  "id": "bc2ff91855c9",
+  "exercici": "t6-2f",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de les generatrius",
+      "pas": "direccio",
+      "fragments": [
+        "De les equacions de l'eix, $z=x$ i $y=0$, podem escriure els seus punts com $(x,y,z)=(s,0,s)=s(1,0,1)$. Per tant, les generatrius del cilindre tenen vector director $\\mathbf d=(1,0,1)$."
+      ]
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "La circumferència de radi $2$ situada al pla $XY$ es parametritza mitjançant $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$, ja que $(2\\cos\\theta)^2+(2\\sin\\theta)^2=4$. Així, $\\beta$ parametritza la corba base donada."
+      ],
+      "fragments_errats": [
+        "La circumferència de radi $2$ situada al pla $XY$ es parametritza mitjançant $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$, ja que $(2\\cos\\theta)^2+(2\\sin\\theta)^2=4$. Així, $\\beta$ compleix totes les hipòtesis de la Definició 3 i és una carta global de la corba base donada."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$\\beta$ compleix totes les hipòtesis de la Definició 3",
+        "inici": 197,
+        "fi": 251,
+        "tipus": "hipotesi",
+        "explicacio": "La Definició 3 exigeix que el domini sigui obert i que la parametrització sigui bijectiva sobre la seva imatge. Aquí $[0,2\\pi]$ no és obert i, a més, $\\beta(0)=\\beta(2\\pi)=(2,0,0)$, de manera que $\\beta$ no és injectiva.",
+        "correccio": "Cal dir que $\\beta$ és una parametrització periòdica regular de la circumferència, però no una carta global en el sentit de la Definició 3; per obtenir cartes cal restringir-la a intervals oberts adequats.",
+        "pista": "Quines condicions imposa la Definició 3 al domini i a la injectivitat, i què passa amb els valors de $\\beta$ als dos extrems de l’interval?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La parametrització trigonomètrica i la comprovació de l'equació de la circumferència són correctes. L'únic problema és afirmar que aquesta aplicació, amb el domini indicat, satisfà la Definició 3 i és una carta global.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $\\beta$ compleix totes les hipòtesis de la Definició 3 i és una carta global de la corba base donada.",
+            "defensa": "La fórmula recorre tota la circumferència i és regular, perquè $\\beta'(\\theta)=(-2\\sin\\theta,2\\cos\\theta,0)$ no s'anul·la. Tanmateix, el domini $[0,2\\pi]$ no és obert en $\\mathbb{R}$ i la funció no és injectiva, ja que $\\beta(0)=\\beta(2\\pi)=(2,0,0)$. Per tant, no compleix totes les hipòtesis de la Definició 3 ni constitueix una carta global. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La fórmula és una parametrització periòdica correcta de la circumferència en el sentit de recórrer-la, però no és una carta segons la Definició 3: el domini indicat no és obert i la restricció no és bijectiva a causa de la identificació dels extrems. Cal emprar cartes locals sobre arcs de la circumferència; aquesta fórmula sí que pot servir per construir la superfície, sense afirmar que sigui una carta global de la base."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11528,
+              "input_tokens": 4018,
+              "output_tokens": 1202,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7504,
+              "input_tokens": 2540,
+              "output_tokens": 764,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $\\beta$ compleix totes les hipòtesis de la Definició 3 i és una carta global de la corba base donada.",
+                "defensa": "La fórmula recorre tota la circumferència i és regular, perquè $\\beta'(\\theta)=(-2\\sin\\theta,2\\cos\\theta,0)$ no s'anul·la. Tanmateix, el domini $[0,2\\pi]$ no és obert en $\\mathbb{R}$ i la funció no és injectiva, ja que $\\beta(0)=\\beta(2\\pi)=(2,0,0)$. Per tant, no compleix totes les hipòtesis de la Definició 3 ni constitueix una carta global. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fórmula és una parametrització periòdica correcta de la circumferència en el sentit de recórrer-la, però no és una carta segons la Definició 3: el domini indicat no és obert i la restricció no és bijectiva a causa de la identificació dels extrems. Cal emprar cartes locals sobre arcs de la circumferència; aquesta fórmula sí que pot servir per construir la superfície, sense afirmar que sigui una carta global de la base."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base un múltiple del vector director de l'eix: $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d=(2\\cos\\theta+s,2\\sin\\theta,s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$. Aquesta aplicació és de classe $\\mathcal C^1$.",
+        "Les columnes de la seva matriu diferencial són $\\varphi_\\theta=(-2\\sin\\theta,2\\cos\\theta,0)$ i $\\varphi_s=(1,0,1)$, és a dir, $D\\varphi=\\begin{pmatrix}-2\\sin\\theta&1\\\\2\\cos\\theta&0\\\\0&1\\end{pmatrix}$. La primera columna és sempre no nul·la i té tercera component zero, mentre que la segona té tercera component igual a un; per tant, són linealment independents i $\\operatorname{rang}(D\\varphi)=2$.",
+        "Per tant, una parametrització de classe $\\mathcal C^1$ del cilindre inclinat és $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$."
+      ],
+      "fragments_errats": [
+        "Desplacem cada punt de la base un múltiple del vector director de l'eix: $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d=(2\\cos\\theta+s,2\\sin\\theta,s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$. Aquesta aplicació és de classe $\\mathcal C^1$.",
+        "Les columnes de la seva matriu diferencial són $\\varphi_\\theta=(-2\\sin\\theta,2\\cos\\theta,0)$ i $\\varphi_s=(1,0,1)$, és a dir, $D\\varphi=\\begin{pmatrix}-2\\sin\\theta&1\\\\2\\cos\\theta&0\\\\0&1\\end{pmatrix}$. La primera columna és sempre no nul·la i té tercera component zero, mentre que la segona té tercera component igual a un; per tant, són linealment independents i $\\operatorname{rang}(D\\varphi)=2$.",
+        "Per tant, una parametrització bijectiva de classe $\\mathcal C^1$ del cilindre inclinat és $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "parametrització bijectiva de classe $\\mathcal C^1$",
+        "inici": 14,
+        "fi": 64,
+        "tipus": "conclusio",
+        "explicacio": "L'aplicació no és bijectiva en el domini indicat, perquè els extrems del paràmetre angular representen els mateixos punts: per a tot $s$, $\\varphi(0,s)=\\varphi(2\\pi,s)=(2+s,0,s)$. El rang $2$ garanteix regularitat local, però no injectivitat global.",
+        "correccio": "Cal dir simplement que és una parametrització de classe $\\mathcal C^1$; si es vol que sigui injectiva, es pot restringir l'angle a un interval que no contingui simultàniament $0$ i $2\\pi$, com ara $[0,2\\pi)$.",
+        "pista": "Què passa si compares les imatges dels dos punts del domini $(0,s)$ i $(2\\pi,s)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció de la superfície, la regularitat de la fórmula i la comprovació del rang són correctes. L'únic error és afirmar la bijectivitat amb l'interval angular tancat $[0,2\\pi]$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "una parametrització bijectiva de classe $\\mathcal C^1$ del cilindre inclinat és $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$",
+            "defensa": "La fórmula cobreix efectivament tot el cilindre i té rang diferencial $2$. Tanmateix, per a qualsevol $s\\in\\mathbb R$, es compleix $\\varphi(0,s)=(2+s,0,s)=\\varphi(2\\pi,s)$, tot i que $(0,s)\\ne(2\\pi,s)$. Per tant, l'aplicació no és injectiva i la defensa de la bijectivitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que la parametrització sigui bijectiva en $[0,2\\pi]\\times\\mathbb R$, perquè els extrems $\\theta=0$ i $\\theta=2\\pi$ representen els mateixos punts. Es pot ometre l'afirmació de bijectivitat o, si només es busca una representació bijectiva del conjunt, prendre $\\theta\\in[0,2\\pi)$; per obtenir cartes en el sentit estricte de la definició cal treballar localment amb dominis oberts."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6600,
+              "input_tokens": 4027,
+              "output_tokens": 709,
+              "cached_tokens": 1959
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7468,
+              "input_tokens": 2838,
+              "output_tokens": 808,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "una parametrització bijectiva de classe $\\mathcal C^1$ del cilindre inclinat és $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$",
+                "defensa": "La fórmula cobreix efectivament tot el cilindre i té rang diferencial $2$. Tanmateix, per a qualsevol $s\\in\\mathbb R$, es compleix $\\varphi(0,s)=(2+s,0,s)=\\varphi(2\\pi,s)$, tot i que $(0,s)\\ne(2\\pi,s)$. Per tant, l'aplicació no és injectiva i la defensa de la bijectivitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que la parametrització sigui bijectiva en $[0,2\\pi]\\times\\mathbb R$, perquè els extrems $\\theta=0$ i $\\theta=2\\pi$ representen els mateixos punts. Es pot ometre l'afirmació de bijectivitat o, si només es busca una representació bijectiva del conjunt, prendre $\\theta\\in[0,2\\pi)$; per obtenir cartes en el sentit estricte de la definició cal treballar localment amb dominis oberts."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica la direcció de l'eix, parametritza la circumferència base, construeix la superfície desplaçant-la segons les generatrius i comprova correctament que la diferencial té rang 2.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5726,
+          "input_tokens": 1870,
+          "output_tokens": 655,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2466,
+          "input_tokens": 2127,
+          "output_tokens": 177,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798135666.58576
+}

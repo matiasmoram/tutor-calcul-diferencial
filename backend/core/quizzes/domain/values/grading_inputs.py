@@ -22,6 +22,8 @@ class GraderEvaluation(BaseModel):
     """The grader's judgement of one answer."""
 
     ideas: list[IdeaCitation] = Field(default_factory=list, validation_alias=catalan_alias("idees", "ideas"))
+    # The student's words that give a counterexample the grader found valid. Empty: none, or not a valid one.
+    counterexample: str = Field(default="", validation_alias=catalan_alias("contraexemple", "counterexample"))
     # False: the argument is about something else, however true it may be. Not said: not credited.
     addresses_statement: bool = Field(
         default=False, validation_alias=catalan_alias("tracta_l_afirmacio", "addresses_statement")

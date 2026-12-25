@@ -23,7 +23,7 @@ from core.shared.llm.client import LLMClient, Stage, StageConfig
 from core.shared.llm.infra.gemini_client import GeminiLLMClient
 from core.shared.llm.infra.openai_client import OPENROUTER_BASE_URL, OpenAILLMClient
 from core.shared.llm.infra.stage_router import StageRouter
-from core.shared.storage.session_provider import SQLModelSessionProvider, create_schema_if_sqlite, make_engine
+from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.table_registry import register_all_tables
 from core.tutoring.application.session_starter import SessionStarter
 from core.tutoring.application.turn_handler import TurnHandler, TurnHandlerInput, TurnResult
@@ -120,7 +120,7 @@ async def scratch_database() -> AsyncIterator[SQLModelSessionProvider]:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         engine = make_engine(f"sqlite+aiosqlite:///{(Path(tmp) / 'eval.db').as_posix()}")
         register_all_tables()
-        await create_schema_if_sqlite(engine)
+        await migrate_if_sqlite(engine)
         try:
             yield SQLModelSessionProvider(engine)
         finally:

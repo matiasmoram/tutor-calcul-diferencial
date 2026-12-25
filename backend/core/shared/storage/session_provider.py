@@ -1,14 +1,17 @@
+import asyncio
 import functools
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
+from pathlib import Path
 from types import CoroutineType
 from typing import Any, Concatenate
 
-from sqlalchemy import JSON
+from sqlalchemy import JSON, event
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
-from sqlmodel import SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
+
+from core.shared.storage.sqlite_file import BUSY_TIMEOUT_S, migrate
 
 # JSON documents: JSONB on Postgres, JSON (text) on SQLite.
 JsonColumn = JSON().with_variant(JSONB(), "postgresql")
@@ -16,12 +19,21 @@ JsonColumn = JSON().with_variant(JSONB(), "postgresql")
 
 def make_engine(url: str) -> AsyncEngine:
     if url.startswith("sqlite"):
-        return create_async_engine(url)
+        engine = create_async_engine(url, connect_args={"timeout": BUSY_TIMEOUT_S})
+        event.listen(engine.sync_engine, "connect", _enforce_foreign_keys)
+        return engine
     # Supabase's transaction pooler (port 6543) hands each transaction a different server connection, so
     # psycopg's automatic prepared statements collide ("prepared statement _pg3_0 already exists").
     return create_async_engine(
         url, pool_pre_ping=True, pool_size=5, max_overflow=5, connect_args={"prepare_threshold": None}
     )
+
+
+def _enforce_foreign_keys(connection: Any, _record: object) -> None:
+    """SQLite checks references, and deletes in cascade, only on the connections that ask for it."""
+    cursor = connection.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON")
+    cursor.close()
 
 
 class SQLModelSessionProvider:
@@ -31,8 +43,25 @@ class SQLModelSessionProvider:
     @asynccontextmanager
     async def begin(self) -> AsyncIterator[AsyncSession]:
         """One transaction: committed on success, rolled back on any exception."""
-        async with AsyncSession(self.engine, expire_on_commit=False) as session, session.begin():
-            yield session
+        async with AsyncSession(self.engine, expire_on_commit=False) as session:
+            try:
+                yield session
+            except BaseException:
+                await _to_the_end(session.rollback())
+                raise
+            await _to_the_end(session.commit())
+
+
+async def _to_the_end(work: Coroutine[Any, Any, None]) -> None:
+    """Runs `work` whole even if the caller is cancelled (a deadline, a student who leaves), and only then lets the
+    cancellation through. A connection cancelled while it goes back to the pool never gets there, and with a few of
+    those the server runs out of them."""
+    task = asyncio.ensure_future(work)
+    try:
+        await asyncio.shield(task)
+    except asyncio.CancelledError:
+        await asyncio.wait({task})
+        raise
 
 
 class BaseSQLModelRepository:
@@ -53,10 +82,11 @@ def with_session[R: BaseSQLModelRepository, **P, T](
     return wrapper
 
 
-async def create_schema_if_sqlite(engine: AsyncEngine) -> None:
-    """Local SQLite databases get their tables on first use. Postgres (Supabase) gets them from
-    supabase/migrations only, so production never runs DDL it was not reviewed for."""
+async def migrate_if_sqlite(engine: AsyncEngine) -> list[str]:
+    """A SQLite file is created or migrated on start: one server owns it, and nobody else can run its migrations.
+    Postgres gets supabase/migrations by hand, before the deploy. Returns the migrations applied."""
     if engine.url.get_backend_name() != "sqlite":
-        return
-    async with engine.begin() as conn:
-        await conn.run_sync(SQLModel.metadata.create_all)
+        return []
+    if not engine.url.database:
+        raise ValueError("an in-memory SQLite database cannot be migrated: give it a file")
+    return await asyncio.to_thread(migrate, Path(engine.url.database))

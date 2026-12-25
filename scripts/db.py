@@ -1,8 +1,7 @@
 """Database utilities (a composition root: builds the infra concretes).
 
-Schema changes: edit the SQLModel records, run `uv run poe schema` (refreshes the snapshot supabase/schema.sql), and add
-a NEW timestamped migration in supabase/migrations/ with the ALTER statements. Applied migrations are never edited.
-CI runs `schema --check`, applies every migration to an empty Postgres and runs `check-migrations`.
+Schema changes: docs/architecture.md, "Persistence and schema changes". CI runs `schema --check`, applies every migration
+to an empty Postgres and runs `check-migrations`. The image carries this script for `backup`, `copy-from` and `stats`.
 
     uv run python scripts/db.py schema             # Postgres DDL of every table, to stdout
     uv run python scripts/db.py schema --write     # refresh the snapshot supabase/schema.sql
@@ -10,17 +9,21 @@ CI runs `schema --check`, applies every migration to an empty Postgres and runs 
     uv run python scripts/db.py check-migrations   # DATABASE_URL (migrated) has exactly the tables/columns of the code
     uv run python scripts/db.py import-generats   # load the pre-generated documents and quizzes (backend/generats)
     uv run python scripts/db.py stats             # row counts
+    uv run python scripts/db.py backup <folder> [--keep N]   # copy the SQLite database, server running; keeps 14 copies
+    uv run python scripts/db.py copy-from         # every row of SOURCE_DATABASE_URL into an empty SQLite DATABASE_URL
 
 DATABASE_URL defaults to SQLite at data/tutor.db (see backend/settings).
 """
 
+import argparse
 import asyncio
 import difflib
+import os
 import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import func
+from sqlalchemy import func, insert, make_url
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.schema import CreateIndex, CreateTable
 from sqlmodel import SQLModel, select
@@ -32,11 +35,13 @@ from core.quizzes.application.pregenerated_importer import PregeneratedImporter 
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
 from core.shared.storage.schema_check import stored_columns
-from core.shared.storage.session_provider import SQLModelSessionProvider, create_schema_if_sqlite, make_engine
+from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
+from core.shared.storage.sqlite_file import backup
 from core.shared.storage.table_registry import register_all_tables
-from settings import BACKEND_DIR, ROOT_DIR, Config
+from settings import BACKEND_DIR, ROOT_DIR, Config, async_url
 
 SCHEMA_FILE = ROOT_DIR / "supabase" / "schema.sql"
+DAILY_COPIES = 14
 
 
 def schema() -> str:
@@ -83,7 +88,7 @@ def check_schema(path: Path = SCHEMA_FILE) -> int:
 async def _provider() -> SQLModelSessionProvider:
     register_all_tables()
     engine = make_engine(Config().async_database_url)
-    await create_schema_if_sqlite(engine)
+    await migrate_if_sqlite(engine)
     return SQLModelSessionProvider(engine)
 
 
@@ -107,6 +112,40 @@ async def stats() -> None:
             count = (await session.exec(select(func.count()).select_from(table))).one()
             print(f"{table.name:20s} {count}")
     await sessions.engine.dispose()
+
+
+def back_up(folder: Path, keep: int) -> None:
+    url = make_url(Config().async_database_url)
+    if url.get_backend_name() != "sqlite" or not url.database:
+        sys.exit("backup copies a SQLite file; for Postgres use pg_dump")
+    print(f"wrote {backup(Path(url.database), folder, keep)}")
+
+
+async def copy_from() -> None:
+    """Moves the record to a new SQLite database, with both servers stopped. One transaction: all the rows or none.
+    Not into Postgres: its sequences would not know the ids copied."""
+    source_url = os.getenv("SOURCE_DATABASE_URL")
+    if not source_url:
+        sys.exit("set SOURCE_DATABASE_URL to the database to read")
+    if make_url(Config().async_database_url).get_backend_name() != "sqlite":
+        sys.exit("copy-from writes to SQLite only: set DATABASE_URL to the new file")
+    target = await _provider()
+    source = make_engine(async_url(source_url))
+    tables = SQLModel.metadata.sorted_tables  # whatever a row points to goes before it
+    try:
+        async with source.connect() as read, target.begin() as write:
+            for table in tables:
+                if (await write.exec(select(func.count()).select_from(table))).one():
+                    sys.exit(f"the target already has rows in {table.name}: copy into a new database")
+            for table in tables:
+                copied = 0
+                async for rows in (await read.stream(table.select())).mappings().partitions(500):
+                    await (await write.connection()).execute(insert(table), [dict(row) for row in rows])
+                    copied += len(rows)
+                print(f"{table.name:20s} {copied}")
+    finally:
+        await source.dispose()
+        await target.engine.dispose()
 
 
 async def check_migrations() -> None:
@@ -133,19 +172,42 @@ async def check_migrations() -> None:
         sys.exit(1)
 
 
-COMMANDS = {
-    "schema": lambda: sys.stdout.write(schema()),
-    "import-generats": lambda: asyncio.run(import_generated()),
-    "stats": lambda: asyncio.run(stats()),
-    "check-migrations": lambda: asyncio.run(check_migrations()),
-}
-SCHEMA_FLAGS = {"--write": write_schema, "--check": check_schema}
+def _arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True, metavar="command")
+    snapshot = commands.add_parser("schema").add_mutually_exclusive_group()
+    snapshot.add_argument("--write", action="store_true")
+    snapshot.add_argument("--check", action="store_true")
+    for name in ("check-migrations", "import-generats", "stats", "copy-from"):
+        commands.add_parser(name)
+    copies = commands.add_parser("backup")
+    copies.add_argument("folder", type=Path)
+    copies.add_argument("--keep", type=int, default=DAILY_COPIES)
+    return parser.parse_args()
+
+
+def main() -> int:
+    load_dotenv(ROOT_DIR / ".env")
+    args = _arguments()
+    match args.command:
+        case "schema" if args.write:
+            return write_schema()
+        case "schema" if args.check:
+            return check_schema()
+        case "schema":
+            sys.stdout.write(schema())
+        case "check-migrations":
+            asyncio.run(check_migrations())
+        case "import-generats":
+            asyncio.run(import_generated())
+        case "stats":
+            asyncio.run(stats())
+        case "copy-from":
+            asyncio.run(copy_from())
+        case "backup":
+            back_up(args.folder, args.keep)
+    return 0
+
 
 if __name__ == "__main__":
-    load_dotenv(ROOT_DIR / ".env")
-    command, *flags = sys.argv[1:] or ["stats"]
-    if command not in COMMANDS or (flags and (command != "schema" or len(flags) > 1 or flags[0] not in SCHEMA_FLAGS)):
-        sys.exit("usage: db.py {schema [--write|--check]|import-generats|stats|check-migrations}")
-    if flags:
-        sys.exit(SCHEMA_FLAGS[flags[0]]())
-    COMMANDS[command]()
+    raise SystemExit(main())

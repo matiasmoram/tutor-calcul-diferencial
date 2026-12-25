@@ -1,9 +1,10 @@
 # Deploy and operations
 
-One Docker web service (FastAPI and the static frontend) and one Postgres database. Production runs the service on
-Render from `render.yaml` and the database on Supabase. Everything the app produces (sessions, tutor turns, gradings,
-generated documents and quizzes, photo transcriptions, the log of every model call) lives in the database. The
-course content (sheets, notes, challenges) and the PDFs ship in the image.
+One Docker container (FastAPI and the static frontend) and its database: a SQLite file on a disk of the server. The
+service that runs today is on Render (`render.yaml`) with Postgres on Supabase, until there is a server to move it to.
+Everything the app produces (sessions, tutor turns, gradings, generated documents and quizzes, photo transcriptions, the
+log of every model call) lives in the database. The course content (sheets, notes, challenges) and the PDFs ship in the
+image.
 
 ## Prerequisites
 
@@ -19,15 +20,15 @@ cp .env.example .env      # set OPENAI_API_KEY
 uv run poe run            # http://127.0.0.1:8000
 ```
 
-- The database is SQLite at `data/tutor.db`, created on first start. Delete the file to start over, and after a
-  change of schema (the start says so).
+- The database is SQLite at `data/tutor.db`, created on first start and migrated on the next ones. Delete the file to
+  start over.
 - `.env.example` sets `TUTOR_DEMO=1`: solutions, traces, the model setup and `/docs` are visible to everyone. Local use
   only.
 - Tasks: `uv run poe check` (all of the below but `format` and `schema`), `lint`, `format`, `types`, `test`, `schema`.
 - CI (`.github/workflows/ci.yml`) needs no secrets. It runs lint and types, `scripts/check_fitxes.py` and
   `scripts/db.py schema --check`, the test suite on SQLite, every migration applied in order to an empty Postgres 17
   and compared with the code (`scripts/db.py check-migrations`), the storage tests again on Postgres 17, and a smoke
-  test that builds the image, starts it on Postgres with 512 MB and waits for `/health`.
+  test with 512 MB: the image starts on Postgres, its data is copied to SQLite, and it starts again on that.
 
 ## Production-like stack
 
@@ -35,13 +36,58 @@ uv run poe run            # http://127.0.0.1:8000
 docker compose up --build   # http://localhost:8000
 ```
 
-- The app runs from the production image on Postgres 17, built from `supabase/migrations/`, with demo mode off.
+- The app runs from the production image, with its SQLite database on the volume `data` and demo mode off.
 - The professor key is `prof-local` unless `TUTOR_CLAU_PROFESSOR` is set: open `http://localhost:8000/#prof=prof-local`
   once and the browser keeps the key.
 - API keys come from `.env` when it exists. `DATABASE_URL` and `TUTOR_DEMO` from `docker-compose.yml` win over
   `.env`.
-- The migrations run only on an empty volume. After pulling a new migration, run `docker compose down -v`; local
-  data is lost.
+- `docker compose down` keeps the data; `docker compose down -v` deletes it.
+
+## A server of one's own, with SQLite
+
+What the university's server needs: Docker, a public https address, and a local disk.
+
+1. Build the image, or copy it there: `docker build -t tutor-calcul .`
+2. Write the settings in a file only its owner reads (`chmod 600 tutor.env`): `DATABASE_URL=sqlite:////data/tutor.db`,
+   `TUTOR_CLAU_PROFESSOR`, `LLM_PROVIDER` with that provider's settings ([below](#configuration-reference)), and for
+   Atenea `PUBLIC_BASE_URL`, `LTI_CONSUMER_KEY`, `LTI_SECRET` and `TUTOR_ACCES=lti` ([access.md](access.md)).
+3. To bring the record from Supabase, do it [now](#moving-the-record-from-supabase), before the first start.
+4. Start it: `docker run -d --name tutor --restart unless-stopped --env-file tutor.env -p 127.0.0.1:8000:8000 -v
+   tutor-data:/data tutor-calcul`. Then put https in front ([below](#behind-a-reverse-proxy)).
+
+- **The disk.** `/data` must be a volume: without one the database dies with the container. It must be a local disk, not
+  a network folder, where SQLite's locks are not reliable. A host folder instead of a named volume must belong to user 1000.
+- **One container.** Two on the same file would each have their own rate limits and import. A new version means stopping
+  the old one first: some seconds without service.
+- **Migrations** run on start, all or none, after a copy of the database (`tutor.db.v<version>.bak` beside it). To go back
+  to an earlier version of the code, put that copy back as below.
+- **Copies.** `scripts/db.py backup` copies the database with the server running, checks the copy, and keeps the latest 14
+  (`--keep N`). Take the copies to another machine too: on the same disk they do not survive the disk. In the server's
+  crontab, for instance:
+
+  ```
+  0 4 * * * docker exec tutor python scripts/db.py backup /data/copies && docker cp tutor:/data/copies/. /srv/tutor-copies
+  ```
+
+  Never copy `tutor.db` by hand while the server runs: the latest changes are in `tutor.db-wal`.
+- **Putting a copy back.** In a container, so that the file belongs to the server's user:
+
+  ```
+  docker stop tutor
+  docker run --rm -v tutor-data:/data tutor-calcul sh -c \
+    'rm -f /data/tutor.db-wal /data/tutor.db-shm && cp /data/copies/<copy>.db /data/tutor.db'
+  docker start tutor
+  ```
+
+### Moving the record from Supabase
+
+1. Stop the service on Render, so nothing is written meanwhile.
+2. With a volume no server has used yet (a start already loads the prepared exercises into it), `SOURCE_DATABASE_URL`
+   (Supabase's URI) and `DATABASE_URL` in `tutor.env`: `docker run --rm --env-file tutor.env -v tutor-data:/data
+   tutor-calcul python scripts/db.py copy-from`. It copies every row or none, refuses a database that already has some,
+   and prints the rows of each table. It only reads from Supabase.
+3. Remove `SOURCE_DATABASE_URL` from the file and start the container. Keep Supabase until the new service has been
+   checked.
 
 ## Render
 
@@ -177,10 +223,12 @@ and the previous version goes on serving. Columns the code does not know are no 
 - Every tutor turn: table `tutor_turns` (student message, reply, origin, full trace). Professors browse them at
   `#/professor`.
 - Inspect with the Supabase table or SQL editor, or `uv run python scripts/db.py stats` for row counts.
-- Backups: Supabase's backups (paid plans) or `pg_dump "$DATABASE_URL"`.
+- Backups: `scripts/db.py backup` on SQLite ([above](#a-server-of-ones-own-with-sqlite)); on Postgres, Supabase's backups
+  (paid plans) or `pg_dump "$DATABASE_URL"`.
 
 ## Free-tier limits
 
+- Never set a SQLite `DATABASE_URL` on Render's free plan: it has no disk, and every deploy or pause would delete the data.
 - The Render free instance (512 MB, one instance) sleeps when idle; the first request after a pause waits for a cold
   start.
 - A Supabase free project pauses after a period of inactivity and must be resumed from its dashboard.

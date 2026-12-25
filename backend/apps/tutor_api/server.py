@@ -43,7 +43,7 @@ from core.shared.llm.infra.stage_configs import stage_configs
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.schema_check import lacks
-from core.shared.storage.session_provider import SQLModelSessionProvider, create_schema_if_sqlite, make_engine
+from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.table_registry import register_all_tables
 from settings import BACKEND_DIR, ROOT_DIR, Config
 
@@ -103,8 +103,8 @@ async def _check_schema(engine: AsyncEngine) -> None:
         missing = await connection.run_sync(lacks)
     if missing:
         raise RuntimeError(
-            f"The database lacks {', '.join(missing)}. Apply the pending supabase/migrations, or delete the local "
-            "SQLite file (docs/deploy.md)"
+            f"The database lacks {', '.join(missing)}. On Postgres, apply the pending "
+            "supabase/migrations; on SQLite, a migration is missing (docs/architecture.md)"
         )
 
 
@@ -185,7 +185,8 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         inner = llm or make_llm_client(cfg, allow_missing_key=not cfg.PRODUCTION)
         engine = make_engine(cfg.async_database_url)
         register_all_tables()
-        await create_schema_if_sqlite(engine)
+        if applied := await migrate_if_sqlite(engine):
+            logger.info("database migrations applied: {}", ", ".join(applied))
         await _check_schema(engine)
         sessions = SQLModelSessionProvider(engine)
         # The course is read-only authored content shipped in the image: loaded from the YAML on every start, so a

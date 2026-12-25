@@ -143,7 +143,11 @@ never edited:
 - `tests/fakes/llm.py` (`ScriptedLLMClient`) is the LLM boundary fake. `tests/fixtures/course.py` and
   `tests/fixtures/counterexamples.py` load the real authored content.
 - `tests/conftest.py` gives each test a real, empty database: SQLite in a temporary directory, or the Postgres of
-  `TEST_DATABASE_URL` (CI runs the storage tests on both).
+  `TEST_DATABASE_URL`. A test that asks for it is marked `storage`, and CI runs those on both.
+- An endpoint test uses the `api` fixture: the real app, started on a copy of a database seeded once per run
+  (`tests/fixtures/app_start.py`). Tests of the start itself build the app without that shortcut.
+- Tests run in any order and in parallel (`uv run poe test -n auto --dist worksteal`, as in CI): no state shared between them, no fixed
+  port, and generous limits in the few that measure time.
 - Mock only what we do not own: the LLM, the network, the clock. Repositories are tested against the real database
   fixture (`session_provider`). There are no in-memory repository fakes.
 - A change of behaviour visible to students (prompts, policy, the JSON the frontend reads) needs a test that pins the

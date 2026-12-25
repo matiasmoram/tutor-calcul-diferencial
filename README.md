@@ -157,8 +157,8 @@ uv run poe check          # ruff (lint + format check), pyright, pytest
 ```
 
 The suite makes no network calls: the LLM is a scripted fake (`backend/tests/fakes/llm.py`), and
-each storage test gets its own real SQLite database. Other tasks: `uv run poe lint`, `format`, `types`, `test`,
-`schema` (regenerate `supabase/schema.sql`). CI (`.github/workflows/ci.yml`) also validates the solution sheets
+each storage test gets its own real SQLite database. Other tasks: `uv run poe lint`, `format`, `types`, `test`
+(`test -n auto` runs it in parallel), `coverage`, `schema` (regenerate `supabase/schema.sql`). CI (`.github/workflows/ci.yml`) also validates the solution sheets
 (`scripts/check_fitxes.py`), checks the schema snapshot (`scripts/db.py schema --check`), applies every migration to
 Postgres 17 and compares the result with the code, reruns the storage tests on Postgres, and starts the Docker image on
 Postgres and on SQLite, moving the data from one to the other.

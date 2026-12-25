@@ -214,6 +214,7 @@ function capcaleres() {
 
 // What the student reads when a call fails. A 422 is a text the server does not accept: its own wording is for developers.
 const ERRORS_HTTP = {
+  429: "Massa peticions seguides. Espera un minut i torna-ho a provar.",
   500: "Hi ha hagut un error. Torna-ho a provar d'aquí a una estona.",
   502: "No s'ha pogut obtenir la resposta. Torna-ho a provar.",
   503: "El servei no està disponible. Torna-ho a provar d'aquí a una estona.",
@@ -221,12 +222,11 @@ const ERRORS_HTTP = {
 };
 
 function missatgeError(status, detail) {
-  // The server's 429 says which limit was reached (requests per minute, the model, the activity's quota) and what to do.
-  if (status === 429) return typeof detail === "string" && detail ? detail : "Massa peticions seguides. Espera un minut i torna-ho a provar.";
-  if (ERRORS_HTTP[status]) return ERRORS_HTTP[status];
+  // A 500 or a 502 is a fault: what the server says of it is technical. The rest say what happened and what to do.
+  if (status === 500 || status === 502) return ERRORS_HTTP[status];
   if (Array.isArray(detail)) return "El text és massa llarg o té caràcters que no es poden enviar.";
   if (typeof detail === "string" && detail) return detail;
-  return `Hi ha hagut un error (${status}). Torna-ho a provar.`;
+  return ERRORS_HTTP[status] || `Hi ha hagut un error (${status}). Torna-ho a provar.`;
 }
 
 async function api(path, options = {}) {

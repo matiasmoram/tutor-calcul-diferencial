@@ -106,16 +106,6 @@ function generant(text, passos) {
     el("p", { class: "muted small", text: passos })), () => clearInterval(rellotge)];
 }
 
-function errorGenerant(err, nova) {
-  // Why there is nothing to show. A generation whose checks all failed (502) or ran out of time (504) is no fault of
-  // the student's: the server's account of it is for its log.
-  if (nova && (err.status === 502 || err.status === 504)) {
-    return [el("p", { text: "Aquesta vegada no n'ha sortit cap de prou bo i l'hem descartat." }),
-      el("p", { class: "muted", text: "Torna-ho a provar: cada intent és diferent." })];
-  }
-  return null;
-}
-
 function suau() { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
 
 /* ---------- Troba l'error ---------- */
@@ -369,7 +359,10 @@ function renderShell() {
   const nova = el("button", { type: "button", class: "btn small", id: "er-nova", text: "Un altre document" });
   nova.addEventListener("click", unAltre);
   const genera = POT_GENERAR ? el("button", { type: "button", class: "btn small", id: "er-genera", text: "Genera'n un de nou" }) : null;
-  genera?.addEventListener("click", () => { if (!E.busy) carregar(true); });
+  genera?.addEventListener("click", () => {
+    if (E.busy || (E.anotacions.length && !E.resultat && !confirm("Vols deixar aquest document? Se'n perdran les marques."))) return;
+    carregar(true);
+  });
 
   const cami = teoria
     ? el("a", { href: "#/errades/teoria", text: "Teoremes" })
@@ -528,8 +521,8 @@ async function carregar(nova) {
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!E.busy) carregar(nova); });
     paper.replaceChildren(el("div", { class: "empty", role: "alert" },
-      ...(errorGenerant(err, nova) || [el("p", { text: refusal ? err.message : "No s'ha pogut obrir el document." }),
-        refusal ? null : el("p", { class: "muted", text: err.message })]),
+      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el document.` }),
+      refusal ? null : el("p", { class: "muted", text: err.message }),
       ready.length && nova ? el("p", { text: `Dificultats disponibles: ${ready.join(", ")}.` }) : null,
       refusal ? null : torna));
   } finally {

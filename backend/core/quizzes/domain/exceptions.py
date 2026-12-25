@@ -46,21 +46,21 @@ class QuizNotReadyException(QuizException):
 
 
 class QuizGenerationTimeoutException(QuizException):
-    """The generation did not finish within its deadline (the rounds paid are in the call log). 502 like a failed
-    generation, so the API reports it as "La generació ha fallat: ..."."""
+    """The generation did not finish within its deadline (the rounds paid are in the call log)."""
 
     def __init__(self, deadline_s: float) -> None:
-        super().__init__(f"no s'ha pogut generar el qüestionari en {deadline_s:.0f} s: torna-ho a provar més tard", 502)
+        super().__init__("La generació ha trigat massa. Torna-ho a provar.", 504)
         self.deadline_s = deadline_s
 
 
 class QuizGenerationFailedException(QuizException):
-    """Validation and verification left the quiz short of statements after every round. 502 like any failed model
-    stage, so the API reports it as "La generació ha fallat: ..."."""
+    """Validation and verification left the quiz short of statements after every round."""
 
     def __init__(self, size: int, rounds: int) -> None:
         super().__init__(
-            f"no s'ha pogut generar un qüestionari verificat de {size} afirmacions després de {rounds} rondes", 502
+            "Aquesta vegada no han sortit prou afirmacions bones i les hem descartat. Torna-ho a provar: cada intent és "
+            "diferent.",
+            503,
         )
         self.size = size
         self.rounds = rounds

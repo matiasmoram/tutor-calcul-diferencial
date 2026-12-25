@@ -200,8 +200,8 @@ async function cfCarregar(nova) {
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!CF.busy) cfCarregar(nova); });
     list.replaceChildren(el("li", { class: "empty", role: "alert" },
-      ...(errorGenerant(err, nova) || [el("p", { text: refusal ? err.message : "No s'ha pogut obrir el qüestionari." }),
-        refusal ? null : el("p", { class: "muted", text: err.message })]),
+      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el qüestionari.` }),
+      refusal ? null : el("p", { class: "muted", text: err.message }),
       refusal ? null : torna));
   } finally {
     atura();

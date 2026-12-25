@@ -89,7 +89,7 @@ async def test_a_generation_past_its_deadline_fails() -> None:
     generator = MistakeExerciseGenerator(LLMMistakeGenerator(llm), LLMMistakeVerifier(llm), FixedClock(), 0.05)
     with pytest.raises(MistakeGenerationTimeoutException) as e:
         await asyncio.wait_for(generator.generate(problem_source(), "facil"), 10)
-    assert e.value.error_code == 502 and "no s'ha pogut generar el document en" in e.value.message
+    assert e.value.error_code == 504
 
 
 async def test_concurrent_requests_share_one_generation(session_provider: SQLModelSessionProvider) -> None:
@@ -111,7 +111,7 @@ async def test_generate_gives_up_after_max_attempts() -> None:
     llm = ScriptedLLMClient({Stage.MISTAKES_GENERATION: [gen([])] * 3})
     with pytest.raises(MistakeGenerationFailedException) as e:
         await exercise_generator(llm).generate(problem_source(), "normal")
-    assert e.value.error_code == 502 and "3 intents" in e.value.message
+    assert e.value.error_code == 503 and e.value.attempts == 3
     assert llm.calls(Stage.MISTAKES_GENERATION) == 3 and llm.calls(Stage.MISTAKES_VERIFICATION) == 0
 
 

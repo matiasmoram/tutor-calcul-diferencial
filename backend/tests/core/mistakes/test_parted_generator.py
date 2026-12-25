@@ -156,7 +156,7 @@ async def test_a_resolution_that_never_passes_fails_the_generation() -> None:
     )
     with pytest.raises(MistakeGenerationFailedException) as e:
         await parted_generator(llm).generate(problem_source(), "normal")
-    assert e.value.error_code == 502 and llm.log == []
+    assert e.value.error_code == 503 and llm.log == []
 
 
 async def test_a_corruption_refused_by_the_gates_is_retried_with_the_reasons() -> None:
@@ -238,7 +238,7 @@ async def test_a_generation_past_its_deadline_fails() -> None:
     generator = parted_generator(llm, seed=seed_choosing(2, 1), deadline_s=0.05)
     with pytest.raises(MistakeGenerationTimeoutException) as e:
         await asyncio.wait_for(generator.generate(problem_source(), "facil"), 10)
-    assert e.value.error_code == 502
+    assert e.value.error_code == 504
 
 
 async def test_theory_always_puts_an_error_in_the_statement_and_never_swaps_it() -> None:

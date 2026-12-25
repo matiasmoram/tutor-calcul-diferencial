@@ -72,11 +72,10 @@ class MistakeSessionAlreadyGradedException(MistakesException):
 
 
 class MistakeGenerationTimeoutException(MistakesException):
-    """The generation did not finish within its deadline (the attempts paid are in the call log). 502 like a failed
-    generation, so the API reports it as "La generació ha fallat: ..."."""
+    """The generation did not finish within its deadline (the attempts paid are in the call log)."""
 
     def __init__(self, deadline_s: float) -> None:
-        super().__init__(f"no s'ha pogut generar el document en {deadline_s:.0f} s: torna-ho a provar més tard", 502)
+        super().__init__("La generació ha trigat massa. Torna-ho a provar.", 504)
 
 
 class MistakeLayoutMismatchException(MistakesException):
@@ -125,11 +124,14 @@ class MistakePartsUnavailableException(MistakesException):
 
 
 class MistakeGenerationFailedException(MistakesException):
-    """Every attempt was rejected by validation or verification. 502 like any failed model stage, so the API
-    reports it as "La generació ha fallat: ..."."""
+    """Every attempt was rejected by validation or verification: the models answered, but nothing good enough."""
 
     def __init__(self, attempts: int, reasons: list[str] | None = None) -> None:
-        super().__init__(f"no s'ha pogut generar un document amb errors verificats després de {attempts} intents", 502)
+        super().__init__(
+            "Aquesta vegada no n'ha sortit cap de prou bo i l'hem descartat. Torna-ho a provar: cada intent és diferent.",
+            503,
+        )
+        self.attempts = attempts
         # Why each attempt was rejected: for professors and logs (`str(e)`), never in `message`, which the API shows.
         self.reasons = reasons or []
         if self.reasons:

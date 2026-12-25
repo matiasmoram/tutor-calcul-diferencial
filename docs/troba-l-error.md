@@ -144,7 +144,7 @@ The reasons of a rejection go back to stage B.
 compound. A chain tries its part up to 3 times (B then C, with the reasons of the last rejection). A part that keeps
 failing, or that the corrupter answers is unfit, is swapped for an unused part of the reserve (shared by the
 chains). The theory statement is never swapped and cannot be answered unfit: if it fails or the reserve is empty,
-the generation fails (502). The whole generation runs under the same deadline as above. Every stage's attempts are
+the generation fails (503). The whole generation runs under the same deadline as above. Every stage's attempts are
 stored with the resolution (stage A) and with each flawed part (B and C).
 
 ## Gates
@@ -260,8 +260,8 @@ A part with nothing marked is graded 0 with no model call.
 
 **Errors**: 404 unknown session, part without an error, or document; 409 a grading running for the session, a part
 sent out of order, a session of the other layout (each layout is graded only through its own endpoints), or nothing
-ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed generation; 504
-grading deadline.
+ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed model call; 503 no
+attempt to generate a document was good enough; 504 generation or grading deadline.
 
 ## Storage
 

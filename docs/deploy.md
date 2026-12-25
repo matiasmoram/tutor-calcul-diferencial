@@ -128,6 +128,12 @@ Behaviour of the service:
   could then choose its own address and bypass the limit. Behind a CDN, add its ranges.
 - The image runs as an unprivileged user, and uvicorn is PID 1, so `SIGTERM` runs the shutdown hooks.
 
+## Models through LAMB
+
+With `LLM_PROVIDER=lamb` LAMB's assistants answer every model call: [lamb.md](lamb.md). On Render, in `render.yaml`, set
+`LLM_PROVIDER` and `LAMB_BASE_URL`, declare `LAMB_API_KEY` and `LAMB_ASSISTANTS` with `sync: false`, and enter those two in
+the dashboard **before** deploying: without them the start is refused. `TUTOR_MODEL*` and `TUTOR_EFFORT*` do nothing.
+
 ## Models through a LiteLLM proxy
 
 With `LLM_PROVIDER=litellm` every model call goes to a LiteLLM proxy, such as the one behind LAMB's LLM access. The
@@ -194,8 +200,9 @@ and the previous version goes on serving. Columns the code does not know are no 
 
 | Variable | Default | What |
 |---|---|---|
-| `LLM_PROVIDER` | `openai` | `openai`, `anthropic`, `gemini`, `openrouter` or `litellm` |
+| `LLM_PROVIDER` | `openai` | `openai`, `lamb`, `anthropic`, `gemini`, `openrouter` or `litellm` |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` / `OPENROUTER_API_KEY` / `LITELLM_API_KEY` | — | Only the chosen provider's key is needed |
+| `LAMB_BASE_URL`, `LAMB_API_KEY`, `LAMB_ASSISTANTS` | — | `lamb` only, all three ([lamb.md](lamb.md)) |
 | `LITELLM_BASE_URL` | — | `litellm` only: the proxy's OpenAI-compatible URL, ending in `/v1`. Its model names go in `TUTOR_MODEL` / `TUTOR_MODEL_<STAGE>`; no effort is sent unless `TUTOR_EFFORT_<STAGE>` is set |
 | `TUTOR_MODEL_<STAGE>`, `TUTOR_EFFORT_<STAGE>` | per provider | Model and effort of one stage |
 | `TUTOR_MODEL` | — | One model for every stage, generation included; leave unset in production |

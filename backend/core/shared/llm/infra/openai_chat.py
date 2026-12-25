@@ -1,6 +1,7 @@
 """One call to an endpoint that speaks OpenAI's Chat Completions: what every such provider shares."""
 
-from collections.abc import Awaitable, Mapping
+import json
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 
 import openai
@@ -24,15 +25,22 @@ from core.shared.llm.infra.model_output import parse_json, plain_text
 from core.shared.llm.infra.provider_errors import provider_failure
 
 
+def _error_object(body: object) -> Mapping[str, object]:
+    """Where the SDK leaves OpenAI's `error` object."""
+    return body if isinstance(body, dict) else {}
+
+
 @dataclass(frozen=True)
 class Gateway:
-    """Who answers the endpoint, as far as failures go."""
+    """What differs between the endpoints: their failures, and how the JSON of their answers is read."""
 
     name: str  # in the log
     budget_refusals: frozenset[str] = frozenset()  # the `type` of a 429 that refuses a spent budget
+    error_object: Callable[[object], Mapping[str, object]] = _error_object  # its error in the body of an answer
     # Whether a call whose connection breaks is made once more, so as not to throw away the paid calls of the turn before
     # it. For a gateway that retries its providers itself: an answer of its own, or silence, is never asked for again.
     reconnect: bool = False
+    loads: Callable[[str], object] = json.loads  # how the JSON of an answer is read
 
 
 class ChatEndpoint:
@@ -58,7 +66,7 @@ class ChatEndpoint:
         with billed(meta):
             if not response.choices:
                 raise LLMError(f"{stage}: an answer without choices")
-            return _answer(stage, request, response.choices[0]), meta
+            return _answer(stage, request, response.choices[0], self._gateway.loads), meta
 
     async def _create(self, call: Mapping[str, object]) -> ChatCompletion:
         create = self._client.chat.completions.create
@@ -80,7 +88,7 @@ class ChatEndpoint:
             if e.code == "insufficient_quota":
                 logger.error("LLM quota exhausted, not retrying: {}", e.message)
                 raise LLMQuotaExhaustedError(e.message) from e
-            error = e.body if isinstance(e.body, dict) else {}  # OpenAI's `error` object
+            error = self._gateway.error_object(e.body)
             if error.get("type") in self._gateway.budget_refusals:
                 detail = str(error.get("message") or e.message)
                 logger.warning("LLM usage limit reached: {}", detail)
@@ -105,7 +113,7 @@ def user_message(text: str, image: Image | None) -> dict[str, object]:
     }
 
 
-def _answer(stage: Stage, request: LLMRequest, choice: Choice) -> JsonObject:
+def _answer(stage: Stage, request: LLMRequest, choice: Choice, loads: Callable[[str], object]) -> JsonObject:
     if choice.message.refusal:
         raise LLMError(f"{stage}: model refused ({choice.message.refusal})")
     if choice.finish_reason == "length":
@@ -114,4 +122,4 @@ def _answer(stage: Stage, request: LLMRequest, choice: Choice) -> JsonObject:
         raise LLMError(f"{stage}: empty response (finish_reason={choice.finish_reason})")
     if request.schema is None:
         return plain_text(stage, choice.message.content)
-    return parse_json(stage, choice.message.content)
+    return parse_json(stage, choice.message.content, loads)

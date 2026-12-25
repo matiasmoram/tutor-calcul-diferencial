@@ -177,7 +177,10 @@ def report(outcomes: list[Outcome]) -> Iterator[str]:
 
 async def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
-    llm = make_llm_client(Config())
+    config = Config()
+    if config.LLM_PROVIDER == "lamb":  # these prompts are nobody's: every call would test the general assistant only
+        raise SystemExit("LLM_PROVIDER=lamb: use scripts/lamb_assistants.py check and scripts/eval/smoke_turn.py")
+    llm = make_llm_client(config)
     outcomes = await run(llm, plan(llm.model_for))
     print("\n".join(report(outcomes)))
     return 1 if any(o.problem for o in outcomes) else 0

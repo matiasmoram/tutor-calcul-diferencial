@@ -4,7 +4,14 @@ import pytest
 
 from settings import LLM_PROVIDERS, Config, api_key_variable
 
-KEYS = ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "LITELLM_API_KEY")
+KEYS = (
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "GEMINI_API_KEY",
+    "OPENROUTER_API_KEY",
+    "LITELLM_API_KEY",
+    "LAMB_API_KEY",
+)
 
 
 @pytest.fixture(autouse=True)
@@ -14,6 +21,8 @@ def clean_environment(monkeypatch: pytest.MonkeyPatch) -> None:
         "DATABASE_URL",
         "LLM_PROVIDER",
         "LITELLM_BASE_URL",
+        "LAMB_BASE_URL",
+        "LAMB_ASSISTANTS",
         "LTI_CONSUMER_KEY",
         "LTI_SECRET",
         "LTI_PREVIOUS_SECRET",

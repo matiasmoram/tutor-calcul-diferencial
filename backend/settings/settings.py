@@ -16,6 +16,8 @@ API_KEY_VARIABLES: Mapping[str, str] = {
     "openrouter": "OPENROUTER_API_KEY",
     # Any LiteLLM proxy (LAMB's LLM access is one): its base URL is LITELLM_BASE_URL, its models are the proxy's names.
     "litellm": "LITELLM_API_KEY",
+    # LAMB's published assistants: its URL is LAMB_BASE_URL, the assistants are LAMB_ASSISTANTS.
+    "lamb": "LAMB_API_KEY",
 }
 LLM_PROVIDERS = tuple(API_KEY_VARIABLES)
 
@@ -34,6 +36,9 @@ class Config:
         self.TUTOR_MODEL: str | None = os.getenv("TUTOR_MODEL") or None
         # LLM_PROVIDER=litellm: the proxy's OpenAI-compatible base URL, ending in /v1.
         self.LITELLM_BASE_URL: str | None = os.getenv("LITELLM_BASE_URL") or None
+        # LLM_PROVIDER=lamb: LAMB's URL, ending in /v1, and the assistants, as scripts/lamb_assistants.py prints them.
+        self.LAMB_BASE_URL: str | None = os.getenv("LAMB_BASE_URL") or None
+        self.LAMB_ASSISTANTS: str | None = os.getenv("LAMB_ASSISTANTS") or None
         self.PROFESSOR_KEY: str | None = os.getenv("TUTOR_CLAU_PROFESSOR") or None
         # LTI 1.1 launches from a learning platform: the credentials shared with it and the URL students reach this
         # server at (the platform signs it). All three or none.
@@ -94,6 +99,9 @@ class Config:
         problems = [] if self.api_key(variable) else [f"{variable} is not set (LLM_PROVIDER={self.LLM_PROVIDER})"]
         if self.LLM_PROVIDER == "litellm" and not self.LITELLM_BASE_URL:
             problems.append("LITELLM_BASE_URL is not set (LLM_PROVIDER=litellm)")
+        if self.LLM_PROVIDER == "lamb":
+            settings = {"LAMB_BASE_URL": self.LAMB_BASE_URL, "LAMB_ASSISTANTS": self.LAMB_ASSISTANTS}
+            problems += [f"{name} is not set (LLM_PROVIDER=lamb)" for name, value in settings.items() if not value]
         launch = {
             "LTI_CONSUMER_KEY": self.LTI_CONSUMER_KEY,
             "LTI_SECRET": self.LTI_SECRET,

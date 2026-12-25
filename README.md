@@ -169,6 +169,7 @@ Content and live-model tools (the last three need an API key):
 - `scripts/check_cas.py`: self-test of the sympy leak checker over every sheet.
 - `scripts/tutor_cli.py`: a professor's download of their activity's record ([docs/export.md](docs/export.md)).
 - `scripts/check_provider.py`: one real call of each kind (strict JSON, plain text, image) per configured model.
+- `scripts/lamb_assistants.py`: creates, updates and checks the tutor's assistants in LAMB.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.
 - `scripts/eval/model_study.py`: the same scripted conversations under several model configurations.
@@ -177,12 +178,13 @@ Content and live-model tools (the last three need an API key):
 
 All settings are environment variables; [.env.example](.env.example) lists and explains every one.
 
-- `LLM_PROVIDER`: `openai` (default), `anthropic`, `gemini`, `openrouter` or `litellm` (a LiteLLM proxy, see
+- `LLM_PROVIDER`: `lamb` (LAMB's assistants: [docs/lamb.md](docs/lamb.md)), `openai` (default),
+  `anthropic`, `gemini`, `openrouter` or `litellm` (a LiteLLM proxy, see
   [docs/deploy.md](docs/deploy.md#models-through-a-litellm-proxy)), with that provider's API key.
 - `TUTOR_MODEL_<STAGE>` / `TUTOR_EFFORT_<STAGE>`: model and reasoning effort per stage. There are 12 stages, from
   `diagnosis`, `reply`, `guard` and `transcription` to the generation, verification and grading stages of each mode;
   defaults per provider are in `backend/core/shared/llm/infra/stage_configs.py`. Production uses a small model for the
-  tutor stages and the gradings and a larger one for generation and verification.
+  tutor stages and the gradings and a larger one for generation and verification. With `lamb` each assistant has its own.
 - `DATABASE_URL` (unset: `data/tutor.db`; required in production), `TUTOR_CLAU_PROFESSOR`, `TUTOR_DEMO`,
   `TUTOR_GENERACIO`, rate limits, generation deadlines and the sympy worker pool.
 

@@ -52,6 +52,9 @@ student unless a provider repeats it in an error.
 No stage sends a name, a code, an activity or an address: the model does not know whose text it reads. Content can
 therefore be generated with a provider that student text must not reach.
 
+With `LLM_PROVIDER=lamb` every call goes to LAMB's server, and from there to the provider behind the model of each
+assistant. What LAMB itself keeps of a call has not been checked.
+
 With `LLM_PROVIDER=litellm` every call goes to the proxy, and from there to whatever it has behind each model name.
 
 ## Third parties

@@ -548,10 +548,16 @@ def summary_md(groups: dict[str, Json], convs: list[Json], meta: Json) -> str:
 
 
 def parse_model(spec: str, stage: Stage) -> LLMClient:
-    """`model[:effort]`; a model id with '/' goes to OpenRouter, `gemini*` to Gemini, anything else to OpenAI."""
+    """`model[:effort]`; a model id with '/' goes to OpenRouter, `gemini*` to Gemini, `lamb` to LAMB, anything else to
+    OpenAI."""
     model, _, effort = spec.partition(":")
-    prov = "openrouter" if "/" in model else "gemini" if model.startswith("gemini") else "openai"
-    return stage_client(prov, {stage: StageConfig(model, effort or "low", max_tokens=8000)}, CALL_TIMEOUT_S)
+    if model == "lamb":
+        provider = "lamb"
+    elif "/" in model:
+        provider = "openrouter"
+    else:
+        provider = "gemini" if model.startswith("gemini") else "openai"
+    return stage_client(provider, {stage: StageConfig(model, effort or "low", max_tokens=8000)}, CALL_TIMEOUT_S)
 
 
 def sample_exercises(exercises: Mapping[str, Exercise], n: int, seed: int) -> list[str]:

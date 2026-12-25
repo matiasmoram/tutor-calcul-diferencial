@@ -134,6 +134,21 @@ async def test_a_call_has_one_time_limit_and_is_not_made_again(stage: Stage, sec
     assert [(t["connect"], t["read"]) for t in limits] == [(5, seconds)]
 
 
+async def test_a_broken_connection_is_tried_once_more() -> None:
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        raise httpx.ConnectError("reset", request=request)
+
+    transport = httpx.MockTransport(handler)
+    sdk = openai.AsyncOpenAI(api_key="k", max_retries=0, http_client=httpx.AsyncClient(transport=transport))
+    with pytest.raises(LLMProviderError):
+        await LambLLMClient(sdk, ASSISTANTS).structured(Stage.DIAGNOSIS, LLMRequest(STORED, "pregunta", SCHEMA))
+    assert calls == 2
+
+
 async def test_a_nearly_valid_answer_is_repaired_and_then_held_to_the_schema() -> None:
     data, _ = await _client([], '{"nota": "bé"}}').structured(Stage.DIAGNOSIS, LLMRequest(STORED, "user", SCHEMA))
     assert data == {"nota": "bé"}

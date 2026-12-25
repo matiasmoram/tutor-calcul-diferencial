@@ -39,6 +39,7 @@ def test_what_fits_nowhere_outside_the_strings_is_dropped(written: str) -> None:
         '{"num": 01}',
         '{"num": 1/2}',
         '{"a": "x"}}}}} ]]]]] {"',
+        '{"a": [' + '{"b": "x"}},' * 5 + '{"b": "x"}]}',  # too much to be a slip
     ],
 )
 def test_an_answer_that_lost_something_or_has_two_readings_is_refused(written: str) -> None:
@@ -54,6 +55,7 @@ def test_an_answer_that_lost_something_or_has_two_readings_is_refused(written: s
         (r"$$\nabla f = \lambda\nabla\Phi$$", r"$$\nabla f = \lambda\nabla\Phi$$"),
         (r"$\{x \in \mathbb{R}\}$ i $\\{y\\}$", r"$\{x \in \mathbb{R}\}$ i $\{y\}$"),
         (r"$\\begin{pmatrix}1\\\\2\\end{pmatrix}$ i $\Phi$", r"$\begin{pmatrix}1\\2\end{pmatrix}$ i $\Phi$"),
+        (r"$0\\le\\frac12$, $\\cos\\theta$ i $\Phi$", r"$0\le\frac12$, $\cos\theta$ i $\Phi$"),
         (r"Per $\Phi$:\nSigui \"a\" \u00e9s", 'Per $\\Phi$:\nSigui "a" és'),
     ],
 )
@@ -68,10 +70,12 @@ def test_latex_with_undoubled_backslashes_is_read_as_written(written: str, read:
         r"$H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}, \lambda$",
         r"$\begin{cases}x\\\frac{1}{2}\end{cases}, \lambda$",
         r"$\sum_{a\\b} \lambda$",
+        r"$\begin{aligned}f&=x\\&=y\end{aligned}, \lambda$",
+        r"$\lambda=1$\ni $x=0$",
     ],
 )
-def test_undoubled_latex_with_a_row_break_is_refused_rather_than_misread(written: str) -> None:
-    """Read as JSON, the matrix would lose its row."""
+def test_undoubled_latex_with_two_readings_is_refused_rather_than_misread(written: str) -> None:
+    """Read as JSON, a matrix would lose its row; read as LaTeX, a new line would become a command."""
     with pytest.raises(json.JSONDecodeError):
         loads(f'{{"t": "{written}"}}')
 

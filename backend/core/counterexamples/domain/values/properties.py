@@ -28,7 +28,22 @@ PropertyKind = Literal[
     "no_diferenciable",
     "parcial_discontinua",
     "creuades_diferents",
+    "classe_c2",
+    "lagrange_critic",
+    "gradient_no_nul",
+    "gradient_nul",
+    "minim_condicionat",
+    "maxim_condicionat",
+    "no_extrem_condicionat",
+    "no_extrem_lliure",
+    "hessiana_f_positiva",
+    "hessiana_lagrange_nulla",
+    "hessiana_lagrange_indefinida",
 ]
+
+# The variety of the Tema 6 challenges, M = {y = x^2}, as the path t -> (t, t^2): regular, and curved, so the multiplier
+# adds something to the second-order condition (on a line, the hessian of f alone would do).
+VARIETY = ("t", "t**2")
 
 # What the student must add to the function: nothing, 1-2 paths, a radial bound, a direction, or a partial + a path.
 # "camins_opcionals": the checker first tries to decide without one (e.g. a directional derivative that is not
@@ -144,5 +159,76 @@ PROPERTIES: Mapping[PropertyKind, PropertyInfo] = {
             certificate="cap",
             help="",
         ),
+        PropertyInfo(
+            kind="classe_c2",
+            label="$f$ és de classe $\\mathcal{C}^2$ a prop de l'origen",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="lagrange_critic",
+            label="Existeix $\\lambda$ amb $\\nabla f(0,0)=\\lambda\\nabla\\Phi(0,0)$, on $\\Phi(x,y)=y-x^2$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="gradient_no_nul",
+            label="$\\nabla f(0,0)\\ne(0,0)$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="gradient_nul",
+            label="$\\nabla f(0,0)=(0,0)$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="minim_condicionat",
+            label="L'origen és un mínim local estricte de $f$ condicionat a $M$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="maxim_condicionat",
+            label="L'origen és un màxim local estricte de $f$ condicionat a $M$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="no_extrem_condicionat",
+            label="L'origen no és un extrem local de $f$ condicionat a $M$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="no_extrem_lliure",
+            label="L'origen no és un extrem local de $f$ a $\\mathbb{R}^2$",
+            certificate="camins",
+            help="Dona dos camins $(x(t),y(t))\\to(0,0)$ quan $t\\to0^+$: un on $f>f(0,0)$ i un altre on $f<f(0,0)$.",
+        ),
+        PropertyInfo(
+            kind="hessiana_f_positiva",
+            label="$q_{Hf(0,0)}$ és definida positiva sobre $T_M(0,0)$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="hessiana_lagrange_nulla",
+            label="$q_{HF(0,0)}$ és nul·la sobre $T_M(0,0)$, on $F=f-\\lambda\\Phi$",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="hessiana_lagrange_indefinida",
+            label="$q_{HF(0,0)}$ és indefinida a $\\mathbb{R}^2$, on $F=f-\\lambda\\Phi$",
+            certificate="cap",
+            help="",
+        ),
     )
 }
+
+# The properties about f on the variety: a challenge with one of them is about it, and the plot draws it.
+CONDITIONED: frozenset[PropertyKind] = frozenset(
+    {"lagrange_critic", "minim_condicionat", "maxim_condicionat", "no_extrem_condicionat"}
+)

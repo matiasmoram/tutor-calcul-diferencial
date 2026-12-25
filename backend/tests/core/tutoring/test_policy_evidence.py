@@ -230,3 +230,33 @@ def test_a_result_the_code_recognises_is_never_called_wrong() -> None:
     assert plan.action != "questionar_resultat"
     plan, _ = decide(T53, d, SessionState(), ["he desenvolupat i en el punt surt 2.2"])
     assert plan.action == "questionar_resultat"
+
+
+def _conversation(*results: str) -> str:
+    """The action that answers the message completing the last step, after messages with these results (as diagnosed)."""
+    *first, last = EX4C.step_ids
+    before = dict.fromkeys(first, "completat")
+    state = SessionState(completed=list(first), student_attempts=1)
+    for result in results:
+        d = diagnosis(steps=before | {last: "en_curs"}, resultat_proposat=result, nivell_desorientacio="en_cami")
+        _, state = decide(EX4C, d, state, ["treball"])
+    done = diagnosis(steps=before | {last: "completat"}, nivell_desorientacio="en_cami")
+    return decide(EX4C, done, state, ["i per tant ja ho tinc justificat"]).plan.action
+
+
+def test_a_right_result_given_before_its_justification_is_not_asked_for_again() -> None:
+    assert _conversation("correcte") == "tancar"
+    assert _conversation("correcte", "cap") == "tancar"
+
+
+def test_the_exercise_never_closes_on_a_result_the_student_has_taken_back() -> None:
+    assert _conversation() == "demanar_conclusio"
+    assert _conversation("correcte", "incorrecte") == "demanar_conclusio"
+    assert _conversation("incorrecte", "correcte") == "tancar"
+
+
+def test_a_list_of_guesses_gives_no_credit() -> None:
+    """The right one is in the text, but the diagnosis does not take it as the student's answer."""
+    first = diagnosis(intencio="pregunta_conceptual")
+    _, state = decide(EX4C, first, SessionState(), ["el límit és $0$? o és $1$?"])
+    assert not state.result_given

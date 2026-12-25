@@ -13,6 +13,7 @@ from collections.abc import Callable, Mapping
 
 import sympy as sp
 
+from core.counterexamples.domain.services.deciders import conditioned
 from core.counterexamples.domain.services.deciders.bounds import bound
 from core.counterexamples.domain.services.deciders.context import (
     BadCertificate,
@@ -58,6 +59,17 @@ _DECIDERS: Mapping[PropertyKind, Callable[[Ctx], tuple[VerdictStatus, str]]] = {
     "no_diferenciable": not_differentiable,
     "parcial_discontinua": partial_discontinuous,
     "creuades_diferents": mixed_partials,
+    "classe_c2": conditioned.smooth,
+    "lagrange_critic": conditioned.lagrange_point,
+    "gradient_no_nul": conditioned.gradient_nonzero,
+    "gradient_nul": conditioned.gradient_zero,
+    "minim_condicionat": conditioned.strict_minimum,
+    "maxim_condicionat": conditioned.strict_maximum,
+    "no_extrem_condicionat": conditioned.no_conditioned_extremum,
+    "no_extrem_lliure": conditioned.no_free_extremum,
+    "hessiana_f_positiva": conditioned.f_hessian_positive_on_tangent,
+    "hessiana_lagrange_nulla": conditioned.lagrangian_null_on_tangent,
+    "hessiana_lagrange_indefinida": conditioned.lagrangian_indefinite,
 }
 
 

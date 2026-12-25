@@ -13,6 +13,7 @@ from core.counterexamples.domain.services.deciders.sampling import (
     SWEEP_RADII,
 )
 
+DENOMINATOR_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
 _HOLE = (
     "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Si la fórmula té un forat (p. ex. "
     "$\\sin(1/x)$), canvia-la per una definida a tot arreu (p. ex. $\\sin(1/(x^2+y^2))$)."
@@ -68,8 +69,9 @@ def _undefined_at(g: sp.Expr, x: sp.Expr, y: sp.Expr, where: str) -> str:
 
 
 def _check_denominator(g: sp.Expr) -> None:
-    """A denominator that changes sign on a circle around the origin vanishes there: f has a hole along a curve
-    (x^4/(y-x^2) is undefined on the whole parabola), which no fixed set of probe points can be relied on to hit.
+    """A denominator that is positive at a point and negative at another vanishes on the way: f has a hole along a curve
+    (x^4/(y-x^2) is undefined on the whole parabola, 1/(1-x) on a line), which no fixed set of probe points can be
+    relied on to hit. Near the origin first, then away from it.
 
     The denominator is kept as written (no expansion: (y-x^4)^2+x^20 expanded loses its sign to rounding), floats
     only find candidates, and a sign change counts only once confirmed at exact points to 50 digits."""
@@ -83,12 +85,12 @@ def _check_denominator(g: sp.Expr) -> None:
         d_num = float_function(den, (X, Y))
     except Exception:
         return
-    for r in (0.1, 1e-3, 1e-6):
+    seen: dict[bool, tuple[float, float]] = {}
+    for r in DENOMINATOR_RADII:
         thetas = (
             *SWEEP_ANGLES,
             *(b + s * r**p for b in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2) for s in (1, -1) for p in HUG_POWERS),
         )
-        seen: dict[bool, tuple[float, float]] = {}
         for theta in thetas:
             x, y = r * math.cos(theta), r * math.sin(theta)
             v = real(safe(d_num, x, y))
@@ -99,6 +101,6 @@ def _check_denominator(g: sp.Expr) -> None:
                 seen[exact > 0] = (x, y)
             if len(seen) == 2:
                 raise BadFunction(
-                    f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe prop de l'origen, així que s'hi anul·la: "
-                    f"$f$ no hi està definida. {_HOLE}"
+                    f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe, així que s'anul·la en alguna "
+                    f"corba, i $f$ {_HOLE}"
                 )

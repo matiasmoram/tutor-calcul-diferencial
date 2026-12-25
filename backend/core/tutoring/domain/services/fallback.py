@@ -31,7 +31,7 @@ def fallback_message(ex: Exercise, plan: Plan, theory: Sequence[TheoryItem] = ()
 
     It delivers what the plan promised at its level (objective at 1, idea at 2-3, full step at 4), so the hint
     ladder never records a level the student did not receive. Authored step texts never match a regex the plan
-    vetoes (see policy._forbidden_patterns and scripts/check_fitxes.py)."""
+    vetoes (see content_gate._forbidden_patterns and scripts/check_fitxes.py)."""
     if plan.action == "mostrar_conclusio":
         return f"Amb tots els passos resolts, la conclusió és: {ex.result.value.strip()} Ho veus clar?"
     if plan.action in FIXED_MESSAGES:

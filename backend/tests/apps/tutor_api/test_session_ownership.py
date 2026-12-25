@@ -5,6 +5,7 @@ import base64
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx import Response
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.shared.llm.client import JsonObject, Stage
@@ -20,7 +21,8 @@ STARTS: dict[str, tuple[str, JsonObject]] = {
     "afirmacions": ("/api/afirmacions/sessions", {"font": "T2.12", "dificultat": "facil"}),
 }
 # Everything that can be done with a session once it is open.
-ACTIONS: list[tuple[str, str, JsonObject]] = [
+ACTIONS: list[tuple[str, str, JsonObject | None]] = [  # no body: it is read
+    ("tutor", "/api/sessions/{id}", None),
     ("tutor", "/api/sessions/{id}/missatges", {"text": "hola"}),
     ("tutor", "/api/sessions/{id}/transcripcio", {"imatge": PHOTO}),
     ("errades", "/api/errades/sessions/{id}/correccio", {"anotacions": []}),
@@ -43,6 +45,10 @@ def _start(api: TestClient, mode: str, headers: dict[str, str]) -> str:
     return out.json()["session_id"]
 
 
+def _act(api: TestClient, url: str, body: JsonObject | None, headers: dict[str, str]) -> Response:
+    return api.request("GET" if body is None else "POST", url, json=body, headers=headers)
+
+
 def test_the_actions_cover_every_route_on_a_session(api: TestClient) -> None:
     routes = {
         path.replace("{session_id}", "{id}").replace("{part}", "1").replace("{statement_id}", "a1")
@@ -54,22 +60,22 @@ def test_the_actions_cover_every_route_on_a_session(api: TestClient) -> None:
 
 @pytest.mark.parametrize(("mode", "url", "body"), ACTIONS, ids=[a[1] for a in ACTIONS])
 def test_a_session_is_unknown_to_anyone_but_the_student_who_opened_it(
-    lti: TestClient, scripted_llm: ScriptedLLMClient, mode: str, url: str, body: JsonObject
+    lti: TestClient, scripted_llm: ScriptedLLMClient, mode: str, url: str, body: JsonObject | None
 ) -> None:
     session = url.format(id=_start(lti, mode, entered(lti)))
     for stranger in (entered(lti, user_id="9999"), entered(lti, resource_link_id="another activity"), {}):
-        out = lti.post(session, json=body, headers=stranger)
+        out = _act(lti, session, body, stranger)
         assert out.status_code == 404 and out.json()["detail"] == "Sessió desconeguda"
     assert not scripted_llm.requests
 
 
 @pytest.mark.parametrize(("mode", "url", "body"), ACTIONS, ids=[a[1] for a in ACTIONS])
 def test_an_anonymous_session_is_unknown_to_whoever_entered(
-    lti: TestClient, scripted_llm: ScriptedLLMClient, mode: str, url: str, body: JsonObject
+    lti: TestClient, scripted_llm: ScriptedLLMClient, mode: str, url: str, body: JsonObject | None
 ) -> None:
     session = url.format(id=_start(lti, mode, {}))
     for stranger in (entered(lti), entered(lti, roles="Instructor")):
-        assert lti.post(session, json=body, headers=stranger).status_code == 404
+        assert _act(lti, session, body, stranger).status_code == 404
     assert not scripted_llm.requests
 
 

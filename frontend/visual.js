@@ -827,7 +827,7 @@
     const surfaceOn = () => S.kind === "f" && (full3d() || S.view === "superficie");
 
     function link3d(rebuild3 = false) {
-      if (!surfaceOn() || !S.main) return;
+      if (!surfaceOn() || !S.main) { el.busy.textContent = ""; return; }
       const p = S.mode === "limit" ? limitPoint() : S.p;
       if (rebuild3) { surfaceScene(); return; }
       const v = S.F(...p);

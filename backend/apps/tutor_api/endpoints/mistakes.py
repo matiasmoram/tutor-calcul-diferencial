@@ -198,7 +198,9 @@ async def grade_annotations(
     config: Config = Depends(get_config),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> MistakeGradingResponse:
-    ensure_api_key(config)
+    """Grades the whole document once. A document with nothing marked needs no model."""
+    if body.anotacions:
+        ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
         outcome = await grader.grade(sid, body.anotacions, requester)

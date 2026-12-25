@@ -11,6 +11,16 @@ from core.shared.llm.client import JsonObject, MalformedOutputError
 # happens with \b, \t, \r, and \n before a letter ("\\neq" -> newline + "eq"). These characters never appear
 # in legitimate tutor text, so they are mapped back to the LaTeX backslash.
 _JSON_ESCAPES = {"\b": "\\b", "\f": "\\f", "\t": "\\t", "\r": "\\r"}
+_FORMULA = re.compile(r"\$\$.*?\$\$|\$[^$]*\$", re.DOTALL)
+# A display formula is often laid out in lines, so there a newline counts as damage only before the rest of a command
+# that nothing else begins with: "$$\nu = 1$$" may be a line that starts with u.
+_INLINE_NEWLINE = re.compile(r"\n(?=[a-zA-Z])")
+_DISPLAY_NEWLINE = re.compile(r"\n(?=(?:abla|eq|eg|otin|exists|subseteq)(?![a-zA-Z]))")
+
+
+def _repair_newlines(formula: re.Match[str]) -> str:
+    damage = _DISPLAY_NEWLINE if formula[0].startswith("$$") else _INLINE_NEWLINE
+    return damage.sub(r"\\n", formula[0])
 
 
 def repair_latex[T](value: T) -> T:
@@ -19,11 +29,7 @@ def repair_latex[T](value: T) -> T:
         repaired = value
         for ch, rep in _JSON_ESCAPES.items():
             repaired = repaired.replace(ch, rep)
-        # newline directly followed by a LaTeX command name inside $...$, e.g. "\nabla", "\neq", "\nu"
-        parts = repaired.split("$")
-        for i in range(1, len(parts), 2):
-            parts[i] = re.sub(r"\n(?=[a-zA-Z])", r"\\n", parts[i])
-        return "$".join(parts)  # type: ignore[return-value]
+        return _FORMULA.sub(_repair_newlines, repaired)  # type: ignore[return-value]
     if isinstance(value, list):
         return [repair_latex(v) for v in value]  # type: ignore[return-value]
     if isinstance(value, dict):

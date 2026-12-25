@@ -12,6 +12,13 @@ def test_repair_latex_undoes_json_escape_damage() -> None:
     assert repair_latex("línia\nnova fora de fórmules") == "línia\nnova fora de fórmules"
 
 
+def test_repair_latex_in_a_display_formula_keeps_its_lines() -> None:
+    assert repair_latex("$$\nabla f = 0$$ i $a \neq b$") == "$$\\nabla f = 0$$ i $a \\neq b$"
+    assert repair_latex("$$\nabla f \neq 0$$") == "$$\\nabla f \\neq 0$$"
+    laid_out = "$$\nf(x) = x^2\n$$\nu és una funció i $$\nu = 1\n$$"
+    assert repair_latex(laid_out) == laid_out
+
+
 def test_invalid_json_is_an_llm_error() -> None:
     with pytest.raises(LLMError):
         parse_json("diagnosis", "{not json")

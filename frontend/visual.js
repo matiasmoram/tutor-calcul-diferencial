@@ -460,7 +460,7 @@
         o.handles.push({ id: "point", p: S.p, kind: "point" });
       } else if (m === "limit") {
         const a = limitPoint();
-        (S.paths || []).forEach((p, i) => o.paths.push({ pts: hostPath(p, a), dash: i ? [7, 5] : [], label: String(i + 1) }));
+        (S.paths || []).forEach((p, i) => o.paths.push({ pts: hostPath(p, a), dash: i && !p.name ? [7, 5] : [], label: p.name || String(i + 1) }));
         if (S.own) {
           o.paths.push({ pts: ownPath(a, 8), label: S.paths?.length ? "" : "" });
           o.handles.push({ id: "path", p: pathHandle(a), kind: "ink", r: 7 });
@@ -529,6 +529,8 @@
         const t = 1e-3 * 10 ** ((k / 120) * 3);  // t from 0.001 to 1
         out.push([x.f(t), y.f(t)]);
       }
+      // A named path is a set the question is about, not an approach: both sides of the point.
+      if (p.name) for (let k = 0; k <= 120; k++) out.unshift([x.f(-k / 120), y.f(-k / 120)]);
       return out.filter((q) => q.every(Number.isFinite));
     }
     function pathFn(src) {
@@ -747,7 +749,7 @@
     function hostText(a) {
       const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => S.F(x.f(t), y.f(t)))); return r; };
       void a;
-      return (S.paths || []).map((p, i) => { const r = one(p); return r ? `Camí ${i + 1}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
+      return (S.paths || []).map((p, i) => { const r = one(p); return r ? `${p.name ? `Sobre ${p.name}` : `Camí ${i + 1}`}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
     }
 
     function regionText() {
@@ -1162,7 +1164,7 @@
     S.modeSet = false;
     if (modeGiven && modeGiven !== "canvi" && modeGiven !== "regio") { S.mode = modeGiven; S.modeSet = true; }
     if (opts.mode === "extrems" && opts.constraints?.length) S.consText = opts.constraints.join("\n");
-    S.own = opts.paths === undefined || opts.paths === null || (opts.paths && opts.paths.length > 0 ? false : true);
+    S.own = opts.paths === undefined || opts.paths === null || !opts.paths.some((p) => !p.name);
     if (opts.window) S.win = opts.window;
     S.taylorShown = /Taylor|polinomi/i.test(opts.taylorHint || "");
     if (!S.a) {

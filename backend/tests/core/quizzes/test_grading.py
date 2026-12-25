@@ -94,6 +94,8 @@ async def test_transcribed_value_must_be_the_one_the_student_wrote(session_provi
         ("m/(1+m**2)", r"dona $\frac{m}{1+m^2}$, que depèn de m", True),
         ("0", "sobre y=mx dona 0", True),
         ("0", "sobre y=mx dona zero", False),
+        ("0.333", r"val $\frac{1}{3}$", False),  # rounded by the transcriber: checking it would fail a right answer
+        ("0.7071", r"val $\frac{\sqrt{2}}{2}$", False),
     ],
 )
 def test_fidelity_of_transcribed_values(value: str, quote: str, ok: bool) -> None:

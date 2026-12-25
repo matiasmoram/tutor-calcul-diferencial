@@ -116,6 +116,7 @@ class SpecResponse(SpecSummaryResponse):
     enunciat: str
     pista: str
     teoria: list[TheoryItemResponse]  # the definitions and results the challenge is about, shown from the start
+    varietat: Path | None  # what the extrema are conditioned to, as a path: the plot draws it
     exemple: ExampleResponse | None  # professors only: students see it once they pass
 
     @classmethod
@@ -130,6 +131,7 @@ class SpecResponse(SpecSummaryResponse):
             enunciat=spec.statement,
             pista=spec.hint,
             teoria=_items(course, spec.theory),
+            varietat=spec.variety,
             exemple=ExampleResponse.from_entity(example, course) if with_example else None,
         )
 

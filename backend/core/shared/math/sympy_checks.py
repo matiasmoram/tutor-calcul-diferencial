@@ -22,7 +22,7 @@ from typing import Literal
 
 import sympy as sp
 from pydantic import BaseModel, ConfigDict, Field
-from sympy.parsing.sympy_parser import convert_xor, parse_expr, standard_transformations
+from sympy.parsing.sympy_parser import convert_xor, parse_expr, rationalize, standard_transformations
 
 from core.shared.domain.contract import catalan_alias
 
@@ -97,9 +97,11 @@ class CheckResult(BaseModel):
     detail: str = Field(default="", validation_alias=catalan_alias("detall", "detail"), serialization_alias="detall")
 
 
-def parse(text: str, evaluate: bool = True) -> sp.Expr:
+def parse(text: str, evaluate: bool = True, exact_decimals: bool = False) -> sp.Expr:
     """sympy expression from an untrusted string: whitelisted characters and names only. `evaluate=False` only builds
-    the tree (cheap and bounded: safe outside a worker); `True` also computes it (`9**9**9**9`, `limit(...)`)."""
+    the tree (cheap and bounded: safe outside a worker); `True` also computes it (`9**9**9**9`, `limit(...)`).
+    `exact_decimals`: 0.1 is 1/10, the number written, and not a Float, which may be a rounded value: for a function that
+    is exactly what was written, where 0.1 + 0.2 - 0.3 has to be 0."""
     text = (text or "").strip()
     if not text:
         raise InvalidExpression("expressió buida")
@@ -115,7 +117,7 @@ def parse(text: str, evaluate: bool = True) -> sp.Expr:
             text,
             local_dict=dict(SYMBOLS) | dict(FUNCTIONS),
             global_dict=dict(_PARSER_GLOBALS),
-            transformations=(*standard_transformations, convert_xor),
+            transformations=(*standard_transformations, convert_xor, *([rationalize] if exact_decimals else [])),
             evaluate=evaluate,
         )
     except Exception as e:  # sympy raises many types on malformed input

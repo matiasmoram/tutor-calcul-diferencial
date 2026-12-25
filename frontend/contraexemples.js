@@ -221,6 +221,7 @@ function cePlotOptions() {
     if (Number.isFinite(u) && Number.isFinite(w) && (u || w)) o.direction = [u, w];
   }
   if (/diferenciable|parcial|direccional/i.test(p?.etiqueta || "") && kind !== "camins") o.mode = "derivades";
+  if (CE.repte.varietat) o.paths.push({ ...CE.repte.varietat, name: "M" });  // what the extrema are conditioned to
   return o;
 }
 

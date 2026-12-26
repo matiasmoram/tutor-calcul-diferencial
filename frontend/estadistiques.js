@@ -35,7 +35,10 @@ async function viewEstadistiques() {
       const grafic = cos.querySelector(".weeks");
       if (grafic) grafic.scrollLeft = grafic.scrollWidth;  // what does not fit is the oldest weeks
     } catch (err) {
-      if (vigent()) cos.replaceChildren(el("p", { role: "alert", text: err.message }));
+      if (!vigent()) return;
+      const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
+      torna.addEventListener("click", () => carrega());
+      cos.replaceChildren(el("p", { role: "alert", text: err.message }), el("div", { class: "tools" }, torna));
     } finally {
       if (meva === darrera) cos.classList.remove("busy");
     }

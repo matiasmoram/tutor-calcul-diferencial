@@ -4,9 +4,10 @@ from core.quizzes.domain.entities.quiz import Quiz
 from core.quizzes.domain.entities.quiz_session import QuizSession
 from core.quizzes.domain.values.difficulty import Difficulty
 from core.quizzes.domain.values.quiz_id import QuizId
+from core.quizzes.domain.values.quiz_practice import QuizPractice
 from core.shared.domain.ids import SessionId
 from core.shared.domain.ownership import ReviewScope
-from core.shared.domain.paging import PageRequest
+from core.shared.domain.paging import PageRequest, Period
 
 type Availability = dict[str, dict[Difficulty, int]]  # source id -> difficulty -> ready quizzes
 
@@ -57,3 +58,7 @@ class QuizSessionRepository(ABC):
     @abstractmethod
     async def work(self, scope: ReviewScope, request: PageRequest) -> list[QuizSession]:
         """The sessions of the scope after the request's cursor, oldest first, read up to one past its limit."""
+
+    @abstractmethod
+    async def practice(self, scope: ReviewScope, period: Period) -> list[QuizPractice]:
+        """How every session of the scope opened in the period went, without what the student wrote."""

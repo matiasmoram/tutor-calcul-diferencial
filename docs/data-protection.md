@@ -36,7 +36,7 @@ student unless a provider repeats it in an error.
 | Who | What |
 |---|---|
 | A student | Their own sessions, from the activity they entered |
-| A professor who enters from an activity | The tutor's conversations of that activity, and the export of its three modes. Students are codes |
+| A professor who enters from an activity | The tutor's conversations of that activity, the statistics of its group and the export of its three modes. Students are codes, and the statistics show none |
 | Whoever holds the professor key (`TUTOR_CLAU_PROFESSOR`) | Every activity |
 | Whoever runs the database and the server | Everything |
 

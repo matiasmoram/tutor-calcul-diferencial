@@ -50,11 +50,12 @@ def test_a_student_reviews_nobody(lti: TestClient, scripted_llm: ScriptedLLMClie
 
 def test_the_list_names_nobody(lti: TestClient, scripted_llm: ScriptedLLMClient) -> None:
     """A label that tells two students apart, and nothing the platform knows them by."""
-    for user in ("4821", "9999"):
+    users = ("platform-user-1", "platform-user-2")  # no random code of the answer can contain them
+    for user in users:
         _conversation(lti, scripted_llm, entered(lti, user_id=user))
     rows = lti.get("/api/professor/sessions", headers=entered(lti, user_id="prof", roles="Instructor")).json()
     assert len({r["alumne"] for r in rows}) == 2
-    assert not any(user in str(rows) for user in ("4821", "9999"))
+    assert not any(user in str(rows) for user in users)
 
 
 def test_a_professor_sees_the_solutions_and_the_traces_of_their_own_practice(

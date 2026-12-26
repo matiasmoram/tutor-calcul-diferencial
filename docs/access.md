@@ -71,6 +71,7 @@ counts them.
 | Their own sessions | Yes | Yes | Yes |
 | Solutions and traces while practising | No | Yes | Yes |
 | Reviews of the tutor's conversations | None | Those of their activity | Every one, the anonymous ones included |
+| Statistics of the group ([statistics.md](statistics.md)) | None | Those of their activity | Every activity together, the anonymous sessions included |
 | The model setup | No | No | Yes |
 | Starting a live generation (`TUTOR_GENERACIO=professor`) | No | No | Yes |
 | A key to export their activity from a program ([export.md](export.md)) | No | Yes | No: theirs exports everything |

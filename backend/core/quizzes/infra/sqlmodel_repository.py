@@ -14,12 +14,13 @@ from core.quizzes.domain.exceptions import (
 from core.quizzes.domain.repository import Availability, QuizRepository, QuizSessionRepository
 from core.quizzes.domain.values.difficulty import Difficulty, difficulty_of
 from core.quizzes.domain.values.quiz_id import QuizId
-from core.shared.domain.ids import SessionId
+from core.quizzes.domain.values.quiz_practice import GradedQuiz, QuizPractice
+from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
-from core.shared.domain.paging import PageRequest
+from core.shared.domain.paging import PageRequest, Period
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
-from core.shared.storage.paging import page_of
-from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
+from core.shared.storage.paging import page_of, within
+from core.shared.storage.session_provider import ROWS_AT_ONCE, BaseSQLModelRepository, JsonColumn, with_session
 
 
 class QuizRecord(SQLModel, table=True):
@@ -142,6 +143,23 @@ class SQLModelQuizSessionRepository(QuizSessionRepository, BaseSQLModelRepositor
         )
         grading_of = {g.session_id: g for g in gradings}
         return [_session(r, grading_of.get(r.id)) for r in records]
+
+    @with_session
+    async def practice(self, db: AsyncSession, scope: ReviewScope, period: Period) -> list[QuizPractice]:
+        graded = select(QuizSessionRecord, QuizGradingRecord.result).join(
+            QuizGradingRecord, col(QuizGradingRecord.session_id) == col(QuizSessionRecord.id), isouter=True
+        )
+        query = within(graded, QuizSessionRecord, scope, period).execution_options(yield_per=ROWS_AT_ONCE)
+        return [
+            QuizPractice(
+                source_id=session.source_id,
+                quiz_id=QuizId(session.quiz_id),
+                participant_id=ParticipantId(session.participant_id) if session.participant_id else None,
+                opened_at=session.created_at,
+                graded=GradedQuiz.of(QuizGrading.model_validate(result)) if result is not None else None,
+            )
+            async for session, result in await db.stream(query)
+        ]
 
     @with_session
     async def claim_grading(self, db: AsyncSession, session_id: SessionId, now: float, stale_before: float) -> bool:

@@ -23,9 +23,7 @@ def _marks(score: int, false_positives: int = 0, **kinds: bool) -> GradedMarks:
 
 
 def _practice(*submissions: GradedMarks, source: str = "t2-4c", who: ParticipantId | None = ANNA.participant_id):
-    return MistakePractice(
-        source_kind="problema", source_id=source, participant_id=who, opened_at=1.0, submissions=list(submissions)
-    )
+    return MistakePractice(source_id=source, participant_id=who, opened_at=1.0, submissions=list(submissions))
 
 
 def test_every_session_weighs_the_same_however_many_parts_it_has() -> None:
@@ -49,6 +47,20 @@ def test_kinds_come_by_how_many_were_missed() -> None:
     assert (found.found, found.total, found.false_positives) == (1, 4, 3)
     [source] = found.sources
     assert (source.sessions, source.students, source.found, source.total) == (2, 2, 1, 4)
+
+
+def test_each_document_has_its_own_figures_and_the_most_practised_comes_first() -> None:
+    found = mistake_statistics(
+        [
+            _practice(_marks(100, calcul=True), source="T2.12"),
+            _practice(_marks(20, calcul=False)),
+            _practice(_marks(40, calcul=False)),
+        ]
+    )
+    assert [(s.source_id, s.sessions, s.students, s.score, s.found, s.total) for s in found.sources] == [
+        ("t2-4c", 2, 1, 30, 0, 2),
+        ("T2.12", 1, 1, 100, 1, 1),
+    ]
 
 
 async def test_stored_sessions_are_read_with_what_was_found_and_missed(

@@ -3,10 +3,15 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from apps.tutor_api.schemas.statistics import TutorStatisticsResponse
 from core.shared.llm.client import JsonObject, Stage
+from core.tutoring.domain.services.statistics import tutor_statistics
+from core.tutoring.domain.values.session_state import SessionState
+from core.tutoring.domain.values.tutor_practice import TutorPractice
 from tests.apps.tutor_api.launches import accept_launches, entered
-from tests.core.tutoring.builders import OK, diagnosis_json
+from tests.core.tutoring.builders import EX4C, OK, diagnosis_json
 from tests.fakes.llm import ScriptedLLMClient
+from tests.fixtures.course import authored_course
 
 URL = "/api/professor/estadistiques"
 ADMIN = {"X-Clau-Professor": "secret"}
@@ -56,6 +61,19 @@ def test_the_three_modes_are_taken_together(lti: TestClient, scripted_llm: Scrip
     assert (found["errades"]["lliurades"], found["errades"]["nota"], found["errades"]["trobats"]) == (2, 0, 0)
     assert found["afirmacions"]["fonts"][0]["font"]["etiqueta"] == "Proposició 12 (Tema 2)"
     assert all(a["enunciat"] and a["fallades"] == 2 for a in found["afirmacions"]["afirmacions"])
+
+
+def test_a_hard_step_and_a_misconception_are_named_as_the_course_names_them() -> None:
+    course = authored_course()
+    mistake = next(m for m in EX4C.common_mistakes if m.misconception)
+    misconception = course.misconceptions[mistake.misconception or ""]
+    state = SessionState(turns=1, shown=[EX4C.steps[1].id], mistakes_seen={mistake.id: 1})
+    practice = TutorPractice(exercise_id=EX4C.id, participant_id=None, opened_at=1.0, state=state)
+    found = TutorStatisticsResponse.from_entity(tutor_statistics([practice], course), course)
+    hard = found.exercicis[0].pas_dificil
+    assert hard and (hard.titol, hard.sessions) == (EX4C.steps[1].title, 1)
+    [named] = found.concepcions
+    assert (named.nom, named.descripcio) == (misconception.name, misconception.description)
 
 
 def test_a_professor_sees_their_activity_and_whoever_runs_the_tool_every_one(

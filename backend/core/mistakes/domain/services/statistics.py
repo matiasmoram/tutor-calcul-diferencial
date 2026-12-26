@@ -6,13 +6,11 @@ from statistics import fmean
 
 from pydantic import BaseModel
 
-from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.mistakes.domain.values.mistake_practice import MistakePractice
 from core.shared.domain.attendance import Visit, students_in
 
 
 class MistakeSourceStatistics(BaseModel):
-    source_kind: SourceKind
     source_id: str
     sessions: int
     students: int
@@ -41,10 +39,10 @@ class MistakeStatistics(BaseModel):
 def mistake_statistics(practices: Sequence[MistakePractice]) -> MistakeStatistics:
     """Only sessions with something handed in count, by what was handed in: a document per parts may be half done."""
     handed_in = [p for p in practices if p.submissions]
-    by_source: defaultdict[tuple[SourceKind, str], list[MistakePractice]] = defaultdict(list)
+    by_source: defaultdict[str, list[MistakePractice]] = defaultdict(list)
     for p in handed_in:
-        by_source[p.source_kind, p.source_id].append(p)
-    sources = [_source(kind, source_id, sessions) for (kind, source_id), sessions in by_source.items()]
+        by_source[p.source_id].append(p)
+    sources = [_source(source_id, sessions) for source_id, sessions in by_source.items()]
     found, total = _found(handed_in)
     return MistakeStatistics(
         visits=[_visit(p) for p in handed_in],
@@ -72,10 +70,9 @@ def _found(sessions: list[MistakePractice]) -> tuple[int, int]:
     return sum(m.found for m in mistakes), len(mistakes)
 
 
-def _source(kind: SourceKind, source_id: str, sessions: list[MistakePractice]) -> MistakeSourceStatistics:
+def _source(source_id: str, sessions: list[MistakePractice]) -> MistakeSourceStatistics:
     found, total = _found(sessions)
     return MistakeSourceStatistics(
-        source_kind=kind,
         source_id=source_id,
         sessions=len(sessions),
         students=students_in([_visit(p) for p in sessions]),

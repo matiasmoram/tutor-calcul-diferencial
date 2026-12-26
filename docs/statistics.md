@@ -15,7 +15,7 @@ A professor who entered from an activity sees that activity; whoever holds the p
 | Session | One in which the student did something: a message to the tutor, or something handed in. The period looks at when it was opened |
 | Students | The different ones who entered from a platform. Anonymous sessions are counted apart: nobody knows how many people they are |
 | Week | From Monday, in UTC |
-| Solved | The tutor closed the exercise, also when it had to show a step |
+| Solved | The tutor closed the exercise: also when it had to show a step, or to state the conclusion itself |
 | With a step shown | The tutor had to show at least one whole step |
 | Hardest step | The one that needed a hint of level 3 or more, or was shown, in the most sessions |
 | Conceptual mistakes | Those the tutor worked on with the student, grouped by the catalogue of `backend/concepcions.yaml`, once per session |

@@ -3,7 +3,6 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict
 
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading
-from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.shared.domain.ids import ParticipantId
 
 
@@ -38,7 +37,6 @@ class GradedMarks(BaseModel):
 class MistakePractice(BaseModel):
     """What the statistics need of a session: how its submissions went, without what the student wrote."""
 
-    source_kind: SourceKind
     source_id: str
     participant_id: ParticipantId | None
     opened_at: float

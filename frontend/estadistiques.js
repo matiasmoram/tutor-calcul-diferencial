@@ -18,18 +18,24 @@ async function viewEstadistiques() {
     boto.addEventListener("click", () => {
       periodeTriat = dies;
       for (const b of botons) b.setAttribute("aria-pressed", String(b === boto));
-      carrega().catch((err) => { if (req === routeReq) cos.replaceChildren(el("p", { role: "alert", text: err.message })); });
+      carrega();
     });
     return boto;
   });
-  let darrera = 0;  // of two periods asked for in a row, only the last one is drawn
+  let darrera = 0;  // of two periods asked for in a row, only the last one is drawn, also if the other fails later
   async function carrega() {
     const meva = ++darrera;
+    const vigent = () => meva === darrera && req === routeReq;
     cos.classList.add("busy");
     const desDe = periodeTriat ? `?des_de=${new Date(Date.now() - Number(periodeTriat) * 864e5).toISOString()}` : "";
     try {
       const dades = await api(`/api/professor/estadistiques${desDe}`);
-      if (meva === darrera && req === routeReq) cos.replaceChildren(...pintaEstadistiques(dades));
+      if (!vigent()) return;
+      cos.replaceChildren(...pintaEstadistiques(dades));
+      const grafic = cos.querySelector(".weeks");
+      if (grafic) grafic.scrollLeft = grafic.scrollWidth;  // what does not fit is the oldest weeks
+    } catch (err) {
+      if (vigent()) cos.replaceChildren(el("p", { role: "alert", text: err.message }));
     } finally {
       if (meva === darrera) cos.classList.remove("busy");
     }
@@ -64,9 +70,9 @@ function xifres(us, tutor, errades, afirmacions) {
   const xifra = (nom, valor, detall) => el("div", {},
     el("dt", { text: nom }), el("dd", {}, valor, el("div", { class: "figure-note", text: detall })));
   return el("dl", { class: "figures" },
-    xifra("Alumnes", String(us.alumnes), us.anonimes ? `i ${plural(us.anonimes, "sessió anònima", "sessions anònimes")}` : "han entrat des d'Atenea"),
+    xifra("Alumnes", String(us.alumnes), us.anonimes ? `i ${plural(us.anonimes, "sessió anònima", "sessions anònimes")}` : us.alumnes === 1 ? "ha entrat des d'Atenea" : "han entrat des d'Atenea"),
     xifra("Sessions", String(us.sessions), "amb feina feta"),
-    xifra("Exercicis resolts", percentatge(tutor.resoltes, tutor.sessions), `${tutor.resoltes} de ${plural(tutor.sessions, "sessió", "sessions")}`),
+    xifra("Exercicis resolts", percentatge(tutor.resoltes, tutor.sessions), `${tutor.resoltes} de ${plural(tutor.sessions, "sessió", "sessions")}, amb passos mostrats o sense`),
     xifra("Troba l'error", nota(errades.nota), `nota mitjana de ${plural(errades.lliurades, "sessió", "sessions")}`),
     xifra("Cert o fals", nota(afirmacions.nota), `nota mitjana de ${plural(afirmacions.lliurades, "sessió", "sessions")}`));
 }
@@ -76,19 +82,22 @@ const ALT_SETMANES = 120;  // px of the tallest bar
 function setmanes(files) {
   const max = Math.max(...files.map((s) => s.sessions));
   const dia = (iso) => new Date(iso).toLocaleDateString("ca", { day: "numeric", month: "numeric", timeZone: "UTC" });
+  const setmanaDe = (iso) => `setmana ${[1, 11].includes(new Date(iso).getUTCDate()) ? "de l'" : "del "}${dia(iso)}`;
   return el("ol", { class: "weeks", tabindex: "0", "aria-label": "Sessions per setmana" }, ...files.map((s) =>
-    el("li", { title: `Setmana del ${dia(s.inici)}: ${plural(s.sessions, "sessió", "sessions")}` },
-      el("span", { text: String(s.sessions) }),
+    el("li", { title: `${plural(s.sessions, "sessió", "sessions")}, ${setmanaDe(s.inici)}` },
+      el("span", { "aria-hidden": "true", text: String(s.sessions) }),
       el("span", { class: "bar", style: `height: ${Math.round(ALT_SETMANES * s.sessions / max)}px` }),
-      el("span", {}, el("span", { class: "sr", text: "setmana del " }), dia(s.inici)))));
+      el("span", { "aria-hidden": "true", text: dia(s.inici) }),
+      el("span", { class: "sr", text: `${plural(s.sessions, "sessió", "sessions")}, ${setmanaDe(s.inici)}` }))));
 }
 
 // Bars of one measure, each with its number: `files` are { nom, detall?, valor, part (0..1) }.
 function barres(files) {
   return el("ul", { class: "bars" }, ...files.map((f) =>
-    el("li", f.detall ? { title: f.detall } : {},
+    el("li", {},
       el("span", { text: f.nom }), el("span", { class: "value", text: f.valor }),
-      el("span", { class: "track", "aria-hidden": "true" }, el("span", { class: "bar", style: `width: ${100 * f.part}%` })))));
+      el("span", { class: "track", "aria-hidden": "true" }, el("span", { class: "bar", style: `width: ${100 * f.part}%` })),
+      f.detall ? el("span", { class: "detail", text: f.detall }) : null)));
 }
 
 // `columnes` are [title, isNumber]; a long table shows its first rows and a button for the rest.
@@ -146,7 +155,7 @@ function seccioErrades(e) {
     el("p", { class: "muted", text: `Lliurades ${e.lliurades} de ${plural(e.obertes, "sessió oberta", "sessions obertes")}. Errors trobats: ${deTotal(e.trobats, e.total)}. Marques on no hi havia cap error: ${e.falsos_positius}.` }),
     ...(e.lliurades ? [
       el("h3", { text: "Errors que no veuen, per tipus" }),
-      barres(e.tipus.map((t) => ({ nom: TIPUS_ERROR[t.tipus] || t.tipus, part: maxTipus && (t.total - t.trobats) / maxTipus, valor: `${deTotal(t.total - t.trobats, t.total)} sense trobar` }))),
+      barres(e.tipus.map((t) => ({ nom: TIPUS_ERROR[t.tipus] || t.tipus, part: maxTipus && (t.total - t.trobats) / maxTipus, valor: `${t.total - t.trobats} sense trobar, de ${t.total} (${percentatge(t.total - t.trobats, t.total)})` }))),
       taula("Troba l'error, per document", [["Document"], ["Alumnes", true], ["Sessions", true], ["Nota mitjana", true], ["Errors trobats", true]],
         e.fonts.map((f) => el("tr", {}, nomFont(f.font), cella(f.alumnes), cella(f.sessions), cella(nota(f.nota)), cella(percentatge(f.trobats, f.total)))))] : []));
 }

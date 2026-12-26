@@ -230,14 +230,11 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
     async def practice(self, db: AsyncSession, scope: ReviewScope, period: Period) -> list[MistakePractice]:
         sessions = await db.exec(within(select(MistakeSessionRecord), MistakeSessionRecord, scope, period))
         practices = {
-            s.id: MistakePractice.model_validate(
-                {
-                    "source_kind": s.source_kind,
-                    "source_id": s.source_id,
-                    "participant_id": ParticipantId(s.participant_id) if s.participant_id else None,
-                    "opened_at": s.created_at,
-                    "submissions": [],
-                }
+            s.id: MistakePractice(
+                source_id=s.source_id,
+                participant_id=ParticipantId(s.participant_id) if s.participant_id else None,
+                opened_at=s.created_at,
+                submissions=[],
             )
             for s in sessions
         }

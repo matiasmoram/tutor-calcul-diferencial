@@ -27,14 +27,16 @@ def test_a_session_without_a_word_is_not_practice() -> None:
 
 
 def test_an_exercise_is_counted_over_its_sessions() -> None:
-    [found] = tutor_statistics(
+    every = tutor_statistics(
         [
             _practice(SessionState(turns=2, closed=True)),
             _practice(SessionState(turns=5, closed=True, shown=[FIRST])),
             _practice(SessionState(turns=2), BERNAT.participant_id),
         ],
         COURSE,
-    ).exercises
+    )
+    assert (every.solved, every.helped) == (2, 1)
+    [found] = every.exercises
     assert (found.sessions, found.students, found.solved, found.helped, found.messages) == (3, 2, 2, 1, 3.0)
 
 

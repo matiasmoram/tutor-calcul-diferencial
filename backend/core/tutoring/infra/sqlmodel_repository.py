@@ -5,11 +5,11 @@ from sqlalchemy.engine import CursorResult
 from sqlmodel import Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from core.shared.domain.ids import ExerciseId, SessionId
+from core.shared.domain.ids import ExerciseId, ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
-from core.shared.domain.paging import PageRequest
+from core.shared.domain.paging import PageRequest, Period
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
-from core.shared.storage.paging import page_of
+from core.shared.storage.paging import page_of, within
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
@@ -19,6 +19,7 @@ from core.tutoring.domain.values.chat_message import ChatMessage
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.domain.values.transcription import Transcription
 from core.tutoring.domain.values.turn_trace import TurnTrace
+from core.tutoring.domain.values.tutor_practice import TutorPractice
 from core.tutoring.domain.values.tutoring_work import TutoringWork
 
 
@@ -235,6 +236,25 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
                 unreadable[r.session_id] += 1
         return [
             TutoringWork(session=_session(s), turns=turns[s.id], unreadable_turns=unreadable[s.id]) for s in sessions
+        ]
+
+    @with_session
+    async def practice(self, db: AsyncSession, scope: ReviewScope, period: Period) -> list[TutorPractice]:
+        columns = select(
+            TutorSessionRecord.exercise_id,
+            TutorSessionRecord.participant_id,
+            TutorSessionRecord.created_at,
+            TutorSessionRecord.state,
+        )
+        rows = await db.exec(within(columns, TutorSessionRecord, scope, period))
+        return [
+            TutorPractice(
+                exercise_id=ExerciseId(exercise_id),
+                participant_id=ParticipantId(participant_id) if participant_id else None,
+                opened_at=opened_at,
+                state=SessionState.model_validate(state),
+            )
+            for exercise_id, participant_id, opened_at, state in rows
         ]
 
     async def _turns_of(self, db: AsyncSession, session_ids: list[str]) -> dict[str, list[TutorTurn]]:

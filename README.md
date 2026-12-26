@@ -15,7 +15,7 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Contraexemples | `#/contraexemples` | Writes a function whose properties at the origin look incompatible, with certificates | None: sympy only | Beta | [docs/contraexemples.md](docs/contraexemples.md) |
 | Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Beta | [docs/visualitzador.md](docs/visualitzador.md) |
 
-`#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` is the professors' review
+`#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
 of tutor sessions.
 
 ## Design principles
@@ -112,6 +112,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/config` |
 | Tutor | `POST /api/sessions` `{exercici_id}`; `POST /api/sessions/{id}/missatges` `{text, origen}` → `{missatge, referencies, trace}`; `POST /api/sessions/{id}/transcripcio` `{imatge}` |
 | Tutor, professors | `GET /api/professor/sessions`, `GET /api/professor/sessions/{id}` |
+| Statistics, professors | `GET /api/professor/estadistiques` ([docs/statistics.md](docs/statistics.md)) |
 | Export, professors | `GET /api/professor/exportacio/{tutor,errades,afirmacions}` ([docs/export.md](docs/export.md)) |
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `GET /api/errades/sessions/{id}`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `GET /api/afirmacions/sessions/{id}`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |

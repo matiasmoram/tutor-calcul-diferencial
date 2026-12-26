@@ -2,10 +2,11 @@ from abc import ABC, abstractmethod
 
 from core.shared.domain.ids import SessionId
 from core.shared.domain.ownership import ReviewScope
-from core.shared.domain.paging import PageRequest
+from core.shared.domain.paging import PageRequest, Period
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.entities.tutor_turn import TutorTurn
 from core.tutoring.domain.values.transcription import Transcription
+from core.tutoring.domain.values.tutor_practice import TutorPractice
 from core.tutoring.domain.values.tutoring_work import TutoringWork
 
 
@@ -55,3 +56,7 @@ class TutorSessionRepository(ABC):
     async def add_transcription(
         self, session_id: SessionId, transcription: Transcription, created_at: float
     ) -> None: ...
+
+    @abstractmethod
+    async def practice(self, scope: ReviewScope, period: Period) -> list[TutorPractice]:
+        """How every session of the scope opened in the period stands, without its conversation."""

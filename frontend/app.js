@@ -1100,6 +1100,12 @@ function nomesProfessorat(root) {
   return true;
 }
 
+function pestanyesProfessorat(actual) {
+  return el("nav", { class: "tabs prof-tabs", "aria-label": "Pàgines del professorat" },
+    ...[["converses", "#/professor", "Converses"], ["estadistiques", "#/professor/estadistiques", "Estadístiques"]].map(([id, href, text]) =>
+      el("a", { href, text, ...(id === actual ? { "aria-current": "page" } : {}) })));
+}
+
 async function viewProfessor() {
   show("professor");
   crumbs([["Inici", "#/"], ["Professorat", null]]);
@@ -1118,6 +1124,7 @@ async function viewProfessor() {
     el("td", {}, ...Object.keys(FLAG_LABELS).filter((k) => s[k] > 0)
       .map((k) => badge(`${FLAG_LABELS[k]}: ${s[k]}`, k === "frustracio" || k === "bucles" || k === "fallbacks" ? "bad" : "warn")))));
   root.replaceChildren(...[
+    pestanyesProfessorat("converses"),
     el("h1", { class: "title", text: "Converses" }),
     el("p", { class: "muted", text: "Cada alumne surt amb un codi, sense nom." }),
     sessions.length
@@ -1224,6 +1231,7 @@ async function route() {
     else if (mode === "visual") await viewVisual(location.hash.replace(/^#\/?visual\/?/, ""));  // "", "explorador?f=…", "?f=…"
     else if (mode === "afirmacions") await (llista ? viewAfirmacions(llista) : viewAfirmacionsInici());
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());
+    else if (mode === "professor" && llista === "estadistiques") await viewEstadistiques();
     else if (mode === "professor") await (llista ? viewProfessorSessio(llista) : viewProfessor());
     else if (mode === "errades" && !llista) await viewErradesInici();
     else if (mode === "errades" && llista === "teoria") await (ex ? viewErradesTeoria(ex) : viewErradesTeoriaLlista());

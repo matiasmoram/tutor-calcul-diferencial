@@ -17,6 +17,9 @@ from core.shared.storage.sqlite_file import BUSY_TIMEOUT_S, migrate
 # JSON documents: JSONB on Postgres, JSON (text) on SQLite.
 JsonColumn = JSON().with_variant(JSONB(), "postgresql")
 
+# For a query over many large documents: only these are in memory while it is read.
+ROWS_AT_ONCE = 100
+
 
 def make_engine(url: str) -> AsyncEngine:
     if url.startswith("sqlite"):

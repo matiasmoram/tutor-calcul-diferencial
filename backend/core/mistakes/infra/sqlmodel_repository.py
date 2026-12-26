@@ -21,13 +21,14 @@ from core.mistakes.domain.repository import Availability, MistakeExerciseReposit
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_practice import GradedMarks, MistakePractice
 from core.mistakes.domain.values.mistake_work import MistakeSubmission, MistakeWork
-from core.shared.domain.ids import SessionId
+from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
-from core.shared.domain.paging import PageRequest
+from core.shared.domain.paging import PageRequest, Period
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
-from core.shared.storage.paging import page_of
-from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
+from core.shared.storage.paging import page_of, within
+from core.shared.storage.session_provider import ROWS_AT_ONCE, BaseSQLModelRepository, JsonColumn, with_session
 
 
 class MistakeExerciseRecord(SQLModel, table=True):
@@ -224,6 +225,31 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
     async def work(self, db: AsyncSession, scope: ReviewScope, request: PageRequest) -> list[MistakeWork]:
         records = await db.exec(page_of(select(MistakeSessionRecord), MistakeSessionRecord, scope, request))
         return await self._works(db, records.all())
+
+    @with_session
+    async def practice(self, db: AsyncSession, scope: ReviewScope, period: Period) -> list[MistakePractice]:
+        sessions = await db.exec(within(select(MistakeSessionRecord), MistakeSessionRecord, scope, period))
+        practices = {
+            s.id: MistakePractice.model_validate(
+                {
+                    "source_kind": s.source_kind,
+                    "source_id": s.source_id,
+                    "participant_id": ParticipantId(s.participant_id) if s.participant_id else None,
+                    "opened_at": s.created_at,
+                    "submissions": [],
+                }
+            )
+            for s in sessions
+        }
+        for table in (MistakeGradingRecord, MistakePartGradingRecord):
+            gradings = select(table.session_id, table.result).join(
+                MistakeSessionRecord, col(MistakeSessionRecord.id) == col(table.session_id)
+            )
+            query = within(gradings, MistakeSessionRecord, scope, period).order_by(col(table.id))
+            async for session_id, result in await db.stream(query.execution_options(yield_per=ROWS_AT_ONCE)):
+                if practice := practices.get(session_id):  # None: opened since the first query
+                    practice.submissions.append(GradedMarks.of(MistakeGrading.model_validate(result)))
+        return list(practices.values())
 
     async def _works(self, db: AsyncSession, records: Sequence[MistakeSessionRecord]) -> list[MistakeWork]:
         ids = [r.id for r in records]

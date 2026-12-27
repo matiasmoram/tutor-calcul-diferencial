@@ -11,6 +11,11 @@ from core.shared.domain.ids import TheoryItemId
 from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.session_state import SessionState
 
+# One side of a fraction typed with a slash: a number, a letter with its power, a root or a parenthesis. What goes on
+# after it (x/2^3, 9/8.5, a date) is another value, so it is left as typed.
+_SIDE = r"(\d+|[A-Za-z](?:\^(?:\d|\{\d+\}))?|\\sqrt\s*(?:\d|\{[^{}]*\})|\([^()]*\))"
+_SLASH_FRACTION = re.compile(rf"(?<![\w}}^./]){_SIDE}\s*/\s*{_SIDE}(?!\s*[\^!/_({{]|\w|[.,]\d)")
+
 
 def with_leak_gates(ex: Exercise, plan: Plan, after: SessionState, student_texts: Sequence[str]) -> Plan:
     """`after`: the state this turn leads to."""
@@ -60,7 +65,16 @@ def _allowed_texts(
         texts.append(ex.step(target).detail)
     if allow_result:
         texts.append(ex.result.value)
-    return [*texts, *student_texts]
+    return [*texts, *student_texts, *map(_with_latex_fractions, student_texts)]
+
+
+def _with_latex_fractions(text: str) -> str:
+    """The student types 9/8 and the tutor writes \\frac{9}{8}: repeating it gives nothing away."""
+    return _SLASH_FRACTION.sub(lambda m: rf"\frac{{{_unwrapped(m[1])}}}{{{_unwrapped(m[2])}}}", text)
+
+
+def _unwrapped(side: str) -> str:
+    return side[1:-1] if side.startswith("(") else side
 
 
 def _forbidden_texts(

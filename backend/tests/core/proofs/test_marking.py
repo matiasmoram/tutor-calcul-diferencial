@@ -31,7 +31,7 @@ def test_a_beginning_that_holds_is_incomplete_not_wrong() -> None:
 def test_a_gap_names_what_the_line_uses_and_asks_where_it_comes_from() -> None:
     result = _mark(DIAMOND, "a b d c")
     assert (result.outcome, result.position) == ("salt", 2)
-    assert result.feedback == "Aquesta línia fa servir el de c, i encara no ho tens. D'on surt?"
+    assert result.feedback == "Aquesta línia fa servir això, que encara no tens: el de c. D'on surt?"
 
 
 def test_a_wrong_line_is_reported_where_it_is_with_its_question() -> None:

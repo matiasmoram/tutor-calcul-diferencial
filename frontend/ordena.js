@@ -299,7 +299,7 @@ async function orComprova() {
   const demo = OR.demo, ordre = OR.ordre;
   if (OR.enviant) return;
   Object.assign(OR, { enviant: demo, error: "", abans: null });
-  orPintaBarra();
+  orPinta();  // the whole page, not only the bar: the place open for a line is closed too
   let resultat = null, error = "";
   try {
     resultat = await api(`/api/ordena/${demo.id}/comprova`, { method: "POST", body: JSON.stringify({ ordre }) });
@@ -310,7 +310,8 @@ async function orComprova() {
   OR.enviant = null;
   // The student went on moving lines meanwhile: the correction is of another order.
   if (OR.ordre !== ordre) return orPintaBarra();
-  Object.assign(OR, { resultat, error });
+  // A place opened during the wait is closed: a finished proof has none, and otherwise the focus goes to the result.
+  Object.assign(OR, { resultat, error, abans: null });
   orPinta();
   if (error) return orAcabaComprova(error);
   if (resultat.posicio !== null) {

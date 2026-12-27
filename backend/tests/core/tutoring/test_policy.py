@@ -3,6 +3,8 @@
 import re
 from itertools import pairwise
 
+import pytest
+
 from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
 from core.tutoring.domain.services.policy import decide
 from core.tutoring.domain.values.session_state import SessionState
@@ -289,3 +291,35 @@ def test_reserved_theory_never_reaches_the_reply_stage() -> None:
     plan, _ = decide(ex, diagnosis(nivell_desorientacio="encallat", intencio="demana_pista"), SessionState())
     plan = plan.model_copy(update={"target_step": step.id, "hint_level": 3})
     assert reserved.item_id not in {it.id for it in allowed_theory(COURSE, ex, plan, [])}
+
+
+@pytest.mark.parametrize(
+    ("written", "reply"),
+    [
+        (r"$x=0$ o $x=9/8$", r"\frac98"),
+        (r"$x=0$ o $x=9/8$", r"\frac{9}{8}"),
+        (r"$y=-x^2/3$", r"y=-\frac{x^2}{3}"),
+    ],
+)
+def test_a_fraction_the_student_wrote_with_a_slash_may_be_repeated_as_a_fraction(written: str, reply: str) -> None:
+    ex = COURSE.exercise("t6-4b")
+    working = diagnosis("t6-4b", intencio="mostra_treball", nivell_desorientacio="en_cami")
+    before = SessionState(completed=["existencia"])
+
+    def vetoed(text: str) -> bool:
+        plan, _ = decide(ex, working, before, [text])
+        assert plan.target_step == "interior" and plan.hint_level < 3
+        return any(re.search(p, reply, re.IGNORECASE) for p in plan.forbidden_patterns)
+
+    assert vetoed("He mirat on s'anul·la el gradient.")
+    assert not vetoed(written)
+
+
+@pytest.mark.parametrize(
+    "written", ["9/8^2", "9/8.5", "9/8,5", "9/8/2026", "9/8!", "9/87", "19/8", "3/9/8", "9/8x", "9/8(x+1)"]
+)
+def test_a_slash_fraction_that_goes_on_is_not_the_fraction_it_starts_with(written: str) -> None:
+    ex = COURSE.exercise("t6-4b")
+    working = diagnosis("t6-4b", intencio="mostra_treball", nivell_desorientacio="en_cami")
+    plan, _ = decide(ex, working, SessionState(completed=["existencia"]), [f"$x={written}$"])
+    assert any(re.search(p, r"\frac{9}{8}", re.IGNORECASE) for p in plan.forbidden_patterns)

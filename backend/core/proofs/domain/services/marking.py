@@ -27,4 +27,5 @@ def mark(proof: Proof, order: Sequence[ProofLine | WrongLine]) -> Mark:
 
 
 def _gap(missing: str) -> str:
-    return f"Aquesta línia fa servir {missing}, i encara no ho tens. D'on surt?"
+    # «Això» stands for the name, which can be of any gender and number, or a clause («que…»).
+    return f"Aquesta línia fa servir això, que encara no tens: {missing}. D'on surt?"

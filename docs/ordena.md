@@ -37,7 +37,8 @@ The note names what is missing («que $f(x_{n_k})\to s$»), never the line that 
 
 The page never receives which lines are wrong, nor the dependencies. A line travels under a digest of its text, and
 the lines are sent sorted by digest, so neither the id nor the position tells anything. The order is the same for
-everyone and between visits.
+everyone and between visits. «Comprova» does tell: whoever sends the lines one at a time finds the wrong ones in a few
+requests. Nothing is graded, so nothing prevents it.
 
 ## Authoring a proof
 
@@ -48,7 +49,7 @@ An entry of `demostracions:` in the file of its tema:
 | `id`, `teoria`, `titol` | kebab-case id, item of the notes (`T6.13`), title |
 | `enunciat`, `avis` | the statement; optionally a notice, for notation or for how the parts go |
 | `linies` | `id`, `text`, `cal` and, if the proof has parts, `part`. In the order of the notes |
-| `cal` | the lines it uses: `<id>: <name of what it takes from that line>`, read after «Aquesta línia fa servir…» |
+| `cal` | the lines it uses: `<id>: <name of what it takes from that line>`, read after «Aquesta línia fa servir això, que encara no tens:» |
 | `falses` | `id`, `text`, `pregunta` and optionally `concepcio`, an id of the misconception catalogue |
 | `preguntes` | `text`, `opcions`, `bona` (position from 0) and `ajuda`, shown after a wrong answer |
 
@@ -77,5 +78,5 @@ to 8 lines, and checks invariants on the longer ones.
 | `POST /api/ordena/{id}/comprova` | `{ordre: [<line>, …]}`, 1 to 50 | `resultat`, `posicio` (from 0), `avis`; `preguntes` once complete |
 | `POST /api/ordena/{id}/preguntes/{num}` | `{opcio}` | `correcta`, `ajuda` |
 
-The two `POST` count towards the limit of requests per minute of each client. An unknown line is a 422 that asks to load
+The two `POST` count towards the limit of requests per minute of each client, which only bounds the load. An unknown line is a 422 that asks to load
 the page again: the text has changed since it was opened.

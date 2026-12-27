@@ -46,12 +46,8 @@ class GuardVerdict(BaseModel):
         return "diagnostic_equivocat" in self.violations
 
     def consistent(self) -> "GuardVerdict":
-        """A verdict can't be "ok" with listed violations, or "rejected" with none: both fail closed."""
-        if self.violations and self.verdict == "ok":
-            return self.model_copy(update={"verdict": "rebutjat"})
-        if not self.violations and self.verdict == "rebutjat":
-            return self.model_copy(update={"violations": ["no_segueix_l_accio"]})
-        return self
+        """A verdict can't be "ok" with listed violations: it fails closed."""
+        return self.model_copy(update={"verdict": "rebutjat"}) if self.violations and self.approved else self
 
     @classmethod
     def unavailable(cls, detail: str) -> "GuardVerdict":

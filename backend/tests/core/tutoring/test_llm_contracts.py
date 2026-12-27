@@ -67,7 +67,7 @@ def test_inconsistent_guard_verdicts_fail_closed() -> None:
     v = GuardVerdict.model_validate({"veredicte": "ok", "infraccions": ["revela_resultat"], "explicacio": ""})
     assert not v.consistent().approved
     v = GuardVerdict.model_validate({"veredicte": "rebutjat", "infraccions": [], "explicacio": ""})
-    assert v.consistent().violations == ["no_segueix_l_accio"]
+    assert not v.consistent().approved and v.consistent().violations == []
 
 
 @pytest.mark.parametrize(

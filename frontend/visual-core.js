@@ -230,7 +230,7 @@ const Vis = (() => {
     };
   }
 
-  // Scalar function with its first two derivatives.
+  // Scalar function with its first two derivatives. At a corner or a jump there is none: NaN, never the slope of one side.
   const DERIVS = {
     sin: [Math.sin, Math.cos, (u) => -Math.sin(u)], cos: [Math.cos, (u) => -Math.sin(u), (u) => -Math.cos(u)],
     tan: [Math.tan, (u) => 1 / Math.cos(u) ** 2, (u) => 2 * Math.tan(u) / Math.cos(u) ** 2],
@@ -242,7 +242,8 @@ const Vis = (() => {
     exp: [Math.exp, Math.exp, Math.exp], log: [Math.log, (u) => 1 / u, (u) => -1 / (u * u)],
     sqrt: [Math.sqrt, (u) => 0.5 / Math.sqrt(u), (u) => -0.25 / u ** 1.5],
     cbrt: [Math.cbrt, (u) => 1 / (3 * Math.cbrt(u) ** 2), (u) => -2 / (9 * Math.cbrt(u) ** 5)],
-    abs: [Math.abs, (u) => Math.sign(u), () => 0], sign: [Math.sign, () => 0, () => 0], floor: [Math.floor, () => 0, () => 0],
+    abs: [Math.abs, (u) => Math.sign(u) || NaN, (u) => (u ? 0 : NaN)], sign: [Math.sign, (u) => (u ? 0 : NaN), (u) => (u ? 0 : NaN)],
+    floor: [Math.floor, (u) => (Number.isInteger(u) ? NaN : 0), (u) => (Number.isInteger(u) ? NaN : 0)],
     sec: [JS.sec, (u) => Math.sin(u) / Math.cos(u) ** 2, (u) => (1 + Math.sin(u) ** 2) / Math.cos(u) ** 3],
     csc: [JS.csc, (u) => -Math.cos(u) / Math.sin(u) ** 2, (u) => (1 + Math.cos(u) ** 2) / Math.sin(u) ** 3],
     cot: [JS.cot, (u) => -1 / Math.sin(u) ** 2, (u) => 2 * Math.cos(u) / Math.sin(u) ** 3],
@@ -316,7 +317,8 @@ const Vis = (() => {
         const g = ast.args.map(c), n = ast.n;
         if (n === "max" || n === "min") {
           const s = n === "max" ? 1 : -1;
-          return (a, b) => g.map((f) => f(a, b)).reduce((m, w) => (s * w[0] > s * m[0] ? w : m));
+          // On a tie the branches must have the same derivatives, or the maximum has a corner there.
+          return (a, b) => g.map((f) => f(a, b)).reduce((m, w) => (w[0] === m[0] ? m.map((v, i) => (v === w[i] ? v : NaN)) : s * w[0] > s * m[0] ? w : m));
         }
         if (n === "log" && g.length === 2) {
           return (a, b) => mulJ(chain(g[0](a, b), ...DERIVS.log), recJ(chain(g[1](a, b), ...DERIVS.log)));
@@ -350,7 +352,9 @@ const Vis = (() => {
         }
         // u^v = exp(v log u)
         return (a, b) => {
-          const u = f(a, b), v = g(a, b);
+          const u = f(a, b), v = g(a, b), p = v[0];
+          // A parameter as exponent is a constant: x^p has derivatives for x < 0 too.
+          if (v.slice(1).every((d) => d === 0)) return chain(u, (t) => t ** p, (t) => (p === 0 ? 0 : p * t ** (p - 1)), (t) => (p === 0 || p === 1 ? 0 : p * (p - 1) * t ** (p - 2)));
           return chain(mulJ(v, chain(u, ...DERIVS.log)), Math.exp, Math.exp, Math.exp);
         };
       }
@@ -450,6 +454,7 @@ const Vis = (() => {
     return {
       ast, vars, params: names, P,
       f: (a, b) => fin(value(a, b)),
+      regular: () => true,
       jet,
       grad: (a, b) => { const j = jet(a, b); return [j[1], j[2]]; },
       hess: (a, b) => { const j = jet(a, b); return [[j[3], j[4]], [j[4], j[5]]]; },
@@ -460,9 +465,15 @@ const Vis = (() => {
   function piecewise(pieces, opts = {}) {
     // [{ f, when: ["y < x^2", …] }, …, { f }]: the first piece whose conditions hold. The last one, without `when`, is the rest.
     const parts = pieces.map((p) => ({ ...fn(p.f, opts), when: (p.when || []).map((c) => relation(c, opts)) }));
-    const pick = (a, b) => parts.find((p) => p.when.every((c) => c.holds(a, b))) || null;
+    const pick = (a, b) => parts.find((p) => p.when.every((c) => (c.eq ? c.on(a, b) : c.holds(a, b)))) || null;
     const run = (name) => (a, b) => { const p = pick(a, b); return p ? p[name](a, b) : NaN; };
-    return { ...parts[parts.length - 1], parts, f: (a, b) => { const p = pick(a, b); return p ? p.f(a, b) : NaN; }, jet: run("jet"),
+    // Does the formula of the piece hold all around the point, and not only at it? Its derivatives are those of f only then.
+    const regular = (a, b) => {
+      const at = pick(a, b), d = 1e-7 * (1 + Math.abs(a) + Math.abs(b));
+      return !!at && !at.when.some((c) => c.eq) && Array.from({ length: 16 }, (_, k) => (Math.PI * k) / 8).every((t) => pick(a + d * Math.cos(t), b + d * Math.sin(t)) === at)
+        && !parts.some((p) => p !== at && p.when.length && p.when.every((c) => (c.eq ? c.holds(a, b) : c.h(a, b) <= 0)));
+    };
+    return { ...parts[parts.length - 1], parts, regular, f: (a, b) => { const p = pick(a, b); return p ? p.f(a, b) : NaN; }, jet: run("jet"),
       grad: (a, b) => { const p = pick(a, b); return p ? p.grad(a, b) : [NaN, NaN]; },
       hess: (a, b) => { const p = pick(a, b); return p ? p.hess(a, b) : [[NaN, NaN], [NaN, NaN]]; },
       tex: () => parts.map((p) => p.tex()).join(",\\ "), piecewise: true };
@@ -481,7 +492,9 @@ const Vis = (() => {
     const h = (a, b) => sign * g.f(a, b);
     const tol = (a, b) => 1e-9 * (1 + Math.abs(a) + Math.abs(b));
     const holds = (a, b) => { const v = h(a, b); return eq ? Math.abs(v) <= tol(a, b) : strict ? v < 0 : v <= 0; };
-    return { src: String(src).trim(), op, eq, strict, g, h, holds, tex: `${L.tex()} ${{ "=": "=", "<=": "\\le", "<": "<", ">=": "\\ge", ">": ">" }[op]} ${R.tex()}` };
+    // On the curve up to rounding only: a piece with its own value there must not reach the paths that touch the curve.
+    const on = (a, b) => Math.abs(g.f(a, b)) <= 1e-14 * (Math.abs(a) + Math.abs(b) + Math.abs(L.f(a, b)) + Math.abs(R.f(a, b)));
+    return { src: String(src).trim(), op, eq, strict, g, h, holds, on, tex: `${L.tex()} ${{ "=": "=", "<=": "\\le", "<": "<", ">=": "\\ge", ">": ">" }[op]} ${R.tex()}` };
   }
 
   /* ---------- sampling and level curves ---------- */
@@ -541,12 +554,33 @@ const Vis = (() => {
     // Typed grid for drawing: one array, rows from y = Y[0].
     const z = new Float64Array(n * m), dx = (X[1] - X[0]) / (n - 1), dy = (Y[1] - Y[0]) / (m - 1);
     for (let j = 0; j < m; j++) { const y = Y[0] + j * dy; for (let i = 0; i < n; i++) z[j * n + i] = f(X[0] + i * dx, y); }
-    return { z, n, m, X, Y, dx, dy };
+    return { z, n, m, X, Y, dx, dy, f };
+  }
+
+  function crossing(f, level, x0, y0, a, x1, y1, b) {
+    /* Where f crosses `level` on the edge from (x0, y0) to (x1, y1), with a and b the values minus the level at its ends.
+       null when f jumps over the level without taking it (the two sides of a pole): no level curve passes there. */
+    const p = (t) => [x0 + t * (x1 - x0), y0 + t * (y1 - y0)], size = Math.min(Math.abs(a), Math.abs(b));
+    const t = a / (a - b), v = f(...p(t)) - level;
+    if (Math.abs(v) <= 0.1 * size) return p(t);
+    // Far from the straight line: halve the edge, keeping the change of sign, and see whether the values close in on the level.
+    let lo = 0, hi = 1, u = a, w = b;  // u and w: the values at lo and hi
+    for (let k = 0; k < 40; k++) {
+      const m = (lo + hi) / 2, v = f(...p(m)) - level;
+      if (!Number.isFinite(v)) return null;
+      if (Math.abs(v) <= 0.01 * size) return p(m);
+      if ((v > 0) === (a > 0)) { lo = m; u = v; } else { hi = m; w = v; }
+    }
+    // An end on the curve itself is off it only by rounding, and nothing gets closer than that: there the two sides have
+    // met. At a jump or a pole they are still apart.
+    return Math.abs(u - w) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b)) ? p((lo + hi) / 2) : null;
   }
 
   function segments(g, level) {
     // Flat [x0, y0, x1, y1, …]: cheaper than polylines when the curve is only stroked.
-    const { z, n, m, X, Y, dx, dy } = g, out = [], pts = [];
+    const { z, n, m, X, Y, dx, dy, f } = g, out = [], pts = [];
+    const cut = (x0, y0, a, x1, y1, b) => { const p = crossing(f, level, x0, y0, a, x1, y1, b); if (p) pts.push(p[0], p[1]); else pts.push(NaN, NaN); };
+    const stroke = (i, j) => { const s = [pts[i], pts[i + 1], pts[j], pts[j + 1]]; if (s.every(Number.isFinite)) out.push(...s); };
     for (let j = 0; j < m - 1; j++) {
       const y0 = Y[0] + j * dy;
       for (let i = 0; i < n - 1; i++) {
@@ -555,13 +589,13 @@ const Vis = (() => {
         if (s === 0 || s === 4 || !Number.isFinite(a + b + c + d)) continue;
         const x0 = X[0] + i * dx;
         pts.length = 0;
-        if (a > 0 !== b > 0) pts.push(x0 + (dx * a) / (a - b), y0);
-        if (b > 0 !== c > 0) pts.push(x0 + dx, y0 + (dy * b) / (b - c));
-        if (d > 0 !== c > 0) pts.push(x0 + (dx * d) / (d - c), y0 + dy);
-        if (a > 0 !== d > 0) pts.push(x0, y0 + (dy * a) / (a - d));
-        if (pts.length === 4) out.push(pts[0], pts[1], pts[2], pts[3]);
-        else if ((a + b + c + d > 0) === (a > 0)) out.push(pts[0], pts[1], pts[2], pts[3], pts[4], pts[5], pts[6], pts[7]);
-        else out.push(pts[0], pts[1], pts[6], pts[7], pts[2], pts[3], pts[4], pts[5]);
+        if (a > 0 !== b > 0) cut(x0, y0, a, x0 + dx, y0, b);
+        if (b > 0 !== c > 0) cut(x0 + dx, y0, b, x0 + dx, y0 + dy, c);
+        if (d > 0 !== c > 0) cut(x0, y0 + dy, d, x0 + dx, y0 + dy, c);
+        if (a > 0 !== d > 0) cut(x0, y0, a, x0, y0 + dy, d);
+        if (pts.length === 4) stroke(0, 2);
+        else if ((a + b + c + d > 0) === (a > 0)) { stroke(0, 2); stroke(4, 6); }
+        else { stroke(0, 6); stroke(2, 4); }
       }
     }
     return out;
@@ -631,10 +665,13 @@ const Vis = (() => {
     // Lines first: when two paths disagree, the simplest pair is the one that is found.
     const out = [];
     for (let k = 0; k < 16; k++) { const t = Math.PI * k / 16; out.push({ at: (s) => [s * Math.cos(t), s * Math.sin(t)] }); }
-    for (const k of [2, 3, 0.5, 1 / 3]) for (const m of [0.25, 0.5, 1, 2, 4]) for (const s of [1, -1]) {
-      const p = (t) => (k < 1 ? Math.sign(t) * Math.abs(t) ** k : t ** k);
-      out.push({ at: (t) => [t, s * m * p(t)] }, { at: (t) => [s * m * p(t), t] });
+    // Curves tangent to the axes, y = m·xᵏ and x = m·yᵏ. The parameter is the fast variable, so that they approach at the
+    // speed of t; the wide range of m covers what y = m·√x would add.
+    for (const [k, ms] of [[2, [1 / 16, 0.25, 0.5, 1, 2, 4, 16]], [3, [1 / 64, 0.25, 1, 4, 64]]]) for (const m of ms) for (const s of [1, -1]) {
+      out.push({ at: (t) => [t, s * m * t ** k] }, { at: (t) => [s * m * t ** k, t] });
     }
+    // Curves tangent to oblique lines: they decide a quotient whose denominator vanishes on the line, as (x² + y²)/(x + y).
+    for (const slope of [1, -1, 2, -2, 0.5, -0.5]) for (const m of [1, -1, 4, -4]) out.push({ at: (t) => [t, slope * t + m * t * t] });
     return out;
   }
 
@@ -701,6 +738,16 @@ const Vis = (() => {
 
   function partials(F, a, fa) { return [directional(F, a, fa, [1, 0]).value, directional(F, a, fa, [0, 1]).value]; }
 
+  function gradient(F, jet, a) {
+    /* The gradient of F at a. The exact derivatives of the formula when they exist there; otherwise (a value given apart, a
+       curve where the formula changes, a corner) the limits of the quotients, NaN where they do not settle.
+       jet = null when the formula does not hold around a. */
+    const g = jet ? jet(...a) : null;
+    if (g && Number.isFinite(g[1]) && Number.isFinite(g[2])) return [g[1], g[2]];
+    const fa = F(...a);
+    return Number.isFinite(fa) ? partials(F, a, fa) : [NaN, NaN];
+  }
+
   function planeError(F, a, fa, grad, r, n = 720) {
     // sup |f(a + h) - f(a) - grad·h| / r over |h| = r.
     const G = (x, y) => (F(x, y) - fa - grad[0] * (x - a[0]) - grad[1] * (y - a[1])) / r;
@@ -731,6 +778,21 @@ const Vis = (() => {
     return false;
   }
 
+  function onCurve(F, p, span) {
+    // Does a curve of critical points pass through p? Then |∇f| vanishes somewhere on every small circle around it.
+    const size = (r, th) => { const j = F.jet(p[0] + r * Math.cos(th), p[1] + r * Math.sin(th)); return Math.hypot(j[1], j[2]); };
+    return [0.02 * span, 0.007 * span].every((r) => {
+      const n = 720, v = Array.from({ length: n }, (_, k) => size(r, (2 * Math.PI * k) / n)), top = Math.max(...v.filter(Number.isFinite));
+      if (!(top > 0)) return true;  // ∇f = 0 all around
+      return v.some((w, k) => {
+        if (!(w <= v[(k + 1) % n] && w <= v[(k + n - 1) % n])) return false;
+        let lo = (2 * Math.PI * (k - 1)) / n, hi = (2 * Math.PI * (k + 1)) / n;
+        for (let i = 0; i < 60; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (size(r, a) < size(r, b)) hi = b; else lo = a; }
+        return size(r, (lo + hi) / 2) <= 1e-9 * top;
+      });
+    });
+  }
+
   function critical(F, X, Y, { seeds = 16, budget = 400 } = {}) {
     /* Critical points inside the window by Newton from a grid of seeds. { points: [{ p, v, kind }], many } where `many`
        means they do not look isolated (a curve of them): the list is then not a list of points to classify. */
@@ -742,10 +804,16 @@ const Vis = (() => {
         const j = F.jet(x, y), n = Math.hypot(j[1], j[2]);
         if (!Number.isFinite(n)) break;
         if (n < 1e-12) { found.push([x, y]); break; }
-        const D = j[3] * j[5] - j[4] * j[4];
-        if (!Number.isFinite(D) || Math.abs(D) < 1e-300) break;
-        x -= (j[1] * j[5] - j[2] * j[4]) / D;
-        y -= (j[2] * j[3] - j[1] * j[4]) / D;
+        const D = j[3] * j[5] - j[4] * j[4], tr = j[3] + j[5], h2 = j[3] * j[3] + 2 * j[4] * j[4] + j[5] * j[5];
+        if (!Number.isFinite(D) || !(h2 > 0)) break;
+        if (Math.abs(D) < 1e-12 * h2) {
+          // Rank one, as for (x − y)²: the shortest step to the line of critical points (H⁺ = H / tr²).
+          x -= (j[3] * j[1] + j[4] * j[2]) / (tr * tr);
+          y -= (j[4] * j[1] + j[5] * j[2]) / (tr * tr);
+        } else {
+          x -= (j[1] * j[5] - j[2] * j[4]) / D;
+          y -= (j[2] * j[3] - j[1] * j[4]) / D;
+        }
         if (Math.abs(x) > 1e3 || Math.abs(y) > 1e3) break;
       }
     }
@@ -756,7 +824,7 @@ const Vis = (() => {
     }
     const points = pts.map((p) => ({ p, v: F.f(...p), kind: kindOf(F, p, span) })).filter((q) => Number.isFinite(q.v) || q.kind === "degenerat");
     const deg = points.filter((q) => q.kind === "degenerat").map((q) => q.p);
-    const many = deg.length > 8 || (deg.length >= 3 && collinear(deg));
+    const many = deg.length > 8 || (deg.length >= 3 && collinear(deg)) || deg.some((p) => onCurve(F, p, span));
     return { points: many ? points.filter((q) => q.kind !== "degenerat") : points, many };
   }
 
@@ -873,10 +941,26 @@ const Vis = (() => {
     return [[-R, R], [-R, R]];
   }
 
-  function autoWindow(F, cons = [], points = []) {
-    /* Where to look: the points of the problem, the region if it is bounded, and the isolated critical points
-       (found silently: they choose the size of the window, they are not shown). [-2, 2]² if there is nothing. */
-    const pts = points.slice();
+  function landmarks(curve, rest) {
+    /* Where to look on a curve that has no end: the point nearest the origin, the crossings with the axes and the points
+       where it turns back (a vertex, an end of an ellipse). At most the eight nearest: a wave has infinitely many. */
+    const out = [], X = [-12, 12], size = (p) => Math.hypot(...p);
+    let first = null;
+    for (const l of contourLines(grid(curve.g.f, X, X, 241), 0)) l.forEach((p, k) => {
+      if (!rest.every((c) => (c.eq ? true : c.h(...p) <= 1e-7))) return;
+      if (!first || size(p) < size(first)) first = p;
+      const q = l[k + 1], o = l[k - 1];
+      if (q) for (const i of [0, 1]) if (p[i] > 0 !== q[i] > 0) out.push(p);
+      if (q && o) for (const i of [0, 1]) if ((p[i] - o[i]) * (q[i] - p[i]) < 0) out.push(p);
+    });
+    return first ? [first, ...out.sort((p, q) => size(p) - size(q)).slice(0, 8)] : [];
+  }
+
+  function autoWindow(F, cons = [], points = [], curves = []) {
+    /* Where to look: the points of the problem, the region if it is bounded and what identifies it if it is not, the curves,
+       and the isolated critical points (found silently: they choose the size of the window, they are not shown).
+       [-2, 2]² if there is nothing. */
+    const pts = points.slice(), marks = points.length ? [] : curves.flatMap((c) => landmarks(c, []));
     if (cons.length) {
       for (const R of [2, 4, 8, 14]) {
         const X = [-R, R];
@@ -889,6 +973,8 @@ const Vis = (() => {
         }
         break;
       }
+      // A question about a point is studied around it, however long the curve is.
+      if (!points.length) cons.forEach((c, i) => marks.push(...landmarks(c, cons.filter((_, j) => j !== i))));
     }
     if (F) {
       try {
@@ -897,7 +983,8 @@ const Vis = (() => {
       } catch { /* a function that Newton cannot follow: the default window */ }
     }
     const inside = pts.filter((p) => p.every(Number.isFinite));
-    return inside.length ? frame(inside, { min: 2, pad: 1.4 }) : [[-2, 2], [-2, 2]];
+    const [a, b] = [inside.length ? frame(inside, { min: 2, pad: 1.4 })[0][1] : 2, marks.length ? frame(marks, { min: 2, pad: 1.15 })[0][1] : 2], R = Math.max(a, b);
+    return [[-R, R], [-R, R]];
   }
 
   function regionBox(cons, X) {
@@ -923,7 +1010,7 @@ const Vis = (() => {
   }
 
   return { ParseError, parse, fn, piecewise, relation, toExpr, toSympy, toTex, constant, linspace, grid, contourLines, sample, segments,
-    levels, niceStep, newton, eig, solve, limit, alongPath, settle, circle, directional, partials, planeError, critical, candidates,
+    levels, niceStep, newton, eig, solve, limit, alongPath, settle, circle, directional, partials, gradient, planeError, critical, candidates,
     leavesWindow, isOpen, autoWindow, frame, text, plain };
 })();
 

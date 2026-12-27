@@ -11,7 +11,7 @@
     arctan: "arctan", arctg: "arctan", sinh: "sinh", cosh: "cosh", tanh: "tanh", sec: "sec", csc: "csc", cot: "cot",
     pi: "pi", cdot: "*", times: "*", max: "max", min: "min", alpha: "α", beta: "β", gamma: "γ", delta: "δ", theta: "θ",
     varphi: "φ", phi: "φ", lambda: "λ", rho: "ρ", omega: "ω", mu: "μ",
-    lvert: "|", rvert: "|",
+    lvert: "|", rvert: "|", e: "e",
   };
   const SPACE = /^(?:left|right|displaystyle|textstyle|big|Big|bigg|Bigg|bigl|bigr|quad|qquad|limits|,|;|:|!|middle)$/;
 
@@ -53,7 +53,7 @@
           out += n ? ` nthRoot(${structure(a)},${structure(n)})` : ` sqrt(${structure(a)})`; i = j;
         } else if (["mathrm", "operatorname", "mathit", "mathbf"].includes(name)) {
           const [a, j] = argument(s, i), w = a.trim();
-          if (!MACROS[w]) throw new Error(`no sé llegir \\${name}{${w}}`);
+          if (!Object.hasOwn(MACROS, w)) throw new Error(`no sé llegir \\${name}{${w}}`);
           out += ` ${MACROS[w]} `; i = j;
         } else if (name in MACROS) out += ` ${MACROS[name]} `;
         else if (SPACE.test(name)) out += " ";
@@ -104,6 +104,7 @@
       if (s.startsWith("\\begin", i)) { env++; i += 5; continue; }
       if (s.startsWith("\\end", i)) { env--; i += 3; continue; }
       const c = s[i];
+      if (s[i - 1] === "\\" && /[,;:!]/.test(c)) continue;  // a space of LaTeX, not a separator
       if (s[i - 1] !== "\\" && "({[".includes(c)) depth++;
       else if (s[i - 1] !== "\\" && ")}]".includes(c)) depth--;
       else if (depth === 0 && env === 0 && sep.includes(c)) { parts.push(s.slice(last, i)); last = i + 1; }
@@ -115,7 +116,7 @@
   function segments(text) {
     const out = [], re = /\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g;
     let m;
-    while ((m = re.exec(text))) out.push({ tex: (m[1] ?? m[2]).trim(), before: text.slice(Math.max(0, m.index - 40), m.index), end: re.lastIndex });
+    while ((m = re.exec(text))) out.push({ tex: (m[1] ?? m[2]).trim(), before: text.slice(Math.max(0, m.index - 120), m.index), end: re.lastIndex });
     return out;
   }
 
@@ -356,6 +357,10 @@
     const seen = new Map();  // key -> entry of defs
     let first = true;
     const bySeg = (seg, weight) => {
+      // "existeixen α, β amb f(x,y) = αx + βy" is what the statement claims of an abstract f, not its definition.
+      if (/existei(?:x|xen|xi|xin)\s[^.]*\s(?:amb|tals? que)\s*$/.test(seg.before)) return;
+      // d(x,y) = |x − y| is a distance between two points of a line, not a function of the plane.
+      if (/dist[àa]ncia|espai m[eè]tric/i.test(seg.before) && /^\s*d\s*\(/.test(seg.tex)) return;
       for (const d of definitions(seg.tex)) {
         // The first function has three variables: the others (the inner ones of a composition) are not the question.
         if (first && d.third) out.third = true;
@@ -379,11 +384,21 @@
         try { const e = c.map((q) => toExpr(q, vars)); out.defs.push({ name: "G", index: 0, vars, map: e.map((q) => q.expr), params: [], weight: s.before ? 1 : 0, mapsto: true }); } catch { /* not readable */ }
       }
     }
+    // "f(x,y) = … si (x,y) ≠ (0,0) i $f(0,0) = 0$": the value at a point, in its own formula.
+    for (const s of all) {
+      const m = new RegExp(`^([A-Za-z])\\s*${TUPLE}\\s*=([^=]+?)[.,;]?$`).exec(s.tex), d = m && out.defs.find((q) => q.name === m[1] && q.f && !q.index);
+      const p = d && point(`${m[2]},${m[3]}`), v = d ? number(m[4]) : NaN;
+      if (!p || !Number.isFinite(v) || d.a || d.pieces.length) continue;
+      // Only where the formula has no value: anywhere else it is a condition, not a definition.
+      if (!Number.isFinite(Vis.fn(d.f, { vars: d.vars }).f(...p))) { d.a = p; d.fa = v; }
+    }
     // F_1 and F_2 on their own are the components of F.
     const f1 = out.defs.find((d) => d.index === 1 && d.f), f2 = out.defs.find((d) => d.index === 2 && d.f);
     if (f1 && f2 && f1.name === f2.name) {
       out.defs = out.defs.filter((d) => !d.index);
-      out.defs.unshift({ name: f1.name, index: 0, vars: f1.vars, map: [f1.f, f2.f], params: [...new Set([...(f1.params || []), ...(f2.params || [])])], a: f1.a ?? f2.a, weight: Math.min(f1.weight, f2.weight) });
+      out.defs.unshift({ name: f1.name, index: 0, vars: f1.vars, map: [f1.f, f2.f], params: [...new Set([...(f1.params || []), ...(f2.params || [])])], a: f1.a ?? f2.a, weight: Math.min(f1.weight, f2.weight),
+        // The values given apart, at a point or on a curve, are part of each component.
+        cases: [f1, f2].some((d) => d.pieces.length || d.fa != null) ? [f1, f2].map(allPieces) : null });
     } else out.defs = out.defs.filter((d) => !d.index);
     // The definition the statement talks about comes first.
     const talked = own.flatMap((s) => [...s.tex.matchAll(/(?<![A-Za-z\\])([fghuvFGH])(?![A-Za-z(_])/g)].map((m) => m[1])).filter((n) => out.defs.some((d) => d.name === n));
@@ -427,7 +442,8 @@
         if (p && p.every((v) => Math.abs(v) <= 20)) { out.a = p; break; }
       }
     }
-    if (!out.a && /(?<!centrad[ao] )(?:a|en) l['’]origen/i.test(text)) out.a = [0, 0];
+    // The origin of f∘γ is t = 0, not a point of the plane.
+    if (!out.a && /(?<!centrad[ao] )(?:a|en|entorn de) l['’]origen/i.test(text) && !/\\circ(?![a-zA-Z])/.test(statement || "")) out.a = [0, 0];
     // F(2,1) names a point of the domain of a map.
     if (out.defs[0]?.map) {
       const call = own.map((s) => new RegExp(`(?<![A-Za-z\\\\^}])${out.defs[0].name}\\s*${TUPLE}`).exec(s.tex)).find(Boolean);
@@ -453,6 +469,8 @@
       const bare = s.tex.replace(/\\[a-zA-Z]+/g, (m) => (MACROS[m.slice(1)] || SPACE.test(m.slice(1)) || /^\\(?:d?frac|sqrt)$/.test(m) ? " " : m));
       if (/[A-Za-z]\s*\(|\\mathbb|\\in(?![a-zA-Z])|\\\{|\\to|\\lim|\\partial|\\begin|&/.test(bare)) continue;
       if (!REL.test(s.tex)) continue;
+      // "per a qualsevol recta de la forma y = mx": where an abstract f is looked at, not an object of the statement.
+      if (!out.defs.length && /(?:per a|qualsevol|cada|tota)[^.;$]*de la forma\s*$/i.test(s.before)) continue;
       const r = relations(s.tex.replace(/[.,;:]\s*$/, ""), vars);
       // "en un entorn de x = √e" is a place, not a curve.
       if (/(?:entorn d[e']|extrem local en|en|a)\s*$/.test(s.before) && r.every((c) => { const [l, q] = c.split(" = "); return vars.includes(l) && q != null && !usesVars(Vis.parse(q, { vars }).ast); })) continue;
@@ -481,6 +499,12 @@
       if (m) for (const p of m[1].split(/\s*,\s*/)) out.ranges[p] = m[2] === "N" ? "N" : m[3] ? "R+" : "R";
     }
     return out;
+  }
+
+  function allPieces(d) {
+    // A definition as the pieces of Vis.piecewise(): the value at a point is one more piece.
+    const at = d.a && d.fa != null ? [{ f: numText(d.fa), when: d.vars.map((v, i) => `${v} = ${numText(d.a[i])}`) }] : [];
+    return [...at, ...d.pieces, { f: d.f }];
   }
 
   function closeParen(s) {
@@ -518,6 +542,7 @@
     };
     if (main?.map) {
       opts.map = main.map;
+      if (main.cases) opts.mapPieces = main.cases;
       use(main.params);
       opts.mode = "canvi";
       opts.a = r.a;
@@ -540,7 +565,7 @@
       if (r.path) opts.paths = [{ ...r.path, color: "A", label: "Camí 1" }];
       if (r.v) opts.direction = r.v;
       opts.levels = r.levels;
-      opts.mode = modeOf(main, opts, text, tema, r);
+      opts.mode = modeOf(main, opts, text, tema, r, ex.enunciat || "");
       if (r.defs.filter((d) => d.f && d !== main).length) opts.others = r.defs.filter((d) => d.f && d !== main).map((d) => ({ name: d.name, f: d.f, a: d.a, fa: d.fa, pieces: d.pieces?.length ? [...d.pieces, { f: d.f }] : null }));
       opts.name = main.name;
     } else {
@@ -549,9 +574,11 @@
       if (/cilindre|el·lipsoide|esfera|superf[ií]cie/i.test(text)) return null;
       region();
       if (!opts.constraints.length && !rel.length) return null;
-      opts.constraints.push(...rel);
+      // "la distància entre les corbes …": two objects, not the set of the points that are on both.
+      if (rel.every((c) => / = /.test(c)) && /dist[àa]ncia (?:entre|d[e'’]|m[íi]nima|m[àa]xima)/i.test(text)) opts.curves.push(...rel);
+      else opts.constraints.push(...rel);
       opts.mode = "regio";
-      use([...new Set(opts.constraints.flatMap((c) => { try { return Vis.relation(c, { vars }).g.params; } catch { return []; } }))]);
+      use([...new Set([...opts.constraints, ...opts.curves].flatMap((c) => { try { return Vis.relation(c, { vars }).g.params; } catch { return []; } }))]);
       if (r.a) opts.a = r.a;
     }
     if (Object.keys(params).length) {
@@ -563,9 +590,10 @@
     return valid(opts) ? opts : null;
   }
 
-  function modeOf(d, opts, text, tema, r) {
+  function modeOf(d, opts, text, tema, r, statement) {
     const a = opts.a;
     if (opts.constraints.length) return "extrems";
+    if (/corb(?:a|es) de nivell/i.test(statement) && !/crític|extrem/i.test(statement)) return "nivells";
     if (r.limit || /l[ií]mit/i.test(text)) return a ? "limit" : "nivells";
     if (/contínu|continuï/i.test(text) && a && tema === 2) return "limit";
     if (/diferenci|direccional|deriva(?:d[ae]|bl)|tangent|parcials|Taylor|polinomi|\\partial/i.test(text)) return /crític|extrem/i.test(text) ? "extrems" : "derivades";
@@ -580,8 +608,8 @@
       const P = Object.fromEntries(Object.entries(opts.params || {}).map(([k, v]) => [k, v.value]));
       if (opts.f) Vis.fn(opts.f, { ...o, params: P });
       for (const m of opts.map || []) Vis.fn(m, { ...o, params: P });
-      for (const c of opts.constraints) Vis.relation(c, { ...o, params: P });
-      for (const p of opts.pieces || []) for (const w of p.when || []) Vis.relation(w, { ...o, params: P });
+      for (const c of [...opts.constraints, ...opts.curves]) Vis.relation(c, { ...o, params: P });
+      for (const p of [...(opts.pieces || []), ...(opts.mapPieces || []).flat()]) for (const w of p.when || []) Vis.relation(w, { ...o, params: P });
       return true;
     } catch { return false; }
   }

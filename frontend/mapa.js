@@ -38,6 +38,10 @@ async function viewMapa(id) {
   const parts = [el("header", { class: "page-head" }, cap, cercaMapa(items, llistes))];
   if (!id) {
     parts.push(el("p", { class: "mapa-intro", text: "Tria un resultat i veuràs en què es recolza i on es fa servir. Tria un exercici i veuràs què cal saber abans de començar-lo." }));
+    const teoremes = items.filter((it) => it.num != null && it.nom && it.etiqueta.startsWith("Teorema"));
+    parts.push(el("section", { class: "mapa-inici" },
+      el("h2", { text: "Els teoremes del curs" }),
+      ...bandes(teoremes.map((it) => ({ id: it.id, motius: [] })), byId)));
     root.replaceChildren(...parts);
     return;
   }
@@ -110,8 +114,12 @@ function cercaMapa(items, llistes) {
 const MOLTS = 15;  // from here on a list shows its topics closed, with how many each one has
 
 function perTemes(veins, byId) {
+  return el("div", { class: "mapa-bandes" }, ...bandes(veins, byId, veins.length >= MOLTS));
+}
+
+function bandes(veins, byId, plegades = false) {
   // One band per topic, in the order of the notes.
-  const bandes = Map.groupBy(veins, (n) => byId[n.id].tema);
+  const temes = Map.groupBy(veins, (n) => byId[n.id].tema);
   const fila = (n) => {
     const it = byId[n.id];
     return el("li", {},
@@ -120,11 +128,11 @@ function perTemes(veins, byId) {
         it.nom ? math(el("span", { text: it.nom })) : null),
       n.motius.length ? math(el("p", { class: "mapa-motiu", text: motiu(n) })) : null);
   };
-  return el("div", { class: "mapa-bandes" }, ...[...bandes].map(([tema, l]) => {
+  return [...temes].map(([tema, l]) => {
     const files = el("ul", {}, ...l.map(fila));
-    if (veins.length < MOLTS || bandes.size === 1) return el("section", { class: "mapa-banda" }, el("h3", { text: `Tema ${tema}` }), files);
+    if (!plegades || temes.size === 1) return el("section", { class: "mapa-banda" }, el("h3", { text: `Tema ${tema}` }), files);
     return el("details", { class: "mapa-banda plegada" }, el("summary", { text: `Tema ${tema}: ${l.length}` }), files);
-  }));
+  });
 }
 
 function motiu(n) {

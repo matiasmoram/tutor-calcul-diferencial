@@ -433,6 +433,7 @@ async function viewTeoria() {
     const blocs = [...seccions].map(([sec, items]) => {
       const rows = items.map((it) => {
         const row = resultatTeoria(it);
+        row.append(el("p", { class: "result-map" }, el("a", { href: `#/teoria/mapa/${it.id}`, text: "En què es recolza i on es fa servir" })));
         files.push({ row, clau: plana(`${it.etiqueta} ${it.nom || ""}`) });
         return row;
       });

@@ -83,6 +83,9 @@ To be checked by a professor. The first four were compared with the PDF.
 
 ## The page
 
+`#/teoria/mapa` searches a result or an exercise and lists the theorems of the course. Each result of Teoria links to its own
+map.
+
 `#/teoria/mapa/T2.23` shows what a result rests on and what rests on it: the notes as a line with the arcs of that result,
 and the same as lists by topic, each neighbour with the words that put it there. What is further away is folded.
 `#/teoria/mapa/t2-15a` shows what to know before an exercise, and the tutor links to it from its Teoria tab.

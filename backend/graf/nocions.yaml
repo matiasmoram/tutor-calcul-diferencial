@@ -1,0 +1,311 @@
+# Com s'anomena, als apunts i a les fitxes, cada noció que els apunts introdueixen i cada resultat que té nom propi.
+# D'aquí surten les arestes `usa` i les `cita` per nom del graf (docs/graf.md). S'edita a mà i es reconstrueix amb
+# `uv run python scripts/build_graph.py`.
+#
+#   item       l'ítem dels apunts que la introdueix. Sense ítem: coneixement previ, que els apunts no defineixen; hi és
+#              perquè no es confongui amb una altra noció.
+#   text       expressions regulars dins del text, sense distingir majúscules i de paraula sencera.
+#   formules   expressions regulars dins de $…$.
+#   des_de     primer ítem dels apunts on el nom vol dir això; `fins`, el darrer. Una fitxa compta com el final del tema.
+#
+# Quan dues formes se solapen guanya la més llarga: «norma matricial» no és una «norma», ni «uniformement contínua» una
+# «contínua».
+
+nocions:
+# ---- Tema 1
+- item: T1.1
+  nom: producte escalar
+  text: ['productes? escalars?', 'espais? euclidi(à|ans)']
+  formules: ['\\langle\s*\\cdot']
+- item: T1.3
+  nom: norma
+  text: ['norm(a|es)', 'espais? normats?']
+  formules: ['\\\|', '\\lVert']
+- item: T1.5
+  nom: distància
+  text: ['distànci(a|es)', 'espais? mètrics?', 'mètri(ca|ques)', 'equidista\w*']
+  formules: ['(?<![\\A-Za-z])d_?\w?''?\s*\((?!x\)|t\))[^()]*,']
+- item: T1.9
+  nom: ortogonalitat
+  text: ['ortogonals?', 'ortogonalitat', 'perpendiculars?']
+  formules: ['\\perp']
+- item: T1.10
+  nom: distància discreta
+  text: ['(distància|mètrica) discreta']
+- item: T1.x5
+  nom: topologia discreta
+  text: ['topologia discreta']
+- item: T1.11
+  nom: bola
+  text: ['bol(a|es)( (obert|tancad)(a|es))?']
+  formules: ['(?<![A-Za-z])B_\{?[\\\w/]+\}?\(', '(?<![A-Za-z])B\([^()]*,', '\\overline\{?\s*B\}?_?[^=]{0,8}\(']
+- item: T1.11
+  nom: conjunt obert
+  text: ['obert(s|a|es)?']
+- item: T1.11
+  nom: conjunt tancat
+  text: ['tancats?', 'tancad(a|es)']
+- item: T1.14
+  nom: punt interior
+  text: ['punts? interiors?', 'interior a']
+- item: T1.14
+  nom: punt d'acumulació
+  text: ['punts? d[''’]acumulació', 'd[''’]acumulació', 'punts? aïllats?', 'aïllats?']
+- item: T1.14
+  nom: punt de la frontera
+  text: ['punts? (de la )?frontera', 'és de la frontera']
+- item: T1.14
+  nom: punt exterior
+  text: ['punts? exteriors?']
+- item: T1.16
+  nom: interior
+  text: ['interiors?']
+  formules: ['\\mathring', '\\(mathrm|operatorname)\{int\}']
+- item: T1.16
+  nom: conjunt derivat
+  text: ['conjunts? derivats?']
+- item: T1.16
+  nom: frontera
+  text: ['fronter(a|es)']
+  formules: ['\\(mathrm|operatorname)\{Fr\}', '\\partial\s*[A-Z](?![_({\w])(?!.{0,3}\\partial)']
+- item: T1.16
+  nom: clausura
+  text: ['clausur(a|es)', 'adherènci(a|es)', '(punts? )?adherents?']
+  formules: ['\\overline\{?\s*(?!B\s*[_({}])[A-Z]\}?(?![_({\w])', '\\overline\{B\}(?![_({\w])']
+- item: T1.18
+  nom: successió convergent
+  text: ['(successi(ó|ons) |parcials? |subsuccessi(ó|ons) )?convergents?', 'convergeix(en)?', 'convergir', 'convergència', 'límits? de (la|les|una) successi(ó|ons)']
+  formules: ['\\lim_\{?\s*(n|k|m|j)\s*(\\to|\}|\s)', '(?<![A-Za-z])[a-z]_\{?[nk](_k)?\}?\s*(\)|\\\))?\s*\\(to|xrightarrow)(?![a-z])']
+- item: T1.18
+  nom: límit d'una successió
+  text: ['límits?']
+  fins: T1.x12
+- item: T1.20
+  nom: successió de Cauchy
+  text: ['(successi(ó|ons) )?de Cauchy', '_Cauchy_']
+- item: T1.22
+  nom: espai complet
+  text: ['espais? mètrics? complets?', '(és|sigui|ser|no|i|,) complets?', '(?<=, )complets?', 'complet(?= ([aàiï]|amb|perquè))', 'completesa', 'compleció']
+- item: T1.24
+  nom: compacte
+  text: ['(seqüencialment )?compact(e|a|es|s)', 'compacitat', '(sub)?recobriments?( finits?| oberts?| per oberts)?']
+- item: T1.33
+  nom: conjunt fitat
+  text: ['fitats?', 'fitad(a|es)', 'acotat(s)?', 'acotad(a|es)']
+- item: T1.35
+  nom: connex
+  text: ['(dis|in)?connex(os|a|es|ió)?']
+# ---- Tema 2
+- item: T2.1
+  nom: camp escalar o vectorial
+  text: ['camps? (escalars?|vectorials?)', 'funci(ó|ons) (escalars?|vectorials?)']
+- item: T2.3
+  nom: domini, imatge i gràfica
+  text: ['dominis?( de definició)?', 'imatges?', 'recorreguts?', 'gràfi(ca|ques)', 'grafs?', 'antiimatges?']
+  formules: ['\\(mathrm|operatorname)\{(Dom|Im|Graf)\}']
+- item: T2.3
+  nom: injectiva, exhaustiva, bijectiva
+  text: ['injecti(u|us|va|ves|vitat)', 'exhausti(u|us|va|ves|vitat)', 'bijecti(u|us|va|ves|vitat)', 'bijecci(ó|ons)']
+- item: T2.4
+  nom: conjunt de nivell
+  text: ['(conjunts?|corb(a|es)|superfíci(e|es)) de nivell']
+  formules: ['(?<![\w\\])C_\{?k\}?\(']
+- item: T2.6
+  nom: límit d'una funció
+  text: ['límits?( dobles?)?']
+  formules: ['\\lim_\{?\s*(\\(mathbf|boldsymbol)\{)?(?!(n|k|m|j)\s*(\\to|\}|\s))[^=]{1,40}?\\to']
+  des_de: T2.1
+- item: T2.6
+  nom: entorn
+  text: ['entorns?( oberts?)?']
+- item: T2.12
+  nom: límits iterats
+  text: ['(límits? )?iterats?']
+- item: T2.14
+  nom: funció contínua
+  text: ['contín(ua|ues|u)', 'continus', 'continuïtat', 'discontín(ua|ues|u)', 'discontinu(s|ïtats?)']
+- item: T2.25
+  nom: contínua uniformement
+  text: ['uniformement contín(ua|ues|u)', 'continuïtat uniforme']
+- item: T2.26
+  nom: Lipschitz
+  text: ['(de )?Lipschitz', 'lipschitzian(a|es)']
+- item: T2.30
+  nom: contractiva
+  text: ['contracti(va|ves|u)', 'contracci(ó|ons)']
+- item: T2.31
+  nom: punt fix
+  text: ['punts? fix(os)?']
+- item: T2.32
+  nom: normes equivalents
+  text: ['normes equivalents']
+- item: T2.36
+  nom: norma matricial
+  text: ['norm(a|es) (matricials?|subordinad(a|es)|consistents?|multiplicativ(a|es))( consistents?| subordinad(a|es))?', 'normes de matrius( i vectors)?( consistents)?']
+- item: T2.39
+  nom: distàncies equivalents
+  text: ['distàncies equivalents', 'mètriques equivalents']
+- item: T2.40
+  nom: distàncies uniformement equivalents
+  text: ['(distàncies )?uniformement equivalents']
+# ---- Tema 3
+- item: T3.x1
+  nom: derivada en una variable
+  text: ['derivables?', 'derivabilitat']
+- item: T3.1
+  nom: derivada direccional
+  text: ['derivad(a|es) direccionals?', 'direccionals?']
+  formules: ['(?<![A-Za-z\\])D_\{?\s*(\\mathbf\{)?[uvw](?![a-z])', '(?<![A-Za-z\\])D_\{?\s*\(']
+- item: T3.2
+  nom: derivada parcial
+  text: ['derivad(a|es) parcials?', 'parcials?']
+  formules: ['\\partial\s*\\?[a-zA-Z]+(_\w)?\s*\}\s*\{\s*\\partial', '\\partial_\{?[a-z]', '(?<![A-Za-z\\_])[fghFGuzP]_\{?[xyz](?![\w,])']
+  des_de: T3.1
+- item: T3.x3
+  nom: aplicació lineal
+  text: ['aplicaci(ó|ons) lineals?']
+- item: T3.8
+  nom: diferenciable
+  text: ['diferenciables?', 'diferenciabilitat', 'diferencials?']
+  formules: ['(?<![A-Za-z\\])D\s*(\\(Phi|Psi|varphi|rho|alpha|phi)|[fghFG])(?![a-z])']
+- item: T3.9
+  nom: hiperplà tangent
+  text: ['(hiper)?plans? tangents?', '(hiper)?plà tangent', 'rect(a|es) tangents?']
+- item: T3.10
+  nom: jacobiana i gradient
+  text: ['jacobi(à|ana|anes|ans)', 'matriu de Jacobi', 'gradients?', 'vectors? gradients?']
+  formules: ['\\nabla', '(?<![A-Za-z\\])J\s*(\\(Phi|Psi|varphi|rho)|[fghFG])(?![a-z])', '(?<![A-Za-z\\])J_']
+- item: T3.20
+  nom: classe C¹
+  formules: ['(\\mathcal\s*\{?\s*C\s*\}?|(?<![A-Za-z\\])C)\s*\^\{?1\}?(?!\d)']
+- item: T3.24
+  nom: segment
+  text: ['segments?( oberts?| tancats?)?']
+- item: T3.27
+  nom: convex
+  text: ['(pre-?)?convex(a|os|es|itat)?']
+- item: T3.31
+  nom: classe Cʳ
+  formules: ['(\\mathcal\s*\{?\s*C\s*\}?|(?<![A-Za-z\\])C)\s*\^\{?(\\infty|\\mathbf\{r[^}]*\}|r|k|[02-9])']
+# ---- Tema 4
+- item: T4.7
+  nom: funció oberta
+  text: ['(funci(ó|ons)|aplicaci(ó|ons)) obert(a|es)']
+- item: T4.9
+  nom: homeomorfisme i difeomorfisme
+  text: ['homeomorfism(e|es)', 'difeomorfism(e|es)', '(transformaci(ó|ons)|canvis?) regulars?']
+# ---- Tema 5
+- item: T5.1
+  nom: derivades d'ordre superior
+  text: ['(derivad(a|es) )?(parcials )?(creuad(a|es)|mixt(a|es))', 'derivad(a|es) (parcials? )?(segon(a|es)|tercer(a|es)|d[''’]ordre \S+|successives|superiors)', 'parcials segones']
+  formules: ['\\partial\s*\^', '(?<![A-Za-z\\_])[fghFGu]_\{?[xyz]{2,}', '(?<![A-Za-z\\])D_\{[12n],?[12n]\}']
+- item: T5.2
+  nom: diferencial d'ordre r
+  text: ['diferencials? (segona|d[''’]ordre \S+)']
+- item: T5.8
+  nom: polinomi de Taylor en una variable
+  text: ['polinomis? de Taylor', 'desenvolupaments? de Taylor']
+  fins: T5.13
+- item: T5.14
+  nom: polinomi de Taylor
+  text: ['polinomis? de Taylor', '(desenvolupaments?|expansi(ó|ons)) (limitat )?de Taylor', '(desenvolupaments? )?de Taylor']
+  des_de: T5.14
+- item: T5.9
+  nom: extrem local en una variable
+  text: ['(màxims?|mínims?|extrems?)( locals?| relatius?)( estrictes?)?', 'extrems?']
+  des_de: T5.8
+  fins: T5.20
+- item: T5.21
+  nom: extrem local
+  text: ['(màxims?|mínims?|extrems?)( locals?| relatius?| lliures?)( estrictes?)?', 'extrems?']
+  des_de: T5.21
+- item: T5.12
+  nom: multiíndex, monomi i funció homogènia
+  text: ['multiíndex(s|os)?', 'monomis?', 'homog(eni|enis|ènia|ènies)', 'homogeneïtat']
+- item: T5.18
+  nom: funció analítica
+  text: ['analíti(ca|ques)', 'analiticitat']
+- item: T5.22
+  nom: punt crític
+  text: ['punts? crítics?', 'crítics?']
+- item: T5.25
+  nom: punt de sella
+  text: ['(punts? de )?sell(a|es)']
+- item: T5.26
+  nom: forma quadràtica
+  text: ['form(a|es) quadràti(ca|ques)']
+  formules: ['(?<![A-Za-z\\])q_\{?(M|H)']
+- item: T5.27
+  nom: signe d'una forma quadràtica
+  text: ['(semi)?definid(a|es) (positiv|negativ)(a|es)', 'indefinid(a|es)', 'semidefinid(a|es)']
+- item: T5.32
+  nom: hessiana
+  text: ['(matriu |matrius )?hessian(a|es|s)?', 'hessià']
+  formules: ['(?<![A-Za-z\\])H\s*[fgLFG](?![a-z])', '(?<![A-Za-z\\])H_\{?[fgLF]']
+# ---- Tema 6
+- item: T6.2
+  nom: varietat
+  text: ['(sub)?varieta(t|ts)( diferenciables?)?']
+- item: T6.5
+  nom: parametrització
+  text: ['parametritzaci(ó|ons)', 'equacions definidores', 'cart(a|es) locals?']
+  des_de: T6.5
+- item: T6.9
+  nom: espai tangent i normal
+  text: ['(espais?|vectors?|varietats?) (tangents?|normals?)( i normals?)?', 'espais tangent i normal']
+  formules: ['(?<![A-Za-z\\])[TN]_\{?M']
+  des_de: T6.x1
+- item: T6.12
+  nom: extrem condicionat
+  text: ['(màxims?|mínims?|extrems?|punts? crítics?|sella)( locals?| absoluts?)?( estrictes?)? (condicionats?|lligats?)', 'condicionats? a']
+- item: T6.16
+  nom: funció de Lagrange
+  text: ['funci(ó|ons) de Lagrange', 'lagrangian(a|es)']
+
+# ---- Coneixement previ: noms que els apunts fan servir sense definir-los
+- nom: extrem absolut
+  text: ['(màxims?|mínims?|extrems?)( locals?)? absoluts?', '(màxims?|mínims?|extrems?) globals?']
+- nom: extrems d'un interval o d'un segment
+  text: ['extrems? (de l[''’]interval|de l[''’]arc|del segment|del domini|\$?\\?pm)']
+- nom: teorema del valor mitjà en una variable
+  text: ['teorema del valor mitjà (clàssic|per a una variable( real)?|d[''’]una variable|en una variable)', 'teorema del valor mitjà \(TVM\) per a funcions d[''’]una variable']
+- nom: hipòtesi de compleció de quadrats
+  text: ['complet(a|es|ar|ant) quadrats?']
+- nom: equació diferencial
+  text: ['equacions? diferencials?']
+- nom: varietat lineal
+  text: ['varieta(t|ts) lineals?']
+- nom: matriu, grup o base ortogonal
+  text: ['(matri(u|us)|grups?|bas(e|es)|canvis?) ortogonals?']
+- nom: sistema d'equacions homogeni
+  text: ['sistem(a|es)( lineals?)?( compatibles?)? homogenis?']
+- nom: expressió analítica
+  text: ['(expressi(ó|ons)|manera|forma|fórmul(a|es)|gràfica|geomètrica) (explícit(a|es) |i )?analíti(ca|ques)']
+
+# Resultats que es citen pel nom en lloc del número: fan una aresta `cita`.
+resultats:
+- {item: T1.7, text: ['(desigualtat de )?Cauchy-Schwar(z|tz)']}
+- {item: T1.26, text: ['(teorema de )?Bolzano-Weierstrass']}
+- {item: T1.29, text: ['nombre de Lebesgue']}
+- {item: T1.31, text: ['(propietat|principi) (de l[''’]encaixament|dels compactes encaixats)']}
+- {item: T1.34, text: ['(teorema de )?Heine-Borel']}
+- {item: T2.23, text: ['(teorema de )?Weiers?trass']}
+- {item: T2.24, text: ['(teorema )?(del )?valors? intermedis?', 'teorema de Bolzano']}
+- {item: T2.29, text: ['(teorema de )?Heine-Cantor']}
+- {item: T2.31, text: ['teorema del punt fix( de Banach)?']}
+- {item: T3.21, text: ['regla de la cadena']}
+- {item: T3.25, text: ['teorema del valor mitjà( per a camps vectorials)?', 'valor mitjà', 'TVM']}
+- {item: T3.32, text: ['regla de Leibniz', 'derivació sota el signe integral']}
+- {item: T4.5, text: ['teorema de la( funció)? inversa', 'TFI']}
+- {item: T4.8, text: ['(teorema de )?l[''’]aplicació oberta']}
+- {item: T4.13, text: ['teorema (de la )?(funció )?implícita']}
+- {item: T4.18, text: ['(teorema (de|del) )?redreçament del domini']}
+- {item: T4.20, text: ['(teorema (de|del) )?redreçament de la imatge']}
+- {item: T4.21, text: ['teorema del rang']}
+- {item: T5.6, text: ['(teorema de |lema de )?Schwarz'], des_de: T5.x1}
+- {item: T5.14, text: ['(teorema|fórmula) de Taylor'], des_de: T5.14}
+- {item: T5.8, text: ['(teorema|fórmula) de Taylor'], fins: T5.13}
+- {item: T5.29, text: ['(teorema|criteri) dels valors propis']}
+- {item: T5.31, text: ['(teorema|criteri) de Sylvester', 'Sylvester']}
+- {item: T5.33, text: ['criteri de (la|les) hessian(a|es)', 'teorema de condicions suficients']}
+- {item: T6.17, text: ['(teorema dels |mètode dels )?multiplicadors? de Lagrange']}

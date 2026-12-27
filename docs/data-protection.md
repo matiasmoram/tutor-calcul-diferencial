@@ -23,7 +23,8 @@ own text is kept as written, and can say anything.
 In the student's browser, until the tab closes (`sessionStorage`): the access token, the unsent message of each tutor
 exercise, the unsent explanations of each Troba l'error document, the last exercise opened (for «Continua»), which
 exercises are finished and the ids of the open sessions of the tutor, Troba l'error and Cert o fals (for a reload); a
-new entry from the platform clears all but the token. So are the drafts of Cert o fals and Contraexemples.
+new entry from the platform clears all but the token. The drafts of Cert o fals, Contraexemples and Ordena are kept
+there too, and cleared like the rest.
 `localStorage`, which stays on a shared computer, holds only settings and the professor key.
 
 In the server log: the address and path of each request (the web server's own line; the professor key travels in the

@@ -102,7 +102,7 @@ Code checks run first, each one a rejection reason fed back to the writer:
 Only a draft that passes all of them goes to the LLM judge, which checks leaks, exceeding the hint level, doing the
 student's work, false mathematics, not following the action, not answering the student, wrong citations, language, and
 obeying the student against the plan. A rejected draft is rewritten with every earlier draft and its reasons in view,
-three drafts at most. If none passes, the student gets an authored fallback built from the sheet
+three drafts at most for a plan (a refuted closing changes the plan, and starts again). If none passes, the student gets an authored fallback built from the sheet
 (`domain/services/fallback.py`).
 
 Failures close: a judge error or invalid output rejects the draft, and a sympy check that exceeds 20 s rejects it too.

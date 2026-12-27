@@ -37,7 +37,7 @@ class LLMReplyJudge(ReplyJudge):
         request = LLMRequest(
             system=GUARD_SYSTEM,
             user=guard_user(plan, allowed_content, history, message, before, theory, references),
-            schema=guard_schema(),
+            schema=guard_schema(plan),
             context=guard_context(self._course, ex),
         )
         data, call = await call_stage(self._llm, Stage.GUARD, request, STAGE_NAME)

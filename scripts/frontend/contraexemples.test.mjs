@@ -1,0 +1,40 @@
+// Node tests of how Contraexemples reads what a student types (no DOM):  node --test scripts/frontend
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { test } from "node:test";
+import vm from "node:vm";
+
+globalThis.window ??= { addEventListener() {} };
+for (const name of ["visual-core.js", "visual-latex.js", "contraexemples.js"]) {
+  vm.runInThisContext(fs.readFileSync(new URL(`../../frontend/${name}`, import.meta.url), "utf8"), { filename: name });
+}
+const { ceSympy, ceNumero } = globalThis;
+const f = (s, vars = ["x", "y"]) => ceSympy(s, vars, "La funció", "funcio");
+
+test("the ways of writing a function on a phone, or copied from LaTeX", () => {
+  for (const [typed, sent] of [
+    ["x²y/(x⁴+y²)", "x**2*y/(x**4+y**2)"], ["X^2Y/(X^4+Y^2)", "x**2*y/(x**4+y**2)"], ["f(x,y) = xy/(x²+y²).", "x*y/(x**2+y**2)"],
+    ["$\\frac{x^2y}{x^4+y^2}$", "x**2*y/(x**4+y**2)"], ["f(x,y)=\\dfrac{xy}{\\sqrt{x^2+y^2}}", "x*y/sqrt(x**2+y**2)"],
+    ["f\\left(x,y\\right)=\\sqrt[3]{xy}", "(x*y)**(1/3)"], ["\\left|x\\right|+y^{2}", "Abs(x)+y**2"], ["{xy}/{x²+y²}", "x*y/(x**2+y**2)"],
+    ["(x²+y²)sin(1/√(x²+y²))\u200B", "(x**2+y**2)*sin(1/sqrt(x**2+y**2))"], ["√|xy|", "sqrt(Abs(x*y))"], ["x·signe(y)", "x*sign(y)"],
+    ["Max(x,y)", "Max(x,y)"], ["MAX(X,Y)", "Max(x,y)"], ["x cot(y)", "x*(cos(y)/sin(y))"], ["sec x", "1/cos(x)"], ["2,5x", "2.5*x"],
+  ]) assert.equal(f(typed), sent, typed);
+});
+
+test("paths, bounds and constants", () => {
+  assert.equal(f("x(t) = t²", ["t"]), "t**2");
+  assert.equal(f("T", ["t"]), "t");
+  assert.equal(f("G(r)=2R|ln R|", ["r"]), "2*r*Abs(log(r))");
+  assert.throws(() => f("", ["t"]), /Escriu una fórmula/);
+  assert.ok(Math.abs(ceNumero("1/√2") - Math.SQRT1_2) < 1e-15);
+  assert.equal(ceNumero("x"), null);
+});
+
+test("an error says what to change, and in which field", () => {
+  for (const [typed, message] of [
+    ["", /Escriu una fórmula/], ["r^2", /√\(x²\+y²\)/], ["1e-3x", /10\^\(-3\)/], ["xy si x>0", /sense igualtats ni condicions/], ["x^2+y^2=1", /sense igualtats/],
+    ["(x+y", /Falta un parèntesi/], ["xyz", /«z» no és cap variable/], ["\\begin{cases} x \\end{cases}", /LaTeX no s'entén/], ["(x+y)^2".repeat(60), /massa llarga/],
+  ]) {
+    assert.throws(() => f(typed), (e) => { assert.match(e.message, message); assert.equal(e.camp, "funcio"); return true; }, typed);
+  }
+});

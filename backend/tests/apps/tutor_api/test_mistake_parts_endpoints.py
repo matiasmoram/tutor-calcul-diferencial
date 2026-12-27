@@ -1,5 +1,7 @@
 """The per-parts ("Pas a pas") HTTP contract read by frontend/errades.js."""
 
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -20,6 +22,13 @@ THEORY_DOC = PartedMistakeExercise.model_validate(
 )
 START = {"exercici_id": "t2-4c", "dificultat": "normal", "format": "per_parts"}
 GRADING_KEYS = {"nota", "trobats", "total", "falsos_positius", "anotacions", "errors", "resum", "crida"}
+
+
+@pytest.fixture
+def ready_to_start(ready_to_start: None, tmp_path: Path) -> None:
+    """Without the repository's own per-parts documents: here a session opens the one the test stores."""
+    with closing(sqlite3.connect(tmp_path / "api.db")) as db, db:
+        db.execute("DELETE FROM mistake_exercises WHERE layout = 'per_parts'")
 
 
 def _store(api: TestClient, *documents: MistakeDocument) -> None:
@@ -231,16 +240,15 @@ def test_availability_is_listed_by_layout(api: TestClient) -> None:
     _store(api, DOC, THEORY_DOC)
     whole = api.get("/api/errades/disponibles").json()
     assert whole and api.get("/api/errades/disponibles?format=sencer").json() == whole
-    per_parts_ready = api.get("/api/errades/disponibles?format=per_parts").json()
-    assert per_parts_ready["t2-4c"] == {"normal": 1} and per_parts_ready["T3.13"] == {"normal": 1}
+    ready = {"t2-4c": {"normal": 1}, "T3.13": {"normal": 1}}
+    assert api.get("/api/errades/disponibles?format=per_parts").json() == ready
     assert api.get("/api/errades/disponibles?format=tot").status_code == 422
 
     def theory(query: str) -> dict[str, dict[str, int]]:
         temes = api.get(f"/api/errades/teoria{query}").json()["temes"]
-        return {i["id"]: i["disponibles"] for t in temes for i in t["items"]}
+        return {i["id"]: i["disponibles"] for t in temes for i in t["items"] if i["disponibles"]}
 
-    per_parts = theory("?format=per_parts")
-    assert per_parts["T3.13"] == {"normal": 1} and per_parts["T2.12"] == {"normal": 1}
+    assert theory("?format=per_parts") == {"T3.13": {"normal": 1}}
     assert theory("") == theory("?format=sencer") and theory("")["T2.12"]
     assert api.get("/api/errades/teoria?format=tot").status_code == 422
 

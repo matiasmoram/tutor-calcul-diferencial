@@ -228,6 +228,27 @@ test("piecewise functions: the value on a set", () => {
   assert.equal(g.f(1, -1), 1);
 });
 
+test("a curve through the nodes of the grid has no gaps, on it exactly or off it by rounding", () => {
+  const drawn = (s) => { let L = 0; for (let k = 0; k < s.length; k += 4) L += Math.hypot(s[k + 2] - s[k], s[k + 3] - s[k + 1]); return L; };
+  // The length of a line a·x + b·y = c inside the window.
+  const chord = (a, b, c, U, V) => {
+    const inside = (v, [p, q]) => v >= p - 1e-9 && v <= q + 1e-9;
+    const ends = [...(b ? U.map((u) => [u, (c - a * u) / b]).filter((p) => inside(p[1], V)) : []), ...(a ? V.map((v) => [(c - b * v) / a, v]).filter((p) => inside(p[0], U)) : [])];
+    return Math.max(...ends.flatMap((p) => ends.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))));
+  };
+  const LINES = [["x+y", 1, 1, 1], ["y-x", -1, 1, 0], ["y", 0, 1, 0.3], ["x", 1, 0, 0.1], ["2x-y", 2, -1, 0.2]];
+  for (const n of [71, 121, 161]) for (const w of [1, 1.2, 1.5, 2, 2.4, 3, 4, 5, 10]) for (const wide of [1, 2]) {
+    const U = [-w * wide, w * wide], V = [-w, w];
+    const ratio = (g, level, length) => {
+      const r = drawn(Vis.segments(Vis.sample(g, U, V, n, n), level)) / length;
+      assert.ok(Math.abs(r - 1) < 0.02, `${(100 * r).toFixed(1)} % drawn: ${g}, n=${n}, window ${U} × ${V}`);
+    };
+    for (const [src, a, b, c] of LINES) { ratio(f(src).f, c, chord(a, b, c, U, V)); ratio(f(`${src}-${c}`).f, 0, chord(a, b, c, U, V)); }
+    ratio(f("x^2+y^2").f, 1, 2 * Math.PI);
+    ratio(f("xy").f, 0, 2 * w * wide + 2 * w);
+  }
+});
+
 test("a level curve does not pass where f jumps over the level (t2-12: the pole x+y=0)", () => {
   const g = f("(x^2+y^2)/(x+y)"), S = Vis.sample(g.f, [-2, 2], [-2, 2], 101);
   for (const l of Vis.levels(S).list) {

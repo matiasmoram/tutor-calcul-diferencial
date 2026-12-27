@@ -1,0 +1,115 @@
+{
+  "id": "69818c20c717",
+  "exercici": "t6-2b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar la gràfica",
+      "pas": "parametritzar",
+      "fragments": [
+        "Com que $f(x,y)=x^2-y^2$ és un polinomi, el seu domini és tot $\\mathbb{R}^2$. Prenent les variables independents com a paràmetres, definim $\\varphi(u,v)=(u,v,u^2-v^2)$ per a $(u,v)\\in\\mathbb{R}^2$.",
+        "En efecte, $\\operatorname{Im}(\\varphi)=\\{(x,y,x^2-y^2):(x,y)\\in\\mathbb{R}^2\\}=\\operatorname{Gr}(f)$. Per tant, $\\varphi\\colon\\mathbb{R}^2\\to\\mathbb{R}^3$ parametritza tota la gràfica de $f$."
+      ]
+    },
+    {
+      "titol": "Comprovar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les components de $\\varphi$ són polinomials, de manera que $\\varphi$ és de classe $\\mathcal{C}^1$. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor format per les dues primeres files té determinant $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, i la parametrització és regular i de classe $\\mathcal{C}^1$."
+      ],
+      "fragments_errats": [
+        "Les components de $\\varphi$ són polinomials, de manera que $\\varphi$ és de classe $\\mathcal{C}^1$. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor format per la primera i la tercera files té determinant $\\det\\begin{pmatrix}1&0\\\\2u&-2v\\end{pmatrix}=-2v\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, i la parametrització és regular i de classe $\\mathcal{C}^1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "té determinant $\\det\\begin{pmatrix}1&0\\\\2u&-2v\\end{pmatrix}=-2v\\neq0$",
+        "inici": 50,
+        "fi": 119,
+        "tipus": "logica",
+        "explicacio": "Aquest menor no és sempre no nul: si $v=0$, el seu determinant és $-2v=0$. Per tant, aquest menor no permet aplicar el criteri del menor no nul per concloure que el rang és $2$ en tots els punts.",
+        "correccio": "Cal prendre el menor format per les dues primeres files, que és la identitat i té determinant $1\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$.",
+        "pista": "Per a quins $(u,v)$ permet el menor escollit concloure que el rang és $2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El diferencial està ben calculat i la parametrització és efectivament regular i de classe $\\mathcal{C}^1$, però la comprovació universal del rang utilitza un menor que s'anul·la quan $v=0$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El menor format per la primera i la tercera files té determinant $\\det\\begin{pmatrix}1&0\\\\2u&-2v\\end{pmatrix}=-2v\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$",
+            "defensa": "El determinant indicat està ben calculat i val $-2v$, però no és diferent de zero per a tot $(u,v)$: si $v=0$, aquest menor s'anul·la. La conclusió sobre el rang sí que és certa, perquè el menor format per les dues primeres files és $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1$ a tot arreu. Tanmateix, la justificació escrita mitjançant el menor escollit no cobreix els punts amb $v=0$; la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'afirmació $-2v\\neq0$ és falsa quan $v=0$, de manera que aquest menor no justifica rang $2$ en tot $\\mathbb{R}^2$. Cal emprar el menor de les dues primeres files, que val sempre $1$. La conclusió final és correcta, però no se segueix de l'argument concret que s'hi dona per als punts amb $v=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9408,
+              "input_tokens": 3864,
+              "output_tokens": 1119,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5303,
+              "input_tokens": 2713,
+              "output_tokens": 587,
+              "cached_tokens": 2259
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El menor format per la primera i la tercera files té determinant $\\det\\begin{pmatrix}1&0\\\\2u&-2v\\end{pmatrix}=-2v\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$",
+                "defensa": "El determinant indicat està ben calculat i val $-2v$, però no és diferent de zero per a tot $(u,v)$: si $v=0$, aquest menor s'anul·la. La conclusió sobre el rang sí que és certa, perquè el menor format per les dues primeres files és $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1$ a tot arreu. Tanmateix, la justificació escrita mitjançant el menor escollit no cobreix els punts amb $v=0$; la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'afirmació $-2v\\neq0$ és falsa quan $v=0$, de manera que aquest menor no justifica rang $2$ en tot $\\mathbb{R}^2$. Cal emprar el menor de les dues primeres files, que val sempre $1$. La conclusió final és correcta, però no se segueix de l'argument concret que s'hi dona per als punts amb $v=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina el domini, parametritza tota la gràfica, comprova que la parametrització és de classe \\(\\mathcal{C}^1\\) i justifica que el diferencial té rang \\(2\\) a tot arreu mitjançant un menor no nul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2816,
+          "input_tokens": 1858,
+          "output_tokens": 398,
+          "cached_tokens": 1855
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1424,
+          "input_tokens": 2011,
+          "output_tokens": 89,
+          "cached_tokens": 1577
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389684.5205767
+}

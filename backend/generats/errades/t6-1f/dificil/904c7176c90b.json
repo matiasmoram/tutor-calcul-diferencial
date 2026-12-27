@@ -1,0 +1,152 @@
+{
+  "id": "904c7176c90b",
+  "exercici": "t6-1f",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar funcions que satisfacin l'equació",
+      "pas": "identitat",
+      "fragments": [
+        "Suposem $a,b>0$ i fem servir la identitat hiperbòlica $\\cosh^2 t-\\sinh^2 t=1$. Si prenem $x=\\pm a\\cosh t$ i $y-1=\\pm b\\sinh t$, aleshores $\\dfrac{x^2}{a^2}-\\dfrac{(y-1)^2}{b^2}=\\cosh^2 t-\\sinh^2 t=1$.",
+        "Com que $\\cosh t\\geq 1$, el signe que precedeix $\\cosh t$ determina si obtenim la branca dreta o l'esquerra. Per tant, aquestes funcions hiperbòliques permeten parametritzar les branques de la hipèrbola."
+      ],
+      "fragments_errats": [
+        "Suposem $a,b>0$ i fem servir la identitat hiperbòlica $\\cosh^2 t-\\sinh^2 t=1$. Si prenem $x=\\pm a\\cosh t$ i $y-1=\\pm b\\sinh t$, aleshores $\\dfrac{x^2}{a^2}-\\dfrac{(y-1)^2}{b^2}=\\cosh^2 t-\\sinh^2 t=1$.",
+        "Com que $\\cosh t\\geq 1$, el signe que precedeix $\\cosh t$ determina si obtenim la branca dreta o l'esquerra. Per tant, prenent independentment els dos signes i $t\\in\\mathbb{R}$, obtenim una parametrització bijectiva de tota la hipèrbola."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "prenent independentment els dos signes i $t\\in\\mathbb{R}$, obtenim una parametrització bijectiva de tota la hipèrbola",
+        "inici": 119,
+        "fi": 236,
+        "tipus": "conclusio",
+        "explicacio": "Els signes independents no defineixen una única aplicació bijectiva: per exemple, amb $t=0$, les dues eleccions del signe de $y-1=\\pm b\\sinh t$ donen el mateix punt. Més generalment, canviar simultàniament el signe davant de $\\sinh$ i substituir $t$ per $-t$ no canvia el punt obtingut.",
+        "correccio": "Cal fixar el signe de $x$ per triar una branca i, per exemple, prendre $y-1=b\\sinh t$ amb $t\\in\\mathbb{R}$; així s'obté una parametrització bijectiva de la branca corresponent.",
+        "pista": "Quantes tries de signes i de $t$ donen el punt $(a,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 verifica correctament l'equació. El fragment 2 identifica bé que el signe de $x$ selecciona la branca, però la independència redundant del signe de $y-1$ i del signe de $t$ fa falsa la bijectivitat afirmada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, prenent independentment els dos signes i $t\\in\\mathbb{R}$, obtenim una parametrització bijectiva de tota la hipèrbola.",
+            "defensa": "Es pot interpretar la notació com la família $F(\\varepsilon,\\delta,t)=(\\varepsilon a\\cosh t,1+\\delta b\\sinh t)$, amb $\\varepsilon,\\delta\\in\\{-1,1\\}$ i $t\\in\\mathbb{R}$. Aquesta família sí que recorre tota la hipèrbola: $\\varepsilon$ selecciona la branca i $\\delta,t$ permeten obtenir qualsevol signe de $y-1$. Tanmateix, no és injectiva, ja que $F(\\varepsilon,1,t)=F(\\varepsilon,-1,-t)$ per a tot $t$; en particular, els dos signes de la segona component donen el mateix vèrtex quan $t=0$. A més, sense incorporar els signes al domini, la notació $\\pm$ no defineix una única funció. La defensa de la bijectivitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Prendre independentment els dos signes i permetre $t\\in\\mathbb{R}$ introdueix representacions duplicades, de manera que no s'obté una parametrització bijectiva. Per parametritzar bijectivament cada branca completa n'hi ha prou de fixar el signe de $x$ i usar, per exemple, $y-1=b\\sinh t$ amb $t\\in\\mathbb{R}$; tota la hipèrbola requeriria un domini amb dues components, una per cada signe de $x$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17469,
+              "input_tokens": 4339,
+              "output_tokens": 1878,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6810,
+              "input_tokens": 2735,
+              "output_tokens": 775,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, prenent independentment els dos signes i $t\\in\\mathbb{R}$, obtenim una parametrització bijectiva de tota la hipèrbola.",
+                "defensa": "Es pot interpretar la notació com la família $F(\\varepsilon,\\delta,t)=(\\varepsilon a\\cosh t,1+\\delta b\\sinh t)$, amb $\\varepsilon,\\delta\\in\\{-1,1\\}$ i $t\\in\\mathbb{R}$. Aquesta família sí que recorre tota la hipèrbola: $\\varepsilon$ selecciona la branca i $\\delta,t$ permeten obtenir qualsevol signe de $y-1$. Tanmateix, no és injectiva, ja que $F(\\varepsilon,1,t)=F(\\varepsilon,-1,-t)$ per a tot $t$; en particular, els dos signes de la segona component donen el mateix vèrtex quan $t=0$. A més, sense incorporar els signes al domini, la notació $\\pm$ no defineix una única funció. La defensa de la bijectivitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Prendre independentment els dos signes i permetre $t\\in\\mathbb{R}$ introdueix representacions duplicades, de manera que no s'obté una parametrització bijectiva. Per parametritzar bijectivament cada branca completa n'hi ha prou de fixar el signe de $x$ i usar, per exemple, $y-1=b\\sinh t$ amb $t\\in\\mathbb{R}$; tota la hipèrbola requeriria un domini amb dues components, una per cada signe de $x$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imposar $x\\leq0$ i $y\\leq1$",
+      "pas": "signes",
+      "fragments": [
+        "Per imposar $x\\leq0$, escollim $x=-a\\cosh t$, de manera que $x\\leq-a<0$. Per tenir $y\\leq1$, prenem $y=1-b\\sinh t$ i restringim $t\\geq0$, ja que $\\sinh t\\geq0$ exactament quan $t\\geq0$.",
+        "A més, si un punt de la branca compleix $x\\leq0$ i $y\\leq1$, podem posar $t=\\operatorname{arsinh}\\left(\\dfrac{1-y}{b}\\right)\\geq0$; l'equació de la hipèrbola i el signe de $x$ donen aleshores $x=-a\\cosh t$. Així, tot el tros demanat queda parametritzat per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$, i comença al vèrtex $\\gamma(0)=(-a,1)$."
+      ]
+    },
+    {
+      "titol": "Comprovar la regularitat",
+      "pas": "regularitat",
+      "fragments": [
+        "Les funcions $\\cosh t$ i $\\sinh t$ són de classe $\\mathcal{C}^{\\infty}$, de manera que $\\gamma$ és de classe $\\mathcal{C}^1$. Derivant component a component obtenim $\\gamma'(t)=(-a\\sinh t,\\,-b\\cosh t)$.",
+        "Com que $b>0$ i $\\cosh t\\geq1$, la segona component satisfà $-b\\cosh t\\neq0$ per a tot $t\\in[0,+\\infty)$. Per tant, $\\gamma'(t)\\neq(0,0)$ en tot l'interval i la parametrització és regular."
+      ],
+      "fragments_errats": [
+        "Les funcions $\\cosh t$ i $\\sinh t$ són de classe $\\mathcal{C}^{\\infty}$, de manera que $\\gamma$ és de classe $\\mathcal{C}^1$. Derivant component a component obtenim $\\gamma'(t)=(-a\\sinh t,\\,-b\\cosh t)$.",
+        "Com que $b>0$ i $\\cosh t\\geq1$, la segona component satisfà $-b\\cosh t\\neq0$ per a tot $t\\in[0,+\\infty)$. Per tant, $\\gamma'(t)\\neq(0,0)$ en tot l'interval i la parametrització és regular. A més, com que la primera component de $\\gamma'$ s'anul·la en $t=0$, la recta tangent a la corba en el vèrtex $(-a,1)$ és $y=1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "la recta tangent a la corba en el vèrtex $(-a,1)$ és $y=1$",
+        "inici": 258,
+        "fi": 316,
+        "tipus": "conclusio",
+        "explicacio": "En $t=0$ tenim $\\gamma'(0)=(0,-b)$: el que s'anul·la és la component horitzontal de la velocitat, de manera que el vector tangent és vertical. La recta tangent en el vèrtex és, doncs, $x=-a$, i no la recta horitzontal $y=1$.",
+        "correccio": "Cal dir que, com que $\\gamma'(0)=(0,-b)$, la recta tangent en el vèrtex $(-a,1)$ és la recta vertical $x=-a$.",
+        "pista": "Quin és el vector $\\gamma'(0)$, i quina recta té aquesta direcció?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la recta tangent a la corba en el vèrtex $(-a,1)$ és $y=1$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "En $t=0$ tenim $\\gamma'(0)=(0,-b)$: el que s'anul·la és la component horitzontal de la velocitat, de manera que el vector tangent és vertical. La recta tangent en el vèrtex és, doncs, $x=-a$, i no la recta horitzontal $y=1$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: imposa adequadament els signes i el domini del paràmetre, comprova que es recorre tot el tros demanat i verifica tant la classe \\(\\mathcal{C}^1\\) com la regularitat de la parametrització.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7859,
+          "input_tokens": 2066,
+          "output_tokens": 1007,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2238,
+          "input_tokens": 2421,
+          "output_tokens": 164,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389474.1889784
+}

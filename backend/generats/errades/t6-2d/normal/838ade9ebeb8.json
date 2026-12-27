@@ -1,0 +1,194 @@
+{
+  "id": "838ade9ebeb8",
+  "exercici": "t6-2d",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Coordenades esfèriques",
+      "pas": "esferiques",
+      "fragments": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera és una circumferència de radi $R\\cos v$ situada a l'altura $R\\sin v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\lVert\\varphi(u,v)\\rVert^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$. Per tant, $\\varphi$ parametritza l'esfera de radi $R$ centrada a l'origen i és de classe $\\mathcal C^\\infty$, en particular de classe $\\mathcal C^1$."
+      ],
+      "fragments_errats": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera és una circumferència de radi $R\\cos v$ situada a l'altura $R\\sin v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\lVert\\varphi(u,v)\\rVert^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$. Per tant, $\\varphi$ parametritza l'esfera de radi $R$ centrada a l'origen i és de classe $\\mathcal C^\\infty$, en particular de classe $\\mathcal C^1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "amb $(u,v)\\in[0,\\pi]\\times[-\\pi/2,\\pi/2]$",
+        "inici": 250,
+        "fi": 291,
+        "tipus": "hipotesi",
+        "explicacio": "Amb $u\\in[0,\\pi]$ i $v\\in[-\\pi/2,\\pi/2]$, la segona coordenada $R\\sin u\\cos v$ és sempre no negativa. Per tant, no s'obtenen punts de l'esfera com $(0,-R,0)$; la comprovació de la norma només prova que la imatge està continguda en l'esfera, no que la cobreixi tota.",
+        "correccio": "Cal prendre $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$ perquè la longitud recorri una volta completa.",
+        "pista": "Quins punts de l'esfera s'obtenen quan $u$ i $v$ recorren els intervals indicats?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula esfèrica i la comprovació de la norma són correctes, però l'interval $[0,\\pi]$ per a la longitud només cobreix un hemisferi. Cal prendre, per exemple, $u\\in[0,2\\pi]$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "amb $(u,v)\\in[0,\\pi]\\times[-\\pi/2,\\pi/2]$",
+            "defensa": "Com que $u\\in[0,\\pi]$, tenim $\\sin u\\geq 0$; i com que $v\\in[-\\pi/2,\\pi/2]$, tenim $\\cos v\\geq 0$. Així, la segona coordenada és $R\\sin u\\cos v\\geq0$. Per tant, només s'obté l'hemisferi $y\\geq0$, no tota l'esfera. Per exemple, $(0,-R,0)$ no té cap preimatge. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'interval de la longitud ha de recórrer una volta completa, per exemple $u\\in[0,2\\pi]$. Amb $u\\in[0,\\pi]$, la imatge no cobreix tota l'esfera."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\varphi$ parametritza l'esfera de radi $R$ centrada a l'origen",
+            "defensa": "El càlcul de la norma és correcte i prova que tots els punts de la imatge pertanyen a l'esfera. Tanmateix, no prova que tots els punts de l'esfera siguin assolits; de fet, amb el domini anterior la imatge queda dins de $y\\geq0$. La defensa de la conclusió no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'interval incorrecte del fragment 1: la funció només parametritza un hemisferi. A més, la igualtat $\\lVert\\varphi(u,v)\\rVert=R$ només demostra inclusió en l'esfera, no pas que la imatge sigui tota l'esfera."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7826,
+              "input_tokens": 4542,
+              "output_tokens": 776,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7909,
+              "input_tokens": 3016,
+              "output_tokens": 929,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "amb $(u,v)\\in[0,\\pi]\\times[-\\pi/2,\\pi/2]$",
+                "defensa": "Com que $u\\in[0,\\pi]$, tenim $\\sin u\\geq 0$; i com que $v\\in[-\\pi/2,\\pi/2]$, tenim $\\cos v\\geq 0$. Així, la segona coordenada és $R\\sin u\\cos v\\geq0$. Per tant, només s'obté l'hemisferi $y\\geq0$, no tota l'esfera. Per exemple, $(0,-R,0)$ no té cap preimatge. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'interval de la longitud ha de recórrer una volta completa, per exemple $u\\in[0,2\\pi]$. Amb $u\\in[0,\\pi]$, la imatge no cobreix tota l'esfera."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\varphi$ parametritza l'esfera de radi $R$ centrada a l'origen",
+                "defensa": "El càlcul de la norma és correcte i prova que tots els punts de la imatge pertanyen a l'esfera. Tanmateix, no prova que tots els punts de l'esfera siguin assolits; de fet, amb el domini anterior la imatge queda dins de $y\\geq0$. La defensa de la conclusió no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'interval incorrecte del fragment 1: la funció només parametritza un hemisferi. A més, la igualtat $\\lVert\\varphi(u,v)\\rVert=R$ només demostra inclusió en l'esfera, no pas que la imatge sigui tota l'esfera."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les derivades respecte dels paràmetres són $\\varphi_u=R(-\\sin u\\cos v,\\ \\cos u\\cos v,\\ 0)$ i $\\varphi_v=R(-\\cos u\\sin v,\\ -\\sin u\\sin v,\\ \\cos v)$. Així, $D\\varphi(u,v)=R\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$.",
+        "Si $\\cos v\\neq0$, tenim $\\lVert\\varphi_u\\rVert=R|\\cos v|>0$, $\\lVert\\varphi_v\\rVert=R$ i $\\varphi_u\\cdot\\varphi_v=0$; per tant, les dues columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$. En canvi, si $v=\\pm\\pi/2$, aleshores $\\varphi_u=0$ i $\\varphi_v\\neq0$, de manera que el rang és $1$.",
+        "D'acord amb la Definició 3 del Tema 6, la restricció a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, que cobreix l'esfera llevat d'un meridià. Per tant, $D\\varphi$ té rang $2$ excepte als pols, on té rang $1$."
+      ],
+      "fragments_errats": [
+        "Les derivades respecte dels paràmetres són $\\varphi_u=R(-\\sin u\\cos v,\\ \\cos u\\cos v,\\ 0)$ i $\\varphi_v=R(-\\cos u\\sin v,\\ -\\sin u\\sin v,\\ \\cos v)$. Així, $D\\varphi(u,v)=R\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$.",
+        "Si $\\cos v\\neq0$, tenim $\\lVert\\varphi_u\\rVert=R|\\cos v|>0$, $\\lVert\\varphi_v\\rVert=R$ i $\\varphi_u\\cdot\\varphi_v=0$; per tant, les dues columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$. En canvi, si $v=\\pm\\pi/2$, aleshores $\\varphi_u=0$ i $\\varphi_v\\neq0$, de manera que el rang és $1$.",
+        "D'acord amb la Definició 3 del Tema 6, la restricció a $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, que cobreix l'esfera llevat dels pols. Per tant, $D\\varphi$ té rang $2$ excepte als pols, on té rang $1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "la restricció a $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular",
+        "inici": 39,
+        "fi": 106,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Tenir rang $2$ no basta per ser una carta: la Definició 3 del Tema 6 també exigeix que la parametrització sigui bijectiva sobre la seva imatge. En aquest domini, $(\\pi/2,0)$ i $(5\\pi/2,0)$ són diferents però tenen la mateixa imatge, de manera que la restricció no és injectiva.",
+        "correccio": "Cal restringir el domini a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$; aleshores s'obté una carta regular que cobreix l'esfera llevat d'un meridià.",
+        "pista": "Què exigeix la Definició 3 a una parametrització, a més del rang màxim?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs de les derivades i del rang són correctes. L'únic error és afirmar que el domini amb longitud angular $(0,4\\pi)$ defineix una carta regular: el rang és màxim, però falla la injectivitat. La conclusió final sobre el rang continua sent correcta pel càlcul del fragment 2. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "la restricció a $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, que cobreix l'esfera llevat dels pols",
+            "defensa": "En aquest domini es compleix $\\cos v\\neq0$, de manera que $D\\varphi$ té rang $2$, i la imatge és efectivament l'esfera sense els pols. Tanmateix, no és una restricció del domini anterior $[0,2\\pi]\\times[-\\pi/2,\\pi/2]$, perquè conté valors $u>2\\pi$. Fins i tot si s'entén que s'estén la mateixa fórmula, no és una carta: per exemple, $\\varphi(u,v)=\\varphi(u+2\\pi,v)$ quan tots dos punts pertanyen al domini, i per tant la parametrització no és injectiva ni pot ser l'homeomorfisme exigit per la definició de carta. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El domini $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ recorre dues vegades l'esfera sense els pols, de manera que la parametrització no és injectiva i no defineix una carta segons la Definició 3. A més, no és literalment una restricció de la parametrització amb domini declarat $[0,2\\pi]\\times[-\\pi/2,\\pi/2]$. Una opció correcta és restringir-se a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$; aleshores sí que s'obté una carta regular, però la seva imatge exclou un meridià, no només els pols."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12636,
+              "input_tokens": 4544,
+              "output_tokens": 1606,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7587,
+              "input_tokens": 3354,
+              "output_tokens": 823,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "la restricció a $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ és una carta regular, que cobreix l'esfera llevat dels pols",
+                "defensa": "En aquest domini es compleix $\\cos v\\neq0$, de manera que $D\\varphi$ té rang $2$, i la imatge és efectivament l'esfera sense els pols. Tanmateix, no és una restricció del domini anterior $[0,2\\pi]\\times[-\\pi/2,\\pi/2]$, perquè conté valors $u>2\\pi$. Fins i tot si s'entén que s'estén la mateixa fórmula, no és una carta: per exemple, $\\varphi(u,v)=\\varphi(u+2\\pi,v)$ quan tots dos punts pertanyen al domini, i per tant la parametrització no és injectiva ni pot ser l'homeomorfisme exigit per la definició de carta. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El domini $(0,4\\pi)\\times(-\\pi/2,\\pi/2)$ recorre dues vegades l'esfera sense els pols, de manera que la parametrització no és injectiva i no defineix una carta segons la Definició 3. A més, no és literalment una restricció de la parametrització amb domini declarat $[0,2\\pi]\\times[-\\pi/2,\\pi/2]$. Una opció correcta és restringir-se a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$; aleshores sí que s'obté una carta regular, però la seva imatge exclou un meridià, no només els pols."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: dona la parametrització esfèrica, comprova que la imatge és sobre l'esfera, estableix la regularitat de classe \\(\\mathcal C^\\infty\\), calcula correctament el diferencial i n'analitza el rang tant fora dels pols com als pols. També identifica correctament la restricció que proporciona una carta regular.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5967,
+          "input_tokens": 2316,
+          "output_tokens": 811,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4438,
+          "input_tokens": 2661,
+          "output_tokens": 366,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389507.1441736
+}

@@ -1,0 +1,142 @@
+{
+  "id": "7fb93bf02c6d",
+  "exercici": "t6-2c",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Equació del cilindre",
+      "pas": "equacio",
+      "fragments": [
+        "Com que l'eix del cilindre és $OY$, la distància d'un punt $(x,y,z)$ a aquest eix és $\\sqrt{x^2+z^2}$. Per tant, prenent la base al pla $y=0$, els punts del cilindre satisfan $x^2+z^2=R^2$ i $0\\leq y\\leq H$."
+      ],
+      "fragments_errats": [
+        "Com que l'eix del cilindre és $OY$, la distància d'un punt $(x,y,z)$ a aquest eix és $\\sqrt{x^2+z^2}$. Per tant, prenent la base al pla $y=0$, els punts del cilindre són exactament els que satisfan $(x^2+z^2-R^2)y(y-H)=0$ i $0\\leq y\\leq H$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "són exactament els que satisfan $(x^2+z^2-R^2)y(y-H)=0$",
+        "inici": 166,
+        "fi": 221,
+        "tipus": "logica",
+        "explicacio": "Anul·lar un producte només exigeix que s'anul·li algun dels factors, de manera que per a $y=0$ o $y=H$ no s'imposa $x^2+z^2=R^2$. Per exemple, $(2R,0,0)$ compleix les condicions escrites, però la seva distància a l'eix $OY$ és $2R$ i no pertany al cilindre.",
+        "correccio": "Cal dir que els punts del cilindre satisfan $x^2+z^2=R^2$ i $0\\leq y\\leq H$.",
+        "pista": "Per a cada altura $y$ entre $0$ i $H$, quins punts compleixen la condició escrita?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula de la distància a l'eix $OY$ és correcta, però l'equació proposada no representa exactament el cilindre perquè afegeix dos plans sencers. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "els punts del cilindre són exactament els que satisfan $(x^2+z^2-R^2)y(y-H)=0$ i $0\\leq y\\leq H$",
+            "defensa": "L'equació del producte imposa que almenys un dels factors sigui zero. Quan $0<y<H$, sí que força $x^2+z^2=R^2$. Però si $y=0$ o $y=H$, queda satisfeta per a qualsevol $x,z$; per exemple, $(2R,0,0)$ la satisfà i no pertany a la superfície lateral del cilindre. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Aquesta equació descriu la unió de la superfície lateral amb els plans sencers $y=0$ i $y=H$, no el cilindre demanat. La condició correcta per a la superfície lateral és $x^2+z^2=R^2$ juntament amb $0\\leq y\\leq H$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22461,
+              "input_tokens": 3754,
+              "output_tokens": 2250,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4696,
+              "input_tokens": 2363,
+              "output_tokens": 507,
+              "cached_tokens": 2184
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "els punts del cilindre són exactament els que satisfan $(x^2+z^2-R^2)y(y-H)=0$ i $0\\leq y\\leq H$",
+                "defensa": "L'equació del producte imposa que almenys un dels factors sigui zero. Quan $0<y<H$, sí que força $x^2+z^2=R^2$. Però si $y=0$ o $y=H$, queda satisfeta per a qualsevol $x,z$; per exemple, $(2R,0,0)$ la satisfà i no pertany a la superfície lateral del cilindre. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Aquesta equació descriu la unió de la superfície lateral amb els plans sencers $y=0$ i $y=H$, no el cilindre demanat. La condició correcta per a la superfície lateral és $x^2+z^2=R^2$ juntament amb $0\\leq y\\leq H$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar",
+      "pas": "parametritzar",
+      "fragments": [
+        "Parametritzem la circumferència de radi $R$ mitjançant l'angle $\\theta$ i prenem com a segon paràmetre la coordenada $s$ al llarg de l'eix $OY$. Així, $\\varphi(\\theta,s)=(R\\cos\\theta,s,R\\sin\\theta)$, amb $(\\theta,s)\\in[0,2\\pi]\\times[0,H]$.",
+        "La matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-R\\sin\\theta&0\\\\0&1\\\\R\\cos\\theta&0\\end{pmatrix}$. Les seves columnes són linealment independents, ja que la primera té norma $R>0$ i la segona no n'és múltiple; per tant, $\\operatorname{rang}(D\\varphi)=2$ i $\\varphi$ és una parametrització de classe $\\mathcal{C}^1$ del cilindre."
+      ],
+      "fragments_errats": [
+        "Parametritzem la circumferència de radi $R$ mitjançant l'angle $\\theta$ i prenem com a segon paràmetre la coordenada $s$ al llarg de l'eix $OY$. Així, $\\varphi(\\theta,s)=(R\\cos\\theta,s,R\\sin\\theta)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb{R}$.",
+        "La matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-R\\sin\\theta&0\\\\0&1\\\\R\\cos\\theta&0\\end{pmatrix}$. Les seves columnes són linealment independents, ja que la primera té norma $R>0$ i la segona no n'és múltiple; per tant, $\\operatorname{rang}(D\\varphi)=2$ i $\\varphi$ és una parametrització de classe $\\mathcal{C}^1$ del cilindre."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb{R}$",
+        "inici": 200,
+        "fi": 243,
+        "tipus": "hipotesi",
+        "explicacio": "El paràmetre $s$ és la coordenada $y$, que en aquest cilindre només varia entre $0$ i $H$. Amb $s\\in\\mathbb{R}$ s'obté un cilindre infinit: per exemple, $\\varphi(0,2H)=(R,2H,0)$ no pertany al cilindre d'altura $H$.",
+        "correccio": "El segon paràmetre ha de recórrer $[0,H]$, és a dir, cal escriure $(\\theta,s)\\in[0,2\\pi]\\times[0,H]$.",
+        "pista": "Quina figura s'obté quan $\\theta$ i $s$ recorren tots els valors indicats?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb{R}$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El paràmetre $s$ és la coordenada $y$, que en aquest cilindre només varia entre $0$ i $H$. Amb $s\\in\\mathbb{R}$ s'obté un cilindre infinit: per exemple, $\\varphi(0,2H)=(R,2H,0)$ no pertany al cilindre d'altura $H$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta: identifica l'equació del cilindre amb eix $OY$, dona la parametrització adequada amb altura $H$ i comprova correctament que el diferencial té rang $2$ en tots els punts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3372,
+          "input_tokens": 1788,
+          "output_tokens": 414,
+          "cached_tokens": 1785
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1958,
+          "input_tokens": 1878,
+          "output_tokens": 139,
+          "cached_tokens": 1502
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389717.0156221
+}

@@ -1,0 +1,186 @@
+{
+  "id": "bb1c45cadd57",
+  "exercici": "t6-2g",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de l'eix",
+      "pas": "direccio",
+      "fragments": [
+        "La recta és la intersecció dels plans amb vectors normals $\\mathbf n_1=(1,1,0)$ i $\\mathbf n_2=(0,2,-1)$. Un vector director és, doncs, $\\mathbf n_1\\times\\mathbf n_2=(-1,1,2)$.",
+        "En efecte, $(-1)+1=0$ i $2\\cdot1-2=0$, de manera que aquest vector és perpendicular als dos normals. Per tant, podem prendre com a direcció de l'eix $\\mathbf d=(-1,1,2)$."
+      ]
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "L'equació de l'el·lipse es pot escriure en forma canònica com $\\frac{(x-1)^2}{4}+y^2=1$. Això mostra que té centre $(1,0)$ i semieixos $2$ i $1$.",
+        "Prenent $x-1=2\\cos\\theta$ i $y=\\sin\\theta$, obtenim $(x-1)^2+4y^2=4\\cos^2\\theta+4\\sin^2\\theta=4$. Així, una parametrització de la base és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$."
+      ],
+      "fragments_errats": [
+        "L'equació de l'el·lipse es pot escriure en forma canònica com $\\frac{(x-1)^2}{4}+y^2=1$. Això mostra que té centre $(1,0)$ i semieixos $2$ i $1$.",
+        "Prenent $x-1=2\\cos\\theta$ i $y=\\sin\\theta$, obtenim $(x-1)^2+4y^2=4\\cos^2\\theta+4\\sin^2\\theta=4$. Així, una parametrització de la base és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$, amb $\\theta\\in[0,\\pi]$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "amb $\\theta\\in[0,\\pi]$",
+        "inici": 184,
+        "fi": 206,
+        "tipus": "conclusio",
+        "explicacio": "En aquest interval, $\\sin\\theta\\geq 0$, de manera que la imatge només conté la meitat superior de l'el·lipse. Per exemple, el punt $(1,-1,0)$ pertany a la base, però no s'obté per a cap $\\theta\\in[0,\\pi]$.",
+        "correccio": "Cal prendre, per exemple, $\\theta\\in[0,2\\pi]$ perquè la parametrització recorri tota l'el·lipse.",
+        "pista": "Quins punts de l'el·lipse s'obtenen quan $\\theta$ recorre l'interval indicat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La forma canònica, els semieixos i la fórmula de la parametrització són correctes, però el domini angular escollit no cobreix tota l'el·lipse. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, una parametrització de la base és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$, amb $\\theta\\in[0,\\pi]$.",
+            "defensa": "La fórmula satisfà l'equació de l'el·lipse per a tot $\\theta$. Tanmateix, si $\\theta\\in[0,\\pi]$, aleshores $\\sin\\theta\\geq 0$, de manera que només es recorre la meitat superior de l'el·lipse. Per exemple, el punt $(1,-1,0)$ pertany a la base però no és imatge de cap paràmetre d'aquest interval. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'interval indicat no parametritza tota la base, sinó únicament la seva meitat superior. Cal prendre, per exemple, $\\theta\\in[0,2\\pi]$ (o un altre interval de longitud $2\\pi$)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10426,
+              "input_tokens": 4306,
+              "output_tokens": 1028,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3702,
+              "input_tokens": 2796,
+              "output_tokens": 394,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, una parametrització de la base és $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$, amb $\\theta\\in[0,\\pi]$.",
+                "defensa": "La fórmula satisfà l'equació de l'el·lipse per a tot $\\theta$. Tanmateix, si $\\theta\\in[0,\\pi]$, aleshores $\\sin\\theta\\geq 0$, de manera que només es recorre la meitat superior de l'el·lipse. Per exemple, el punt $(1,-1,0)$ pertany a la base però no és imatge de cap paràmetre d'aquest interval. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'interval indicat no parametritza tota la base, sinó únicament la seva meitat superior. Cal prendre, per exemple, $\\theta\\in[0,2\\pi]$ (o un altre interval de longitud $2\\pi$)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base en la direcció $\\mathbf d$, de manera que $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d$. Per tant, $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$.",
+        "La funció és de classe $\\mathcal C^1$ i la seva matriu derivada és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&-1\\\\ \\cos\\theta&1\\\\ 0&2\\end{pmatrix}$. Les seves columnes són $\\varphi_\\theta=(-2\\sin\\theta,\\cos\\theta,0)$ i $\\varphi_s=(-1,1,2)$.",
+        "La primera columna mai no és nul·la, ja que $\\sin\\theta$ i $\\cos\\theta$ no s'anul·len simultàniament, i no pot ser múltiple de la segona perquè té tercera component $0$, mentre que la segona en té $2$. Així, $\\operatorname{rang}D\\varphi(\\theta,s)=2$ i $\\varphi$ és una parametrització de classe $\\mathcal C^1$ del cilindre inclinat."
+      ],
+      "fragments_errats": [
+        "Desplacem cada punt de la base en la direcció $\\mathbf d$, de manera que $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d$. Per tant, $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$, per a $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$.",
+        "La funció és de classe $\\mathcal C^1$ i la seva matriu derivada és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&-1\\\\ \\cos\\theta&1\\\\ 0&2\\end{pmatrix}$. Les seves columnes són $\\varphi_\\theta=(-2\\sin\\theta,\\cos\\theta,0)$ i $\\varphi_s=(-1,1,2)$.",
+        "La primera columna mai no és nul·la, ja que $\\sin\\theta$ i $\\cos\\theta$ no s'anul·len simultàniament, i no pot ser múltiple de la segona perquè té tercera component $0$, mentre que la segona en té $2$. Així, $\\operatorname{rang}D\\varphi(\\theta,s)=2$ i, per la definició de varietat en forma paramètrica, $\\varphi$ és bijectiva de $[0,2\\pi]\\times\\mathbb R$ sobre el cilindre inclinat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "per la definició de varietat en forma paramètrica, $\\varphi$ és bijectiva",
+        "inici": 253,
+        "fi": 326,
+        "tipus": "hipotesi",
+        "explicacio": "El rang $2$ no implica que $\\varphi$ sigui globalment bijectiva, que és una hipòtesi addicional de la definició de varietat en forma paramètrica. De fet, $\\varphi(0,s)=\\varphi(2\\pi,s)$ per a tot $s$, i el domini $[0,2\\pi]\\times\\mathbb R$ tampoc no és obert.",
+        "correccio": "Cal dir que $\\varphi$ cobreix el cilindre i té rang $2$ a tot arreu, però no és injectiva en el domini indicat; restringint localment l'angle a intervals oberts que no completin una volta s'obtenen cartes de classe $\\mathcal C^1$.",
+        "pista": "Què demana la definició de varietat en forma paramètrica, i què se n'ha comprovat aquí?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La construcció de la superfície, el càlcul de la derivada i la comprovació del rang són correctes. L'únic error és concloure que la parametrització és bijectiva i invocar per a això la definició de varietat en forma paramètrica. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Així, $\\operatorname{rang}D\\varphi(\\theta,s)=2$ i, per la definició de varietat en forma paramètrica, $\\varphi$ és bijectiva de $[0,2\\pi]\\times\\mathbb R$ sobre el cilindre inclinat.",
+            "defensa": "El càlcul del rang és correcte, però no implica la bijectivitat. De fet, per a tot $s\\in\\mathbb R$, $\\varphi(0,s)=(3-s,s,2s)=\\varphi(2\\pi,s)$, tot i que $(0,s)\\neq(2\\pi,s)$. A més, $[0,2\\pi]\\times\\mathbb R$ no és un obert de $\\mathbb R^2$, com exigeix la definició citada. Per tant, la defensa de la bijectivitat i de l'aplicació directa d'aquesta definició no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La funció no és injectiva perquè els extrems $\\theta=0$ i $\\theta=2\\pi$ parametritzen els mateixos punts. D'altra banda, tenir rang $2$ només dona regularitat local i no prova ni injectivitat ni bijectivitat global. Tampoc es pot aplicar directament la definició indicada amb aquest domini, ja que no és obert. La fórmula sí que recorre el cilindre i és una parametrització regular en el sentit habitual, però no és una carta global bijectiva amb el domini escrit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11688,
+              "input_tokens": 4313,
+              "output_tokens": 1357,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8176,
+              "input_tokens": 3126,
+              "output_tokens": 964,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, $\\operatorname{rang}D\\varphi(\\theta,s)=2$ i, per la definició de varietat en forma paramètrica, $\\varphi$ és bijectiva de $[0,2\\pi]\\times\\mathbb R$ sobre el cilindre inclinat.",
+                "defensa": "El càlcul del rang és correcte, però no implica la bijectivitat. De fet, per a tot $s\\in\\mathbb R$, $\\varphi(0,s)=(3-s,s,2s)=\\varphi(2\\pi,s)$, tot i que $(0,s)\\neq(2\\pi,s)$. A més, $[0,2\\pi]\\times\\mathbb R$ no és un obert de $\\mathbb R^2$, com exigeix la definició citada. Per tant, la defensa de la bijectivitat i de l'aplicació directa d'aquesta definició no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La funció no és injectiva perquè els extrems $\\theta=0$ i $\\theta=2\\pi$ parametritzen els mateixos punts. D'altra banda, tenir rang $2$ només dona regularitat local i no prova ni injectivitat ni bijectivitat global. Tampoc es pot aplicar directament la definició indicada amb aquest domini, ja que no és obert. La fórmula sí que recorre el cilindre i és una parametrització regular en el sentit habitual, però no és una carta global bijectiva amb el domini escrit."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa: determina adequadament la direcció de l'eix, parametritza l'el·lipse base, construeix el cilindre per translació i comprova que la derivada té rang 2 a tot arreu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6392,
+          "input_tokens": 2018,
+          "output_tokens": 893,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2898,
+          "input_tokens": 2412,
+          "output_tokens": 204,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389543.9879174
+}

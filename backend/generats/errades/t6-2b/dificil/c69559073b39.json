@@ -1,0 +1,115 @@
+{
+  "id": "c69559073b39",
+  "exercici": "t6-2b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar la gràfica",
+      "pas": "parametritzar",
+      "fragments": [
+        "Com que $f(x,y)=x^2-y^2$ és un polinomi, el seu domini és tot $\\mathbb{R}^2$. Prenent les variables independents com a paràmetres, definim $\\varphi(u,v)=(u,v,u^2-v^2)$ per a $(u,v)\\in\\mathbb{R}^2$.",
+        "En efecte, la seva imatge és $\\{(x,y,x^2-y^2):(x,y)\\in\\mathbb{R}^2\\}=\\operatorname{Gr}(f)$. Per tant, $\\varphi$ parametritza tota la gràfica de $f$."
+      ]
+    },
+    {
+      "titol": "Comprovar el rang",
+      "pas": "rang",
+      "fragments": [
+        "La parametrització és de classe $\\mathcal{C}^1$ perquè totes les seves components són polinomials. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor format per les dues primeres files té determinant $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, i $\\varphi$ és una parametrització de classe $\\mathcal{C}^1$ de la superfície."
+      ],
+      "fragments_errats": [
+        "La parametrització és de classe $\\mathcal{C}^1$ perquè totes les seves components són polinomials. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor de les dues darreres files té determinant $\\det\\begin{pmatrix}0&1\\\\2u&-2v\\end{pmatrix}=-2u$, no nul si $u\\neq0$; per continuïtat, $\\operatorname{rang}D\\varphi(u,v)=2$ també si $u=0$, i $\\varphi$ és una parametrització de classe $\\mathcal{C}^1$ de la superfície."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "per continuïtat, $\\operatorname{rang}D\\varphi(u,v)=2$ també si $u=0$",
+        "inici": 122,
+        "fi": 190,
+        "tipus": "logica",
+        "explicacio": "El rang màxim fora de $u=0$ no es conserva necessàriament en prendre el límit: per exemple, $A(u)=\\begin{pmatrix}1&0\\\\0&u\\end{pmatrix}$ té rang $2$ si $u\\neq0$ i rang $1$ si $u=0$. En aquest cas, el menor calculat val precisament $0$ quan $u=0$, de manera que la continuïtat no permet deduir-hi el rang.",
+        "correccio": "Cal usar el menor de les dues primeres files, que és la identitat i té determinant $1\\neq0$ per a tot $(u,v)$; per tant, $\\operatorname{rang}D\\varphi(u,v)=2$ a tot $\\mathbb{R}^2$.",
+        "pista": "Per a quins valors del paràmetre és vàlid cada argument sobre el rang?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El diferencial està ben calculat i la parametrització és de classe $\\mathcal{C}^1$. També és cert que té rang $2$ a tot arreu, però el cas $u=0$ es justifica incorrectament per continuïtat; s'ha d'emprar el menor identitat de les dues primeres files. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per continuïtat, $\\operatorname{rang}D\\varphi(u,v)=2$ també si $u=0$",
+            "defensa": "Per a $u=0$ es té $D\\varphi(0,v)=\\begin{pmatrix}1&0\\\\0&1\\\\0&-2v\\end{pmatrix}$, i el menor format per les dues primeres files té determinant $1$, de manera que el rang és efectivament $2$. Tanmateix, això no es dedueix per continuïtat del fet que el rang sigui $2$ quan $u\\neq0$: el rang pot disminuir en un límit. Per tant, la conclusió concreta és certa, però la defensa invocada no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat de la matriu diferencial no permet estendre el rang màxim des dels punts amb $u\\neq0$ als punts amb $u=0$. Cal usar el menor de les dues primeres files, que és la identitat i té determinant $1$ per a tot $(u,v)$. Així queda justificat que el rang és sempre $2$ i, per tant, la conclusió final és certa, però el raonament escrit és invàlid."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22284,
+              "input_tokens": 3871,
+              "output_tokens": 2499,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7551,
+              "input_tokens": 2686,
+              "output_tokens": 789,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per continuïtat, $\\operatorname{rang}D\\varphi(u,v)=2$ també si $u=0$",
+                "defensa": "Per a $u=0$ es té $D\\varphi(0,v)=\\begin{pmatrix}1&0\\\\0&1\\\\0&-2v\\end{pmatrix}$, i el menor format per les dues primeres files té determinant $1$, de manera que el rang és efectivament $2$. Tanmateix, això no es dedueix per continuïtat del fet que el rang sigui $2$ quan $u\\neq0$: el rang pot disminuir en un límit. Per tant, la conclusió concreta és certa, però la defensa invocada no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat de la matriu diferencial no permet estendre el rang màxim des dels punts amb $u\\neq0$ als punts amb $u=0$. Cal usar el menor de les dues primeres files, que és la identitat i té determinant $1$ per a tot $(u,v)$. Així queda justificat que el rang és sempre $2$ i, per tant, la conclusió final és certa, però el raonament escrit és invàlid."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina el domini, parametritza tota la gràfica, justifica que la parametrització és de classe \\(\\mathcal{C}^1\\) i comprova que el diferencial té rang \\(2\\) a tot arreu mitjançant un menor no nul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4621,
+          "input_tokens": 1858,
+          "output_tokens": 372,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1365,
+          "input_tokens": 1987,
+          "output_tokens": 89,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389476.5034623
+}

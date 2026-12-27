@@ -1,0 +1,184 @@
+{
+  "id": "de406afd1701",
+  "exercici": "t6-1f",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar funcions que satisfacin l'equació",
+      "pas": "identitat",
+      "fragments": [
+        "Suposem $a,b>0$. Com que $\\cosh^2 t-\\sinh^2 t=1$, podem prendre $\\frac{x}{a}=\\pm\\cosh t$ i $\\frac{y-1}{b}=\\pm\\sinh t$.",
+        "En efecte, amb aquestes expressions obtenim $\\frac{x^2}{a^2}-\\frac{(y-1)^2}{b^2}=\\cosh^2 t-\\sinh^2 t=1$. Per tant, tots aquests punts són de la hipèrbola, i el signe triat per a $x$ en determina la branca."
+      ],
+      "fragments_errats": [
+        "Suposem $a,b>0$. Com que $\\cosh^2 t-\\sinh^2 t=1$, podem prendre $\\frac{x}{a}=\\pm\\cosh t$ i $\\frac{y-1}{b}=\\pm\\sinh t$.",
+        "En efecte, amb aquestes expressions obtenim $\\frac{x^2}{a^2}-\\frac{(y-1)^2}{b^2}=\\cosh^2 t-\\sinh^2 t=1$. Per tant, qualsevol de les quatre tries de signes proporciona una parametrització de tota la hipèrbola."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "qualsevol de les quatre tries de signes proporciona una parametrització de tota la hipèrbola",
+        "inici": 115,
+        "fi": 207,
+        "tipus": "logica",
+        "explicacio": "Comprovar que els punts obtinguts satisfan l'equació només demostra que la imatge està continguda en la hipèrbola, no que la recorri tota. En fixar el signe de $x/a=\\pm\\cosh t$, com que $\\cosh t>0$, només s'obté la branca dreta o l'esquerra, mai totes dues.",
+        "correccio": "Cal dir que aquestes expressions donen punts de la hipèrbola; per parametritzar-la tota cal considerar almenys les dues tries del signe de $x$, mentre que per al tros demanat després se'n triarà una.",
+        "pista": "Si fixes una de les quatre tries de signes, quins signes pot prendre la coordenada $x$ quan varia $t$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La identitat i la substitució són correctes, però la conclusió sobre l'abast de cadascuna de les quatre tries és falsa: cadascuna recorre només una branca. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, qualsevol de les quatre tries de signes proporciona una parametrització de tota la hipèrbola.",
+            "defensa": "Per a una tria fixa del signe de $x$, com ara $x=a\\cosh t$, es té $x\\geq a>0$ per a tot $t$; com que $\\sinh t$ recorre tot $\\mathbb{R}$, el signe triat davant de $\\sinh t$ no impedeix recórrer tots els valors de $y$ d'aquesta branca. Per tant, aquesta tria recorre tota la branca dreta, però mai no arriba a la branca esquerra. Anàlogament, $x=-a\\cosh t$ només recorre la branca esquerra. La defensa de l'afirmació que cada tria parametritza tota la hipèrbola no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Cada tria fixa del signe davant de $\\cosh t$ parametritza només una de les dues branques de la hipèrbola, no tota la hipèrbola. Les dues tries del signe davant de $\\sinh t$ amb el mateix signe de $x$ donen la mateixa branca amb orientacions o canvis de paràmetre diferents."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10112,
+              "input_tokens": 4268,
+              "output_tokens": 894,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4838,
+              "input_tokens": 2685,
+              "output_tokens": 542,
+              "cached_tokens": 2463
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, qualsevol de les quatre tries de signes proporciona una parametrització de tota la hipèrbola.",
+                "defensa": "Per a una tria fixa del signe de $x$, com ara $x=a\\cosh t$, es té $x\\geq a>0$ per a tot $t$; com que $\\sinh t$ recorre tot $\\mathbb{R}$, el signe triat davant de $\\sinh t$ no impedeix recórrer tots els valors de $y$ d'aquesta branca. Per tant, aquesta tria recorre tota la branca dreta, però mai no arriba a la branca esquerra. Anàlogament, $x=-a\\cosh t$ només recorre la branca esquerra. La defensa de l'afirmació que cada tria parametritza tota la hipèrbola no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Cada tria fixa del signe davant de $\\cosh t$ parametritza només una de les dues branques de la hipèrbola, no tota la hipèrbola. Les dues tries del signe davant de $\\sinh t$ amb el mateix signe de $x$ donen la mateixa branca amb orientacions o canvis de paràmetre diferents."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imposar $x\\leq0$ i $y\\leq1$",
+      "pas": "signes",
+      "fragments": [
+        "Per imposar $x\\leq0$, triem $x=-a\\cosh t$, ja que $\\cosh t\\geq1$ i, per tant, $x\\leq-a<0$. Prenent $y=1-b\\sinh t$, la condició $y\\leq1$ equival a $\\sinh t\\geq0$, és a dir, a $t\\geq0$.",
+        "A més, qualsevol punt del tros demanat correspon a $t=\\operatorname{arsinh}\\left(\\frac{1-y}{b}\\right)\\geq0$, i l'equació de la hipèrbola amb $x<0$ força $x=-a\\cosh t$. Així, tota la corba queda parametritzada per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$, i comença al vèrtex $\\gamma(0)=(-a,1)$."
+      ],
+      "fragments_errats": [
+        "Per imposar $x\\leq0$, triem $x=-a\\cosh t$, ja que $\\cosh t\\geq1$ i, per tant, $x\\leq-a<0$. Prenent $y=1-b\\sinh t$, la condició $y\\leq1$ equival a $\\sinh t\\geq0$, és a dir, a $t\\geq0$.",
+        "A més, qualsevol punt del tros demanat correspon a $t=\\operatorname{arsinh}\\left(\\frac{1-y}{b}\\right)\\geq0$, i l'equació de la hipèrbola amb $x<0$ força $x=-a\\cosh t$. Així, tota la corba és una 1-varietat parametritzada per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$, i comença al vèrtex $\\gamma(0)=(-a,1)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "tota la corba és una 1-varietat",
+        "inici": 174,
+        "fi": 205,
+        "tipus": "hipotesi",
+        "explicacio": "La Definició 3 del Tema 6 exigeix una parametrització local amb domini obert de $\\mathbb{R}$. Al vèrtex $(-a,1)$, aquest tros de corba té un extrem i localment correspon a un seminterval, de manera que no és una 1-varietat sense vora segons aquesta definició, encara que admeti la parametrització regular donada sobre $[0,+\\infty)$.",
+        "correccio": "Hauria de dir que tota la corba queda parametritzada per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$ amb $t\\in[0,+\\infty)$, sense afirmar que és una 1-varietat en el sentit de la Definició 3 del Tema 6.",
+        "pista": "Quines condicions posa la Definició 3 al domini de la parametrització?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La tria dels signes, la restricció $t\\geq0$ i la justificació que tots els punts del tros apareixen en la parametrització són correctes. L'únic problema és qualificar el conjunt complet, que inclou un extrem, de 1-varietat en el sentit de la definició aportada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, tota la corba és una 1-varietat parametritzada per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$",
+            "defensa": "La fórmula de $\\gamma$ recorre efectivament tot el tros demanat i és regular fins i tot a $t=0$, ja que $\\gamma'(0)=(0,-b)\\neq0$. Tanmateix, segons la definició T6.3, una 1-varietat sense vora ha de tenir cartes amb domini obert de $\\mathbb R$. El punt $(-a,1)$ és un extrem de la corba: un entorn seu dins la corba és homeomorf a un interval semiobert $[0,\\varepsilon)$, no a un interval obert. Per exemple, en treure l'extrem aquest entorn continua sent connex, mentre que en treure el punt corresponent d'un interval obert aquest queda desconnectat. Per tant, la defensa de l'afirmació que tota la corba és una 1-varietat en el sentit de T6.3 no aguanta, encara que la parametrització indicada sí que sigui correcta com a parametrització de classe $\\mathcal C^1$ d'una corba amb extrem.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El tros que inclou el vèrtex $(-a,1)$ no és una 1-varietat sense vora segons T6.3, perquè al vèrtex no admet una carta amb domini obert de $\\mathbb R$. Es podria dir que és una 1-varietat amb vora, o simplement una corba regular parametritzada en $[0,+\\infty)$. Això no afecta la correcció de la fórmula ni la demostració que recorre exactament el tros demanat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18448,
+              "input_tokens": 4275,
+              "output_tokens": 1856,
+              "cached_tokens": 4104
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8377,
+              "input_tokens": 2923,
+              "output_tokens": 938,
+              "cached_tokens": 2463
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, tota la corba és una 1-varietat parametritzada per $\\gamma(t)=(-a\\cosh t,\\,1-b\\sinh t)$, amb $t\\in[0,+\\infty)$",
+                "defensa": "La fórmula de $\\gamma$ recorre efectivament tot el tros demanat i és regular fins i tot a $t=0$, ja que $\\gamma'(0)=(0,-b)\\neq0$. Tanmateix, segons la definició T6.3, una 1-varietat sense vora ha de tenir cartes amb domini obert de $\\mathbb R$. El punt $(-a,1)$ és un extrem de la corba: un entorn seu dins la corba és homeomorf a un interval semiobert $[0,\\varepsilon)$, no a un interval obert. Per exemple, en treure l'extrem aquest entorn continua sent connex, mentre que en treure el punt corresponent d'un interval obert aquest queda desconnectat. Per tant, la defensa de l'afirmació que tota la corba és una 1-varietat en el sentit de T6.3 no aguanta, encara que la parametrització indicada sí que sigui correcta com a parametrització de classe $\\mathcal C^1$ d'una corba amb extrem.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El tros que inclou el vèrtex $(-a,1)$ no és una 1-varietat sense vora segons T6.3, perquè al vèrtex no admet una carta amb domini obert de $\\mathbb R$. Es podria dir que és una 1-varietat amb vora, o simplement una corba regular parametritzada en $[0,+\\infty)$. Això no afecta la correcció de la fórmula ni la demostració que recorre exactament el tros demanat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar la regularitat",
+      "pas": "regularitat",
+      "fragments": [
+        "Les funcions $\\cosh t$ i $\\sinh t$ són de classe $\\mathcal{C}^1$, i derivant obtenim $\\gamma'(t)=(-a\\sinh t,\\,-b\\cosh t)$.",
+        "Com que $b>0$ i $\\cosh t\\geq1$, la segona component compleix $-b\\cosh t\\neq0$ per a tot $t\\geq0$; per tant, $\\gamma'(t)\\neq(0,0)$. Així, $\\gamma$ és una parametrització de classe $\\mathcal{C}^1$ i regular del tros d'hipèrbola demanat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: verifica l'equació, imposa adequadament les restriccions de signe, demostra que es recorre tot el tros demanat i comprova que la parametrització és de classe \\(\\mathcal{C}^1\\) i regular.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8228,
+          "input_tokens": 2066,
+          "output_tokens": 817,
+          "cached_tokens": 2063
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3984,
+          "input_tokens": 2362,
+          "output_tokens": 175,
+          "cached_tokens": 1787
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389665.563895
+}

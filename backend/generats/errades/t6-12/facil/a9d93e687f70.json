@@ -1,0 +1,140 @@
+{
+  "id": "a9d93e687f70",
+  "exercici": "t6-12",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "$M$ és varietat prop de $p$",
+      "pas": "varietat",
+      "fragments": [
+        "Definim $\\Phi(x,y,z)=2x^2+y^2+z^3-5xz-2$, de manera que $M=\\Phi^{-1}(0)$. En el punt $p=(1,2,1)$ tenim $\\Phi(p)=2+4+1-5-2=0$, i per tant $p\\in M$.",
+        "El gradient és $\\nabla\\Phi(x,y,z)=(4x-5z,\\,2y,\\,3z^2-5x)$, i $\\nabla\\Phi(p)=(-1,4,-2)\\neq(0,0,0)$. Per continuïtat, $\\nabla\\Phi$ no s'anul·la en algun obert $G$ que conté $p$; així, per la Definició 2 del Tema 6, $M\\cap G$ és una varietat $\\mathcal{C}^{\\infty}$ de dimensió $2$."
+      ]
+    },
+    {
+      "titol": "Punt crític de la funció de Lagrange",
+      "pas": "lagrange",
+      "fragments": [
+        "Calculem $\\nabla f(x,y,z)=(4x^3-2xy,\\,\\frac y2-x^2,\\,2z-2)$. En particular, $\\nabla f(p)=(4-4,\\,1-1,\\,2-2)=(0,0,0)$.",
+        "La condició de Lagrange $\\nabla f(p)=\\lambda\\nabla\\Phi(p)$ se satisfà amb $\\lambda=0$, i aquest multiplicador és únic perquè $\\nabla\\Phi(p)\\neq0$. Per tant, $(p,0)$ és un punt crític de $L=f-\\lambda\\Phi$ i la funció del criteri de segon ordre és $F=L(\\cdot,0)=f$."
+      ]
+    },
+    {
+      "titol": "Hessiana de $F$",
+      "pas": "hessiana",
+      "fragments": [
+        "Com que $F=f$, la seva hessiana en $p$ és $HF(p)=Hf(p)=\\begin{pmatrix}8&-2&0\\\\-2&\\frac12&0\\\\0&0&2\\end{pmatrix}$. En efecte, $f_{xx}(p)=12-4=8$, $f_{xy}(p)=\\frac{\\partial}{\\partial y}(f_x)(p)=-2$, $f_{yy}(p)=\\frac12$ i $f_{zz}(p)=2$.",
+        "El determinant del bloc principal de mida $2$ és $8\\cdot\\frac12-(-2)^2=0$, i la forma associada és $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$. Com que $q(1,4,0)=0$, la forma només és semidefinida positiva a $\\mathbb{R}^3$ i, per tant, el criteri d'extrems lliures no permet decidir si $p$ és un extrem."
+      ]
+    },
+    {
+      "titol": "Restringir a l'espai tangent",
+      "pas": "tangent",
+      "fragments": [
+        "Pel teorema de càlcul de l'espai tangent, $T_M(p)=\\ker D\\Phi(p)$. Com que $D\\Phi(p)=(-1,4,-2)$, obtenim $T_M(p)=\\{v\\in\\mathbb{R}^3:-v_1+4v_2-2v_3=0\\}$.",
+        "Per a $v\\in T_M(p)$, tenim $q(v)=\\frac12(4v_1-v_2)^2+2v_3^2\\geq0$. Si $q(v)=0$, necessàriament $v_3=0$ i $v_2=4v_1$; substituint-ho en la condició tangent resulta $-v_1+16v_1=15v_1=0$, de manera que $v=0$.",
+        "Així, $q_{HF(p)}$ és definida positiva sobre $T_M(p)$. Pel Teorema 19 del Tema 6 de condicions suficients d'extrem condicionat, $p$ és un mínim local estricte de $f|_M$."
+      ]
+    },
+    {
+      "titol": "És mínim absolut?",
+      "pas": "absolut",
+      "fragments": [
+        "En el punt donat, $f(p)=1+1+1-2-2+1=0$. A més, completant quadrats obtenim $f(x,y,z)=\\left(x^2-\\frac y2\\right)^2+(z-1)^2\\geq0$ per a tot $(x,y,z)\\in\\mathbb{R}^3$.",
+        "En conseqüència, per a tot $q\\in M$ es compleix $f(q)\\geq0=f(p)$. Per tant, $p$ també és un mínim absolut de la restricció $f|_M$."
+      ],
+      "fragments_errats": [
+        "En el punt donat, $f(p)=1+1+1-2-2+1=0$. A més, completant quadrats obtenim $f(x,y,z)=\\left(x^2-\\frac y2\\right)^2+(z-1)^2\\geq0$ per a tot $(x,y,z)\\in\\mathbb{R}^3$.",
+        "En conseqüència, per a tot $q\\in M$ es compleix $f(q)\\geq0=f(p)$. Per tant, $p$ també és l'únic mínim absolut de la restricció $f|_M$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 11,
+        "cita": "$p$ també és l'únic mínim absolut",
+        "inici": 76,
+        "fi": 109,
+        "tipus": "conclusio",
+        "explicacio": "La desigualtat només prova que $p$ és un mínim absolut, però no que sigui l'únic punt on s'assoleix el valor $0$. En efecte, $f$ val $0$ a tots els punts $(x,2x^2,1)$, i un d'aquests punts és de $M$ si i només si $4x^4+2x^2-5x-1=(x-1)Q(x)=0$, amb $Q(x)=4x^3+4x^2+6x+1$. Com que $Q(-1/5)=-9/125<0<1=Q(0)$, existeix $\\alpha\\in(-1/5,0)$ amb $Q(\\alpha)=0$, de manera que $(\\alpha,2\\alpha^2,1)\\in M$ i $f(\\alpha,2\\alpha^2,1)=0=f(p)$.",
+        "correccio": "Cal dir que $p$ també és un mínim absolut de $f|_M$, sense afirmar que sigui l'únic.",
+        "pista": "En quins punts de $\\mathbb{R}^3$ s'anul·len els dos quadrats? Quins d'aquests punts són de $M$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte i demostra que $f\\geq0$ a tot $\\mathbb{R}^3$. El fragment 2 conclou correctament que $p$ és un mínim absolut de $f|_M$, però afegeix erròniament que és l'únic. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $p$ també és l'únic mínim absolut de la restricció $f|_M$.",
+            "defensa": "La desigualtat anterior sí que demostra que $p$ és un mínim absolut, però no que sigui únic. Els punts on $f=0$ compleixen $y=2x^2$ i $z=1$. Imposant també la pertinença a $M$ s'obté $4x^4+2x^2-5x-1=0$. Aquest polinomi val $10$ en $x=-1$ i $-1$ en $x=0$; per continuïtat, té una arrel $a\\in(-1,0)$, diferent de $1$. Aleshores $(a,2a^2,1)\\in M$ i $f(a,2a^2,1)=0=f(p)$. Per tant, la defensa de la unicitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És correcte que $p$ és un mínim absolut, però és fals que sigui l'únic. Hi ha almenys un altre punt de $M$ on $f$ assoleix el valor mínim $0$, corresponent a una arrel $a\\in(-1,0)$ de $4x^4+2x^2-5x-1=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10366,
+              "input_tokens": 7993,
+              "output_tokens": 1310,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6463,
+              "input_tokens": 6810,
+              "output_tokens": 738,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $p$ també és l'únic mínim absolut de la restricció $f|_M$.",
+                "defensa": "La desigualtat anterior sí que demostra que $p$ és un mínim absolut, però no que sigui únic. Els punts on $f=0$ compleixen $y=2x^2$ i $z=1$. Imposant també la pertinença a $M$ s'obté $4x^4+2x^2-5x-1=0$. Aquest polinomi val $10$ en $x=-1$ i $-1$ en $x=0$; per continuïtat, té una arrel $a\\in(-1,0)$, diferent de $1$. Aleshores $(a,2a^2,1)\\in M$ i $f(a,2a^2,1)=0=f(p)$. Per tant, la defensa de la unicitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És correcte que $p$ és un mínim absolut, però és fals que sigui l'únic. Hi ha almenys un altre punt de $M$ on $f$ assoleix el valor mínim $0$, corresponent a una arrel $a\\in(-1,0)$ de $4x^4+2x^2-5x-1=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Comprova que p pertany a M i que M és localment una varietat regular, determina correctament el multiplicador de Lagrange, estudia la hessiana sobre l'espai tangent i conclou que p és un mínim local estricte. Finalment, la descomposició de f com a suma de quadrats demostra correctament que p és també un mínim absolut de la restricció.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8714,
+          "input_tokens": 5308,
+          "output_tokens": 1331,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1968,
+          "input_tokens": 6121,
+          "output_tokens": 117,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389882.8179014
+}

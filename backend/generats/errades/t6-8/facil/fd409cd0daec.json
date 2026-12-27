@@ -1,0 +1,126 @@
+{
+  "id": "fd409cd0daec",
+  "exercici": "t6-8",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts crítics",
+      "pas": "critics",
+      "fragments": [
+        "Com que el disc $D=\\{(x,y)\\mid x^2+y^2<1\\}$ és obert, qualsevol extrem absolut de $f$ en $D$ també és un extrem local i, per la Proposició 23 del Tema 5, ha de ser un punt crític.",
+        "Calculem $f_x(x,y)=1-2x$ i $f_y(x,y)=-2y$. Imposant $f_x=f_y=0$, obtenim $x=\\frac12$ i $y=0$.",
+        "Aquest punt pertany al disc perquè $\\left(\\frac12\\right)^2+0^2=\\frac14<1$, i $f\\left(\\frac12,0\\right)=\\frac12-\\frac14=\\frac14$. Per tant, l'únic punt crític del disc és $\\left(\\frac12,0\\right)$ i el seu valor és $\\frac14$."
+      ]
+    },
+    {
+      "titol": "És màxim absolut",
+      "pas": "maxim",
+      "fragments": [
+        "Completem quadrats en l'expressió de la funció: $f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-y^2$.",
+        "Com que $\\left(x-\\frac12\\right)^2+y^2\\geq 0$, tenim $f(x,y)\\leq\\frac14$, i la igualtat només es dona quan $x=\\frac12$ i $y=0$. Així, $f$ té un màxim absolut de valor $\\frac14$, assolit únicament en $\\left(\\frac12,0\\right)$."
+      ]
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Si existís un mínim absolut dins del disc obert, seria també un mínim local i hauria de ser un punt crític. Però l'únic punt crític és $\\left(\\frac12,0\\right)$, que és un màxim estricte, de manera que no pot haver-hi cap mínim absolut.",
+        "Per precisar els valors inferiors de la funció, si $(x,y)\\in D$, aleshores $x^2+y^2<1$ i $x>-1$, i per això $f(x,y)=x-(x^2+y^2)>x-1>-2$.",
+        "D'altra banda, prenent punts $(x,0)$ amb $x\\to-1^+$, tots dins del disc, obtenim $f(x,0)=x-x^2\\to-2$. Per tant, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$; així, no hi ha mínim absolut."
+      ],
+      "fragments_errats": [
+        "Si existís un mínim absolut dins del disc obert, pel teorema de Weierstrass, s'hauria d'assolir a la frontera. Però la frontera no pertany al disc, de manera que no pot haver-hi cap mínim absolut.",
+        "Per precisar els valors inferiors de la funció, si $(x,y)\\in D$, aleshores $x^2+y^2<1$ i $x>-1$, i per això $f(x,y)=x-(x^2+y^2)>x-1>-2$.",
+        "D'altra banda, prenent punts $(x,0)$ amb $x\\to-1^+$, tots dins del disc, obtenim $f(x,0)=x-x^2\\to-2$. Per tant, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$; així, no hi ha mínim absolut."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "pel teorema de Weierstrass, s'hauria d'assolir a la frontera",
+        "inici": 49,
+        "fi": 109,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Weierstrass només garanteix l'assoliment dels extrems en conjunts compactes, i el disc obert $D$ no és compacte. A més, el teorema no afirma que un mínim s'hagi d'assolir a la frontera; per exemple, $x^2+y^2$ té un mínim a $(0,0)$ en aquest mateix disc obert.",
+        "correccio": "Si existís un mínim absolut dins del disc obert, seria també un mínim local i hauria de ser un punt crític. Com que l'únic punt crític és $\\left(\\frac12,0\\right)$ i és un màxim estricte, no hi pot haver cap mínim absolut.",
+        "pista": "Quines hipòtesis exigeix el teorema de Weierstrass, i què afirma realment sobre el lloc on s'assoleixen els extrems?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els fragments 2 i 3 són correctes: estableixen que f(x,y)>-2 a tot el disc i exhibeixen punts del disc amb valors que tendeixen a -2, de manera que l'ínfim és -2 i no s'assoleix. Això proporciona una justificació correcta i independent de la conclusió, malgrat l'argument erroni del fragment 1. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si existís un mínim absolut dins del disc obert, pel teorema de Weierstrass, s'hauria d'assolir a la frontera.",
+            "defensa": "En aquest cas concret, la conclusió final que no hi ha mínim és certa, però no es pot defensar mitjançant Weierstrass: el disc és obert i no és compacte, de manera que el teorema no és aplicable. A més, Weierstrass només garanteix l'assoliment dels extrems en un compacte, no que s'assoleixin a la frontera. El raonament correcte seria que qualsevol mínim absolut seria local i, per tant, crític; l'únic punt crític és (1/2,0), que ja s'ha demostrat que és un màxim estricte. Per tant, la defensa del pas escrit no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament el teorema de Weierstrass a un domini obert i no compacte, i també se li atribueix una conclusió que el teorema no dona: els extrems d'una funció contínua sobre un compacte no han d'estar necessàriament a la frontera. En conseqüència, l'absència de la frontera del domini no permet, per si sola, concloure que no existeix mínim absolut."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19917,
+              "input_tokens": 4661,
+              "output_tokens": 2170,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8247,
+              "input_tokens": 3478,
+              "output_tokens": 902,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si existís un mínim absolut dins del disc obert, pel teorema de Weierstrass, s'hauria d'assolir a la frontera.",
+                "defensa": "En aquest cas concret, la conclusió final que no hi ha mínim és certa, però no es pot defensar mitjançant Weierstrass: el disc és obert i no és compacte, de manera que el teorema no és aplicable. A més, Weierstrass només garanteix l'assoliment dels extrems en un compacte, no que s'assoleixin a la frontera. El raonament correcte seria que qualsevol mínim absolut seria local i, per tant, crític; l'únic punt crític és (1/2,0), que ja s'ha demostrat que és un màxim estricte. Per tant, la defensa del pas escrit no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el teorema de Weierstrass a un domini obert i no compacte, i també se li atribueix una conclusió que el teorema no dona: els extrems d'una funció contínua sobre un compacte no han d'estar necessàriament a la frontera. En conseqüència, l'absència de la frontera del domini no permet, per si sola, concloure que no existeix mínim absolut."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta, completa i rigorosa. Identifica l'únic punt crític, justifica globalment el màxim absolut completant quadrats i demostra que no hi ha mínim absolut. També estableix correctament que l'ínfim és $-2$ i que no s'assoleix al disc obert.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5942,
+          "input_tokens": 2452,
+          "output_tokens": 778,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1829,
+          "input_tokens": 2815,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389821.1550953
+}

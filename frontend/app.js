@@ -350,6 +350,16 @@ function linkCitations(node, defaultTema) {
   return node;
 }
 
+function relinkCitations(root) {
+  // The citations of the notes already on screen under `root`, after the result under review has changed (`reservat`): the
+  // links to it go back to text, and what was text because of it becomes a link.
+  for (const box of root.querySelectorAll("[data-cites]")) {
+    for (const a of box.querySelectorAll("a.cita")) if (a.dataset.id === estudi?.reservat) a.replaceWith(a.textContent);
+    box.normalize();
+    linkCitations(box, Number(box.dataset.cites));
+  }
+}
+
 function indexTeoria(data) {
   data.byKey = {};
   // etiqueta = "Teorema 12 (Tema 3)" -> key "Teorema 12|3"
@@ -364,7 +374,7 @@ function plana(s) { return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase
 
 function resultatTeoria(it) {
   // One row of the notes; its statement is read and shown in place when the row opens.
-  const body = el("div", { class: "result-body" });
+  const body = el("div", { class: "result-body", "data-cites": it.tema });
   const d = el("details", { class: "result" },
     el("summary", {},
       el("span", { class: "result-label", text: etiquetaCurta(it.etiqueta) }),
@@ -568,7 +578,7 @@ function theoryCard(item, open = false) {
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: item.etiqueta }),
       item.nom ? math(el("span", { class: "theory-name", text: ` ${item.nom}` })) : null),
-    el("div", { class: "theory-body" }, ...theoryContent(item)));
+    el("div", { class: "theory-body", "data-cites": item.tema }, ...theoryContent(item)));
   if (open) d.open = true;
   return d;
 }

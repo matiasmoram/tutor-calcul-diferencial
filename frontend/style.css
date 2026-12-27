@@ -456,12 +456,14 @@ body.workspace { height: 100dvh; overflow: hidden; }
 
 /* ---------- The study dock (estudi.js): the notes under the cited ones ---------- */
 
-.estudi-teoria { display: grid; align-content: start; gap: var(--s3); padding-bottom: var(--s4); }
+.estudi-teoria { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s3); padding-bottom: var(--s4); }
 .estudi-teoria > .course:empty { display: none; }
 .estudi-index > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); font-weight: 500; }
 .estudi-index > .field { width: 100%; margin-bottom: var(--s2); }
 .estudi-index .result > summary { margin: 0; padding: 6px 0; }  /* the dock has no margin to hang the row in */
 .estudi-index .result-body { padding-left: 0; }
+/* A formula in the line of the text does not break: its result scrolls, not the tab. The padding is for italics that overhang. */
+.estudi-teoria :is(.result-body, .theory-body) { overflow: auto hidden; padding-right: 3px; }
 
 /* Troba l'error and Cert o fals: the dock beside the sheet, as high as the workspace. */
 .marks > .dock { grid-row: 1 / -1; grid-column: 2; }

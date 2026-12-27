@@ -125,6 +125,7 @@ async def replay(turn: dict[str, Any], course: Course, llm: LLMClient) -> dict[s
         "student": turn["text"],
         "message": out.message,
         "fallback": now.fallback,
+        "tolerated": now.tolerated is not None,
         "attempts": len(now.attempts),
         "latency_ms": now.latency_ms,
         "rejected": [
@@ -144,14 +145,22 @@ def report(results: list[dict[str, Any]]) -> None:
     def line(name: str, rows: list[dict[str, Any]]) -> str:
         n = len(rows)
         first = sum(r["attempts"] == 1 and not r["fallback"] for r in rows)
-        reasons = Counter(v for r in rows for d in r["rejected"] for v in (d["violations"] or ["codi"]))
+        reasons = Counter(
+            v
+            for r in rows
+            for d in r["rejected"]
+            for v in (d["violations"] or ["codi" if d["code"] else "sense motiu"])
+        )
         late = sorted(r["latency_ms"] for r in rows)
         return (
             f"{name:22s} n {n:3d}  first {100 * first / n:4.0f} %  drafts {sum(r['attempts'] for r in rows) / n:.2f}  "
-            f"fallback {sum(r['fallback'] for r in rows)}  p50 {late[n // 2] / 1000:.1f} s  p90 "
+            f"tolerated {sum(r['tolerated'] for r in rows)}  fallback {sum(r['fallback'] for r in rows)}  p50 {late[n // 2] / 1000:.1f} s  p90 "
             f"{late[int(n * 0.9)] / 1000:.1f} s  {dict(reasons.most_common(5))}"
         )
 
+    if not results:
+        print("nothing replayed")
+        return
     by_action = defaultdict(list)
     for r in results:
         by_action[r["recorded_action"]].append(r)

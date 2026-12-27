@@ -14,7 +14,7 @@ from core.shared.llm.infra.logged_client import LoggedLLMClient
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application import turn_handler
-from core.tutoring.application.turn_handler import GUARD_TIMEOUT_PROBLEM, TurnHandler, TurnHandlerInput
+from core.tutoring.application.turn_handler import GUARD_TIMEOUT_PROBLEM, TurnHandler, TurnHandlerInput, TurnResult
 from core.tutoring.domain.exceptions import (
     ConcurrentTurnException,
     ModelOutputException,
@@ -264,33 +264,92 @@ async def test_a_failed_diagnosis_does_not_record_the_turn(session_provider: SQL
     assert stored.history == [] and stored.state.turns == 0
 
 
-@pytest.mark.parametrize(
-    ("verdicts", "reply"),
-    [
-        # A nuance is rewritten once, and the rewrite is sent even with another.
-        ([["excedeix_nivell_pista"], ["no_respon_a_l_alumne"]], "Segon?"),
-        ([["revela_resultat"], ["no_segueix_l_accio"]], "Segon?"),
-        # Worse than a nuance is never sent: neither alone nor beside one. The draft that only had one is kept.
-        ([["excedeix_nivell_pista"], ["revela_resultat"], ["revela_pas_futur", "no_segueix_l_accio"]], "Primer?"),
-        ([["revela_resultat"], ["afirmacio_matematica_falsa"], ["excedeix_nivell_pista"]], "Tercer?"),
-        ([["revela_resultat"], [], ["fa_la_feina_de_l_alumne", "excedeix_nivell_pista"]], None),
-    ],
-)
-async def test_a_draft_with_only_nuances_beats_the_generic_message(
-    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], reply: str | None
-) -> None:
+NUANCE, SERIOUS = ["excedeix_nivell_pista"], ["revela_resultat"]
+
+
+async def _turn_with_verdicts(
+    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], **diagnosed: object
+) -> TurnResult:
+    """One turn whose drafts («Primer?», «Segon?», «Tercer?») get these violations; no violations approves the draft."""
     llm = ScriptedLLMClient(
         {
-            Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista")],
-            Stage.REPLY: [{"text": t} for t in ("Primer?", "Segon?", "Tercer?")][: len(verdicts)],
-            Stage.GUARD: [{"veredicte": "rebutjat", "infraccions": v, "explicacio": "x"} for v in verdicts],
+            Stage.DIAGNOSIS: [diagnosis_json(**({"intencio": "demana_pista"} | diagnosed))],
+            Stage.REPLY: [{"text": t} for t in ("Primer?", "Segon?", "Tercer?")[: len(verdicts)]],
+            Stage.GUARD: [
+                {"veredicte": "rebutjat" if v else "ok", "infraccions": v, "explicacio": "x"} for v in verdicts
+            ],
         }
     )
     t = tutoring(llm, session_provider)
     sid = (await t.starter.start(EX4C.id)).session.id
-    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))
-    assert out.trace.fallback == (reply is None) and len(out.trace.attempts) == len(verdicts)
-    assert reply is None or out.message == reply
+    return await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))
+
+
+@pytest.mark.parametrize(
+    ("verdicts", "sent"),
+    [
+        ([NUANCE, NUANCE, []], 2),  # an approved draft is worth all the attempts
+        ([NUANCE, ["no_respon_a_l_alumne"], ["no_segueix_l_accio"]], 2),  # the last one knows every objection
+        ([NUANCE, SERIOUS, [*SERIOUS, *NUANCE]], 0),
+        ([SERIOUS, ["afirmacio_matematica_falsa"], [*NUANCE, "fa_la_feina_de_l_alumne"]], None),
+    ],
+)
+async def test_without_an_approved_draft_one_with_faults_of_degree_is_sent(
+    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], sent: int | None
+) -> None:
+    out = await _turn_with_verdicts(session_provider, verdicts)
+    assert out.trace.fallback == (sent is None) and len(out.trace.attempts) == 3
+    assert out.trace.tolerated == (sent if sent is not None and verdicts[sent] else None)
+    if sent is not None:
+        assert out.message == ("Primer?", "Segon?", "Tercer?")[sent]
+
+
+async def test_only_a_closing_can_be_refuted(session_provider: SQLModelSessionProvider) -> None:
+    """The judge is not asked about any other plan: if it says so all the same, the draft is rewritten like any other."""
+    out = await _turn_with_verdicts(session_provider, [["diagnostic_equivocat"], []])
+    assert out.message == "Segon?"
+
+
+async def test_a_rejection_without_reasons_is_not_a_fault_of_degree(session_provider: SQLModelSessionProvider) -> None:
+    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": [], "explicacio": ""}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista")],
+            Stage.REPLY: [{"text": "Pensa-hi?"}] * 3,
+            Stage.GUARD: [bad] * 3,
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    assert (await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))).trace.fallback
+
+
+async def test_a_closing_is_never_sent_with_objections(session_provider: SQLModelSessionProvider) -> None:
+    """Nor is the reply that takes its place: the judge has just refused what the diagnosis says."""
+    done = [{"pas": s.id, "estat": "completat", "cita": f"aquí faig el pas {s.id} de la solució"} for s in EX4C.steps]
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": NUANCE, "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [
+                diagnosis_json(
+                    estat_passos=done,
+                    pas_actual="cap",
+                    intencio="proposa_resultat",
+                    resultat_proposat="correcte",
+                    resultat_justificat=True,
+                    nivell_desorientacio="en_cami",
+                )
+            ],
+            Stage.REPLY: [{"text": "Perfecte, resolt."}] * 3 + [{"text": "Bé, com ho veus?"}] * 3,
+            Stage.GUARD: [nuance] * 6,
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    text = ". ".join(str(d["cita"]) for d in done)
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))
+    assert out.trace.fallback and not out.trace.state.closed and out.trace.plan.action == "demanar_justificacio"
+    assert len(out.trace.attempts) == 6
 
 
 async def test_fallback_delivers_the_planned_level(session_provider: SQLModelSessionProvider) -> None:

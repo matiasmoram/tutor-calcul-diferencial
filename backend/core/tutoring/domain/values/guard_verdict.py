@@ -23,8 +23,6 @@ Verdict = Literal["ok", "rebutjat"]
 
 VIOLATIONS: tuple[Violation, ...] = get_args(Violation)
 VERDICTS: tuple[Verdict, ...] = get_args(Verdict)
-# Matters of degree: a little too much help, or not quite what was asked. The rest is never sent.
-NUANCES: frozenset[Violation] = frozenset({"excedeix_nivell_pista", "no_segueix_l_accio", "no_respon_a_l_alumne"})
 
 
 class GuardVerdict(BaseModel):
@@ -46,10 +44,6 @@ class GuardVerdict(BaseModel):
     def refutes_the_diagnosis(self) -> bool:
         """What is wrong is the plan, not the wording: another draft of the same plan would be as wrong."""
         return "diagnostic_equivocat" in self.violations
-
-    @property
-    def only_nuances(self) -> bool:
-        return bool(self.violations) and NUANCES.issuperset(self.violations)
 
     def consistent(self) -> "GuardVerdict":
         """A verdict can't be "ok" with listed violations: it fails closed."""

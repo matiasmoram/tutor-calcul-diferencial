@@ -64,7 +64,8 @@ student message
 4. GUARD       a) code: leak regexes, sympy equivalence with forbidden formulas, unknown LaTeX,
                   closing question, length, citations outside the allowed items
                b) LLM judge with the full solution (only when a passes)
-   Rejected: rewrite with the reasons (3 drafts at most), then an authored fallback.
+   Rejected: rewrite with the reasons (3 drafts at most), then the last one with faults of degree
+                  only, or an authored fallback.
    │
    ▼
 turn stored atomically (session state + trace) → reply + cited theory items to the student
@@ -177,6 +178,7 @@ Content and live-model tools (the last three need an API key):
 - `scripts/lamb_assistants.py`: creates, updates and checks the tutor's assistants in LAMB.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.
+- `scripts/eval/guard_replay.py`: recorded turns answered again by the current writer and judge.
 - `scripts/eval/model_study.py`: the same scripted conversations under several model configurations.
 
 ## Configuration

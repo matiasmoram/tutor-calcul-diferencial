@@ -92,7 +92,7 @@ def _concept(turn: TurnReading) -> Plan | None:
         action="explicar_concepte",
         reason="Pregunta conceptual." + (f" Teoria: {', '.join(extra)}." if extra else ""),
         target_step=turn.target,
-        hint_level=max(turn.current, 1) if turn.diagnosis.disorientation in ("encallat", "perdut") else 0,
+        hint_level=0 if turn.diagnosis.disorientation == "en_cami" else max(turn.current, 1),
         extra_theory=extra,
     )
 

@@ -18,15 +18,14 @@ _SLASH_FRACTION = re.compile(rf"(?<![\w}}^./]){_SIDE}\s*/\s*{_SIDE}(?!\s*[\^!/_(
 
 
 def with_leak_gates(ex: Exercise, plan: Plan, after: SessionState, student_texts: Sequence[str]) -> Plan:
-    """`after`: the state this turn leads to."""
+    """`after`: the state this turn leads to. What a higher level already told the student is not a leak."""
     allow_result = plan.may_state_result or after.result_confirmed
     opened = [*after.completed, *after.shown]
+    level = max(plan.hint_level, after.level_per_step.get(plan.target_step or "", 0))
     return plan.model_copy(
         update={
-            "forbidden_patterns": _forbidden_patterns(
-                ex, plan.target_step, plan.hint_level, allow_result, opened, student_texts
-            ),
-            "forbidden_texts": _forbidden_texts(ex, plan.target_step, plan.hint_level, allow_result, opened),
+            "forbidden_patterns": _forbidden_patterns(ex, plan.target_step, level, allow_result, opened, student_texts),
+            "forbidden_texts": _forbidden_texts(ex, plan.target_step, level, allow_result, opened),
         }
     )
 
@@ -119,8 +118,10 @@ def allowed_content(ex: Exercise, plan: Plan, completed: Sequence[str], shown: S
     return "\n".join(parts) if parts else "(cap contingut de la solució)"
 
 
-def allowed_theory(course: Course, ex: Exercise, plan: Plan, completed: Sequence[str]) -> list[TheoryItem]:
-    """Theory items the reply stage may see and cite this turn.
+def allowed_theory(
+    course: Course, ex: Exercise, plan: Plan, completed: Sequence[str], reached: int = 0
+) -> list[TheoryItem]:
+    """Theory items the reply stage may see and cite this turn. `reached`: the hint level already given on the step.
 
     Naming a theorem names the strategy, so a step's theory follows the same gate as its idea (hint level >= 2).
     Items that solve this very exercise are never included."""
@@ -129,7 +130,7 @@ def allowed_theory(course: Course, ex: Exercise, plan: Plan, completed: Sequence
         refs += [r for s in ex.steps for r in s.theory]
     else:
         refs += [r for s in completed for r in ex.step(s).theory]
-        if plan.target_step and plan.hint_level >= 2:
+        if plan.target_step and max(plan.hint_level, reached) >= 2:
             refs += ex.step(plan.target_step).theory
     refs += [TheoryRef(t) for t in plan.extra_theory]
     reserved = course.reserved_ids(ex)

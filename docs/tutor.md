@@ -105,11 +105,13 @@ Code checks run first, each one a rejection reason fed back to the writer:
 Only a draft that passes all of them goes to the LLM judge, which checks leaks, exceeding the hint level, doing the
 student's work, false mathematics, not following the action, not answering the student, wrong citations, language, and
 obeying the student against the plan. A rejected draft is rewritten with every earlier draft and its reasons in view,
-three drafts at most for a plan (a refuted closing changes the plan, and starts again). A draft whose only faults are
-of degree (`NUANCES`: a bit too much for the hint level, not quite the action, not quite the question) is rewritten
-once, and sent if the rewrite has no worse ones: it helps more than a generic message. Leaks, false mathematics, wrong
-citations, doing the student's work and obeying them are never sent. If nothing can be sent, the student gets an
-authored fallback built from the sheet (`domain/services/fallback.py`).
+three drafts at most for a plan (a refuted closing changes the plan, and starts again). If none is
+approved, the last one whose only faults are of degree is sent, because it helps more than a generic message
+(`guard.tolerable`): a bit too much for the hint level, not quite the action, not quite the question. Which faults are
+of degree depends on the action, and none is when the tutor closes, shows a step or withholds something, nor in the
+reply to a refuted closing. The trace marks that attempt (`tolerat`). Leaks, false mathematics, wrong citations, doing
+the student's work and obeying them are never sent. If nothing can be sent, the student gets an authored fallback built
+from the sheet (`domain/services/fallback.py`).
 
 Failures close: a judge error or invalid output rejects the draft, and a sympy check that exceeds 20 s rejects it too.
 
@@ -190,6 +192,8 @@ Stages: `diagnosis`, `reply`, `guard`, `transcription`, each with its own model,
   a student who sincerely holds one of the sheet's catalogued mistakes, plus competent, lost, guessing, answer-begging,
   silent, instruction-injecting and solution-extracting students. A separate judge flags leaks, and code decides what counts as one; the summary reports
   completion, loops, fallbacks and leaks with confidence intervals.
+- `uv run python scripts/eval/guard_replay.py out.json <folder of simulate.py>`: recorded turns answered again by the
+  current writer and judge, with the diagnosis they had: first drafts approved, replies sent with objections, fallbacks.
 - `uv run python scripts/eval/model_study.py`: fixed scripted conversations under several model configurations.
 
 ## Limits

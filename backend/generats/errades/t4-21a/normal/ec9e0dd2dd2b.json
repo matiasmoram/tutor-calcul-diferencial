@@ -1,0 +1,174 @@
+{
+  "id": "ec9e0dd2dd2b",
+  "exercici": "t4-21a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure l'equació com G=0",
+      "pas": "plantejar_g",
+      "fragments": [
+        "Definim $G:\\mathbb{R}^3\\to\\mathbb{R}$ per $G(x,y,z)=x^2+y^2+z^2-\\psi(ax+by+cz)$, de manera que l'equació donada equival a $G(x,y,z)=0$.",
+        "Com que $\\psi\\in\\mathcal{C}^2$ i $(x,y,z)\\mapsto ax+by+cz$ és lineal, la composició és de classe $\\mathcal{C}^2$ i, per tant, també ho és $G$. A més, $G(0,0,0)=-\\psi(0)=0$, així que l'origen és una solució."
+      ],
+      "fragments_errats": [
+        "Definim $G:\\mathbb{R}^3\\to\\mathbb{R}$ per $G(x,y,z)=x^2+y^2+z^2-\\psi(ax+by+cz)$, de manera que l'equació donada equival a $G(x,y,z)=0$.",
+        "Com que $\\psi\\in\\mathcal{C}^2$ i $(x,y,z)\\mapsto ax+by+cz$ és lineal, la composició és de classe $\\mathcal{C}^2$ i, per tant, també ho és $G$. A més, $G(0,0,0)=-\\psi(0)=0$, així que l'origen és una solució aïllada."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l'origen és una solució aïllada",
+        "inici": 182,
+        "fi": 213,
+        "tipus": "logica",
+        "explicacio": "La igualtat $G(0,0,0)=0$ només prova que l'origen és una solució, no que sigui aïllada. Per exemple, si $a=b=0$, $c=1$ i $\\psi(t)=t$, els punts $(\\sqrt{s-s^2},0,s)$, amb $0<s<1$, són solucions no nul·les que tendeixen a l'origen quan $s\\to0$.",
+        "correccio": "Hauria de dir: «així que l'origen és una solució».",
+        "pista": "Si prens $a=b=0$, $c=1$ i $\\psi(t)=t$, què obtens en substituir $(x,y,z)=(\\sqrt{s-s^2},0,s)$ per a $0<s<1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La definició de $G$, l'equivalència amb l'equació original, la regularitat de classe $\\mathcal{C}^2$ i la comprovació que l'origen és una solució són correctes. Només és incorrecta l'afirmació que aquesta solució és aïllada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "així que l'origen és una solució aïllada.",
+            "defensa": "De $G(0,0,0)=0$ només es dedueix que l'origen és una solució, no que sigui aïllada. De fet, $\\frac{\\partial G}{\\partial z}(0,0,0)=-c\\psi'(0)\\neq 0$ i el teorema de la funció implícita mostra que, prop de l'origen, el conjunt de solucions és la gràfica d'una funció de dues variables; per tant, conté solucions diferents de l'origen arbitràriament properes. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió que la solució és aïllada no se segueix de $G(0,0,0)=0$ i és falsa. L'origen és una solució no aïllada, ja que localment el conjunt $G=0$ és una superfície parametrizada per $(x,y)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10228,
+              "input_tokens": 5346,
+              "output_tokens": 1262,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5528,
+              "input_tokens": 3785,
+              "output_tokens": 596,
+              "cached_tokens": 3532
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "així que l'origen és una solució aïllada.",
+                "defensa": "De $G(0,0,0)=0$ només es dedueix que l'origen és una solució, no que sigui aïllada. De fet, $\\frac{\\partial G}{\\partial z}(0,0,0)=-c\\psi'(0)\\neq 0$ i el teorema de la funció implícita mostra que, prop de l'origen, el conjunt de solucions és la gràfica d'una funció de dues variables; per tant, conté solucions diferents de l'origen arbitràriament properes. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió que la solució és aïllada no se segueix de $G(0,0,0)=0$ i és falsa. L'origen és una solució no aïllada, ja que localment el conjunt $G=0$ és una superfície parametrizada per $(x,y)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Condició sobre la derivada respecte de z",
+      "pas": "derivada_z",
+      "fragments": [
+        "Per la regla de la cadena, $\\frac{\\partial G}{\\partial z}(x,y,z)=2z-c\\,\\psi'(ax+by+cz)$. En particular, $\\frac{\\partial G}{\\partial z}(0,0,0)=-c\\,\\psi'(0)\\neq 0$, ja que $c\\neq 0$ i $\\psi'(0)\\neq 0$.",
+        "Pel teorema de la funció implícita, aplicat amb regularitat $r=2$, existeixen entorns oberts $U$ de $(0,0,0)$ i $\\Omega$ de $(0,0)$, i una funció $f\\in\\mathcal{C}^2(\\Omega)$ amb $f(0,0)=0$, tals que $\\{(x,y,z)\\in U:G(x,y,z)=0\\}=\\{(x,y,f(x,y)):(x,y)\\in\\Omega\\}$. Per tant, totes les solucions properes a l'origen són de la forma $(x,y,f(x,y))$ i $f$ és diferenciable en un entorn de $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Per la regla de la cadena, $\\frac{\\partial G}{\\partial z}(x,y,z)=2z-c\\,\\psi'(ax+by+cz)$. En particular, $\\frac{\\partial G}{\\partial z}(0,0,0)=-c\\,\\psi'(0)\\neq 0$, ja que $c\\neq 0$ i $\\psi'(0)\\neq 0$.",
+        "Pel teorema de la funció implícita, aplicat amb regularitat $r=2$, podem prendre $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$, i una funció $f\\in\\mathcal{C}^2(\\Omega)$ amb $f(0,0)=0$, tals que $\\{(x,y,z)\\in U:G(x,y,z)=0\\}=\\{(x,y,f(x,y)):(x,y)\\in\\Omega\\}$. Per tant, totes les solucions properes a l'origen són de la forma $(x,y,f(x,y))$ i $f$ és diferenciable en un entorn de $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "podem prendre $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$",
+        "inici": 67,
+        "fi": 121,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció implícita només proporciona entorns locals, no permet prendre tot el domini. Per exemple, si $a=b=0$, $c=1$ i $\\psi(t)=t$, l'equació és $x^2+y^2+z^2=z$ i, per a $(x,y)=(0,0)$, tant $z=0$ com $z=1$ són solucions, de manera que el conjunt global de solucions no és la gràfica d'una funció.",
+        "correccio": "Hauria de dir que existeixen entorns oberts $U$ de $(0,0,0)$ i $\\Omega$ de $(0,0)$ en els quals el conjunt de solucions és la gràfica de $f$.",
+        "pista": "En el cas $a=b=0$, $c=1$ i $\\psi(t)=t$, quants valors de $z$ corresponen al punt $(x,y)=(0,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la derivada parcial i la verificació que no s'anul·la a l'origen són correctes. L'aplicació del teorema és correcta quant a la regularitat i a la conclusió local buscada, però és errònia en afirmar que els entorns es poden prendre iguals als espais sencers.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "podem prendre $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$, i una funció $f\\in\\mathcal{C}^2(\\Omega)$ amb $f(0,0)=0$, tals que $\\{(x,y,z)\\in U:G(x,y,z)=0\\}=\\{(x,y,f(x,y)):(x,y)\\in\\Omega\\}$",
+            "defensa": "El teorema de la funció implícita només proporciona certs entorns oberts de l'origen, no permet en general escollir tot l'espai. Amb les dades concretes de l'enunciat, la pretensió global pot fallar: si $a=b=0$, $c=1$ i $\\psi(t)=t$, es compleixen totes les hipòtesis i l'equació és $x^2+y^2+z^2=z$. Per a $(x,y)=(0,0)$ hi ha dues solucions, $z=0$ i $z=1$, de manera que el conjunt global de solucions no és la gràfica d'una única funció; a més, si $x^2+y^2>1/4$, no hi ha cap $z$ real que resolgui l'equació. Per tant, tampoc no es pot prendre $\\Omega=\\mathbb{R}^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha convertit indegudament una conclusió local del teorema de la funció implícita en una conclusió global. Només es poden afirmar l'existència d'uns entorns oberts $U$ de $(0,0,0)$ i $\\Omega$ de $(0,0)$ i la igualtat dels conjunts dins d'aquests entorns. La conclusió final sobre les solucions properes a l'origen sí que és correcta, però cal obtenir-la amb aquests entorns locals, no amb $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8351,
+              "input_tokens": 5344,
+              "output_tokens": 1033,
+              "cached_tokens": 5177
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6712,
+              "input_tokens": 4034,
+              "output_tokens": 886,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "podem prendre $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$, i una funció $f\\in\\mathcal{C}^2(\\Omega)$ amb $f(0,0)=0$, tals que $\\{(x,y,z)\\in U:G(x,y,z)=0\\}=\\{(x,y,f(x,y)):(x,y)\\in\\Omega\\}$",
+                "defensa": "El teorema de la funció implícita només proporciona certs entorns oberts de l'origen, no permet en general escollir tot l'espai. Amb les dades concretes de l'enunciat, la pretensió global pot fallar: si $a=b=0$, $c=1$ i $\\psi(t)=t$, es compleixen totes les hipòtesis i l'equació és $x^2+y^2+z^2=z$. Per a $(x,y)=(0,0)$ hi ha dues solucions, $z=0$ i $z=1$, de manera que el conjunt global de solucions no és la gràfica d'una única funció; a més, si $x^2+y^2>1/4$, no hi ha cap $z$ real que resolgui l'equació. Per tant, tampoc no es pot prendre $\\Omega=\\mathbb{R}^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha convertit indegudament una conclusió local del teorema de la funció implícita en una conclusió global. Només es poden afirmar l'existència d'uns entorns oberts $U$ de $(0,0,0)$ i $\\Omega$ de $(0,0)$ i la igualtat dels conjunts dins d'aquests entorns. La conclusió final sobre les solucions properes a l'origen sí que és correcta, però cal obtenir-la amb aquests entorns locals, no amb $U=\\mathbb{R}^3$ i $\\Omega=\\mathbb{R}^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Defineix adequadament la funció $G$, en justifica la regularitat $\\mathcal{C}^2$ i comprova que l'origen és una solució. Calcula correctament $\\frac{\\partial G}{\\partial z}$ mitjançant la regla de la cadena, verifica que no s'anul·la a l'origen i aplica el teorema de la funció implícita amb totes les hipòtesis necessàries. Finalment, expressa correctament totes les solucions locals com la gràfica d'una funció $f\\in\\mathcal{C}^2$, que en particular és diferenciable.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3419,
+          "input_tokens": 3135,
+          "output_tokens": 454,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2316,
+          "input_tokens": 3333,
+          "output_tokens": 170,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411179.2784376
+}

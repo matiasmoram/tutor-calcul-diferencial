@@ -1,0 +1,215 @@
+{
+  "id": "f40be8336300",
+  "exercici": "t4-3",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades primeres de F",
+      "pas": "primeres",
+      "fragments": [
+        "Escrivim $G(r,\\varphi)=(x(r,\\varphi),y(r,\\varphi))$; la seva matriu jacobiana és $JG(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$. Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$.",
+        "En conseqüència, entenent que $f_x$ i $f_y$ s'avaluen en $G(r,\\varphi)$, obtenim $F_r=\\cos\\varphi\\,f_x+\\sin\\varphi\\,f_y$ i $F_\\varphi=-r\\sin\\varphi\\,f_x+r\\cos\\varphi\\,f_y$. Per tant, aquestes són les derivades primeres de $F$ en coordenades polars."
+      ],
+      "fragments_errats": [
+        "Escrivim $G(r,\\varphi)=(x(r,\\varphi),y(r,\\varphi))$; la seva matriu jacobiana és $JG(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$. Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$.",
+        "En conseqüència, entenent que $f_x$ i $f_y$ s'avaluen en $G(r,\\varphi)$, obtenim $F_r=\\cos\\varphi\\,f_x+\\sin\\varphi\\,f_y$ i $F_\\varphi=-r\\sin\\varphi\\,f_x+r\\cos\\varphi\\,f_y$. Per tant, si $F_r=F_\\varphi=0$ en un punt $(r,\\varphi)$, aleshores $f_x=f_y=0$ en $G(r,\\varphi)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "si $F_r=F_\\varphi=0$ en un punt $(r,\\varphi)$, aleshores $f_x=f_y=0$",
+        "inici": 183,
+        "fi": 251,
+        "tipus": "logica",
+        "explicacio": "Aquesta inferència pressuposa que $JG(r,\\varphi)$ és invertible, però el seu determinant és $r$ i s'anul·la quan $r=0$. Per exemple, si $f(x,y)=x$, aleshores $F(r,\\varphi)=r\\cos\\varphi$ i en $(0,\\pi/2)$ tenim $F_r=F_\\varphi=0$, mentre que $f_x(0,0)=1$.",
+        "correccio": "La implicació només és vàlida per a $r\\neq0$; sense aquesta restricció, únicament podem concloure que les fórmules obtingudes són les derivades primeres de $F$ en coordenades polars.",
+        "pista": "Per a $f(x,y)=x$, quins valors prenen $F_r$, $F_\\varphi$, $f_x$ i $f_y$ en el punt polar $(0,\\pi/2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les fórmules de les derivades primeres són correctes. L'únic error és la conclusió final, que omet la condició $r\\neq 0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, si $F_r=F_\\varphi=0$ en un punt $(r,\\varphi)$, aleshores $f_x=f_y=0$ en $G(r,\\varphi)$.",
+            "defensa": "Les dues igualtats formen un sistema lineal amb matriu $JG(r,\\varphi)^T$, de determinant $r$. Si $r\\neq 0$, la matriu és invertible i la conclusió és correcta. Però, per $r=0$, només s'obté $\\cos\\varphi\\,f_x+\\sin\\varphi\\,f_y=0$, mentre que $F_\\varphi=0$ automàticament. Per exemple, amb $f(x,y)=y$ i $(r,\\varphi)=(0,0)$, tenim $F(r,\\varphi)=r\\sin\\varphi$, de manera que $F_r(0,0)=F_\\varphi(0,0)=0$, però $f_y(G(0,0))=1$. La defensa no aguanta sense imposar $r\\neq 0$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La implicació només és vàlida per $r\\neq 0$, perquè el canvi a coordenades polars té jacobià singular quan $r=0$. Al pol no es pot deduir que totes dues derivades parcials de $f$ siguin nul·les a partir de $F_r=F_\\varphi=0$ en una única representació polar."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15578,
+              "input_tokens": 6608,
+              "output_tokens": 1970,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7232,
+              "input_tokens": 4534,
+              "output_tokens": 823,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $JG(r,\\varphi)$ és singular quan $r=0$, la regla de la cadena només es pot aplicar per a $r\\neq0$",
+                "defensa": "En efecte, $\\det JG(r,\\varphi)=r$, de manera que $JG(0,\\varphi)$ és singular. Tanmateix, la regla de la cadena només exigeix que $G$ sigui diferenciable en $(r,\\varphi)$ i que $f$ sigui diferenciable en $G(r,\\varphi)$; no exigeix que $JG$ sigui invertible. Com que $G$ és de classe $\\mathcal C^\\infty$ i $f$ és de classe $\\mathcal C^2$, aquestes condicions també es compleixen quan $r=0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La singularitat de la jacobiana de $G$ no impedeix aplicar la regla de la cadena. La identitat $JF(r,\\varphi)=Jf(G(r,\\varphi))JG(r,\\varphi)$ i les fórmules de les derivades primeres són vàlides també per a $r=0$. La restricció $r\\neq0$ només serà necessària més endavant, quan apareguin els factors $1/r$ i $1/r^2$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («la regla de la cadena només es pot aplicar per a $r\\neq0$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15321,
+              "input_tokens": 6721,
+              "output_tokens": 1810,
+              "cached_tokens": 6448
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5039,
+              "input_tokens": 4520,
+              "output_tokens": 618,
+              "cached_tokens": 4203
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, si $F_r=F_\\varphi=0$ en un punt $(r,\\varphi)$, aleshores $f_x=f_y=0$ en $G(r,\\varphi)$.",
+                "defensa": "Les dues igualtats formen un sistema lineal amb matriu $JG(r,\\varphi)^T$, de determinant $r$. Si $r\\neq 0$, la matriu és invertible i la conclusió és correcta. Però, per $r=0$, només s'obté $\\cos\\varphi\\,f_x+\\sin\\varphi\\,f_y=0$, mentre que $F_\\varphi=0$ automàticament. Per exemple, amb $f(x,y)=y$ i $(r,\\varphi)=(0,0)$, tenim $F(r,\\varphi)=r\\sin\\varphi$, de manera que $F_r(0,0)=F_\\varphi(0,0)=0$, però $f_y(G(0,0))=1$. La defensa no aguanta sense imposar $r\\neq 0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La implicació només és vàlida per $r\\neq 0$, perquè el canvi a coordenades polars té jacobià singular quan $r=0$. Al pol no es pot deduir que totes dues derivades parcials de $f$ siguin nul·les a partir de $F_r=F_\\varphi=0$ en una única representació polar."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades segones de F",
+      "pas": "segones",
+      "fragments": [
+        "Derivem $F_r$ respecte de $r$ i tornem a aplicar la regla de la cadena: $\\frac{\\partial}{\\partial r}(f_x\\circ G)=\\cos\\varphi\\,f_{xx}+\\sin\\varphi\\,f_{xy}$ i $\\frac{\\partial}{\\partial r}(f_y\\circ G)=\\cos\\varphi\\,f_{yx}+\\sin\\varphi\\,f_{yy}$. Així, $F_{rr}=\\cos^2\\varphi\\,f_{xx}+\\sin\\varphi\\cos\\varphi(f_{xy}+f_{yx})+\\sin^2\\varphi\\,f_{yy}$.",
+        "Com que $f$ és de classe $\\mathcal C^2$, el teorema de Schwarz dona $f_{xy}=f_{yx}$, on $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)$. Per tant, $F_{rr}=\\cos^2\\varphi\\,f_{xx}+2\\sin\\varphi\\cos\\varphi\\,f_{xy}+\\sin^2\\varphi\\,f_{yy}$.",
+        "Per calcular $F_{\\varphi\\varphi}$, tenim $\\frac{\\partial}{\\partial\\varphi}(f_x\\circ G)=-r\\sin\\varphi\\,f_{xx}+r\\cos\\varphi\\,f_{xy}$ i $\\frac{\\partial}{\\partial\\varphi}(f_y\\circ G)=-r\\sin\\varphi\\,f_{yx}+r\\cos\\varphi\\,f_{yy}$. Aplicant també la regla del producte a $F_\\varphi$, resulta $F_{\\varphi\\varphi}=-r\\cos\\varphi\\,f_x-r\\sin\\varphi\\,f_y+r^2\\sin^2\\varphi\\,f_{xx}-r^2\\sin\\varphi\\cos\\varphi(f_{xy}+f_{yx})+r^2\\cos^2\\varphi\\,f_{yy}$.",
+        "Usant novament $f_{xy}=f_{yx}$ i observant que $-r\\cos\\varphi\\,f_x-r\\sin\\varphi\\,f_y=-rF_r$, obtenim $F_{\\varphi\\varphi}=r^2\\sin^2\\varphi\\,f_{xx}-2r^2\\sin\\varphi\\cos\\varphi\\,f_{xy}+r^2\\cos^2\\varphi\\,f_{yy}-rF_r$. Així, queden calculades les dues derivades segones necessàries."
+      ]
+    },
+    {
+      "titol": "Combinar",
+      "pas": "combinar",
+      "fragments": [
+        "Per a $r\\neq0$, dividim l'expressió anterior per $r^2$ i obtenim $\\frac{1}{r^2}F_{\\varphi\\varphi}=\\sin^2\\varphi\\,f_{xx}-2\\sin\\varphi\\cos\\varphi\\,f_{xy}+\\cos^2\\varphi\\,f_{yy}-\\frac1rF_r$.",
+        "En sumar-hi $F_{rr}+\\frac1rF_r$, es cancel·len tant els termes en $f_{xy}$ com els termes en $F_r$. Per tant, $F_{rr}+\\frac{1}{r^2}F_{\\varphi\\varphi}+\\frac1rF_r=(\\cos^2\\varphi+\\sin^2\\varphi)f_{xx}+(\\sin^2\\varphi+\\cos^2\\varphi)f_{yy}=(f_{xx}+f_{yy})\\circ G$, que és la igualtat desitjada."
+      ],
+      "fragments_errats": [
+        "Per a $r\\neq0$, dividim l'expressió anterior per $r^2$ i obtenim $\\frac{1}{r^2}F_{\\varphi\\varphi}=\\sin^2\\varphi\\,f_{xx}-2\\sin\\varphi\\cos\\varphi\\,f_{xy}+\\cos^2\\varphi\\,f_{yy}-\\frac1rF_r$.",
+        "En sumar-hi $F_{rr}+\\frac1rF_r$, es cancel·len tant els termes en $f_{xy}$ com els termes en $F_r$. Per tant, $F_{rr}+\\frac{1}{r^2}F_{\\varphi\\varphi}+\\frac1rF_r=(\\cos^2\\varphi+\\sin^2\\varphi)f_{xx}+(\\sin^2\\varphi+\\cos^2\\varphi)f_{yy}=(f_{xx}+f_{yy})\\circ G$, que és la igualtat desitjada. Com que aquesta suma admet una extensió contínua a $r=0$, cadascun dels tres termes del membre esquerre també n'admet una."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "Com que aquesta suma admet una extensió contínua a $r=0$, cadascun dels tres termes del membre esquerre també n'admet una.",
+        "inici": 288,
+        "fi": 410,
+        "tipus": "conclusio",
+        "explicacio": "Que una suma admeti una extensió contínua no implica que cada sumand també n'admeti una, perquè les singularitats es poden cancel·lar. Per exemple, si $f(x,y)=x$, aleshores $F=r\\cos\\varphi$, de manera que $\\frac{1}{r^2}F_{\\varphi\\varphi}=-\\frac{\\cos\\varphi}{r}$ i $\\frac1rF_r=\\frac{\\cos\\varphi}{r}$: els dos termes es cancel·len, però separadament no admeten una extensió contínua a $r=0$.",
+        "correccio": "Cal acabar afirmant només que la igualtat queda demostrada per a $r\\neq0$. La suma completa admet una extensió contínua a $r=0$, però això no es pot concloure per a cadascun dels seus termes.",
+        "pista": "Si prens $f(x,y)=x$, quines expressions obtens per a $\\frac{1}{r^2}F_{\\varphi\\varphi}$ i $\\frac1rF_r$, separadament, quan $r$ s'apropa a zero?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La combinació algebraica i la igualtat del laplacià són correctes per a $r\\neq0$. L'únic error és la conclusió final sobre l'extensió contínua individual de cadascun dels tres sumands.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que aquesta suma admet una extensió contínua a $r=0$, cadascun dels tres termes del membre esquerre també n'admet una.",
+            "defensa": "Es podria intentar defensar-ho observant que $F_{rr}$ sí que és contínua a $r=0$, però la continuïtat de la suma no impedeix que els altres dos termes tinguin singularitats que es cancel·lin. Per exemple, si $f(x,y)=x$, aleshores $F(r,\\varphi)=r\\cos\\varphi$, $F_{rr}=0$, $\\frac1rF_r=\\frac{\\cos\\varphi}{r}$ i $\\frac{1}{r^2}F_{\\varphi\\varphi}=-\\frac{\\cos\\varphi}{r}$. La suma és idènticament zero i s'estén contínuament a $r=0$, però els dos darrers termes no hi admeten cap extensió contínua. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De l'existència d'una extensió contínua de la suma no se'n dedueix l'existència d'extensions contínues dels sumands. En general, $\\frac{1}{r^2}F_{\\varphi\\varphi}$ i $\\frac1rF_r$ poden divergir separadament com $1/r$ i cancel·lar-se en la suma. Només la combinació completa coincideix, per a $r\\neq0$, amb $(f_{xx}+f_{yy})\\circ G$ i, per tant, admet una extensió contínua a l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19604,
+              "input_tokens": 6602,
+              "output_tokens": 2326,
+              "cached_tokens": 6448
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5732,
+              "input_tokens": 5324,
+              "output_tokens": 689,
+              "cached_tokens": 4203
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que aquesta suma admet una extensió contínua a $r=0$, cadascun dels tres termes del membre esquerre també n'admet una.",
+                "defensa": "Es podria intentar defensar-ho observant que $F_{rr}$ sí que és contínua a $r=0$, però la continuïtat de la suma no impedeix que els altres dos termes tinguin singularitats que es cancel·lin. Per exemple, si $f(x,y)=x$, aleshores $F(r,\\varphi)=r\\cos\\varphi$, $F_{rr}=0$, $\\frac1rF_r=\\frac{\\cos\\varphi}{r}$ i $\\frac{1}{r^2}F_{\\varphi\\varphi}=-\\frac{\\cos\\varphi}{r}$. La suma és idènticament zero i s'estén contínuament a $r=0$, però els dos darrers termes no hi admeten cap extensió contínua. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De l'existència d'una extensió contínua de la suma no se'n dedueix l'existència d'extensions contínues dels sumands. En general, $\\frac{1}{r^2}F_{\\varphi\\varphi}$ i $\\frac1rF_r$ poden divergir separadament com $1/r$ i cancel·lar-se en la suma. Només la combinació completa coincideix, per a $r\\neq0$, amb $(f_{xx}+f_{yy})\\circ G$ i, per tant, admet una extensió contínua a l'origen."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. S'apliquen adequadament la regla de la cadena, la regla del producte i el teorema de Schwarz; també s'indica correctament la restricció $r\\neq 0$ abans de dividir per $r^2$. Les cancel·lacions finals condueixen exactament a la igualtat desitjada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9460,
+          "input_tokens": 3806,
+          "output_tokens": 1451,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2043,
+          "input_tokens": 4615,
+          "output_tokens": 169,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411289.6351764
+}

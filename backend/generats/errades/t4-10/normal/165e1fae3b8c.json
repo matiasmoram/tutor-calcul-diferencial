@@ -1,0 +1,196 @@
+{
+  "id": "165e1fae3b8c",
+  "exercici": "t4-10",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Imatge de les vores",
+      "pas": "imatge_vores",
+      "fragments": [
+        "Escrivim $(x,y)=G(u,v)$. En el costat $u=0$, amb $0<v<2$, tenim $(x,y)=(v,v)$, de manera que la seva imatge és el segment $y=x$ amb $0<x<2$.",
+        "En el costat $v=0$, amb $0<u<2$, resulta $(x,y)=(u,-u^2)$, que és l'arc de paràbola $y=-x^2$ amb $0<x<2$.",
+        "Finalment, si $u+v=2$, aleshores $v=2-u$ i $(x,y)=(2,2-u-u^2)$; com que $0<u<2$, el valor de $y$ recorre $(-4,2)$. Per tant, les tres vores es transformen en la recta $y=x$, la paràbola $y=-x^2$ i el segment vertical $x=2$, que delimiten el recinte candidat."
+      ]
+    },
+    {
+      "titol": "Resoldre G(u,v)=(x,y)",
+      "pas": "invertir",
+      "fragments": [
+        "Per resoldre $G(u,v)=(x,y)$, de $x=u+v$ obtenim $v=x-u$. Substituint-ho en $y=v-u^2$, queda $y=x-u-u^2$, és a dir, $u^2+u=x-y$.",
+        "Com que a $T$ tenim $u>0$, cal $x-y>0$, i l'única arrel positiva de l'equació és $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$. Així, la condició $u>0$ equival a $y<x$.",
+        "La condició $v>0$ equival a $u<x$; com que $t\\mapsto t^2+t$ és estrictament creixent per a $t>0$, tenim $u<x\\iff u^2+u<x^2+x\\iff x-y<x^2+x\\iff y>-x^2$. A més, $u+v=x$, de manera que $u+v<2$ equival a $x<2$, i necessàriament $x=u+v>0$.",
+        "Recíprocament, si $0<x<2$ i $-x^2<y<x$, l'arrel anterior compleix $u>0$ i $u<x$, per la qual cosa $v=x-u>0$ i $u+v=x<2$; a més, aquesta antiimatge és única. Per tant, $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$ i $G:T\\to S$ és bijectiva, amb $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$ i $v=x-u$."
+      ],
+      "fragments_errats": [
+        "Per resoldre $G(u,v)=(x,y)$, de $x=u+v$ obtenim $v=x-u$. Substituint-ho en $y=v-u^2$, queda $y=x-u-u^2$, és a dir, $u^2+u=x-y$.",
+        "Com que a $T$ tenim $u>0$, cal $x-y>0$, i l'única arrel positiva de l'equació és $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$. Així, la condició $u>0$ equival a $y<x$.",
+        "La condició $v>0$ equival a $u<x$; com que $t\\mapsto t^2+t$ és estrictament creixent per a $t>0$, tenim $u<x\\iff u^2+u<x^2+x\\iff x-y<x^2+x\\iff y>-x^2$. A més, $u+v=x$, de manera que $u+v<2$ equival a $x<2$, i necessàriament $x=u+v>0$.",
+        "Recíprocament, si $0<x<2$ i $-x^2<y<x$, l'arrel anterior compleix $u>0$ i $u<x$, per la qual cosa $v=x-u>0$ i $u+v=x<2$; a més, aquesta antiimatge és única. Per tant, $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$ i $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ és bijectiva, amb $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$ i $v=x-u$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 7,
+        "cita": "$G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ és bijectiva",
+        "inici": 224,
+        "fi": 272,
+        "tipus": "conclusio",
+        "explicacio": "La unicitat obtinguda només correspon a l'arrel positiva, és a dir, a les antiimatges situades a $T$, i no implica injectivitat en tot $\\mathbb{R}^2$. De fet, $G(0,0)=(0,0)$ i $G(-1,1)=(0,0)$, tot i que $(0,0)\\neq(-1,1)$.",
+        "correccio": "Cal afirmar que $G:T\\to S$ és bijectiva, no que ho sigui en tot $\\mathbb{R}^2$.",
+        "pista": "Quines imatges tenen els dos punts $(0,0)$ i $(-1,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació de $S$ i la prova d'existència i unicitat de l'antiimatge dins de $T$ són correctes. L'únic error és afirmar al final una bijectivitat global sobre $\\mathbb{R}^2$, quan només s'ha provat —i només és certa— la bijectivitat de $G:T\\to S$.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "Per tant, $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$ i $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ és bijectiva, amb $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$ i $v=x-u$.",
+            "defensa": "Els passos anteriors proven que cada punt de $S$ té una única antiimatge dins de $T$, però això no implica injectivitat a tot $\\mathbb{R}^2$. De fet, $G(0,0)=(0,0)$ i $G(-1,1)=(0,0)$, de manera que $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ no és injectiva. En general, l'equació $u^2+u=x-y$ pot tenir dues arrels reals, i la fórmula escrita selecciona només l'arrel positiva pertinent a $T$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La bijectivitat demostrada és la de $G:T\\to S$, no la de $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$. Aquesta última afirmació és falsa, com mostra el contraexemple $G(0,0)=G(-1,1)$. També la fórmula donada només descriu la branca positiva de la inversa sobre $S$ i no una inversa global sobre $G(\\mathbb{R}^2)$. Cal substituir aquesta conclusió per: $G:T\\to S$ és bijectiva, amb la fórmula indicada per a la seva inversa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24902,
+              "input_tokens": 5971,
+              "output_tokens": 2465,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7473,
+              "input_tokens": 4186,
+              "output_tokens": 874,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "Per tant, $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$ i $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ és bijectiva, amb $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$ i $v=x-u$.",
+                "defensa": "Els passos anteriors proven que cada punt de $S$ té una única antiimatge dins de $T$, però això no implica injectivitat a tot $\\mathbb{R}^2$. De fet, $G(0,0)=(0,0)$ i $G(-1,1)=(0,0)$, de manera que $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$ no és injectiva. En general, l'equació $u^2+u=x-y$ pot tenir dues arrels reals, i la fórmula escrita selecciona només l'arrel positiva pertinent a $T$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La bijectivitat demostrada és la de $G:T\\to S$, no la de $G:\\mathbb{R}^2\\to G(\\mathbb{R}^2)$. Aquesta última afirmació és falsa, com mostra el contraexemple $G(0,0)=G(-1,1)$. També la fórmula donada només descriu la branca positiva de la inversa sobre $S$ i no una inversa global sobre $G(\\mathbb{R}^2)$. Cal substituir aquesta conclusió per: $G:T\\to S$ és bijectiva, amb la fórmula indicada per a la seva inversa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobiana",
+      "pas": "jacobiana",
+      "fragments": [
+        "La matriu jacobiana de $G$ és $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$, ja que $G_1(u,v)=u+v$ i $G_2(u,v)=v-u^2$.",
+        "El seu determinant és $\\det JG(u,v)=1+2u$, i a tot punt de $T$ es compleix $u>0$. Per tant, $\\det JG(u,v)=1+2u>0$ a tot $T$, i la diferencial de $G$ és invertible en cada punt."
+      ],
+      "fragments_errats": [
+        "La matriu jacobiana de $G$ és $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$, ja que $G_1(u,v)=u+v$ i $G_2(u,v)=v-u^2$.",
+        "El seu determinant és $\\det JG(u,v)=1+2u$, i a tot punt de $T$ es compleix $u>0$. Per tant, $\\det JG(u,v)=1+2u>0$ a tot $T$, i els dos valors propis de $JG(u,v)$ són positius, de manera que la diferencial és invertible en cada punt."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "els dos valors propis de $JG(u,v)$ són positius",
+        "inici": 127,
+        "fi": 174,
+        "tipus": "logica",
+        "explicacio": "Un determinant positiu no implica que els dos valors propis siguin positius. En aquest cas, el polinomi característic és $(1-\\lambda)^2+2u$ i, com que $u>0$, els valors propis són $1\\pm i\\sqrt{2u}$; la invertibilitat se segueix directament de $\\det JG\\neq0$.",
+        "correccio": "Hauria de dir: «i la diferencial de $G$ és invertible en cada punt».",
+        "pista": "Quin és el polinomi característic de $JG(u,v)$ i quines arrels té quan $u>0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la matriu jacobiana i del determinant és correcte, i aquest determinant positiu ja prova que la diferencial és invertible a tot $T$. Només és incorrecta l'afirmació addicional sobre els valors propis.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i els dos valors propis de $JG(u,v)$ són positius, de manera que la diferencial és invertible en cada punt.",
+            "defensa": "Per a $u>0$, el polinomi característic és $\\det(JG-\\lambda I)=(1-\\lambda)^2+2u$, de manera que els valors propis són $\\lambda=1\\pm i\\sqrt{2u}$. Per tant, no són nombres reals positius. La defensa no aguanta, tot i que la diferencial sí que és invertible perquè el determinant $1+2u$ és no nul.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'afirmació sobre els valors propis és falsa: per a tot $u>0$ són complexos no reals, $1\\pm i\\sqrt{2u}$. La conclusió que la diferencial és invertible és correcta, però se segueix directament de $\\det JG(u,v)=1+2u>0$, no de la suposada positivitat dels valors propis."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12162,
+              "input_tokens": 5957,
+              "output_tokens": 1499,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4049,
+              "input_tokens": 4310,
+              "output_tokens": 501,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i els dos valors propis de $JG(u,v)$ són positius, de manera que la diferencial és invertible en cada punt.",
+                "defensa": "Per a $u>0$, el polinomi característic és $\\det(JG-\\lambda I)=(1-\\lambda)^2+2u$, de manera que els valors propis són $\\lambda=1\\pm i\\sqrt{2u}$. Per tant, no són nombres reals positius. La defensa no aguanta, tot i que la diferencial sí que és invertible perquè el determinant $1+2u$ és no nul.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'afirmació sobre els valors propis és falsa: per a tot $u>0$ són complexos no reals, $1\\pm i\\sqrt{2u}$. La conclusió que la diferencial és invertible és correcta, però se segueix directament de $\\det JG(u,v)=1+2u>0$, no de la suposada positivitat dels valors propis."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure que és un difeomorfisme",
+      "pas": "concloure",
+      "fragments": [
+        "El conjunt $T=\\{(u,v)\\in\\mathbb{R}^2\\mid u>0,\\ v>0,\\ u+v<2\\}$ és obert, i $G$ és polinòmica, de manera que $G\\in\\mathcal{C}^{\\infty}(T)$. Com que $G$ és injectiva i $\\det JG(u,v)\\neq0$ a tot $T$, el teorema de la funció inversa garanteix localment una inversa de classe $\\mathcal{C}^{\\infty}$ i que $S=G(T)$ és obert.",
+        "També es comprova directament la regularitat de la inversa amb les fórmules $u(x,y)=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$ i $v(x,y)=x-u(x,y)$. En efecte, a $S$ tenim $x-y>0$ i, per tant, $1+4(x-y)>1$, de manera que aquestes expressions són de classe $\\mathcal{C}^{\\infty}$.",
+        "Així, $G:T\\to S$ és una bijecció de classe $\\mathcal{C}^{\\infty}$ entre oberts i la seva inversa també és de classe $\\mathcal{C}^{\\infty}$. Per tant, $G:T\\to S$ és un difeomorfisme, és a dir, un canvi de variables de classe $\\mathcal{C}^{\\infty}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Determina exactament el recinte imatge, prova la bijectivitat mitjançant la fórmula explícita de l'antiimatge, calcula correctament la jacobiana i justifica que la inversa és de classe \\(\\mathcal{C}^{\\infty}\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7421,
+          "input_tokens": 3074,
+          "output_tokens": 1252,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3581,
+          "input_tokens": 3964,
+          "output_tokens": 284,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411113.7263558
+}

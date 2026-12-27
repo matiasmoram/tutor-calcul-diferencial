@@ -1,0 +1,228 @@
+{
+  "id": "26796d22f875",
+  "exercici": "t4-25",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Forma y=g(x)",
+      "pas": "y_de_x",
+      "fragments": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0^2+0+\\cos 0-1=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$, de manera que $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq0$.",
+        "Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que els punts de la corba prop de l'origen són exactament els punts $(x,g(x))$. Per tant, la corba sí que es pot escriure localment en la forma $y=g(x)$."
+      ],
+      "fragments_errats": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0^2+0+\\cos 0-1=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$, de manera que $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq0$.",
+        "Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que els punts de la corba prop de l'origen són exactament els punts $(x,g(x))$. Per tant, la corba sí que es pot escriure globalment en la forma $y=g(x)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "es pot escriure globalment",
+        "inici": 235,
+        "fi": 261,
+        "tipus": "conclusio",
+        "explicacio": "El teorema de la funció implícita només proporciona una gràfica en un entorn de l'origen, no una representació global. De fet, si $x=(16\\pi)^{1/3}$ i posem $y=-x^2+a$, l'equació esdevé $q(a)=a+\\cos(xa-16\\pi)-1=0$; tenim $q(0)=0$, $q(\\pi/x)=\\pi/x-2<0$ i $q(2\\pi/x)=2\\pi/x>0$, de manera que hi ha un altre zero amb $a>0$ i, per tant, dues ordenades per al mateix $x$.",
+        "correccio": "Hauria de dir que la corba es pot escriure localment, en un entorn de l'origen, en la forma $y=g(x)$.",
+        "pista": "Posa $x=(16\\pi)^{1/3}$ i $y=-x^2+a$ a l'equació de la corba: queda $q(a)=a+\\cos(xa-16\\pi)-1=0$. Calcula els signes de $q$ en $a=0$, $a=\\pi/x$ i $a=2\\pi/x$ i localitza'n els zeros."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació local del teorema de la funció implícita és correcta: es verifiquen totes les hipòtesis i s'obté una representació $y=g(x)$ prop de l'origen. L'únic error és afirmar que aquesta representació és global.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, la corba sí que es pot escriure globalment en la forma $y=g(x)$.",
+            "defensa": "El teorema de la funció implícita només proporciona una funció $g$ en un entorn de $x=0$ i descriu la corba en un entorn de $(0,0)$; no permet concloure res global. A més, la conclusió global és falsa: per a $x=3$, l'equació és $y+\\cos(3y)+8=0$. La funció $q(y)=y+\\cos(3y)+8$ canvia de signe en cadascun dels intervals $(-9,-8{,}5)$, $(-8{,}5,-7{,}5)$ i $(-7{,}5,-7)$, de manera que hi ha almenys tres valors de $y$ per al mateix $x=3$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït indegudament la conclusió local del teorema per una conclusió global. El que queda justificat és només que la corba es pot escriure com $y=g(x)$ prop de l'origen, que és precisament el que demana l'enunciat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28561,
+              "input_tokens": 5052,
+              "output_tokens": 3700,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «tots els punts de la corba són exactament els punts $(x,g(x))$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18909,
+              "input_tokens": 5147,
+              "output_tokens": 2184,
+              "cached_tokens": 4889
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5380,
+              "input_tokens": 3186,
+              "output_tokens": 585,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tal que tots els punts de la corba són exactament els punts $(x,g(x))$",
+                "defensa": "Com que $g$ s'acaba de definir només en un entorn de $0$ i la frase següent conclou explícitament que la representació és local, es pot interpretar que es parla dels punts de la corba situats en un entorn adequat de $(0,0)$. Amb aquesta interpretació local, el pas és correcte; literalment, però, la defensa no aguanta, perquè el teorema no descriu tots els punts de la corba global.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "El teorema de la funció implícita només garanteix que, en un cert entorn $U$ de $(0,0)$, els punts de la corba coincideixen amb els punts $(x,g(x))$ corresponents. Caldria escriure «tots els punts de la corba en un entorn de l'origen». La conclusió posterior sí que especifica correctament que la representació és local."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («tots els punts de la corba són exactament els punts $(x,g(x))$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23053,
+              "input_tokens": 5153,
+              "output_tokens": 2850,
+              "cached_tokens": 4889
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13496,
+              "input_tokens": 3190,
+              "output_tokens": 1663,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, la corba sí que es pot escriure globalment en la forma $y=g(x)$.",
+                "defensa": "El teorema de la funció implícita només proporciona una funció $g$ en un entorn de $x=0$ i descriu la corba en un entorn de $(0,0)$; no permet concloure res global. A més, la conclusió global és falsa: per a $x=3$, l'equació és $y+\\cos(3y)+8=0$. La funció $q(y)=y+\\cos(3y)+8$ canvia de signe en cadascun dels intervals $(-9,-8{,}5)$, $(-8{,}5,-7{,}5)$ i $(-7{,}5,-7)$, de manera que hi ha almenys tres valors de $y$ per al mateix $x=3$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït indegudament la conclusió local del teorema per una conclusió global. El que queda justificat és només que la corba es pot escriure com $y=g(x)$ prop de l'origen, que és precisament el que demana l'enunciat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El teorema no decideix x=h(y)",
+      "pas": "x_de_y_tfi",
+      "fragments": [
+        "Per aïllar $x$ com a funció de $y$, caldria comprovar la derivada respecte de $x$. Tenim $\\frac{\\partial F}{\\partial x}(x,y)=2x-y\\sin(xy)$ i, per tant, $\\frac{\\partial F}{\\partial x}(0,0)=0$.",
+        "Així, no es compleix la hipòtesi del teorema de la funció implícita per obtenir $x=h(y)$; com que aquesta hipòtesi és suficient però no necessària, cal estudiar directament la corba."
+      ],
+      "fragments_errats": [
+        "Per aïllar $x$ com a funció de $y$, caldria comprovar la derivada respecte de $x$. Tenim $\\frac{\\partial F}{\\partial x}(x,y)=2x-y\\sin(xy)$ i, per tant, $\\frac{\\partial F}{\\partial x}(0,0)=0$.",
+        "Així, no es compleix la hipòtesi del teorema de la funció implícita per obtenir $x=h(y)$; aplicant el teorema en punts propers i fent-los tendir a l'origen, s'obté una funció $x=h(y)$ en un entorn de $0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "aplicant el teorema en punts propers i fent-los tendir a l'origen, s'obté una funció $x=h(y)$",
+        "inici": 90,
+        "fi": 183,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema aplicat en punts propers només dona funcions locals al voltant de cadascun d'aquests punts, i els entorns es poden encongir quan els punts tendeixen a l'origen: no en resulta cap funció definida en un entorn de $y=0$. De fet, $F(-x,y)=F(x,y)$, de manera que si $(x,y)$ és de la corba, $(-x,y)$ també ho és, i una mateixa ordenada correspon a dues abscisses diferents.",
+        "correccio": "Cal dir que la hipòtesi és suficient però no necessària i que, per tant, s'ha d'estudiar directament la corba.",
+        "pista": "Compara $F(x,y)$ amb $F(-x,y)$ i compta quants punts de la corba propers a l'origen, amb $x\\neq0$, tenen la mateixa ordenada."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de $\\frac{\\partial F}{\\partial x}$ i la conclusió que el teorema de la funció implícita no és aplicable a l'origen per aïllar $x$ són correctes. Tanmateix, el fragment conclou després, mitjançant un argument invàlid, exactament el contrari del resultat correcte.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "aplicant el teorema en punts propers i fent-los tendir a l'origen, s'obté una funció $x=h(y)$ en un entorn de $0$.",
+            "defensa": "Encara que en alguns punts propers a l'origen es pugui tenir $\\frac{\\partial F}{\\partial x}\\neq0$ i aplicar-hi localment el teorema, les funcions locals obtingudes no tenen per què encaixar ni estendre's fins a un únic entorn de $y=0$. De fet, sobre la corba, $y=1-\\cos(xy)-x^2\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$. Si $|y|<\\sqrt2$, això força $y\\leq0$; per tant, per a qualsevol $0<y<\\sqrt2$ no existeix cap punt de la corba amb aquesta ordenada. Així doncs, no pot existir cap funció $h$ definida en un entorn de $0$ que representi la corba. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'aplicació del teorema en punts propers i un pas al límit no proporcionen una funció implícita a l'origen. La conclusió és, a més, falsa: prop de $y=0$ no hi ha punts de la corba amb $y>0$, de manera que la corba no es pot representar com $x=h(y)$ en cap entorn de $0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16051,
+              "input_tokens": 5059,
+              "output_tokens": 1878,
+              "cached_tokens": 4889
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4906,
+              "input_tokens": 3344,
+              "output_tokens": 607,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aplicant el teorema en punts propers i fent-los tendir a l'origen, s'obté una funció $x=h(y)$ en un entorn de $0$.",
+                "defensa": "Encara que en alguns punts propers a l'origen es pugui tenir $\\frac{\\partial F}{\\partial x}\\neq0$ i aplicar-hi localment el teorema, les funcions locals obtingudes no tenen per què encaixar ni estendre's fins a un únic entorn de $y=0$. De fet, sobre la corba, $y=1-\\cos(xy)-x^2\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$. Si $|y|<\\sqrt2$, això força $y\\leq0$; per tant, per a qualsevol $0<y<\\sqrt2$ no existeix cap punt de la corba amb aquesta ordenada. Així doncs, no pot existir cap funció $h$ definida en un entorn de $0$ que representi la corba. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'aplicació del teorema en punts propers i un pas al límit no proporcionen una funció implícita a l'origen. La conclusió és, a més, falsa: prop de $y=0$ no hi ha punts de la corba amb $y>0$, de manera que la corba no es pot representar com $x=h(y)$ en cap entorn de $0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudi directe",
+      "pas": "x_de_y_directe",
+      "fragments": [
+        "Si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2$. Aplicant la desigualtat $1-\\cos u\\leq\\frac{u^2}{2}$ amb $u=xy$, obtenim $y\\leq\\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$.",
+        "Quan $|y|<\\sqrt{2}$, es compleix $\\frac{y^2}{2}-1<0$, i per tant la desigualtat anterior implica $y\\leq0$. En particular, per a qualsevol $y$ amb $0<y<\\sqrt{2}$ no existeix cap $x$ tal que $(x,y)$ pertanyi a la corba.",
+        "A més, $F(-x,y)=F(x,y)$, de manera que la corba és simètrica respecte de l'eix $y$. Coherentment, derivant implícitament s'obté $g'(0)=-\\frac{F_x(0,0)}{F_y(0,0)}=0$ i $g''(0)=-\\frac{F_{xx}(0,0)}{F_y(0,0)}=-2$, de manera que per a $y<0$ prou petit apareixen dos punts simètrics $(\\pm x,y)$.",
+        "Una funció $h$ definida en un entorn de $y=0$ hauria d'estar definida també per a valors positius de $y$, però la corba no conté cap punt amb aquestes ordenades prou petites; a més, per a ordenades negatives petites tampoc hi ha unicitat de $x$. Per tant, la corba no es pot escriure prop de l'origen en la forma $x=h(y)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i rigorosa. S'aplica adequadament el teorema de la funció implícita per obtenir $y=g(x)$, es reconeix que l'anul·lació de $F_x(0,0)$ no permet concloure directament res, i l'estudi mitjançant $1-\\cos u\\leq u^2/2$ justifica que no pot existir una representació $x=h(y)$ en un entorn de $0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8569,
+          "input_tokens": 2521,
+          "output_tokens": 1269,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4150,
+          "input_tokens": 3055,
+          "output_tokens": 470,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411295.504212
+}

@@ -1,0 +1,253 @@
+{
+  "id": "1879cfd9fbdb",
+  "exercici": "t4-5c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Hipòtesis del TFI",
+      "pas": "hipotesis",
+      "fragments": [
+        "El domini $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és obert, i les components de $G$ són polinomis; per tant, $G$ és de classe $\\mathcal{C}^\\infty$ en tot el domini.",
+        "La matriu jacobiana i el seu determinant són $JG(x,y)=\\begin{pmatrix}2x&-2y\\\\ y&x\\end{pmatrix}$ i $\\det JG(x,y)=2x^2+2y^2=2(x^2+y^2)$. Aquest determinant només s'anul·la a $(0,0)$, que no pertany al domini; per tant, $G$ satisfà les hipòtesis del teorema de la funció inversa en tots els punts del domini."
+      ]
+    },
+    {
+      "titol": "Injectivitat",
+      "pas": "injectivitat",
+      "fragments": [
+        "Per a qualsevol $(x,y)\\neq(0,0)$, es compleix $G(-x,-y)=((-x)^2-(-y)^2,(-x)(-y))=(x^2-y^2,xy)=G(x,y)$.",
+        "Com que $(-x,-y)\\neq(x,y)$ quan $(x,y)\\neq(0,0)$, hi ha sempre dos punts diferents amb la mateixa imatge. Per tant, $G$ no és injectiva i no existeix una inversa global $G^{-1}$, encara que el teorema de la funció inversa garanteix inverses locals."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol $(x,y)\\neq(0,0)$, es compleix $G(-x,-y)=((-x)^2-(-y)^2,(-x)(-y))=(x^2-y^2,xy)=G(x,y)$.",
+        "Com que $(-x,-y)\\neq(x,y)$ quan $(x,y)\\neq(0,0)$, hi ha sempre dos punts diferents amb la mateixa imatge. Per tant, $G$ no és injectiva ni localment, de manera que no existeix cap inversa local."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$G$ no és injectiva ni localment",
+        "inici": 116,
+        "fi": 148,
+        "tipus": "logica",
+        "explicacio": "La igualtat entre les imatges de dos punts antipodals només prova que $G$ no és injectiva globalment; no prova que aquests dos punts pertanyin a un mateix entorn petit. De fet, com que $\\det JG(x,y)\\neq0$ en tot el domini, el teorema de la funció inversa assegura que $G$ és injectiva en algun entorn de cada punt i hi té una inversa local.",
+        "correccio": "Cal dir que $G$ no és injectiva i, per tant, no té inversa global, però sí que té inverses locals pel teorema de la funció inversa.",
+        "pista": "Calcula $\\det JG(1,0)$ i escriu la conclusió exacta del teorema de la funció inversa aplicada en aquest punt."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la simetria antipodal és correcte i demostra que $G$ no és injectiva globalment. L'error consisteix a traslladar aquesta col·lisió global a l'àmbit local, en contradicció amb el teorema de la funció inversa, que aquí proporciona una inversa local en cada punt del domini.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $G$ no és injectiva ni localment",
+            "defensa": "La igualtat $G(-x,-y)=G(x,y)$ prova la manca d'injectivitat global, però no la manca d'injectivitat en qualsevol entorn de $(x,y)$. De fet, la distància entre $(x,y)$ i $(-x,-y)$ és $2\\sqrt{x^2+y^2}>0$, de manera que es pot triar un entorn prou petit que no contingui el punt antipodal. A més, com que $\\det JG(x,y)\\neq0$ en tot el domini, el teorema de la funció inversa garanteix que $G$ és injectiva en algun entorn de cada punt. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós la manca d'injectivitat global amb la manca d'injectivitat local. Els punts antipodals donen una col·lisió global, però poden quedar separats prenent entorns prou petits; de fet, el TFI garanteix injectivitat local en cada punt del domini."
+          },
+          {
+            "fragment": 2,
+            "cita": "de manera que no existeix cap inversa local.",
+            "defensa": "Aquesta conclusió se seguiria si realment $G$ no fos localment injectiva. Tanmateix, aquesta premissa és falsa: el determinant jacobià és no nul en cada punt del domini i, pel teorema de la funció inversa, al voltant de cada punt existeixen entorns $U$ i $G(U)$ entre els quals la restricció de $G$ té una inversa local. La defensa no aguanta amb les dades correctes, tot i que la conclusió hereta directament l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Sí que existeixen inverses locals al voltant de tots els punts del domini. El que no existeix és una inversa global sobre tota la imatge, perquè $G$ no és globalment injectiva."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13764,
+              "input_tokens": 4786,
+              "output_tokens": 1568,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8158,
+              "input_tokens": 3197,
+              "output_tokens": 943,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $G$ no és injectiva ni localment",
+                "defensa": "La igualtat $G(-x,-y)=G(x,y)$ prova la manca d'injectivitat global, però no la manca d'injectivitat en qualsevol entorn de $(x,y)$. De fet, la distància entre $(x,y)$ i $(-x,-y)$ és $2\\sqrt{x^2+y^2}>0$, de manera que es pot triar un entorn prou petit que no contingui el punt antipodal. A més, com que $\\det JG(x,y)\\neq0$ en tot el domini, el teorema de la funció inversa garanteix que $G$ és injectiva en algun entorn de cada punt. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la manca d'injectivitat global amb la manca d'injectivitat local. Els punts antipodals donen una col·lisió global, però poden quedar separats prenent entorns prou petits; de fet, el TFI garanteix injectivitat local en cada punt del domini."
+              },
+              {
+                "fragment": 2,
+                "cita": "de manera que no existeix cap inversa local.",
+                "defensa": "Aquesta conclusió se seguiria si realment $G$ no fos localment injectiva. Tanmateix, aquesta premissa és falsa: el determinant jacobià és no nul en cada punt del domini i, pel teorema de la funció inversa, al voltant de cada punt existeixen entorns $U$ i $G(U)$ entre els quals la restricció de $G$ té una inversa local. La defensa no aguanta amb les dades correctes, tot i que la conclusió hereta directament l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Sí que existeixen inverses locals al voltant de tots els punts del domini. El que no existeix és una inversa global sobre tota la imatge, perquè $G$ no és globalment injectiva."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imatge",
+      "pas": "imatge",
+      "fragments": [
+        "En primer lloc, si $G(x,y)=(0,0)$, aleshores $xy=0$ i $x^2-y^2=0$. De $xy=0$ se segueix que $x=0$ o $y=0$, i juntament amb $x^2=y^2$ això implica $x=y=0$; per tant, l'origen no pertany a la imatge.",
+        "Recíprocament, sigui $(u,v)\\neq(0,0)$ i considerem el nombre complex $w=u+2iv\\neq0$. Com que tot nombre complex no nul té una arrel quadrada no nul·la, existeix $z=x+iy\\neq0$ tal que $z^2=w$.",
+        "Desenvolupant, $(x+iy)^2=x^2-y^2+2ixy=u+2iv$, d'on obtenim $x^2-y^2=u$ i $xy=v$; així, $G(x,y)=(u,v)$. Per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ],
+      "fragments_errats": [
+        "En primer lloc, si $G(x,y)=(0,0)$, aleshores $xy=0$ i $x^2-y^2=0$. De $xy=0$ se segueix que $x=0$ o $y=0$, i juntament amb $x^2=y^2$ això implica $x=y=0$; per tant, l'origen no pertany a la imatge.",
+        "Recíprocament, sigui $(u,v)\\neq(0,0)$. Aleshores $u>0$ o $v>0$, de manera que el nombre complex $w=u+2iv$ és no nul. Com que tot nombre complex no nul té una arrel quadrada no nul·la, existeix $z=x+iy\\neq0$ tal que $z^2=w$.",
+        "Desenvolupant, $(x+iy)^2=x^2-y^2+2ixy=u+2iv$, d'on obtenim $x^2-y^2=u$ i $xy=v$; així, $G(x,y)=(u,v)$. Per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Aleshores $u>0$ o $v>0$",
+        "inici": 39,
+        "fi": 62,
+        "tipus": "desigualtat",
+        "explicacio": "Que $(u,v)$ sigui diferent de l'origen no implica que alguna coordenada sigui positiva: per exemple, $(-1,-1)\\neq(0,0)$ però cap de les dues coordenades és positiva. Així, el raonament escrit no cobreix correctament els punts amb totes dues coordenades negatives, encara que per a aquests punts $w$ també sigui no nul.",
+        "correccio": "Cal dir que $(u,v)\\neq(0,0)$ implica $u\\neq0$ o $v\\neq0$ i, per tant, $w=u+2iv\\neq0$.",
+        "pista": "Quins signes tenen les coordenades de $(-1,-1)$, i aquest punt és diferent de l'origen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'argument determina correctament la imatge, però el fragment 2 conté una afirmació falsa sobre els signes de les coordenades. Substituint-la per $u\\neq0$ o $v\\neq0$, la demostració és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Aleshores $u>0$ o $v>0$, de manera que el nombre complex $w=u+2iv$ és no nul.",
+            "defensa": "De $(u,v)\\neq(0,0)$ només es dedueix que $u\\neq0$ o $v\\neq0$, no que alguna coordenada sigui positiva: per exemple, $(-1,-1)\\neq(0,0)$ però no compleix $u>0$ ni $v>0$. Tanmateix, $w=u+2iv$ sí que és no nul, perquè $w=0$ implicaria simultàniament $u=0$ i $v=0$. La defensa de l'afirmació sobre els signes no aguanta, encara que la conclusió que $w\\neq0$ sigui correcta per un altre raonament.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La disjunció $u>0$ o $v>0$ és falsa per a un parell no nul amb totes dues coordenades negatives o amb una coordenada negativa i l'altra nul·la. Cal escriure $u\\neq0$ o $v\\neq0$. Amb aquesta correcció se segueix correctament que $u+2iv\\neq0$, i la resta de l'argument no queda afectada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20931,
+              "input_tokens": 4787,
+              "output_tokens": 2785,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3906,
+              "input_tokens": 3489,
+              "output_tokens": 355,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («siguin $u,v\\in\\mathbb{R}$ tals que $u\\neq0$ i $v\\neq0$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18971,
+              "input_tokens": 4899,
+              "output_tokens": 2304,
+              "cached_tokens": 4633
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6370,
+              "input_tokens": 3483,
+              "output_tokens": 721,
+              "cached_tokens": 2817
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+                "defensa": "L'argument amb arrels quadrades és vàlid per als punts considerats: si $u>0$, aleshores $w=u+2iv\\neq0$, la seva arrel $z=x+iy$ és no nul·la i satisfà $G(x,y)=(u,v)$. De fet, el mateix argument funcionaria per a qualsevol $(u,v)\\neq(0,0)$, perquè llavors també $u+2iv\\neq0$; però el text només ha quantificat explícitament sobre els punts amb $u>0$. No hi ha cap argument escrit per als casos $u\\leq0$, de manera que la defensa de la conclusió global no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no se segueix del que s'ha demostrat: els fragments 2 i 3 només proven que tot punt $(u,v)$ amb $u>0$ pertany a la imatge, mentre que per obtenir tota $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ també cal tractar els punts no nuls amb $u\\leq0$. La conclusió és certa, però cal començar amb un $(u,v)\\neq(0,0)$ arbitrari; aleshores $w=u+2iv\\neq0$ i el mateix argument de l'arrel quadrada resol tots els casos."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («sigui $(u,v)$ amb $u>0$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24411,
+              "input_tokens": 4881,
+              "output_tokens": 2885,
+              "cached_tokens": 4633
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5031,
+              "input_tokens": 3499,
+              "output_tokens": 575,
+              "cached_tokens": 2817
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aleshores $u>0$ o $v>0$, de manera que el nombre complex $w=u+2iv$ és no nul.",
+                "defensa": "De $(u,v)\\neq(0,0)$ només es dedueix que $u\\neq0$ o $v\\neq0$, no que alguna coordenada sigui positiva: per exemple, $(-1,-1)\\neq(0,0)$ però no compleix $u>0$ ni $v>0$. Tanmateix, $w=u+2iv$ sí que és no nul, perquè $w=0$ implicaria simultàniament $u=0$ i $v=0$. La defensa de l'afirmació sobre els signes no aguanta, encara que la conclusió que $w\\neq0$ sigui correcta per un altre raonament.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La disjunció $u>0$ o $v>0$ és falsa per a un parell no nul amb totes dues coordenades negatives o amb una coordenada negativa i l'altra nul·la. Cal escriure $u\\neq0$ o $v\\neq0$. Amb aquesta correcció se segueix correctament que $u+2iv\\neq0$, i la resta de l'argument no queda afectada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa: comprova totes les hipòtesis del teorema de la funció inversa, demostra la no-injectivitat i determina exactament la imatge.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5593,
+          "input_tokens": 2422,
+          "output_tokens": 790,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1317,
+          "input_tokens": 2799,
+          "output_tokens": 64,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411335.0315955
+}

@@ -1,0 +1,216 @@
+{
+  "id": "f53f999310c5",
+  "exercici": "T4.20",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció de classe $\\mathcal{C}^r$ i sigui $b\\in G$ tal que $\\operatorname{rang}(D\\Phi(b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció de classe $\\mathcal{C}^r$ i sigui $b\\in G$ tal que $\\operatorname{rang}(D\\Phi(b))\\le m$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "que $\\operatorname{rang}(D\\Phi(b))\\le m$.",
+        "inici": 131,
+        "fi": 172,
+        "tipus": "desigualtat",
+        "explicacio": "Prenem $m=n=1$, $G=\\mathbb{R}$, $b=0$ i $\\Phi(y)=(0,0)$. Aleshores $\\operatorname{rang}(D\\Phi(0))=0\\le 1$, però $h\\circ\\Phi$ és constant i no pot coincidir amb $y\\mapsto(0,y)$ en cap obert que contingui $0$.",
+        "correccio": "Els apunts exigeixen $\\operatorname{rang}(D\\Phi(b))=m$, és a dir, que la diferencial tingui rang màxim.",
+        "pista": "Què obtens en prendre una aplicació constant $\\Phi:\\mathbb{R}\\to\\mathbb{R}^2$ i comparar $h(\\Phi(y))$ en dos punts diferents d'un obert?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè substitueix la condició essencial de rang màxim $\\operatorname{rang}(D\\Phi(b))=m$ per la desigualtat automàtica $\\operatorname{rang}(D\\Phi(b))\\le m$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "tal que $\\operatorname{rang}(D\\Phi(b))\\le m$",
+            "defensa": "Com que $D\\Phi(b):\\mathbb{R}^m\\to\\mathbb{R}^{n+m}$, el seu rang sempre és com a màxim $m$; per tant, la desigualtat escrita és certa per a qualsevol $\\Phi$, però no garanteix rang màxim. Per exemple, si $\\Phi$ és constant, aleshores $\\operatorname{rang}(D\\Phi(b))=0\\le m$, però cap canvi de coordenades difeomorf pot convertir-la localment en $y\\mapsto(0,y)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La hipòtesi correcta és $\\operatorname{rang}(D\\Phi(b))=m$, no $\\le m$. La desigualtat proposada és automàtica i permet funcions de rang deficient, per a les quals la conclusió és falsa."
+          },
+          {
+            "fragment": 2,
+            "cita": "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$.",
+            "defensa": "La conclusió coincideix amb la del teorema correcte si s'imposa $\\operatorname{rang}(D\\Phi(b))=m$. Amb la hipòtesi escrita al fragment 1, però, es pot prendre $\\Phi$ constant: llavors $h\\circ\\Phi$ també és constant per a qualsevol difeomorfisme $h$, mentre que $y\\mapsto(0,y)$ no és constant en cap obert no buit. La defensa no aguanta sota l'enunciat actual.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió deixa de ser vàlida únicament perquè el fragment 1 ha afeblit incorrectament la hipòtesi de rang màxim. No és una conclusió més forta que la de la referència, sinó que hereta l'error anterior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5944,
+              "input_tokens": 5083,
+              "output_tokens": 616,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6326,
+              "input_tokens": 2781,
+              "output_tokens": 817,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tal que $\\operatorname{rang}(D\\Phi(b))\\le m$",
+                "defensa": "Com que $D\\Phi(b):\\mathbb{R}^m\\to\\mathbb{R}^{n+m}$, el seu rang sempre és com a màxim $m$; per tant, la desigualtat escrita és certa per a qualsevol $\\Phi$, però no garanteix rang màxim. Per exemple, si $\\Phi$ és constant, aleshores $\\operatorname{rang}(D\\Phi(b))=0\\le m$, però cap canvi de coordenades difeomorf pot convertir-la localment en $y\\mapsto(0,y)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi correcta és $\\operatorname{rang}(D\\Phi(b))=m$, no $\\le m$. La desigualtat proposada és automàtica i permet funcions de rang deficient, per a les quals la conclusió és falsa."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$.",
+                "defensa": "La conclusió coincideix amb la del teorema correcte si s'imposa $\\operatorname{rang}(D\\Phi(b))=m$. Amb la hipòtesi escrita al fragment 1, però, es pot prendre $\\Phi$ constant: llavors $h\\circ\\Phi$ també és constant per a qualsevol difeomorfisme $h$, mentre que $y\\mapsto(0,y)$ no és constant en cap obert no buit. La defensa no aguanta sota l'enunciat actual.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió deixa de ser vàlida únicament perquè el fragment 1 ha afeblit incorrectament la hipòtesi de rang màxim. No és una conclusió més forta que la de la referència, sinó que hereta l'error anterior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció de coordenades",
+      "pas": "",
+      "fragments": [
+        "Com que $\\operatorname{rang}(D\\Phi(b))=m$, existeix un menor d'ordre $m$ de $D\\Phi(b)$ amb determinant no nul. Després de permutar, si cal, les coordenades de $\\mathbb{R}^{n+m}$, podem escriure $\\Phi=(\\Phi_1,\\Phi_2)$, on $\\Phi_1:G\\to\\mathbb{R}^n$ i $\\Phi_2:G\\to\\mathbb{R}^m$, de manera que $\\det(D\\Phi_2(b))\\neq 0$.",
+        "Compondre $\\Phi$ amb aquesta permutació no altera el problema, perquè una permutació de coordenades és un difeomorfisme lineal. Així, hem establert que és suficient demostrar el resultat sota la hipòtesi $\\det(D\\Phi_2(b))\\neq 0$."
+      ],
+      "fragments_errats": [
+        "Com que $\\operatorname{rang}(D\\Phi(b))=m$, tots els menors d'ordre $m$ de $D\\Phi(b)$ tenen determinant no nul. Després de permutar, si cal, les coordenades de $\\mathbb{R}^{n+m}$, podem escriure $\\Phi=(\\Phi_1,\\Phi_2)$, on $\\Phi_1:G\\to\\mathbb{R}^n$ i $\\Phi_2:G\\to\\mathbb{R}^m$, de manera que $\\det(D\\Phi_2(b))\\neq 0$.",
+        "Compondre $\\Phi$ amb aquesta permutació no altera el problema, perquè una permutació de coordenades és un difeomorfisme lineal. Així, hem establert que és suficient demostrar el resultat sota la hipòtesi $\\det(D\\Phi_2(b))\\neq 0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "tots els menors d'ordre $m$ de $D\\Phi(b)$ tenen determinant no nul",
+        "inici": 43,
+        "fi": 109,
+        "tipus": "quantificador",
+        "explicacio": "Tenir rang $m$ només implica que almenys un menor d'ordre $m$ té determinant no nul, no que tots el tinguin. Per exemple, si $m=n=1$ i $\\Phi(y)=(y,0)$, aleshores $D\\Phi(0)=(1,0)^T$ té rang $1$, però els seus menors d'ordre $1$ són $1$ i $0$.",
+        "correccio": "Els apunts afirmen que existeix un menor d'ordre $m$ de $D\\Phi(b)$ amb determinant no nul.",
+        "pista": "Per a $m=n=1$ i $\\Phi(y)=(y,0)$, quins són els menors d'ordre $1$ de $D\\Phi(0)$ i quin valor té cadascun?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'elecció de coordenades és essencialment correcta, però conté una afirmació falsa: el rang màxim només assegura l'existència d'un menor maximal no nul, no que tots ho siguin. El fragment 2 justifica correctament que es pot reduir la demostració al cas en què $\\det(D\\Phi_2(b))\\neq0$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\operatorname{rang}(D\\Phi(b))=m$, tots els menors d'ordre $m$ de $D\\Phi(b)$ tenen determinant no nul.",
+            "defensa": "La condició de rang màxim $m$ garanteix que existeix almenys un menor d'ordre $m$ amb determinant no nul, però no que tots ho siguin. Per exemple, si $m=1$ i $D\\Phi(b)=(1,0)^T$, el rang és $1$, però un dels dos menors d'ordre $1$ és nul. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat erròniament el quantificador existencial per un d'universal. Cal dir que almenys un menor d'ordre $m$ té determinant no nul. Malgrat això, la conclusió posterior sobre l'existència d'una permutació que permeti obtenir $\\det(D\\Phi_2(b))\\neq0$ sí que és correcta i se segueix directament de la condició de rang."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9148,
+              "input_tokens": 5086,
+              "output_tokens": 1121,
+              "cached_tokens": 4928
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7288,
+              "input_tokens": 2982,
+              "output_tokens": 738,
+              "cached_tokens": 2524
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $\\operatorname{rang}(D\\Phi(b))=m$, tots els menors d'ordre $m$ de $D\\Phi(b)$ tenen determinant no nul.",
+                "defensa": "La condició de rang màxim $m$ garanteix que existeix almenys un menor d'ordre $m$ amb determinant no nul, però no que tots ho siguin. Per exemple, si $m=1$ i $D\\Phi(b)=(1,0)^T$, el rang és $1$, però un dels dos menors d'ordre $1$ és nul. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat erròniament el quantificador existencial per un d'universal. Cal dir que almenys un menor d'ordre $m$ té determinant no nul. Malgrat això, la conclusió posterior sobre l'existència d'una permutació que permeti obtenir $\\det(D\\Phi_2(b))\\neq0$ sí que és correcta i se segueix directament de la condició de rang."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Definim $f:\\mathbb{R}^n\\times G\\to\\mathbb{R}^{n+m}$ per $f(x,y)=(x+\\Phi_1(y),\\Phi_2(y))$. Aquesta funció és de classe $\\mathcal{C}^r$ i satisfà $f(0,b)=\\Phi(b)$.",
+        "La seva diferencial en $(0,b)$ té la forma $Df(0,b)=\\begin{pmatrix}I_n&D\\Phi_1(b)\\\\0&D\\Phi_2(b)\\end{pmatrix}$ i, per tant, $\\det Df(0,b)=\\det D\\Phi_2(b)\\neq 0$. Així, hem establert que $f$ compleix les hipòtesis del teorema de la funció inversa en $(0,b)$."
+      ]
+    },
+    {
+      "titol": "Aplicació local",
+      "pas": "",
+      "fragments": [
+        "Pel teorema de la funció inversa, existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $(0,b)\\in U$ i $\\Phi(b)=f(0,b)\\in V$, tals que $f:U\\to V$ és un $\\mathcal{C}^r$-difeomorfisme. Definim $h=f^{-1}:V\\to U$.",
+        "Prenem $U'=\\{y\\in\\mathbb{R}^m:(0,y)\\in U\\}$. Com que l'aplicació $y\\mapsto(0,y)$ és contínua, $U'$ és obert; a més, $b\\in U'$ i, com que $U\\subset\\mathbb{R}^n\\times G$, tenim $U'\\subset G$.",
+        "Així, hem establert l'existència dels oberts $U,V,U'$ i del $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ amb les propietats requerides sobre els seus dominis."
+      ]
+    },
+    {
+      "titol": "Verificació final",
+      "pas": "",
+      "fragments": [
+        "Si $y\\in U'$, aleshores $(0,y)\\in U$ i $f(0,y)=(\\Phi_1(y),\\Phi_2(y))=\\Phi(y)\\in V$. Per tant, la composició $h\\circ\\Phi$ està ben definida a $U'$.",
+        "Com que $h=f^{-1}$, per a tot $y\\in U'$ obtenim $(h\\circ\\Phi)(y)=f^{-1}(f(0,y))=(0,y)$. Així, hem establert la identitat desitjada en les coordenades escollides.",
+        "Si al començament s'ha aplicat una permutació $q$ a les coordenades del codomini i $h_0$ és el difeomorfisme construït per a $q\\circ\\Phi$, aleshores $h=h_0\\circ q$ és un $\\mathcal{C}^r$-difeomorfisme i $h\\circ\\Phi=h_0\\circ q\\circ\\Phi=(0,\\operatorname{id}_{U'})$. Així, hem establert el resultat en el cas general."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el resultat dels apunts i la demostració és completa i correcta. La selecció del menor no nul, l'aplicació del teorema de la funció inversa, la construcció de l'obert U', la comprovació que la composició està ben definida i la restitució final de la permutació de coordenades estan justificades adequadament.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 15996,
+          "input_tokens": 2112,
+          "output_tokens": 2027,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3226,
+          "input_tokens": 3134,
+          "output_tokens": 260,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411061.1271749
+}

@@ -1,0 +1,215 @@
+{
+  "id": "1448d7906b12",
+  "exercici": "t4-26",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar el sistema com Φ=0",
+      "pas": "plantejar",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^3\\to\\mathbb{R}^2$ per $\\Phi(x,u,v)=(xe^u+ue^v,\\,xe^v+ve^u)$, considerant $x$ com a variable independent i $(u,v)$ com les variables que volem expressar en funció de $x$. Com que les seves components són sumes i productes de polinomis i exponencials, $\\Phi$ és de classe $\\mathcal{C}^\\infty$.",
+        "En el punt determinat per les condicions inicials tenim $\\Phi(-1,1,1)=(-e+e,\\,-e+e)=(0,0)$. Per tant, $(-1,1,1)$ és una solució del sistema $\\Phi(x,u,v)=0$."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi:\\mathbb{R}^3\\to\\mathbb{R}^2$ per $\\Phi(x,u,v)=(xe^u+ue^v,\\,xe^v+ve^u)$, considerant $x$ com a variable independent i $(u,v)$ com les variables que volem expressar en funció de $x$. Com que les seves components són sumes i productes de polinomis i exponencials, $\\Phi$ és de classe $\\mathcal{C}^\\infty$.",
+        "En el punt determinat per les condicions inicials tenim $\\Phi(-1,1,1)=(-e+e,\\,-e+e)=(0,0)$. Per continuïtat, existeix un entorn de $(-1,1,1)$ en què tots els punts són solucions del sistema $\\Phi(x,u,v)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Per continuïtat, existeix un entorn de $(-1,1,1)$ en què tots els punts són solucions",
+        "inici": 92,
+        "fi": 177,
+        "tipus": "logica",
+        "explicacio": "La continuïtat de $\\Phi$ no implica que el seu conjunt de zeros contingui un entorn d'un punt on s'anul·la. De fet, $\\Phi(-1+h,1,1)=(he,he)\\neq(0,0)$ per a qualsevol $h\\neq0$, per petit que sigui.",
+        "correccio": "Cal dir únicament que $(-1,1,1)$ és una solució del sistema $\\Phi(x,u,v)=0$.",
+        "pista": "Què obtens en calcular $\\Phi(-1+h,1,1)$ per a un valor $h\\neq0$ arbitràriament petit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La definició de $\\Phi$, la identificació de les variables, la regularitat $\\mathcal{C}^\\infty$ i l'avaluació en $(-1,1,1)$ són correctes. L'última conclusió sobre la continuïtat és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per continuïtat, existeix un entorn de $(-1,1,1)$ en què tots els punts són solucions del sistema $\\Phi(x,u,v)=0$.",
+            "defensa": "La continuïtat garanteix només que $\\Phi(x,u,v)$ és pròxim a $(0,0)$ quan $(x,u,v)$ és pròxim a $(-1,1,1)$, no pas que sigui exactament nul. De fet, per a $h\\neq0$ arbitràriament petit, $\\Phi(-1+h,1,1)=(he,he)\\neq(0,0)$. Per tant, qualsevol entorn de $(-1,1,1)$ conté punts que no són solucions. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'infereix incorrectament de la continuïtat i de $\\Phi(-1,1,1)=0$ que $\\Phi$ s'anul·la en tot un entorn. Cal aplicar el teorema de la funció implícita després de comprovar que la jacobiana respecte de $(u,v)$ és invertible; aquest teorema proporciona una gràfica local de solucions, no un entorn tridimensional format íntegrament per solucions."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8845,
+              "input_tokens": 4968,
+              "output_tokens": 1096,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4417,
+              "input_tokens": 3309,
+              "output_tokens": 513,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per continuïtat, existeix un entorn de $(-1,1,1)$ en què tots els punts són solucions del sistema $\\Phi(x,u,v)=0$.",
+                "defensa": "La continuïtat garanteix només que $\\Phi(x,u,v)$ és pròxim a $(0,0)$ quan $(x,u,v)$ és pròxim a $(-1,1,1)$, no pas que sigui exactament nul. De fet, per a $h\\neq0$ arbitràriament petit, $\\Phi(-1+h,1,1)=(he,he)\\neq(0,0)$. Per tant, qualsevol entorn de $(-1,1,1)$ conté punts que no són solucions. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'infereix incorrectament de la continuïtat i de $\\Phi(-1,1,1)=0$ que $\\Phi$ s'anul·la en tot un entorn. Cal aplicar el teorema de la funció implícita després de comprovar que la jacobiana respecte de $(u,v)$ és invertible; aquest teorema proporciona una gràfica local de solucions, no un entorn tridimensional format íntegrament per solucions."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Determinant respecte de (u,v)",
+      "pas": "jacobiana",
+      "fragments": [
+        "Calculem la matriu jacobiana respecte de les variables $(u,v)$: $\\frac{\\partial\\Phi}{\\partial(u,v)}(x,u,v)=\\begin{pmatrix}xe^u+e^v&ue^v\\\\ve^u&xe^v+e^u\\end{pmatrix}$. En efecte, per exemple, $\\frac{\\partial}{\\partial u}(xe^u+ue^v)=xe^u+e^v$ i $\\frac{\\partial}{\\partial v}(xe^u+ue^v)=ue^v$.",
+        "Avaluant-la en $(-1,1,1)$ obtenim $\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}$ i, per tant, $\\det\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=-e^2\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen un entorn obert $U\\subseteq\\mathbb{R}$ de $-1$ i una funció $(u,v):U\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$, i en particular de classe $\\mathcal{C}^1$, tal que $(u(-1),v(-1))=(1,1)$ i $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in U$. Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $U$."
+      ],
+      "fragments_errats": [
+        "Calculem la matriu jacobiana respecte de les variables $(u,v)$: $\\frac{\\partial\\Phi}{\\partial(u,v)}(x,u,v)=\\begin{pmatrix}xe^u+e^v&ue^v\\\\ve^u&xe^v+e^u\\end{pmatrix}$. En efecte, per exemple, $\\frac{\\partial}{\\partial u}(xe^u+ue^v)=xe^u+e^v$ i $\\frac{\\partial}{\\partial v}(xe^u+ue^v)=ue^v$.",
+        "Avaluant-la en $(-1,1,1)$ obtenim $\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}$ i, per tant, $\\det\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=-e^2\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen un entorn obert $U\\subseteq\\mathbb{R}$ de $-1$ i una funció $(u,v):U\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$, i en particular de classe $\\mathcal{C}^1$, tal que $(u(-1),v(-1))=(1,1)$ i $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in U$. Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $U$ i, com que el determinant és negatiu, una és creixent i l'altra decreixent prop de $-1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "com que el determinant és negatiu, una és creixent i l'altra decreixent prop de $-1$",
+        "inici": 357,
+        "fi": 441,
+        "tipus": "logica",
+        "explicacio": "El signe del determinant de la jacobiana respecte de $(u,v)$ no determina els signes de les derivades de les funcions implícites. Derivant el sistema en $x=-1$ s'obté $u'(-1)=v'(-1)=-1$; de fet, la solució local és $u(x)=v(x)=-x$, i totes dues funcions són decreixents.",
+        "correccio": "Cal dir únicament: «Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $U$». No se'n dedueix que tinguin monotonia oposada.",
+        "pista": "Quins valors s'obtenen per a $u'(-1)$ i $v'(-1)$ en derivar implícitament les dues equacions i avaluar-les en $(-1,1,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la jacobiana, la seva avaluació i l'aplicació del teorema de la funció implícita són correctes. Només és incorrecta la conclusió final sobre monotonia.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "com que el determinant és negatiu, una és creixent i l'altra decreixent prop de $-1$",
+            "defensa": "El signe del determinant de la jacobiana respecte de $(u,v)$ no determina els signes de $u'$ i $v'$. Derivant implícitament, en $x=-1$ s'obté $\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}\\begin{pmatrix}u'(-1)\\\\v'(-1)\\end{pmatrix}+\\begin{pmatrix}e\\\\e\\end{pmatrix}=0$, d'on $u'(-1)=v'(-1)=-1$. Per continuïtat de les derivades, totes dues funcions són estrictament decreixents en un entorn prou petit de $-1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió sobre la monotonia no se segueix del fet que el determinant sigui negatiu i, en aquest cas concret, és falsa: tant $u$ com $v$ tenen derivada $-1$ en $-1$ i són decreixents prop d'aquest punt."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17010,
+              "input_tokens": 4972,
+              "output_tokens": 2195,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7976,
+              "input_tokens": 3660,
+              "output_tokens": 1109,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Pel teorema de la funció implícita, existeix una funció $(u,v):\\mathbb{R}\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$, i en particular de classe $\\mathcal{C}^1$, tal que $(u(-1),v(-1))=(1,1)$ i $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in\\mathbb{R}$.",
+                "defensa": "En aquest cas concret sí que hi ha una solució global: prenent $u(x)=v(x)=-x$ s'obté $xe^{-x}+(-x)e^{-x}=0$ en totes dues equacions i $u(-1)=v(-1)=1$. Tanmateix, aquesta construcció no apareix en el text, i el teorema de la funció implícita només garanteix una funció definida en algun entorn obert $U$ de $-1$, no en tot $\\mathbb{R}$. Per tant, la veritat accidental de la conclusió global no fa que aquesta es dedueixi del teorema invocat: la defensa no aguanta com a justificació del pas escrit.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'atribueix al teorema de la funció implícita una conclusió global que no proporciona. Amb les hipòtesis verificades només es pot concloure que existeixen un entorn obert $U\\subseteq\\mathbb{R}$ de $-1$ i una funció $(u,v):U\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$ que satisfà el sistema per a tot $x\\in U$. Per afirmar l'existència en tot $\\mathbb{R}$ caldria un argument addicional, com ara exhibir explícitament $u(x)=v(x)=-x$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $\\mathbb{R}$.",
+                "defensa": "Aquesta afirmació se segueix formalment de la frase anterior, que havia postulat $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in\\mathbb{R}$. A més, existeix efectivament la solució global $u=v=-x$. No obstant això, dins del raonament present, l'abast global només prové de l'aplicació incorrecta del teorema de la funció implícita i no ha estat justificat independentment. La defensa aguanta només condicionada a l'afirmació anterior, de la qual hereta el problema.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió global és una conseqüència correcta de l'afirmació immediatament anterior, però hereta l'abast injustificat $\\mathbb{R}$. Del teorema aplicat només es pot concloure que les equacions se satisfan en un entorn obert $U$ de $-1$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («existeix una funció $(u,v):\\mathbb{R}\\to\\mathbb{R}^2$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20163,
+              "input_tokens": 5094,
+              "output_tokens": 2322,
+              "cached_tokens": 4810
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4932,
+              "input_tokens": 3697,
+              "output_tokens": 579,
+              "cached_tokens": 3029
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "com que el determinant és negatiu, una és creixent i l'altra decreixent prop de $-1$",
+                "defensa": "El signe del determinant de la jacobiana respecte de $(u,v)$ no determina els signes de $u'$ i $v'$. Derivant implícitament, en $x=-1$ s'obté $\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}\\begin{pmatrix}u'(-1)\\\\v'(-1)\\end{pmatrix}+\\begin{pmatrix}e\\\\e\\end{pmatrix}=0$, d'on $u'(-1)=v'(-1)=-1$. Per continuïtat de les derivades, totes dues funcions són estrictament decreixents en un entorn prou petit de $-1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió sobre la monotonia no se segueix del fet que el determinant sigui negatiu i, en aquest cas concret, és falsa: tant $u$ com $v$ tenen derivada $-1$ en $-1$ i són decreixents prop d'aquest punt."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Defineix adequadament \\(\\Phi\\), comprova que és de classe \\(\\mathcal{C}^\\infty\\) i que \\((-1,1,1)\\) és un zero, calcula correctament la jacobiana respecte de \\((u,v)\\), verifica que el seu determinant és no nul i aplica el teorema de la funció implícita amb totes les hipòtesis necessàries.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3973,
+          "input_tokens": 2626,
+          "output_tokens": 591,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1496,
+          "input_tokens": 2969,
+          "output_tokens": 120,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411252.2247922
+}

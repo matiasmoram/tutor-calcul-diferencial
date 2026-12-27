@@ -1,0 +1,225 @@
+{
+  "id": "4628ef8b00d5",
+  "exercici": "t4-27",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar el punt de la corba",
+      "pas": "punt",
+      "fragments": [
+        "Per a $x=\\sqrt e>0$, la condició $x/y>0$ obliga a tenir $y>0$. L'equació de la corba esdevé $\\sqrt e\\,y=\\log(\\sqrt e/y)=\\frac12-\\log y$.",
+        "En l'interval $y>0$, el membre $\\sqrt e\\,y$ és estrictament creixent i $\\frac12-\\log y$ és estrictament decreixent, de manera que hi pot haver com a màxim una solució. Com que per a $y_0=1/\\sqrt e$ els dos membres valen $1$, aquest valor és solució.",
+        "Per tant, l'únic punt de la corba amb $x=\\sqrt e$ és $\\left(\\sqrt e,1/\\sqrt e\\right)$."
+      ]
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "tfi",
+      "fragments": [
+        "Considerem l'obert $G=\\{(x,y)\\in\\mathbb R^2:x>0,\\ y>0\\}$ i la funció $F(x,y)=xy-\\log x+\\log y$. Aquesta funció és de classe $\\mathcal C^\\infty$ a $G$, i l'equació de la corba equival a $F(x,y)=0$.",
+        "La derivada parcial respecte de $y$ és $F_y(x,y)=x+\\frac1y$, i en el punt trobat val $F_y\\left(\\sqrt e,1/\\sqrt e\\right)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$.",
+        "Pel teorema de la funció implícita, existeix un interval obert $I$ que conté $\\sqrt e$ i una funció $f\\in\\mathcal C^\\infty(I)$ tal que $f(\\sqrt e)=1/\\sqrt e$ i $F(x,f(x))=0$; a més, prop del punt, els punts de la corba són exactament els de la gràfica de $f$. Així, la corba és localment la gràfica d'una funció $f$ de classe $\\mathcal C^\\infty$."
+      ],
+      "fragments_errats": [
+        "Considerem l'obert $G=\\{(x,y)\\in\\mathbb R^2:x>0,\\ y>0\\}$ i la funció $F(x,y)=xy-\\log x+\\log y$. Aquesta funció és de classe $\\mathcal C^\\infty$ a $G$, i l'equació de la corba equival a $F(x,y)=0$.",
+        "La derivada parcial respecte de $y$ és $F_y(x,y)=y+\\frac1y$, i en el punt trobat val $F_y\\left(\\sqrt e,1/\\sqrt e\\right)=\\frac1{\\sqrt e}+\\sqrt e\\neq0$.",
+        "Pel teorema de la funció implícita, existeix un interval obert $I$ que conté $\\sqrt e$ i una funció $f\\in\\mathcal C^\\infty(I)$ tal que $f(\\sqrt e)=1/\\sqrt e$ i $F(x,f(x))=0$; a més, prop del punt, els punts de la corba són exactament els de la gràfica de $f$. Així, la corba és localment la gràfica d'una funció $f$ de classe $\\mathcal C^\\infty$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "respecte de $y$ és $F_y(x,y)=y+\\frac1y$",
+        "inici": 20,
+        "fi": 59,
+        "tipus": "calcul",
+        "explicacio": "En derivar parcialment $xy$ respecte de $y$, la variable $x$ es manté constant, de manera que la derivada d'aquest terme és $x$, no $y$. Per tant, l'expressió calculada no és $F_y$ i no serveix per comprovar la hipòtesi del teorema, encara que el valor que s'hi obté també sigui no nul.",
+        "correccio": "Cal escriure $F_y(x,y)=x+\\frac1y$ i, en el punt, $F_y\\left(\\sqrt e,1/\\sqrt e\\right)=2\\sqrt e\\neq0$.",
+        "pista": "Fixa $x=1$: deriva la funció d'una variable $F(1,y)=y+\\log y$ i compara el resultat amb les derivades parcials calculades, avaluades en $(1,y)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'únic error és el càlcul de la derivada parcial respecte de $y$. Un cop corregit a $F_y=x+1/y$, aquesta derivada val $2\\sqrt e\\neq0$ al punt i el teorema de la funció implícita justifica correctament l'existència local de $f\\in\\mathcal C^\\infty$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La derivada parcial respecte de $y$ és $F_y(x,y)=y+\\frac1y$, i en el punt trobat val $F_y\\left(\\sqrt e,1/\\sqrt e\\right)=\\frac1{\\sqrt e}+\\sqrt e\\neq0$.",
+            "defensa": "Derivant $F(x,y)=xy-\\log x+\\log y$ respecte de $y$, el terme $xy$ dona $x$, no $y$. Per tant, $F_y(x,y)=x+\\frac1y$ i $F_y(\\sqrt e,1/\\sqrt e)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$. La conclusió que la derivada no és nul·la és certa, però la fórmula i el valor que s'hi atribueix són incorrectes. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha derivat incorrectament el terme $xy$ respecte de $y$. Cal escriure $F_y=x+1/y$, no pas $y+1/y$. En conseqüència, el valor correcte al punt és $2\\sqrt e$, encara que el valor erroni calculat també sigui no nul i, per tant, l'aplicació posterior del teorema de la funció implícita continuï sent vàlida amb el càlcul corregit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25905,
+              "input_tokens": 6721,
+              "output_tokens": 2916,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6646,
+              "input_tokens": 4986,
+              "output_tokens": 806,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La derivada parcial respecte de $y$ és $F_y(x,y)=y+\\frac1y$, i en el punt trobat val $F_y\\left(\\sqrt e,1/\\sqrt e\\right)=\\frac1{\\sqrt e}+\\sqrt e\\neq0$.",
+                "defensa": "Derivant $F(x,y)=xy-\\log x+\\log y$ respecte de $y$, el terme $xy$ dona $x$, no $y$. Per tant, $F_y(x,y)=x+\\frac1y$ i $F_y(\\sqrt e,1/\\sqrt e)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$. La conclusió que la derivada no és nul·la és certa, però la fórmula i el valor que s'hi atribueix són incorrectes. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha derivat incorrectament el terme $xy$ respecte de $y$. Cal escriure $F_y=x+1/y$, no pas $y+1/y$. En conseqüència, el valor correcte al punt és $2\\sqrt e$, encara que el valor erroni calculat també sigui no nul i, per tant, l'aplicació posterior del teorema de la funció implícita continuï sent vàlida amb el càlcul corregit."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada primera",
+      "pas": "punt_critic",
+      "fragments": [
+        "Derivant respecte de $x$ la identitat $F(x,f(x))=xf(x)-\\log x+\\log f(x)=0$, obtenim $f(x)+xf'(x)-\\frac1x+\\frac{f'(x)}{f(x)}=0$.",
+        "En $x=\\sqrt e$, com que $f(\\sqrt e)=1/\\sqrt e$, resulta $\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)-\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)=0$. Per tant, $2\\sqrt e\\,f'(\\sqrt e)=0$ i $f'(\\sqrt e)=0$, de manera que $x=\\sqrt e$ és un punt crític de $f$."
+      ],
+      "fragments_errats": [
+        "Derivant respecte de $x$ la identitat $F(x,f(x))=xf(x)-\\log x+\\log f(x)=0$, obtenim $f(x)+xf'(x)-\\frac1x+\\frac{f'(x)}{f(x)}=0$.",
+        "En $x=\\sqrt e$, com que $f(\\sqrt e)=1/\\sqrt e$, resulta $\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)-\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)=0$. Per tant, $2\\sqrt e\\,f'(\\sqrt e)=0$ i $f'(\\sqrt e)=0$, de manera que, pel teorema del valor mitjà, $f$ és constant en un entorn de $x=\\sqrt e$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "pel teorema del valor mitjà, $f$ és constant en un entorn",
+        "inici": 205,
+        "fi": 262,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema del valor mitjà permet concloure que una funció és constant en un interval si la seva derivada s'anul·la en tot l'interval, però aquí només s'ha calculat $f'(\\sqrt e)=0$. Per exemple, $g(x)=(x-\\sqrt e)^2$ també compleix $g'(\\sqrt e)=0$ i no és constant en cap entorn de $\\sqrt e$.",
+        "correccio": "Només es pot concloure que $x=\\sqrt e$ és un punt crític de $f$; cal estudiar més informació, com ara $f''(\\sqrt e)$, per decidir si és un extrem.",
+        "pista": "Pren $q(x)=(x-\\sqrt e)^2$: calcula $q'(\\sqrt e)$ i compara $q(\\sqrt e)$ amb $q(\\sqrt e+\\delta)$ per a $\\delta\\neq0$ petit."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la derivada implícita i la deducció $f'(\\sqrt e)=0$ són correctes. L'únic error és concloure que $f$ és localment constant a partir de l'anul·lació puntual de la derivada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "de manera que, pel teorema del valor mitjà, $f$ és constant en un entorn de $x=\\sqrt e$.",
+            "defensa": "El teorema del valor mitjà permet concloure que una funció és constant en un interval si la seva derivada s'anul·la en tots els punts de l'interval, no només en un punt. Aquí únicament s'ha demostrat que $f'(\\sqrt e)=0$. A més, la conclusió és concretament impossible: si $f(x)=c$ en un interval, la identitat implícita donaria $xc-\\log x+\\log c=0$ en tot l'interval i, derivant, $c-1/x=0$ per a tot $x$, cosa que no pot passar en cap interval obert. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament el teorema del valor mitjà. L'anul·lació de la derivada en un únic punt només mostra que $x=\\sqrt e$ és un punt crític; no implica que $f$ sigui constant en cap entorn."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8121,
+              "input_tokens": 6709,
+              "output_tokens": 1017,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5046,
+              "input_tokens": 5153,
+              "output_tokens": 546,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "pel teorema de Fermat, $x=\\sqrt e$ és un extrem local de $f$.",
+                "defensa": "El càlcul anterior estableix correctament que $f'(\\sqrt e)=0$. Tanmateix, el teorema de Fermat només afirma que, si una funció derivable té un extrem local en un punt interior, aleshores la derivada en aquest punt és zero; no afirma el recíproc. Una derivada nul·la també pot correspondre a un punt d'inflexió, com passa amb $g(x)=x^3$ en $x=0$. Encara que en aquest exercici $\\sqrt e$ és realment un màxim local estricte, cal justificar-ho estudiant, per exemple, $f''(\\sqrt e)$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de Fermat en el sentit invers. De $f'(\\sqrt e)=0$ només se'n dedueix que $\\sqrt e$ és un punt crític, no que sigui un extrem local."
+              }
+            ],
+            "discrepancies": [
+              "l'error («pel teorema de Fermat, $x=\\sqrt e$ és un extrem local de $f$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13734,
+              "input_tokens": 6827,
+              "output_tokens": 1552,
+              "cached_tokens": 6548
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5072,
+              "input_tokens": 5159,
+              "output_tokens": 567,
+              "cached_tokens": 4439
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que, pel teorema del valor mitjà, $f$ és constant en un entorn de $x=\\sqrt e$.",
+                "defensa": "El teorema del valor mitjà permet concloure que una funció és constant en un interval si la seva derivada s'anul·la en tots els punts de l'interval, no només en un punt. Aquí únicament s'ha demostrat que $f'(\\sqrt e)=0$. A més, la conclusió és concretament impossible: si $f(x)=c$ en un interval, la identitat implícita donaria $xc-\\log x+\\log c=0$ en tot l'interval i, derivant, $c-1/x=0$ per a tot $x$, cosa que no pot passar en cap interval obert. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el teorema del valor mitjà. L'anul·lació de la derivada en un únic punt només mostra que $x=\\sqrt e$ és un punt crític; no implica que $f$ sigui constant en cap entorn."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar amb la derivada segona",
+      "pas": "segona_derivada",
+      "fragments": [
+        "Tornant a derivar la identitat anterior, obtenim $2f'(x)+xf''(x)+\\frac1{x^2}+\\frac{f''(x)}{f(x)}-\\frac{(f'(x))^2}{(f(x))^2}=0$.",
+        "Avaluant en $x=\\sqrt e$ i usant $f(\\sqrt e)=1/\\sqrt e$ i $f'(\\sqrt e)=0$, queda $\\sqrt e\\,f''(\\sqrt e)+\\frac1e+\\sqrt e\\,f''(\\sqrt e)=0$. Així, $f''(\\sqrt e)=-\\frac1{2e^{3/2}}<0$.",
+        "Com que $f'(\\sqrt e)=0$ i $f''(\\sqrt e)<0$, el criteri de la derivada segona implica que $x=\\sqrt e$ és un màxim local estricte de $f$. Per tant, $f$ té un màxim local estricte en $x=\\sqrt e$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Es comproven el domini i la unicitat del punt, s'aplica adequadament el teorema de la funció implícita i es calculen correctament les dues primeres derivades. La conclusió que hi ha un màxim local estricte està justificada pel criteri de la derivada segona.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7180,
+          "input_tokens": 4056,
+          "output_tokens": 1121,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2418,
+          "input_tokens": 4702,
+          "output_tokens": 213,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411242.092425
+}

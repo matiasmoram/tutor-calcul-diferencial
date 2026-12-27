@@ -1,0 +1,182 @@
+{
+  "id": "748b994892eb",
+  "exercici": "t4-16a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Jacobiana i determinant",
+      "pas": "jacobia",
+      "fragments": [
+        "Escrivim $f=(f_1,f_2)$, amb $f_1(u,v)=u^3-3uv^2$ i $f_2(u,v)=3u^2v-v^3$. Derivant les dues components obtenim $Jf(u,v)=\\begin{pmatrix}3u^2-3v^2&-6uv\\\\6uv&3u^2-3v^2\\end{pmatrix}$.",
+        "El determinant és $\\det Jf(u,v)=(3u^2-3v^2)^2-(-6uv)(6uv)=(3u^2-3v^2)^2+36u^2v^2$. Per tant, $\\det Jf(u,v)=9(u^2+v^2)^2$."
+      ]
+    },
+    {
+      "titol": "Punts on s'aplica el TFI",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Com que les components de $f$ són polinomis, tenim $f\\in\\mathcal{C}^\\infty(\\mathbb{R}^2)$. A més, $9(u^2+v^2)^2=0$ si i només si $(u,v)=(0,0)$.",
+        "Així, per a qualsevol $(u,v)\\neq(0,0)$, es compleix $\\det Jf(u,v)\\neq0$ i el teorema de la funció inversa és aplicable. Per tant, $f$ té una inversa local de classe $\\mathcal{C}^\\infty$ en tots els punts $(u,v)\\neq(0,0)$."
+      ],
+      "fragments_errats": [
+        "Com que les components de $f$ són polinomis, tenim $f\\in\\mathcal{C}^\\infty(\\mathbb{R}^2)$. A més, $9(u^2+v^2)^2=0$ si i només si $(u,v)=(0,0)$.",
+        "Així, per a qualsevol $(u,v)\\neq(0,0)$, es compleix $\\det Jf(u,v)\\neq0$ i el teorema de la funció inversa és aplicable. Per tant, la restricció de $f$ a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ té una inversa de classe $\\mathcal{C}^\\infty$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "la restricció de $f$ a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ té una inversa",
+        "inici": 130,
+        "fi": 200,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només proporciona una inversa en un entorn de cada punt, no una inversa per a tota la restricció al pla sense l'origen. De fet, $(1,0)$ i $(-1/2,\\sqrt{3}/2)$ són punts diferents i tots dos tenen imatge $(1,0)$, de manera que aquesta restricció no és injectiva.",
+        "correccio": "Per tant, $f$ té una inversa local de classe $\\mathcal{C}^\\infty$ en tots els punts $(u,v)\\neq(0,0)$.",
+        "pista": "Què obtens en calcular i comparar $f(1,0)$ i $f(-1/2,\\sqrt{3}/2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la regularitat i la identificació dels punts on el determinant no s'anul·la són correctes. També és correcte aplicar el TFI a cadascun dels punts no nuls, però la conclusió final transforma indegudament aquestes inverses locals en una única inversa sobre tot el pla perforat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, la restricció de $f$ a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ té una inversa de classe $\\mathcal{C}^\\infty$.",
+            "defensa": "El TFI dona, per a cada punt no nul, una inversa en algun entorn del punt, però cal comprovar si la restricció a tot el conjunt indicat és injectiva. No ho és: $f(1,0)=(1,0)$ i $f(-\\frac12,\\frac{\\sqrt3}{2})=(1,0)$, tot i que els dos punts són diferents i no nuls. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós l'existència d'inverses locals, garantida pel TFI a cada punt no nul, amb l'existència d'una inversa global sobre $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. La restricció de $f$ a aquest conjunt no és injectiva i, per tant, no té inversa. La conclusió correcta és que $f$ té una inversa local de classe $\\mathcal{C}^\\infty$ al voltant de cada $(u,v)\\neq(0,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11026,
+              "input_tokens": 5607,
+              "output_tokens": 1318,
+              "cached_tokens": 5439
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4094,
+              "input_tokens": 4150,
+              "output_tokens": 484,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, la restricció de $f$ a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ té una inversa de classe $\\mathcal{C}^\\infty$.",
+                "defensa": "El TFI dona, per a cada punt no nul, una inversa en algun entorn del punt, però cal comprovar si la restricció a tot el conjunt indicat és injectiva. No ho és: $f(1,0)=(1,0)$ i $f(-\\frac12,\\frac{\\sqrt3}{2})=(1,0)$, tot i que els dos punts són diferents i no nuls. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós l'existència d'inverses locals, garantida pel TFI a cada punt no nul, amb l'existència d'una inversa global sobre $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. La restricció de $f$ a aquest conjunt no és injectiva i, per tant, no té inversa. La conclusió correcta és que $f$ té una inversa local de classe $\\mathcal{C}^\\infty$ al voltant de cada $(u,v)\\neq(0,0)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Què passa a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "A l'origen tenim $f(0,0)=(0,0)$ i $Df(0,0)=0$. Si existís una inversa local diferenciable $h$ amb $h\\circ f=\\operatorname{Id}$ en un entorn de l'origen, la regla de la cadena donaria $Dh(0,0)Df(0,0)=I_2$.",
+        "Però $Dh(0,0)Df(0,0)=Dh(0,0)\\,0=0$, cosa que contradiu $0=I_2$. Per tant, a $(0,0)$ no existeix cap inversa local diferenciable."
+      ],
+      "fragments_errats": [
+        "A l'origen tenim $f(0,0)=(0,0)$ i $Df(0,0)=0$. Si existís una inversa local diferenciable $h$ amb $h\\circ f=\\operatorname{Id}$ en un entorn de l'origen, la regla de la cadena donaria $Dh(0,0)Df(0,0)=I_2$.",
+        "Però $Dh(0,0)Df(0,0)=Dh(0,0)\\,0=0$, cosa que contradiu $0=I_2$. Per tant, a $(0,0)$ existeix una inversa local, però no és diferenciable."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "existeix una inversa local, però no és diferenciable",
+        "inici": 84,
+        "fi": 136,
+        "tipus": "conclusio",
+        "explicacio": "La contradicció obtinguda només descarta l'existència d'una inversa local diferenciable; no permet concloure que existeixi una inversa no diferenciable. De fet, per a tot $r>0$, els punts $(r,0)$ i $(-r/2,\\sqrt{3}r/2)$ són diferents i tenen la mateixa imatge $(r^3,0)$, de manera que $f$ no és localment injectiva a l'origen.",
+        "correccio": "Per tant, a $(0,0)$ no existeix cap inversa local diferenciable.",
+        "pista": "Quines imatges tenen $(r,0)$ i $(-r/2,\\sqrt{3}r/2)$ quan $r>0$ és arbitràriament petit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'argument amb la regla de la cadena exclou correctament una inversa local diferenciable a l'origen, però la conclusió final afegeix erròniament que hi existeix una inversa local no diferenciable. La conclusió correcta és que a l'origen no existeix cap inversa local.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, a $(0,0)$ existeix una inversa local, però no és diferenciable.",
+            "defensa": "Els passos anteriors només demostren que no pot existir una inversa local diferenciable; per si sols, no descarten una inversa local no diferenciable. Tanmateix, en aquest cas concret tampoc no existeix cap inversa local, perquè $f$ no és injectiva en cap entorn de l'origen: per a qualsevol $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents i tenen tots dos imatge $(r^3,0)$. Aquests punts poden prendre's arbitràriament a prop de l'origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió d'existència d'una inversa local no se segueix de la contradicció anterior, que només exclou les inverses locals diferenciables. A més, la conclusió és falsa: $f$ no és localment injectiva a l'origen i, per tant, no hi té cap inversa local, ni diferenciable ni no diferenciable."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11622,
+              "input_tokens": 5604,
+              "output_tokens": 1392,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4729,
+              "input_tokens": 4293,
+              "output_tokens": 514,
+              "cached_tokens": 3722
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, a $(0,0)$ existeix una inversa local, però no és diferenciable.",
+                "defensa": "Els passos anteriors només demostren que no pot existir una inversa local diferenciable; per si sols, no descarten una inversa local no diferenciable. Tanmateix, en aquest cas concret tampoc no existeix cap inversa local, perquè $f$ no és injectiva en cap entorn de l'origen: per a qualsevol $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents i tenen tots dos imatge $(r^3,0)$. Aquests punts poden prendre's arbitràriament a prop de l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió d'existència d'una inversa local no se segueix de la contradicció anterior, que només exclou les inverses locals diferenciables. A més, la conclusió és falsa: $f$ no és localment injectiva a l'origen i, per tant, no hi té cap inversa local, ni diferenciable ni no diferenciable."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Calcula bé la jacobiana i el determinant, aplica el teorema de la funció inversa exactament als punts no nuls i descarta rigorosament l'existència d'una inversa local diferenciable a l'origen mitjançant la regla de la cadena.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4847,
+          "input_tokens": 3328,
+          "output_tokens": 629,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1389,
+          "input_tokens": 3596,
+          "output_tokens": 91,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411142.117426
+}

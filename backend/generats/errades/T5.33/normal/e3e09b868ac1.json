@@ -1,0 +1,240 @@
+{
+  "id": "e3e09b868ac1",
+  "exercici": "T5.33",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$.",
+        "Aleshores: (i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim local estricte de $f$; (ii) si $q_{Hf(\\mathbf{a})}$ és definida negativa, $\\mathbf{a}$ és un màxim local estricte de $f$; (iii) si $q_{Hf(\\mathbf{a})}$ és indefinida, $\\mathbf{a}$ és un punt de sella de $f$; (iv) si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida positiva; (v) si $\\mathbf{a}$ és un màxim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida negativa."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$.",
+        "Aleshores: (i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim absolut estricte de $f$; (ii) si $q_{Hf(\\mathbf{a})}$ és definida negativa, $\\mathbf{a}$ és un màxim local estricte de $f$; (iii) si $q_{Hf(\\mathbf{a})}$ és indefinida, $\\mathbf{a}$ és un punt de sella de $f$; (iv) si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida positiva; (v) si $\\mathbf{a}$ és un màxim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida negativa."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és un mínim absolut estricte de $f$",
+        "inici": 74,
+        "fi": 109,
+        "tipus": "conclusio",
+        "explicacio": "La definitud positiva de l'hessiana només controla el comportament de la funció prop del punt crític, no en tot el domini. Per exemple, a $\\Omega=\\mathbb{R}$, la funció $f(x)=x^2-x^4$ compleix $f'(0)=0$ i $f''(0)=2>0$, però $f(2)=-12<f(0)=0$, de manera que $0$ no és un mínim absolut.",
+        "correccio": "Els apunts conclouen que $\\mathbf{a}$ és un mínim local estricte de $f$.",
+        "pista": "Per a $f(x)=x^2-x^4$ en $\\mathbb{R}$, quins valors tenen $f'(0)$, $f''(0)$, $f(0)$ i $f(2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és correcte en els apartats (ii)–(v), però l'apartat (i) reforça indegudament la conclusió de mínim local estricte a mínim absolut estricte.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "(i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim absolut estricte de $f$",
+            "defensa": "La positivitat definida de l'hessià en el punt crític només controla el comportament de la funció en un entorn del punt. No permet comparar-ne el valor amb tots els punts de $\\Omega$. Per exemple, amb $\\Omega=\\mathbb{R}$, $f(x)=x^2-x^4$ i $a=0$, tenim $f'(0)=0$ i $f''(0)=2>0$, però $f(2)=-12<f(0)=0$. Per tant, $0$ és un mínim local estricte, però no és un mínim absolut. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió correcta és que $\\mathbf{a}$ és un mínim local estricte, no pas un mínim absolut estricte. La hipòtesi sobre l'hessià en un únic punt no proporciona informació global suficient."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5700,
+              "input_tokens": 6512,
+              "output_tokens": 734,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5127,
+              "input_tokens": 3532,
+              "output_tokens": 529,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "(iv) si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és definida positiva",
+                "defensa": "Es podria intentar justificar la conclusió amb el criteri de la Hessiana, però aquest criteri només afirma que una Hessiana definida positiva és condició suficient de mínim local estricte, no que sigui necessària. De fet, per a $f(x)=x^4$ i $a=0$, el punt $0$ és un mínim local estricte i crític, però $Hf(0)=f''(0)=0$, de manera que la forma quadràtica és semidefinida positiva i no definida positiva. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $q_{Hf(\\mathbf{a})}$ és semidefinida positiva. Exigir que sigui definida positiva reforça falsament la conclusió i converteix l'apartat (iv) en un enunciat fals."
+              }
+            ],
+            "discrepancies": [
+              "l'error («si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és definida positiva») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6709,
+              "input_tokens": 6637,
+              "output_tokens": 782,
+              "cached_tokens": 6356
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4015,
+              "input_tokens": 3535,
+              "output_tokens": 492,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "(i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim absolut estricte de $f$",
+                "defensa": "La positivitat definida de l'hessià en el punt crític només controla el comportament de la funció en un entorn del punt. No permet comparar-ne el valor amb tots els punts de $\\Omega$. Per exemple, amb $\\Omega=\\mathbb{R}$, $f(x)=x^2-x^4$ i $a=0$, tenim $f'(0)=0$ i $f''(0)=2>0$, però $f(2)=-12<f(0)=0$. Per tant, $0$ és un mínim local estricte, però no és un mínim absolut. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $\\mathbf{a}$ és un mínim local estricte, no pas un mínim absolut estricte. La hipòtesi sobre l'hessià en un únic punt no proporciona informació global suficient."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer apartat",
+      "pas": "",
+      "fragments": [
+        "Pel corol·lari 15 i perquè $\\mathbf{a}$ és un punt crític, tenim $\\displaystyle \\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-f(\\mathbf{a})-\\frac12(\\mathbf{x}-\\mathbf{a})^THf(\\mathbf{a})(\\mathbf{x}-\\mathbf{a})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}=0$. Per tant, per a tot $\\epsilon>0$ existeix $\\delta>0$ tal que, si $0<\\|\\mathbf{x}-\\mathbf{a}\\|<\\delta$ i $\\mathbf{x}\\in\\Omega$, aleshores $\\displaystyle \\left|\\frac{f(\\mathbf{x})-f(\\mathbf{a})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}-\\frac12q_{Hf(\\mathbf{a})}\\left(\\frac{\\mathbf{x}-\\mathbf{a}}{\\|\\mathbf{x}-\\mathbf{a}\\|}\\right)\\right|<\\epsilon$.",
+        "Com que $q_{Hf(\\mathbf{a})}$ és definida positiva, pel lema 28 existeix $c>0$ tal que $q_{Hf(\\mathbf{a})}(\\mathbf{u})\\geq c\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$. Aplicant-ho al vector unitari $\\displaystyle \\mathbf{u}=\\frac{\\mathbf{x}-\\mathbf{a}}{\\|\\mathbf{x}-\\mathbf{a}\\|}$, obtenim $\\displaystyle \\frac{f(\\mathbf{x})-f(\\mathbf{a})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}>-\\epsilon+\\frac{c}{2}$.",
+        "Triant $0<\\epsilon<c/2$, resulta $\\displaystyle f(\\mathbf{x})>f(\\mathbf{a})$ per a tot $\\mathbf{x}\\in B(\\mathbf{a},\\delta)\\cap\\Omega\\setminus\\{\\mathbf{a}\\}$. Així, queda establert que $\\mathbf{a}$ és un mínim local estricte de $f$."
+      ]
+    },
+    {
+      "titol": "Segon apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $q_{Hf(\\mathbf{a})}$ és definida negativa i considerem $g=-f$. Aleshores $Dg(\\mathbf{a})=-Df(\\mathbf{a})=0$ i $q_{Hg(\\mathbf{a})}=-q_{Hf(\\mathbf{a})}$ és definida positiva.",
+        "Pel primer apartat, $\\mathbf{a}$ és un mínim local estricte de $g$, de manera que $g(\\mathbf{x})>g(\\mathbf{a})$ per a $\\mathbf{x}$ prou proper a $\\mathbf{a}$ i diferent de $\\mathbf{a}$. Com que $g=-f$, això equival a $f(\\mathbf{x})<f(\\mathbf{a})$, i queda establert que $\\mathbf{a}$ és un màxim local estricte de $f$."
+      ]
+    },
+    {
+      "titol": "Tercer apartat",
+      "pas": "",
+      "fragments": [
+        "Si $q_{Hf(\\mathbf{a})}$ és indefinida, existeixen vectors unitaris $\\mathbf{u},\\mathbf{v}\\in\\mathbb{R}^n$ tals que $\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$ i $\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$. Com que $\\Omega$ és obert, $\\mathbf{a}+t\\mathbf{u}$ i $\\mathbf{a}+t\\mathbf{v}$ pertanyen a $\\Omega$ per a $|t|$ prou petit.",
+        "Substituint $\\mathbf{x}=\\mathbf{a}+t\\mathbf{u}$ en el desenvolupament de segon ordre, obtenim $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$. Per tant, per a tot $t\\neq0$ prou petit, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+        "Anàlogament, $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$, i per a tot $t\\neq0$ prou petit tenim $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$. Així, en qualsevol entorn prou petit de $\\mathbf{a}$ hi ha punts on $f$ pren valors superiors i punts on en pren d'inferiors a $f(\\mathbf{a})$, i queda establert que $\\mathbf{a}$ és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Si $q_{Hf(\\mathbf{a})}$ és indefinida, existeixen vectors unitaris $\\mathbf{u},\\mathbf{v}\\in\\mathbb{R}^n$ tals que $\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$ i $\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$. Com que $\\Omega$ és obert, $\\mathbf{a}+t\\mathbf{u}$ i $\\mathbf{a}+t\\mathbf{v}$ pertanyen a $\\Omega$ per a $|t|$ prou petit.",
+        "Substituint $\\mathbf{x}=\\mathbf{a}+t\\mathbf{u}$ en el desenvolupament de segon ordre, obtenim $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$. Per tant, per a tot $t\\neq0$, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+        "Anàlogament, $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$, i per a tot $t\\neq0$ prou petit tenim $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$. Així, en qualsevol entorn prou petit de $\\mathbf{a}$ hi ha punts on $f$ pren valors superiors i punts on en pren d'inferiors a $f(\\mathbf{a})$, i queda establert que $\\mathbf{a}$ és un punt de sella."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "per a tot $t\\neq0$, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$",
+        "inici": 231,
+        "fi": 292,
+        "tipus": "quantificador",
+        "explicacio": "Un límit quan $t\\to0$ només permet deduir la desigualtat per a valors de $t$ prou petits, no per a qualsevol $t\\neq0$. Per exemple, per a $f(x,y)=x^2-y^2-x^4$, $\\mathbf{a}=(0,0)$ i $\\mathbf{u}=(1,0)$, la hessiana és indefinida i el límit direccional és positiu, però $f(2,0)=-12<0=f(0,0)$.",
+        "correccio": "Els apunts afirmen que $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit.",
+        "pista": "Per a $f(x,y)=x^2-y^2-x^4$, calcula la hessiana a l'origen i compara $f(2,0)$ amb $f(0,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'argument del tercer apartat és correcte llevat de la quantificació excessiva del fragment 2. Cal substituir «per a tot $t\\neq0$» per «per a tot $t\\neq0$ prou petit». Amb aquesta correcció, les dues direccions proporcionen punts arbitràriament pròxims a $\\mathbf{a}$ amb valors respectivament superiors i inferiors a $f(\\mathbf{a})$, i la conclusió de punt de sella queda justificada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per a tot $t\\neq0$, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+            "defensa": "El límit és un nombre positiu, de manera que existeix $\\delta>0$ tal que el quocient és positiu quan $0<|t|<\\delta$; com que $t^2>0$, això dona $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ només per a aquests $t$ prou petits. No permet afirmar-ho per a qualsevol $t\\neq0$. A més, l'obertura de $\\Omega$ només garanteix que $\\mathbf{a}+t\\mathbf{u}\\in\\Omega$ per a $|t|$ prou petit, i per a altres valors l'expressió pot ni tan sols estar definida. Fins i tot amb $\\Omega=\\mathbb{R}^2$, el contraexemple $f(x,y)=x^2-y^2-x^4$, $\\mathbf{a}=(0,0)$ i $\\mathbf{u}=(1,0)$ té Hessiana indefinida i el límit indicat és positiu, però $f(t,0)=t^2-t^4$ no és positiu per a tot $t\\neq0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès la restricció «per a $|t|$ prou petit». Un límit positiu només assegura el signe en un entorn perforat de $0$, no per a tots els valors no nuls de $t$; fora d'aquest entorn, el punt pot quedar fora de $\\Omega$ o la desigualtat pot ser falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17832,
+              "input_tokens": 6517,
+              "output_tokens": 1839,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7775,
+              "input_tokens": 4625,
+              "output_tokens": 893,
+              "cached_tokens": 3198
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, per a tot $t\\neq0$, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+                "defensa": "El límit és un nombre positiu, de manera que existeix $\\delta>0$ tal que el quocient és positiu quan $0<|t|<\\delta$; com que $t^2>0$, això dona $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ només per a aquests $t$ prou petits. No permet afirmar-ho per a qualsevol $t\\neq0$. A més, l'obertura de $\\Omega$ només garanteix que $\\mathbf{a}+t\\mathbf{u}\\in\\Omega$ per a $|t|$ prou petit, i per a altres valors l'expressió pot ni tan sols estar definida. Fins i tot amb $\\Omega=\\mathbb{R}^2$, el contraexemple $f(x,y)=x^2-y^2-x^4$, $\\mathbf{a}=(0,0)$ i $\\mathbf{u}=(1,0)$ té Hessiana indefinida i el límit indicat és positiu, però $f(t,0)=t^2-t^4$ no és positiu per a tot $t\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès la restricció «per a $|t|$ prou petit». Un límit positiu només assegura el signe en un entorn perforat de $0$, no per a tots els valors no nuls de $t$; fora d'aquest entorn, el punt pot quedar fora de $\\Omega$ o la desigualtat pot ser falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Quart apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\mathbf{a}$ és un mínim local de $f$ i que $q_{Hf(\\mathbf{a})}$ no és semidefinida positiva. Aleshores existeix un vector no nul $\\mathbf{v}$ tal que $\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$.",
+        "El mateix càlcul direccional de l'apartat anterior dona $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}<0$. En conseqüència, $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit, en contradicció amb el fet que $\\mathbf{a}$ sigui un mínim local; queda establert que $q_{Hf(\\mathbf{a})}$ és semidefinida positiva."
+      ]
+    },
+    {
+      "titol": "Cinquè apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\mathbf{a}$ és un màxim local de $f$ i que $q_{Hf(\\mathbf{a})}$ no és semidefinida negativa. Aleshores existeix un vector no nul $\\mathbf{u}$ tal que $\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$.",
+        "Pel desenvolupament direccional, $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}>0$. Així, $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit, en contradicció amb el fet que $\\mathbf{a}$ sigui un màxim local; queda establert que $q_{Hf(\\mathbf{a})}$ és semidefinida negativa."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració estableix correctament els cinc apartats. Les reformulacions matricials i els arguments direccionals són equivalents als de la referència i no introdueixen cap error matemàtic.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 17530,
+          "input_tokens": 2783,
+          "output_tokens": 2790,
+          "cached_tokens": 2780
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2058,
+          "input_tokens": 4570,
+          "output_tokens": 160,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410017.794581
+}

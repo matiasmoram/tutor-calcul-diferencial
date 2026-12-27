@@ -1,0 +1,166 @@
+{
+  "id": "e206167dff87",
+  "exercici": "t5-1a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $f$ en potències dels increments",
+      "pas": "canvi_variables",
+      "fragments": [
+        "Prenem els increments respecte de $p=(1,-1,0)$: $u=x-1$, $v=y+1$ i $w=z$, de manera que $x=1+u$, $y=-1+v$ i $z=w$.",
+        "Aleshores $xyz=(1+u)(-1+v)w=(-1+v-u+uv)w$. Per tant, $f(x,y,z)=-w-uw+vw+uvw$, amb $u=x-1$, $v=y+1$ i $w=z$."
+      ]
+    },
+    {
+      "titol": "Separar per graus",
+      "pas": "agrupar_graus",
+      "fragments": [
+        "En els increments $(u,v,w)$, no hi ha terme de grau $0$, ja que $f(p)=1\\cdot(-1)\\cdot0=0$, i la part homogènia de grau $1$ és $-w=-z$.",
+        "Els termes de grau $2$ són $-uw+vw=-(x-1)z+(y+1)z$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Per tant, les parts homogènies de graus $0,1,2,3$ són, respectivament, $0$, $-z$, $-(x-1)z+(y+1)z$ i $(x-1)(y+1)z$, i no n'hi ha de grau superior."
+      ],
+      "fragments_errats": [
+        "En els increments $(u,v,w)$, no hi ha terme de grau $0$, ja que $f(p)=1\\cdot(-1)\\cdot0=0$, i la part homogènia de grau $1$ és $-w-uw+vw=-z-(x-1)z+(y+1)z$.",
+        "No hi ha termes de grau $2$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Per tant, les parts homogènies de graus $0,1,2,3$ són, respectivament, $0$, $-z-(x-1)z+(y+1)z$, $0$ i $(x-1)(y+1)z$, i no n'hi ha de grau superior."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la part homogènia de grau $1$ és $-w-uw+vw=-z-(x-1)z+(y+1)z$",
+        "inici": 93,
+        "fi": 153,
+        "tipus": "calcul",
+        "explicacio": "En escalar simultàniament els increments com $(u,v,w)\\mapsto(\\lambda u,\\lambda v,\\lambda w)$, el terme $-w$ adquireix un factor $\\lambda$, però $-uw+vw$ adquireix un factor $\\lambda^2$. Per tant, aquests tres termes no formen una part homogènia de grau $1$: els dos productes són de grau $2$.",
+        "correccio": "La part homogènia de grau $1$ és $-w=-z$, i la de grau $2$ és $-uw+vw=-(x-1)z+(y+1)z$.",
+        "pista": "Quin factor de $\\lambda$ adquireix cadascun dels termes $-w$, $-uw$ i $vw$ en substituir $(u,v,w)$ per $(\\lambda u,\\lambda v,\\lambda w)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El desenvolupament previ és correcte, però la separació per graus confon els termes lineals amb els quadràtics: $-w$ té grau $1$, $-uw+vw$ té grau $2$ i $uvw$ té grau $3$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "la part homogènia de grau $1$ és $-w-uw+vw=-z-(x-1)z+(y+1)z$",
+            "defensa": "En escalar simultàniament els increments per $\\lambda$, el terme $-w$ queda multiplicat per $\\lambda$, però $-uw+vw$ queda multiplicat per $\\lambda^2$. Per tant, $-w$ és la part homogènia de grau $1$, mentre que $-uw+vw$ és de grau $2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han inclòs erròniament els termes quadràtics $-uw$ i $vw$ dins la part homogènia de grau $1$. La part correcta de grau $1$ és només $-w=-z$."
+          },
+          {
+            "fragment": 2,
+            "cita": "No hi ha termes de grau $2$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Per tant, les parts homogènies de graus $0,1,2,3$ són, respectivament, $0$, $-z-(x-1)z+(y+1)z$, $0$ i $(x-1)(y+1)z$",
+            "defensa": "Si s'accepta l'assignació errònia del fragment anterior, els termes $-uw+vw$ ja s'han col·locat en el grau $1$ i queda aparentment buida la part de grau $2$. Tanmateix, a partir del desenvolupament correcte $-w-uw+vw+uvw$, els termes $-uw+vw$ tenen grau $2$. Així, la conclusió és coherent amb l'error anterior però matemàticament incorrecta; la defensa només aguanta com a conseqüència d'aquell error.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La part homogènia de grau $2$ no és nul·la, sinó $-uw+vw=-(x-1)z+(y+1)z$. En conseqüència, la llista correcta de les parts de graus $0,1,2,3$ és $0$, $-z$, $-(x-1)z+(y+1)z$ i $(x-1)(y+1)z$. El terme de grau $3$ i l'absència de graus superiors sí que són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19899,
+              "input_tokens": 5273,
+              "output_tokens": 2313,
+              "cached_tokens": 5111
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7396,
+              "input_tokens": 3811,
+              "output_tokens": 929,
+              "cached_tokens": 3423
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "la part homogènia de grau $1$ és $-w-uw+vw=-z-(x-1)z+(y+1)z$",
+                "defensa": "En escalar simultàniament els increments per $\\lambda$, el terme $-w$ queda multiplicat per $\\lambda$, però $-uw+vw$ queda multiplicat per $\\lambda^2$. Per tant, $-w$ és la part homogènia de grau $1$, mentre que $-uw+vw$ és de grau $2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han inclòs erròniament els termes quadràtics $-uw$ i $vw$ dins la part homogènia de grau $1$. La part correcta de grau $1$ és només $-w=-z$."
+              },
+              {
+                "fragment": 2,
+                "cita": "No hi ha termes de grau $2$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Per tant, les parts homogènies de graus $0,1,2,3$ són, respectivament, $0$, $-z-(x-1)z+(y+1)z$, $0$ i $(x-1)(y+1)z$",
+                "defensa": "Si s'accepta l'assignació errònia del fragment anterior, els termes $-uw+vw$ ja s'han col·locat en el grau $1$ i queda aparentment buida la part de grau $2$. Tanmateix, a partir del desenvolupament correcte $-w-uw+vw+uvw$, els termes $-uw+vw$ tenen grau $2$. Així, la conclusió és coherent amb l'error anterior però matemàticament incorrecta; la defensa només aguanta com a conseqüència d'aquell error.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La part homogènia de grau $2$ no és nul·la, sinó $-uw+vw=-(x-1)z+(y+1)z$. En conseqüència, la llista correcta de les parts de graus $0,1,2,3$ és $0$, $-z$, $-(x-1)z+(y+1)z$ i $(x-1)(y+1)z$. El terme de grau $3$ i l'absència de graus superiors sí que són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Escriure $P_k$ per a cada $k$",
+      "pas": "concloure",
+      "fragments": [
+        "Sumant les parts homogènies fins al grau corresponent, obtenim $P_0=0$, $P_1=-z$ i $P_2=-z-(x-1)z+(y+1)z$.",
+        "Per a tot $k\\geq3$, s'inclou també el terme cúbic i queda $P_k=-z-(x-1)z+(y+1)z+(x-1)(y+1)z=xyz$. Per tant, per a $k\\geq3$ el polinomi de Taylor coincideix amb $f$ i el residu és idènticament nul."
+      ],
+      "fragments_errats": [
+        "Sumant les parts homogènies fins al grau corresponent, obtenim $P_0=0$, $P_1=-z$ i $P_2=-z-(x-1)z+(y+1)z$.",
+        "Per a $k=3$ encara val $P_3=P_2$, i per a tot $k\\geq4$ s'inclou també el terme cúbic i queda $P_k=-z-(x-1)z+(y+1)z+(x-1)(y+1)z=xyz$. Per tant, per a $k\\geq4$ el polinomi de Taylor coincideix amb $f$ i el residu és idènticament nul."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Per a $k=3$ encara val $P_3=P_2$",
+        "inici": 0,
+        "fi": 32,
+        "tipus": "calcul",
+        "explicacio": "El polinomi $P_3$ recull totes les parts homogènies de grau $\\leq3$, i la de grau $3$, $(x-1)(y+1)z$, no és nul·la. Per exemple, en el punt $(2,0,1)$ aquesta part val $1$: allà $P_2=-1$, però $P_3=0$.",
+        "correccio": "$P_3=P_2+(x-1)(y+1)z=xyz$: el terme cúbic s'inclou per a tot $k\\geq3$, i des d'aquest grau el polinomi de Taylor coincideix amb $f$ i el residu és idènticament nul.",
+        "pista": "Calcula $P_2$ i $P_3$ en el punt $(2,0,1)$ a partir de les parts homogènies de la part anterior."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per a $k=3$ encara val $P_3=P_2$",
+            "gravetat": "error",
+            "explicacio": "El polinomi $P_3$ recull totes les parts homogènies de grau $\\leq3$, i la de grau $3$, $(x-1)(y+1)z$, no és nul·la. Per exemple, en el punt $(2,0,1)$ aquesta part val $1$: allà $P_2=-1$, però $P_3=0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. El canvi de variables està ben fet, l'expansió del producte és correcta, els termes s'agrupen adequadament segons el grau en els increments i s'obtenen tots els polinomis de Taylor indicats a la solució de referència. També és correcta la conclusió que, per a tot $k\\geq 3$, $P_k=f=xyz$ i el residu és idènticament nul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4346,
+          "input_tokens": 3036,
+          "output_tokens": 562,
+          "cached_tokens": 3033
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1628,
+          "input_tokens": 3261,
+          "output_tokens": 120,
+          "cached_tokens": 2747
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410062.2058253
+}

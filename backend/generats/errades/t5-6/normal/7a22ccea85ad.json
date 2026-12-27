@@ -1,0 +1,196 @@
+{
+  "id": "7a22ccea85ad",
+  "exercici": "t5-6",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics segons $k$",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x=x+ky=0$ i $f_y=kx+y=0$. La matriu d'aquest sistema homogeni és $\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$ i el seu determinant val $1-k^2$.",
+        "Si $k\\neq\\pm1$, el determinant és no nul i el sistema només té la solució $(x,y)=(0,0)$. Si $k=1$, les dues equacions es redueixen a $x+y=0$, mentre que, si $k=-1$, es redueixen a $x-y=0$.",
+        "Per tant, si $k\\neq\\pm1$ l'únic punt crític és $(0,0)$; si $k=1$ ho són tots els punts de la recta $y=-x$, i si $k=-1$ ho són tots els punts de la recta $y=x$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x=x+ky=0$ i $f_y=kx+y=0$. La matriu d'aquest sistema homogeni és $\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$ i el seu determinant val $1-k^2$.",
+        "Si $k\\neq\\pm1$, de $x+ky=0$ obtenim $y=-x/k$ i, substituint a l'altra equació, el sistema només té la solució $(x,y)=(0,0)$. Si $k=1$, les dues equacions es redueixen a $x+y=0$, mentre que, si $k=-1$, es redueixen a $x-y=0$.",
+        "Per tant, si $k\\neq\\pm1$ l'únic punt crític és $(0,0)$; si $k=1$ ho són tots els punts de la recta $y=-x$, i si $k=-1$ ho són tots els punts de la recta $y=x$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "de $x+ky=0$ obtenim $y=-x/k$",
+        "inici": 16,
+        "fi": 44,
+        "tipus": "hipotesi",
+        "explicacio": "La condició $k\\neq\\pm1$ encara permet $k=0$, però el pas $y=-x/k$ divideix per $k$ i només és vàlid si $k\\neq0$. Encara que per $k=0$ la solució també sigui l'origen, el raonament escrit no cobreix aquest cas.",
+        "correccio": "Cal mantenir l'argument del determinant: si $k\\neq\\pm1$, aleshores $1-k^2\\neq0$ i el sistema homogeni té únicament la solució $(0,0)$. Alternativament, caldria separar abans el cas $k=0$.",
+        "pista": "Refés el càlcul del fragment, pas a pas, amb $k=2$, $k=\\frac12$ i $k=0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació dels punts crítics i la classificació segons $k$ són correctes. Només hi ha una llacuna en la justificació del cas $k\\neq\\pm1$: cal separar $k=0$ o emprar directament que el determinant és no nul.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $k\\neq\\pm1$, de $x+ky=0$ obtenim $y=-x/k$",
+            "defensa": "La hipòtesi $k\\neq\\pm1$ no implica $k\\neq0$: inclou el cas $k=0$. Si $k\\neq0$, l'aïllament $y=-x/k$ és vàlid i la substitució permet obtenir la solució nul·la. Però, per a $k=0$, la divisió per $k$ no està definida; en aquest cas cal resoldre directament $x=0$ i $y=0$, o bé usar que el determinant $1-k^2$ és no nul. La defensa no aguanta per a tot el cas anunciat.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha dividit per $k$ sota una hipòtesi que no n'exclou el valor zero. Això deixa sense justificar el cas $k=0$, encara que la conclusió que l'única solució és $(0,0)$ sigui correcta també en aquest cas."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16264,
+              "input_tokens": 6268,
+              "output_tokens": 1776,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5493,
+              "input_tokens": 4234,
+              "output_tokens": 573,
+              "cached_tokens": 3905
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $k\\neq\\pm1$, de $x+ky=0$ obtenim $y=-x/k$",
+                "defensa": "La hipòtesi $k\\neq\\pm1$ no implica $k\\neq0$: inclou el cas $k=0$. Si $k\\neq0$, l'aïllament $y=-x/k$ és vàlid i la substitució permet obtenir la solució nul·la. Però, per a $k=0$, la divisió per $k$ no està definida; en aquest cas cal resoldre directament $x=0$ i $y=0$, o bé usar que el determinant $1-k^2$ és no nul. La defensa no aguanta per a tot el cas anunciat.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha dividit per $k$ sota una hipòtesi que no n'exclou el valor zero. Això deixa sense justificar el cas $k=0$, encara que la conclusió que l'única solució és $(0,0)$ sigui correcta també en aquest cas."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades de segon ordre són $f_{xx}=1$, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=k$, $f_{yx}=\\frac{\\partial}{\\partial x}(f_y)=k$ i $f_{yy}=1$. Com que $f$ és quadràtica, aquestes derivades són constants.",
+        "Així, $Hf(x,y)=\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$ per a tot $(x,y)$, amb $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=2>0$."
+      ],
+      "fragments_errats": [
+        "Les derivades de segon ordre són $f_{xx}=1$, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=k$, $f_{yx}=\\frac{\\partial}{\\partial x}(f_y)=k$ i $f_{yy}=1$. Com que $f$ és quadràtica, aquestes derivades són constants.",
+        "Així, $Hf(x,y)=\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$ per a tot $(x,y)$, amb $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=2>0$; per tant, $\\det Hf>0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$\\operatorname{tr}Hf=2>0$; per tant, $\\det Hf>0$",
+        "inici": 94,
+        "fi": 142,
+        "tipus": "logica",
+        "explicacio": "Una traça positiva no implica que el determinant sigui positiu: per a $k=2$, la hessiana té traça $2$ però determinant $1-2^2=-3<0$. La traça és la suma dels valors propis, mentre que el determinant n'és el producte, que pot ser negatiu.",
+        "correccio": "Cal dir només que $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=2>0$; el determinant és positiu si $|k|<1$, nul si $|k|=1$ i negatiu si $|k|>1$.",
+        "pista": "Calcula la traça i el determinant de la hessiana per a $k=0$ i per a $k=2$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la hessiana, del determinant i de la traça és correcte, però la conclusió final sobre el signe del determinant és incorrecta perquè depèn de $k$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "amb $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=2>0$; per tant, $\\det Hf>0$.",
+            "defensa": "La traça positiva no implica que el determinant sigui positiu. En aquest cas concret, $\\det Hf=1-k^2$: és positiu només si $|k|<1$, nul si $k=\\pm1$ i negatiu si $|k|>1$; per exemple, per a $k=2$ val $-3$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió $\\det Hf>0$ és falsa per a $|k|\\geq1$. Cal distingir els casos segons el valor de $k$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12385,
+              "input_tokens": 6260,
+              "output_tokens": 1313,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 18777,
+              "input_tokens": 4362,
+              "output_tokens": 333,
+              "cached_tokens": 3902
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=2>0$; per tant, $\\det Hf>0$.",
+                "defensa": "La traça positiva no implica que el determinant sigui positiu. En aquest cas concret, $\\det Hf=1-k^2$: és positiu només si $|k|<1$, nul si $k=\\pm1$ i negatiu si $|k|>1$; per exemple, per a $k=2$ val $-3$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió $\\det Hf>0$ és falsa per a $|k|\\geq1$. Cal distingir els casos segons el valor de $k$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar l'origen quan $k\\neq\\pm1$",
+      "pas": "classificar_no_degenerat",
+      "fragments": [
+        "Suposem primer que $|k|<1$. Aleshores $\\det Hf=1-k^2>0$ i $\\operatorname{tr}Hf=2>0$, de manera que la hessiana és definida positiva i, pel teorema de condicions suficients d'extrem, $(0,0)$ és un mínim local estricte.",
+        "A més, $f(x,y)=\\frac12\\begin{pmatrix}x&y\\end{pmatrix}Hf\\begin{pmatrix}x\\\\y\\end{pmatrix}$ és positiva per a $(x,y)\\neq(0,0)$ i val zero a l'origen. Per tant, quan $|k|<1$, l'origen és també l'únic mínim absolut.",
+        "Si $|k|>1$, tenim $\\det Hf=1-k^2<0$, de manera que la hessiana és indefinida. En efecte, $f(t,t)=(1+k)t^2$ i $f(t,-t)=(1-k)t^2$ tenen signes oposats per a $t\\neq0$.",
+        "Així, quan $|k|>1$, l'origen és un punt de sella."
+      ]
+    },
+    {
+      "titol": "Estudiar els casos $k=\\pm1$",
+      "pas": "casos_degenerats",
+      "fragments": [
+        "Si $k=1$, podem escriure $f(x,y)=\\frac12(x^2+2xy+y^2)=\\frac12(x+y)^2\\geq0$. La funció val zero exactament sobre la recta $y=-x$, que és el conjunt de punts crítics.",
+        "Per a qualsevol punt $a$ d'aquesta recta es compleix $f(a)=0\\leq f(x,y)$ per a tot $(x,y)$, però en qualsevol bola centrada en $a$ hi ha altres punts de la recta amb el mateix valor. Per tant, si $k=1$, cada punt crític és un mínim local i absolut no estricte.",
+        "Si $k=-1$, anàlogament, $f(x,y)=\\frac12(x^2-2xy+y^2)=\\frac12(x-y)^2\\geq0$, i la igualtat es dona exactament sobre la recta $y=x$. Com que en qualsevol entorn d'un punt d'aquesta recta hi ha altres punts amb valor zero, cada punt crític és un mínim local i absolut no estricte.",
+        "Així, en els dos casos degenerats $k=\\pm1$ hi ha una recta sencera de mínims absoluts no estrictes, tots amb valor $f=0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa, rigorosa i coincideix amb la solució de referència. Determina correctament els punts crítics per a tots els valors de k, classifica l'origen mitjançant la hessiana quan k\\neq\\pm1 i tracta directament els casos degenerats k=\\pm1, distingint adequadament entre mínims estrictes i no estrictes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8768,
+          "input_tokens": 3533,
+          "output_tokens": 1186,
+          "cached_tokens": 3530
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2640,
+          "input_tokens": 4256,
+          "output_tokens": 232,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410117.792582
+}

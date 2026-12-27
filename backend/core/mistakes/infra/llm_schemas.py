@@ -4,6 +4,15 @@ from core.mistakes.domain.values.llm_outputs import EXPLANATION_GRADES, NO_MISTA
 from core.mistakes.domain.values.mistake_kind import PROBLEM_MISTAKE_KINDS, THEORY_MISTAKE_KINDS
 from core.shared.llm.client import JsonObject
 
+# A hint that turns the wrong claim into a question («garanteix…?») tells the student which claim is wrong.
+_HINT: JsonObject = {
+    "type": "string",
+    "description": "Una comprovació concreta que l'alumne pot fer (avaluar en un punt, comparar dos valors o dos casos, "
+    "repassar una per una les condicions d'una definició) i que, un cop feta, li fa veure l'error. No diguis quina "
+    "afirmació falla, no la converteixis en pregunta («garanteix…?», «és realment…?», «n'hi ha prou amb…?», «per a tot…?») i "
+    "no avancis què en sortirà.",
+}
+
 
 def generation_schema(theory: bool = False) -> JsonObject:
     props: JsonObject = {
@@ -23,7 +32,7 @@ def generation_schema(theory: bool = False) -> JsonObject:
                     },
                     "explicacio": {"type": "string"},
                     "correccio": {"type": "string"},
-                    "pista": {"type": "string"},
+                    "pista": _HINT,
                 },
             },
         },
@@ -155,7 +164,7 @@ def corruption_schema(n_fragments: int, theory: bool = False) -> JsonObject:
             "tipus": {"type": "string", "enum": list(THEORY_MISTAKE_KINDS if theory else PROBLEM_MISTAKE_KINDS)},
             "explicacio": {"type": "string"},
             "correccio": {"type": "string"},
-            "pista": {"type": "string"},
+            "pista": _HINT,
         },
     }
 

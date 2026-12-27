@@ -40,6 +40,7 @@ async function viewAfirmacionsInici() {
   crumbs([["Inici", "#/"], ["Cert o fals", null]]);
   const req = routeReq;
   const root = $("#view-afirmacions");
+  cfPagina(false);
   root.replaceChildren(carregant());
   const data = await getCfFonts(true);
   if (req !== routeReq) return;
@@ -62,6 +63,13 @@ async function viewAfirmacionsInici() {
 
 /* ---------- a quiz ---------- */
 
+function cfPagina(taula) {
+  // The list is a page; a quiz is a workspace: the sheet scrolls and the study dock opens beside it.
+  $("#view-afirmacions").classList.toggle("page", !taula);
+  $("#view-afirmacions").classList.toggle("work", taula);
+  workspace(taula);
+}
+
 async function viewAfirmacions(fontId) {
   show("afirmacions");
   const req = routeReq;
@@ -71,6 +79,7 @@ async function viewAfirmacions(fontId) {
   CF.busy = false;
   CF.espera = "";
   if (!CF.resultat) CF.q = null;
+  cfPagina(false);
   $("#view-afirmacions").replaceChildren(carregant());
   const data = await getCfFonts();
   if (req !== routeReq) return;
@@ -98,7 +107,12 @@ function cfShell(tema) {
     ? el("h1", { class: "title" }, math(el("span", { text: `Tema ${CF.tema}. ${tema.titol}` })))
     : el("h1", { class: "title" }, el("span", { class: "doc-label", text: etiquetaCurta(CF.item.etiqueta) }),
         CF.item.nom ? math(el("span", { text: ` ${CF.item.nom}` })) : null);
-  $("#view-afirmacions").replaceChildren(
+  cfPagina(true);
+  const root = $("#view-afirmacions");
+  const full = el("div", { class: "page" });
+  root.replaceChildren(el("div", { class: "quiz-scroll", id: "cf-scroll" }, full));
+  estudi = muntaEstudi({ host: root, tema: CF.tema, teoria: CF.item ? [CF.item] : [] });
+  full.append(
     el("header", { class: "page-head" }, titol, el("div", { class: "tools", id: "cf-controls" }, dificultats, genera, nova)),
     // Not through math(): «$…$» is the syntax, not a formula.
     el("p", { class: "lede", text: "Encertar val el 30 %; justificar-ho, el 70 %. Fórmules entre $…$." }),
@@ -107,7 +121,7 @@ function cfShell(tema) {
     el("ol", { class: "quiz", id: "cf-list" }),
     el("div", { class: "quiz-bar hidden", id: "cf-bar" },
       el("div", { class: "marks-status", id: "cf-status", role: "status" }),
-      el("div", { class: "marks-actions", id: "cf-actions" })));
+      el("div", { class: "marks-actions" }, el("span", { class: "dock-tools" }, ...estudi.botons()), el("div", { class: "marks-actions-own", id: "cf-actions" }))));
 }
 
 // In sessionStorage: the quiz is shared, and what one student wrote must not be there for the next one.
@@ -162,7 +176,15 @@ function cfReset() {
   $("#cf-nova").classList.remove("hidden");
   $("#cf-result").classList.add("hidden");
   $("#cf-avis").replaceChildren();
+  estudi?.acaba(false);
+  estudi?.treuGrafic();
   cfBar();
+}
+
+function cfGrafic(a, i) {
+  // The function of this statement, if it defines one that can be drawn: most are about an abstract f and have no button.
+  const visual = graficDe({ enunciat: a.enunciat, tema: CF.tema, id: "" });
+  return visual && estudi.botoGrafic("Visualitza", { visual, clau: a.id, label: `Gràfic, afirmació ${i + 1}`, nom: `Visualitza l'afirmació ${i + 1}` });
 }
 
 function cfOferirGenerar() {
@@ -242,7 +264,9 @@ function cfResposta(id) {
 }
 
 function cfRender() {
+  estudi?.acaba(!!CF.resultat);
   $("#cf-list").replaceChildren(...CF.q.afirmacions.map((a, i) => (CF.resultat ? cfCorregida(a, i) : cfPregunta(a, i))));
+  estudi?.pintaBotons();
   cfBar();
 }
 
@@ -276,7 +300,7 @@ function cfPregunta(a, i) {
   renderPreview();
   mostra();
 
-  const eines = el("div", { class: "quiz-tools" });
+  const eines = el("div", { class: "quiz-tools" }), grafic = cfGrafic(a, i);
   const posaPista = (text) => {
     const p = math(el("p", { class: "hint-text", tabindex: "-1", text }));
     eines.replaceChildren(p);
@@ -312,7 +336,7 @@ function cfPregunta(a, i) {
     el("div", { class: "quiz-body" },
       math(el("div", { class: "course quiz-statement" }, el("span", { class: "sr", text: `Afirmació ${i + 1}. ` }), a.enunciat)),
       el("div", { class: "quiz-row" }, verdict, el("span", { class: "quiz-concept", text: a.concepte })),
-      resposta, eines));
+      resposta, el("div", { class: "quiz-tools" }, eines, grafic)));
 }
 
 function cfCorregida(a, i) {
@@ -350,6 +374,8 @@ function cfCorregida(a, i) {
   const items = (s.teoria || []).map((id) => CF.resultat.teoria?.[id]).filter(Boolean);
   if (items.length) sol.append(theoryButton(`Teoria (${items.length})`, "Teoria", items));
   if (!res.encert) sol.open = true;
+  const grafic = cfGrafic(a, i);
+  if (grafic) body.append(el("div", { class: "quiz-tools" }, grafic));
   body.append(sol);
   linkCitations(body, CF.tema);
   return el("li", { class: "quiz-item", id: `cf-${a.id}` },
@@ -448,6 +474,6 @@ function cfResultat() {
       r.resum ? math(el("p", { text: r.resum })) : null),
     el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA }));
   box.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: suau() });
+  $("#cf-scroll").scrollTo({ top: 0, behavior: suau() });
   box.focus({ preventScroll: true });
 }

@@ -14,7 +14,7 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Cert o fals | `#/afirmacions` | Decides whether 6–10 statements are true or false and justifies each one | Quizzes generated and verified in advance; grading plus sympy | Available | [docs/cert-o-fals.md](docs/cert-o-fals.md) |
 | Contraexemples | `#/contraexemples` | Writes a function whose properties at the origin look incompatible, with certificates | None: sympy only | Beta | [docs/contraexemples.md](docs/contraexemples.md) |
 | Ordena la demostració | `#/ordena` | Rebuilds a proof of the notes from its shuffled lines, some of them wrong | None: marked in code | Available | [docs/ordena.md](docs/ordena.md) |
-| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Beta | [docs/visualitzador.md](docs/visualitzador.md) |
+| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Available | [docs/visualitzador.md](docs/visualitzador.md) |
 
 `#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
 of tutor sessions.

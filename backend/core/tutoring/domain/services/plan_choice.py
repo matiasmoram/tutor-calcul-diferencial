@@ -12,6 +12,7 @@ from core.tutoring.domain.services.turn_reading import (
 from core.tutoring.domain.values.diagnosis import OTHER_MISTAKE
 from core.tutoring.domain.values.plan import Plan
 
+_NOT_CONFIRMED = "El diagnòstic donava l'exercici per resolt i el guardià no ho confirma: no es tanca."
 STUCK_TURNS_AT_TOP_TO_SHOW = 2  # stuck turns at level 3 after which the step is shown without an explicit request
 
 
@@ -21,11 +22,13 @@ def choose_plan(turn: TurnReading) -> Plan:
 
 def choose_plan_without_closing(turn: TurnReading) -> Plan:
     """The guard does not confirm that the exercise is solved. The student is asked for the whole argument, with nothing
-    said about whether it is right; asked already, the turn goes on like any other."""
-    if turn.before.last_action != "demanar_justificacio":
+    said about whether it is right; asked already, the turn goes on like any other, unless there is no step left: what
+    follows then is the conclusion."""
+    if turn.target is None or turn.before.last_action != "demanar_justificacio":
         return _whole_argument(turn)
     rules = (rule for rule in _RULES if rule is not _closing)
-    return next((plan for rule in rules if (plan := rule(turn)) is not None), None) or _hint(turn)
+    plan = next((plan for rule in rules if (plan := rule(turn)) is not None), None) or _hint(turn)
+    return plan.model_copy(update={"reason": f"{_NOT_CONFIRMED} {plan.reason}"})
 
 
 def _after_closing(turn: TurnReading) -> Plan | None:
@@ -69,7 +72,7 @@ def _closing(turn: TurnReading) -> Plan | None:
 def _whole_argument(turn: TurnReading) -> Plan:
     return Plan(
         action="demanar_justificacio",
-        reason="El diagnòstic donava l'exercici per resolt i el guardià no ho confirma: no es tanca.",
+        reason=_NOT_CONFIRMED,
         target_step=turn.target,
         hint_level=turn.current,
         suggested_question=(

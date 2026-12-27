@@ -175,7 +175,8 @@ def diagnosis_user(state: SessionState, history: Sequence[ChatMessage]) -> str:
 {transcript(history)}
 </conversa>
 
-Diagnostica l'ÚLTIM missatge de l'alumne, tenint en compte tota la conversa."""
+Diagnostica l'ÚLTIM missatge de l'alumne, tenint en compte tota la conversa.
+Abans de decidir l'estat dels passos, busca els errors: repassa una per una les afirmacions i justificacions de l'últim missatge i pregunta't si cada una és certa i si s'aplica amb les hipòtesis que exigeix, encara que el resultat sigui el bo. Un pas on hi ha un d'aquests errors és "erroni", no "completat", i la seva "cita" és la frase equivocada. Un cas o una justificació que l'alumne encara no ha escrit no és un error: el pas queda "en_curs". Només ho és si n'ha tret una conclusió falsa o si dona per demostrat el que no ho està."""
 
 
 def plan_text(plan: Plan, content: str) -> str:

@@ -19,6 +19,8 @@ def test_diagnosis_schema_uses_closed_enums() -> None:
     assert "altre" in props["errors_detectats"]["items"]["enum"]
     assert schema["required"] == DIAGNOSIS_KEYS == list(props)
     assert DIAGNOSIS_KEYS[0] == "evidencia" and DIAGNOSIS_KEYS[-1] == "teoria_pregunta"
+    # The model writes in this order: a step decided before looking for its mistakes is credited with them.
+    assert DIAGNOSIS_KEYS.index("error_altre") < DIAGNOSIS_KEYS.index("estat_passos")
 
 
 def test_only_a_closing_lets_the_guard_refute_the_diagnosis() -> None:

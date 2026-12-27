@@ -80,14 +80,14 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
   student is asked for the whole argument in one message; asked already, the turn goes on like any other.
 - **A question gets its answer.** Few questions are about a notion: most ask «vaig bé?» or «per on començo?». To a
   student on track the tutor answers with what they wrote, without the next step in sight (with it, the reply jumps
-  there); to one who is stuck or lost it says what the step is for. Neither moves the hint ladder.
+  there); to one who doubts, is stuck or lost it says what the step is for. Neither moves the hint ladder.
 - **No dead end.** A mistake repeated at the top of the ladder, or a request for the solution after an attempt, shows
   the step.
 
 ### Content gate
 
 Per target step: level 1 releases the step's objective, level 2 adds the strategy idea and the theory the step cites,
-level 3 adds the worked detail. Completed and already shown steps are always released. The final result is released
+level 3 adds the worked detail. What a higher level already told the student is not a leak later. Completed and already shown steps are always released. The final result is released
 only when the plan allows stating it. Items listed in `teoria_reservada` (and any item of the notes whose `problemes`
 field cites this problem) solve the exercise outright: only the diagnosis and the judge see them.
 

@@ -43,5 +43,11 @@ def test_a_serious_fault_beside_one_of_degree() -> None:
     assert not tolerable(_plan("pista"), _rejected(TOO_MUCH, "revela_pas_futur"))
 
 
+def test_too_much_help_at_the_top_level_may_be_the_whole_step() -> None:
+    top = _plan("pista").model_copy(update={"hint_level": 3})
+    assert not tolerable(top, _rejected(TOO_MUCH)) and tolerable(top, _rejected(OFF_QUESTION))
+    assert not tolerable(_plan("explicar_concepte"), _rejected(TOO_MUCH), reached=3)
+
+
 def test_the_question_of_the_sheet_is_better_than_a_rejected_draft() -> None:
     assert not tolerable(_plan("questionar_error", "Per quins camins ho has provat?"), _rejected(TOO_MUCH))

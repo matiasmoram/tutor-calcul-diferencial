@@ -1720,7 +1720,7 @@ function renderTrace(t, open) {
       [...t.crides.map((c) => `${c.stage} ${(c.latency_ms / 1000).toFixed(1)} s, ${c.input_tokens} + ${c.output_tokens} tokens`),
         `Total ${(t.latencia_ms / 1000).toFixed(1)} s`].join("\n") }));
 
-  const rejected = t.intents.filter((a) => !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
+  const rejected = t.intents.filter((a, i) => i !== t.tolerat && !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
   const summary = el("summary", {},
     el("span", { class: "n", text: `Torn ${t.torn}` }),
     badge(LABELS.desorientacio[d.nivell_desorientacio], LABELS.desorientacioClass[d.nivell_desorientacio]),

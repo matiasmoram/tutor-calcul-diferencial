@@ -227,7 +227,7 @@ class TurnHandler:
             if attempt.verdict is not None:
                 if plan.action == "tancar" and attempt.verdict.refutes_the_diagnosis:
                     break
-                if tolerable(plan, attempt.verdict):
+                if tolerable(plan, attempt.verdict, reached):
                     tolerated = attempt
             reasons = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
             # Every rejected draft, not only the last: the writer keeps nothing between calls, and a rewrite that

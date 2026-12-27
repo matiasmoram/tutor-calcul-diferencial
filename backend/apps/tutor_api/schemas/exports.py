@@ -51,6 +51,7 @@ class ExportedTurn(BaseModel):
     resultat_proposat: str
     resultat_justificat: bool
     fallback: bool
+    amb_objeccions: bool  # sent though the guard rejected it, for faults of degree
     esborranys_rebutjats: int
     latencia_ms: int
     tokens: int
@@ -76,6 +77,7 @@ class ExportedTurn(BaseModel):
             resultat_proposat=trace.diagnosis.proposed_result,
             resultat_justificat=trace.diagnosis.result_justified,
             fallback=trace.fallback,
+            amb_objeccions=trace.tolerated is not None,
             esborranys_rebutjats=max(0, len(trace.attempts) - 1),
             latencia_ms=trace.latency_ms,
             tokens=sum(c.input_tokens + c.output_tokens for c in trace.calls),

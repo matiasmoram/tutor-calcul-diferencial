@@ -21,7 +21,8 @@ from core.tutoring.domain.exceptions import (
     TurnTimeoutException,
     TutorSessionNotFoundException,
 )
-from core.tutoring.domain.services.guard import deterministic_check
+from core.tutoring.domain.services.guard import deterministic_check, tolerable
+from core.tutoring.domain.values.guard_verdict import GuardVerdict
 from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.infra.llm_diagnoser import LLMDiagnoser
@@ -302,6 +303,60 @@ async def test_without_an_approved_draft_one_with_faults_of_degree_is_sent(
     assert out.trace.tolerated == (sent if sent is not None and verdicts[sent] else None)
     if sent is not None:
         assert out.message == ("Primer?", "Segon?", "Tercer?")[sent]
+
+
+async def test_a_second_refuted_closing_is_not_answered_with_objections_either(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """Asked already for the whole argument, the turn goes on as a hint, where faults of degree are usually tolerated."""
+    steps = dict.fromkeys(EX4C.step_ids, "completat")
+    closing = diagnosis_json(
+        steps=steps,
+        intencio="proposa_resultat",
+        resultat_proposat="correcte",
+        resultat_justificat=True,
+        nivell_desorientacio="en_cami",
+    )
+    refuted: JsonObject = {"veredicte": "rebutjat", "infraccions": ["diagnostic_equivocat"], "explicacio": "x"}
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": ["no_respon_a_l_alumne"], "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [closing] * 2,
+            Stage.REPLY: [{"text": "Molt bé!"}, {"text": "Com ho justifiques?"}, {"text": "Molt bé!"}]
+            + [{"text": "I ara?"}] * 3,
+            Stage.GUARD: [refuted, OK, refuted, nuance, nuance, nuance],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    first = await t.turns.handle(TurnHandlerInput(session_id=sid, text="El límit és 0"))
+    second = await t.turns.handle(TurnHandlerInput(session_id=sid, text="El límit és 0, segur"))
+    assert first.trace.plan.action == "demanar_justificacio"
+    assert tolerable(second.trace.plan, GuardVerdict.model_validate(nuance)), second.trace.plan
+    assert second.trace.fallback and second.trace.tolerated is None
+
+
+async def test_the_level_already_reached_counts_in_a_question(session_provider: SQLModelSessionProvider) -> None:
+    """The theory released with it can be cited, and too much help can be the whole step."""
+    lost = diagnosis_json(intencio="demana_pista", nivell_desorientacio="perdut")
+    question = diagnosis_json(intencio="pregunta_conceptual", nivell_desorientacio="en_cami")
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": NUANCE, "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [lost, lost, lost, question],
+            Stage.REPLY: [{"text": "Com ho faries?"}] * 6,
+            Stage.GUARD: [OK, OK, OK, nuance, nuance, nuance],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    for text in ("no sé res", "ho he provat amb x=0 i em dona 0", "continuo igual"):
+        hint = await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))
+    target = hint.trace.plan.target_step
+    assert target and hint.trace.state.level_per_step[target] == 3
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="vaig bé?"))
+    assert out.trace.plan.hint_level == 0 and out.trace.fallback
+    assert {r.item_id for r in EX4C.step(target).theory} <= set(out.trace.allowed_theory)
 
 
 async def test_only_a_closing_can_be_refuted(session_provider: SQLModelSessionProvider) -> None:

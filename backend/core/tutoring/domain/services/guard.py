@@ -10,6 +10,7 @@ from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.services.citations import CITATION, CitationKey, citation_key, citation_keys
 from core.shared.math.latex_cas import explain, literal_tokens
 from core.shared.math.latex_vocabulary import unknown_commands
+from core.tutoring.domain.services.turn_reading import MAX_HINT_LEVEL
 from core.tutoring.domain.values.guard_verdict import GuardVerdict, Violation
 from core.tutoring.domain.values.plan import Action, Plan
 
@@ -33,10 +34,13 @@ _TOLERATED: Mapping[Action, frozenset[Violation]] = {
 CAS_ERROR_PROBLEM = "comprovació CAS: error intern"
 
 
-def tolerable(plan: Plan, verdict: GuardVerdict) -> bool:
+def tolerable(plan: Plan, verdict: GuardVerdict, reached: int = 0) -> bool:
     """A rejected reply that still helps more than the authored message. A plan with its own question from the sheet has
-    a better one."""
+    a better one. `reached`: the hint level already given on the step."""
     faults = set(verdict.violations)
+    # At the top level only the judge keeps the whole step back: too much help there may be all of it.
+    if "excedeix_nivell_pista" in faults and max(plan.hint_level, reached) >= MAX_HINT_LEVEL:
+        return False
     return bool(faults) and not plan.suggested_question and faults <= _TOLERATED.get(plan.action, frozenset())
 
 

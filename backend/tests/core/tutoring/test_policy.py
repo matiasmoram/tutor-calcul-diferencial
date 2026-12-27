@@ -313,3 +313,13 @@ def test_a_fraction_the_student_wrote_with_a_slash_may_be_repeated_as_a_fraction
 
     assert vetoed("He mirat on s'anul·la el gradient.")
     assert not vetoed(written)
+
+
+@pytest.mark.parametrize(
+    "written", ["9/8^2", "9/8.5", "9/8,5", "9/8/2026", "9/8!", "9/87", "19/8", "3/9/8", "9/8x", "9/8(x+1)"]
+)
+def test_a_slash_fraction_that_goes_on_is_not_the_fraction_it_starts_with(written: str) -> None:
+    ex = COURSE.exercise("t6-4b")
+    working = diagnosis("t6-4b", intencio="mostra_treball", nivell_desorientacio="en_cami")
+    plan, _ = decide(ex, working, SessionState(completed=["existencia"]), [f"$x={written}$"])
+    assert any(re.search(p, r"\frac{9}{8}", re.IGNORECASE) for p in plan.forbidden_patterns)

@@ -950,30 +950,42 @@ async function startSession(id, req) {
   desaUltimExercici(ex);
   renderEnunciat(ex);
   muntaDock(ex, data);
+  pintaConversa(torns);
+  ompleCompositor(llegeixEsborrany(ex.id));
+  if (enCurs) {
+    esperaTorn(id, req);
+    return;
+  }
+  recuperaEnviat(ex.id, torns);
+  // On a touch screen the focus would bring the keyboard up over the statement.
+  if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
+}
+
+function pintaConversa(torns) {
+  const ex = state.session.exercici;
   pintaProgres();  // before the messages: the head takes its height and the conversation goes to its real end
+  $("#messages").replaceChildren();
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
     addResposta(t, ex.tema);
   }
   renderProf();
-  ompleCompositor(llegeixEsborrany(ex.id));
-  if (enCurs) {
-    esperaTorn(id, req);
-    return;
-  }
-  const enviat = llegeixEnviant(ex.id);
+}
+
+function recuperaEnviat(exId, torns) {
+  // A message that was sent and never became a turn goes back to the box.
+  const enviat = llegeixEnviant(exId);
   if (enviat && torns[torns.length - 1]?.alumne !== enviat.trim()) {
     ompleCompositor(abansDe(enviat, $("#input").value));
-    desaEsborrany(ex.id, $("#input").value);
+    desaEsborrany(exId, $("#input").value);
   }
-  desaEnviant(ex.id, "");
-  // On a touch screen the focus would bring the keyboard up over the statement.
-  if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
+  desaEnviant(exId, "");
 }
 
 function esperaTorn(exId, req) {
-  // The student left (or reloaded) while the tutor was answering: the conversation is painted again when it has.
+  // The student left (or reloaded) while the tutor was answering: when it has, only the conversation is painted again.
+  // The dock and what the student has written meanwhile stay as they are.
   const text = llegeixEnviant(exId);
   if (text) addMessage("alumne", text);
   addMessage("thinking", "El tutor està escrivint…");
@@ -983,12 +995,21 @@ function esperaTorn(exId, req) {
   sess.sending = true;
   const mira = async () => {
     if (req !== sessionReq) return;
+    let ara;
     try {
-      if ((await api(`/api/sessions/${sess.session_id}`)).en_curs) { setTimeout(mira, 3000); return; }
+      ara = await api(`/api/sessions/${sess.session_id}`);
     } catch (err) {
       if (!err.status || err.status === 429) { setTimeout(mira, 3000); return; }  // the connection may come back
+      if (req === sessionReq) route();  // the page says what is wrong, or opens another conversation
+      return;
     }
-    if (req === sessionReq) route();
+    if (req !== sessionReq) return;
+    if (ara.en_curs) { setTimeout(mira, 3000); return; }
+    state.session = { ...ara.sessio, traces: ara.torns.map((t) => t.trace) };
+    $("#send").disabled = false;
+    $("#attach").disabled = false;
+    pintaConversa(ara.torns);
+    recuperaEnviat(exId, ara.torns);
   };
   setTimeout(mira, 3000);
 }

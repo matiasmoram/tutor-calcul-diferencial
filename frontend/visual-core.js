@@ -564,14 +564,16 @@ const Vis = (() => {
     const t = a / (a - b), v = f(...p(t)) - level;
     if (Math.abs(v) <= 0.1 * size) return p(t);
     // Far from the straight line: halve the edge, keeping the change of sign, and see whether the values close in on the level.
-    let lo = 0, hi = 1;
+    let lo = 0, hi = 1, u = a, w = b;  // u and w: the values at lo and hi
     for (let k = 0; k < 40; k++) {
-      const m = (lo + hi) / 2, w = f(...p(m)) - level;
-      if (!Number.isFinite(w)) return null;
-      if (Math.abs(w) <= 0.01 * size) return p(m);
-      if ((w > 0) === (a > 0)) lo = m; else hi = m;
+      const m = (lo + hi) / 2, v = f(...p(m)) - level;
+      if (!Number.isFinite(v)) return null;
+      if (Math.abs(v) <= 0.01 * size) return p(m);
+      if ((v > 0) === (a > 0)) { lo = m; u = v; } else { hi = m; w = v; }
     }
-    return null;
+    // An end on the curve itself is off it only by rounding, and nothing gets closer than that: there the two sides have
+    // met. At a jump or a pole they are still apart.
+    return Math.abs(u - w) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b)) ? p((lo + hi) / 2) : null;
   }
 
   function segments(g, level) {

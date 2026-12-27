@@ -41,16 +41,27 @@ class CourseMap:
         return Neighbourhood(
             needs=self._items(self._notes.needs(item), self._notes.everything_behind([item]), "target"),
             needed_by=self._items(self._notes.needed_by(item), self._notes.everything_after([item]), "source"),
-            exercises=_grouped(self._exercises.needed_by(item), "source", self._course.exercises),
+            exercises=_grouped(self._told(item), "source", self._course.exercises),
         )
 
     def _around_exercise(self, exercise_id: str) -> Neighbourhood:
-        """What to know before it: to understand a statement, the proofs behind its notions are not needed."""
+        """What to know before it: what its statement and its background name and, behind that, only definitions, which are
+        what a statement needs to be understood. Neither the item it proves nor the theory of its steps, unless named."""
         exercise = self._course.exercise(exercise_id)
         reserved = self._course.reserved_ids(exercise)
+        steps = {ref.item_id for step in exercise.steps for ref in step.theory}
         direct = [e for e in self._exercises.needs(exercise.id) if e.target not in reserved]
-        behind = self._meaning.everything_behind({e.target for e in direct}) - reserved
+        behind = {
+            i
+            for i in self._meaning.everything_behind({e.target for e in direct}) - reserved - steps
+            if self._course.theory[i].kind == "definicio"
+        }
         return Neighbourhood(needs=self._items(direct, behind, "target"), needed_by=[], exercises=[])
+
+    def _told(self, item: str) -> list[Edge]:
+        """The exercises that name the item, but not those it solves."""
+        solved = {ex.id for ex in self._course.exercises.values() if item in self._course.reserved_ids(ex)}
+        return [e for e in self._exercises.needed_by(item) if e.source not in solved]
 
     def _items(self, direct: list[Edge], all_of_them: Collection[str], end: str) -> list[Neighbour]:
         near = {n.id: n for n in _grouped(direct, end, self._course.theory)}

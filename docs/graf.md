@@ -33,7 +33,8 @@ uv run python scripts/propose_graph_edges.py    # the proposed layer: real model
 
 `graf.json` is generated: do not edit it. After changing `backend/teoria/`, `backend/exercicis/` or a file of
 `backend/graf/`, rebuild it; a test fails if it is stale. A notion that is found where it does not belong is corrected in
-`nocions.yaml`, which explains its own format. A proposal that is wrong is deleted from `propostes.yaml`.
+`nocions.yaml`, which explains its own format. A proposal that is wrong moves from `propostes:` to `descartades:` in
+`propostes.yaml`, and is not proposed again.
 
 ## Checks
 
@@ -66,15 +67,15 @@ reviewed them, and the page says «Proposta sense revisar».
 To be checked by a professor. The first four were compared with the PDF.
 
 - The proof of Teorema 26 (Tema 1) cites «Lema 28» for "a compact set is closed", which is Lema 27.
-- The proof of Teorema 4 (Tema 4) cites result 76 for the mean value theorem. 76 is the chain rule; it is 79.
+- The proof of Proposició 4 (Tema 4) cites result 76 for the mean value theorem. 76 is the chain rule; it is 79.
 - The proof of Teorema 20 (Tema 4) says «Com en el teorema 20», itself. It should be 18.
 - Teorema 24 (Tema 2) cites part (b) of Proposició 21, whose parts are (i) and (ii).
 - Proposició 8 (Tema 2) cites part (c) of Proposició 7; the conditions with letters are in Definició 6.
 - Proofs that cite a later item: Teorema 26 (Tema 1) uses Lemes 28, 29 and 30, placed after it. Proposició 18 (Tema 2)
   uses Proposició 20, and says it is not proved yet. Proposició 28 (Tema 2) uses the mean value theorem of Tema 3, in one
   variable. Teorema 13 (Tema 4) cites Observació 14, which is part of its proof.
-- Words used before they are defined: *fitada* (Teorema 8 and Proposició 21, defined in 33, Tema 1), *contínua*
-  (Observació 10, defined in 14, Tema 2), *entorn* (Teorema 26 of Tema 1, defined in 6 of Tema 2).
+- Words used before they are defined: *fitada* (Exemple 8 and Proposició 21, defined in 33, Tema 1), *contínua*
+  (Proposició 10, defined in 14, Tema 2), *entorn* (Teorema 26 of Tema 1, defined in 6 of Tema 2).
 - The class $\mathcal{C}^r$ is defined twice (T3.31 and T5.3), and $\mathcal{C}^1$ too (T3.20 and T3.31).
 - 46 of the 146 definitions and results are cited by no sheet; among them the rank theorems (T4.18, T4.20, T4.21),
   equivalent distances (T2.39, T2.40) and the equivalence of the definitions of a manifold (T6.4).
@@ -90,8 +91,9 @@ map.
 and the same as lists by topic, each neighbour with the words that put it there. What is further away is folded.
 `#/teoria/mapa/t2-15a` shows what to know before an exercise, and the tutor links to it from its Teoria tab.
 
-The theory of a step names its strategy, so for an exercise the student sees **only** what the statement uses and the
-background theory of the sheet, never the theory of its steps nor the item it proves (`CourseMap`, with tests).
+The theory of a step names its strategy. For an exercise the student sees what the statement names, the background theory of
+the sheet and the definitions behind them. The theory of its steps is there only if the statement or that background names
+it, and the item it proves never is, nor the exercise on the page of that item (`CourseMap`, with tests).
 
 ## Which notion a step practises
 

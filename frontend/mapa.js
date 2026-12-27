@@ -15,6 +15,11 @@ function nomExercici(id) {
   return { curt: `Exercici ${num}${part ? `(${part})` : ""}`, tema: Number(tema), href: `#/exercicis/tema-${tema}/${id}` };
 }
 
+function nomResultat(it) {
+  // A paragraph of the notes without number goes by its title.
+  return it.num != null ? etiquetaCurta(it.etiqueta) : it.nom;
+}
+
 async function viewMapa(id) {
   show("teoria");
   const path = [["Inici", "#/"], ["Teoria", "#/teoria"]];
@@ -29,16 +34,16 @@ async function viewMapa(id) {
   const items = teoria.temes.flatMap((t) => t.items);
   const byId = Object.fromEntries(items.map((it) => [it.id, it]));
   const exercici = id && EXERCICI.test(id) ? nomExercici(id) : null;
-  const titol = exercici ? `${exercici.curt} del Tema ${exercici.tema}` : id ? etiquetaCurta(byId[id].etiqueta) : "Mapa de la teoria";
+  const titol = exercici ? `${exercici.curt} del Tema ${exercici.tema}` : id ? nomResultat(byId[id]) : "Mapa de la teoria";
   crumbs([...path, ["Mapa", id ? "#/teoria/mapa" : null], ...(id ? [[titol, null]] : [])]);
 
-  const cap = id && !exercici
+  const cap = id && !exercici && byId[id].num != null
     ? el("h1", { class: "title" }, el("span", { class: "doc-label", text: titol }), math(el("span", { text: byId[id].nom ? `. ${byId[id].nom}` : "" })))
     : el("h1", { class: "title", text: titol });
   const parts = [el("header", { class: "page-head" }, cap, cercaMapa(items, llistes))];
   if (!id) {
     parts.push(el("p", { class: "mapa-intro", text: "Tria un resultat i veuràs en què es recolza i on es fa servir. Tria un exercici i veuràs què cal saber abans de començar-lo." }));
-    const teoremes = items.filter((it) => it.num != null && it.nom && it.etiqueta.startsWith("Teorema"));
+    const teoremes = items.filter((it) => it.num != null && (it.tipus === "teorema" || (it.nom || "").startsWith("Teorema")));
     parts.push(el("section", { class: "mapa-inici" },
       el("h2", { text: "Els teoremes del curs" }),
       ...bandes(teoremes.map((it) => ({ id: it.id, motius: [] })), byId)));
@@ -89,9 +94,9 @@ function cercaMapa(items, llistes) {
   // Results by label or name; exercises by «2.15a», «t2-15a» or «exercici 15».
   const camp = el("input", { type: "search", class: "field", placeholder: "Resultat o exercici", "aria-label": "Cerca un resultat o un exercici", autocomplete: "off", "aria-controls": "mapa-trobats" });
   const trobats = el("ul", { class: "mapa-trobats hidden", id: "mapa-trobats" });
-  const cap = el("p", { class: "muted hidden", role: "status", text: "Cap resultat ni exercici amb aquest nom." });
+  const cap = el("p", { class: "muted", role: "status" });
   const tot = [
-    ...items.filter((it) => it.num != null).map((it) => ({ id: it.id, nom: it.nom, etiqueta: it.etiqueta, clau: plana(`${it.etiqueta} ${it.nom || ""}`) })),
+    ...items.filter((it) => it.num != null).map((it) => ({ id: it.id, nom: it.nom, etiqueta: it.etiqueta, clau: plana(`${it.etiqueta} ${it.nom || ""} ${it.id}`) })),
     ...llistes.flatMap((l) => l.exercicis).filter((id) => EXERCICI.test(id)).map((id) => {
       const { curt, tema } = nomExercici(id);
       return { id, etiqueta: `${curt} (Tema ${tema})`, clau: plana(`${curt} (tema ${tema}) ${id} ${id.slice(1).replace("-", ".")}`) };
@@ -103,12 +108,19 @@ function cercaMapa(items, llistes) {
     trobats.replaceChildren(...bons.map((x) => el("li", {},
       el("a", { href: `#/teoria/mapa/${x.id}` }, el("span", { class: "mapa-etiqueta", text: x.etiqueta }), x.nom ? math(el("span", { text: x.nom })) : null))));
     trobats.classList.toggle("hidden", !bons.length);
-    cap.classList.toggle("hidden", !paraules.length || bons.length > 0);
+    cap.textContent = !paraules.length ? "" : bons.length ? `${bons.length} ${bons.length === 1 ? "coincidència" : "coincidències"}` : "Cap resultat ni exercici amb aquest nom.";
+    cap.classList.toggle("sr-only", bons.length > 0);
   });
   camp.addEventListener("keydown", (e) => {
     if (e.key === "Enter") trobats.querySelector("a")?.click();
   });
-  return el("search", { class: "mapa-cerca" }, camp, trobats, cap);
+  const cerca = el("search", { class: "mapa-cerca" }, camp, trobats, cap);
+  cerca.addEventListener("focusout", (e) => {
+    if (!cerca.contains(e.relatedTarget)) trobats.classList.add("hidden");
+  });
+  camp.addEventListener("focus", () => trobats.classList.toggle("hidden", !trobats.children.length));
+  trobats.addEventListener("mousedown", (e) => e.preventDefault());  // Safari does not focus a pressed link: the list would close first
+  return cerca;
 }
 
 const MOLTS = 15;  // from here on a list shows its topics closed, with how many each one has
@@ -124,7 +136,7 @@ function bandes(veins, byId, plegades = false) {
     const it = byId[n.id];
     return el("li", {},
       el("a", { href: `#/teoria/mapa/${n.id}` },
-        el("span", { class: "mapa-etiqueta", text: etiquetaCurta(it.etiqueta).replace(/^Apunts del Tema \d+, /, "") }),
+        el("span", { class: "mapa-etiqueta", text: etiquetaCurta(it.etiqueta).replace(/^Apunts del Tema \d+, §?$|^Apunts del Tema \d+, /, "") }),
         it.nom ? math(el("span", { text: it.nom })) : null),
       n.motius.length ? math(el("p", { class: "mapa-motiu", text: motiu(n) })) : null);
   };
@@ -144,7 +156,7 @@ function motiu(n) {
 function exercicisMapa(exercicis) {
   const temes = Map.groupBy(exercicis, (n) => nomExercici(n.id).tema);
   return el("section", { class: "mapa-exercicis" },
-    el("h2", { text: "Exercicis que en parlen a l'enunciat" }),
+    el("h2", { text: "Exercicis on cal saber-ho" }),
     ...[...temes].map(([tema, l]) => el("p", {}, el("span", { class: "mapa-tema", text: `Tema ${tema}` }),
       ...l.map((n) => el("a", { href: nomExercici(n.id).href, title: n.motius[0], text: nomExercici(n.id).curt.replace("Exercici ", "") })))));
 }

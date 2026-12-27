@@ -3,7 +3,8 @@
 One call reads each proof next to the results of its topic and the earlier ones, and says which it uses, on which words
 and why. Code drops what the text already says (layers `cita` and `usa`) and words that are not in the proof. A second
 call that does not know the answer sees those words and five results, and has to pick the same one. Only then the edge is
-written, with its reason, to `backend/graf/propostes.yaml`. Spends real calls.
+written, with its reason, to `backend/graf/propostes.yaml`. The items asked for get their new proposals, the others keep
+theirs, and what someone moved to `descartades` stays out. Spends real calls.
 
 Usage: uv run python scripts/propose_graph_edges.py [--items T1.26,T2.23]
 """
@@ -29,11 +30,6 @@ from settings import BACKEND_DIR, ROOT_DIR, Config
 CONCURRENCY = 6
 OPTIONS = 5
 RESULTS = ("teorema", "proposicio", "lema", "corollari", "observacio", "text")
-HEADER = """# Capa `proposada` del graf: resultats que una demostració dels apunts fa servir sense dir-los pel nom ni pel número.
-# Ho proposa un model (scripts/propose_graph_edges.py) i un segon, que no sap la resposta, ha de triar el mateix resultat
-# entre cinc. No ho ha revisat cap professor: són propostes, i el graf les marca sempre com a tals.
-"""
-
 PROPOSE = """Llegeixes una demostració d'uns apunts de Càlcul Diferencial i dius quins resultats dels apunts fa servir SENSE anomenar-los.
 
 - Un resultat es fa servir quan un pas de la demostració només és vàlid gràcies a ell. No compta que s'hi assembli, que en sigui un cas semblant ni que en parli.
@@ -95,6 +91,17 @@ async def confirmed(llm: LLMClient, course: Course, item: TheoryItem, row: dict[
     return data["resultat"] == row["resultat"]
 
 
+def merged(text: str, asked: set[str], found: list[dict[str, str]], order: list[str]) -> str:
+    """The file `text` with the proposals of the items asked for replaced by those found; its comments stay."""
+    data = yaml.safe_load(text)
+    rejected = {(r["item"], r["resultat"]) for r in data["descartades"]}
+    kept = [p for p in data["propostes"] if p["item"] not in asked]
+    new = [p for p in found if (p["item"], p["resultat"]) not in rejected]
+    data["propostes"] = sorted([*kept, *new], key=lambda p: order.index(p["item"]))
+    comments = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
+    return comments + yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=110)
+
+
 def _flat(text: str) -> str:
     return "".join(text.split())
 
@@ -118,8 +125,10 @@ async def main(args: argparse.Namespace) -> None:
 
     found = [r for rows in await asyncio.gather(*map(one, items)) for r in rows]
     path = BACKEND_DIR / "graf" / PROPOSALS_FILE
-    body = yaml.safe_dump({"propostes": found}, allow_unicode=True, sort_keys=False, width=110)
-    path.write_text(HEADER + body, encoding="utf-8", newline="\n")
+    text = merged(
+        path.read_text(encoding="utf-8"), {str(it.id) for it in items}, found, [str(i) for i in course.theory]
+    )
+    path.write_text(text, encoding="utf-8", newline="\n")
     print(f"{len(found)} edges in {path}")
 
 

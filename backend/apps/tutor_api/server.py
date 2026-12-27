@@ -21,6 +21,7 @@ from apps.tutor_api.endpoints import counterexamples as counterexample_endpoints
 from apps.tutor_api.endpoints import course as course_endpoints
 from apps.tutor_api.endpoints import exports as export_endpoints
 from apps.tutor_api.endpoints import mistakes as mistakes_endpoints
+from apps.tutor_api.endpoints import proofs as proof_endpoints
 from apps.tutor_api.endpoints import quizzes as quiz_endpoints
 from apps.tutor_api.endpoints import statistics as statistics_endpoints
 from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
@@ -32,6 +33,7 @@ from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.application.pregenerated_importer import PregeneratedImporter as MistakesImporter
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
+from core.proofs.infra.yaml_proof_source import YamlProofSource
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
@@ -173,6 +175,8 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         course = YamlCourseSource(BACKEND_DIR / "exercicis", BACKEND_DIR / "teoria").load()
         counterexamples = YamlSpecSource(BACKEND_DIR / "contraexemples" / "reptes.yaml").load()
         counterexamples.check_theory(course.theory)  # a challenge citing a missing item fails the start-up
+        proofs = YamlProofSource(BACKEND_DIR / "demostracions").load()
+        proofs.check_references(course.theory, course.misconceptions)
         await _seed_generated(sessions)
         logged = LoggedLLMClient(inner, SQLModelLLMCallRepository(sessions), log_prompts=cfg.LOG_PROMPTS)
         sympy = SympyCheckPool(max_workers=cfg.SYMPY_WORKERS, memory_limit_mb=cfg.SYMPY_WORKER_MEMORY_MB)
@@ -189,6 +193,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             sympy=sympy,
             counterexamples=counterexamples,
             verdict_cache=verdicts,
+            proofs=proofs,
             quiz_generations=SingleFlight(),
             mistake_generations=SingleFlight(),
             export_limiter=RateLimiter(EXPORT_PAGES_PER_MINUTE),
@@ -219,6 +224,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         mistakes_endpoints,
         quiz_endpoints,
         counterexample_endpoints,
+        proof_endpoints,
         export_endpoints,
         statistics_endpoints,
     ):

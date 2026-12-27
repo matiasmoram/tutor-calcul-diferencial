@@ -23,6 +23,7 @@ from core.access.infra.sqlmodel_repository import (
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
+from core.course.domain.services.course_map import CourseMap
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
 from core.proofs.domain.entities.proof import ProofCatalog
 from core.quizzes.application.quiz_provider import QuizGenerations
@@ -42,6 +43,7 @@ class AppState:
     config: Config
     sessions: SQLModelSessionProvider
     course: Course
+    course_map: CourseMap  # the knowledge graph, as a student may see it
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model
@@ -64,6 +66,10 @@ def get_config(state: AppState = Depends(get_state)) -> Config:
 
 def get_course(state: AppState = Depends(get_state)) -> Course:
     return state.course
+
+
+def get_course_map(state: AppState = Depends(get_state)) -> CourseMap:
+    return state.course_map
 
 
 def get_counterexamples(state: AppState = Depends(get_state)) -> SpecCatalog:

@@ -36,7 +36,8 @@ _SUMMARY = re.compile(r"\bresultat\s+(\d+)\s+del\s+resum", re.IGNORECASE)
 class Mention(NamedTuple):
     item_id: TheoryItemId
     layer: Layer
-    words: str
+    words: str  # as the text has them; for a formula, whose pieces say little, the name of the notion
+    in_formula: bool = False
 
 
 class _Match(NamedTuple):
@@ -44,6 +45,7 @@ class _Match(NamedTuple):
     end: int
     items: list[TheoryItemId]
     layer: Layer
+    formula_of: str = ""  # the notion, when it was found inside a formula
 
 
 class TextReader:
@@ -82,7 +84,9 @@ class TextReader:
             if all(m.end <= t.start or t.end <= m.start for t in taken):
                 taken.append(m)
         return [
-            Mention(item, m.layer, " ".join(text[m.start : m.end].split())) for m in sorted(taken) for item in m.items
+            Mention(item, m.layer, m.formula_of or " ".join(text[m.start : m.end].split()), bool(m.formula_of))
+            for m in sorted(taken)
+            for item in m.items
         ]
 
     def _numbered(self, prose: str, topic: int | None) -> Iterator[_Match]:
@@ -103,8 +107,11 @@ class TextReader:
                 continue
             items = [notion.item_id] if notion.item_id else []
             layer: Layer = "cita" if notion.kind == "result" else "usa"
-            for pattern, where in [*((p, prose) for p in words), *((p, formulas) for p in maths)]:
-                yield from (_Match(m.start(), m.end(), items, layer) for m in pattern.finditer(where))
+            for pattern in words:
+                yield from (_Match(m.start(), m.end(), items, layer) for m in pattern.finditer(prose))
+            for pattern in maths:
+                found = pattern.finditer(formulas)
+                yield from (_Match(m.start(), m.end(), items, layer, f"{notion.name}, en fórmules") for m in found)
 
 
 def build_graph(course: Course, notions: Sequence[Notion], proposed: Iterable[Edge] = ()) -> KnowledgeGraph:
@@ -120,9 +127,10 @@ def build_graph(course: Course, notions: Sequence[Notion], proposed: Iterable[Ed
 
 
 def _read(reader: TextReader, source: str, part: Part, text: str, topic: int | None, place: int) -> list[Edge]:
-    """One edge per item, layer and part, with the first words that show it; an item does not need itself."""
+    """One edge per item, layer and part, with the first words that show it, those of a formula only if
+    there are no others; an item does not need itself."""
     seen: dict[tuple[Layer, TheoryItemId], Edge] = {}
-    for m in reader.mentions(text, topic, place):
+    for m in sorted(reader.mentions(text, topic, place), key=lambda m: m.in_formula):
         if m.item_id != source:
             edge = Edge(source=source, target=m.item_id, layer=m.layer, part=part, evidence=m.words)
             seen.setdefault((m.layer, m.item_id), edge)

@@ -14,8 +14,9 @@ function tancaEstudi() {
   estudi = null;
 }
 
-function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDelTreball = null, tabs = [], accions = null }) {
-  // teoria: the results to show first, whole or as entries of the index. accions(plot): buttons under the plot.
+function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDelTreball = null, mapa = null, tabs = [], accions = null }) {
+  // teoria: the results to show first, whole or as entries of the index. mapa: the exercise whose map the tab links to.
+  // accions(plot): buttons under the plot.
   tancaEstudi();
   let grafic = null;    // the plot on screen: { api, visual, clau }
   let plot = null;      // what the tab «Gràfic» shows: { visual, clau, label }
@@ -29,7 +30,8 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
   const teoriaTab = { id: "teoria", label: "Teoria", mount: (panel) => {
     llista = el("div", { class: "course" });
     index = el("div", {});
-    panel.append(el("div", { class: "estudi-teoria" }, llista, index));
+    panel.append(el("div", { class: "estudi-teoria" }, llista,
+      mapa ? el("p", {}, el("a", { href: `#/teoria/mapa/${mapa}`, target: "_blank", text: "Què cal saber abans d'aquest exercici" })) : null, index));
     pintaCartes();
     pintaIndex();
     return () => { llista = index = posaReservat = null; };

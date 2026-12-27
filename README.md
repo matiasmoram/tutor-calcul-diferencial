@@ -86,6 +86,7 @@ adapters, SQLModel repositories, file sources).
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
 | `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter`, `QuizSessionExporter` |
 | `counterexamples` | Contraexemples | `SubmissionGrader` |
+| `proofs` | Ordena la demostració | `OrderChecker`, `AnswerChecker` |
 | `shared` | Kernel: ids, exceptions, clock, contract aliases; the LLM port, provider clients and call log; async storage; the LaTeX-to-sympy CAS, sympy checks and worker pool | — |
 
 Dependencies point inwards: `domain` imports no framework, SDK or database code; `application` sees only domain types
@@ -118,6 +119,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `GET /api/errades/sessions/{id}`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `GET /api/afirmacions/sessions/{id}`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |
 | Contraexemples | `GET /api/contraexemples`, `GET /api/contraexemples/{id}`, `POST /api/contraexemples/{id}/comprova` |
+| Ordena la demostració | `GET /api/ordena`, `GET /api/ordena/{id}`, `POST /api/ordena/{id}/comprova`, `POST /api/ordena/{id}/preguntes/{num}` |
 | Entrance | `POST /lti/launch`, the LTI 1.1 launch of a learning platform; `DELETE /api/acces` to leave ([docs/access.md](docs/access.md)) |
 | Operations | `GET /health`; `/pdf/...` serves the course PDFs |
 
@@ -208,6 +210,7 @@ backend/
   exercicis/            solution sheets, one YAML file per tema
   teoria/               the course notes as numbered items, one YAML file per tema
   contraexemples/       counterexample challenges (reptes.yaml)
+  demostracions/        proofs of the notes cut into lines, one YAML file per tema
   generats/             pre-generated "Troba l'error" documents and "Cert o fals" quizzes
   tests/                mirrors core/, apps/ and scripts/
 frontend/               static UI: index.html, app.js and the scripts of each mode

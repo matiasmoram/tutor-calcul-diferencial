@@ -1,0 +1,74 @@
+# "Ordena la demostració", Tema 2. El format i les regles per escriure'n una: docs/ordena.md.
+# `cal` diu quines línies fa servir cada línia i què n'agafa: l'alumne llegeix el què, mai la línia. S'accepta tot
+# ordre en què cada línia va després de les que fa servir, i per això una dependència de més rebutja un ordre bo.
+demostracions:
+
+# T2.23, el cas del màxim, com als apunts. Hi afegim que K no és buit: sense això no hi ha suprem.
+# «mateix» no depèn de «cont», ni a l'inrevés: les dues parlen de la mateixa parcial per raons diferents (2 ordres).
+- id: weierstrass
+  teoria: T2.23
+  titol: El màxim s'assoleix
+  enunciat: |
+    Sigui $K$ un compacte no buit i $f\colon K\to\mathbb{R}$ una funció contínua. Llavors existeix $x^*\in K$ tal que $f(x^*)=\max_{x\in K}f(x)$.
+  linies:
+  - id: fitat
+    text: |-
+      Com que $f$ és contínua i $K$ és compacte, $f(K)$ és compacte i, per tant, fitat.
+    cal: {}
+  - id: suprem
+    text: |-
+      Existeix, doncs, el nombre real $s=\sup_{x\in K}f(x)$.
+    cal:
+      fitat: que $f(K)$ és fitat
+  - id: successio
+    text: |-
+      Per la definició de suprem, hi ha una successió $(x_n)$ de punts de $K$ amb $f(x_n)\to s$.
+    cal:
+      suprem: el suprem $s$
+  - id: parcial
+    text: |-
+      Com que $K$ és compacte, $(x_n)$ té una parcial $(x_{n_k})$ que convergeix a un punt $x^*\in K$.
+    cal:
+      successio: la successió $(x_n)$
+  - id: cont
+    text: |-
+      Per la continuïtat de $f$, $f(x_{n_k})\to f(x^*)$.
+    cal:
+      parcial: la parcial $(x_{n_k})$ i el seu límit $x^*$
+  - id: mateix
+    text: |-
+      Com que $(f(x_{n_k}))$ és una parcial de $(f(x_n))$, també $f(x_{n_k})\to s$.
+    cal:
+      parcial: la parcial $(x_{n_k})$
+  - id: fi
+    text: |-
+      Per la unicitat del límit, $f(x^*)=s$, i el màxim s'assoleix en $x^*$.
+    cal:
+      cont: que $f(x_{n_k})\to f(x^*)$
+      mateix: que $f(x_{n_k})\to s$
+  falses:
+  - id: assolit
+    text: |-
+      Per la definició de suprem, hi ha un punt $x^*\in K$ amb $f(x^*)=s$.
+    pregunta: El suprem d'un conjunt fitat sempre és del conjunt? Pensa en $(0,1)$.
+    concepcio: infim_com_a_minim
+  - id: nomes_fitat
+    text: |-
+      Com que $K$ és fitat, $(x_n)$ té una parcial $(x_{n_k})$ que convergeix a un punt $x^*\in K$.
+    pregunta: En un conjunt fitat qualsevol, el límit d'una parcial ha de ser del conjunt?
+    concepcio: compacitat
+  preguntes:
+  - text: Prenem $K=(0,1)$, que no és compacte, i $f(x)=x$. Què deixa de ser cert?
+    opcions:
+    - Que existeixi el suprem de $f$.
+    - Que $f$ sigui contínua.
+    - Que el límit de la parcial sigui de $K$.
+    bona: 2
+    ajuda: Troba el suprem i una successió $(x_n)$ de $(0,1)$ amb $f(x_n)$ que hi tendeixi. Cap on va $(x_n)$?
+  - text: A més d'assegurar que $f(K)$ és compacte, per a què serveix que $f$ sigui contínua?
+    opcions:
+    - Per passar de $x_{n_k}\to x^*$ a $f(x_{n_k})\to f(x^*)$.
+    - Per trobar una parcial convergent de $(x_n)$.
+    - Perquè $x^*$ sigui de $K$.
+    bona: 0
+    ajuda: Quines línies parlen de $K$ i quines de $f$?

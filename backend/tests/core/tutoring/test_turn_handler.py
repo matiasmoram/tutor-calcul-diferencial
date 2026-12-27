@@ -140,13 +140,13 @@ async def test_asked_for_the_argument_already_a_refuted_closing_gets_a_hint(
 async def test_with_every_step_done_a_refuted_closing_never_shows_the_conclusion(
     session_provider: SQLModelSessionProvider,
 ) -> None:
-    done = diagnosis_json(steps=dict.fromkeys(EX4C.step_ids, "completat"), intencio="mostra_treball")
+    # Each step needs words of its own that the student wrote.
+    own_words = {s: f"{'abc'[i]} " * 9 for i, s in enumerate(EX4C.step_ids)}
+    work = ". ".join(own_words.values())
+    steps = [{"pas": s, "estat": "completat", "cita": words} for s, words in own_words.items()]
+    done = diagnosis_json(estat_passos=steps, intencio="mostra_treball", nivell_desorientacio="en_cami")
     stuck = diagnosis_json(
-        steps=dict.fromkeys(EX4C.step_ids, "completat"),
-        intencio="proposa_resultat",
-        nivell_desorientacio="encallat",
-        resultat_proposat="correcte",
-        resultat_justificat=True,
+        estat_passos=steps, intencio="proposa_resultat", resultat_proposat="correcte", resultat_justificat=True
     )
     asks: JsonObject = {"text": "Com ho redactaries tot?"}
     llm = ScriptedLLMClient(
@@ -160,7 +160,7 @@ async def test_with_every_step_done_a_refuted_closing_never_shows_the_conclusion
     sid = (await t.starter.start(EX4C.id)).session.id
     actions = [
         (await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))).trace.plan.action
-        for text in ("he fet els tres passos", "dona 0", "dona 0 i prou")
+        for text in (work, "dona 0", "dona 0 i prou")
     ]
     assert actions == ["demanar_conclusio", "demanar_justificacio", "demanar_justificacio"]
     assert not (await t.sessions.get(sid)).state.closed

@@ -316,8 +316,8 @@ function ensureTeoriaIndex() {
 const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?tema\s+(\d{1,2})\)|\s+del\s+tema\s+(\d{1,2}))?/gi;
 
 function linkCitations(node, defaultTema) {
-  // Turns citations of the notes inside rendered text into links that open the PDF at the item's page (new tab). What
-  // the student wrote or marked stays as it is.
+  // Turns citations of the notes inside rendered text into links: a click opens the result beside the work (estudi.js), the
+  // address is the PDF at its page. What the student wrote or marked stays as it is.
   const byKey = cache.teoria?.byKey;
   if (!byKey) return node;
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
@@ -337,9 +337,9 @@ function linkCitations(node, defaultTema) {
       if (m[1] === "exercici") continue;  // in lower case it is one of the collection, not of the notes
       const tipus = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
       const item = byKey[`${tipus} ${m[2]}|${tema}`];  // the type must match: "Teorema 17" is not "Proposició 17"
-      if (!item) continue;
+      if (!item || item.id === estudi?.reservat) continue;  // the result under review is the answer key
       frag.append(s.slice(last, m.index));
-      frag.append(el("a", { class: "cita", href: item.pdf, target: "_blank", rel: "noopener",
+      frag.append(el("a", { class: "cita", "data-id": item.id, href: item.pdf, target: "_blank", rel: "noopener",
         title: `${item.etiqueta}${item.nom ? `: ${item.nom}` : ""}, pàg. ${item.pagina}`, text: m[0] }));
       last = m.index + m[0].length;
     }
@@ -371,19 +371,27 @@ function resultatTeoria(it) {
       math(el("span", { class: "result-name", text: it.nom || "" })),
       it.pagina ? el("span", { class: "result-page", text: `pàg. ${it.pagina}` }) : null),
     body);
+  llegeixEnObrir(d, body, it);
+  return d;
+}
+
+function llegeixEnObrir(d, body, it) {
+  // The text of a result is read the first time its row or card opens.
   let carregat = false;
-  d.addEventListener("toggle", async () => {
+  const llegeix = async () => {
     if (!d.open || carregat) return;
     carregat = true;
     body.replaceChildren(carregant());
     try {
       body.replaceChildren(...theoryContent(await api(`/api/teoria/${it.id}`)));
     } catch (err) {
-      carregat = false;  // opening the row again asks again
-      body.replaceChildren(el("p", { class: "error-text", text: err.message }));
+      carregat = false;  // opening it again asks again
+      body.replaceChildren(el("p", { class: "error-text", role: "alert", text: err.message }),
+        boto("Torna-ho a provar", llegeix, "btn small"),
+        ...(it.pdf ? [el("a", { class: "theory-src", href: it.pdf, target: "_blank", rel: "noopener", text: "Obre els apunts (PDF)" })] : []));
     }
-  });
-  return d;
+  };
+  d.addEventListener("toggle", llegeix);
 }
 
 async function viewTeoria() {
@@ -466,7 +474,7 @@ function workspace(on) { document.body.classList.toggle("workspace", on); }
 function show(view) {
   for (const v of VIEWS) $(`#view-${v}`).classList.toggle("hidden", v !== view);
   workspace(view === "exercici");
-  if (view !== "exercici") tancaTutor();
+  if (view !== "exercici") tancaEstudi();
   $("#nav-professor").classList.toggle("hidden", !PROFESSOR);
   $("#avis-entrada").classList.toggle("hidden", !CONFIG?.cal_entrar);
   const acces = CONFIG?.acces;
@@ -577,13 +585,13 @@ function theoryPopup(title, items) {
   close.addEventListener("click", () => dlg.close());
   dlg.replaceChildren(
     el("div", { class: "dialog-head" }, el("h2", { id: "theory-dialog-title" }, math(el("span", { text: title }))), close),
-    el("div", { class: "dialog-body course" }, ...items.map((it) => theoryCard(it, items.length === 1))));
-  dlg.showModal();
+    el("div", { class: "dialog-body course" }, ...items.map((it) => cartaTeoria(it, items.length === 1))));
+  if (!dlg.open) dlg.showModal();  // a citation inside the dialog takes its place
 }
 
 function openTheory(title, items) {
-  // In the tutor the notes are read beside the statement; elsewhere, in a dialog.
-  if (tutor.dock && !$("#view-exercici").classList.contains("hidden")) mostraTeoria(items);
+  // Beside the work where there is a study dock; elsewhere, in a dialog.
+  if (estudi) estudi.mostra(items);
   else theoryPopup(title, items);
 }
 
@@ -819,15 +827,7 @@ async function viewLlista(mode, id, problema = null) {
 // Each opening of an exercise gets a number: a slower earlier load never overwrites the one on screen.
 let sessionReq = 0;
 
-// The workspace on screen: its dock, the theory shown in it and whether the professor closed the panel in this page load.
-const tutor = { dock: null, theory: null, theoryItems: [], panelClosed: false };
-
-function tancaTutor() {
-  tutor.dock?.destroy();
-  tutor.dock = null;
-  tutor.theory = null;
-  tutor.theoryItems = [];
-}
+let panellTancat = false;  // the professor closed the dock in this page load
 
 async function obreProblema(llistaId, num, req) {
   // #/exercicis/tema-2/p7: the first part of problem 7. The address becomes the exercise's own.
@@ -843,7 +843,7 @@ async function viewExercici(llistaId, exId) {
   const req = ++sessionReq;
   state.session = null;  // nothing is sent to (or lands in) the previous exercise while this one loads
   show("exercici");
-  tancaTutor();
+  tancaEstudi();
   $("#work-path").replaceChildren();
   $("#partsel").replaceChildren();
   $("#dock-tools").replaceChildren();
@@ -983,6 +983,7 @@ function pintaProgres() {
   root.classList.toggle("hidden", !s.traces.length);
   if (!s.traces.length) return;
   if (tancat) desaAcabat(s.exercici.id);
+  estudi?.acaba(tancat);
   const nou = el("button", { type: "button", class: "link-btn", text: "Comença de nou" });
   nou.addEventListener("click", () => {
     if (!confirm("Vols deixar aquesta conversa i començar l'exercici de nou?")) return;
@@ -1027,62 +1028,21 @@ function doblegaEnunciat(on) {
 
 /* ---------- The tutor's dock ---------- */
 
+function graficDe(ex) {
+  // The plot is in its own files: without them (a blocked download) the work goes on, without the tab.
+  return typeof visualForExercise === "function" && typeof mountVisual === "function" ? visualForExercise(ex) : null;
+}
+
 function muntaDock(ex, data) {
-  // The plot is in its own files: without them (a blocked download) the tutor works, without the tab.
-  const visual = typeof visualForExercise === "function" && typeof mountVisual === "function" ? visualForExercise(ex) : null;
-  tutor.theoryItems = data.teoria.map((item) => ({ item, open: data.teoria.length === 1 }));
-  const tabs = [];
-  if (visual) tabs.push({ id: "grafic", label: "Gràfic", mount: (panel) => muntaGrafic(panel, visual) });
-  tabs.push({ id: "teoria", label: "Teoria", mount: (panel) => { tutor.theory = panel; pintaTeoria(); return () => { tutor.theory = null; }; } });
-  if (PROFESSOR) tabs.push({ id: "panell", label: "Panell", mount: muntaPanell });
-  tutor.dock = createDock({ host: $("#view-exercici"), tabs, storageKey: "amplada-dock" });
-
-  // The buttons that open it. They are on screen only while the dock is closed (style.css): then its tabs take over.
-  const obre = (id, text) => {
-    const b = el("button", { type: "button", class: "btn small", "data-tab": id, "aria-expanded": "false", text });
-    b.addEventListener("click", () => {
-      if (tutor.dock.isOpen() && b.getAttribute("aria-expanded") === "true") tutor.dock.close();
-      else tutor.dock.open(id);
-    });
-    return b;
-  };
-  $("#dock-tools").replaceChildren(...[
-    visual ? obre("grafic", "Visualitza") : null,
-    data.teoria.length ? obre("teoria", `Teoria (${data.teoria.length})`) : null,
-    PROFESSOR ? obre("panell", "Panell") : null].filter(Boolean));
+  estudi = muntaEstudi({ host: $("#view-exercici"), tema: ex.tema, visual: graficDe(ex), teoria: data.teoria,
+    tabs: PROFESSOR ? [{ id: "panell", label: "Panell", mount: muntaPanell }] : [],
+    accions: (v) => [{ id: "cita", label: "Cita al missatge", run: (payload) => insereix(payload?.text ?? v().cite().text) }] });
+  $("#dock-tools").replaceChildren(...estudi.botons());
   // Closed on arrival, also where the drawing is the answer: the student decides to look. Professors see their panel.
-  if (PROFESSOR && !tutor.panelClosed && !matchMedia(DOCK_DRAWER).matches) tutor.dock.open("panell", { focus: false });
+  if (PROFESSOR && !panellTancat && !matchMedia(DOCK_DRAWER).matches) estudi.dock.open("panell", { focus: false });
 }
 
-$("#view-exercici").addEventListener("dockchange", (e) => {
-  const { open, tab } = e.detail;
-  for (const b of $("#dock-tools").children) b.setAttribute("aria-expanded", String(open && b.dataset.tab === tab));
-  if (PROFESSOR) tutor.panelClosed = !open;
-});
-
-function muntaGrafic(panel, visual) {
-  const v = mountVisual(panel, { ...visual, compact: true, reveal: "ask",
-    actions: [{ id: "cita", label: "Cita al missatge", run: (payload) => insereix(payload?.text ?? v.cite().text) }] });
-  return () => v.destroy();
-}
-
-function pintaTeoria() {
-  if (!tutor.theory) return;
-  tutor.theory.replaceChildren(el("div", { class: "course" },
-    ...tutor.theoryItems.map((t) => theoryCard(t.item, t.open)),
-    tutor.theoryItems.length ? null : el("p", { class: "muted", text: "Aquí surten els resultats dels apunts que cita el tutor." })));
-}
-
-function mostraTeoria(items) {
-  // Cited items go first and open; the others stay below, closed.
-  const clau = (it) => it.id || it.etiqueta;
-  const nous = new Set(items.map(clau));
-  tutor.theoryItems = [
-    ...items.map((item) => ({ item, open: true })),
-    ...tutor.theoryItems.filter((t) => !nous.has(clau(t.item))).map((t) => ({ ...t, open: false }))];
-  pintaTeoria();
-  tutor.dock.open("teoria");
-}
+$("#view-exercici").addEventListener("dockchange", (e) => { if (PROFESSOR) panellTancat = !e.detail.open; });
 
 function muntaPanell(panel) {
   panel.append(el("div", { class: "prof" }, el("h2", { text: "Panell del professorat" }), el("div", { id: "prof-summary" }), el("div", { id: "prof-traces" })));
@@ -1390,7 +1350,7 @@ function insereix(text) {
   const despres = value.slice(b) && !/^\s/.test(value.slice(b)) ? " " : "";
   input.setRangeText(abans + text + despres, a, b, "end");
   input.dispatchEvent(new Event("input"));
-  if (matchMedia(DOCK_DRAWER).matches) tutor.dock?.close({ focus: false });  // the drawer covers the box
+  if (matchMedia(DOCK_DRAWER).matches) estudi?.dock.close({ focus: false });  // the drawer covers the box
   input.focus();
 }
 

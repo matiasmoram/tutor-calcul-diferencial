@@ -13,7 +13,7 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Troba l'error | `#/errades` | Highlights and explains the errors planted in a worked solution or in a result of the notes, one part at a time (Pas a pas) or in the whole text (Document sencer) | Documents generated and verified in advance; one grading call per submission, or per part | Available | [docs/troba-l-error.md](docs/troba-l-error.md) |
 | Cert o fals | `#/afirmacions` | Decides whether 6–10 statements are true or false and justifies each one | Quizzes generated and verified in advance; grading plus sympy | Available | [docs/cert-o-fals.md](docs/cert-o-fals.md) |
 | Contraexemples | `#/contraexemples` | Writes a function whose properties at the origin look incompatible, with certificates | None: sympy only | Beta | [docs/contraexemples.md](docs/contraexemples.md) |
-| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Beta | [docs/visualitzador.md](docs/visualitzador.md) |
+| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Available | [docs/visualitzador.md](docs/visualitzador.md) |
 
 `#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
 of tutor sessions.

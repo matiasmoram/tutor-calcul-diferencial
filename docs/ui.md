@@ -45,7 +45,7 @@ The dark theme follows the system and only redefines the colours.
 - **`.seg`** is one choice among a few; **`.tabs`** changes what is below; **`summary`** has the same chevron everywhere.
 - **Verdicts** are a word, an icon and a colour, always the three (`verdicte()` in `errades.js`).
 - **Lists** are rows on the sheet: the label in blue if it opens something, the state on the right in `--ink-2`.
-- **Workspaces** (tutor, Troba l'error, Contraexemples) fill the window: the sheet scrolls, the bar with the primary action
+- **Workspaces** (tutor, Troba l'error, a quiz of Cert o fals, Contraexemples) fill the window: the sheet scrolls, the bar with the primary action
   stays at the bottom, the dock is beside it or, under 900 px, a drawer.
 - **States.** Every list and every load has: loading (`carregant()`), empty (what is missing and what to do), error (what
   happened and a way out). A wait of more than a few seconds says how long it usually takes.

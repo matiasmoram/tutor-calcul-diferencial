@@ -18,8 +18,8 @@ when a full step may be shown) are code; the model only reads the student and ph
    notes the statement relies on, never the ones that solve it.
 2. Write a message, or attach a photo (button, paste or drag and drop). The browser scales the photo to 1800 px, the
    transcription stage copies it literally (mistakes included), and the student reviews the text before sending it.
-3. Each reply may cite items of the notes («Teorema 12 del Tema 3»). The chat turns every citation into a link to the
-   item's page in the PDF, and the cited items come back as cards.
+3. Each reply may cite items of the notes («Teorema 12 del Tema 3»). A click on a citation
+   opens that item in the dock, beside the conversation, and the cited items come back as cards.
 4. The conversation ends when the student reaches the result with a justification: the session then stays closed.
 
 ## Pipeline

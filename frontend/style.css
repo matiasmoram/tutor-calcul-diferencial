@@ -454,6 +454,30 @@ body.workspace { height: 100dvh; overflow: hidden; }
 /* A panel that wants the whole height (the plot) fills it: its root says height: 100%. */
 .dock-panel > :only-child { min-height: 0; }
 
+/* ---------- The study dock (estudi.js): the notes under the cited ones ---------- */
+
+.estudi-teoria { display: grid; align-content: start; gap: var(--s3); padding-bottom: var(--s4); }
+.estudi-teoria > .course:empty { display: none; }
+.estudi-index > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); font-weight: 500; }
+.estudi-index > .field { width: 100%; margin-bottom: var(--s2); }
+.estudi-index .result > summary { margin: 0; padding: 6px 0; }  /* the dock has no margin to hang the row in */
+.estudi-index .result-body { padding-left: 0; }
+
+/* Troba l'error and Cert o fals: the dock beside the sheet, as high as the workspace. */
+.marks > .dock { grid-row: 1 / -1; grid-column: 2; }
+.marks.dock-open :is(.marks-grid, .marks-bar) { grid-template-columns: minmax(0, 1fr); }
+.marks.dock-open .marks-desk { padding-top: 0; background: var(--sheet); }
+.marks.dock-open .marks-desk:empty { display: none; }
+.marks.dock-open .marks-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) 0; }
+.marks.dock-open .marks-bar > .work-col { margin: 0; flex: 1 1 18rem; }
+.marks-actions-own { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
+.quiz-scroll { position: relative; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; min-width: 0; }
+.quiz-scroll > .page { min-height: 100%; }
+@media (max-width: 640px) {
+  .marks-actions-own { flex: 1; }
+  .marks-actions-own > .btn { flex: 1 1 auto; white-space: nowrap; }
+}
+
 /* ---------- Professors ---------- */
 
 .table-wrap { overflow-x: auto; margin-top: var(--s4); }

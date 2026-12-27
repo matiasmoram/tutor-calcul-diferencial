@@ -114,7 +114,9 @@
     const map = Vis.createMap({ onDrag, onPick, onView, onKey });
     const map2 = Vis.createMap({ onView: () => drawImage() });
     const surface = Vis.create3d();
-    const revealMode = opts.reveal || "free";
+    // "free" (the page), "ask" (first «Què creus que veuràs?»), "never", or "work": an exercise still being solved, where
+    // nothing that computes its answer is offered. api.set({ reveal }) changes it when the exercise ends.
+    let revealMode = opts.reveal || "free";
     let alive = true, frame = 0, inputTimer = 0;
 
     /* ---------- elements ---------- */
@@ -128,7 +130,7 @@
     el.params = h("div", { class: "vz-params" });
     el.fa = h("input", { type: "text", class: "field vz-fa", "aria-label": "Valor de la funció a a", inputmode: "decimal" });
     el.faRow = h("label", { class: "vz-fa-row" }, h("span", { class: "vz-label" }, "Valor a ", texNode("a")), el.fa);
-    el.cons = h("textarea", { class: "field vz-cons", rows: "2", spellcheck: "false", placeholder: "x^2 + y^2 <= 1", "aria-label": "Restriccions, una per línia" });
+    el.cons = h("textarea", { class: "field vz-cons", rows: "2", spellcheck: "false", placeholder: opts.compact ? null : "x^2 + y^2 <= 1", "aria-label": "Restriccions, una per línia" });
     el.consRow = h("label", { class: "vz-cons-row" }, h("span", { class: "vz-label", text: "Restriccions (una per línia)" }), el.cons);
     el.consError = h("div", { class: "vz-error", role: "alert" });
     el.others = h("div", { class: "seg vz-others", role: "group", "aria-label": "Funció" });
@@ -358,16 +360,16 @@
         el.dirSlider = s.input; el.dirOut = s.output;
         // Where f has a value apart the plane of the partial derivatives may not be tangent: the student decides.
         kids.push(s, check(S.fa != null || S.pieces ? "Pla tangent candidat" : "Pla tangent", S.plane, (v) => { S.plane = v; redraw(); }));
-        if (S.plane) kids.push(check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); }));
+        if (S.plane && revealMode !== "work") kids.push(check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); }));
         if (opts.taylor || S.taylorShown) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
         if (S.a && Math.hypot(S.p[0] - S.a[0], S.p[1] - S.a[1]) > 1e-9) kids.push(button(`Torna a ${point2(S.a)}`, () => { S.p = S.a.slice(); redraw(); }));
       } else if (m === "extrems") {
-        if (S.cons.length) kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
+        if (S.cons.length && revealMode !== "work") kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
       } else if (m === "canvi") {
         kids.push(slider("Quadradet", S.size, 0.05, 2, 0.05, (v) => { S.size = v; overlay(); drawImage(); }, (v) => txt(v, 2)));
         kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }));
         // The curve det JF = 0 is an answer: it goes with the reveals.
-        if (revealMode !== "never") kids.push(check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+        if (revealMode !== "work") kids.push(check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
       }
       el.ctl.replaceChildren(...kids);
       el.ctl.hidden = !kids.length;
@@ -643,7 +645,7 @@
       if (S.kind === "f" && S.F) {
         if (m === "limit") spec = limitStrip();
         else if (m === "derivades") spec = S.plane && S.tail === "error" ? errorStrip() : quotientStrip();
-        else if (m === "extrems" && S.cons.length && S.tail !== "off") spec = boundaryStrip();
+        else if (m === "extrems" && S.cons.length && S.tail !== "off" && revealMode !== "work") spec = boundaryStrip();
       }
       el.stripBox.hidden = !spec;
       if (spec) drawStrip(el.strip, spec);
@@ -723,6 +725,7 @@
     function limitValue(a) {
       const r = S.own ? Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => { const q = S.fam.at(t, S.m); return S.F(a[0] + q[0], a[1] + q[1]); })) : { state: "nodef" };
       if (r.state === "ok") return r.value;
+      if (revealMode === "work") return null;  // only what the student's own path shows
       const st = Vis.limit(S.F, a, S.fa);
       return st.state === "existeix" || st.state === "evitable" || st.state === "dubtos" ? st.L : null;
     }
@@ -743,7 +746,7 @@
         else if (m === "derivades") {
           t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
           if (S.open.has("slope")) { const g = Vis.directional(S.F, p, v, [Math.cos(S.dir), Math.sin(S.dir)]); t += Number.isFinite(g.value) ? ` · pendent ≈ ${txt(g.value)}` : " · sense pendent numèric"; }
-        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapped ? " (a la vora)" : ""}`;
+        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapped ? " (a la vora)" : S.cons.every((c) => c.holds(...p)) ? "" : " (fora del conjunt)"}`;
       }
       el.read.textContent = t;
     }
@@ -904,7 +907,7 @@
     function fillMore() {
       const m = currentMode(), items = [];
       const add = (id, label, render) => items.push(reveal(id, label, render));
-      if (revealMode !== "never") {
+      if (revealMode !== "never" && revealMode !== "work") {
         if (m === "nivells" && S.F) add("grad", "Mostra el gradient", () => gradText(S.p));
         if (m === "limit" && S.F) add("conc", "Mostra la conclusió", () => limitText());
         if (m === "derivades" && S.F) {
@@ -919,7 +922,7 @@
         }
         if (m === "canvi") add("jac", "Mostra la jacobiana", () => jacText());
       }
-      if (opts.compact && !items.length) { el.more.hidden = true; return; }
+      if (revealMode === "never" && opts.compact) { el.more.hidden = true; return; }
       el.more.hidden = false;
       const extra = [button("Adapta la finestra", () => { chooseWindow(); redraw(); })];
       if (!opts.compact && m !== "canvi" && S.kind === "f") extra.push(button("Baixa la imatge", download));
@@ -998,7 +1001,7 @@
     function critText() {
       S.crit ??= Vis.critical(S.jetFn, ...S.win);
       if (S.crit.many && !S.crit.points.length) return ["Sembla que hi ha infinits punts crítics. Busca'n la corba."];
-      const out = S.crit.many ? ["Sembla que, a més, hi ha infinits punts crítics."] : [];
+      const out = S.crit.many ? ["Sembla que hi ha infinits punts crítics, a més d'aquests:"] : [];
       if (!S.crit.points.length) return [out.length ? out[0] : "Cap punt crític a la finestra.", ...out.slice(1)];
       const label = { mínim: "mínim local", màxim: "màxim local", sella: "punt de sella", degenerat: "degenerat: la hessiana no decideix" };
       out.push(list(S.crit.points.map((q) => ({ p: q.p, text: `${label[q.kind]}, f ≈ ${txt(q.v)}` }))));
@@ -1113,7 +1116,7 @@
     }
     function setNote() {
       const src = opts.source && opts.fromStatement !== false && S.src && !opts.readOnly ? `Fórmula llegida de l'enunciat${opts.source?.label ? ` de l'exercici ${opts.source.label}` : ""}. Comprova-la.` : "";
-      el.note.textContent = src ? `${src} ${NOTE}` : opts.compact ? NOTE : `En proves. ${NOTE}`;
+      el.note.textContent = src ? `${src} ${NOTE}` : NOTE;
     }
 
     el.formula.addEventListener("input", () => {
@@ -1135,6 +1138,8 @@
 
     const api = {
       set(partial) {
+        if (partial.reveal && partial.reveal !== revealMode) { revealMode = partial.reveal; controls(); fillMore(); strip(); }
+        if (Object.keys(partial).every((k) => k === "reveal")) return;
         // Typing in the host changes the formula: the window stays unless the function is a new one.
         const sameF = partial.f === undefined || partial.f === S.src || (S.src && partial.f && S.kind === "f");
         adopt(partial);

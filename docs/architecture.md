@@ -18,7 +18,8 @@ importable from the server, the scripts and the tests). The reference implementa
     `scoring.py`, `generation_checks.py`).
   - `exceptions.py`, `ports.py` and `repository.py`.
 - `course` is read-only authored content: `domain/` and `infra/` (the YAML loader), no use cases. The endpoints read
-  the `Course` aggregate directly, and the other contexts' domains build on it.
+  the `Course` aggregate directly, and the other contexts' domains build on it. Its knowledge graph is built offline by
+  `scripts/build_graph.py` with the pure services of `domain/` and read at startup ([graf.md](graf.md)).
 - `core/shared/` is the shared kernel:
   - `domain/`: ids, exceptions, clock, contract aliases, model usage, claim timeouts, single-flight, and whose a
     practice session is (`ownership.py`).

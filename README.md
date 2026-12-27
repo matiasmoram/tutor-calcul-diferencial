@@ -16,7 +16,8 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Ordena la demostració | `#/ordena` | Rebuilds a proof of the notes from its shuffled lines, some of them wrong | None: marked in code | Available | [docs/ordena.md](docs/ordena.md) |
 | Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Available | [docs/visualitzador.md](docs/visualitzador.md) |
 
-`#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
+`#/teoria` lists the notes item by item, each linked to its page in the PDF, and `#/teoria/mapa` shows what each result
+rests on and what to know before an exercise ([docs/graf.md](docs/graf.md)). `#/professor` and `#/professor/estadistiques` are the professors' review
 of tutor sessions.
 
 ## Design principles
@@ -111,7 +112,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 
 | Area | Endpoints |
 |---|---|
-| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/config` |
+| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/mapa/{node}`, `GET /api/config` |
 | Tutor | `POST /api/sessions` `{exercici_id}`; `POST /api/sessions/{id}/missatges` `{text, origen}` → `{missatge, referencies, trace}`; `POST /api/sessions/{id}/transcripcio` `{imatge}` |
 | Tutor, professors | `GET /api/professor/sessions`, `GET /api/professor/sessions/{id}` |
 | Statistics, professors | `GET /api/professor/estadistiques` ([docs/statistics.md](docs/statistics.md)) |
@@ -171,6 +172,7 @@ other.
 Content and live-model tools (the last three need an API key):
 
 - `scripts/check_fitxes.py`: structure, theory references and leak patterns of the solution sheets.
+- `scripts/build_graph.py`: rebuilds the knowledge graph of the course ([docs/graf.md](docs/graf.md)). No key needed.
 - `scripts/check_cas.py`: self-test of the sympy leak checker over every sheet.
 - `scripts/tutor_cli.py`: a professor's download of their activity's record ([docs/export.md](docs/export.md)).
 - `scripts/check_provider.py`: one real call of each kind (strict JSON, plain text, image) per configured model.
@@ -211,6 +213,7 @@ backend/
   teoria/               the course notes as numbered items, one YAML file per tema
   contraexemples/       counterexample challenges (reptes.yaml)
   demostracions/        proofs of the notes cut into lines, one YAML file per tema
+  graf/                 the knowledge graph of the course: its vocabulary, the proposed edges and the built graph
   generats/             pre-generated "Troba l'error" documents and "Cert o fals" quizzes
   tests/                mirrors core/, apps/ and scripts/
 frontend/               static UI: index.html, app.js and the scripts of each mode

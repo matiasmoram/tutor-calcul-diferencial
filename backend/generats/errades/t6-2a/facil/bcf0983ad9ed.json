@@ -1,0 +1,114 @@
+{
+  "id": "bcf0983ad9ed",
+  "exercici": "t6-2a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Aïllar una variable",
+      "pas": "aillar",
+      "fragments": [
+        "Com que $B\\neq 0$, podem aïllar la variable $y$ en l'equació $Ax+By+Cz=D$: $By=D-Ax-Cz$. Per tant, $y=\\frac{D-Ax-Cz}{B}$ i el pla és la gràfica d'una funció de les variables $(x,z)$."
+      ]
+    },
+    {
+      "titol": "Parametritzar i comprovar el rang",
+      "pas": "parametritzar",
+      "fragments": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, obtenim $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$, amb $(u,v)\\in\\mathbb{R}^2$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$.",
+        "La seva matriu diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, les columnes de la qual són $(1,-A/B,0)$ i $(0,-C/B,1)$. El menor format per les files primera i tercera té determinant $1$, de manera que $\\operatorname{rang}(D\\varphi)=2$; així, $\\varphi$ és una parametrització regular del pla."
+      ],
+      "fragments_errats": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, obtenim $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$, amb $(u,v)\\in\\mathbb{R}^2$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$.",
+        "La seva matriu diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, les columnes de la qual són $(1,-A/B,0)$ i $(0,-C/B,1)$. El menor format per les files primera i tercera té determinant $1$, de manera que $D\\varphi$ és invertible; així, $\\varphi$ és una parametrització regular del pla."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$D\\varphi$ és invertible",
+        "inici": 234,
+        "fi": 258,
+        "tipus": "conclusio",
+        "explicacio": "La matriu $D\\varphi$ té dimensió $3\\times 2$, de manera que no és quadrada i no pot ser invertible. El menor no nul només permet concloure que té rang màxim per columnes, és a dir, rang $2$.",
+        "correccio": "Hauria de dir: «de manera que $\\operatorname{rang}(D\\varphi)=2$».",
+        "pista": "Quines dimensions té $D\\varphi$, i què en demana la definició de parametrització regular?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització, la regularitat de classe $\\mathcal{C}^1$ i el càlcul de la diferencial són correctes. També és correcta la conclusió que $\\varphi$ és regular, perquè el menor no nul prova que la diferencial té rang $2$; només és incorrecte qualificar la matriu rectangular d'invertible. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El menor format per les files primera i tercera té determinant $1$, de manera que $D\\varphi$ és invertible",
+            "defensa": "El menor indicat és $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ i té determinant $1$, de manera que $D\\varphi$ té rang $2$. Tanmateix, $D\\varphi$ és una matriu de mida $3\\times2$, no quadrada, i per tant no és invertible en el sentit usual. La defensa no aguanta per a l'afirmació d'invertibilitat, tot i que el càlcul sí que prova el rang màxim necessari.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "D'una matriu rectangular $3\\times2$ no es pot afirmar que sigui invertible. El que se segueix de l'existència d'aquest menor no nul és que $\\operatorname{rang}(D\\varphi)=2$, i això sí que justifica que la parametrització sigui regular. Per tant, la conclusió final és correcta, però la propietat intermèdia atribuïda a $D\\varphi$ és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14816,
+              "input_tokens": 3864,
+              "output_tokens": 1557,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5058,
+              "input_tokens": 2708,
+              "output_tokens": 532,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El menor format per les files primera i tercera té determinant $1$, de manera que $D\\varphi$ és invertible",
+                "defensa": "El menor indicat és $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ i té determinant $1$, de manera que $D\\varphi$ té rang $2$. Tanmateix, $D\\varphi$ és una matriu de mida $3\\times2$, no quadrada, i per tant no és invertible en el sentit usual. La defensa no aguanta per a l'afirmació d'invertibilitat, tot i que el càlcul sí que prova el rang màxim necessari.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "D'una matriu rectangular $3\\times2$ no es pot afirmar que sigui invertible. El que se segueix de l'existència d'aquest menor no nul és que $\\operatorname{rang}(D\\varphi)=2$, i això sí que justifica que la parametrització sigui regular. Per tant, la conclusió final és correcta, però la propietat intermèdia atribuïda a $D\\varphi$ és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: aïlla legítimament la variable $y$ perquè $B\\neq 0$, dona la parametrització amb les coordenades en l'ordre adequat, en justifica la classe $\\mathcal{C}^1$ i comprova que la diferencial té rang $2$ a tot $\\mathbb{R}^2$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2923,
+          "input_tokens": 1923,
+          "output_tokens": 333,
+          "cached_tokens": 1920
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1622,
+          "input_tokens": 2007,
+          "output_tokens": 101,
+          "cached_tokens": 1637
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389415.4368784
+}

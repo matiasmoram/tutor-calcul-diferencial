@@ -1,0 +1,123 @@
+{
+  "id": "2403b0e2f6f5",
+  "exercici": "t6-2e",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Equació de l'el·lipsoide",
+      "pas": "equacio",
+      "fragments": [
+        "L’el·lipsoide centrat a l’origen i amb semieixos $a,b,c>0$ està definit per $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$.",
+        "En efecte, si $(X,Y,Z)$ compleix $X^2+Y^2+Z^2=1$, el canvi d’escala $(X,Y,Z)\\mapsto(aX,bY,cZ)$ dona un punt $(x,y,z)$ que compleix l’equació anterior. Per tant, l’el·lipsoide és la imatge de l’esfera unitat mitjançant aquest canvi d’escala."
+      ]
+    },
+    {
+      "titol": "Parametritzar",
+      "pas": "parametritzar",
+      "fragments": [
+        "Partint de la parametrització de l’esfera unitat de l’Exemple 6 del Tema 6 i aplicant l’escala a cada coordenada, obtenim $\\varphi(u,v)=(a\\cos u\\cos v,\\,b\\sin u\\cos v,\\,c\\sin v)$.",
+        "Substituint les coordenades, resulta $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v=1$. Així, podem prendre $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$, i $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$ perquè les seves components són funcions trigonomètriques."
+      ]
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "La matriu jacobiana de la parametrització és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$. Com que $a,b,c>0$, la matriu diagonal és invertible i no modifica el rang.",
+        "Les dues columnes de la matriu de la dreta són ortogonals, amb normes $|\\cos v|$ i $1$, respectivament; per això són linealment independents exactament quan $\\cos v\\neq0$. Si $v=\\pm\\pi/2$, la primera columna és nul·la i el rang és $1$; per tant, $\\varphi$ és regular, amb rang $2$, quan $\\cos v\\neq0$."
+      ],
+      "fragments_errats": [
+        "La matriu jacobiana de la parametrització és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$. Com que $a,b,c>0$, la matriu diagonal és invertible i no modifica el rang.",
+        "Les dues columnes de la matriu de la dreta són ortogonals, amb normes $|\\cos v|$ i $1$, respectivament; per això són linealment independents exactament quan $\\cos v\\neq0$. Si $v=\\pm\\pi/2$, la primera columna és nul·la i el rang és $1$; com que els punts $v=\\pm\\pi/2$ són a la frontera del domini, $\\varphi$ és regular en tot el rectangle."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "els punts $v=\\pm\\pi/2$ són a la frontera del domini, $\\varphi$ és regular en tot el rectangle",
+        "inici": 244,
+        "fi": 337,
+        "tipus": "hipotesi",
+        "explicacio": "Ser a la frontera del domini no eximeix de comprovar la condició de rang als punts que s’hi inclouen. En $v=\\pm\\pi/2$, la primera columna és nul·la i la jacobiana té rang $1$, de manera que la parametrització no és regular en aquests punts.",
+        "correccio": "Cal dir que $\\varphi$ és regular, amb rang $2$, quan $\\cos v\\neq0$, és a dir, per a $v\\in(-\\pi/2,\\pi/2)$.",
+        "pista": "En quins punts del rectangle $[0,2\\pi]\\times[-\\pi/2,\\pi/2]$ s’ha de comprovar la condició de rang?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El càlcul de la jacobiana i l'estudi del rang són correctes, però la conclusió final sobre la regularitat en tot el rectangle contradiu el rang $1$ obtingut a la frontera. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que els punts $v=\\pm\\pi/2$ són a la frontera del domini, $\\varphi$ és regular en tot el rectangle.",
+            "defensa": "Als punts $v=\\pm\\pi/2$, el mateix fragment calcula que la primera columna és nul·la mentre que la segona té norma $1$; per tant, $D\\varphi$ té rang $1$, no rang $2$. El fet que aquests punts siguin a la frontera no restaura el rang ni permet afirmar regularitat en aquests punts. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "Una parametrització d'una superfície és regular en un punt quan la seva diferencial té rang $2$. Així, $\\varphi$ només és regular quan $\\cos v\\neq0$, és a dir, a $[0,2\\pi]\\times(-\\pi/2,\\pi/2)$ si es conserva el rang complet en tots els punts considerats. No és regular en tot el rectangle tancat, perquè falla als dos costats $v=\\pm\\pi/2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 34958,
+              "input_tokens": 4492,
+              "output_tokens": 3902,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7626,
+              "input_tokens": 3337,
+              "output_tokens": 745,
+              "cached_tokens": 2684
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que els punts $v=\\pm\\pi/2$ són a la frontera del domini, $\\varphi$ és regular en tot el rectangle.",
+                "defensa": "Als punts $v=\\pm\\pi/2$, el mateix fragment calcula que la primera columna és nul·la mentre que la segona té norma $1$; per tant, $D\\varphi$ té rang $1$, no rang $2$. El fet que aquests punts siguin a la frontera no restaura el rang ni permet afirmar regularitat en aquests punts. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Una parametrització d'una superfície és regular en un punt quan la seva diferencial té rang $2$. Així, $\\varphi$ només és regular quan $\\cos v\\neq0$, és a dir, a $[0,2\\pi]\\times(-\\pi/2,\\pi/2)$ si es conserva el rang complet en tots els punts considerats. No és regular en tot el rectangle tancat, perquè falla als dos costats $v=\\pm\\pi/2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: dona l’equació de l’el·lipsoide, obté la parametrització amb el domini adequat, en comprova la imatge i la regularitat, i identifica correctament la pèrdua de rang als pols.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7159,
+          "input_tokens": 2290,
+          "output_tokens": 933,
+          "cached_tokens": 2287
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2857,
+          "input_tokens": 2639,
+          "output_tokens": 193,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389599.8116596
+}

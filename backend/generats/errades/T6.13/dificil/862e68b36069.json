@@ -1,0 +1,370 @@
+{
+  "id": "862e68b36069",
+  "exercici": "T6.13",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Phi\\colon G\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^r(G)$ tal que $\\operatorname{rang}(D\\Phi(\\mathbf{z}))=n-m$ per a tot $\\mathbf{z}\\in G$, i sigui $M_\\Phi$ la $m$-varietat associada a $\\Phi$. Sigui també $f\\colon G\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1(G)$.",
+        "Si $\\mathbf{a}\\in M_\\Phi$ és un extrem local de $f$ condicionat a $M_\\Phi$, aleshores $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Phi\\colon G\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^{n-m}$ una funció de classe $\\mathcal{C}^r(G)$ tal que $\\operatorname{rang}(D\\Phi(\\mathbf{z}))=n-m$ per a tot $\\mathbf{z}\\in G$, i sigui $M_\\Phi$ la $m$-varietat associada a $\\Phi$. Sigui també $f\\colon G\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1(G)$.",
+        "Si $\\mathbf{a}\\in M_\\Phi$ és un extrem local de $f$ condicionat a $M_\\Phi$, aleshores $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$ i $\\mathbf{a}$ és també un extrem local de $f$ en $G$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "i $\\mathbf{a}$ és també un extrem local de $f$ en $G$",
+        "inici": 135,
+        "fi": 188,
+        "tipus": "conclusio",
+        "explicacio": "Un extrem condicionat només compara els valors de $f$ sobre $M_\\Phi$, no en totes les direccions de l'ambient. Per exemple, prenguem $G=\\mathbb{R}^2\\setminus\\{(0,0)\\}$, $\\Phi(x,y)=x^2+y^2-1$ i $f(x,y)=x$: el rang de $D\\Phi$ és $1$ en tot $G$ i $(1,0)$ és un màxim de $f$ sobre $M_\\Phi$, però no és un extrem local en $G$, ja que prop seu hi ha punts amb coordenada $x$ més gran i més petita.",
+        "correccio": "Els apunts només conclouen que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$; no conclouen que $\\mathbf{a}$ sigui un extrem local no condicionat.",
+        "pista": "Amb quins punts es compara $f(\\mathbf{a})$ en la definició d'extrem condicionat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'enunciat reprodueix correctament les hipòtesis i la condició necessària sobre el gradient, però hi afegeix una conclusió falsa: l'extrem condicionat no ha de ser un extrem local en l'espai ambient. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i $\\mathbf{a}$ és també un extrem local de $f$ en $G$.",
+            "defensa": "Un extrem condicionat només compara els valors de $f$ sobre $M_\\Phi$, no pas sobre tot $G$. Per exemple, prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M_\\Phi=\\{(x,0):x\\in\\mathbb{R}\\}$ i $f(x,y)=y$. Es compleix que $\\operatorname{rang}(D\\Phi)=1=n-m$. La restricció de $f$ a $M_\\Phi$ és constant, de manera que $\\mathbf{a}=(0,0)$ és un extrem local condicionat; tanmateix, en qualsevol entorn de $\\mathbf{a}$ hi ha punts on $f>0$ i punts on $f<0$, així que no és un extrem local en $G$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició necessària només permet concloure que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$. Ser un extrem sobre la subvarietat no implica ser un extrem en l'obert ambient $G$, perquè fora de $M_\\Phi$ la funció pot augmentar o disminuir."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8403,
+              "input_tokens": 3712,
+              "output_tokens": 827,
+              "cached_tokens": 3547
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5816,
+              "input_tokens": 2029,
+              "output_tokens": 661,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aleshores $N_{M_\\Phi}(\\mathbf{a})=\\langle\\nabla f(\\mathbf{a})\\rangle$.",
+                "defensa": "La condició necessària permet demostrar que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$, és a dir, $\\langle\\nabla f(\\mathbf{a})\\rangle\\subseteq N_{M_\\Phi}(\\mathbf{a})$. La igualtat es podria obtenir, per exemple, si l'espai normal fos unidimensional i el gradient no fos nul, però aquestes hipòtesis no consten. De fet, prenent $n=2$, $m=1$, $\\Phi(x,y)=y$ i $f(x,y)=0$, qualsevol punt de $M_\\Phi=\\{(x,0)\\}$ és un extrem condicionat, però $\\langle\\nabla f\\rangle=\\{0\\}$ mentre que $N_{M_\\Phi}=\\langle(0,1)\\rangle$. Per tant, la defensa de la igualtat no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió és més forta i, en general, falsa. La condició necessària només afirma que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$, no que el gradient generi tot l'espai normal. Pot fallar perquè el gradient sigui nul o perquè $N_{M_\\Phi}(\\mathbf{a})$ tingui dimensió superior a una."
+              }
+            ],
+            "discrepancies": [
+              "l'error («aleshores $N_{M_\\Phi}(\\mathbf{a})=\\langle\\nabla f(\\mathbf{a})\\rangle$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13341,
+              "input_tokens": 3837,
+              "output_tokens": 1404,
+              "cached_tokens": 3547
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5099,
+              "input_tokens": 2044,
+              "output_tokens": 572,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i $\\mathbf{a}$ és també un extrem local de $f$ en $G$.",
+                "defensa": "Un extrem condicionat només compara els valors de $f$ sobre $M_\\Phi$, no pas sobre tot $G$. Per exemple, prenem $G=\\mathbb{R}^2$, $\\Phi(x,y)=y$, $M_\\Phi=\\{(x,0):x\\in\\mathbb{R}\\}$ i $f(x,y)=y$. Es compleix que $\\operatorname{rang}(D\\Phi)=1=n-m$. La restricció de $f$ a $M_\\Phi$ és constant, de manera que $\\mathbf{a}=(0,0)$ és un extrem local condicionat; tanmateix, en qualsevol entorn de $\\mathbf{a}$ hi ha punts on $f>0$ i punts on $f<0$, així que no és un extrem local en $G$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició necessària només permet concloure que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$. Ser un extrem sobre la subvarietat no implica ser un extrem en l'obert ambient $G$, perquè fora de $M_\\Phi$ la funció pot augmentar o disminuir."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció d'una corba",
+      "pas": "",
+      "fragments": [
+        "Prenem un vector arbitrari $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$. Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+        "Com que $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M_\\Phi$, el punt $t=0$ és un extrem local de $f\\circ\\alpha$. Per la condició necessària d'extrem en una variable, $(f\\circ\\alpha)'(0)=0$; així, hem establert que la derivada de $f\\circ\\alpha$ en $0$ s'anul·la."
+      ],
+      "fragments_errats": [
+        "Prenem un vector arbitrari $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$. Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ definida per $\\alpha(t)=\\mathbf{a}+t\\mathbf{v}$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+        "Com que $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M_\\Phi$, el punt $t=0$ és un extrem local de $f\\circ\\alpha$. Per la condició necessària d'extrem en una variable, $(f\\circ\\alpha)'(0)=0$; així, hem establert que la derivada de $f\\circ\\alpha$ en $0$ s'anul·la."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "una funció $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ definida per $\\alpha(t)=\\mathbf{a}+t\\mathbf{v}$",
+        "inici": 125,
+        "fi": 224,
+        "tipus": "pas_injustificat",
+        "explicacio": "Ser tangent no implica que la recta $\\mathbf{a}+t\\mathbf{v}$ estigui continguda en la varietat. Per exemple, a la circumferència unitat, amb $\\mathbf{a}=(1,0)$ i $\\mathbf{v}=(0,1)$, el punt $(1,t)$ no pertany a la circumferència quan $t\\ne0$, tot i que $\\mathbf{v}$ és tangent en $\\mathbf{a}$.",
+        "correccio": "La definició només garanteix l'existència d'alguna corba $\\alpha$ amb valors a $M_\\Phi$ tal que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$; no garanteix que aquesta corba sigui la recta $\\mathbf{a}+t\\mathbf{v}$.",
+        "pista": "Prova la construcció de $\\alpha$ en un punt d'una circumferència."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La idea general de reduir el problema a una corba és correcta, però la corba tangent no pot substituir-se en general per la recta $\\mathbf a+t\\mathbf v$. Prenent una corba admissible qualsevol, el fragment 2 queda plenament justificat. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ definida per $\\alpha(t)=\\mathbf{a}+t\\mathbf{v}$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+            "defensa": "La pertinença de $\\mathbf v$ a $T_{M_\\Phi}(\\mathbf a)$ garanteix l'existència d'alguna corba en $M_\\Phi$ amb velocitat inicial $\\mathbf v$, però no garanteix que sigui la recta $\\mathbf a+t\\mathbf v$. Per exemple, si $M_\\Phi$ és la circumferència unitat, $\\mathbf a=(1,0)$ i $\\mathbf v=(0,1)$, aleshores $\\mathbf v$ és tangent en $\\mathbf a$, però $\\mathbf a+t\\mathbf v=(1,t)$ no pertany a la circumferència quan $t\\ne0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha imposat injustificadament que la corba tangent sigui una recta continguda en la varietat. En general, una varietat corba no conté els segments determinats pels seus vectors tangents. Cal prendre una corba qualsevol $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ que satisfaci $\\alpha(0)=\\mathbf a$ i $\\alpha'(0)=\\mathbf v$, sense afirmar que $\\alpha(t)=\\mathbf a+t\\mathbf v$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Com que $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M_\\Phi$, el punt $t=0$ és un extrem local de $f\\circ\\alpha$.",
+            "defensa": "Si existís una corba $\\alpha$ amb valors en $M_\\Phi$ i amb $\\alpha(0)=\\mathbf a$, l'extrem local condicionat de $f$ implicaria efectivament que $0$ és un extrem local de $f\\circ\\alpha$. A més, com que $f$ i l'α considerada són diferenciables, la condició necessària en una variable donaria $(f\\circ\\alpha)'(0)=0$. La defensa aguanta condicionalment, però el pas depèn de la corba que el fragment anterior no ha justificat.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La deducció és correcta per a qualsevol corba admissible dins de $M_\\Phi$, però aquí s'aplica a la recta del fragment anterior, que en general no té imatge en $M_\\Phi$. Per tant, la conclusió hereta l'error de construcció anterior, tot i que el raonament sobre una corba admissible seria correcte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15784,
+              "input_tokens": 3716,
+              "output_tokens": 1591,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 16373,
+              "input_tokens": 2210,
+              "output_tokens": 1912,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon[0,\\delta)\\to M_\\Phi$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+                "defensa": "La definició habitual proporciona una corba $\\beta\\colon(-\\delta,\\delta)\\to M_\\Phi$ amb $\\beta(0)=\\mathbf a$ i $\\beta'(0)=\\mathbf v$. Restringint-la a $[0,\\delta)$ s'obté una $\\alpha$ com la indicada, amb derivada dreta igual a $\\mathbf v$. Per tant, l'existència afirmada és certa, però la defensa només aguanta entenent $\\alpha'(0)$ com a derivada lateral i recordant que $\\alpha$ prové d'una corba definida a banda i banda de zero.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "La definició d'espai tangent empra una corba definida en un interval obert al voltant de $0$, no només en $[0,\\delta)$. La restricció escrita és possible, però es perd explícitament la informació essencial que la corba s'estén a valors negatius, i $\\alpha'(0)$ passa a ser, estrictament, una derivada lateral."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per la condició necessària d'extrem en una variable, $(f\\circ\\alpha)'(0)=0$",
+                "defensa": "El fet que $\\mathbf a$ sigui un extrem condicionat sí que implica que $0$ és un extrem de $f\\circ\\alpha$ respecte del domini $[0,\\delta)$. Tanmateix, $0$ és un extrem del domini, i la condició necessària d'extrem interior no s'hi pot aplicar: per exemple, $g(t)=t$ en $[0,\\delta)$ té un mínim a $0$ i $g'_+(0)=1$. El pas es podria corregir mantenint la corba original definida en $(-\\delta,\\delta)$; tal com està escrit, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica la condició necessària d'extrem en una variable sense la hipòtesi que $0$ sigui un punt interior del domini. D'un extrem lateral només se'n dedueix, segons si és mínim o màxim, una desigualtat sobre la derivada lateral, no necessàriament que aquesta sigui zero."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («una funció $\\alpha\\colon[0,\\delta)\\to M_\\Phi$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 28432,
+              "input_tokens": 3815,
+              "output_tokens": 2893,
+              "cached_tokens": 3547
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 19690,
+              "input_tokens": 2224,
+              "output_tokens": 2362,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon(-\\delta,\\delta)\\to \\mathbf{a}+T_{M_\\Phi}(\\mathbf{a})$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+                "defensa": "L'existència d'una corba amb aquests valors és certa: es pot prendre $\\alpha(t)=\\mathbf{a}+t\\mathbf{v}$ i, si cal, reduir $\\delta$. Per tant, la conclusió literal aguanta. Tanmateix, la definició d'espai tangent proporciona una corba amb imatge en $M_\\Phi$, no una corba amb codomini $\\mathbf{a}+T_{M_\\Phi}(\\mathbf{a})$; aquesta substitució elimina precisament la propietat necessària per aplicar l'extrem condicionat.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "L'atribució «per la definició d'espai tangent» és inexacta. La corba pertinent hauria de satisfer $\\alpha((-δ,δ))\\subseteq M_\\Phi$. L'existència de la corba escrita és certa per construcció directa, de manera que no és encara una afirmació falsa, però no recull la propietat essencial de la definició."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M_\\Phi$, el punt $t=0$ és un extrem local de $f\\circ\\alpha$. Per la condició necessària d'extrem en una variable, $(f\\circ\\alpha)'(0)=0$; així, hem establert que la derivada de $f\\circ\\alpha$ en $0$ s'anul·la.",
+                "defensa": "Aquesta deducció només seria vàlida si la corba $\\alpha$ tingués la imatge en $M_\\Phi$. Amb el que s'ha escrit, $\\alpha$ només pren valors en l'espai tangent afí. Per exemple, si $M_\\Phi=\\{(x,x^2):x\\in\\mathbb R\\}$, $\\mathbf a=(0,0)$ i $f(x,y)=y+x^3$, aleshores $f(x,x^2)=x^2+x^3$ té un mínim local en $0$. Però, per a la corba tangent $\\alpha(t)=(t,0)$, tenim $(f\\circ\\alpha)(t)=t^3$, i $0$ no és cap extrem local. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Un extrem condicionat a $M_\\Phi$ només implica un extrem de $f\\circ\\alpha$ per a corbes amb imatge en $M_\\Phi$. Com que aquesta propietat no s'ha establert, l'afirmació que $t=0$ és un extrem local és falsa en general i no es pot aplicar així la condició necessària d'extrem unidimensional. Encara que la conclusió $(f\\circ\\alpha)'(0)=0$ sigui la que finalment cal demostrar, aquí no queda justificada per l'argument donat."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («una funció $\\alpha\\colon(-\\delta,\\delta)\\to \\mathbf{a}+T_{M_\\Phi}(\\mathbf{a})$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 21728,
+              "input_tokens": 3829,
+              "output_tokens": 2515,
+              "cached_tokens": 3547
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7511,
+              "input_tokens": 2228,
+              "output_tokens": 1011,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la definició d'espai tangent, existeixen $\\delta>0$ i una funció $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ definida per $\\alpha(t)=\\mathbf{a}+t\\mathbf{v}$ tals que $\\alpha(0)=\\mathbf{a}$ i $\\alpha'(0)=\\mathbf{v}$.",
+                "defensa": "La pertinença de $\\mathbf v$ a $T_{M_\\Phi}(\\mathbf a)$ garanteix l'existència d'alguna corba en $M_\\Phi$ amb velocitat inicial $\\mathbf v$, però no garanteix que sigui la recta $\\mathbf a+t\\mathbf v$. Per exemple, si $M_\\Phi$ és la circumferència unitat, $\\mathbf a=(1,0)$ i $\\mathbf v=(0,1)$, aleshores $\\mathbf v$ és tangent en $\\mathbf a$, però $\\mathbf a+t\\mathbf v=(1,t)$ no pertany a la circumferència quan $t\\ne0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha imposat injustificadament que la corba tangent sigui una recta continguda en la varietat. En general, una varietat corba no conté els segments determinats pels seus vectors tangents. Cal prendre una corba qualsevol $\\alpha\\colon(-\\delta,\\delta)\\to M_\\Phi$ que satisfaci $\\alpha(0)=\\mathbf a$ i $\\alpha'(0)=\\mathbf v$, sense afirmar que $\\alpha(t)=\\mathbf a+t\\mathbf v$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $\\mathbf{a}$ és un extrem local de $f$ condicionat a $M_\\Phi$, el punt $t=0$ és un extrem local de $f\\circ\\alpha$.",
+                "defensa": "Si existís una corba $\\alpha$ amb valors en $M_\\Phi$ i amb $\\alpha(0)=\\mathbf a$, l'extrem local condicionat de $f$ implicaria efectivament que $0$ és un extrem local de $f\\circ\\alpha$. A més, com que $f$ i l'α considerada són diferenciables, la condició necessària en una variable donaria $(f\\circ\\alpha)'(0)=0$. La defensa aguanta condicionalment, però el pas depèn de la corba que el fragment anterior no ha justificat.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La deducció és correcta per a qualsevol corba admissible dins de $M_\\Phi$, però aquí s'aplica a la recta del fragment anterior, que en general no té imatge en $M_\\Phi$. Per tant, la conclusió hereta l'error de construcció anterior, tot i que el raonament sobre una corba admissible seria correcte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicació de la regla de la cadena",
+      "pas": "",
+      "fragments": [
+        "D'altra banda, per la regla de la cadena, $(f\\circ\\alpha)'(0)=Df(\\alpha(0))\\,\\alpha'(0)=Df(\\mathbf{a})\\,\\mathbf{v}=\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}$. Combinant aquesta igualtat amb $(f\\circ\\alpha)'(0)=0$, obtenim $\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}=0$.",
+        "Atès que $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$ era arbitrari, resulta que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp=N_{M_\\Phi}(\\mathbf{a})$. Així, hem establert que $\\nabla f(\\mathbf{a})$ és un vector normal a $M_\\Phi$ en $\\mathbf{a}$."
+      ],
+      "fragments_errats": [
+        "D'altra banda, per la regla de la cadena, $(f\\circ\\alpha)'(0)=Df(\\alpha(0))\\,\\alpha'(0)=Df(\\mathbf{a})\\,\\mathbf{v}=\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}$. Combinant aquesta igualtat amb $(f\\circ\\alpha)'(0)=0$, obtenim $\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}=0$.",
+        "Atès que $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$ era arbitrari i que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$, resulta que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp=N_{M_\\Phi}(\\mathbf{a})$. Així, hem establert que $\\nabla f(\\mathbf{a})$ és un vector normal no nul a $M_\\Phi$ en $\\mathbf{a}$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "i que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$",
+        "inici": 62,
+        "fi": 104,
+        "tipus": "hipotesi",
+        "explicacio": "No s'ha suposat ni demostrat que el gradient sigui no nul. Per exemple, amb $\\Phi(x,y)=y$, $M_\\Phi=\\{y=0\\}$ i $f(x,y)=x^2$, l'origen és un mínim condicionat, però $\\nabla f(0,0)=\\mathbf{0}$.",
+        "correccio": "Els apunts només conclouen que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$; aquest vector normal pot ser el vector nul.",
+        "pista": "Quines de les propietats de $\\nabla f(\\mathbf{a})$ que s'hi fan servir són hipòtesis o s'han demostrat abans?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aplicació de la regla de la cadena i la deducció que $\\nabla f(\\mathbf{a})\\in N_{M_\\Phi}(\\mathbf{a})$ són correctes. L'únic error és afirmar, sense hipòtesi ni deducció que ho justifiqui, que aquest gradient és no nul. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Atès que $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$ era arbitrari i que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$, resulta que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp=N_{M_\\Phi}(\\mathbf{a})$. Així, hem establert que $\\nabla f(\\mathbf{a})$ és un vector normal no nul a $M_\\Phi$ en $\\mathbf{a}$.",
+            "defensa": "Que $\\mathbf{v}$ sigui arbitrari i que $\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}=0$ per a tot vector tangent sí que prova que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp$, sense necessitat que el gradient sigui no nul. Tanmateix, cap hipòtesi garanteix $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$: si $f$ és constant, qualsevol punt és un extrem condicionat i $\\nabla f(\\mathbf{a})=\\mathbf{0}$. Per tant, la defensa de la pertinença a l'espai normal aguanta, però la de la no nul·litat no.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afegeix injustificadament que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$ i es conclou falsament que és un vector normal no nul. La condició necessària només assegura que el gradient pertany a l'espai normal, el qual també conté el vector zero. La regularitat de $\\Phi$ no imposa cap no-anul·lació al gradient de $f$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13333,
+              "input_tokens": 3718,
+              "output_tokens": 1441,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4720,
+              "input_tokens": 2442,
+              "output_tokens": 631,
+              "cached_tokens": 1748
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Atès que $\\mathbf{v}\\in T_{M_\\Phi}(\\mathbf{a})$ era arbitrari i que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$, resulta que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp=N_{M_\\Phi}(\\mathbf{a})$. Així, hem establert que $\\nabla f(\\mathbf{a})$ és un vector normal no nul a $M_\\Phi$ en $\\mathbf{a}$.",
+                "defensa": "Que $\\mathbf{v}$ sigui arbitrari i que $\\nabla f(\\mathbf{a})\\cdot\\mathbf{v}=0$ per a tot vector tangent sí que prova que $\\nabla f(\\mathbf{a})\\in T_{M_\\Phi}(\\mathbf{a})^\\perp$, sense necessitat que el gradient sigui no nul. Tanmateix, cap hipòtesi garanteix $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$: si $f$ és constant, qualsevol punt és un extrem condicionat i $\\nabla f(\\mathbf{a})=\\mathbf{0}$. Per tant, la defensa de la pertinença a l'espai normal aguanta, però la de la no nul·litat no.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afegeix injustificadament que $\\nabla f(\\mathbf{a})\\neq\\mathbf{0}$ i es conclou falsament que és un vector normal no nul. La condició necessària només assegura que el gradient pertany a l'espai normal, el qual també conté el vector zero. La regularitat de $\\Phi$ no imposa cap no-anul·lació al gradient de $f$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat i la demostració són matemàticament equivalents als dels apunts. Es mantenen totes les hipòtesis, la conclusió i els passos essencials de la prova.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6388,
+          "input_tokens": 1336,
+          "output_tokens": 895,
+          "cached_tokens": 1333
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2911,
+          "input_tokens": 1831,
+          "output_tokens": 165,
+          "cached_tokens": 1147
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389075.3420076
+}

@@ -1,0 +1,125 @@
+{
+  "id": "5a3ff6a17d6a",
+  "exercici": "t6-3f",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Eliminar una variable",
+      "pas": "eliminar_z",
+      "fragments": [
+        "Del lligam lineal $2x+z=1$ obtenim $z=1-2x$. Substituint-ho en la funció, queda $f(x,y,z)=x+y+1-2x=1-x+y$.",
+        "Per tant, el problema es redueix a estudiar $f=1-x+y$ sobre la hipèrbola $x^2-y^2=1$."
+      ],
+      "fragments_errats": [
+        "Del lligam lineal $2x+z=1$ obtenim $z=1-2x$. Substituint-ho en la funció, queda $f(x,y,z)=x+y+1-2x=1-x+y$.",
+        "Per tant, el problema es redueix a estudiar $f=1-x+y$ sobre la branca dreta de la hipèrbola $x^2-y^2=1$, on $x\\geq 1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "sobre la branca dreta de la hipèrbola $x^2-y^2=1$, on $x\\geq 1$",
+        "inici": 54,
+        "fi": 117,
+        "tipus": "desigualtat",
+        "explicacio": "Del lligam $x^2-y^2=1$ se segueix que $x^2=1+y^2\\geq 1$, però això permet tant $x\\geq 1$ com $x\\leq-1$. Per exemple, $(x,y)=(-1,0)$ pertany a la hipèrbola i queda exclòs injustificadament.",
+        "correccio": "Cal estudiar $f=1-x+y$ sobre tota la hipèrbola $x^2-y^2=1$, incloent-hi les branques $x\\geq1$ i $x\\leq-1$.",
+        "pista": "Quins valors de $x$ són compatibles amb $x^2=1+y^2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'eliminació de $z$ i la substitució en $f$ són correctes, però la reducció posterior és incorrecta perquè només conserva una de les dues branques de la hipèrbola. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, el problema es redueix a estudiar $f=1-x+y$ sobre la branca dreta de la hipèrbola $x^2-y^2=1$, on $x\\geq 1$.",
+            "defensa": "De $x^2-y^2=1$ se segueix que $x^2=1+y^2\\geq 1$, de manera que $x\\geq 1$ o bé $x\\leq -1$. El lligam lineal no elimina la segona possibilitat: per exemple, $(-1,0,3)$ satisfà tots dos lligams. Per tant, la defensa de la reducció a la branca dreta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'omet injustificadament tota la branca esquerra de la hipèrbola, $x\\leq-1$. El problema original s'ha de considerar sobre les dues branques; restringir-lo només a $x\\geq1$ canvia el conjunt admissible i pot alterar la conclusió sobre els extrems absoluts."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9620,
+              "input_tokens": 4135,
+              "output_tokens": 1024,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4274,
+              "input_tokens": 2595,
+              "output_tokens": 444,
+              "cached_tokens": 2409
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, el problema es redueix a estudiar $f=1-x+y$ sobre la branca dreta de la hipèrbola $x^2-y^2=1$, on $x\\geq 1$.",
+                "defensa": "De $x^2-y^2=1$ se segueix que $x^2=1+y^2\\geq 1$, de manera que $x\\geq 1$ o bé $x\\leq -1$. El lligam lineal no elimina la segona possibilitat: per exemple, $(-1,0,3)$ satisfà tots dos lligams. Per tant, la defensa de la reducció a la branca dreta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'omet injustificadament tota la branca esquerra de la hipèrbola, $x\\leq-1$. El problema original s'ha de considerar sobre les dues branques; restringir-lo només a $x\\geq1$ canvia el conjunt admissible i pot alterar la conclusió sobre els extrems absoluts."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar la hipèrbola",
+      "pas": "parametritzar",
+      "fragments": [
+        "A la branca dreta, on $x\\geq 1$, prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Aleshores $f=1-\\cosh t+\\sinh t=1-e^{-t}$.",
+        "A la branca esquerra, on $x\\leq-1$, prenem $x=-\\cosh t$ i $y=\\sinh t$, també amb $t\\in\\mathbb{R}$. Així, $f=1+\\cosh t+\\sinh t=1+e^t$.",
+        "Per tant, sobre les dues branques de la hipèrbola la funció queda descrita, respectivament, per $1-e^{-t}$ i $1+e^t$, amb $t\\in\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Estudiar el recorregut",
+      "pas": "concloure",
+      "fragments": [
+        "A la branca dreta, $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$, i com que $e^{-t}>0$, el seu recorregut és $(-\\infty,1)$. Per tant, $f$ no és fitada inferiorment.",
+        "A la branca esquerra, $1+e^t\\to+\\infty$ quan $t\\to+\\infty$, i com que $e^t>0$, el seu recorregut és $(1,+\\infty)$. Per tant, $f$ tampoc no és fitada superiorment.",
+        "Com que sobre el conjunt sotmès als lligams la funció pren valors arbitràriament petits i arbitràriament grans, no pot assolir cap mínim ni cap màxim absolut. Així, $f$ no té extrems absoluts."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Elimina adequadament $z$, parametritza totes dues branques de la hipèrbola, calcula correctament les expressions de $f$ i els seus recorreguts, i conclou justificadament que la funció no és fitada ni inferiorment ni superiorment sobre el conjunt admissible. Per tant, no té extrems absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4609,
+          "input_tokens": 2019,
+          "output_tokens": 618,
+          "cached_tokens": 2016
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1798,
+          "input_tokens": 2290,
+          "output_tokens": 102,
+          "cached_tokens": 1739
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389698.759979
+}

@@ -1,0 +1,202 @@
+{
+  "id": "234712b1e3c6",
+  "exercici": "t6-8",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts crítics",
+      "pas": "critics",
+      "fragments": [
+        "Com que el disc $D=\\{(x,y)\\mid x^2+y^2<1\\}$ és obert i $f$ és diferenciable, qualsevol extrem absolut seria també local i, per la Proposició 23 del Tema 5, hauria de ser un punt crític.",
+        "Calculem $f_x(x,y)=1-2x$ i $f_y(x,y)=-2y$. Igualant-les a zero obtenim $x=\\frac12$ i $y=0$, de manera que l'únic punt crític és $\\left(\\frac12,0\\right)\\in D$ i $f\\left(\\frac12,0\\right)=\\frac14$."
+      ]
+    },
+    {
+      "titol": "És màxim absolut",
+      "pas": "maxim",
+      "fragments": [
+        "Completant el quadrat en la variable $x$, tenim $f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-y^2$.",
+        "Com que $\\left(x-\\frac12\\right)^2+y^2\\geq 0$, resulta $f(x,y)\\leq\\frac14$, i la igualtat només es dona quan $(x,y)=\\left(\\frac12,0\\right)$. Per tant, $f$ té un màxim absolut de valor $\\frac14$, assolit únicament en $\\left(\\frac12,0\\right)$."
+      ],
+      "fragments_errats": [
+        "Completant el quadrat en la variable $x$, tenim $f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-2y^2$.",
+        "Com que $\\left(x-\\frac12\\right)^2+y^2\\geq 0$, resulta $f(x,y)\\leq\\frac14$, i la igualtat només es dona quan $(x,y)=\\left(\\frac12,0\\right)$. Per tant, $f$ té un màxim absolut de valor $\\frac14$, assolit únicament en $\\left(\\frac12,0\\right)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "tenim $f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-2y^2$.",
+        "inici": 42,
+        "fi": 105,
+        "tipus": "calcul",
+        "explicacio": "En desenvolupar el membre dret s'obté $x-x^2-2y^2$, no pas $x-x^2-y^2$. Per exemple, en $(0,\\frac12)\\in D$, la funció val $-\\frac14$, mentre que l'expressió proposada val $-\\frac12$; per tant, la identitat usada per justificar la cota és falsa.",
+        "correccio": "La identitat correcta és $f(x,y)=\\frac14-\\left(x-\\frac12\\right)^2-y^2$.",
+        "pista": "Desenvolupa el membre dret i compara'l amb la funció original."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Hi ha un error algebraic en el fragment 1. Malgrat això, la conclusió del fragment 2 és correcta per a la funció original: $f=\\frac14-\\left(x-\\frac12\\right)^2-y^2\\leq\\frac14$, amb igualtat únicament a $\\left(\\frac12,0\\right)$. També es deduiria la mateixa fita i el mateix cas d'igualtat a partir de l'expressió errònia del fragment 1, de manera que no cal marcar el fragment 2 com a conseqüència errònia. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-2y^2$",
+            "defensa": "En desenvolupar el membre dret s'obté $\\frac14-(x^2-x+\\frac14)-2y^2=x-x^2-2y^2$, que no coincideix amb $x-x^2-y^2$ en general. La identitat correcta és $f(x,y)=\\frac14-\\left(x-\\frac12\\right)^2-y^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha introduït incorrectament un factor $2$ davant de $y^2$ en completar el quadrat. El terme $-y^2$ no es modifica en completar el quadrat respecte de $x$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22470,
+              "input_tokens": 4632,
+              "output_tokens": 2092,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4611,
+              "input_tokens": 3223,
+              "output_tokens": 555,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f(x,y)=x-x^2-y^2=\\frac14-\\left(x-\\frac12\\right)^2-2y^2$",
+                "defensa": "En desenvolupar el membre dret s'obté $\\frac14-(x^2-x+\\frac14)-2y^2=x-x^2-2y^2$, que no coincideix amb $x-x^2-y^2$ en general. La identitat correcta és $f(x,y)=\\frac14-\\left(x-\\frac12\\right)^2-y^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha introduït incorrectament un factor $2$ davant de $y^2$ en completar el quadrat. El terme $-y^2$ no es modifica en completar el quadrat respecte de $x$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Si $f$ tingués un mínim absolut al disc obert, aquest també seria un mínim local i, per tant, un punt crític. Però l'únic punt crític és $\\left(\\frac12,0\\right)$, que és el màxim absolut estricte, així que no pot haver-hi cap mínim absolut.",
+        "Per precisar l'ínfim, si $(x,y)\\in D$, aleshores $f(x,y)=x-(x^2+y^2)>x-1>-2$, ja que $x^2+y^2<1$ i necessàriament $x>-1$.",
+        "D'altra banda, prenent punts $(x,0)$ amb $x\\to-1^+$, obtenim $f(x,0)=x-x^2\\to-2$. Així, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$; per tant, no hi ha mínim absolut."
+      ],
+      "fragments_errats": [
+        "Si $f$ tingués un mínim absolut al disc obert, aquest també seria un mínim local i, per tant, un punt crític. Però l'únic punt crític és $\\left(\\frac12,0\\right)$, que és el màxim absolut estricte, així que no pot haver-hi cap mínim absolut.",
+        "Per precisar l'ínfim, si $(x,y)\\in D$, aleshores $f(x,y)=x-(x^2+y^2)\\geq x-x^2>-2$, ja que $x^2+y^2<1$ i necessàriament $x>-1$.",
+        "D'altra banda, prenent punts $(x,0)$ amb $x\\to-1^+$, obtenim $f(x,0)=x-x^2\\to-2$. Així, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$; per tant, no hi ha mínim absolut."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "aleshores $f(x,y)=x-(x^2+y^2)\\geq x-x^2>-2$",
+        "inici": 39,
+        "fi": 82,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat $f(x,y)\\geq x-x^2$ és falsa, perquè $f(x,y)=x-x^2-y^2\\leq x-x^2$. Per exemple, $(0,\\frac12)\\in D$, però $f(0,\\frac12)=-\\frac14<0=0-0^2$.",
+        "correccio": "Cal mantenir la cadena $f(x,y)=x-(x^2+y^2)>x-1>-2$, ja que $x^2+y^2<1$ i $x>-1$.",
+        "pista": "Compara $f(x,y)$ amb $x-x^2$ en algun punt amb $y\\neq0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La identificació de l'absència de mínim és correcta. L'únic problema essencial és el sentit invertit d'una desigualtat en estimar l'ínfim; corregint-la per $f>x-1>-2$, la resta de l'argument queda justificada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f(x,y)=x-(x^2+y^2)\\geq x-x^2>-2$",
+            "defensa": "Com que $x^2+y^2\\geq x^2$, en restar aquests termes la desigualtat va en el sentit contrari: $x-(x^2+y^2)\\leq x-x^2$. Per exemple, per $(x,y)=(0,\\frac12)$, resulta $f=-\\frac14<0=x-x^2$. La defensa no aguanta. La fita correcta és $f=x-(x^2+y^2)>x-1>-2$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La primera desigualtat té el sentit invertit, de manera que la cadena escrita no justifica que $f>-2$, encara que aquesta conclusió sigui certa i es pugui demostrar amb $x^2+y^2<1$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$",
+            "defensa": "La successió de punts $(x,0)$ amb $x\\to-1^+$ prova que hi ha valors de $f$ que tendeixen a $-2$. Si s'hagués establert correctament que $f>-2$ a tot $D$, això demostraria que l'ínfim és $-2$ i que no s'assoleix. Tanmateix, aquesta fita inferior depèn del càlcul incorrecte del fragment 2. A més, l'exclusió de $(-1,0)$ per si sola no descartaria que un altre punt assolís el valor $-2$; això queda descartat per la fita estricta $f>-2$. La defensa de la conclusió matemàtica aguanta amb la correcció anterior, però no amb la justificació tal com està escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és correcta, però la demostració de $\\inf_D f=-2$ hereta la fita inferior no justificada del fragment 2. La no-assolibilitat també s'ha de deduir de $f>-2$ a tot el disc, no només del fet que $(-1,0)$ no hi pertanyi."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27364,
+              "input_tokens": 4633,
+              "output_tokens": 3079,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13146,
+              "input_tokens": 3447,
+              "output_tokens": 1462,
+              "cached_tokens": 2854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$f(x,y)=x-(x^2+y^2)\\geq x-x^2>-2$",
+                "defensa": "Com que $x^2+y^2\\geq x^2$, en restar aquests termes la desigualtat va en el sentit contrari: $x-(x^2+y^2)\\leq x-x^2$. Per exemple, per $(x,y)=(0,\\frac12)$, resulta $f=-\\frac14<0=x-x^2$. La defensa no aguanta. La fita correcta és $f=x-(x^2+y^2)>x-1>-2$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La primera desigualtat té el sentit invertit, de manera que la cadena escrita no justifica que $f>-2$, encara que aquesta conclusió sigui certa i es pugui demostrar amb $x^2+y^2<1$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, $\\inf_D f=-2$, però aquest valor no s'assoleix perquè $(-1,0)\\notin D$",
+                "defensa": "La successió de punts $(x,0)$ amb $x\\to-1^+$ prova que hi ha valors de $f$ que tendeixen a $-2$. Si s'hagués establert correctament que $f>-2$ a tot $D$, això demostraria que l'ínfim és $-2$ i que no s'assoleix. Tanmateix, aquesta fita inferior depèn del càlcul incorrecte del fragment 2. A més, l'exclusió de $(-1,0)$ per si sola no descartaria que un altre punt assolís el valor $-2$; això queda descartat per la fita estricta $f>-2$. La defensa de la conclusió matemàtica aguanta amb la correcció anterior, però no amb la justificació tal com està escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és correcta, però la demostració de $\\inf_D f=-2$ hereta la fita inferior no justificada del fragment 2. La no-assolibilitat també s'ha de deduir de $f>-2$ a tot el disc, no només del fet que $(-1,0)$ no hi pertanyi."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Identifica l'únic punt crític, justifica globalment el màxim absolut completant quadrats i demostra que no existeix mínim absolut. També estableix correctament que l'ínfim és $-2$ i que no s'assoleix al disc obert.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4986,
+          "input_tokens": 2452,
+          "output_tokens": 636,
+          "cached_tokens": 2449
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1780,
+          "input_tokens": 2760,
+          "output_tokens": 91,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389864.0100698
+}

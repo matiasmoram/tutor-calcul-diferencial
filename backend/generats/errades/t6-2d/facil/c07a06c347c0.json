@@ -1,0 +1,116 @@
+{
+  "id": "c07a06c347c0",
+  "exercici": "t6-2d",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Coordenades esfèriques",
+      "pas": "esferiques",
+      "fragments": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera té radi $R\\cos v$ i altura $R\\sin v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\|\\varphi(u,v)\\|^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$. Per tant, $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$, i en particular de classe $\\mathcal C^1$, de l'esfera de radi $R$ centrada a l'origen."
+      ],
+      "fragments_errats": [
+        "Fixada la latitud $v$, la secció horitzontal de l'esfera té radi $R\\cos v$ i altura $R\\sin v$. Parametritzant aquesta circumferència amb la longitud $u$, obtenim $\\varphi(u,v)=R(\\cos u\\cos v,\\ \\sin u\\cos v,\\ \\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$.",
+        "En efecte, $\\|\\varphi(u,v)\\|^2=R^2\\bigl(\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v\\bigr)=R^2$. Per tant, $\\varphi$ és una parametrització bijectiva de classe $\\mathcal C^\\infty$, i en particular de classe $\\mathcal C^1$, de l'esfera de radi $R$ centrada a l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$\\varphi$ és una parametrització bijectiva de classe $\\mathcal C^\\infty$",
+        "inici": 95,
+        "fi": 167,
+        "tipus": "conclusio",
+        "explicacio": "La fórmula no defineix una aplicació injectiva en el domini indicat: per exemple, $\\varphi(0,v)=\\varphi(2\\pi,v)$ per a tot $v$. A més, als pols tots els valors de $u$ donen el mateix punt, de manera que la parametrització no pot ser bijectiva.",
+        "correccio": "Cal dir que $\\varphi$ és una parametrització de classe $\\mathcal C^\\infty$ de l'esfera, sense afirmar que sigui bijectiva en aquest domini.",
+        "pista": "Quins punts del domini tenen per imatge el pol nord $(0,0,R)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula i la comprovació que els punts obtinguts pertanyen a l'esfera són correctes, però és falsa l'afirmació que aquesta parametrització és bijectiva en el domini indicat. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\varphi$ és una parametrització bijectiva de classe $\\mathcal C^\\infty$, i en particular de classe $\\mathcal C^1$, de l'esfera de radi $R$ centrada a l'origen.",
+            "defensa": "La fórmula és de classe $\\mathcal C^\\infty$ i recobreix tota l'esfera. Tanmateix, no és injectiva: per a qualsevol $v$, $\\varphi(0,v)=\\varphi(2\\pi,v)$; a més, als pols, $\\varphi(u,\\pi/2)=(0,0,R)$ i $\\varphi(u,-\\pi/2)=(0,0,-R)$ per a tot $u$. Per tant, la defensa de la bijectivitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La parametrització sobre el rectangle tancat indicat no és bijectiva, tant per la identificació entre $u=0$ i $u=2\\pi$ com perquè tots els valors de $u$ representen el mateix punt a cadascun dels pols. A més, el càlcul de la norma només prova que la imatge està continguda en l'esfera; per si sol no prova ni la surjectivitat ni la injectivitat. La regularitat $\\mathcal C^\\infty$ sí que és correcta, entenent-la mitjançant l'extensió suau de la mateixa fórmula a un obert de $\\mathbb R^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 5995,
+              "input_tokens": 4495,
+              "output_tokens": 730,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6438,
+              "input_tokens": 3012,
+              "output_tokens": 697,
+              "cached_tokens": 2719
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\varphi$ és una parametrització bijectiva de classe $\\mathcal C^\\infty$, i en particular de classe $\\mathcal C^1$, de l'esfera de radi $R$ centrada a l'origen.",
+                "defensa": "La fórmula és de classe $\\mathcal C^\\infty$ i recobreix tota l'esfera. Tanmateix, no és injectiva: per a qualsevol $v$, $\\varphi(0,v)=\\varphi(2\\pi,v)$; a més, als pols, $\\varphi(u,\\pi/2)=(0,0,R)$ i $\\varphi(u,-\\pi/2)=(0,0,-R)$ per a tot $u$. Per tant, la defensa de la bijectivitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La parametrització sobre el rectangle tancat indicat no és bijectiva, tant per la identificació entre $u=0$ i $u=2\\pi$ com perquè tots els valors de $u$ representen el mateix punt a cadascun dels pols. A més, el càlcul de la norma només prova que la imatge està continguda en l'esfera; per si sol no prova ni la surjectivitat ni la injectivitat. La regularitat $\\mathcal C^\\infty$ sí que és correcta, entenent-la mitjançant l'extensió suau de la mateixa fórmula a un obert de $\\mathbb R^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les derivades respecte dels dos paràmetres són $\\varphi_u=R(-\\sin u\\cos v,\\ \\cos u\\cos v,\\ 0)$ i $\\varphi_v=R(-\\cos u\\sin v,\\ -\\sin u\\sin v,\\ \\cos v)$. Així, $D\\varphi(u,v)=R\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$.",
+        "Com que $\\varphi_u\\cdot\\varphi_v=0$, $\\|\\varphi_u\\|=R|\\cos v|$ i $\\|\\varphi_v\\|=R$, si $\\cos v\\neq0$ les dues columnes són no nul·les i ortogonals, de manera que $\\operatorname{rang}(D\\varphi)=2$. En canvi, per $v=\\pm\\pi/2$ la primera columna és nul·la i la segona no ho és, de manera que el rang és $1$.",
+        "Per la Definició 3 del Tema 6, restringint el domini a $(0,2\\pi)\\times(-\\pi/2,\\pi/2)$ s'obté una carta regular, que cobreix l'esfera llevat d'un meridià. Per tant, la parametrització és regular fora dels pols i el rang baixa a $1$ precisament quan $\\cos v=0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: dona la parametrització esfèrica amb els dominis adequats, comprova que la imatge és a l'esfera, calcula correctament les derivades i determina que el rang és 2 fora dels pols i 1 als pols. La restricció indicada defineix una carta regular.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6252,
+          "input_tokens": 2316,
+          "output_tokens": 763,
+          "cached_tokens": 2313
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4577,
+          "input_tokens": 2651,
+          "output_tokens": 399,
+          "cached_tokens": 2040
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389545.6860445
+}

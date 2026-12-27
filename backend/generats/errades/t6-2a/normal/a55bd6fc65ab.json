@@ -1,0 +1,218 @@
+{
+  "id": "a55bd6fc65ab",
+  "exercici": "t6-2a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Aïllar una variable",
+      "pas": "aillar",
+      "fragments": [
+        "Com que $B\\neq 0$, podem aïllar la variable $y$ en l'equació $Ax+By+Cz=D$: $By=D-Ax-Cz$. Per tant, $y=\\frac{D-Ax-Cz}{B}$ i el pla és la gràfica d'una funció de les variables $(x,z)$."
+      ],
+      "fragments_errats": [
+        "Com que $B\\neq 0$, pel teorema de la funció inversa, l'aplicació $F(x,y,z)=Ax+By+Cz$ és invertible: $By=D-Ax-Cz$. Per tant, $y=\\frac{D-Ax-Cz}{B}$ i el pla és la gràfica d'una funció de les variables $(x,z)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "l'aplicació $F(x,y,z)=Ax+By+Cz$ és invertible",
+        "inici": 53,
+        "fi": 98,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa no es pot aplicar a $F\\colon\\mathbb{R}^3\\to\\mathbb{R}$ per concloure que és invertible, ja que les dimensions no coincideixen. De fet, $F(0,0,0)=F(B,-A,0)=0$ i aquests punts són diferents perquè $B\\neq0$, de manera que $F$ ni tan sols és injectiva.",
+        "correccio": "Com que $B\\neq0$, es pot dividir l'equació per $B$ després de traslladar els altres termes: $By=D-Ax-Cz$ i, per tant, $y=\\frac{D-Ax-Cz}{B}$.",
+        "pista": "Quins són el domini i el codomini de $F$? Compara'n els valors en $(0,0,0)$ i en $(B,-A,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aïllament de $y$ i la conclusió que el pla és la gràfica d'una funció de $(x,z)$ són correctes. L'únic error és afirmar que $F$ és invertible i invocar el teorema de la funció inversa. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "pel teorema de la funció inversa, l'aplicació $F(x,y,z)=Ax+By+Cz$ és invertible",
+            "defensa": "Com que $B\\neq0$, la derivada parcial respecte de $y$ és no nul·la, cosa que permet aïllar localment —i aquí globalment per càlcul algebraic— $y$. Tanmateix, $F:\\mathbb{R}^3\\to\\mathbb{R}$ no és invertible: per exemple, el vector no nul $(B,-A,0)$ pertany al seu nucli. A més, el teorema de la funció inversa no és aplicable a una funció entre espais de dimensions diferents. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La hipòtesi $B\\neq0$ no implica que $F:\\mathbb{R}^3\\to\\mathbb{R}$ sigui invertible, ni permet aplicar-hi el teorema de la funció inversa. El que sí que permet és resoldre directament l'equació $Ax+By+Cz=D$ respecte de $y$, o bé aplicar el teorema de la funció implícita. La deducció posterior $y=\\frac{D-Ax-Cz}{B}$ i la descripció del pla com a gràfica són correctes per manipulació algebraica i no hereten l'error."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8345,
+              "input_tokens": 3924,
+              "output_tokens": 1023,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (102 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9886,
+              "input_tokens": 3987,
+              "output_tokens": 1143,
+              "cached_tokens": 3760
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5014,
+              "input_tokens": 2479,
+              "output_tokens": 530,
+              "cached_tokens": 2319
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "el pla és la gràfica d'una funció de les variables $(x,y)$",
+                "defensa": "Es podria intentar interpretar $(x,y)$ com els dos paràmetres independents, però la igualtat obtinguda és $y=\\frac{D-Ax-Cz}{B}$: el valor de $y$ depèn de $x$ i $z$. A més, sense suposar $C\\neq0$ no es pot presentar necessàriament el pla com $z=f(x,y)$; per exemple, si $C=0$, l'equació no determina $z$. La defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "Les variables independents de la funció obtinguda són $(x,z)$, no $(x,y)$. El pla és la gràfica de la funció $(x,z)\\mapsto \\frac{D-Ax-Cz}{B}$, amb aquesta funció situada en la coordenada $y$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («funció de les variables $(x,y)$») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16307,
+              "input_tokens": 4015,
+              "output_tokens": 1875,
+              "cached_tokens": 3760
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5031,
+              "input_tokens": 2487,
+              "output_tokens": 554,
+              "cached_tokens": 2319
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "pel teorema de la funció inversa, l'aplicació $F(x,y,z)=Ax+By+Cz$ és invertible",
+                "defensa": "Com que $B\\neq0$, la derivada parcial respecte de $y$ és no nul·la, cosa que permet aïllar localment —i aquí globalment per càlcul algebraic— $y$. Tanmateix, $F:\\mathbb{R}^3\\to\\mathbb{R}$ no és invertible: per exemple, el vector no nul $(B,-A,0)$ pertany al seu nucli. A més, el teorema de la funció inversa no és aplicable a una funció entre espais de dimensions diferents. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi $B\\neq0$ no implica que $F:\\mathbb{R}^3\\to\\mathbb{R}$ sigui invertible, ni permet aplicar-hi el teorema de la funció inversa. El que sí que permet és resoldre directament l'equació $Ax+By+Cz=D$ respecte de $y$, o bé aplicar el teorema de la funció implícita. La deducció posterior $y=\\frac{D-Ax-Cz}{B}$ i la descripció del pla com a gràfica són correctes per manipulació algebraica i no hereten l'error."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar i comprovar el rang",
+      "pas": "parametritzar",
+      "fragments": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, definim $\\varphi\\colon\\mathbb{R}^2\\to\\mathbb{R}^3$ per $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$.",
+        "La seva matriu jacobiana és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, amb columnes $(1,-A/B,0)$ i $(0,-C/B,1)$. El menor format per les files primera i tercera té determinant $1$, de manera que les columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$; així, $\\varphi$ és una parametrització regular de classe $\\mathcal{C}^1$ del pla."
+      ],
+      "fragments_errats": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, definim $\\varphi\\colon\\mathbb{R}^2\\to\\mathbb{R}^3$ per $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$.",
+        "La seva matriu jacobiana és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, amb columnes $(1,-A/B,0)$ i $(0,-C/B,1)$. El menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq 0$, de manera que les columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$; així, $\\varphi$ és una parametrització regular de classe $\\mathcal{C}^1$ del pla."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "$-C/B$, que és no nul perquè $B\\neq 0$",
+        "inici": 197,
+        "fi": 235,
+        "tipus": "logica",
+        "explicacio": "De $B\\neq 0$ no se segueix que $-C/B$ sigui no nul, perquè també caldria que $C\\neq 0$. Per exemple, si $C=0$, aquest menor té determinant zero i no permet deduir que les columnes siguin linealment independents.",
+        "correccio": "Cal considerar el menor format per les files primera i tercera, que té determinant $1$; per tant, les columnes són linealment independents i el rang és $2$.",
+        "pista": "De quins coeficients depèn el menor escollit, i què se'n sap?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització i el càlcul de la jacobiana són correctes, i la conclusió de regularitat també és certa. L'únic error és la tria i valoració del menor emprat per justificar el rang; substituint-lo pel menor de les files primera i tercera, l'argument queda completament corregit. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq 0$, de manera que les columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$",
+            "defensa": "El determinant del menor format per les files primera i segona és efectivament $-C/B$. Ara bé, de $B\\neq0$ no es dedueix que $-C/B\\neq0$, perquè podria ser $C=0$. Per tant, aquesta justificació no aguanta. Malgrat això, les columnes sí que són linealment independents: el menor format per les files primera i tercera és $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ i té determinant $1$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma injustificadament que $-C/B$ és no nul: caldria també $C\\neq0$, hipòtesi que no es té. Així, el menor escollit no demostra sempre el rang. La conclusió $\\operatorname{rang}(D\\varphi)=2$ és certa, però s'ha de justificar amb el menor de les files primera i tercera, que té determinant $1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13947,
+              "input_tokens": 3930,
+              "output_tokens": 1515,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4994,
+              "input_tokens": 2756,
+              "output_tokens": 571,
+              "cached_tokens": 2322
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq 0$, de manera que les columnes són linealment independents i $\\operatorname{rang}(D\\varphi)=2$",
+                "defensa": "El determinant del menor format per les files primera i segona és efectivament $-C/B$. Ara bé, de $B\\neq0$ no es dedueix que $-C/B\\neq0$, perquè podria ser $C=0$. Per tant, aquesta justificació no aguanta. Malgrat això, les columnes sí que són linealment independents: el menor format per les files primera i tercera és $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ i té determinant $1$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma injustificadament que $-C/B$ és no nul: caldria també $C\\neq0$, hipòtesi que no es té. Així, el menor escollit no demostra sempre el rang. La conclusió $\\operatorname{rang}(D\\varphi)=2$ és certa, però s'ha de justificar amb el menor de les files primera i tercera, que té determinant $1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: aïlla legítimament $y$ usant $B\\neq 0$, dona la parametrització amb l'ordre correcte de les coordenades, en justifica la classe $\\mathcal{C}^1$ i comprova que la diferencial té rang $2$ a tot $\\mathbb{R}^2$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2742,
+          "input_tokens": 1923,
+          "output_tokens": 363,
+          "cached_tokens": 1920
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1657,
+          "input_tokens": 2036,
+          "output_tokens": 99,
+          "cached_tokens": 1637
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798390634.8329527
+}

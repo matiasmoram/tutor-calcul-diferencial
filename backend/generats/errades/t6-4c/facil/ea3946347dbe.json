@@ -1,0 +1,130 @@
+{
+  "id": "ea3946347dbe",
+  "exercici": "t6-4c",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Descriure el recinte",
+      "pas": "recinte",
+      "fragments": [
+        "Les rectes que delimiten $K$ són $x+y=-3$, $x=y$ i $y=0$. Les seves interseccions dues a dues són, respectivament, $\\left(-\\frac32,-\\frac32\\right)$, $(0,0)$ i $(-3,0)$, de manera que $K$ és el triangle amb aquests tres vèrtexs.",
+        "Com que les desigualtats són no estrictes i estan definides per funcions contínues, $K$ és tancat; a més, el triangle és fitat. Pel teorema de Heine-Borel, $K$ és compacte i, com que $f$ és contínua, el teorema de Weierstrass garanteix que hi assoleix màxim i mínim absoluts; per tant, els extrems absoluts existeixen."
+      ]
+    },
+    {
+      "titol": "Punts crítics",
+      "pas": "interior",
+      "fragments": [
+        "Calculem les derivades parcials: $f_x(x,y)=2x-y+1$ i $f_y(x,y)=2y-x+1$. El sistema $\\nabla f=0$ és $2x-y+1=0$, $2y-x+1=0$, i té com a única solució $x=y=-1$.",
+        "El punt $(-1,-1)$ pertany a $K$, però és a la frontera perquè compleix $x=y$, i per això no hi ha cap punt crític a l'interior de $K$. Tanmateix, és un candidat de la frontera i $f(-1,-1)=1+1-1-1-1=-1$; així, obtenim el candidat $(-1,-1)$ amb valor $-1$."
+      ]
+    },
+    {
+      "titol": "Els tres costats",
+      "pas": "costats",
+      "fragments": [
+        "Sobre el costat $y=0$, amb $x\\in[-3,0]$, queda $g(x)=f(x,0)=x^2+x$. Com que $g'(x)=2x+1$, l'únic punt crític és $x=-\\frac12$, i els valors que obtenim són $g\\left(-\\frac12\\right)=-\\frac14$, $g(-3)=6$ i $g(0)=0$.",
+        "Sobre el costat $y=x$, amb $x\\in\\left[-\\frac32,0\\right]$, tenim $h(x)=f(x,x)=x^2+2x$. De $h'(x)=2x+2=0$ resulta $x=-1$, i els valors són $h(-1)=-1$, $h\\left(-\\frac32\\right)=-\\frac34$ i $h(0)=0$.",
+        "Finalment, sobre el costat $x+y=-3$ posem $y=-3-x$, amb $x\\in\\left[-3,-\\frac32\\right]$, i obtenim $p(x)=f(x,-3-x)=3x^2+9x+6$. Com que $p'(x)=6x+9$ només s'anul·la a $x=-\\frac32$, que és un extrem de l'interval, els valors dels extrems són $p(-3)=6$ i $p\\left(-\\frac32\\right)=-\\frac34$; per tant, aquests són tots els candidats dels tres costats."
+      ]
+    },
+    {
+      "titol": "Comparar valors",
+      "pas": "comparar",
+      "fragments": [
+        "Comparant tots els valors candidats, tenim $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$. El més gran és $6$ i el més petit és $-1$; per tant, el màxim absolut és $6$, assolit en $(-3,0)$, i el mínim absolut és $-1$, assolit en $(-1,-1)$."
+      ],
+      "fragments_errats": [
+        "Els únics valors que pren $f$ sobre $K$ són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$. El més gran és $6$ i el més petit és $-1$; per tant, el màxim absolut és $6$, assolit en $(-3,0)$, i el mínim absolut és $-1$, assolit en $(-1,-1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "Els únics valors que pren $f$ sobre $K$ són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$",
+        "inici": 0,
+        "fi": 83,
+        "tipus": "logica",
+        "explicacio": "Els valors dels candidats només serveixen per determinar els extrems, però no són tots els valors de la funció sobre el recinte. Per exemple, $(-2,0)\\in K$ i $f(-2,0)=2$, que no apareix a la llista.",
+        "correccio": "Hauria de dir: «Comparant tots els valors candidats, tenim $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$».",
+        "pista": "D'on surten els cinc valors de la llista?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La conclusió sobre el màxim i el mínim absoluts és correcta, però hi ha una afirmació falsa en identificar els valors dels candidats amb tots els valors de $f$ sobre $K$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Els únics valors que pren $f$ sobre $K$ són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$.",
+            "defensa": "Es podria interpretar que es refereix als únics valors dels punts candidats calculats, però literalment afirma que són els únics valors de tota la imatge $f(K)$. Això és fals: per exemple, $(-\\frac14,0)\\in K$ i $f(-\\frac14,0)=\\frac1{16}-\\frac14=-\\frac3{16}$, que no és a la llista. La defensa no aguanta amb la redacció escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La llista conté els valors dels candidats a extrem, no tots els valors que pren $f$ sobre $K$. Caldria escriure «Els únics valors candidats són...». La comparació posterior i els extrems absoluts obtinguts són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11810,
+              "input_tokens": 8710,
+              "output_tokens": 1152,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4739,
+              "input_tokens": 7543,
+              "output_tokens": 464,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Els únics valors que pren $f$ sobre $K$ són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$.",
+                "defensa": "Es podria interpretar que es refereix als únics valors dels punts candidats calculats, però literalment afirma que són els únics valors de tota la imatge $f(K)$. Això és fals: per exemple, $(-\\frac14,0)\\in K$ i $f(-\\frac14,0)=\\frac1{16}-\\frac14=-\\frac3{16}$, que no és a la llista. La defensa no aguanta amb la redacció escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La llista conté els valors dels candidats a extrem, no tots els valors que pren $f$ sobre $K$. Caldria escriure «Els únics valors candidats són...». La comparació posterior i els extrems absoluts obtinguts són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Es descriu adequadament el recinte i se'n justifica la compacitat; s'estudien els punts crítics de l'interior i tots tres costats, inclosos els vèrtexs; finalment, es comparen correctament tots els valors candidats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7395,
+          "input_tokens": 6275,
+          "output_tokens": 1005,
+          "cached_tokens": 6272
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3017,
+          "input_tokens": 6863,
+          "output_tokens": 204,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389744.709552
+}

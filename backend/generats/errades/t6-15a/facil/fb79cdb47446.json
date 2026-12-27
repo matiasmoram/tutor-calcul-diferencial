@@ -1,0 +1,131 @@
+{
+  "id": "fb79cdb47446",
+  "exercici": "t6-15a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $A$ amb funcions contínues",
+      "pas": "escriure",
+      "fragments": [
+        "Passem tots els termes de cada desigualtat a un mateix costat i definim $g_1(x,y,z)=z-x^2-y^2$ i $g_2(x,y,z)=2y-2x+1-z$. Així, $A=A_1\\cap A_2$, on $A_1=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)\\geq 0\\}$ i $A_2=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_2(x,y,z)\\geq 0\\}$.",
+        "Com que $g_1$ i $g_2$ són funcions polinòmiques, totes dues són contínues a $\\mathbb{R}^3$. Per tant, hem expressat $A$ com la intersecció de dos conjunts definits per desigualtats no estrictes de funcions contínues."
+      ],
+      "fragments_errats": [
+        "Passem tots els termes de cada desigualtat a un mateix costat i definim $g_1(x,y,z)=z-x^2-y^2$ i $g_2(x,y,z)=2y-2x+1-z$. Així, $A=A_1\\cup A_2$, on $A_1=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)\\geq 0\\}$ i $A_2=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_2(x,y,z)\\geq 0\\}$.",
+        "Com que $g_1$ i $g_2$ són funcions polinòmiques, totes dues són contínues a $\\mathbb{R}^3$. Per tant, hem expressat $A$ com la unió de dos conjunts definits per desigualtats no estrictes de funcions contínues."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Així, $A=A_1\\cup A_2$",
+        "inici": 121,
+        "fi": 142,
+        "tipus": "logica",
+        "explicacio": "Pertànyer a $A$ exigeix satisfer simultàniament les dues desigualtats, de manera que cal una intersecció, no una unió. Per exemple, $(0,0,2)\\in A_1$ però $(0,0,2)\\notin A_2$ i tampoc no pertany a $A$, ja que $2\\leq 1$ és fals; en canvi, la unió sí que el contindria.",
+        "correccio": "Cal escriure $A=A_1\\cap A_2$ i concloure que $A$ és la intersecció de dos conjunts definits per desigualtats no estrictes de funcions contínues.",
+        "pista": "Què ha de complir un punt per pertànyer a $A$? Prova la igualtat escrita amb algun punt concret."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La definició de les funcions i l'afirmació que són contínues són correctes, però l'operació conjuntista central és incorrecta: les dues condicions s'han de combinar mitjançant una intersecció, no una unió. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $A=A_1\\cup A_2$",
+            "defensa": "Els punts d'$A$ han de satisfer simultàniament les dues desigualtats, de manera que cal pertànyer alhora a $A_1$ i a $A_2$. La unió no funciona: per exemple, $(0,0,2)$ pertany a $A_1$ perquè $g_1(0,0,2)=2\\geq 0$, però no pertany a $A_2$ perquè $g_2(0,0,2)=-1<0$; per tant, pertany a $A_1\\cup A_2$ però no a $A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha escrit una unió en lloc d'una intersecció. La igualtat correcta és $A=A_1\\cap A_2$, ja que les dues desigualtats de la definició d'$A$ s'han de complir simultàniament."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, hem expressat $A$ com la unió de dos conjunts definits per desigualtats no estrictes de funcions contínues.",
+            "defensa": "És correcte que $g_1$ i $g_2$ són polinòmiques i, per tant, contínues, i també que cadascun dels conjunts $A_1$ i $A_2$ està definit per una desigualtat no estricta. Tanmateix, l'afirmació que la seva unió és $A$ només prové de la igualtat errònia del fragment anterior; en realitat, $A$ n'és la intersecció. La defensa no aguanta pel que fa a la identificació d'$A$.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió reprodueix l'error anterior: $A$ no ha estat expressat com la unió, sinó que s'hauria d'expressar com la intersecció d'$A_1$ i $A_2$. La continuïtat de les dues funcions sí que està correctament justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11244,
+              "input_tokens": 4226,
+              "output_tokens": 1324,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5920,
+              "input_tokens": 2922,
+              "output_tokens": 744,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $A=A_1\\cup A_2$",
+                "defensa": "Els punts d'$A$ han de satisfer simultàniament les dues desigualtats, de manera que cal pertànyer alhora a $A_1$ i a $A_2$. La unió no funciona: per exemple, $(0,0,2)$ pertany a $A_1$ perquè $g_1(0,0,2)=2\\geq 0$, però no pertany a $A_2$ perquè $g_2(0,0,2)=-1<0$; per tant, pertany a $A_1\\cup A_2$ però no a $A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha escrit una unió en lloc d'una intersecció. La igualtat correcta és $A=A_1\\cap A_2$, ja que les dues desigualtats de la definició d'$A$ s'han de complir simultàniament."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, hem expressat $A$ com la unió de dos conjunts definits per desigualtats no estrictes de funcions contínues.",
+                "defensa": "És correcte que $g_1$ i $g_2$ són polinòmiques i, per tant, contínues, i també que cadascun dels conjunts $A_1$ i $A_2$ està definit per una desigualtat no estricta. Tanmateix, l'afirmació que la seva unió és $A$ només prové de la igualtat errònia del fragment anterior; en realitat, $A$ n'és la intersecció. La defensa no aguanta pel que fa a la identificació d'$A$.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió reprodueix l'error anterior: $A$ no ha estat expressat com la unió, sinó que s'hauria d'expressar com la intersecció d'$A_1$ i $A_2$. La continuïtat de les dues funcions sí que està correctament justificada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "tancat",
+      "fragments": [
+        "Per a $i=1,2$, podem escriure $A_i=g_i^{-1}([0,+\\infty))$. Com que $[0,+\\infty)$ és tancat a $\\mathbb{R}$ i $g_i$ és contínua, el Teorema 17 del Tema 2 implica que $A_i$ és tancat a $\\mathbb{R}^3$.",
+        "Per la Proposició 13 del Tema 1, la intersecció de conjunts tancats és tancada. Així, $A=A_1\\cap A_2$ és un conjunt tancat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Expressa $A$ com la intersecció de les antiimatges de $[0,+\\infty)$ per dues funcions polinòmiques contínues, justifica que aquestes antiimatges són tancades i conclou correctament que la seva intersecció és tancada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2713,
+          "input_tokens": 2225,
+          "output_tokens": 384,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1757,
+          "input_tokens": 2365,
+          "output_tokens": 92,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389904.457665
+}

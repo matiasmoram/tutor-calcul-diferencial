@@ -294,7 +294,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "error"];
+const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -653,6 +653,8 @@ const PRACTICA = [
     () => el("span", { class: "seg" }, el("span", { text: "Cert" }), el("span", { text: "Fals" }))],
   ["Contraexemples", "#/contraexemples", "Escriu una funció amb propietats que semblen incompatibles.",
     () => el("span", { class: "sample-props" }, verdicte("ok", "contínua"), verdicte("bad", "diferenciable"))],
+  ["Ordena la demostració", "#/ordena", "Refés una demostració dels apunts amb les línies barrejades.",
+    () => el("span", { class: "sample-lines" }, "2", tex("(f\\circ\\alpha)'(0)=0"), "1", tex("\\alpha(0)=a"))],
 ];
 const CONSULTA = [
   ["Visualitzador", "#/visual", "Gràfica, corbes de nivell i punts crítics d'una funció."],
@@ -1223,6 +1225,7 @@ async function route() {
     else if (mode === "visual") await viewVisual(location.hash.replace(/^#\/?visual\/?/, ""));  // "", "explorador?f=…", "?f=…"
     else if (mode === "afirmacions") await (llista ? viewAfirmacions(llista) : viewAfirmacionsInici());
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());
+    else if (mode === "ordena") await (llista ? viewOrdena(llista) : viewOrdenaInici());
     else if (mode === "professor" && llista === "estadistiques") await viewEstadistiques();
     else if (mode === "professor") await (llista ? viewProfessorSessio(llista) : viewProfessor());
     else if (mode === "errades" && !llista) await viewErradesInici();

@@ -1,0 +1,752 @@
+# "Ordena la demostració", Tema 6. El format i les regles per escriure'n una: docs/ordena.md.
+# Abans de cada demostració: què canvia respecte dels apunts i per què cada línia té les dependències que té. Una
+# dependència de més rebutja un ordre bo; una de menys n'accepta un de dolent.
+demostracions:
+
+# T6.4, implicació directa. Als apunts, un sol text; aquí, sense la nota de les permutacions de columnes.
+# - hipotesis: Φ(a)=0 i el determinant van en una sola línia. Φ(a)=0 és immediat de l'enunciat: en una línia a part,
+#   rebutjaríem qui el dona per sabut.
+# - rang, imatge: només miren la fórmula de ρ. tall: només necessita l'obert U, no pas ρ.
+# - bijectiva: injectiva (rho), i la imatge és M∩U (imatge i tall). No necessita el rang.
+- id: implicita-a-parametrica
+  teoria: T6.4
+  titol: De la forma implícita a la paramètrica
+  enunciat: |
+    Sigui $\mathbf{a}\in M$. Suposem que hi ha un obert $G\subseteq\mathbb{R}^n$, amb $\mathbf{a}\in G$, i una funció $\Phi\colon G\to\mathbb{R}^{n-m}$ de classe $\mathcal{C}^r$, amb $\mathrm{rang}\,D\Phi(\mathbf{x})=n-m$ per a tot $\mathbf{x}\in G$, tals que $M\cap G=\{\mathbf{x}\in G\mid\Phi(\mathbf{x})=\mathbf{0}\}$. Llavors hi ha una parametrització de $M$ prop de $\mathbf{a}$ com la de la definició 3.
+  linies:
+  - id: hipotesis
+    text: |-
+      Com que $\mathbf{a}\in M\cap G$, tenim $\Phi(\mathbf{a})=\mathbf{0}$. A més, com que $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, reordenant les variables si cal, les darreres $n-m$ columnes de $D\Phi(\mathbf{a})$ formen una matriu quadrada amb determinant no nul.
+    cal: {}
+  - id: implicita
+    text: |-
+      Pel teorema de la funció implícita, hi ha oberts $U\subseteq G$, amb $\mathbf{a}\in U$, i $\Omega\subseteq\mathbb{R}^m$, i una funció $\varphi\colon\Omega\to\mathbb{R}^{n-m}$ de classe $\mathcal{C}^r$, tals que $\{\mathbf{x}\in U\mid\Phi(\mathbf{x})=\mathbf{0}\}=\{(\mathbf{u},\varphi(\mathbf{u}))\mid\mathbf{u}\in\Omega\}$.
+    cal:
+      hipotesis: les hipòtesis d'un teorema sobre $\Phi$ en el punt $\mathbf{a}$
+  - id: rho
+    text: |-
+      Definim $\rho\colon\Omega\to\mathbb{R}^n$, $\rho(\mathbf{u})=(\mathbf{u},\varphi(\mathbf{u}))$, que és injectiva i de classe $\mathcal{C}^r$.
+    cal:
+      implicita: la funció $\varphi$
+  - id: rang
+    text: |-
+      Les $m$ primeres files de $D\rho(\mathbf{u})$ formen la matriu identitat; per tant, $\mathrm{rang}\,D\rho(\mathbf{u})=m$ per a tot $\mathbf{u}\in\Omega$.
+    cal:
+      rho: la funció $\rho$
+  - id: imatge
+    text: |-
+      La imatge de $\rho$ és $\rho(\Omega)=\{\mathbf{x}\in U\mid\Phi(\mathbf{x})=\mathbf{0}\}$.
+    cal:
+      rho: la funció $\rho$
+  - id: tall
+    text: |-
+      Com que $U\subseteq G$, $\{\mathbf{x}\in U\mid\Phi(\mathbf{x})=\mathbf{0}\}=U\cap(M\cap G)=M\cap U$.
+    cal:
+      implicita: l'obert $U$
+  - id: bijectiva
+    text: |-
+      Així, $\rho\colon\Omega\to M\cap U$ és bijectiva, i la seva inversa, $(\mathbf{u},\varphi(\mathbf{u}))\mapsto\mathbf{u}$, és contínua perquè és la restricció d'una projecció.
+    cal:
+      imatge: quina és la imatge de $\rho$
+      tall: quina relació hi ha entre $M$ i les solucions de $\Phi=\mathbf{0}$ dins de $U$
+  - id: fi
+    text: |-
+      Per tant, $\rho$ compleix prop de $\mathbf{a}$ tot el que demana la definició 3, amb l'obert $U$.
+    cal:
+      bijectiva: que $\rho$ és bijectiva sobre un tros de $M$
+      rang: el rang de $D\rho$
+  falses:
+  - id: inversa_local
+    text: |-
+      Com que $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, pel teorema de la funció inversa $\Phi$ té una inversa local de classe $\mathcal{C}^r$ prop de $\mathbf{a}$.
+    pregunta: Quantes files i quantes columnes té $D\Phi(\mathbf{a})$? Pot ser invertible si $m>0$?
+    concepcio: inversa_local_i_global
+  - id: rang_equivocat
+    text: |-
+      Les $n-m$ darreres files de $D\rho(\mathbf{u})$ formen la matriu identitat; per tant, $\mathrm{rang}\,D\rho(\mathbf{u})=n-m$ per a tot $\mathbf{u}\in\Omega$.
+    pregunta: Quines coordenades de $\rho(\mathbf{u})$ són les de $\mathbf{u}$, i quantes n'hi ha?
+    concepcio: parametritzacions
+  preguntes:
+  - text: Per a què serveix que el rang de $D\Phi(\mathbf{a})$ sigui màxim?
+    opcions:
+    - Per saber que $\Phi(\mathbf{a})=\mathbf{0}$.
+    - Per poder aplicar el teorema de la funció implícita.
+    - Perquè $\rho$ sigui injectiva.
+    bona: 1
+    ajuda: Busca la línia que parla d'aquest rang i mira quina la fa servir.
+  - text: Si $M$ és la circumferència $x^2+y^2=1$ i $\mathbf{a}=(1,0)$, quina variable pots posar en funció de l'altra prop de $\mathbf{a}$?
+    opcions:
+    - La $y$ en funció de la $x$.
+    - La $x$ en funció de la $y$.
+    - Qualsevol de les dues.
+    bona: 1
+    ajuda: Quina de les dues parcials de $x^2+y^2-1$ no s'anul·la en $(1,0)$?
+
+# T6.4, implicació inversa. Escrivim ψ on els apunts escriuen la inversa de ρ_m, i 𝒰 per a l'obert final.
+# - phi necessita ψ; obert només necessita Ω' (la continuïtat de la inversa de ρ és hipòtesi), no pas Φ.
+# - entorn necessita els dos oberts, U (inversa) i G'' (obert); no necessita Φ, i per això pot anar abans de phi.
+# - Les dues inclusions són independents: cadascuna fixa el seu punt dins de la mateixa línia, i es poden intercanviar.
+# - fi necessita el rang, però les inclusions no.
+- id: parametrica-a-implicita
+  teoria: T6.4
+  titol: De la forma paramètrica a la implícita
+  enunciat: |
+    Sigui $\mathbf{a}\in M$. Suposem que hi ha oberts $G\subseteq\mathbb{R}^n$, amb $\mathbf{a}\in G$, i $\Omega\subseteq\mathbb{R}^m$, i una funció $\rho\colon\Omega\to M\cap G$ de classe $\mathcal{C}^r$, bijectiva i amb inversa contínua, amb $\mathrm{rang}\,D\rho(\mathbf{u})=m$ per a tot $\mathbf{u}\in\Omega$. Llavors $M$ té, prop de $\mathbf{a}$, una forma implícita com la de la definició 2.
+
+    Escrivim $\mathbf{x}=(\mathbf{y},\mathbf{z})$, amb $\mathbf{y}\in\mathbb{R}^m$ i $\mathbf{z}\in\mathbb{R}^{n-m}$, i $\rho=(\rho_m,\rho_{n-m})$.
+  linies:
+  - id: b
+    text: |-
+      Sigui $\mathbf{b}\in\Omega$ el punt amb $\rho(\mathbf{b})=\mathbf{a}$. Com que $\mathrm{rang}\,D\rho(\mathbf{b})=m$, reordenant les variables si cal, $\det D\rho_m(\mathbf{b})\neq0$.
+    cal: {}
+  - id: inversa
+    text: |-
+      Pel teorema de la funció inversa, hi ha un obert $\Omega'\subseteq\Omega$, amb $\mathbf{b}\in\Omega'$, tal que $U=\rho_m(\Omega')$ és obert i $\rho_m\colon\Omega'\to U$ és bijectiva, amb inversa $\psi$ de classe $\mathcal{C}^r$.
+    cal:
+      b: el punt $\mathbf{b}$ i una hipòtesi sobre les derivades de $\rho_m$
+  - id: phi
+    text: |-
+      Definim $\Phi(\mathbf{y},\mathbf{z})=\mathbf{z}-\rho_{n-m}(\psi(\mathbf{y}))$ en l'obert $U\times\mathbb{R}^{n-m}$, i és de classe $\mathcal{C}^r$.
+    cal:
+      inversa: la funció $\psi$
+  - id: rang
+    text: |-
+      Les darreres $n-m$ columnes de $D\Phi(\mathbf{x})$ formen la matriu identitat; per tant, $\mathrm{rang}\,D\Phi(\mathbf{x})=n-m$ en tot punt.
+    cal:
+      phi: la funció $\Phi$
+  - id: obert
+    text: |-
+      Com que $\rho^{-1}\colon M\cap G\to\Omega$ és contínua, hi ha un obert $G''\subseteq\mathbb{R}^n$ amb $\rho(\Omega')=G''\cap(M\cap G)$.
+    cal:
+      inversa: l'obert $\Omega'$
+  - id: entorn
+    text: |-
+      Prenem $\mathcal{U}=G\cap G''\cap(U\times\mathbb{R}^{n-m})$, que és un obert i conté $\mathbf{a}$.
+    cal:
+      inversa: l'obert $U$
+      obert: l'obert $G''$
+  - id: directa
+    text: |-
+      Si $\mathbf{x}=(\mathbf{y},\mathbf{z})\in M\cap\mathcal{U}$, llavors $\mathbf{x}=\rho(\mathbf{u})$ amb $\mathbf{u}\in\Omega'$; per tant, $\mathbf{u}=\psi(\mathbf{y})$ i $\Phi(\mathbf{x})=\mathbf{z}-\rho_{n-m}(\mathbf{u})=\mathbf{0}$.
+    cal:
+      phi: la funció $\Phi$
+      entorn: l'obert $\mathcal{U}$
+  - id: inclusio
+    text: |-
+      Si $\mathbf{x}=(\mathbf{y},\mathbf{z})\in\mathcal{U}$ i $\Phi(\mathbf{x})=\mathbf{0}$, amb $\mathbf{u}=\psi(\mathbf{y})$ tenim $\rho(\mathbf{u})=(\mathbf{y},\mathbf{z})=\mathbf{x}$; per tant, $\mathbf{x}\in M$.
+    cal:
+      phi: la funció $\Phi$
+      entorn: l'obert $\mathcal{U}$
+  - id: fi
+    text: |-
+      Així, $M\cap\mathcal{U}=\{\mathbf{x}\in\mathcal{U}\mid\Phi(\mathbf{x})=\mathbf{0}\}$, i $\Phi$ compleix tot el que demana la definició 2.
+    cal:
+      directa: que $\Phi$ s'anul·la en els punts de $M\cap\mathcal{U}$
+      inclusio: que les solucions de $\Phi=\mathbf{0}$ dins de $\mathcal{U}$ són de $M$
+      rang: el rang de $D\Phi$
+  falses:
+  - id: continuitat
+    text: |-
+      Com que $\rho$ és contínua i $\Omega'$ és obert, hi ha un obert $G''\subseteq\mathbb{R}^n$ amb $\rho(\Omega')=G''\cap(M\cap G)$.
+    pregunta: La continuïtat parla d'antiimatges d'oberts, no d'imatges. De quina funció és $\rho(\Omega')$ una antiimatge?
+    concepcio: imatge_i_antiimatge
+  - id: sense_retallar
+    text: |-
+      Prenem $\mathcal{U}=G\cap(U\times\mathbb{R}^{n-m})$, i ja tenim $M\cap\mathcal{U}=\{\mathbf{x}\in\mathcal{U}\mid\Phi(\mathbf{x})=\mathbf{0}\}$.
+    pregunta: Un punt de $M\cap G$ amb $\mathbf{y}\in U$ ha de ser la imatge d'un punt de $\Omega'$? Pensa en una corba que torna a passar per sobre de $U$.
+    concepcio: afirmar_sense_justificar
+  preguntes:
+  - text: Per a què es fa servir que $\rho^{-1}$ sigui contínua?
+    opcions:
+    - Per trobar l'obert $G''$.
+    - Per veure que $\Phi$ és de classe $\mathcal{C}^r$.
+    - Per calcular el rang de $D\Phi$.
+    bona: 0
+    ajuda: Busca la línia que parla de $\rho^{-1}$ i mira què en treu.
+  - text: Per què no n'hi ha prou amb l'obert $G\cap(U\times\mathbb{R}^{n-m})$?
+    opcions:
+    - Perquè $\Phi$ podria no ser derivable en algun dels seus punts.
+    - Perquè el rang de $D\Phi$ hi podria ser més petit.
+    - Perquè $M$ hi podria tenir punts que no són de $\rho(\Omega')$.
+    bona: 2
+    ajuda: On està definida $\Phi$, i quin rang té $D\Phi$ en aquests punts? Què falta, doncs?
+
+# T6.8. Els apunts només diuen que ρ és la parametrització i que el rang és m. Hi afegim que ρ és bijectiva i que la
+# inversa és contínua, perquè la definició 3 ho demana.
+# - Dues branques independents a partir de ρ: bijectiva i (jacobiana, rang). La inversa va amb la bijectivitat: qui
+#   l'escriu abans no s'equivoca, perquè trobar la inversa ja demostra que ρ és bijectiva.
+- id: grafica-es-varietat
+  teoria: T6.8
+  titol: La gràfica d'una funció és una varietat
+  enunciat: |
+    Siguin $G\subseteq\mathbb{R}^m$ un obert no buit i $f\colon G\to\mathbb{R}^k$ una funció de classe $\mathcal{C}^r$. Llavors la gràfica $\mathrm{Gr}(f)=\{(\mathbf{x},f(\mathbf{x}))\mid\mathbf{x}\in G\}$ és una $m$-varietat de classe $r$ a $\mathbb{R}^{m+k}$.
+  linies:
+  - id: rho
+    text: |-
+      Definim $\rho\colon G\to\mathbb{R}^{m+k}$, $\rho(\mathbf{x})=(\mathbf{x},f(\mathbf{x}))$, que és de classe $\mathcal{C}^r$ perquè $f$ ho és.
+    cal: {}
+  - id: bijectiva
+    text: |-
+      Com que les $m$ primeres coordenades de $\rho(\mathbf{x})$ són les de $\mathbf{x}$, $\rho$ és injectiva; així, $\rho\colon G\to\mathrm{Gr}(f)$ és bijectiva, i la seva inversa és la projecció $(\mathbf{x},\mathbf{y})\mapsto\mathbf{x}$, que és contínua.
+    cal:
+      rho: la funció $\rho$
+  - id: jacobiana
+    text: |-
+      Les $m$ primeres files de $D\rho(\mathbf{x})$ formen la matriu identitat, i les altres $k$ són les de $Df(\mathbf{x})$.
+    cal:
+      rho: la funció $\rho$
+  - id: rang
+    text: |-
+      Les $m$ columnes de $D\rho(\mathbf{x})$ són, doncs, linealment independents, i $\mathrm{rang}\,D\rho(\mathbf{x})=m$ per a tot $\mathbf{x}\in G$.
+    cal:
+      jacobiana: la forma de $D\rho(\mathbf{x})$
+  - id: fi
+    text: |-
+      Així, $\rho$ compleix tot el que demana la definició 3 en qualsevol punt de $\mathrm{Gr}(f)$, que és una $m$-varietat de classe $r$.
+    cal:
+      bijectiva: que $\rho$ té inversa contínua
+      rang: el rang de $D\rho$
+  falses:
+  - id: injectiva
+    text: |-
+      Com que $f$ és injectiva, $\rho$ també ho és; així, $\rho\colon G\to\mathrm{Gr}(f)$ és bijectiva, i la seva inversa és la projecció $(\mathbf{x},\mathbf{y})\mapsto\mathbf{x}$, que és contínua.
+    pregunta: Sabem que $f$ és injectiva? Pensa en $f(x)=x^2$. Què fa que $\rho(\mathbf{x})$ i $\rho(\mathbf{x}')$ siguin diferents?
+    concepcio: afirmar_sense_justificar
+  - id: rang_total
+    text: |-
+      Les $m+k$ files de $D\rho(\mathbf{x})$ són linealment independents, i $\mathrm{rang}\,D\rho(\mathbf{x})=m+k$ per a tot $\mathbf{x}\in G$.
+    pregunta: Quantes columnes té $D\rho(\mathbf{x})$? Pot tenir un rang més gran?
+    concepcio: parametritzacions
+  preguntes:
+  - text: Si $f$ només és contínua, quina part de la demostració deixa de funcionar?
+    opcions:
+    - Que $\rho$ sigui injectiva.
+    - Que $\rho^{-1}$ sigui contínua.
+    - Que $D\rho(\mathbf{x})$ existeixi i tingui rang $m$.
+    bona: 2
+    ajuda: Quines línies deriven alguna cosa?
+  - text: La circumferència $x^2+y^2=1$ és una $1$-varietat. Per què no surt directament d'aquesta proposició?
+    opcions:
+    - Perquè no és la gràfica d'una sola funció.
+    - Perquè no és un conjunt connex.
+    - Perquè no té cap parametrització derivable.
+    bona: 0
+    ajuda: Quants punts de la circumferència tenen $x=0$? I quants en tenen $y=0$?
+
+# T6.10 (i). Els apunts raonen T_M(a) ⊆ ker DΦ(a) amb la corba feta per a un vector de Im Dρ(b); aquí es fa amb una
+# corba tangent qualsevol, que és el que diu la inclusió. L'argument és el mateix. Pendent de revisió del professor.
+# - Les parts A i B fixen totes dues v: barrejades, la segona v substituiria la primera. Dins de cada part, una cadena.
+# - dimensions surt de les hipòtesis i no parla de v: pot anar on sigui abans de fi, també enmig d'una part.
+- id: espai-tangent
+  teoria: T6.10
+  titol: Càlcul de l'espai tangent
+  enunciat: |
+    Sigui $M\subseteq\mathbb{R}^n$ una $m$-varietat, definida prop de $\mathbf{a}\in M$ per $\Phi=\mathbf{0}$, amb $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, i parametritzada per $\rho$, amb $\rho(\mathbf{b})=\mathbf{a}$ i $\mathrm{rang}\,D\rho(\mathbf{b})=m$. Llavors $T_M(\mathbf{a})=\ker D\Phi(\mathbf{a})=\mathrm{Im}\,D\rho(\mathbf{b})$.
+  avis: |
+    Dues parts d'aquesta demostració comencen fixant un vector $\mathbf{v}$. Acaba'n una abans de començar l'altra.
+  linies:
+  - id: imatge
+    part: A
+    text: |-
+      Sigui $\mathbf{v}\in\mathrm{Im}\,D\rho(\mathbf{b})$, és a dir, $\mathbf{v}=D\rho(\mathbf{b})\,\mathbf{w}$ per a algun $\mathbf{w}\in\mathbb{R}^m$.
+    cal: {}
+  - id: beta
+    part: A
+    text: |-
+      Per a $|t|$ prou petit, la corba $\beta(t)=\rho(\mathbf{b}+t\,\mathbf{w})$ és dins de $M$, i $\beta(0)=\mathbf{a}$.
+    cal:
+      imatge: el vector $\mathbf{w}$
+  - id: velocitat
+    part: A
+    text: |-
+      Per la regla de la cadena, $\beta'(0)=D\rho(\mathbf{b})\,\mathbf{w}=\mathbf{v}$; per tant, $\mathbf{v}\in T_M(\mathbf{a})$.
+    cal:
+      beta: la corba $\beta$
+  - id: tangent
+    part: B
+    text: |-
+      Sigui $\mathbf{v}\in T_M(\mathbf{a})$, és a dir, hi ha una corba $\alpha$ dins de $M$, derivable en $0$, amb $\alpha(0)=\mathbf{a}$ i $\alpha'(0)=\mathbf{v}$.
+    cal: {}
+  - id: constant
+    part: B
+    text: |-
+      Com que $\alpha(t)\in M$, tenim $\Phi(\alpha(t))=\mathbf{0}$ per a tot $t$ prou petit.
+    cal:
+      tangent: la corba $\alpha$
+  - id: nucli
+    part: B
+    text: |-
+      Derivant en $t=0$, $D\Phi(\mathbf{a})\,\mathbf{v}=\mathbf{0}$; per tant, $\mathbf{v}\in\ker D\Phi(\mathbf{a})$.
+    cal:
+      constant: que una composició amb $\Phi$ és constant
+  - id: cadena
+    text: |-
+      Així, $\mathrm{Im}\,D\rho(\mathbf{b})\subseteq T_M(\mathbf{a})\subseteq\ker D\Phi(\mathbf{a})$.
+    cal:
+      velocitat: la primera inclusió
+      nucli: la segona inclusió
+  - id: dimensions
+    text: |-
+      Pels rangs, $\dim\mathrm{Im}\,D\rho(\mathbf{b})=m$ i $\dim\ker D\Phi(\mathbf{a})=n-(n-m)=m$.
+    cal: {}
+  - id: fi
+    text: |-
+      Un subespai contingut en un altre de la mateixa dimensió hi coincideix; per tant, els tres conjunts són iguals.
+    cal:
+      cadena: les inclusions entre els tres conjunts
+      dimensions: les dimensions
+  falses:
+  - id: dim_nucli
+    text: |-
+      Pels rangs, $\dim\mathrm{Im}\,D\rho(\mathbf{b})=m$ i $\dim\ker D\Phi(\mathbf{a})=n-m$.
+    pregunta: El rang de $D\Phi(\mathbf{a})$ és $n-m$. És la dimensió del nucli o la de la imatge?
+    concepcio: multiplicadors_de_lagrange
+  - id: files
+    text: |-
+      Derivant en $t=0$, $\mathbf{v}$ és combinació lineal de les files de $D\Phi(\mathbf{a})$.
+    pregunta: Si $D\Phi(\mathbf{a})\,\mathbf{v}=\mathbf{0}$, com és $\mathbf{v}$ respecte de cada fila de $D\Phi(\mathbf{a})$?
+    concepcio: multiplicadors_de_lagrange
+  preguntes:
+  - text: Per a què es fa servir que els rangs de $D\rho(\mathbf{b})$ i $D\Phi(\mathbf{a})$ siguin màxims?
+    opcions:
+    - Per veure que les dues dimensions coincideixen.
+    - Perquè la corba $\alpha$ sigui derivable.
+    - Per veure que $\Phi(\alpha(t))=\mathbf{0}$.
+    bona: 0
+    ajuda: Busca la línia que parla de rangs i mira quina la fa servir.
+  - text: Si $M$ és una corba de $\mathbb{R}^3$, quina dimensió té $\ker D\Phi(\mathbf{a})$?
+    opcions:
+    - $1$
+    - $2$
+    - $3$
+    bona: 0
+    ajuda: Quins són $m$ i $n$ en aquest cas? Quantes equacions té $\Phi=\mathbf{0}$?
+
+# T6.10 (ii). Fa servir l'apartat (i), que és a l'enunciat; el recompte de dimensions, que els apunts fan en una frase,
+# són les línies dim, independents i fi.
+# - constant i cadena són independents: una diu que Φ∘ρ és zero, l'altra calcula la diferencial de qualsevol composició.
+# - dim i independents surten de l'enunciat (apartat (i) i el rang) i no fan servir cap altra línia.
+# - dins necessita que els gradients siguin ortogonals a les columnes. Que les columnes generen l'espai tangent ja ho
+#   diu l'enunciat: per això és dins de la mateixa línia, i no en una altra que en rebutjaria ordres bons.
+- id: espai-normal
+  teoria: T6.10
+  titol: Càlcul de l'espai normal
+  enunciat: |
+    Sigui $M\subseteq\mathbb{R}^n$ una $m$-varietat, definida prop de $\mathbf{a}\in M$ per $\Phi=\mathbf{0}$, amb $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, i parametritzada per $\rho\colon\Omega\to M\cap G$, amb $\rho(\mathbf{b})=\mathbf{a}$. Per l'apartat (i), $T_M(\mathbf{a})=\mathrm{Im}\,D\rho(\mathbf{b})$ i $\dim T_M(\mathbf{a})=m$. Llavors $N_M(\mathbf{a})=\langle\nabla\Phi_1(\mathbf{a}),\ldots,\nabla\Phi_{n-m}(\mathbf{a})\rangle$.
+  linies:
+  - id: constant
+    text: |-
+      Com que $\rho(\mathbf{u})\in M\cap G$, tenim $\Phi(\rho(\mathbf{u}))=\mathbf{0}$ per a tot $\mathbf{u}\in\Omega$.
+    cal: {}
+  - id: cadena
+    text: |-
+      Per la regla de la cadena, $D(\Phi\circ\rho)(\mathbf{b})=D\Phi(\mathbf{a})\,D\rho(\mathbf{b})$.
+    cal: {}
+  - id: producte
+    text: |-
+      La diferencial d'una funció constant és zero; per tant, $D\Phi(\mathbf{a})\,D\rho(\mathbf{b})=\mathbf{0}$.
+    cal:
+      constant: que $\Phi\circ\rho$ és constant
+      cadena: la diferencial de $\Phi\circ\rho$ en $\mathbf{b}$
+  - id: ortogonals
+    text: |-
+      És a dir, cada $\nabla\Phi_i(\mathbf{a})$, que és una fila de $D\Phi(\mathbf{a})$, és ortogonal a totes les columnes de $D\rho(\mathbf{b})$.
+    cal:
+      producte: el valor d'un producte de matrius
+  - id: dins
+    text: |-
+      Per l'apartat (i), les columnes de $D\rho(\mathbf{b})$ generen $T_M(\mathbf{a})$; per tant, $\nabla\Phi_i(\mathbf{a})\in T_M(\mathbf{a})^\perp=N_M(\mathbf{a})$ per a tot $i$.
+    cal:
+      ortogonals: a quins vectors són ortogonals els gradients
+  - id: dim
+    text: |-
+      Com que $\dim T_M(\mathbf{a})=m$ i $N_M(\mathbf{a})=T_M(\mathbf{a})^\perp$, $\dim N_M(\mathbf{a})=n-m$.
+    cal: {}
+  - id: independents
+    text: |-
+      Com que $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, els $n-m$ vectors $\nabla\Phi_i(\mathbf{a})$ són linealment independents.
+    cal: {}
+  - id: fi
+    text: |-
+      Tants vectors de $N_M(\mathbf{a})$ linealment independents com la seva dimensió el generen; per tant, $N_M(\mathbf{a})=\langle\nabla\Phi_1(\mathbf{a}),\ldots,\nabla\Phi_{n-m}(\mathbf{a})\rangle$.
+    cal:
+      dins: que els gradients són de $N_M(\mathbf{a})$
+      dim: la dimensió de $N_M(\mathbf{a})$
+      independents: que els gradients són linealment independents
+  falses:
+  - id: dim_normal
+    text: |-
+      Com que $\mathrm{rang}\,D\rho(\mathbf{b})=m$ i les columnes de $D\rho(\mathbf{b})$ generen $N_M(\mathbf{a})$, $\dim N_M(\mathbf{a})=m$.
+    pregunta: Les columnes de $D\rho(\mathbf{b})$ són velocitats de corbes de $M$. De quin dels dos espais són?
+    concepcio: multiplicadors_de_lagrange
+  - id: generen_sempre
+    text: |-
+      Com que els $\nabla\Phi_i(\mathbf{a})$ són de $N_M(\mathbf{a})$, el generen.
+    pregunta: N'hi ha prou que uns vectors siguin d'un espai perquè el generin? Què més en saps, d'aquests?
+    concepcio: afirmar_sense_justificar
+  preguntes:
+  - text: Què podria fallar si el rang de $D\Phi(\mathbf{a})$ fos més petit que $n-m$?
+    opcions:
+    - Que els gradients fossin ortogonals a $T_M(\mathbf{a})$.
+    - Que els gradients generessin tot $N_M(\mathbf{a})$.
+    - Que $\Phi\circ\rho$ fos constant.
+    bona: 1
+    ajuda: Quina línia fa servir aquest rang?
+  - text: Si $M$ és una superfície de $\mathbb{R}^3$ definida per una equació $\Phi=0$, què és $N_M(\mathbf{a})$?
+    opcions:
+    - La recta generada per $\nabla\Phi(\mathbf{a})$.
+    - El pla ortogonal a $\nabla\Phi(\mathbf{a})$.
+    - Tot $\mathbb{R}^3$.
+    bona: 0
+    ajuda: Quants gradients hi ha, i què generen?
+
+# T6.13, com als apunts.
+# - cadena només necessita la corba: no li cal que hi hagi cap extrem. Pot anar abans, entre o després d'extrem i zero.
+- id: extrem-condicionat
+  teoria: T6.13
+  titol: Condició necessària d'extrem condicionat
+  enunciat: |
+    Sigui $M$ una varietat de classe $\mathcal{C}^1$ i $f$ una funció $\mathcal{C}^1$ en un obert que conté $M$. Si $\mathbf{a}\in M$ és un extrem local de $f$ condicionat a $M$, llavors $\nabla f(\mathbf{a})\in N_M(\mathbf{a})$.
+  linies:
+  - id: v
+    text: |-
+      Fixem un vector qualsevol $\mathbf{v}\in T_M(\mathbf{a})$.
+    cal: {}
+  - id: corba
+    text: |-
+      Per la definició de vector tangent, hi ha una corba $\alpha\colon(-\delta,\delta)\to M$, derivable en $0$, amb $\alpha(0)=\mathbf{a}$ i $\alpha'(0)=\mathbf{v}$.
+    cal:
+      v: el vector $\mathbf{v}$
+  - id: extrem
+    text: |-
+      Com que $\alpha(t)\in M$ i $\mathbf{a}$ és un extrem de $f$ condicionat a $M$, la funció $f\circ\alpha$ té un extrem local en $t=0$.
+    cal:
+      corba: la corba $\alpha$
+  - id: zero
+    text: |-
+      La funció $f\circ\alpha$ és derivable en $0$ i hi té un extrem; per tant, $(f\circ\alpha)'(0)=0$.
+    cal:
+      extrem: que $f\circ\alpha$ té un extrem local en $0$
+  - id: cadena
+    text: |-
+      Per la regla de la cadena, $(f\circ\alpha)'(0)=\langle\nabla f(\mathbf{a}),\mathbf{v}\rangle$.
+    cal:
+      corba: la corba $\alpha$
+  - id: ortogonal
+    text: |-
+      Igualant les dues expressions de la derivada, $\langle\nabla f(\mathbf{a}),\mathbf{v}\rangle=0$.
+    cal:
+      zero: el valor de $(f\circ\alpha)'(0)$
+      cadena: l'expressió de $(f\circ\alpha)'(0)$ amb el gradient
+  - id: fi
+    text: |-
+      Com que $\mathbf{v}$ era qualsevol, $\nabla f(\mathbf{a})\in T_M(\mathbf{a})^\perp=N_M(\mathbf{a})$.
+    cal:
+      ortogonal: que $\nabla f(\mathbf{a})$ és ortogonal a $\mathbf{v}$
+  falses:
+  - id: lliure
+    text: |-
+      Com que $\mathbf{a}$ és un extrem de $f$ condicionat a $M$, $\nabla f(\mathbf{a})=\mathbf{0}$.
+    pregunta: Un extrem condicionat compara $f(\mathbf{a})$ només amb punts de $M$. N'hi ha prou perquè el gradient sigui zero?
+    concepcio: multiplicadors_de_lagrange
+  - id: normal
+    text: |-
+      Per a cada $\mathbf{v}\in N_M(\mathbf{a})$ hi ha una corba $\alpha\colon(-\delta,\delta)\to M$, derivable en $0$, amb $\alpha(0)=\mathbf{a}$ i $\alpha'(0)=\mathbf{v}$.
+    pregunta: Quins vectors són velocitats en $\mathbf{a}$ de corbes que no surten de $M$?
+    concepcio: multiplicadors_de_lagrange
+  preguntes:
+  - text: Què fallaria si la demostració només tractés un vector $\mathbf{v}$ concret?
+    opcions:
+    - No hi hauria cap corba $\alpha$ amb velocitat $\mathbf{v}$.
+    - No sabríem que $\nabla f(\mathbf{a})$ és ortogonal a tot $T_M(\mathbf{a})$.
+    - $f\circ\alpha$ no seria derivable en $0$.
+    bona: 1
+    ajuda: Mira què vol dir pertànyer a $T_M(\mathbf{a})^\perp$.
+  - text: Si en un punt $\mathbf{a}\in M$ es compleix $\nabla f(\mathbf{a})\in N_M(\mathbf{a})$, què en podem dir amb aquesta proposició?
+    opcions:
+    - Que $\mathbf{a}$ és un extrem condicionat.
+    - Que $\mathbf{a}$ és un punt de sella condicionat.
+    - Que $\mathbf{a}$ és un candidat, i pot ser extrem o no.
+    bona: 2
+    ajuda: Quina de les dues afirmacions és la hipòtesi de la proposició, i quina la conclusió?
+
+# T6.15. Dels apunts no hi ha la frase M=G: no es fa servir per a la conclusió i podria anar en qualsevol lloc.
+# - És una cadena: cada línia necessita l'anterior, i només hi ha un ordre.
+- id: cas-no-condicionat
+  teoria: T6.15
+  titol: El cas no condicionat
+  enunciat: |
+    Suposem que $m=n$. Llavors la condició $\nabla f(\mathbf{a})\in N_M(\mathbf{a})$ equival a $\nabla f(\mathbf{a})=\mathbf{0}$.
+  linies:
+  - id: phi
+    text: |-
+      Si $m=n$, $\Phi$ pren valors en $\mathbb{R}^{n-m}=\{\mathbf{0}\}$; per tant, $\Phi(\mathbf{x})=\mathbf{0}$ per a tot $\mathbf{x}\in G$.
+    cal: {}
+  - id: diferencial
+    text: |-
+      Com que $\Phi$ és constant, la seva diferencial $D\Phi(\mathbf{a})$ és l'aplicació zero.
+    cal:
+      phi: que $\Phi$ és constant
+  - id: tangent
+    text: |-
+      Pel teorema 10, $T_M(\mathbf{a})=\ker D\Phi(\mathbf{a})=\mathbb{R}^n$.
+    cal:
+      diferencial: quina aplicació és $D\Phi(\mathbf{a})$
+  - id: normal
+    text: |-
+      Un vector ortogonal a tots els de $\mathbb{R}^n$ ho és a ell mateix i, per tant, és $\mathbf{0}$; així, $N_M(\mathbf{a})=T_M(\mathbf{a})^\perp=\{\mathbf{0}\}$.
+    cal:
+      tangent: quin és l'espai tangent
+  - id: fi
+    text: |-
+      Per tant, $\nabla f(\mathbf{a})\in N_M(\mathbf{a})$ vol dir exactament que $\nabla f(\mathbf{a})=\mathbf{0}$.
+    cal:
+      normal: quin és l'espai normal
+  falses:
+  - id: nucli_zero
+    text: |-
+      Pel teorema 10, $T_M(\mathbf{a})=\ker D\Phi(\mathbf{a})=\{\mathbf{0}\}$.
+    pregunta: Si $D\Phi(\mathbf{a})$ envia tots els vectors a $\mathbf{0}$, quin és el seu nucli?
+    concepcio: multiplicadors_de_lagrange
+  - id: normal_tot
+    text: |-
+      Com que $N_M(\mathbf{a})$ té la mateixa dimensió que $T_M(\mathbf{a})$, $N_M(\mathbf{a})=\mathbb{R}^n$.
+    pregunta: Quant sumen les dimensions d'un subespai de $\mathbb{R}^n$ i del seu ortogonal?
+    concepcio: multiplicadors_de_lagrange
+  preguntes:
+  - text: Si ho ajuntes amb la proposició 13, quin resultat recuperes quan $m=n$?
+    opcions:
+    - El criteri de la hessiana.
+    - La condició necessària d'extrem lliure, $\nabla f(\mathbf{a})=\mathbf{0}$.
+    - El teorema de Weierstrass.
+    bona: 1
+    ajuda: Què diu la proposició 13 d'un extrem condicionat, i a què equival ara?
+  - text: I si $m<n$, per què $\nabla f(\mathbf{a})$ pot no ser zero en un extrem condicionat?
+    opcions:
+    - Perquè $N_M(\mathbf{a})$ té vectors diferents de $\mathbf{0}$.
+    - Perquè $f$ pot no ser derivable en $\mathbf{a}$.
+    - Perquè $T_M(\mathbf{a})=\{\mathbf{0}\}$.
+    bona: 0
+    ajuda: Quina dimensió té $N_M(\mathbf{a})$?
+
+# T6.17. Els apunts no escriuen la unicitat dels λ, que és a l'enunciat i surt de la independència que sí que escriuen,
+# ni que Φ(a)=0, que és la segona equació del sistema.
+# - existeixen necessita que ∇f(a) sigui de N_M(a) i qui el genera; la independència no cal per a l'existència.
+# - unics parla dels λ que existeixen: necessita existeixen. punt surt només de a∈M.
+- id: multiplicadors-de-lagrange
+  teoria: T6.17
+  titol: Teorema dels multiplicadors de Lagrange
+  enunciat: |
+    Siguin $\Phi\colon G\subseteq\mathbb{R}^n\to\mathbb{R}^{n-m}$ de classe $\mathcal{C}^r$ amb $\mathrm{rang}\,D\Phi(\mathbf{x})=n-m$ per a tot $\mathbf{x}\in G$, $M$ la varietat associada i $f\colon G\to\mathbb{R}$ de classe $\mathcal{C}^1$. Si $\mathbf{a}\in M$ és un extrem local de $f$ condicionat a $M$, hi ha uns únics $\lambda_1,\ldots,\lambda_{n-m}\in\mathbb{R}$ tals que $(\mathbf{a},\boldsymbol{\lambda})$ és un punt crític de $L(\mathbf{x},\boldsymbol{\lambda})=f(\mathbf{x})-\lambda_1\Phi_1(\mathbf{x})-\cdots-\lambda_{n-m}\Phi_{n-m}(\mathbf{x})$.
+  linies:
+  - id: normal
+    text: |-
+      Com que $\mathbf{a}$ és un extrem condicionat, per la proposició 13, $\nabla f(\mathbf{a})\in N_M(\mathbf{a})$.
+    cal: {}
+  - id: generadors
+    text: |-
+      Pel teorema 10, $N_M(\mathbf{a})=\langle\nabla\Phi_1(\mathbf{a}),\ldots,\nabla\Phi_{n-m}(\mathbf{a})\rangle$.
+    cal: {}
+  - id: existeixen
+    text: |-
+      Per tant, existeixen $\lambda_1,\ldots,\lambda_{n-m}\in\mathbb{R}$ tals que $\nabla f(\mathbf{a})=\lambda_1\nabla\Phi_1(\mathbf{a})+\cdots+\lambda_{n-m}\nabla\Phi_{n-m}(\mathbf{a})$.
+    cal:
+      normal: de quin espai és $\nabla f(\mathbf{a})$
+      generadors: uns generadors d'un espai
+  - id: independents
+    text: |-
+      Com que $\mathrm{rang}\,D\Phi(\mathbf{a})=n-m$, els vectors $\nabla\Phi_i(\mathbf{a})$ són linealment independents.
+    cal: {}
+  - id: unics
+    text: |-
+      Els coeficients $\lambda_i$ d'aquesta combinació són únics, perquè els vectors són linealment independents.
+    cal:
+      existeixen: una combinació lineal
+      independents: la independència d'uns vectors
+  - id: punt
+    text: |-
+      Com que $\mathbf{a}\in M$, $\Phi(\mathbf{a})=\mathbf{0}$.
+    cal: {}
+  - id: fi
+    text: |-
+      Així, $(\mathbf{a},\boldsymbol{\lambda})$ compleix les dues equacions del sistema i és un punt crític de $L$, amb $\boldsymbol{\lambda}$ únic.
+    cal:
+      existeixen: l'equació dels gradients
+      punt: l'equació de $\Phi$
+      unics: que $\boldsymbol{\lambda}$ és únic
+  falses:
+  - id: nucli
+    text: |-
+      Pel teorema 10, $N_M(\mathbf{a})=\ker D\Phi(\mathbf{a})$; per tant, $D\Phi(\mathbf{a})\,\nabla f(\mathbf{a})=\mathbf{0}$.
+    pregunta: Quin dels dos espais és $\ker D\Phi(\mathbf{a})$, el tangent o el normal?
+    concepcio: multiplicadors_de_lagrange
+  - id: independents_per_extrem
+    text: |-
+      Com que $\mathbf{a}$ és un extrem de $f$ condicionat a $M$, els vectors $\nabla\Phi_i(\mathbf{a})$ són linealment independents.
+    pregunta: Que els $\nabla\Phi_i(\mathbf{a})$ siguin independents depèn de $f$? Quina hipòtesi ho assegura?
+    concepcio: afirmar_sense_justificar
+  preguntes:
+  - text: Què pot passar en un extrem condicionat si $\mathrm{rang}\,D\Phi(\mathbf{a})<n-m$?
+    opcions:
+    - Que $\Phi(\mathbf{a})$ no sigui $\mathbf{0}$.
+    - Que $f$ no sigui derivable en $\mathbf{a}$.
+    - Que no hi hagi cap $\boldsymbol{\lambda}$ que compleixi el sistema.
+    bona: 2
+    ajuda: Prova-ho amb $f(x,y)=x$ i $\Phi(x,y)=y^2-x^3$ en $(0,0)$. Què val $\nabla\Phi(0,0)$?
+  - text: Si $n=3$ i $M$ està definida per dues equacions, quantes equacions té el sistema?
+    opcions:
+    - $3$
+    - $4$
+    - $5$
+    bona: 2
+    ajuda: Compta les components de l'equació dels gradients i les de $\Phi(\mathbf{a})=\mathbf{0}$.
+
+# T6.19, observació 19.3. Escrivim g=F∘ρ on els apunts escriuen G, que aquí ja és un obert.
+# - critic surt de la hipòtesi sobre (a,λ): no necessita les derivades de g, i només cal quan es substitueix u=b.
+- id: hessiana-sobre-la-varietat
+  teoria: T6.19
+  titol: La hessiana sobre la varietat
+  enunciat: |
+    Siguin $\rho\colon\Omega\to M\cap G$ una parametrització de classe $\mathcal{C}^2$ amb $\rho(\mathbf{b})=\mathbf{a}$, $(\mathbf{a},\boldsymbol{\lambda})$ un punt crític de la funció de Lagrange $L$, $F(\mathbf{x})=L(\mathbf{x},\boldsymbol{\lambda})$, de classe $\mathcal{C}^2$, i $g=F\circ\rho$. Llavors, per a tot $\mathbf{w}\in\mathbb{R}^m$, $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}=(D\rho(\mathbf{b})\,\mathbf{w})^T\,HF(\mathbf{a})\,(D\rho(\mathbf{b})\,\mathbf{w})$.
+  linies:
+  - id: primera
+    text: |-
+      Per la regla de la cadena, $$\frac{\partial g}{\partial u_i}(\mathbf{u})=\sum_{k}\frac{\partial F}{\partial x_k}(\rho(\mathbf{u}))\,\frac{\partial\rho_k}{\partial u_i}(\mathbf{u}).$$
+    cal: {}
+  - id: segona
+    text: |-
+      Derivant aquesta suma de productes respecte de $u_j$, $$\begin{aligned}\frac{\partial^2g}{\partial u_j\partial u_i}(\mathbf{u})=&\sum_{k,l}\frac{\partial^2F}{\partial x_l\partial x_k}(\rho(\mathbf{u}))\,\frac{\partial\rho_l}{\partial u_j}(\mathbf{u})\,\frac{\partial\rho_k}{\partial u_i}(\mathbf{u})\\&+\sum_k\frac{\partial F}{\partial x_k}(\rho(\mathbf{u}))\,\frac{\partial^2\rho_k}{\partial u_j\partial u_i}(\mathbf{u}).\end{aligned}$$
+    cal:
+      primera: l'expressió de les primeres derivades de $g$
+  - id: critic
+    text: |-
+      Com que $(\mathbf{a},\boldsymbol{\lambda})$ és un punt crític de $L$, $\dfrac{\partial F}{\partial x_k}(\mathbf{a})=0$ per a tot $k$.
+    cal: {}
+  - id: en_b
+    text: |-
+      En $\mathbf{u}=\mathbf{b}$ s'anul·len, doncs, els termes amb derivades segones de $\rho$, i queda $$\frac{\partial^2g}{\partial u_j\partial u_i}(\mathbf{b})=\sum_{k,l}\frac{\partial^2F}{\partial x_l\partial x_k}(\mathbf{a})\,\frac{\partial\rho_l}{\partial u_j}(\mathbf{b})\,\frac{\partial\rho_k}{\partial u_i}(\mathbf{b}).$$
+    cal:
+      segona: l'expressió de les segones derivades de $g$
+      critic: el valor d'unes derivades en $\mathbf{a}$
+  - id: matrius
+    text: |-
+      Escrit amb matrius, $Hg(\mathbf{b})=D\rho(\mathbf{b})^T\,HF(\mathbf{a})\,D\rho(\mathbf{b})$.
+    cal:
+      en_b: les segones derivades de $g$ en $\mathbf{b}$
+  - id: fi
+    text: |-
+      Multiplicant per $\mathbf{w}^T$ i per $\mathbf{w}$, $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}=(D\rho(\mathbf{b})\,\mathbf{w})^T\,HF(\mathbf{a})\,(D\rho(\mathbf{b})\,\mathbf{w})$.
+    cal:
+      matrius: una expressió de la matriu $Hg(\mathbf{b})$
+  falses:
+  - id: sense_producte
+    text: |-
+      Derivant aquesta suma respecte de $u_j$, per a tot $\mathbf{u}\in\Omega$, $$\frac{\partial^2g}{\partial u_j\partial u_i}(\mathbf{u})=\sum_{k,l}\frac{\partial^2F}{\partial x_l\partial x_k}(\rho(\mathbf{u}))\,\frac{\partial\rho_l}{\partial u_j}(\mathbf{u})\,\frac{\partial\rho_k}{\partial u_i}(\mathbf{u}).$$
+    pregunta: Cada terme de la suma és un producte de dues funcions de $\mathbf{u}$. Les has derivat totes dues?
+    concepcio: regla_de_la_cadena_i_jacobianes
+  - id: critic_de_f
+    text: |-
+      Com que $(\mathbf{a},\boldsymbol{\lambda})$ és un punt crític de $L$, $\dfrac{\partial f}{\partial x_k}(\mathbf{a})=0$ per a tot $k$.
+    pregunta: Quina funció té totes les parcials zero en $\mathbf{a}$, $f$ o $F=f-\lambda_1\Phi_1-\cdots-\lambda_{n-m}\Phi_{n-m}$?
+    concepcio: multiplicadors_de_lagrange
+  preguntes:
+  - text: Per a què es fa servir que $(\mathbf{a},\boldsymbol{\lambda})$ sigui un punt crític de $L$?
+    opcions:
+    - Per anul·lar els termes amb derivades segones de $\rho$.
+    - Perquè $g$ sigui de classe $\mathcal{C}^2$.
+    - Per saber que $HF(\mathbf{a})$ és simètrica.
+    bona: 0
+    ajuda: Busca la línia que en parla i mira quina la fa servir.
+  - text: Per què la fórmula es fa amb $F$ i no directament amb $f$?
+    opcions:
+    - Perquè $f$ no és de classe $\mathcal{C}^2$.
+    - Perquè $\nabla F(\mathbf{a})=\mathbf{0}$, i en canvi $\nabla f(\mathbf{a})$ pot no ser-ho.
+    - Perquè $f$ i $F$ tenen la mateixa hessiana.
+    bona: 1
+    ajuda: Què quedaria en $\mathbf{u}=\mathbf{b}$ si la primera derivada de la funció no fos zero en $\mathbf{a}$?
+
+# T6.19 (i), el cas del màxim, l'únic que els apunts escriuen. Els apunts acaben amb una cadena d'equivalències, però
+# d'un màxim estricte només se'n dedueix que la forma és semidefinida (apartat (iv)): aquí hi ha la implicació de
+# l'enunciat. L'observació 19.1 només comprova el gradient; la línia fi hi posa el motiu, que ρ és un homeomorfisme.
+# - normal surt de la hipòtesi sobre (a,λ) i del teorema 10; no necessita ρ.
+# - gradient fa servir g=f∘ρ i on és ∇f(a), com als apunts, i no pas que g=F∘ρ (observació 19.2, línia iguals).
+# - hessiana és l'observació 19.3, que parla de F∘ρ: necessita iguals.
+# - no_nul només parla de ρ i de b. negativa necessita la fórmula i que el vector sigui tangent i no nul.
+- id: condicio-suficient-de-maxim
+  teoria: T6.19
+  titol: Condició suficient de màxim condicionat
+  enunciat: |
+    Siguin $f$ i $\Phi$ de classe $\mathcal{C}^2$, $M$ la varietat associada a $\Phi$, $(\mathbf{a},\boldsymbol{\lambda})$, amb $\mathbf{a}\in M$, un punt crític de la funció de Lagrange $L$ i $F(\mathbf{x})=L(\mathbf{x},\boldsymbol{\lambda})$. Si la forma quadràtica de $HF(\mathbf{a})$ és definida negativa sobre $T_M(\mathbf{a})$, llavors $\mathbf{a}$ és un màxim local estricte de $f$ condicionat a $M$.
+  linies:
+  - id: g
+    text: |-
+      Sigui $\rho\colon\Omega\to M\cap G$ una parametrització de $M$ amb $\rho(\mathbf{b})=\mathbf{a}$, i considerem $g=f\circ\rho$.
+    cal: {}
+  - id: iguals
+    text: |-
+      Com que $\Phi(\rho(\mathbf{u}))=\mathbf{0}$ per a tot $\mathbf{u}\in\Omega$, també $g=F\circ\rho$.
+    cal:
+      g: la parametrització $\rho$ i la funció $g$
+  - id: normal
+    text: |-
+      Com que $(\mathbf{a},\boldsymbol{\lambda})$ és un punt crític de $L$, $\nabla f(\mathbf{a})=\lambda_1\nabla\Phi_1(\mathbf{a})+\cdots+\lambda_{n-m}\nabla\Phi_{n-m}(\mathbf{a})\in N_M(\mathbf{a})$.
+    cal: {}
+  - id: gradient
+    text: |-
+      Les columnes de $D\rho(\mathbf{b})$ són de $T_M(\mathbf{a})$ i, per tant, ortogonals a $\nabla f(\mathbf{a})$; així, $\nabla g(\mathbf{b})=\nabla f(\mathbf{a})\,D\rho(\mathbf{b})=\mathbf{0}$.
+    cal:
+      g: la parametrització $\rho$ i la funció $g$
+      normal: de quin espai és $\nabla f(\mathbf{a})$
+  - id: hessiana
+    text: |-
+      Per l'observació 19.3, $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}=(D\rho(\mathbf{b})\,\mathbf{w})^T\,HF(\mathbf{a})\,(D\rho(\mathbf{b})\,\mathbf{w})$ per a tot $\mathbf{w}\in\mathbb{R}^m$.
+    cal:
+      iguals: quina relació hi ha entre $g$ i $F$
+  - id: no_nul
+    text: |-
+      Si $\mathbf{w}\neq\mathbf{0}$, el vector $D\rho(\mathbf{b})\,\mathbf{w}$ és de $T_M(\mathbf{a})$ i no és $\mathbf{0}$, perquè $\mathrm{rang}\,D\rho(\mathbf{b})=m$.
+    cal:
+      g: la parametrització $\rho$
+  - id: negativa
+    text: |-
+      Per la hipòtesi sobre $HF(\mathbf{a})$, $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}<0$ per a tot $\mathbf{w}\neq\mathbf{0}$, és a dir, $Hg(\mathbf{b})$ és definida negativa.
+    cal:
+      hessiana: una expressió de $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}$
+      no_nul: que uns vectors són tangents i no nuls
+  - id: maxim_de_g
+    text: |-
+      Pel criteri de la hessiana (teorema 33 del tema 5), $\mathbf{b}$ és un màxim local estricte de $g$.
+    cal:
+      gradient: que $\mathbf{b}$ és un punt crític de $g$
+      negativa: el signe de $Hg(\mathbf{b})$
+  - id: fi
+    text: |-
+      Com que $\rho$ és bijectiva i $\rho^{-1}$ és contínua, els punts de $M$ prop de $\mathbf{a}$ són imatges de punts prop de $\mathbf{b}$; per tant, $\mathbf{a}$ és un màxim local estricte de $f$ condicionat a $M$.
+    cal:
+      maxim_de_g: que $\mathbf{b}$ és un màxim local estricte de $g$
+  falses:
+  - id: negativa_arreu
+    text: |-
+      Com que la forma quadràtica de $HF(\mathbf{a})$ és definida negativa sobre $T_M(\mathbf{a})$, ho és sobre tot $\mathbb{R}^n$.
+    pregunta: La hipòtesi només parla dels vectors de $T_M(\mathbf{a})$. Què en saps, dels altres?
+    concepcio: classificar_punts_critics
+  - id: hessiana_de_f
+    text: |-
+      Com que $g=f\circ\rho$, $\mathbf{w}^T Hg(\mathbf{b})\,\mathbf{w}=(D\rho(\mathbf{b})\,\mathbf{w})^T\,Hf(\mathbf{a})\,(D\rho(\mathbf{b})\,\mathbf{w})$ per a tot $\mathbf{w}\in\mathbb{R}^m$.
+    pregunta: En derivar dues vegades surt un terme amb derivades segones de $\rho$. Per a quina funció s'anul·la en $\mathbf{a}$, $f$ o $F$?
+    concepcio: multiplicadors_de_lagrange
+  preguntes:
+  - text: Si $\mathbf{a}$ és un màxim local de $f$ condicionat a $M$, la forma quadràtica de $HF(\mathbf{a})$ ha de ser definida negativa sobre $T_M(\mathbf{a})$?
+    opcions:
+    - Sí, sempre.
+    - No, només podem assegurar que és semidefinida negativa.
+    - No, ha de ser indefinida.
+    bona: 1
+    ajuda: Pensa en una funció d'una variable, com $-t^4$ en $t=0$. Què val la segona derivada?
+  - text: Per a què es fa servir que $\mathrm{rang}\,D\rho(\mathbf{b})=m$?
+    opcions:
+    - Perquè $D\rho(\mathbf{b})\,\mathbf{w}$ no sigui $\mathbf{0}$ quan $\mathbf{w}\neq\mathbf{0}$.
+    - Perquè $\Phi(\rho(\mathbf{u}))=\mathbf{0}$.
+    - Perquè $g$ sigui contínua.
+    bona: 0
+    ajuda: La hipòtesi sobre $HF(\mathbf{a})$ diu alguna cosa del vector $\mathbf{0}$?

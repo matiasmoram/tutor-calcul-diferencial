@@ -14,15 +14,16 @@ function tancaEstudi() {
   estudi = null;
 }
 
-function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDelTreball = null, acabat = false, tabs = [], accions = null }) {
+function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDelTreball = null, tabs = [], accions = null }) {
   // teoria: the results to show first, whole or as entries of the index. accions(plot): buttons under the plot.
   tancaEstudi();
   let grafic = null;    // the plot on screen: { api, visual, clau }
   let plot = null;      // what the tab «Gràfic» shows: { visual, clau, label }
   let llista = null;    // the box of the cards, once the tab «Teoria» has been opened
   let index = null;
-  let revela = acabat;
-  let reservat = acabat ? null : clauDelTreball;
+  let revela = false;
+  let reservat = clauDelTreball;
+  let posaReservat = null;  // puts the row of the result under review in the index on screen, or takes it away
   const cartes = teoria.map((it) => ({ clau: it.id, node: cartaTeoria(it, teoria.length === 1) }));
 
   const teoriaTab = { id: "teoria", label: "Teoria", mount: (panel) => {
@@ -31,7 +32,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
     panel.append(el("div", { class: "estudi-teoria" }, llista, index));
     pintaCartes();
     pintaIndex();
-    return () => { llista = index = null; };
+    return () => { llista = index = posaReservat = null; };
   } };
 
   function graficTab(p) {
@@ -54,7 +55,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
     let items;
     try {
       const t = (await getTeoria()).temes.find((x) => x.tema === tema);
-      items = (t?.items || []).filter((it) => it.num != null && it.id !== reservat);
+      items = (t?.items || []).filter((it) => it.num != null);
     } catch (err) {
       if (on === index) on.replaceChildren(el("p", { class: "error-text", role: "alert", text: err.message }), boto("Torna-ho a provar", pintaIndex, "btn small"));
       return;
@@ -62,14 +63,25 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
     if (on !== index) return;
     const cerca = el("input", { type: "search", class: "field", placeholder: "Cerca un resultat", "aria-label": `Cerca un resultat del Tema ${tema}`, autocomplete: "off" });
     const cap = el("p", { class: "muted hidden", role: "status", text: "Cap resultat." });
-    const files = items.map((it) => ({ row: resultatTeoria(it), clau: plana(`${it.etiqueta} ${it.nom || ""}`) }));
-    cerca.addEventListener("input", () => {
+    const files = items.map((it) => ({ id: it.id, row: resultatTeoria(it), clau: plana(`${it.etiqueta} ${it.nom || ""}`) }));
+    const filtra = () => {
       const q = plana(cerca.value.trim());
       for (const { row, clau } of files) row.classList.toggle("hidden", !clau.includes(q));
-      cap.classList.toggle("hidden", files.some(({ clau }) => clau.includes(q)));
-    });
+      cap.classList.toggle("hidden", files.some(({ row, clau }) => row.isConnected && clau.includes(q)));
+    };
+    cerca.addEventListener("input", filtra);
     on.replaceChildren(el("details", { class: "estudi-index", ...(cartes.length ? {} : { open: "" }) },
       el("summary", { text: `Resultats del Tema ${tema}` }), cerca, cap, ...files.map((f) => f.row)));
+    // Only its row comes and goes: the search and the open rows stay as the student left them.
+    posaReservat = () => {
+      const k = files.findIndex((f) => f.id === clauDelTreball);
+      if (k < 0) return;
+      const { row } = files[k];
+      if (reservat) { row.open = false; row.remove(); }
+      else if (!row.isConnected) (k ? files[k - 1].row : cap).after(row);
+      filtra();
+    };
+    posaReservat();
   }
 
   const pestanyes = () => [plot ? graficTab(plot) : null, teoriaTab, ...tabs].filter(Boolean);
@@ -125,7 +137,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
       for (const c of queden) c.node.open = false;
       cartes.splice(0, cartes.length, ...nous, ...queden);
       pintaCartes();
-      dock.open("teoria");
+      dock.open("teoria", { top: true });
     },
     acaba(si = true) {
       // The work is corrected: the plot may answer, and the result under review is one more of the notes.
@@ -134,9 +146,11 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
       grafic?.api.set({ reveal: si ? "ask" : "work" });
       if (!clauDelTreball) return;
       reservat = si ? null : clauDelTreball;
-      if (!si) cartes.splice(0, cartes.length, ...cartes.filter((c) => c.clau !== reservat));
-      pintaCartes();
-      pintaIndex();
+      if (!si && cartes.some((c) => c.clau === reservat)) {
+        cartes.splice(0, cartes.length, ...cartes.filter((c) => c.clau !== reservat));
+        pintaCartes();
+      }
+      posaReservat?.();
     },
     destroy() {
       host.removeEventListener("dockchange", onDock);

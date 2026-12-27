@@ -603,6 +603,8 @@ async function carregar({ nova = false, repren = false } = {}) {
 }
 
 function renderDoc() {
+  // First: whether the result under review is still the answer key decides if its citations are links.
+  estudi?.acaba(!!(perParts() ? E.pp.final : E.resultat));
   renderHelp();
   renderPaper();
   renderPartsNav();
@@ -1207,7 +1209,6 @@ async function enviar() {
 function acaba(original) {
   // The whole document is corrected: its result, at the top of the sheet. «Un altre document» is now in the bar.
   $("#er-nova").classList.add("hidden");
-  estudi?.acaba();
   renderOriginal(original);
   const box = $("#er-result");
   $("#er-scroll").scrollTo({ top: box.offsetTop - $("#er-parts").offsetHeight, behavior: suau() });

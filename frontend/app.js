@@ -199,12 +199,17 @@ async function surtActivitat() {
 
 /* What this tab remembers of the student's work: the last exercise opened (home's «Continua»), the message not sent yet
    in each exercise, the one sent that the server has not answered, its conversation (the server keeps it; here only which one it is) and whether it is finished.
-   sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
+   sessionStorage, like the token: it goes with the tab, and a new entry clears it, whatever each activity kept there.
+   localStorage holds only settings, never work: it stays for whoever uses the browser next. */
 function oblidaFeina() {
   try {
-    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|enviant|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
+    for (const k of Object.keys(sessionStorage)) if (k !== "tokenEntrada") sessionStorage.removeItem(k);
   } catch { /* storage unavailable: nothing was kept */ }
 }
+// The drafts of Cert o fals and Contraexemples used to be in localStorage: those left there may be another student's.
+try {
+  for (const k of Object.keys(localStorage)) if (/^c[ef]:/.test(k)) localStorage.removeItem(k);
+} catch { /* storage unavailable: there are none */ }
 function desaText(clau, text) {
   try {
     if (text.trim()) sessionStorage.setItem(clau, text);

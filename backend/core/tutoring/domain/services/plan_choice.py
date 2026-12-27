@@ -57,6 +57,21 @@ def _closing(turn: TurnReading) -> Plan | None:
     )
 
 
+def closing_not_confirmed(turn: TurnReading) -> Plan:
+    """The diagnosis took the exercise for solved and no draft of the congratulation was approved: the student is asked
+    for the whole argument, with nothing said about whether it is right."""
+    return Plan(
+        action="demanar_justificacio",
+        reason="El diagnòstic dona l'exercici per resolt, però cap missatge de tancament no s'ha aprovat: no es tanca.",
+        target_step=turn.target,
+        hint_level=turn.current,
+        suggested_question=(
+            "Abans de donar-lo per acabat, escriu-me en un sol missatge el resultat i tot el raonament que t'hi porta."
+            " Com ho redactaries?"
+        ),
+    )
+
+
 def _concept(turn: TurnReading) -> Plan | None:
     """A question is answered first; a mistake in the same message comes back when the student shows work."""
     if turn.diagnosis.intent != "pregunta_conceptual" or turn.target is None:

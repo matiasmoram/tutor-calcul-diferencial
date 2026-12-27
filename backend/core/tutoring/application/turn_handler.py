@@ -25,7 +25,7 @@ from core.tutoring.domain.repository import TutorSessionRepository
 from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
 from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.guard import citation_problems, deterministic_check
-from core.tutoring.domain.services.policy import decide
+from core.tutoring.domain.services.policy import decide, decide_not_closed
 from core.tutoring.domain.services.theory_access import concept_question_ids
 from core.tutoring.domain.values.chat_message import ChatMessage, TurnOrigin
 from core.tutoring.domain.values.guard_verdict import GuardVerdict
@@ -169,6 +169,9 @@ class TurnHandler:
             feedback = "\n\n".join(filter(None, [feedback, f"«{attempt.message}»\nMotius:\n{reasons}"]))
 
         used_fallback = final is None
+        if final is None and plan.action == "tancar":
+            # The authored congratulation would close the exercise on the diagnosis' word alone.
+            plan, state = await asyncio.to_thread(decide_not_closed, ex, diagnosis, session.state, student_texts)
         if final is None:
             message = fallback_message(ex, plan, theory)
             final = _Reply(message=message, references=cited_items(message, theory, ex.topic))

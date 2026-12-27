@@ -8,6 +8,7 @@ import yaml
 
 from core.course.domain.entities.knowledge_graph import KnowledgeGraph
 from core.course.domain.entities.notion import Notion
+from core.course.domain.entities.practice_notion import PracticeNotion
 from core.course.domain.values.edge import Edge
 
 NOTIONS_FILE = "nocions.yaml"
@@ -25,6 +26,11 @@ def load_notions(path: Path) -> list[Notion]:
         for section, kind in (("nocions", "notion"), ("resultats", "result"))
         for raw in data[section]
     ]
+
+
+def load_groups(path: Path) -> list[PracticeNotion]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))["grups"]
+    return [PracticeNotion(id=g["id"], name=g["nom"], items=g["items"]) for g in data]
 
 
 def load_proposals(path: Path) -> list[Edge]:

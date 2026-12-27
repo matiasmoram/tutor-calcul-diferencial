@@ -12,7 +12,8 @@ Layer = Literal[
 Part = Literal[
     "enunciat",  # statement of an item or of an exercise
     "demostracio",  # proof of an item
-    "pas",  # a step of a solution
+    "objectiu",  # title and objective of a step: what it asks for
+    "pas",  # idea and detail of a step: how it is done; in the layer `fitxa`, the theory the sheet gives it
     "fons",  # background theory of an exercise
     "reservada",  # theory that solves the exercise
     "error",  # a common mistake
@@ -22,7 +23,8 @@ Part = Literal[
 _WHERE: dict[Part, str] = {
     "enunciat": "l'enunciat",
     "demostracio": "la demostració",
-    "pas": "el pas",
+    "objectiu": "l'objectiu del pas",
+    "pas": "la solució del pas",
     "fons": "la fitxa, com a teoria de partida",
     "reservada": "la fitxa, com a teoria que el resol",
     "error": "la fitxa, en un error habitual",

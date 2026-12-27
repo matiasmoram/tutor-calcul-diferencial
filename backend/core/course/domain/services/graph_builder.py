@@ -136,8 +136,8 @@ def _exercise_edges(reader: TextReader, ex: Exercise) -> list[Edge]:
     edges += _authored(ex.id, "reservada", ((r.item_id, r) for r in ex.reserved_theory))
     for s in ex.steps:
         node = f"{ex.id}/{s.id}"
-        text = "\n".join([s.title, s.objective, s.idea, s.detail])
-        edges += _read(reader, node, "pas", text, ex.topic, place)
+        edges += _read(reader, node, "objectiu", f"{s.title}\n{s.objective}", ex.topic, place)
+        edges += _read(reader, node, "pas", f"{s.idea}\n{s.detail}", ex.topic, place)
         edges += _authored(node, "pas", ((r.item_id, r) for r in s.theory))
     mistakes = [(f"concepcio:{m.misconception}", m.id) for m in ex.common_mistakes if m.misconception]
     return edges + _authored(ex.id, "error", mistakes)

@@ -1,0 +1,208 @@
+{
+  "id": "69b6ab3c53fc",
+  "exercici": "t6-15a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $A$ amb funcions contínues",
+      "pas": "escriure",
+      "fragments": [
+        "Passem tots els termes de cada desigualtat a un mateix costat i definim $g_1(x,y,z)=z-x^2-y^2$ i $g_2(x,y,z)=2y-2x+1-z$. Així, $z\\geq x^2+y^2$ equival a $g_1(x,y,z)\\geq0$, mentre que $z\\leq2y-2x+1$ equival a $g_2(x,y,z)\\geq0$.",
+        "Si posem $A_1=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)\\geq0\\}$ i $A_2=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_2(x,y,z)\\geq0\\}$, obtenim $A=A_1\\cap A_2$. Com que $g_1$ i $g_2$ són funcions polinòmiques, són contínues a $\\mathbb{R}^3$; per tant, hem expressat $A$ com la intersecció de dos conjunts definits mitjançant desigualtats no estrictes de funcions contínues."
+      ],
+      "fragments_errats": [
+        "Passem tots els termes de cada desigualtat a un mateix costat i definim $g_1(x,y,z)=z-x^2-y^2$ i $g_2(x,y,z)=2y-2x+1-z$. Així, $z\\geq x^2+y^2$ equival a $g_1(x,y,z)\\geq0$, mentre que $z\\leq2y-2x+1$ equival a $g_2(x,y,z)\\geq0$.",
+        "Si posem $A_1=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)\\geq0\\}$ i $A_2=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_2(x,y,z)\\geq0\\}$, obtenim $A=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)g_2(x,y,z)\\geq0\\}$. Com que $g_1$ i $g_2$ són funcions polinòmiques, són contínues a $\\mathbb{R}^3$; per tant, hem expressat $A$ com un supernivell de la funció contínua $g_1g_2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "obtenim $A=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)g_2(x,y,z)\\geq0\\}$",
+        "inici": 118,
+        "fi": 186,
+        "tipus": "logica",
+        "explicacio": "La condició $g_1g_2\\geq0$ també inclou els punts on totes dues funcions són negatives, i res no exclou aquest cas. Per exemple, a $(2,0,0)$ tenim $g_1=-4$ i $g_2=-3$, de manera que $g_1g_2=12\\geq0$, però el punt no pertany a $A$ perquè no satisfà cap de les dues desigualtats originals.",
+        "correccio": "Cal mantenir $A=A_1\\cap A_2$ i concloure que $A$ és la intersecció de dos conjunts definits mitjançant desigualtats no estrictes de funcions contínues.",
+        "pista": "Quins signes poden tenir $g_1$ i $g_2$ en un punt que compleix la condició amb què s'ha descrit $A$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2 es substitueix incorrectament la conjunció $g_1\\geq0$ i $g_2\\geq0$ per la condició més feble $g_1g_2\\geq0$. Cal escriure $A=A_1\\cap A_2$ i aplicar la tancadura dels supernivells de funcions contínues i de les interseccions de tancats. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "obtenim $A=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)g_2(x,y,z)\\geq0\\}$",
+            "defensa": "De les dues desigualtats que defineixen $A$ se segueix que $g_1\\geq0$ i $g_2\\geq0$, cosa que implica $g_1g_2\\geq0$. Tanmateix, el recíproc falla perquè el producte també és no negatiu quan tots dos factors són negatius. Per exemple, en $(10,0,50)$ tenim $g_1=50-100=-50$ i $g_2=-20+1-50=-69$, de manera que $g_1g_2>0$, però el punt no pertany a $A$ perquè $50\\not\\geq100$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és $A=A_1\\cap A_2=\\{g_1\\geq0\\}\\cap\\{g_2\\geq0\\}$, no pas $A=\\{g_1g_2\\geq0\\}$. Aquesta última condició inclou també els punts on $g_1<0$ i $g_2<0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "per tant, hem expressat $A$ com un supernivell de la funció contínua $g_1g_2$",
+            "defensa": "Com que $g_1$ i $g_2$ són polinomis, el producte $g_1g_2$ és continu, i el conjunt $\\{g_1g_2\\geq0\\}$ és efectivament un supernivell seu. Però aquest conjunt no és $A$, tal com mostra el contraexemple anterior. La defensa només aguanta per al conjunt erroni obtingut abans, no per a $A$.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La continuïtat de $g_1g_2$ és correcta, però la conclusió que el seu supernivell és $A$ hereta la igualtat errònia anterior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24310,
+              "input_tokens": 4349,
+              "output_tokens": 2721,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7681,
+              "input_tokens": 3005,
+              "output_tokens": 948,
+              "cached_tokens": 2624
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "obtenim $A=\\{(x,y,z)\\in\\mathbb{R}^3\\mid g_1(x,y,z)g_2(x,y,z)\\geq0\\}$",
+                "defensa": "De les dues desigualtats que defineixen $A$ se segueix que $g_1\\geq0$ i $g_2\\geq0$, cosa que implica $g_1g_2\\geq0$. Tanmateix, el recíproc falla perquè el producte també és no negatiu quan tots dos factors són negatius. Per exemple, en $(10,0,50)$ tenim $g_1=50-100=-50$ i $g_2=-20+1-50=-69$, de manera que $g_1g_2>0$, però el punt no pertany a $A$ perquè $50\\not\\geq100$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és $A=A_1\\cap A_2=\\{g_1\\geq0\\}\\cap\\{g_2\\geq0\\}$, no pas $A=\\{g_1g_2\\geq0\\}$. Aquesta última condició inclou també els punts on $g_1<0$ i $g_2<0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "per tant, hem expressat $A$ com un supernivell de la funció contínua $g_1g_2$",
+                "defensa": "Com que $g_1$ i $g_2$ són polinomis, el producte $g_1g_2$ és continu, i el conjunt $\\{g_1g_2\\geq0\\}$ és efectivament un supernivell seu. Però aquest conjunt no és $A$, tal com mostra el contraexemple anterior. La defensa només aguanta per al conjunt erroni obtingut abans, no per a $A$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La continuïtat de $g_1g_2$ és correcta, però la conclusió que el seu supernivell és $A$ hereta la igualtat errònia anterior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "tancat",
+      "fragments": [
+        "Com que $[0,+\\infty)$ és un subconjunt tancat de $\\mathbb{R}$ i les funcions $g_1$ i $g_2$ són contínues, pel teorema de caracterització de la continuïtat les antiimatges $A_i=g_i^{-1}([0,+\\infty))$ són tancades a $\\mathbb{R}^3$ per a $i=1,2$. Així, $A_1$ i $A_2$ són conjunts tancats.",
+        "La intersecció de conjunts tancats és tancada i $A=A_1\\cap A_2$. Per tant, $A$ és un conjunt tancat de $\\mathbb{R}^3$."
+      ],
+      "fragments_errats": [
+        "Com que $[0,+\\infty)$ és un subconjunt tancat de $\\mathbb{R}$ i les funcions $g_1$ i $g_2$ són contínues, pel teorema de caracterització de la continuïtat les antiimatges $A_i=g_i^{-1}([0,+\\infty))$ són tancades a $\\mathbb{R}^3$ per a $i=1,2$. Així, $A_1$ i $A_2$ són conjunts compactes.",
+        "La intersecció de conjunts compactes és compacta i $A=A_1\\cap A_2$. Per tant, $A$ és un conjunt compacte de $\\mathbb{R}^3$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "$A_1$ i $A_2$ són conjunts compactes",
+        "inici": 250,
+        "fi": 286,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El pas tracta els conjunts tancats com si fossin compactes, però el teorema de Heine-Borel també exigeix que siguin fitats. De fet, $A_1$ conté tots els punts $(0,0,n)$ amb $n\\geq0$, i $A_2$ conté tots els punts $(0,0,-n)$ amb $n\\geq0$, de manera que cap dels dos és fitat ni compacte.",
+        "correccio": "Cal mantenir que $A_1$ i $A_2$ són tancats; com que la intersecció de tancats és tancada, se'n dedueix que $A=A_1\\cap A_2$ és tancat.",
+        "pista": "Què cal comprovar per poder afirmar que un subconjunt de $\\mathbb{R}^3$ és compacte?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La demostració correcta que $A_1$ i $A_2$ són tancats ja permet concloure directament que $A=A_1\\cap A_2$ és tancat. El text introdueix erròniament la compacitat dels dos conjunts i basa en aquesta afirmació falsa la conclusió posterior. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $A_1$ i $A_2$ són conjunts compactes.",
+            "defensa": "Del que precedeix només s'obté que $A_1$ i $A_2$ són tancats. Per comprovar si, malgrat això, són compactes, observem que $A_1$ conté tots els punts $(0,0,z)$ amb $z\\geq 0$, i $A_2$ conté tots els punts $(0,0,z)$ amb $z\\leq 1$. Per tant, tots dos conjunts són no fitats i, pel teorema de Heine–Borel a $\\mathbb{R}^3$, no són compactes. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'antiimatge d'un tancat per una funció contínua és tancada, però no necessàriament compacta. En aquest cas concret, tant $A_1$ com $A_2$ són no fitats i, per tant, no són compactes."
+          },
+          {
+            "fragment": 2,
+            "cita": "La intersecció de conjunts compactes és compacta i $A=A_1\\cap A_2$. Per tant, $A$ és un conjunt compacte de $\\mathbb{R}^3$.",
+            "defensa": "A $\\mathbb{R}^3$, la intersecció de dos compactes és compacta, de manera que la deducció seria correcta si $A_1$ i $A_2$ fossin compactes. Tanmateix, aquesta premissa prové de l'error del fragment anterior. Curiosament, $A$ sí que és compacte: de les dues desigualtats se segueix $x^2+y^2\\leq 2y-2x+1$, és a dir, $(x+1)^2+(y-1)^2\\leq 3$, i les cotes sobre $z$ també el fan fitat; com que ja és tancat, és compacte. Però aquest argument no apareix al text. La defensa de la deducció escrita no aguanta sense la premissa errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El principi emprat és correcte per a dos compactes de $\\mathbb{R}^3$, però no es pot aplicar perquè $A_1$ i $A_2$ no són compactes. Així, la conclusió, encara que és certa en aquest cas, no queda justificada pel raonament escrit i hereta l'error del fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18102,
+              "input_tokens": 4341,
+              "output_tokens": 2047,
+              "cached_tokens": 4179
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10838,
+              "input_tokens": 3149,
+              "output_tokens": 1192,
+              "cached_tokens": 2624
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $A_1$ i $A_2$ són conjunts compactes.",
+                "defensa": "Del que precedeix només s'obté que $A_1$ i $A_2$ són tancats. Per comprovar si, malgrat això, són compactes, observem que $A_1$ conté tots els punts $(0,0,z)$ amb $z\\geq 0$, i $A_2$ conté tots els punts $(0,0,z)$ amb $z\\leq 1$. Per tant, tots dos conjunts són no fitats i, pel teorema de Heine–Borel a $\\mathbb{R}^3$, no són compactes. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'antiimatge d'un tancat per una funció contínua és tancada, però no necessàriament compacta. En aquest cas concret, tant $A_1$ com $A_2$ són no fitats i, per tant, no són compactes."
+              },
+              {
+                "fragment": 2,
+                "cita": "La intersecció de conjunts compactes és compacta i $A=A_1\\cap A_2$. Per tant, $A$ és un conjunt compacte de $\\mathbb{R}^3$.",
+                "defensa": "A $\\mathbb{R}^3$, la intersecció de dos compactes és compacta, de manera que la deducció seria correcta si $A_1$ i $A_2$ fossin compactes. Tanmateix, aquesta premissa prové de l'error del fragment anterior. Curiosament, $A$ sí que és compacte: de les dues desigualtats se segueix $x^2+y^2\\leq 2y-2x+1$, és a dir, $(x+1)^2+(y-1)^2\\leq 3$, i les cotes sobre $z$ també el fan fitat; com que ja és tancat, és compacte. Però aquest argument no apareix al text. La defensa de la deducció escrita no aguanta sense la premissa errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El principi emprat és correcte per a dos compactes de $\\mathbb{R}^3$, però no es pot aplicar perquè $A_1$ i $A_2$ no són compactes. Així, la conclusió, encara que és certa en aquest cas, no queda justificada pel raonament escrit i hereta l'error del fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Defineix adequadament les funcions contínues, expressa $A$ com una intersecció d'antiimatges del tancat $[0,+\\infty)$ i aplica correctament que la intersecció de conjunts tancats és tancada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3339,
+          "input_tokens": 2225,
+          "output_tokens": 476,
+          "cached_tokens": 2222
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1523,
+          "input_tokens": 2456,
+          "output_tokens": 88,
+          "cached_tokens": 1942
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389928.878874
+}

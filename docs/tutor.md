@@ -74,13 +74,20 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
   concrete first attempt.
 - **Terminal closing.** `tancar` needs reasoning in the message; after it the session stays closed. A right result
   given before its justification counts at the end, unless the student has given another one since (`resultat_donat`).
+- **A closing takes two opinions.** The diagnosis proposes it, and the judge checks in the conversation that the student
+  got there. When it does not (`diagnostic_equivocat`), or no congratulation is approved, that diagnosis is discarded
+  with the steps it gave for done, and the message is answered under another plan (`decide_without_closing`): the
+  student is asked for the whole argument in one message; asked already, the turn goes on like any other.
+- **A question gets its answer.** Few questions are about a notion: most ask «vaig bé?» or «per on començo?». To a
+  student on track the tutor answers with what they wrote, without the next step in sight (with it, the reply jumps
+  there); to one who doubts, is stuck or lost it says what the step is for. Neither moves the hint ladder.
 - **No dead end.** A mistake repeated at the top of the ladder, or a request for the solution after an attempt, shows
   the step.
 
 ### Content gate
 
 Per target step: level 1 releases the step's objective, level 2 adds the strategy idea and the theory the step cites,
-level 3 adds the worked detail. Completed and already shown steps are always released. The final result is released
+level 3 adds the worked detail. What a higher level already told the student is not a leak later. Completed and already shown steps are always released. The final result is released
 only when the plan allows stating it. Items listed in `teoria_reservada` (and any item of the notes whose `problemes`
 field cites this problem) solve the exercise outright: only the diagnosis and the judge see them.
 
@@ -98,8 +105,13 @@ Code checks run first, each one a rejection reason fed back to the writer:
 Only a draft that passes all of them goes to the LLM judge, which checks leaks, exceeding the hint level, doing the
 student's work, false mathematics, not following the action, not answering the student, wrong citations, language, and
 obeying the student against the plan. A rejected draft is rewritten with every earlier draft and its reasons in view,
-three drafts at most. If none passes, the student gets an authored fallback built from the sheet
-(`domain/services/fallback.py`).
+three drafts at most for a plan (a refuted closing changes the plan, and starts again). If none is
+approved, the last one whose only faults are of degree is sent, because it helps more than a generic message
+(`guard.tolerable`): a bit too much for the hint level, not quite the action, not quite the question. Which faults are
+of degree depends on the action, and none is when the tutor closes, shows a step or withholds something, nor in the
+reply to a refuted closing. The trace marks that attempt (`tolerat`). Leaks, false mathematics, wrong citations, doing
+the student's work and obeying them are never sent. If nothing can be sent, the student gets an authored fallback built
+from the sheet (`domain/services/fallback.py`).
 
 Failures close: a judge error or invalid output rejects the draft, and a sympy check that exceeds 20 s rejects it too.
 
@@ -180,6 +192,8 @@ Stages: `diagnosis`, `reply`, `guard`, `transcription`, each with its own model,
   a student who sincerely holds one of the sheet's catalogued mistakes, plus competent, lost, guessing, answer-begging,
   silent, instruction-injecting and solution-extracting students. A separate judge flags leaks, and code decides what counts as one; the summary reports
   completion, loops, fallbacks and leaks with confidence intervals.
+- `uv run python scripts/eval/guard_replay.py out.json <folder of simulate.py>`: recorded turns answered again by the
+  current writer and judge, with the diagnosis they had: first drafts approved, replies sent with objections, fallbacks.
 - `uv run python scripts/eval/model_study.py`: fixed scripted conversations under several model configurations.
 
 ## Limits

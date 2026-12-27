@@ -1,0 +1,140 @@
+{
+  "id": "d0156a598ac7",
+  "exercici": "t6-9",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Descriure $K$",
+      "pas": "recinte",
+      "fragments": [
+        "De $1\\le y\\le x^2$ i $x>0$ es dedueix $x\\ge 1$; a més, de $xy\\le 8$ i $y\\ge 1$ obtenim $x\\le 8$. Les interseccions rellevants són $y=1$ amb $y=x^2$, que dona $(1,1)$; $y=x^2$ amb $xy=8$, que dona $(2,4)$; i $y=1$ amb $xy=8$, que dona $(8,1)$.",
+        "Per tant, la frontera de $K$ consta del segment $y=1$, amb $x\\in[1,8]$, de l'arc $y=x^2$, amb $x\\in[1,2]$, i de l'arc $y=\\frac{8}{x}$, amb $x\\in[2,8]$; els seus vèrtexs són $(1,1)$, $(2,4)$ i $(8,1)$."
+      ]
+    },
+    {
+      "titol": "Eliminar el logaritme",
+      "pas": "reduir",
+      "fragments": [
+        "Considerem l'argument del logaritme, $g(x,y)=8xy-x^2+1$. Com que a $K$ tenim $1\\le x\\le 8$ i $y\\ge 1$, resulta $8xy\\ge 8x\\ge x^2$, i per tant $g(x,y)\\ge 1>0$.",
+        "Així, $f=\\log g$ està ben definida i és contínua sobre el compacte $K$, de manera que pel teorema de Weierstrass assoleix els seus extrems absoluts. Com que el logaritme és estrictament creixent, els extrems de $f$ s'assoleixen exactament als mateixos punts que els de $g$."
+      ]
+    },
+    {
+      "titol": "Interior",
+      "pas": "interior",
+      "fragments": [
+        "Les derivades parcials de $g$ són $g_x(x,y)=8y-2x$ i $g_y(x,y)=8x$. Com que a $K$ es compleix $x\\ge 1$, tenim $g_y(x,y)=8x\\ne 0$.",
+        "Per tant, el gradient de $g$ no s'anul·la en cap punt de l'interior de $K$ i no hi ha punts crítics interiors."
+      ]
+    },
+    {
+      "titol": "Els tres trossos de frontera",
+      "pas": "frontera",
+      "fragments": [
+        "Sobre el segment $y=1$, posem $h_1(x)=g(x,1)=8x-x^2+1$ per a $x\\in[1,8]$. Com que $h_1'(x)=8-2x$, l'únic punt crític és $x=4$, i els valors que cal considerar són $h_1(1)=8$, $h_1(4)=17$ i $h_1(8)=1$.",
+        "Sobre l'arc $y=x^2$, posem $h_2(x)=g(x,x^2)=8x^3-x^2+1$ per a $x\\in[1,2]$. Tenim $h_2'(x)=24x^2-2x=2x(12x-1)>0$ en aquest interval, de manera que $h_2$ és creixent i passa de $h_2(1)=8$ a $h_2(2)=61$.",
+        "Sobre l'arc $y=\\frac{8}{x}$, posem $h_3(x)=g\\left(x,\\frac{8}{x}\\right)=65-x^2$ per a $x\\in[2,8]$. Com que $h_3'(x)=-2x<0$, és decreixent i passa de $h_3(2)=61$ a $h_3(8)=1$; així, els valors extrems obtinguts a la frontera són $61$ i $1$."
+      ]
+    },
+    {
+      "titol": "Concloure",
+      "pas": "comparar",
+      "fragments": [
+        "Comparant tots els candidats, obtenim $\\max_K g=61$, assolit en $(2,4)$, i $\\min_K g=1$, assolit en $(8,1)$.",
+        "Per tant, el màxim absolut de $f$ és $\\log 61$, assolit en $(2,4)$, i el mínim absolut és $\\log 1=0$, assolit en $(8,1)$."
+      ],
+      "fragments_errats": [
+        "Comparant tots els candidats, obtenim $\\max_K g=61$, assolit en $(2,4)$, i $\\min_K g=1$, assolit en $(8,1)$.",
+        "Per tant, el màxim absolut de $f$ és $61$, assolit en $(2,4)$, i el mínim absolut és $1$, assolit en $(8,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 11,
+        "cita": "el màxim absolut de $f$ és $61$, assolit en $(2,4)$, i el mínim absolut és $1$",
+        "inici": 10,
+        "fi": 88,
+        "tipus": "logica",
+        "explicacio": "Que el logaritme sigui estrictament creixent implica que $f=\\log g$ i $g$ assoleixen els extrems als mateixos punts, però no que tinguin els mateixos valors extrems. En $(2,4)$, per exemple, $g=61$ però $f=\\log 61$, no pas $61$.",
+        "correccio": "El màxim absolut de $f$ és $\\log 61$, assolit en $(2,4)$, i el mínim absolut és $\\log 1=0$, assolit en $(8,1)$.",
+        "pista": "De quina funció són els valors que s'han comparat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La comparació dels candidats i els punts on s'assoleixen els extrems és correcta, però els valors finals de $f$ són incorrectes perquè falta aplicar-hi el logaritme. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, el màxim absolut de $f$ és $61$, assolit en $(2,4)$, i el mínim absolut és $1$, assolit en $(8,1)$.",
+            "defensa": "Els punts indicats sí que són correctes perquè $\\log$ és estrictament creixent. Tanmateix, cal aplicar el logaritme als valors extrems de $g$: $f(2,4)=\\log 61$ i $f(8,1)=\\log 1=0$. Per tant, la defensa dels valors $61$ i $1$ com a extrems de $f$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han traslladat a $f$ els valors extrems de $g$ sense aplicar-hi el logaritme. La monotonia del logaritme conserva els punts on s'assoleixen els extrems, però no els seus valors. El màxim absolut de $f$ és $\\log 61$ i el mínim absolut és $\\log 1=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6624,
+              "input_tokens": 8772,
+              "output_tokens": 666,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3561,
+              "input_tokens": 7584,
+              "output_tokens": 384,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, el màxim absolut de $f$ és $61$, assolit en $(2,4)$, i el mínim absolut és $1$, assolit en $(8,1)$.",
+                "defensa": "Els punts indicats sí que són correctes perquè $\\log$ és estrictament creixent. Tanmateix, cal aplicar el logaritme als valors extrems de $g$: $f(2,4)=\\log 61$ i $f(8,1)=\\log 1=0$. Per tant, la defensa dels valors $61$ i $1$ com a extrems de $f$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han traslladat a $f$ els valors extrems de $g$ sense aplicar-hi el logaritme. La monotonia del logaritme conserva els punts on s'assoleixen els extrems, però no els seus valors. El màxim absolut de $f$ és $\\log 61$ i el mínim absolut és $\\log 1=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: descriu adequadament el recinte, comprova la positivitat de l'argument del logaritme, justifica l'existència dels extrems, estudia l'interior i tots els trams de la frontera, i compara correctament tots els candidats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9217,
+          "input_tokens": 6191,
+          "output_tokens": 1273,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1509,
+          "input_tokens": 6923,
+          "output_tokens": 87,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798388830.2165194
+}

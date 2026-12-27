@@ -1,0 +1,329 @@
+{
+  "id": "01fadb9fade5",
+  "exercici": "t6-4c",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Descriure el recinte",
+      "pas": "recinte",
+      "fragments": [
+        "Les rectes que delimiten el recinte són $x+y=-3$, $x=y$ i $y=0$. Les seves interseccions dues a dues són, respectivament, $\\left(-\\frac32,-\\frac32\\right)$, $(-3,0)$ i $(0,0)$; per tant, $K$ és el triangle amb aquests tres vèrtexs.",
+        "Com que les desigualtats que defineixen $K$ no són estrictes i les funcions implicades són contínues, $K$ és tancat; a més, el triangle és fitat. Pel teorema de Heine-Borel, $K$ és compacte i, com que $f$ és contínua, el teorema de Weierstrass garanteix que hi assoleix un màxim i un mínim absoluts."
+      ],
+      "fragments_errats": [
+        "Les rectes que delimiten el recinte són $x+y=-3$, $x=y$ i $y=0$. Les seves interseccions dues a dues són, respectivament, $\\left(-\\frac32,-\\frac32\\right)$, $(-3,0)$ i $(0,0)$; per tant, $K$ és el triangle amb aquests tres vèrtexs.",
+        "Com que les desigualtats que defineixen $K$ no són estrictes i les funcions implicades són contínues, $K$ és tancat; a més, el triangle és fitat. Pel teorema de Heine-Borel, $K$ és compacte i, com que $f$ és contínua, el teorema de Weierstrass garanteix que hi assoleix un màxim i un mínim absoluts en algun dels tres vèrtexs."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "un màxim i un mínim absoluts en algun dels tres vèrtexs",
+        "inici": 270,
+        "fi": 325,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Weierstrass garanteix l'assoliment dels extrems sobre el compacte, però no que aquests es trobin als vèrtexs; aquesta propietat no és vàlida per a una funció quadràtica arbitrària. De fet, $(-1,-1)\\in K$ i $f(-1,-1)=-1$, mentre que als tres vèrtexs els valors són $0$, $6$ i $-\\frac34$, de manera que el mínim no s'assoleix en cap vèrtex.",
+        "correccio": "Cal dir que el teorema de Weierstrass garanteix que $f$ assoleix un màxim i un mínim absoluts en algun punt de $K$, sense restringir-los als vèrtexs.",
+        "pista": "Què assegura exactament el teorema de Weierstrass?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La descripció geomètrica del recinte i la justificació que és compacte són correctes. També és correcta l'aplicació de Weierstrass per garantir l'existència d'extrems absoluts, però no la restricció injustificada d'aquests extrems als vèrtexs. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el teorema de Weierstrass garanteix que hi assoleix un màxim i un mínim absoluts en algun dels tres vèrtexs.",
+            "defensa": "Weierstrass garanteix que els extrems absoluts s'assoleixen en algun punt de $K$, però no necessàriament en un vèrtex. En aquest cas concret, els valors als vèrtexs són $f(0,0)=0$, $f(-3,0)=6$ i $f\\left(-\\frac32,-\\frac32\\right)=-\\frac34$, mentre que $(-1,-1)\\in K$ i $f(-1,-1)=-1$. Per tant, el mínim no s'assoleix en cap vèrtex i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'atribueix a Weierstrass una conclusió que el teorema no dona. Només assegura l'existència d'un màxim i un mínim absoluts en algun punt del compacte $K$. A més, l'afirmació és falsa en aquest problema, perquè el mínim absolut s'assoleix en $(-1,-1)$, que és un punt del costat $x=y$ però no un vèrtex."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7644,
+              "input_tokens": 8749,
+              "output_tokens": 803,
+              "cached_tokens": 8577
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4679,
+              "input_tokens": 6937,
+              "output_tokens": 460,
+              "cached_tokens": 6666
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el teorema de Weierstrass garanteix que hi assoleix un únic màxim i un únic mínim absoluts.",
+                "defensa": "En aquest problema, efectivament, l'estudi posterior permetrà provar que el màxim i el mínim absoluts són únics. Tanmateix, de la compacitat de $K$ i la continuïtat de $f$ només se'n dedueix que aquests extrems existeixen i s'assoleixen; no se'n dedueix la unicitat. La defensa no aguanta com a aplicació del teorema de Weierstrass.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El teorema de Weierstrass garanteix l'existència d'almenys un punt de màxim absolut i almenys un punt de mínim absolut, però no que siguin únics. Encara que en aquest exercici els dos extrems acabin sent únics, aquesta unicitat requereix una justificació addicional i no se segueix del que s'ha escrit fins aquí."
+              }
+            ],
+            "discrepancies": [
+              "l'error («un únic màxim i un únic mínim absoluts») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10853,
+              "input_tokens": 8858,
+              "output_tokens": 1117,
+              "cached_tokens": 8577
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5281,
+              "input_tokens": 6941,
+              "output_tokens": 580,
+              "cached_tokens": 6666
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el teorema de Weierstrass garanteix que hi assoleix un màxim i un mínim absoluts en algun dels tres vèrtexs.",
+                "defensa": "Weierstrass garanteix que els extrems absoluts s'assoleixen en algun punt de $K$, però no necessàriament en un vèrtex. En aquest cas concret, els valors als vèrtexs són $f(0,0)=0$, $f(-3,0)=6$ i $f\\left(-\\frac32,-\\frac32\\right)=-\\frac34$, mentre que $(-1,-1)\\in K$ i $f(-1,-1)=-1$. Per tant, el mínim no s'assoleix en cap vèrtex i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'atribueix a Weierstrass una conclusió que el teorema no dona. Només assegura l'existència d'un màxim i un mínim absoluts en algun punt del compacte $K$. A més, l'afirmació és falsa en aquest problema, perquè el mínim absolut s'assoleix en $(-1,-1)$, que és un punt del costat $x=y$ però no un vèrtex."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts crítics",
+      "pas": "interior",
+      "fragments": [
+        "Calculem les derivades parcials: $f_x(x,y)=2x-y+1$ i $f_y(x,y)=2y-x+1$. El sistema $\\nabla f=0$ dona $2x-y+1=0$ i $2y-x+1=0$, d'on s'obté $x=y=-1$.",
+        "El punt $(-1,-1)$ pertany a $K$, però és a la frontera perquè compleix $x=y$, i per això no hi ha cap punt crític a l'interior de $K$. Tanmateix, és un candidat de la frontera i $f(-1,-1)=1+1-1-1-1=-1$; per tant, obtenim el candidat $(-1,-1)$ amb valor $-1$."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades parcials: $f_x(x,y)=2x-y+1$ i $f_y(x,y)=2y-x+1$. El sistema $\\nabla f=0$ dona $2x-y+1=0$ i $2y-x+1=0$, d'on s'obté $x=y=-1$.",
+        "El punt $(-1,-1)$ pertany a $K$, però és a la frontera perquè compleix $x=y$, i per això no hi ha cap punt crític a l'interior de $K$. Tanmateix, com que és l'únic punt crític de $f$, és l'únic candidat de la frontera i $f(-1,-1)=1+1-1-1-1=-1$; per tant, obtenim el candidat $(-1,-1)$ amb valor $-1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "és l'únic candidat de la frontera",
+        "inici": 184,
+        "fi": 217,
+        "tipus": "logica",
+        "explicacio": "Ser l'únic punt on s'anul·la el gradient no implica ser l'únic candidat a extrem sobre la frontera, perquè una restricció pot tenir punts crítics encara que el gradient complet no sigui nul. Per exemple, sobre $y=0$ la restricció té un punt crític en $(-\\frac12,0)$, i els vèrtexs també són candidats de la frontera.",
+        "correccio": "Hauria de dir: «Tanmateix, és un candidat de la frontera». La resta de candidats s'han de buscar estudiant separadament les restriccions de $f$ als costats i els seus extrems.",
+        "pista": "Quina condició ha de complir un extrem situat a la frontera de $K$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Les derivades, la resolució de $\\nabla f=0$, la ubicació de $(-1,-1)$ a la frontera i el valor $f(-1,-1)=-1$ són correctes. L'únic error és afirmar que aquest és l'únic candidat de tota la frontera; només és l'únic candidat obtingut mitjançant els punts crítics no restringits de $f$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Tanmateix, com que és l'únic punt crític de $f$, és l'únic candidat de la frontera",
+            "defensa": "Es podria interpretar que $(-1,-1)$ és l'únic candidat de la frontera que prové de resoldre $\\nabla f=0$. Amb aquesta interpretació restringida, l'afirmació seria correcta. Però el text diu que és «l'únic candidat de la frontera» en general, i això no se segueix: els extrems sobre la frontera no han de satisfer $\\nabla f=0$. De fet, sobre el costat $y=0$, la restricció és $f(x,0)=x^2+x$ i té el punt crític $x=-\\frac12$, de manera que $\\left(-\\frac12,0\\right)$ és un altre candidat de la frontera; també cal considerar els vèrtexs. Per tant, la defensa no aguanta amb la redacció escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Ser l'únic punt crític no restringit de $f$ no implica ser l'únic candidat a extrem sobre la frontera. Cal estudiar les restriccions de $f$ als tres costats i incloure'n els punts crítics i els extrems. El càlcul posterior $f(-1,-1)=-1$ sí que és correcte i aquest punt és efectivament un candidat de la frontera."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19205,
+              "input_tokens": 8747,
+              "output_tokens": 1970,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "l'«original» del canvi 1 ha d'aparèixer exactament una vegada, copiat literalment, al fragment 2 (hi apareix 0 vegades): «$-1$; per tant, obtenim el candidat $(-1,-1)$ amb valor $-1$.»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16150,
+              "input_tokens": 8839,
+              "output_tokens": 1774,
+              "cached_tokens": 8577
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5542,
+              "input_tokens": 7123,
+              "output_tokens": 624,
+              "cached_tokens": 6666
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Tanmateix, com que és l'únic punt crític de $f$, és l'únic candidat de la frontera",
+                "defensa": "Es podria interpretar que $(-1,-1)$ és l'únic candidat de la frontera que prové de resoldre $\\nabla f=0$. Amb aquesta interpretació restringida, l'afirmació seria correcta. Però el text diu que és «l'únic candidat de la frontera» en general, i això no se segueix: els extrems sobre la frontera no han de satisfer $\\nabla f=0$. De fet, sobre el costat $y=0$, la restricció és $f(x,0)=x^2+x$ i té el punt crític $x=-\\frac12$, de manera que $\\left(-\\frac12,0\\right)$ és un altre candidat de la frontera; també cal considerar els vèrtexs. Per tant, la defensa no aguanta amb la redacció escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Ser l'únic punt crític no restringit de $f$ no implica ser l'únic candidat a extrem sobre la frontera. Cal estudiar les restriccions de $f$ als tres costats i incloure'n els punts crítics i els extrems. El càlcul posterior $f(-1,-1)=-1$ sí que és correcte i aquest punt és efectivament un candidat de la frontera."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els tres costats",
+      "pas": "costats",
+      "fragments": [
+        "En el costat $y=0$, amb $x\\in[-3,0]$, queda $g(x)=f(x,0)=x^2+x$. Com que $g'(x)=2x+1$, l'únic punt crític és $x=-\\frac12$, amb $g\\left(-\\frac12\\right)=-\\frac14$, mentre que als extrems $g(-3)=6$ i $g(0)=0$.",
+        "En el costat $y=x$, amb $x\\in\\left[-\\frac32,0\\right]$, tenim $h(x)=f(x,x)=x^2+2x$ i $h'(x)=2x+2$. Així, el punt crític és $x=-1$, amb $h(-1)=-1$, i als extrems s'obtenen $h\\left(-\\frac32\\right)=-\\frac34$ i $h(0)=0$.",
+        "Finalment, en el costat $y=-3-x$, amb $x\\in\\left[-3,-\\frac32\\right]$, resulta $q(x)=f(x,-3-x)=3x^2+9x+6$. Com que $q'(x)=6x+9$ només s'anul·la en $x=-\\frac32$, que és un extrem de l'interval, tenim $q\\left(-\\frac32\\right)=-\\frac34$ i $q(-3)=6$; per tant, aquests són tots els candidats dels tres costats."
+      ],
+      "fragments_errats": [
+        "En el costat $y=0$, amb $x\\in[-3,0]$, queda $g(x)=f(x,0)=x^2+x$. Com que $g'(x)=2x+1$, l'únic punt crític és $x=-\\frac12$, amb $g\\left(-\\frac12\\right)=-\\frac14$, mentre que als extrems $g(-3)=6$ i $g(0)=0$.",
+        "En el costat $y=x$, amb $x\\in\\left[-\\frac32,0\\right]$, tenim $h(x)=f(x,x)=x^2+2x$ i $h'(x)=2x+2$. Així, el punt crític és $x=-1$, amb $h(-1)=-1$, i als extrems s'obtenen $h\\left(-\\frac32\\right)=-\\frac34$ i $h(0)=0$.",
+        "Finalment, en el costat $y=-3-x$, amb $x\\in\\left[-3,-\\frac32\\right]$, resulta $q(x)=f(x,-3-x)=3x^2+9x+6$. Com que $q'(x)=6x+9$ només s'anul·la en $x=-\\frac32$, que és un extrem de l'interval, tenim $q\\left(-\\frac32\\right)=-\\frac34$ i $q(-3)=6$; per tant, aquests són tots els candidats dels tres costats i el vèrtex $\\left(-\\frac32,-\\frac32\\right)$ és un mínim local de $f$ sobre $K$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "el vèrtex $\\left(-\\frac32,-\\frac32\\right)$ és un mínim local de $f$ sobre $K$",
+        "inici": 306,
+        "fi": 383,
+        "tipus": "conclusio",
+        "explicacio": "Ser mínim sobre el costat $y=-3-x$ no implica ser mínim local sobre tot $K$, perquè també cal examinar les altres direccions factibles que surten del vèrtex. En efecte, sobre el costat $y=x$, els punts $\\left(-\\frac32+t,-\\frac32+t\\right)$ pertanyen a $K$ per a $0<t<1$ i tenen valor $-\\frac34-t+t^2<-\\frac34$, de manera que hi ha punts arbitràriament propers amb un valor menor.",
+        "correccio": "Només es pot concloure que $\\left(-\\frac32,-\\frac32\\right)$ és el mínim de la restricció a aquest costat i que és un dels candidats dels tres costats; no és un mínim local de $f$ sobre $K$.",
+        "pista": "Què s'ha comprovat en aquesta part sobre un sol costat, i què s'afirma sobre tot $K$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs i els candidats obtinguts als tres costats són correctes. L'únic error és la classificació final del vèrtex $\\left(-\\frac32,-\\frac32\\right)$ com a mínim local sobre tot $K$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "el vèrtex $\\left(-\\frac32,-\\frac32\\right)$ és un mínim local de $f$ sobre $K$",
+            "defensa": "Sobre el costat $y=-3-x$, el punt correspon al mínim de $q$, però això no basta per ser mínim local sobre tot $K$. En l'altre costat incident, $y=x$, prenent $x=-\\frac32+t$ amb $0<t<1$, tenim $f(x,x)=h(x)=-\\frac34-t+t^2<-\\frac34$. Per tant, hi ha punts de $K$ arbitràriament pròxims amb un valor inferior, i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El vèrtex és mínim sobre el costat $y=-3-x$, però no sobre $K$: en avançar des del vèrtex pel costat $y=x$ cap a $(-1,-1)$, la funció disminueix. Així, no és un mínim local de la restricció de $f$ a $K$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19173,
+              "input_tokens": 8750,
+              "output_tokens": 1938,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7179,
+              "input_tokens": 7470,
+              "output_tokens": 802,
+              "cached_tokens": 6669
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "com que en un extrem condicionat la derivada de la restricció s’ha d’anul·lar, només els punts crítics interiors obtinguts són candidats.",
+                "defensa": "La condició d’anul·lació de la derivada només és necessària per a un extrem situat a l’interior de l’interval de parametrització. En un extrem de l’interval també hi pot haver un extrem condicionat amb derivada no nul·la. Concretament, sobre aquest costat, $q'(x)=6x+9\\leq 0$ per a $x\\in[-3,-\\frac32]$, de manera que $q$ és decreixent: el màxim del costat s’assoleix a l’extrem $x=-3$, on $q'(-3)=-9\\neq0$, i el mínim a $x=-\\frac32$. Per tant, els dos extrems de l’interval són candidats, i la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S’aplica incorrectament la condició necessària de Fermat als extrems d’un interval. Cal considerar com a candidats tant els punts crítics interiors com els extrems de cada costat. En particular, descartar $x=-3$ faria perdre el punt $(-3,0)$, que és precisament on s’assoleix el màxim absolut."
+              }
+            ],
+            "discrepancies": [
+              "l'error («només els punts crítics interiors obtinguts són candidats») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17088,
+              "input_tokens": 8858,
+              "output_tokens": 1823,
+              "cached_tokens": 8580
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6439,
+              "input_tokens": 7479,
+              "output_tokens": 656,
+              "cached_tokens": 6669
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "el vèrtex $\\left(-\\frac32,-\\frac32\\right)$ és un mínim local de $f$ sobre $K$",
+                "defensa": "Sobre el costat $y=-3-x$, el punt correspon al mínim de $q$, però això no basta per ser mínim local sobre tot $K$. En l'altre costat incident, $y=x$, prenent $x=-\\frac32+t$ amb $0<t<1$, tenim $f(x,x)=h(x)=-\\frac34-t+t^2<-\\frac34$. Per tant, hi ha punts de $K$ arbitràriament pròxims amb un valor inferior, i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El vèrtex és mínim sobre el costat $y=-3-x$, però no sobre $K$: en avançar des del vèrtex pel costat $y=x$ cap a $(-1,-1)$, la funció disminueix. Així, no és un mínim local de la restricció de $f$ a $K$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparar valors",
+      "pas": "comparar",
+      "fragments": [
+        "Els valors que cal comparar són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$. Com que $6$ és el més gran i $-1$ és el més petit, el màxim absolut és $6$, assolit en $(-3,0)$, i el mínim absolut és $-1$, assolit en $(-1,-1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: descriu adequadament el recinte i en justifica la compacitat, identifica correctament l'únic punt crític i el situa a la frontera, estudia els tres costats incloent-hi els extrems dels intervals i compara tots els valors candidats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9753,
+          "input_tokens": 6275,
+          "output_tokens": 936,
+          "cached_tokens": 6272
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1732,
+          "input_tokens": 6852,
+          "output_tokens": 85,
+          "cached_tokens": 5996
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389785.2121475
+}

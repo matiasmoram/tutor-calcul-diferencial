@@ -1,0 +1,190 @@
+{
+  "id": "e66997863bb4",
+  "exercici": "t6-1a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar l'el·lipse una vegada",
+      "pas": "una_volta",
+      "fragments": [
+        "L'el·lipse centrada a l'origen i de semieixos $a,b>0$ té equació $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$. Com que $\\cos^2 t+\\sin^2 t=1$, podem prendre $\\alpha(t)=(a\\cos t,b\\sin t)$, amb $t\\in[0,2\\pi]$.",
+        "Aquesta corba comença a $(a,0)$ i, quan el paràmetre recorre un període complet, torna al punt inicial havent passat una sola vegada per cada un dels altres punts de l'el·lipse. Per tant, $\\alpha$ recorre l'el·lipse una vegada."
+      ]
+    },
+    {
+      "titol": "Ajustar el sentit",
+      "pas": "sentit",
+      "fragments": [
+        "La seva velocitat és $\\alpha'(t)=(-a\\sin t,b\\cos t)$ i, en particular, $\\alpha'(0)=(0,b)$, de manera que des de $(a,0)$ es mou cap amunt i el sentit és antihorari.",
+        "Per invertir-lo, substituïm $t$ per $-t$ i obtenim $\\gamma(t)=(a\\cos t,-b\\sin t)$, amb $\\gamma'(0)=(0,-b)$. Així, l'el·lipse es recorre en sentit horari."
+      ]
+    },
+    {
+      "titol": "Recórrer-la dos cops",
+      "pas": "dos_cops",
+      "fragments": [
+        "Cada volta correspon a un període de longitud $2\\pi$ de les funcions trigonomètriques. Per tant, prenent $t\\in[0,4\\pi]$, la parametrització $\\gamma(t)=(a\\cos t,-b\\sin t)$ recorre l'el·lipse exactament dues vegades en sentit horari."
+      ],
+      "fragments_errats": [
+        "Cada volta correspon a un període de longitud $2\\pi$ de les funcions trigonomètriques. Per tant, prenent $t\\in(0,4\\pi)$, la parametrització $\\gamma(t)=(a\\cos t,-b\\sin t)$ recorre l'el·lipse exactament dues vegades en sentit horari."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "prenent $t\\in(0,4\\pi)$",
+        "inici": 97,
+        "fi": 119,
+        "tipus": "conclusio",
+        "explicacio": "La longitud de l'interval és $4\\pi$, però els extrems oberts impedeixen comptar dues voltes completes amb la mateixa multiplicitat. En efecte, $(a,0)$ només s'assoleix per $t=2\\pi$, mentre que qualsevol altre punt de l'el·lipse s'assoleix dues vegades dins de $(0,4\\pi)$.",
+        "correccio": "Cal prendre $t\\in[0,4\\pi]$ perquè la parametrització faci dues voltes completes, incloent-hi els instants inicial i final.",
+        "pista": "Quantes preimatges té el punt $(a,0)$ dins de l'interval proposat, i quantes en té un altre punt de l'el·lipse?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula i el sentit de recorregut són correctes, però l'interval obert impedeix descriure exactament dues voltes completes. S'ha de substituir $(0,4\\pi)$ per $[0,4\\pi]$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per tant, prenent $t\\in(0,4\\pi)$, la parametrització $\\gamma(t)=(a\\cos t,-b\\sin t)$ recorre l'el·lipse exactament dues vegades en sentit horari.",
+            "defensa": "L'interval té longitud $4\\pi$ i, quan $t$ hi varia, l'argument trigonomètric cobreix dos períodes llevat dels dos extrems. A més, el punt $(a,0)$ sí que s'assoleix per a $t=2\\pi$. Tanmateix, qualsevol altre punt de l'el·lipse s'assoleix dues vegades, mentre que $(a,0)$ només s'assoleix una vegada dins de $(0,4\\pi)$, perquè $t=0$ i $t=4\\pi$ no pertanyen al domini. Per tant, no queden descrites dues voltes completes de la manera afirmada i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Cal prendre l'interval tancat $[0,4\\pi]$ per representar dues voltes completes, amb els instants inicial i final inclosos. Amb $(0,4\\pi)$, els dos extrems corresponents a $(a,0)$ s'exclouen i aquest punt només té una preimatge, $t=2\\pi$, de manera que no es pot afirmar que la corba es recorri exactament dues vegades."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12733,
+              "input_tokens": 4552,
+              "output_tokens": 1276,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5155,
+              "input_tokens": 3136,
+              "output_tokens": 585,
+              "cached_tokens": 2693
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per tant, prenent $t\\in(0,4\\pi)$, la parametrització $\\gamma(t)=(a\\cos t,-b\\sin t)$ recorre l'el·lipse exactament dues vegades en sentit horari.",
+                "defensa": "L'interval té longitud $4\\pi$ i, quan $t$ hi varia, l'argument trigonomètric cobreix dos períodes llevat dels dos extrems. A més, el punt $(a,0)$ sí que s'assoleix per a $t=2\\pi$. Tanmateix, qualsevol altre punt de l'el·lipse s'assoleix dues vegades, mentre que $(a,0)$ només s'assoleix una vegada dins de $(0,4\\pi)$, perquè $t=0$ i $t=4\\pi$ no pertanyen al domini. Per tant, no queden descrites dues voltes completes de la manera afirmada i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Cal prendre l'interval tancat $[0,4\\pi]$ per representar dues voltes completes, amb els instants inicial i final inclosos. Amb $(0,4\\pi)$, els dos extrems corresponents a $(a,0)$ s'exclouen i aquest punt només té una preimatge, $t=2\\pi$, de manera que no es pot afirmar que la corba es recorri exactament dues vegades."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar que és $\\mathcal{C}^1$ i regular",
+      "pas": "regularitat",
+      "fragments": [
+        "Les components de $\\gamma$ són funcions trigonomètriques i, per tant, $\\gamma$ és de classe $\\mathcal{C}^{\\infty}$, en particular de classe $\\mathcal{C}^1$. A més, $\\gamma'(t)=(-a\\sin t,-b\\cos t)$.",
+        "Com que $a,b>0$ i $\\sin t$ i $\\cos t$ no s'anul·len simultàniament, tenim $\\gamma'(t)\\neq(0,0)$ per a tot $t$, és a dir, $\\operatorname{rang}D\\gamma(t)=1$. Per tant, $\\gamma(t)=(a\\cos t,-b\\sin t)$, $t\\in[0,4\\pi]$, és una parametrització regular de classe $\\mathcal{C}^1$ que compleix les condicions demanades."
+      ],
+      "fragments_errats": [
+        "Les components de $\\gamma$ són funcions trigonomètriques i, per tant, $\\gamma$ és de classe $\\mathcal{C}^{\\infty}$, en particular de classe $\\mathcal{C}^1$. A més, $\\gamma'(t)=(-a\\sin t,-b\\cos t)$.",
+        "Com que $a,b>0$ i $\\sin t$ i $\\cos t$ no s'anul·len simultàniament, tenim $\\|\\gamma'(t)\\|^2=(a^2+b^2)(\\sin^2 t+\\cos^2 t)=a^2+b^2>0$ per a tot $t$, és a dir, $\\operatorname{rang}D\\gamma(t)=1$. Per tant, $\\gamma(t)=(a\\cos t,-b\\sin t)$, $t\\in[0,4\\pi]$, és una parametrització regular de classe $\\mathcal{C}^1$ que compleix les condicions demanades."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "tenim $\\|\\gamma'(t)\\|^2=(a^2+b^2)(\\sin^2 t+\\cos^2 t)=a^2+b^2>0$ per a tot $t$",
+        "inici": 68,
+        "fi": 145,
+        "tipus": "calcul",
+        "explicacio": "La norma al quadrat és $a^2\\sin^2 t+b^2\\cos^2 t$, i no es poden treure $a^2+b^2$ com a factor comú. Per exemple, en $t=0$ val $b^2$, no pas $a^2+b^2$, ja que $a>0$.",
+        "correccio": "Cal escriure $\\|\\gamma'(t)\\|^2=a^2\\sin^2 t+b^2\\cos^2 t>0$, perquè $a,b>0$ i el sinus i el cosinus no s'anul·len simultàniament.",
+        "pista": "Calcula $\\|\\gamma'(0)\\|^2$ directament a partir de $\\gamma'(0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La comprovació de classe \\(\\mathcal C^1\\) i la conclusió de regularitat són correctes, però hi ha un error algebraic en el càlcul de \\(\\|\\gamma'(t)\\|^2\\). Corregint-lo per \\(a^2\\sin^2 t+b^2\\cos^2 t\\), la positivitat i la resta de la conclusió queden justificades. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "\\|\\gamma'(t)\\|^2=(a^2+b^2)(\\sin^2 t+\\cos^2 t)=a^2+b^2>0",
+            "defensa": "Refent el càlcul a partir de \\(\\gamma'(t)=(-a\\sin t,-b\\cos t)\\), s'obté \\(\\|\\gamma'(t)\\|^2=a^2\\sin^2 t+b^2\\cos^2 t\\), no pas \\((a^2+b^2)(\\sin^2 t+\\cos^2 t)\\). De fet, la igualtat afirmada és falsa fins i tot si \\(a=b\\). La defensa no aguanta, tot i que la positivitat sí que és certa perquè \\(a,b>0\\) i el sinus i el cosinus no s'anul·len simultàniament.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El quadrat de la norma s'ha desenvolupat incorrectament: el valor correcte és \\(a^2\\sin^2 t+b^2\\cos^2 t\\). No és constant en general ni és igual a \\(a^2+b^2\\). Tanmateix, aquest valor correcte és estrictament positiu per a tot \\(t\\), de manera que la conclusió \\(\\gamma'(t)\\neq0\\) i, per tant, \\(\\operatorname{rang}D\\gamma(t)=1\\), continua sent vàlida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15952,
+              "input_tokens": 4564,
+              "output_tokens": 1690,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5879,
+              "input_tokens": 3377,
+              "output_tokens": 722,
+              "cached_tokens": 2696
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "\\|\\gamma'(t)\\|^2=(a^2+b^2)(\\sin^2 t+\\cos^2 t)=a^2+b^2>0",
+                "defensa": "Refent el càlcul a partir de \\(\\gamma'(t)=(-a\\sin t,-b\\cos t)\\), s'obté \\(\\|\\gamma'(t)\\|^2=a^2\\sin^2 t+b^2\\cos^2 t\\), no pas \\((a^2+b^2)(\\sin^2 t+\\cos^2 t)\\). De fet, la igualtat afirmada és falsa fins i tot si \\(a=b\\). La defensa no aguanta, tot i que la positivitat sí que és certa perquè \\(a,b>0\\) i el sinus i el cosinus no s'anul·len simultàniament.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El quadrat de la norma s'ha desenvolupat incorrectament: el valor correcte és \\(a^2\\sin^2 t+b^2\\cos^2 t\\). No és constant en general ni és igual a \\(a^2+b^2\\). Tanmateix, aquest valor correcte és estrictament positiu per a tot \\(t\\), de manera que la conclusió \\(\\gamma'(t)\\neq0\\) i, per tant, \\(\\operatorname{rang}D\\gamma(t)=1\\), continua sent vàlida."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica l'el·lipse, determina adequadament el sentit de recorregut, ajusta l'interval per donar exactament dues voltes i comprova tant la classe \\(\\mathcal{C}^1\\) com la regularitat de la parametrització.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4237,
+          "input_tokens": 2310,
+          "output_tokens": 606,
+          "cached_tokens": 2307
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1482,
+          "input_tokens": 2643,
+          "output_tokens": 86,
+          "cached_tokens": 2023
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798390545.7338488
+}

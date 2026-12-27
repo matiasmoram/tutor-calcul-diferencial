@@ -1,0 +1,121 @@
+{
+  "id": "8c0fa167e785",
+  "exercici": "t6-2f",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de les generatrius",
+      "pas": "direccio",
+      "fragments": [
+        "L'eix ve donat per $z=x$ i $y=0$, de manera que els seus punts es poden escriure com $(x,0,x)=x(1,0,1)$. Per tant, les generatrius del cilindre tenen vector director $\\mathbf{d}=(1,0,1)$."
+      ],
+      "fragments_errats": [
+        "L'eix ve donat per $z=x$ i $y=0$, de manera que els seus punts es poden escriure com $(x,0,x)=x(1,0,1)$. Per tant, les generatrius del cilindre passen per l'origen i tenen vector director $\\mathbf{d}=(1,0,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "les generatrius del cilindre passen per l'origen",
+        "inici": 115,
+        "fi": 163,
+        "tipus": "conclusio",
+        "explicacio": "Que l'eix passi per l'origen no implica que totes les generatrius també hi passin; només han de ser paral·leles a l'eix. Per exemple, la generatriu pel punt $(0,2,0)$ de la base és $(t,2,t)$ i no conté l'origen.",
+        "correccio": "Cal dir que les generatrius del cilindre són paral·leles a l'eix i tenen vector director $\\mathbf{d}=(1,0,1)$, sense afirmar que passen per l'origen.",
+        "pista": "Escriu l'equació d'una generatriu concreta, per exemple la que passa pel punt $(0,2,0)$ de la base."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El vector director de les generatrius s'ha determinat correctament, però és fals afirmar que aquestes passen per l'origen; és l'eix el que hi passa. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per tant, les generatrius del cilindre passen per l'origen i tenen vector director $\\mathbf{d}=(1,0,1)$.",
+            "defensa": "De les equacions de l'eix sí que es dedueix que aquest passa per l'origen i té vector director $(1,0,1)$. Les generatrius són paral·leles a l'eix, però passen pels punts de la circumferència base. En efecte, la generatriu per $(2\\cos\\theta,2\\sin\\theta,0)$ és $(2\\cos\\theta,2\\sin\\theta,0)+s(1,0,1)$; perquè contingués l'origen, la tercera coordenada obligaria $s=0$, però aleshores el punt de la base hauria de ser l'origen, cosa impossible. La defensa no aguanta pel que fa a passar per l'origen, tot i que el vector director és correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha traslladat indegudament a totes les generatrius la propietat que l'eix passa per l'origen. Les generatrius tenen direcció $(1,0,1)$, però no passen per l'origen: cadascuna passa per un punt de la circumferència base."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8775,
+              "input_tokens": 3937,
+              "output_tokens": 923,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4941,
+              "input_tokens": 2428,
+              "output_tokens": 491,
+              "cached_tokens": 2266
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per tant, les generatrius del cilindre passen per l'origen i tenen vector director $\\mathbf{d}=(1,0,1)$.",
+                "defensa": "De les equacions de l'eix sí que es dedueix que aquest passa per l'origen i té vector director $(1,0,1)$. Les generatrius són paral·leles a l'eix, però passen pels punts de la circumferència base. En efecte, la generatriu per $(2\\cos\\theta,2\\sin\\theta,0)$ és $(2\\cos\\theta,2\\sin\\theta,0)+s(1,0,1)$; perquè contingués l'origen, la tercera coordenada obligaria $s=0$, però aleshores el punt de la base hauria de ser l'origen, cosa impossible. La defensa no aguanta pel que fa a passar per l'origen, tot i que el vector director és correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha traslladat indegudament a totes les generatrius la propietat que l'eix passa per l'origen. Les generatrius tenen direcció $(1,0,1)$, però no passen per l'origen: cadascuna passa per un punt de la circumferència base."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "La base és la circumferència de radi $2$, centrada a l'origen i continguda en el pla $z=0$. Així, una parametrització és $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$."
+      ]
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base en la direcció de les generatrius: $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf{d}$. Per tant, $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb{R}$.",
+        "Aquesta aplicació és de classe $\\mathcal{C}^1$ i la seva matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&1\\\\2\\cos\\theta&0\\\\0&1\\end{pmatrix}$. Les columnes són $(-2\\sin\\theta,2\\cos\\theta,0)$ i $(1,0,1)$.",
+        "La primera columna té norma $2$ i tercera component nul·la, mentre que la segona té tercera component igual a $1$; per tant, són linealment independents i $\\operatorname{rang}D\\varphi(\\theta,s)=2$. Així, $\\varphi$ és una parametrització de classe $\\mathcal{C}^1$ del cilindre inclinat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució coincideix amb la solució de referència: identifica correctament la direcció de l'eix, parametritza la circumferència base, construeix el cilindre per translació i comprova que la diferencial té rang 2 a tot arreu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4205,
+          "input_tokens": 1870,
+          "output_tokens": 575,
+          "cached_tokens": 1867
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2874,
+          "input_tokens": 2077,
+          "output_tokens": 211,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389566.4912207
+}

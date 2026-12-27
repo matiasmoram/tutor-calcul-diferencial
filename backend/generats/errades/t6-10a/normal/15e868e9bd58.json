@@ -1,0 +1,191 @@
+{
+  "id": "15e868e9bd58",
+  "exercici": "t6-10a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "critics",
+      "fragments": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics són les solucions de $\\nabla f=0$. Les derivades parcials són $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$.",
+        "Sumant les equacions $f_x=0$ i $f_y=0$ obtenim $2\\cos(x+y)=0$, i restant-les obtenim $2\\sin(x-y)=0$. Així, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, amb $k,m\\in\\mathbb{Z}$.",
+        "Resolent aquest sistema lineal, $2x=\\frac{\\pi}{2}+(k+m)\\pi$ i $2y=\\frac{\\pi}{2}+(k-m)\\pi$. Per tant, els punts crítics són $(x,y)=\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$."
+      ]
+    },
+    {
+      "titol": "La hessiana als punts crítics",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. Respectant l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-\\sin(x+y)+\\cos(x-y)$.",
+        "Posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$; en un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$. Així, $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$.",
+        "El determinant i la traça són $\\det Hf=(s+c)^2-(c-s)^2=4sc$ i $\\operatorname{tr}Hf=-2(s+c)$. Per tant, als punts crítics tenim $\\det Hf=4(-1)^{k+m}$ i $\\operatorname{tr}Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "fragments_errats": [
+        "Les derivades segones són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. Respectant l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-\\sin(x+y)+\\cos(x-y)$.",
+        "Posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$; en un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$. Així, $Hf=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$.",
+        "El determinant i la traça són $\\det Hf=(s+c)^2-(c-s)^2=4sc$ i $\\operatorname{tr}Hf=-2(s+c)$. Com que $|s+c|\\geq|c-s|$, als punts crítics tenim $\\det Hf\\geq0$ i $\\operatorname{tr}Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "Com que $|s+c|\\geq|c-s|$",
+        "inici": 93,
+        "fi": 117,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat afirmada no és certa quan $s$ i $c$ tenen signes diferents. Per exemple, si $k$ és parell i $m$ és senar, aleshores $s=1$ i $c=-1$, de manera que $|s+c|=0<2=|c-s|$ i $\\det Hf=-4$.",
+        "correccio": "Cal dir: «Per tant, als punts crítics tenim $\\det Hf=4(-1)^{k+m}$ i $\\operatorname{tr}Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$».",
+        "pista": "Comprova el signe de $\\det Hf$ donant valors concrets a $k$ i $m$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Les derivades segones, la hessiana i les fórmules del determinant i de la traça són correctes. L'únic error és afirmar que el determinant és sempre no negatiu; és negatiu quan $k$ i $m$ tenen paritat diferent. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $|s+c|\\geq|c-s|$, als punts crítics tenim $\\det Hf\\geq0$",
+            "defensa": "Als punts crítics, $s,c\\in\\{-1,1\\}$. Si tenen el mateix signe, efectivament $|s+c|=2\\geq0=|c-s|$ i $\\det Hf=4$. Però, si tenen signes diferents, per exemple $s=1$ i $c=-1$, aleshores $|s+c|=0<2=|c-s|$ i $\\det Hf=4sc=-4<0$. Per tant, la defensa no aguanta per a tots els punts crítics.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat afirmada només és certa quan $s$ i $c$ tenen el mateix signe. Quan $k$ i $m$ tenen paritat diferent, $s$ i $c$ tenen signes oposats i el determinant és $-4$, no pas no negatiu. Això elimina incorrectament els casos en què la hessiana és indefinida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20892,
+              "input_tokens": 5981,
+              "output_tokens": 2326,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4917,
+              "input_tokens": 4461,
+              "output_tokens": 552,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $|s+c|\\geq|c-s|$, als punts crítics tenim $\\det Hf\\geq0$",
+                "defensa": "Als punts crítics, $s,c\\in\\{-1,1\\}$. Si tenen el mateix signe, efectivament $|s+c|=2\\geq0=|c-s|$ i $\\det Hf=4$. Però, si tenen signes diferents, per exemple $s=1$ i $c=-1$, aleshores $|s+c|=0<2=|c-s|$ i $\\det Hf=4sc=-4<0$. Per tant, la defensa no aguanta per a tots els punts crítics.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat afirmada només és certa quan $s$ i $c$ tenen el mateix signe. Quan $k$ i $m$ tenen paritat diferent, $s$ i $c$ tenen signes oposats i el determinant és $-4$, no pas no negatiu. Això elimina incorrectament els casos en què la hessiana és indefinida."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar",
+      "pas": "classificar",
+      "fragments": [
+        "Si $k$ i $m$ són parells, aleshores $s=c=1$, de manera que $\\det Hf=4>0$ i $\\operatorname{tr}Hf=-4<0$. La hessiana és definida negativa i, per les condicions suficients de segon ordre, el punt és un màxim local estricte, amb $f=s+c=2$.",
+        "Si $k$ i $m$ són senars, aleshores $s=c=-1$, i per això $\\det Hf=4>0$ i $\\operatorname{tr}Hf=4>0$. La hessiana és definida positiva i el punt és un mínim local estricte, amb $f=s+c=-2$.",
+        "Si $k$ i $m$ tenen paritat diferent, $sc=-1$ i $\\det Hf=-4<0$, de manera que la hessiana és indefinida. En aquest cas el punt és de sella i $f=s+c=0$.",
+        "Finalment, com que $-1\\leq\\sin(x+y)\\leq1$ i $-1\\leq\\cos(x-y)\\leq1$, tenim $-2\\leq f(x,y)\\leq2$. Per tant, els punts amb $k,m$ parells són també màxims absoluts, els punts amb $k,m$ senars són també mínims absoluts, i els de paritat diferent són punts de sella."
+      ],
+      "fragments_errats": [
+        "Si $k$ i $m$ són parells, aleshores $s=c=1$, de manera que $\\det Hf=4>0$ i $\\operatorname{tr}Hf=-4<0$. La hessiana és definida negativa i, per les condicions suficients de segon ordre, el punt és un màxim local estricte, amb $f=s+c=2$.",
+        "Si $k$ i $m$ són senars, aleshores $s=c=-1$, i per això $\\det Hf=4>0$ i $\\operatorname{tr}Hf=4>0$. La hessiana és definida positiva i el punt és un mínim local estricte, amb $f=s+c=-2$.",
+        "Si $k$ i $m$ tenen paritat diferent, $sc=-1$ i $\\det Hf=-4<0$, de manera que la hessiana és indefinida. En aquest cas el punt és de sella i $f=s+c=0$.",
+        "Finalment, com que $-1\\leq\\sin(x+y)\\leq1$ i $-1\\leq\\cos(x-y)\\leq1$, tenim $-2\\leq f(x,y)\\leq2$. Per tant, els punts amb $k,m$ parells són també màxims absoluts estrictes, els punts amb $k,m$ senars són també mínims absoluts estrictes, i els de paritat diferent són punts de sella."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 10,
+        "cita": "màxims absoluts estrictes",
+        "inici": 144,
+        "fi": 169,
+        "tipus": "logica",
+        "explicacio": "Les desigualtats demostren que els valors $2$ i $-2$ són extrems absoluts, però no que siguin estrictes. Per exemple, els punts diferents corresponents a $(k,m)=(0,0)$ i $(k,m)=(2,0)$ assoleixen tots dos el valor $2$, de manera que cap d'ells és un màxim absolut estricte.",
+        "correccio": "Cal dir que els punts amb $k,m$ parells són màxims absoluts i els punts amb $k,m$ senars són mínims absoluts, sense afirmar que aquests extrems absoluts siguin estrictes.",
+        "pista": "En quants punts del pla pren $f$ el valor $2$? És compatible amb tot el que s'hi afirma dels màxims?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La classificació mitjançant la hessiana i els valors de la funció és correcta. L'únic error és qualificar d'estrictes els extrems absoluts; són màxims i mínims absoluts, i alhora extrems locals estrictes. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "els punts amb $k,m$ parells són també màxims absoluts estrictes, els punts amb $k,m$ senars són també mínims absoluts estrictes",
+            "defensa": "La fita $-2\\leq f\\leq2$, juntament amb els valors $f=2$ i $f=-2$, sí que demostra que aquests punts són màxims i mínims absoluts. Tanmateix, no en demostra l'estricte caràcter global. De fet, hi ha diversos punts diferents on s'assoleix cadascun dels dos valors: per exemple, $(\\pi/4,\\pi/4)$ i $(5\\pi/4,5\\pi/4)$ corresponen respectivament a $(k,m)=(0,0)$ i $(2,0)$ i tots dos tenen valor $2$. Anàlogament, el valor $-2$ també s'assoleix en múltiples punts. Per tant, la defensa de l'adjectiu «estrictes» no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els punts indicats són extrems absoluts, però no extrems absoluts estrictes: per a cadascun hi ha altres punts diferents amb el mateix valor extrem. La periodicitat de la funció impedeix que cap màxim o mínim absolut sigui estricte en el sentit global. Això no contradiu que cadascun sigui un extrem local estricte, perquè els altres punts amb el mateix valor es poden excloure prenent un entorn prou petit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11436,
+              "input_tokens": 5979,
+              "output_tokens": 1283,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7049,
+              "input_tokens": 4787,
+              "output_tokens": 756,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "els punts amb $k,m$ parells són també màxims absoluts estrictes, els punts amb $k,m$ senars són també mínims absoluts estrictes",
+                "defensa": "La fita $-2\\leq f\\leq2$, juntament amb els valors $f=2$ i $f=-2$, sí que demostra que aquests punts són màxims i mínims absoluts. Tanmateix, no en demostra l'estricte caràcter global. De fet, hi ha diversos punts diferents on s'assoleix cadascun dels dos valors: per exemple, $(\\pi/4,\\pi/4)$ i $(5\\pi/4,5\\pi/4)$ corresponen respectivament a $(k,m)=(0,0)$ i $(2,0)$ i tots dos tenen valor $2$. Anàlogament, el valor $-2$ també s'assoleix en múltiples punts. Per tant, la defensa de l'adjectiu «estrictes» no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els punts indicats són extrems absoluts, però no extrems absoluts estrictes: per a cadascun hi ha altres punts diferents amb el mateix valor extrem. La periodicitat de la funció impedeix que cap màxim o mínim absolut sigui estricte en el sentit global. Això no contradiu que cadascun sigui un extrem local estricte, perquè els altres punts amb el mateix valor es poden excloure prenent un entorn prou petit."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa i correcta. Es determinen tots els punts crítics, es calcula correctament la hessiana i es classifiquen els punts segons la paritat de k i m. També es justifica correctament que els màxims i mínims locals obtinguts són absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8124,
+          "input_tokens": 3447,
+          "output_tokens": 1186,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1660,
+          "input_tokens": 4106,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389824.246147
+}

@@ -102,7 +102,7 @@ INSTRUCTIONS: Mapping[Action, str] = {
     "mostrar_conclusio": "Tots els passos ja estan resolts però l'alumne no arriba a formular la conclusió. Formula-la tu breument a partir dels passos (dona el resultat) i pregunta-li si ho veu clar o vol repassar algun pas.",
     "questionar_error": "L'alumne ha comès l'error indicat. Pots assenyalar quin tros del que ha escrit cal revisar (una frase, un terme, una condició), però NO li diguis què hi falla ni la correcció: fes-li una pregunta que el porti a detectar-ho ell mateix (p. ex. comprovar un cas concret). Si el pla inclou contingut del pas objectiu, fes-lo servir per guiar-lo.",
     "questionar_resultat": "L'alumne proposa un resultat incorrecte després d'haver treballat. Digues-li que no és correcte (sense donar el bo) i pregunta-li per revisar el pas objectiu (o la conclusió, si no n'hi ha), al nivell de pista indicat.",
-    "explicar_concepte": "L'alumne fa una pregunta conceptual. Explica el concepte en general en 2-3 frases a partir de la TEORIA PERMESA (cita l'ítem dels apunts: p. ex. «Teorema 12 del Tema 3»), SENSE aplicar-lo a aquest exercici, i acaba preguntant com el podria aplicar. Si el que pregunta és si el seu propi pla o la seva interpretació són correctes, respon-li això primer, directament i amb el perquè, sense afegir-hi passos que ell no hagi dit. Si ja fa servir bé un resultat del curs, accepta'l: no li demanis que torni a la definició.",
+    "explicar_concepte": "L'alumne fa una pregunta. Respon-la de seguida, i només el que pregunta: (a) si vol saber si el que ha fet, el seu pla o la seva interpretació són correctes, digues-li si ho són i per què, amb el que ell ha escrit (si només ho són en part, digues quina), encara que parli d'un altre pas: confirmar o desmentir una idea seva no és avançar contingut; després pregunta-li com continuaria, sense dir-li tu què toca; (b) si pregunta per on començar o quin de dos camins seguir, digues què cal aconseguir primer, tal com ho diu l'objectiu del pas, sense dir com, i pregunta-li com ho faria; (c) si pregunta què vol dir un concepte o un resultat, explica'l en general en 2-3 frases a partir de la TEORIA PERMESA, cita l'ítem dels apunts (p. ex. «Teorema 12 del Tema 3»), no l'apliquis a aquest exercici i pregunta-li com l'aplicaria. No expliquis cap ítem que no hagi preguntat.",
     "validar_i_avancar": "L'alumne ha avançat correctament. Valida breument el que ha fet bé (concretament) i fes una pregunta que l'orienti cap a l'objectiu del pas següent: digues clarament què cal trobar o justificar ara, tal com ho diu l'objectiu, i no hi afegeixis cap condició, gradient, desigualtat o criteri que l'objectiu no anomeni.",
     "pista": "Dona una pista del nivell indicat per al pas objectiu, en forma de pregunta sempre que sigui possible. Si l'alumne ja ha dit què farà ara, no li ho tornis a preguntar: confirma-ho i demana-li el resultat d'aquell tros.",
     "mostrar_pas": "L'alumne ha esgotat les pistes. Mostra NOMÉS el pas objectiu, complet i ben explicat, i acaba demanant-li que t'expliqui amb les seves paraules per què es fa així, o que continuï ell amb el pas següent.",
@@ -259,11 +259,24 @@ def guard_context(course: Course, ex: Exercise) -> str:
 </teoria_de_l_exercici>"""
 
 
+def _closing_check(before: SessionState) -> str:
+    """The guard is the second opinion on a closing: the plan comes from the diagnosis, which may be wrong."""
+    return f"""
+
+<estat_abans_del_missatge>
+{_previous_state(before)}
+</estat_abans_del_missatge>
+
+Aquest pla dona l'exercici per RESOLT, i això encara no ho ha confirmat ningú. Abans de revisar el missatge, comprova-ho tu amb la conversa i l'estat d'abans: el que ha escrit l'ALUMNE ha d'arribar al resultat de la fitxa (o, si l'enunciat demana un exemple o un contraexemple, a un de vàlid, encara que sigui diferent) i justificar-lo, pel camí de la fitxa o per qualsevol altre de vàlid. No cal que ho digui tot en un sol missatge ni amb les paraules de la fitxa, i els passos completats o mostrats pel tutor abans d'aquest missatge compten com a fets.
+Si no hi arriba, si el que diu és incorrecte, si li falta un apartat de l'enunciat o si només dona el resultat sense cap raonament, rebutja el missatge amb la infracció "diagnostic_equivocat", digui el que digui el missatge, i explica què falta. No facis servir aquesta infracció per a res més."""
+
+
 def guard_user(
     plan: Plan,
     content: str,
     history: Sequence[ChatMessage],
     message: str,
+    before: SessionState,
     theory: Sequence[TheoryItem] = (),
     references: Sequence[TheoryItemId] = (),
 ) -> str:
@@ -283,7 +296,7 @@ def guard_user(
 {message}
 </missatge_a_revisar>
 
-Referències declarades pel redactor: {", ".join(references) or "cap"}"""
+Referències declarades pel redactor: {", ".join(references) or "cap"}{_closing_check(before) if plan.action == "tancar" else ""}"""
 
 
 def transcription_user(ex: Exercise) -> str:

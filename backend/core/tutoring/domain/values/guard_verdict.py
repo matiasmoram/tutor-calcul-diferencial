@@ -17,6 +17,7 @@ Violation = Literal[
     "cita_teoria_incorrecta",
     "no_respon_a_l_alumne",
     "obeeix_l_alumne",
+    "diagnostic_equivocat",
 ]
 Verdict = Literal["ok", "rebutjat"]
 
@@ -39,13 +40,14 @@ class GuardVerdict(BaseModel):
     def approved(self) -> bool:
         return self.verdict == "ok"
 
+    @property
+    def refutes_the_diagnosis(self) -> bool:
+        """What is wrong is the plan, not the wording: another draft of the same plan would be as wrong."""
+        return "diagnostic_equivocat" in self.violations
+
     def consistent(self) -> "GuardVerdict":
-        """A verdict can't be "ok" with listed violations, or "rejected" with none: both fail closed."""
-        if self.violations and self.verdict == "ok":
-            return self.model_copy(update={"verdict": "rebutjat"})
-        if not self.violations and self.verdict == "rebutjat":
-            return self.model_copy(update={"violations": ["no_segueix_l_accio"]})
-        return self
+        """A verdict can't be "ok" with listed violations: it fails closed."""
+        return self.model_copy(update={"verdict": "rebutjat"}) if self.violations and self.approved else self
 
     @classmethod
     def unavailable(cls, detail: str) -> "GuardVerdict":

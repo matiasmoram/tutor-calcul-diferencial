@@ -199,12 +199,17 @@ async function surtActivitat() {
 
 /* What this tab remembers of the student's work: the last exercise opened (home's «Continua»), the message not sent yet
    in each exercise, the one sent that the server has not answered, its conversation (the server keeps it; here only which one it is) and whether it is finished.
-   sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
+   sessionStorage, like the token: it goes with the tab, and a new entry clears it, whatever each activity kept there.
+   localStorage holds only settings, never work: it stays for whoever uses the browser next. */
 function oblidaFeina() {
   try {
-    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|enviant|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
+    for (const k of Object.keys(sessionStorage)) if (k !== "tokenEntrada") sessionStorage.removeItem(k);
   } catch { /* storage unavailable: nothing was kept */ }
 }
+// The drafts of Cert o fals and Contraexemples used to be in localStorage: those left there may be another student's.
+try {
+  for (const k of Object.keys(localStorage)) if (/^c[ef]:/.test(k)) localStorage.removeItem(k);
+} catch { /* storage unavailable: there are none */ }
 function desaText(clau, text) {
   try {
     if (text.trim()) sessionStorage.setItem(clau, text);
@@ -294,7 +299,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
+const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -653,13 +658,23 @@ function indexTema(l, files, actual) {
     numeros(`Exercicis del ${l.etiqueta}`, files.items, actual));
 }
 
-const ACTIVITATS = [
-  ["Troba l'error", "#/errades", "Marca els errors d'una demostració o d'una resolució."],
-  ["Cert o fals", "#/afirmacions", "Decideix si cada afirmació és certa i justifica-ho."],
-  ["Contraexemples", "#/contraexemples", "Escriu una funció amb les propietats que es demanen."],
-  ["Ordena la demostració", "#/ordena", "Reconstrueix una demostració dels apunts a partir de les seves línies."],
-  ["Visualitzador", "#/visual", "Dibuixa una funció: gràfica, corbes de nivell i punts crítics."],
-  ["Teoria", "#/teoria", "Apunts del curs, per temes."],
+// What there is to practise, each with a line of what the student will find inside, and what there is to look things up in.
+// The samples are drawn, not read: a screen reader has the name and the description.
+const PRACTICA = [
+  ["Exercicis", "#/exercicis", "Resol la col·lecció amb un tutor que pregunta i dona pistes.",
+    () => el("span", { class: "nums" }, ...["6", "7", "8", "9"].map((n) => el("span", {}, el("span", {}, n === "7" ? anella() : null, n))))],
+  ["Troba l'error", "#/errades", "Marca què falla en una resolució o en una demostració.",
+    () => el("span", {}, tex("\\partial_x(x^2y)=\\,"), el("span", { class: "sample-wrong" }, tex("2x")))],
+  ["Cert o fals", "#/afirmacions", "Decideix si cada afirmació és certa i justifica-ho.",
+    () => el("span", { class: "seg" }, el("span", { text: "Cert" }), el("span", { text: "Fals" }))],
+  ["Contraexemples", "#/contraexemples", "Escriu una funció amb propietats que semblen incompatibles.",
+    () => el("span", { class: "sample-props" }, verdicte("ok", "contínua"), verdicte("bad", "diferenciable"))],
+  ["Ordena la demostració", "#/ordena", "Refés una demostració dels apunts amb les línies barrejades.",
+    () => el("span", { class: "sample-lines" }, "2", tex("(f\\circ\\alpha)'(0)=0"), "1", tex("\\alpha(0)=a"))],
+];
+const CONSULTA = [
+  ["Visualitzador", "#/visual", "Gràfica, corbes de nivell i punts crítics d'una funció."],
+  ["Teoria", "#/teoria", "Els resultats dels apunts, per temes."],
 ];
 
 async function continua() {
@@ -673,16 +688,19 @@ async function continua() {
     if (err.status !== 404) throw err;
     l = null;
   }
-  const ex = l?.exercicis.find((e) => e.id === ultim.id);
+  const ex = l?.exercicis.find((e) => e.id === ultim.id), fet = ex && acabat(ex.id);
+  const seguent = fet && l.exercicis.slice(l.exercicis.indexOf(ex) + 1).find((e) => !acabat(e.id));
   if (!ex) {
     try { sessionStorage.removeItem("ultimExercici"); } catch { /* storage unavailable */ }
     return null;
   }
-  return el("section", { class: "resume", "aria-label": "Últim exercici obert" },
+  // Finished, the way on is the next one of the list.
+  const mostra = seguent || ex;
+  return el("section", { class: "resume", "aria-label": seguent ? "Exercici següent" : "Últim exercici obert" },
     el("div", { class: "course" },
-      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${ex.etiqueta}` }),
-      ex.preambul ? prose(ex.preambul) : null, enunciat(ex)),
-    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${ex.id}`, text: "Continua" }));
+      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${mostra.etiqueta}` }),
+      el("div", { class: "resume-text" }, mostra.preambul ? prose(mostra.preambul) : null, enunciat(mostra))),
+    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${mostra.id}`, text: seguent ? "Exercici següent" : fet ? "Torna-hi" : "Continua" }));
 }
 
 async function viewLanding() {
@@ -693,7 +711,6 @@ async function viewLanding() {
   if (!root.hasChildNodes()) root.replaceChildren(el("div", { class: "home-sheet" }, carregant()));
   const [llistes, ultimBloc] = await Promise.all([getLlistes(), continua()]);
   if (req !== routeReq) return;
-  const ultim = ultimExercici();
   // Which model answers is for whoever runs the session, not for students.
   let status = "";
   if (PROFESSOR && CONFIG.stages) {
@@ -703,13 +720,18 @@ async function viewLanding() {
   root.replaceChildren(
     el("div", { class: "home-sheet" },
       el("h1", { class: "title", text: "Càlcul Diferencial" }),
-      ultimBloc || el("p", { class: "lede", text: "Tria un exercici de la col·lecció i resol-lo amb el tutor, pas a pas." }),
-      ...llistes.map((l) => indexTema(l, {
-        href: `#/exercicis/${l.id}`,
-        items: rang(l.n_problemes).map((n) => ({ text: String(n), href: `#/exercicis/${l.id}/p${n}` })),
-      }, ultim?.llista === l.id ? String(ultim.problema) : null)),
-      el("ul", { class: "others" }, ...ACTIVITATS.map(([nom, href, text]) =>
-        el("li", {}, el("a", { href, text: nom }), el("p", { text })))),
+      el("p", { class: "lede", text: "Practica els sis temes del curs, amb pistes i correccions." }),
+      ultimBloc,
+      el("ul", { class: "activities" }, ...PRACTICA.map(([nom, href, text, mostra]) => el("li", {},
+        el("a", { href }, el("span", { class: "activity-name", text: nom }), el("span", { class: "activity-text", text }),
+          el("span", { class: "sample", "aria-hidden": "true" }, mostra()))))),
+      el("section", { class: "home-topics" }, el("h2", { text: "Exercicis per temes" }),
+        el("ol", {}, ...llistes.map((l) => el("li", {},
+          el("a", { href: `#/exercicis/${l.id}` }, el("span", { class: "topic-num", "aria-hidden": "true", text: String(l.tema ?? "") }),
+            el("span", {}, el("span", { class: "sr", text: `${l.etiqueta}. ` }), math(el("span", { text: l.titol })))))))),
+      el("section", { class: "home-topics" }, el("h2", { text: "Per consultar" }),
+        el("ul", { class: "others" }, ...CONSULTA.map(([nom, href, text]) =>
+          el("li", {}, el("a", { href, text: nom }), el("p", { text }))))),
       el("details", { class: "how" },
         el("summary", { text: "Com funciona" }),
         el("p", { text: "El tutor és una IA: compara el que escrius amb la solució i et guia amb preguntes i pistes." }),
@@ -719,6 +741,25 @@ async function viewLanding() {
       el("footer", { class: "institution" },
         el("p", { text: "Facultat de Matemàtiques i Estadística" }), el("p", { text: "Universitat Politècnica de Catalunya" }))),
     ...[typeof figuraCorbes === "function" ? figuraCorbes() : null].filter(Boolean));
+}
+
+async function viewExercicisInici() {
+  // The index of the collection: every topic with the numbers of its problems.
+  show("exercicis");
+  crumbs([["Inici", "#/"], ["Exercicis", null]]);
+  const root = $("#view-exercicis");
+  const req = routeReq;
+  if (!root.hasChildNodes()) root.replaceChildren(carregant());
+  const [llistes, ultimBloc] = await Promise.all([getLlistes(), continua()]);
+  if (req !== routeReq) return;
+  const ultim = ultimExercici();
+  root.replaceChildren(
+    el("header", { class: "page-head" }, el("h1", { class: "title", text: "Exercicis" })),
+    ultimBloc || el("p", { class: "lede", text: "Tria un exercici de la col·lecció i resol-lo amb el tutor, pas a pas." }),
+    ...llistes.map((l) => indexTema(l, {
+      href: `#/exercicis/${l.id}`,
+      items: rang(l.n_problemes).map((n) => ({ text: String(n), href: `#/exercicis/${l.id}/p${n}` })),
+    }, ultim?.llista === l.id ? String(ultim.problema) : null)));
 }
 
 async function documentsPreparats() {
@@ -778,7 +819,7 @@ async function viewLlista(mode, id, problema = null) {
   if (req !== routeReq) return;
   crumbs(mode === "errades"
     ? [["Inici", "#/"], [m.label, "#/errades"], [m.title, "#/errades/problemes"], [l.etiqueta, null]]
-    : [["Inici", "#/"], [l.etiqueta, null]]);
+    : [["Inici", "#/"], ["Exercicis", "#/exercicis"], [l.etiqueta, null]]);
 
   const byId = Object.fromEntries(l.exercicis.map((e) => [e.id, e]));
   const ultim = mode === "exercicis" ? ultimExercici() : null;
@@ -1179,6 +1220,7 @@ async function viewProfessorSessio(id) {
             p.nivell_pista ? badge(`pista ${p.nivell_pista}`) : null,
             p.moviment ? badge(LABELS.moviment[p.moviment] || p.moviment) : null,
             t.trace.fallback ? badge("resposta de reserva", "bad") : null,
+            t.trace.tolerat != null ? badge("enviada amb objeccions lleus", "warn") : null,
             rebutjats > 0 ? badge(`${rebutjats} ${rebutjats > 1 ? "esborranys rebutjats" : "esborrany rebutjat"}`, "warn") : null),
           el("p", { text: p.motiu })));
     })));
@@ -1209,7 +1251,7 @@ async function route() {
   const req = ++routeReq;
   sessionReq++;  // any exercise still loading belongs to the page we're leaving
   menu(false);
-  marcaNav(mode || "exercicis");
+  marcaNav(mode);
   window.scrollTo(0, 0);
   try {
     if (!CONFIG) {
@@ -1233,6 +1275,7 @@ async function route() {
     else if (mode === "errades" && ex && !problema) await viewErrades(llista, ex);
     else if (mode === "exercicis" && problema) await obreProblema(llista, Number(problema), req);
     else if (mode === "exercicis" && ex) await viewExercici(llista, ex);
+    else if (mode === "exercicis" && !llista) await viewExercicisInici();
     else if (mode in MODES && llista) await viewLlista(mode, llista, problema ? Number(problema) : null);
     else await viewLanding();
   } catch (err) {
@@ -1618,7 +1661,7 @@ function renderSummary() {
   return card;
 }
 
-function renderAttempt(a, i) {
+function renderAttempt(a, i, tolerat) {
   if (!a.missatge) {
     return el("div", { class: "attempt rejected" },
       el("div", { class: "section-title", text: `Esborrany ${i + 1}: error` }),
@@ -1626,7 +1669,7 @@ function renderAttempt(a, i) {
   }
   const ok = !a.determinista.length && a.llm && a.llm.veredicte === "ok";
   const node = el("div", { class: `attempt ${ok ? "ok" : "rejected"}` },
-    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : "rebutjat"}` }),
+    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : tolerat ? "enviat amb objeccions lleus" : "rebutjat"}` }),
     math(el("div", { class: "draft", text: a.missatge })));
   const problems = [...a.determinista.map((p) => `[regla] ${p}`)];
   if (a.llm && a.llm.veredicte !== "ok") {
@@ -1672,13 +1715,13 @@ function renderTrace(t, open) {
     el("div", { class: "section-title", text: "3. Contingut permès" }),
     el("pre", { class: "block", text: t.contingut_permes }),
     el("div", { class: "section-title", text: "4. Redacció i guardià" }),
-    ...t.intents.map(renderAttempt),
+    ...t.intents.map((a, i) => renderAttempt(a, i, t.tolerat === i)),
     t.fallback ? badge("Resposta de reserva", "warn") : null,
     el("div", { class: "calls", text:
       [...t.crides.map((c) => `${c.stage} ${(c.latency_ms / 1000).toFixed(1)} s, ${c.input_tokens} + ${c.output_tokens} tokens`),
         `Total ${(t.latencia_ms / 1000).toFixed(1)} s`].join("\n") }));
 
-  const rejected = t.intents.filter((a) => !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
+  const rejected = t.intents.filter((a, i) => i !== t.tolerat && !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
   const summary = el("summary", {},
     el("span", { class: "n", text: `Torn ${t.torn}` }),
     badge(LABELS.desorientacio[d.nivell_desorientacio], LABELS.desorientacioClass[d.nivell_desorientacio]),

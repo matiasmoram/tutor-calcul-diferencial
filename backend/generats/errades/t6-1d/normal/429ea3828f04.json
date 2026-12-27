@@ -1,0 +1,184 @@
+{
+  "id": "429ea3828f04",
+  "exercici": "t6-1d",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar la projecció sobre el pla $XY$",
+      "pas": "projeccio",
+      "fragments": [
+        "Com que l'equació del cilindre no depèn de $z$, la seva projecció sobre el pla $XY$ és l'el·lipse $9x^2+y^2=1$, que podem escriure com $\\frac{x^2}{(1/3)^2}+y^2=1$.",
+        "Així, la podem parametritzar mitjançant $x=\\frac13\\cos t$ i $y=\\sin t$, amb $t\\in[0,2\\pi]$."
+      ]
+    },
+    {
+      "titol": "Afegir la coordenada $z$",
+      "pas": "alcada",
+      "fragments": [
+        "De l'equació del pla $2x-z+4=0$ aïllem la tercera coordenada: $z=2x+4$. Substituint-hi $x=\\frac13\\cos t$, obtenim $z=4+\\frac23\\cos t$.",
+        "Per tant, una parametrització de la corba intersecció és $\\gamma(t)=\\left(\\frac13\\cos t,\\ \\sin t,\\ 4+\\frac23\\cos t\\right)$, amb $t\\in[0,2\\pi]$."
+      ],
+      "fragments_errats": [
+        "De l'equació del pla $2x-z+4=0$ aïllem la tercera coordenada: $z=2x+4$. Substituint-hi $x=\\frac13\\cos t$, obtenim $z=4+\\frac23\\cos t$.",
+        "Per tant, una parametrització bijectiva de la corba intersecció és $\\gamma(t)=\\left(\\frac13\\cos t,\\ \\sin t,\\ 4+\\frac23\\cos t\\right)$, amb $t\\in[0,2\\pi]$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "una parametrització bijectiva",
+        "inici": 10,
+        "fi": 39,
+        "tipus": "conclusio",
+        "explicacio": "La funció no és injectiva en l'interval indicat, ja que els paràmetres diferents $t=0$ i $t=2\\pi$ tenen la mateixa imatge: $\\gamma(0)=\\gamma(2\\pi)=(\\frac13,0,\\frac{14}{3})$. Per tant, no es pot concloure que aquesta parametrització sigui bijectiva.",
+        "correccio": "Cal dir simplement que és una parametrització de la corba intersecció, sense afirmar que sigui bijectiva en $[0,2\\pi]$.",
+        "pista": "Comprova cada propietat que s'atribueix a $\\gamma$ en tot l'interval $[0,2\\pi]$, extrems inclosos."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aïllament de $z$ i la fórmula de $\\gamma$ són correctes. L'únic error és qualificar-la de bijectiva en l'interval tancat $[0,2\\pi]$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "una parametrització bijectiva de la corba intersecció és $\\gamma(t)=\\left(\\frac13\\cos t,\\ \\sin t,\\ 4+\\frac23\\cos t\\right)$, amb $t\\in[0,2\\pi]$",
+            "defensa": "La fórmula recorre tota la corba, però cal comprovar la injectivitat afirmada. Es té $\\gamma(0)=\\left(\\frac13,0,\\frac{14}{3}\\right)$ i $\\gamma(2\\pi)=\\left(\\frac13,0,\\frac{14}{3}\\right)$, tot i que $0\\neq2\\pi$. Per tant, la defensa de la bijectivitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La parametrització no és bijectiva en $[0,2\\pi]$, perquè els dos extrems de l'interval tenen la mateixa imatge. Sí que és una parametrització que recorre tota la corba, però no és injectiva amb aquest domini."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7497,
+              "input_tokens": 3961,
+              "output_tokens": 742,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3517,
+              "input_tokens": 2626,
+              "output_tokens": 448,
+              "cached_tokens": 2290
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "una parametrització bijectiva de la corba intersecció és $\\gamma(t)=\\left(\\frac13\\cos t,\\ \\sin t,\\ 4+\\frac23\\cos t\\right)$, amb $t\\in[0,2\\pi]$",
+                "defensa": "La fórmula recorre tota la corba, però cal comprovar la injectivitat afirmada. Es té $\\gamma(0)=\\left(\\frac13,0,\\frac{14}{3}\\right)$ i $\\gamma(2\\pi)=\\left(\\frac13,0,\\frac{14}{3}\\right)$, tot i que $0\\neq2\\pi$. Per tant, la defensa de la bijectivitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La parametrització no és bijectiva en $[0,2\\pi]$, perquè els dos extrems de l'interval tenen la mateixa imatge. Sí que és una parametrització que recorre tota la corba, però no és injectiva amb aquest domini."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar la regularitat",
+      "pas": "regularitat",
+      "fragments": [
+        "Les components de $\\gamma$ són funcions de classe $\\mathcal{C}^1$, i la seva derivada és $\\gamma'(t)=\\left(-\\frac13\\sin t,\\ \\cos t,\\ -\\frac23\\sin t\\right)$.",
+        "Si $\\gamma'(t)=0$, les dues primeres components exigirien simultàniament $\\sin t=0$ i $\\cos t=0$, cosa impossible. Per tant, $\\gamma'(t)\\neq0$ per a tot $t$, i la parametrització és de classe $\\mathcal{C}^1$ i regular."
+      ],
+      "fragments_errats": [
+        "Les components de $\\gamma$ són funcions de classe $\\mathcal{C}^1$, i la seva derivada és $\\gamma'(t)=\\left(-\\frac13\\sin t,\\ \\cos t,\\ -\\frac23\\sin t\\right)$.",
+        "Com que $\\gamma'(0)=\\left(0,1,0\\right)\\neq0$ i $\\gamma'$ és contínua, tenim $\\gamma'(t)\\neq0$ per a tot $t\\in[0,2\\pi]$. Per tant, la parametrització és de classe $\\mathcal{C}^1$ i regular."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Com que $\\gamma'(0)=\\left(0,1,0\\right)\\neq0$ i $\\gamma'$ és contínua, tenim $\\gamma'(t)\\neq0$ per a tot $t\\in[0,2\\pi]$.",
+        "inici": 0,
+        "fi": 119,
+        "tipus": "logica",
+        "explicacio": "La continuïtat de $\\gamma'$ i el fet que $\\gamma'(0)\\neq0$ només garanteixen que la derivada no s'anul·la en un entorn de $0$, no pas en tot l'interval. Per exemple, $h(t)=(1-t,0,0)$ és contínua, compleix $h(0)\\neq0$, però $h(1)=0$.",
+        "correccio": "Cal usar les components de la derivada: si $\\gamma'(t)=0$, haurien de complir-se simultàniament $\\sin t=0$ i $\\cos t=0$, cosa impossible; per tant, $\\gamma'(t)\\neq0$ per a tot $t$.",
+        "pista": "Per a quins valors de $t$ permet concloure alguna cosa la continuïtat de $\\gamma'$ en $0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La derivada està ben calculada i la parametrització és realment de classe $\\mathcal{C}^1$ i regular, però la prova que la derivada no s'anul·la conté una inferència invàlida basada en la continuïtat. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $\\gamma'(0)=\\left(0,1,0\\right)\\neq0$ i $\\gamma'$ és contínua, tenim $\\gamma'(t)\\neq0$ per a tot $t\\in[0,2\\pi]$.",
+            "defensa": "La conclusió és certa per a aquesta derivada: si $\\gamma'(t)=0$, les dues primeres components exigirien simultàniament $\\sin t=0$ i $\\cos t=0$, cosa impossible. Tanmateix, no és conseqüència de la justificació escrita: que una funció vectorial contínua no s'anul·li en un punt només garanteix que no s'anul·la en algun entorn d'aquell punt, no pas en tot l'interval. Per tant, la defensa de l'argument escrit no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament la continuïtat per deduir una propietat global a partir del valor en un únic punt. Cal justificar directament que les components $-\\frac13\\sin t$ i $\\cos t$ no poden anul·lar-se simultàniament. La conclusió final de regularitat és certa, però la deducció presentada no la justifica."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24388,
+              "input_tokens": 3958,
+              "output_tokens": 2710,
+              "cached_tokens": 3793
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6047,
+              "input_tokens": 2777,
+              "output_tokens": 637,
+              "cached_tokens": 2290
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $\\gamma'(0)=\\left(0,1,0\\right)\\neq0$ i $\\gamma'$ és contínua, tenim $\\gamma'(t)\\neq0$ per a tot $t\\in[0,2\\pi]$.",
+                "defensa": "La conclusió és certa per a aquesta derivada: si $\\gamma'(t)=0$, les dues primeres components exigirien simultàniament $\\sin t=0$ i $\\cos t=0$, cosa impossible. Tanmateix, no és conseqüència de la justificació escrita: que una funció vectorial contínua no s'anul·li en un punt només garanteix que no s'anul·la en algun entorn d'aquell punt, no pas en tot l'interval. Per tant, la defensa de l'argument escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la continuïtat per deduir una propietat global a partir del valor en un únic punt. Cal justificar directament que les components $-\\frac13\\sin t$ i $\\cos t$ no poden anul·lar-se simultàniament. La conclusió final de regularitat és certa, però la deducció presentada no la justifica."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: parametritza adequadament l'el·lipse projectada, obté la coordenada z a partir del pla i comprova que la derivada no s'anul·la mai. La parametrització coincideix amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2902,
+          "input_tokens": 1895,
+          "output_tokens": 420,
+          "cached_tokens": 1892
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1313,
+          "input_tokens": 2059,
+          "output_tokens": 82,
+          "cached_tokens": 1614
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389626.5187235
+}

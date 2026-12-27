@@ -1,0 +1,177 @@
+{
+  "id": "4c9f9b88ac6e",
+  "exercici": "t6-2f",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de les generatrius",
+      "pas": "direccio",
+      "fragments": [
+        "La recta eix compleix $y=0$ i $z=x$, de manera que es pot escriure com $(x,y,z)=(t,0,t)=t(1,0,1)$. Per tant, les generatrius del cilindre tenen vector director $\\mathbf d=(1,0,1)$."
+      ],
+      "fragments_errats": [
+        "La recta eix compleix $y=0$ i $z=x$, de manera que es pot escriure com $(x,y,z)=(t,0,t)=t(1,0,1)$. Per tant, les generatrius del cilindre tenen vector director $\\mathbf d=(1,0,1)$ i, com que la base té radi $2$, totes són a distància $2$ de l'eix."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "com que la base té radi $2$, totes són a distància $2$ de l'eix",
+        "inici": 183,
+        "fi": 246,
+        "tipus": "logica",
+        "explicacio": "La base és en el pla $z=0$, que no és perpendicular a l'eix, de manera que el radi de la base no és la distància de les generatrius a l'eix. Per exemple, la generatriu que passa per $(2,0,0)$ és a distància $\\frac{\\|(2,0,0)\\times(1,0,1)\\|}{\\|(1,0,1)\\|}=\\frac{2}{\\sqrt2}=\\sqrt2$ de l'eix, i no a distància $2$.",
+        "correccio": "Cal dir només que les generatrius són paral·leles a l'eix, amb vector director $\\mathbf d=(1,0,1)$. La distància a l'eix varia d'una generatriu a l'altra, perquè el cilindre és inclinat.",
+        "pista": "En quina direcció es mesura la distància d'un punt a una recta?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com que la base té radi $2$, totes són a distància $2$ de l'eix",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La base és en el pla $z=0$, que no és perpendicular a l'eix, de manera que el radi de la base no és la distància de les generatrius a l'eix. Per exemple, la generatriu que passa per $(2,0,0)$ és a distància $\\frac{\\|(2,0,0)\\times(1,0,1)\\|}{\\|(1,0,1)\\|}=\\frac{2}{\\sqrt2}=\\sqrt2$ de l'eix, i no a distància $2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "La base és la circumferència de radi $2$ centrada a l'origen i continguda en el pla $z=0$, ja que $(2\\cos\\theta)^2+(2\\sin\\theta)^2=4$. Així, una parametrització de la base és $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$."
+      ],
+      "fragments_errats": [
+        "La base és la circumferència de radi $2$ centrada a l'origen i continguda en el pla $z=0$, ja que $(2\\cos\\theta)^2+(2\\sin\\theta)^2=4$. Així, posant $t=\\tan\\frac{\\theta}{2}$, una parametrització de la base és $\\beta(t)=\\left(2\\frac{1-t^2}{1+t^2},\\frac{4t}{1+t^2},0\\right)$, amb $t\\in\\mathbb R$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "una parametrització de la base és $\\beta(t)=\\left(2\\frac{1-t^2}{1+t^2},\\frac{4t}{1+t^2},0\\right)$",
+        "inici": 174,
+        "fi": 271,
+        "tipus": "conclusio",
+        "explicacio": "La fórmula dona punts de la circumferència, però no la recorre tota: hi falta el punt $(-2,0,0)$, que correspon a $\\theta=\\pi$, on $\\tan\\frac{\\theta}{2}$ no està definida. En efecte, per obtenir-lo caldria que $\\frac{4t}{1+t^2}=0$, cosa que força $t=0$, però aleshores la primera coordenada és $2$.",
+        "correccio": "Cal dir que una parametrització de tota la base és $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$.",
+        "pista": "Per a quins valors de $\\theta$ es pot fer el canvi de paràmetre?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula dona una parametrització regular de la circumferència sense un punt, però no parametritza tota la base indicada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, una parametrització de la base és $\\beta(t)=\\left(2\\frac{1-t^2}{1+t^2},\\frac{4t}{1+t^2},0\\right)$, amb $t\\in\\mathbb R$.",
+            "defensa": "Per a tot $t\\in\\mathbb R$, les dues primeres components compleixen $x^2+y^2=4$, de manera que la imatge està continguda en la circumferència. A més, és la parametrització racional usual i recorre tots els seus punts excepte $(-2,0,0)$: assolir aquest punt exigiria $2(1-t^2)/(1+t^2)=-2$, és a dir, $1-t^2=-1-t^2$, una contradicció. Només s'hi aproxima quan $|t|\\to\\infty$. Per tant, la defensa no aguanta com a parametrització de tota la base.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La imatge de $\\beta$ no és tota la circumferència base, perquè omet el punt $(-2,0,0)$. Caldria emprar, per exemple, $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$ amb $\\theta\\in[0,2\\pi]$, o bé complementar aquesta carta racional amb una altra."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20248,
+              "input_tokens": 4003,
+              "output_tokens": 2239,
+              "cached_tokens": 3832
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5047,
+              "input_tokens": 2537,
+              "output_tokens": 556,
+              "cached_tokens": 2266
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, una parametrització de la base és $\\beta(t)=\\left(2\\frac{1-t^2}{1+t^2},\\frac{4t}{1+t^2},0\\right)$, amb $t\\in\\mathbb R$.",
+                "defensa": "Per a tot $t\\in\\mathbb R$, les dues primeres components compleixen $x^2+y^2=4$, de manera que la imatge està continguda en la circumferència. A més, és la parametrització racional usual i recorre tots els seus punts excepte $(-2,0,0)$: assolir aquest punt exigiria $2(1-t^2)/(1+t^2)=-2$, és a dir, $1-t^2=-1-t^2$, una contradicció. Només s'hi aproxima quan $|t|\\to\\infty$. Per tant, la defensa no aguanta com a parametrització de tota la base.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La imatge de $\\beta$ no és tota la circumferència base, perquè omet el punt $(-2,0,0)$. Caldria emprar, per exemple, $\\beta(\\theta)=(2\\cos\\theta,2\\sin\\theta,0)$ amb $\\theta\\in[0,2\\pi]$, o bé complementar aquesta carta racional amb una altra."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base un múltiple $s$ del vector director de l'eix: $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d=(2\\cos\\theta+s,2\\sin\\theta,s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$. Com que les seves components són de classe $\\mathcal C^1$, també ho és $\\varphi$.",
+        "Les columnes de la matriu diferencial són $\\varphi_\\theta=(-2\\sin\\theta,2\\cos\\theta,0)$ i $\\varphi_s=(1,0,1)$, és a dir, $D\\varphi=\\begin{pmatrix}-2\\sin\\theta&1\\\\2\\cos\\theta&0\\\\0&1\\end{pmatrix}$. La primera columna és no nul·la i té tercera component $0$, mentre que la segona té tercera component $1$; per tant, són linealment independents i $\\operatorname{rang}(D\\varphi)=2$, de manera que $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$ és la parametrització demanada."
+      ],
+      "fragments_errats": [
+        "Desplacem cada punt de la base un múltiple $s$ del vector director de l'eix: $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d=(2\\cos\\theta+s,2\\sin\\theta,s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$. Com que les seves components són de classe $\\mathcal C^1$, també ho és $\\varphi$.",
+        "Les columnes de la matriu diferencial són $\\varphi_\\theta=(-2\\sin\\theta,2\\cos\\theta,0)$ i $\\varphi_s=(1,0,1)$, és a dir, $D\\varphi=\\begin{pmatrix}-2\\sin\\theta&1\\\\2\\cos\\theta&0\\\\0&1\\end{pmatrix}$. Cap de les dues columnes s'anul·la per a cap valor de $(\\theta,s)$; per tant, són linealment independents i $\\operatorname{rang}(D\\varphi)=2$, de manera que $\\varphi(\\theta,s)=(2\\cos\\theta+s,2\\sin\\theta,s)$ és la parametrització demanada."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 4,
+        "cita": "Cap de les dues columnes s'anul·la per a cap valor de $(\\theta,s)$; per tant, són linealment independents",
+        "inici": 196,
+        "fi": 301,
+        "tipus": "logica",
+        "explicacio": "Que dos vectors siguin no nuls no implica que siguin linealment independents: per exemple, $(1,0,1)$ i $(2,0,2)$ són no nuls i proporcionals. La conclusió sobre el rang és certa, però aquest argument no la demostra: cal comprovar que cap columna no és múltiple de l'altra.",
+        "correccio": "La primera columna és no nul·la i té tercera component $0$, mentre que la segona té tercera component $1$; per tant, no són proporcionals i $\\operatorname{rang}(D\\varphi)=2$.",
+        "pista": "Quina condició han de complir dos vectors per ser linealment independents?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Cap de les dues columnes s'anul·la per a cap valor de $(\\theta,s)$; per tant, són linealment independents",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que dos vectors siguin no nuls no implica que siguin linealment independents: per exemple, $(1,0,1)$ i $(2,0,2)$ són no nuls i proporcionals. La conclusió sobre el rang és certa, però aquest argument no la demostra: cal comprovar que cap columna no és múltiple de l'altra."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica la direcció de l’eix, parametritza la circumferència base, construeix la superfície traslladant-la en la direcció $(1,0,1)$ i comprova correctament que el diferencial té rang $2$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4484,
+          "input_tokens": 1870,
+          "output_tokens": 598,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2661,
+          "input_tokens": 2098,
+          "output_tokens": 168,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389539.6010687
+}

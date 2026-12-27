@@ -1,7 +1,7 @@
 """The diagnosis stage's reading of the student's last message. Its keys and enum values are the LLM contract
 (Catalan): they are what the model is asked for, and what the stored traces contain."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -79,6 +79,12 @@ class Diagnosis(BaseModel):
 
     def step_quotes(self) -> dict[str, str]:
         return {s.step_id: s.quote for s in self.step_states}
+
+    def refuted(self, known: Mapping[str, StepState]) -> "Diagnosis":
+        """What is left when the guard does not confirm it: how the student feels and the words they wrote, with the
+        steps as they were `known` before this message and no result."""
+        steps = [s.model_copy(update={"state": known.get(s.step_id, "no_iniciat")}) for s in self.step_states]
+        return self.model_copy(update={"step_states": steps, "proposed_result": "cap", "result_justified": False})
 
     def normalized(self, step_ids: Sequence[str], theory_ids: Sequence[str]) -> "Diagnosis":
         """The step list complete and ordered, whatever the model returned; theory limited to `theory_ids`."""

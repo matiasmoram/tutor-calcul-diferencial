@@ -85,6 +85,10 @@ class TurnTrace(BaseModel):
         validation_alias=catalan_alias("intents", "attempts"), serialization_alias="intents"
     )
     fallback: bool
+    # The attempt the student got though the guard rejected it, for faults of degree.
+    tolerated: int | None = Field(
+        default=None, validation_alias=catalan_alias("tolerat", "tolerated"), serialization_alias="tolerat"
+    )
     previous_state: SessionState = Field(
         validation_alias=catalan_alias("estat_previ", "previous_state"), serialization_alias="estat_previ"
     )

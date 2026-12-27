@@ -29,7 +29,7 @@ computed with sympy.
    dragged on the plot into the first empty path of the property. The plot never gives a verdict.
 4. Submit. Each property comes back with a status (Demostrat, Plausible, No es compleix, No demostrat), a reason and the
    computations behind it. A failed property shows what to review («Repassa:»). Verdicts are painted only on the
-   challenge they were asked for; a draft of every challenge stays in the browser.
+   challenge they were asked for; a draft of every challenge stays in the tab (sessionStorage).
 5. Once every property passes, «Una solució» shows the authored example with its explanation.
 
 ## Properties and certificates

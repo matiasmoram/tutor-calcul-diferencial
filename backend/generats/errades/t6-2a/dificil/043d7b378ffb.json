@@ -1,0 +1,174 @@
+{
+  "id": "043d7b378ffb",
+  "exercici": "t6-2a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Aïllar una variable",
+      "pas": "aillar",
+      "fragments": [
+        "Com que $B\\neq 0$, podem aïllar la variable $y$ en l'equació $Ax+By+Cz=D$: $By=D-Ax-Cz$. Per tant, $y=\\frac{D-Ax-Cz}{B}$ i el pla és la gràfica d'una funció de les variables $(x,z)$."
+      ],
+      "fragments_errats": [
+        "Com que $B\\neq 0$, podem aïllar la variable $y$ en l'equació $Ax+By+Cz=D$: $By=D-Ax-Cz$. Per tant, $y=\\frac{D-Ax-Cz}{B}$ i el pla és la gràfica d'una funció de qualsevol parell de les variables $(x,y,z)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "el pla és la gràfica d'una funció de qualsevol parell de les variables $(x,y,z)$",
+        "inici": 123,
+        "fi": 203,
+        "tipus": "hipotesi",
+        "explicacio": "La hipòtesi $B\\neq0$ només permet expressar $y$ de manera única en funció de $(x,z)$; per aïllar $x$ o $z$ caldria, respectivament, $A\\neq0$ o $C\\neq0$. Per exemple, si $A=C=0$ i $B=1$, el pla és $y=D$ i no és la gràfica de $x$ en funció de $(y,z)$ ni de $z$ en funció de $(x,y)$.",
+        "correccio": "Cal dir que el pla és la gràfica d'una funció de les variables $(x,z)$.",
+        "pista": "Quina hipòtesi s'ha fet servir per aïllar $y$, i què permet deduir exactament?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aïllament de $y$ és correcte, però la conclusió final generalitza indegudament: només s'ha obtingut una gràfica respecte del parell $(x,z)$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "el pla és la gràfica d'una funció de qualsevol parell de les variables $(x,y,z)$",
+            "defensa": "De $B\\neq 0$ només es dedueix que es pot expressar $y$ com a funció de $(x,z)$. Per representar el pla com la gràfica de $x$ sobre $(y,z)$ caldria $A\\neq 0$, i per representar-lo com la gràfica de $z$ sobre $(x,y)$ caldria $C\\neq 0$. Per exemple, si $A=C=0$ i $B\\neq 0$, l'equació és $y=D/B$ i no permet determinar ni $x$ a partir de $(y,z)$ ni $z$ a partir de $(x,y)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'afirmació «de qualsevol parell» és falsa sota l'única hipòtesi $B\\neq 0$. Només queda justificat que el pla és la gràfica de la funció $(x,z)\\mapsto (D-Ax-Cz)/B$, amb $y$ com a variable dependent."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14336,
+              "input_tokens": 3861,
+              "output_tokens": 1552,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4955,
+              "input_tokens": 2484,
+              "output_tokens": 549,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "el pla és la gràfica d'una funció de qualsevol parell de les variables $(x,y,z)$",
+                "defensa": "De $B\\neq 0$ només es dedueix que es pot expressar $y$ com a funció de $(x,z)$. Per representar el pla com la gràfica de $x$ sobre $(y,z)$ caldria $A\\neq 0$, i per representar-lo com la gràfica de $z$ sobre $(x,y)$ caldria $C\\neq 0$. Per exemple, si $A=C=0$ i $B\\neq 0$, l'equació és $y=D/B$ i no permet determinar ni $x$ a partir de $(y,z)$ ni $z$ a partir de $(x,y)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'afirmació «de qualsevol parell» és falsa sota l'única hipòtesi $B\\neq 0$. Només queda justificat que el pla és la gràfica de la funció $(x,z)\\mapsto (D-Ax-Cz)/B$, amb $y$ com a variable dependent."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar i comprovar el rang",
+      "pas": "parametritzar",
+      "fragments": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, obtenim $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$, amb $(u,v)\\in\\mathbb{R}^2$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$.",
+        "La seva matriu diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, i el menor format per les files primera i tercera té determinant $1$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, de manera que la parametrització és regular."
+      ],
+      "fragments_errats": [
+        "Prenent $x=u$ i $z=v$ com a paràmetres, obtenim $\\varphi(u,v)=\\left(u,\\frac{D-Au-Cv}{B},v\\right)$, amb $(u,v)\\in\\mathbb{R}^2$. Com que les seves components són funcions afins, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$.",
+        "La seva matriu diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\-A/B&-C/B\\\\0&1\\end{pmatrix}$, i el menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, de manera que la parametrització és regular."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "el menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq0$",
+        "inici": 97,
+        "fi": 196,
+        "tipus": "hipotesi",
+        "explicacio": "De $B\\neq0$ no se segueix que $-C/B$ sigui no nul, perquè $C$ pot ser zero. Per exemple, si $B=1$ i $C=0$, aquest menor té determinant zero, de manera que no justifica el rang, encara que la matriu sí que tingui rang 2 gràcies a un altre menor.",
+        "correccio": "Cal dir que el menor format per les files primera i tercera és la identitat i té determinant $1$; per tant, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$.",
+        "pista": "De quins coeficients depèn el menor escollit, i què se'n sap?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització i la matriu diferencial són correctes. Només falla la justificació del rang mitjançant un menor que no és necessàriament no nul; emprant les files primera i tercera s'obté correctament rang $2$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq0$",
+            "defensa": "El determinant del menor format per les files primera i segona és efectivament $-C/B$. Si també fos $C\\neq0$, seria no nul. Però només se sap que $B\\neq0$; per exemple, si $C=0$, el determinant és zero. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $B\\neq0$ no se segueix que $-C/B\\neq0$, perquè $C$ podria ser zero. La conclusió que el rang és $2$ és certa, però s'ha de justificar amb el menor format per les files primera i tercera, que és la matriu identitat i té determinant $1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29347,
+              "input_tokens": 3868,
+              "output_tokens": 3023,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6455,
+              "input_tokens": 2699,
+              "output_tokens": 502,
+              "cached_tokens": 2322
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el menor format per les files primera i segona té determinant $-C/B$, que és no nul perquè $B\\neq0$",
+                "defensa": "El determinant del menor format per les files primera i segona és efectivament $-C/B$. Si també fos $C\\neq0$, seria no nul. Però només se sap que $B\\neq0$; per exemple, si $C=0$, el determinant és zero. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $B\\neq0$ no se segueix que $-C/B\\neq0$, perquè $C$ podria ser zero. La conclusió que el rang és $2$ és certa, però s'ha de justificar amb el menor format per les files primera i tercera, que és la matriu identitat i té determinant $1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: aïlla legítimament $y$ usant $B\\neq 0$, dona una parametrització global de classe $\\mathcal{C}^{\\infty}$ i comprova que la seva diferencial té rang $2$ en tot punt.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2369,
+          "input_tokens": 1923,
+          "output_tokens": 306,
+          "cached_tokens": 1920
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1408,
+          "input_tokens": 1980,
+          "output_tokens": 81,
+          "cached_tokens": 1637
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389419.1360013
+}

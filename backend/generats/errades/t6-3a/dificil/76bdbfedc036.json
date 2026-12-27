@@ -1,0 +1,256 @@
+{
+  "id": "76bdbfedc036",
+  "exercici": "t6-3a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "Considerem el conjunt del lligam $M=\\{(x,y)\\in\\mathbb{R}^2:x^2+2y^2=3\\}$. És tancat perquè és l'antiimatge del tancat $\\{3\\}$ per la funció contínua $(x,y)\\mapsto x^2+2y^2$.",
+        "A més, si $(x,y)\\in M$, aleshores $x^2\\leq 3$ i $y^2\\leq 3/2$, de manera que $M$ és fitat. Pel teorema de Heine-Borel, $M$ és compacte.",
+        "Com que $f(x,y)=x$ és contínua, el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $M$. Per tant, els dos extrems absoluts existeixen."
+      ],
+      "fragments_errats": [
+        "Considerem el conjunt del lligam $M=\\{(x,y)\\in\\mathbb{R}^2:x^2+2y^2=3\\}$. És tancat perquè és l'antiimatge del tancat $\\{3\\}$ per la funció contínua $(x,y)\\mapsto x^2+2y^2$.",
+        "A més, si $(x,y)\\in M$, aleshores $x^2\\leq 3$ i $y^2\\leq 3/2$, de manera que $M$ és fitat. Pel teorema de Heine-Borel, $M$ és compacte.",
+        "Com que $f(x,y)=x$ és contínua, el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $M$. Per tant, els dos extrems absoluts existeixen i, pel teorema de Fermat, s'assoleixen en punts on $\\nabla f=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "pel teorema de Fermat, s'assoleixen en punts on $\\nabla f=0$",
+        "inici": 170,
+        "fi": 230,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Fermat per a extrems no condicionats exigeix que el punt sigui interior al domini, mentre que aquí els extrems es busquen sobre la corba $M$. De fet, $\\nabla f=(1,0)$ no s'anul·la en cap punt, encara que $f|_M$ sí que assoleix màxim i mínim; la condició pertinent és l'anul·lació de la derivada en les direccions tangents a $M$.",
+        "correccio": "Per tant, els dos extrems absoluts existeixen. El teorema de Weierstrass no afirma que s'assoleixin en punts on $\\nabla f=0$.",
+        "pista": "Quines hipòtesis té cadascun dels teoremes que s'hi citen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La justificació de la compacitat de $M$ i l'aplicació de Weierstrass són correctes. L'únic error és la caracterització final dels punts d'extrem mitjançant $\\nabla f=0$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, els dos extrems absoluts existeixen i, pel teorema de Fermat, s'assoleixen en punts on $\\nabla f=0$.",
+            "defensa": "La part d'existència sí que se segueix de Weierstrass. Tanmateix, $\\nabla f(x,y)=(1,0)$ en tots els punts, de manera que no hi ha cap punt de $M$ on $\\nabla f=0$. A més, els extrems són condicionats al conjunt $M$, i el teorema de Fermat per a extrems lliures no exigeix que el gradient s'anul·li en aquest cas. La defensa de l'última afirmació no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament el teorema de Fermat a extrems condicionats. Els punts de $M$ no són punts interiors d'un domini obert de $\\mathbb{R}^2$ sobre el qual siguin extrems locals de $f$; només són extrems de la restricció $f|_M$. De fet, $\\nabla f=(1,0)\\neq0$ arreu, inclosos els punts on s'assoleixen els extrems condicionats."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14158,
+              "input_tokens": 4283,
+              "output_tokens": 1584,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9443,
+              "input_tokens": 2781,
+              "output_tokens": 1007,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "el teorema de Weierstrass garanteix que assoleix un únic màxim i un únic mínim absoluts sobre $M$",
+                "defensa": "En aquest cas concret, el màxim i el mínim sí que s'assoleixen en punts únics: del lligam resulta $x^2\\leq 3$, i la igualtat només és possible quan $y=0$, cosa que dona els punts $(\\sqrt3,0)$ i $(-\\sqrt3,0)$. Tanmateix, aquest raonament encara no s'ha escrit, i el teorema de Weierstrass només garanteix l'existència de punts on s'assoleixen els extrems, no pas la seva unicitat. La defensa no aguanta com a aplicació de Weierstrass.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'atribueix incorrectament al teorema de Weierstrass la unicitat dels punts extremals. La continuïtat sobre un compacte garanteix que el màxim i el mínim s'assoleixen, però poden assolir-se en més d'un punt. En aquest exercici la unicitat és certa, però cal demostrar-la utilitzant el lligam."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, els dos extrems absoluts existeixen i són únics.",
+                "defensa": "L'existència sí que queda demostrada per la compacitat de $M$, la continuïtat de $f$ i Weierstrass. La unicitat se segueix formalment de l'afirmació immediatament anterior, però aquesta l'ha atribuïda erròniament a Weierstrass i no l'ha demostrada. La defensa aguanta només com a conseqüència del pas anterior erroni.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió d'existència és correcta, però la part relativa a la unicitat hereta la manca de justificació del pas anterior. Cal comprovar separadament que les fites $x=\\pm\\sqrt3$ només s'assoleixen quan $y=0$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («el teorema de Weierstrass garanteix que assoleix un únic màxim i un únic mínim absoluts sobre $M$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26118,
+              "input_tokens": 4411,
+              "output_tokens": 2785,
+              "cached_tokens": 4111
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6429,
+              "input_tokens": 2754,
+              "output_tokens": 662,
+              "cached_tokens": 2486
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "És compacte perquè és l'antiimatge del compacte $\\{3\\}$ per la funció contínua $(x,y)\\mapsto x^2+2y^2$.",
+                "defensa": "En aquest cas concret, $M$ sí que és compacte: l'antiimatge de $\\{3\\}$ és tancada perquè $\\{3\\}$ és tancat i la funció és contínua, i el fragment 2 prova que $M$ és fitat; per Heine-Borel, és compacte. Tanmateix, la justificació escrita no aguanta: l'antiimatge d'un compacte per una funció contínua no és necessàriament compacta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'invoca una propietat falsa de les funcions contínues. La continuïtat garanteix que l'antiimatge d'un conjunt tancat és tancada, però no que l'antiimatge d'un compacte sigui compacta. Cal combinar que $M$ és tancat amb la fitació demostrada al fragment 2 i aplicar Heine-Borel."
+              }
+            ],
+            "discrepancies": [
+              "l'error («És compacte perquè és l'antiimatge del compacte $\\{3\\}$ per la funció contínua $(x,y)\\mapsto x^2+2y^2$.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13359,
+              "input_tokens": 4416,
+              "output_tokens": 1343,
+              "cached_tokens": 4111
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4965,
+              "input_tokens": 2797,
+              "output_tokens": 564,
+              "cached_tokens": 2486
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, els dos extrems absoluts existeixen i, pel teorema de Fermat, s'assoleixen en punts on $\\nabla f=0$.",
+                "defensa": "La part d'existència sí que se segueix de Weierstrass. Tanmateix, $\\nabla f(x,y)=(1,0)$ en tots els punts, de manera que no hi ha cap punt de $M$ on $\\nabla f=0$. A més, els extrems són condicionats al conjunt $M$, i el teorema de Fermat per a extrems lliures no exigeix que el gradient s'anul·li en aquest cas. La defensa de l'última afirmació no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el teorema de Fermat a extrems condicionats. Els punts de $M$ no són punts interiors d'un domini obert de $\\mathbb{R}^2$ sobre el qual siguin extrems locals de $f$; només són extrems de la restricció $f|_M$. De fet, $\\nabla f=(1,0)\\neq0$ arreu, inclosos els punts on s'assoleixen els extrems condicionats."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar $x$ sobre el lligam",
+      "pas": "fitar",
+      "fragments": [
+        "Del lligam obtenim $x^2=3-2y^2\\leq 3$, ja que $y^2\\geq 0$. Així, $-\\sqrt{3}\\leq x\\leq\\sqrt{3}$.",
+        "La igualtat $x^2=3$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, les dues fites només es poden assolir en punts amb $y=0$, on $x=\\pm\\sqrt{3}$."
+      ],
+      "fragments_errats": [
+        "Del lligam obtenim $x^2=3-2y^2\\leq 3$, ja que $y^2\\geq 0$. Així, $-\\sqrt{3}\\leq x\\leq\\sqrt{3}$.",
+        "La igualtat $x=\\sqrt{3}$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, l'únic valor extrem possible és $x=\\sqrt{3}$ amb $y=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "La igualtat $x=\\sqrt{3}$ es dona si i només si $2y^2=0$",
+        "inici": 0,
+        "fi": 55,
+        "tipus": "logica",
+        "explicacio": "De $2y^2=0$ només se segueix que $y=0$ i, pel lligam, que $x^2=3$; això permet els dos signes de $x$. En particular, $(-\\sqrt{3},0)\\in M$ també compleix $2y^2=0$, però no $x=\\sqrt{3}$.",
+        "correccio": "Cal dir que la igualtat $x^2=3$ es dona si i només si $y=0$ i que, en aquest cas, $x=\\pm\\sqrt{3}$; per tant, totes dues fites es poden assolir.",
+        "pista": "Quins punts del lligam tenen $y=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 fita correctament $x$. El fragment 2 identifica correctament la condició necessària $y=0$ per assolir $x=\\sqrt{3}$, però formula un recíproc fals i omet el valor extrem negatiu. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La igualtat $x=\\sqrt{3}$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, l'únic valor extrem possible és $x=\\sqrt{3}$ amb $y=0$.",
+            "defensa": "Si $x=\\sqrt{3}$, el lligam dona $3+2y^2=3$ i, per tant, $y=0$. Tanmateix, el recíproc no és cert: si $y=0$, aleshores el lligam dona $x^2=3$, de manera que $x=\\sqrt{3}$ o $x=-\\sqrt{3}$. En particular, $(-\\sqrt{3},0)$ també pertany a $M$ i proporciona l'altre valor extrem. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'equivalència afirmada és falsa: sobre el lligam, $y=0$ no implica $x=\\sqrt{3}$, sinó $x=\\pm\\sqrt{3}$. En conseqüència, també és falsa la conclusió que l'únic valor extrem possible és $\\sqrt{3}$: cal incloure $-\\sqrt{3}$, assolit a $(-\\sqrt{3},0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26012,
+              "input_tokens": 4283,
+              "output_tokens": 2844,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4810,
+              "input_tokens": 2894,
+              "output_tokens": 509,
+              "cached_tokens": 2483
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La igualtat $x=\\sqrt{3}$ es dona si i només si $2y^2=0$, és a dir, si i només si $y=0$. Per tant, l'únic valor extrem possible és $x=\\sqrt{3}$ amb $y=0$.",
+                "defensa": "Si $x=\\sqrt{3}$, el lligam dona $3+2y^2=3$ i, per tant, $y=0$. Tanmateix, el recíproc no és cert: si $y=0$, aleshores el lligam dona $x^2=3$, de manera que $x=\\sqrt{3}$ o $x=-\\sqrt{3}$. En particular, $(-\\sqrt{3},0)$ també pertany a $M$ i proporciona l'altre valor extrem. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'equivalència afirmada és falsa: sobre el lligam, $y=0$ no implica $x=\\sqrt{3}$, sinó $x=\\pm\\sqrt{3}$. En conseqüència, també és falsa la conclusió que l'únic valor extrem possible és $\\sqrt{3}$: cal incloure $-\\sqrt{3}$, assolit a $(-\\sqrt{3},0)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts on s'assoleixen",
+      "pas": "concloure",
+      "fragments": [
+        "Si $y=0$, el lligam queda $x^2=3$, d'on $x=\\pm\\sqrt{3}$. En efecte, $(\\sqrt{3},0)$ i $(-\\sqrt{3},0)$ pertanyen a $M$.",
+        "Com que $f(x,y)=x$, tenim $f(\\sqrt{3},0)=\\sqrt{3}$ i $f(-\\sqrt{3},0)=-\\sqrt{3}$. Per tant, el màxim absolut és $\\sqrt{3}$ i s'assoleix a $(\\sqrt{3},0)$, mentre que el mínim absolut és $-\\sqrt{3}$ i s'assoleix a $(-\\sqrt{3},0)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica l'existència dels extrems mitjançant la compacitat de $M$ i el teorema de Weierstrass, obté correctament les fites de $x$, comprova que s'assoleixen i identifica els punts corresponents.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3488,
+          "input_tokens": 2087,
+          "output_tokens": 532,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1830,
+          "input_tokens": 2380,
+          "output_tokens": 86,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389646.2964873
+}

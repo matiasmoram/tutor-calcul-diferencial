@@ -12,18 +12,20 @@ The point is the justification: the verdict alone is worth 30% of a statement.
 
 ## Student flow
 
-1. Pick a source and a difficulty. A source is a whole tema (`tema-2`, «Tot el tema») or one numbered result or
+1. Pick a source and a difficulty. A source is a whole tema (`tema-2`) or one numbered result or
    definition of the notes (`T2.12`), around which most statements then turn; each row names the difficulties ready.
    Who may not generate sees only the results that have a quiz. Difficulty sets the size: `facil` 6, `normal` 8,
    `dificil` 10 statements.
-2. The quiz is one sheet: the statements numbered as a problem sheet, each with a short concept label. The student
-   chooses «Cert» or «Fals» under the statement; the box for the justification appears then. Answers are kept in the
-   tab (sessionStorage) until the quiz is corrected: another student on the same computer does not find them.
+2. One statement is on the sheet at a time, with a short concept label. The student chooses «Cert» or «Fals» under it;
+   the box for the justification appears then. The row of numbers above leads to any statement and shows which ones are
+   answered and which still lack a justification. Answers are kept in the tab (sessionStorage) until the quiz is
+   corrected, so another student on the same computer does not find them; a reload starts at the first statement
+   without a verdict.
 3. A hint per statement is available on request («Pista (−15 %)»). It is recorded at once and multiplies that
    statement's points by 0.85.
-4. The student submits once from the bar at the bottom. The correction shows the score («72 / 100») at the top and,
-   per statement, the right verdict, the grade of the justification with feedback, its points, the model solution or
-   counterexample, the key ideas, the cited items of the notes and the sympy checks, both the quiz's own and those run
+4. The student submits once, from the bar at the bottom; with statements unanswered or not justified, the page
+   says which and asks again. The correction opens on a summary: the score («72 / 100») and a row per statement. Each statement then shows
+   the right verdict, the grade of the justification with feedback, its points, the model solution or counterexample, the key ideas, the cited items of the notes and the sympy checks, both the quiz's own and those run
    on the student's computations. Under the score: «Correcció automàtica: es pot equivocar.»
 
 ## Generation pipeline

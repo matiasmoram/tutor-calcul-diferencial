@@ -55,6 +55,15 @@ def diagnosis_schema(ex: Exercise, theory_ids: Sequence[str] = ()) -> JsonObject
                 "type": "string",
                 "description": "Una frase: què ha fet l'alumne fins ara i on és.",
             },
+            "errors_detectats": {
+                "type": "array",
+                "description": "Errors comuns de la fitxa presents a l'ÚLTIM missatge de l'alumne. 'altre' si n'hi ha un que no és a la llista.",
+                "items": _enum([*ex.mistake_ids, OTHER_MISTAKE], "Id de l'error."),
+            },
+            "error_altre": {
+                "type": "string",
+                "description": "Descripció breu de l'error si errors_detectats conté 'altre'; buit altrament.",
+            },
             "estat_passos": {
                 "type": "array",
                 "description": "Un element per cada pas de la fitxa, en el mateix ordre.",
@@ -76,15 +85,6 @@ def diagnosis_schema(ex: Exercise, theory_ids: Sequence[str] = ()) -> JsonObject
                 [*ex.step_ids, NO_STEP],
                 "Primer pas que l'alumne encara no ha completat correctament ('cap' si els ha completat tots).",
             ),
-            "errors_detectats": {
-                "type": "array",
-                "description": "Errors comuns de la fitxa presents a l'ÚLTIM missatge de l'alumne. 'altre' si n'hi ha un que no és a la llista.",
-                "items": _enum([*ex.mistake_ids, OTHER_MISTAKE], "Id de l'error."),
-            },
-            "error_altre": {
-                "type": "string",
-                "description": "Descripció breu de l'error si errors_detectats conté 'altre'; buit altrament.",
-            },
             "resultat_proposat": _enum(
                 PROPOSED_RESULTS,
                 "Si l'alumne ha afirmat un resultat final, si coincideix amb el de la fitxa.",

@@ -249,7 +249,9 @@ img { max-width: 100%; }
 
 .index-topic { padding: var(--s2) 0 var(--s3); }
 .index-topic h2 { position: relative; display: flex; align-items: baseline; gap: var(--s3); font: 600 1.25rem/1.3 var(--font-course); }
-.index-topic h2 a { padding: calc((var(--hit) - 1.3em) / 2) 0; color: var(--ink); }
+.index-topic h2 a { position: relative; color: var(--ink); }
+/* A finger's height without moving the title. */
+.index-topic h2 a::after { content: ""; position: absolute; inset: calc((1.3em - var(--hit)) / 2) 0; }
 .index-topic h2 a:hover { color: var(--blue); }
 .index-topic h2 .katex { font-size: 1.04em; }
 .index-count { margin-left: auto; color: var(--ink-2); font: 400 var(--fs-14)/1 var(--font-ui); white-space: nowrap; }
@@ -264,6 +266,7 @@ img { max-width: 100%; }
 .resume .prose + .prose { margin-top: .2em; }
 /* Enough of the statement to know which one it is: it fades after two lines. */
 .resume-text { max-height: 4.2em; overflow: hidden; mask-image: linear-gradient(#000 2.8em, transparent 4.2em); }
+.resume-text .katex-display { display: none; }
 /* The activities: a row each, with a sample of what is inside on the right. */
 .activities a { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; align-items: center; gap: 2px var(--s5); min-height: 76px; padding: var(--s3); margin: 0 calc(-1 * var(--s3)); border-radius: var(--r-control); color: var(--ink); }
 .activities li + li { border-top: var(--bw) solid var(--rule); }
@@ -297,6 +300,8 @@ img { max-width: 100%; }
 .home-fig:only-child { display: none; }
 .fig { flex: 1; min-height: 0; width: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
 .home-fig figcaption { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; gap: 0 var(--s5); padding: var(--s3) var(--s6) var(--s5); }
+.home-fig figcaption a { position: relative; }
+.home-fig figcaption a::after { content: ""; position: absolute; inset: calc((1lh - var(--hit)) / 2) 0; }
 .home-fig figcaption .course { grid-column: 1 / -1; font-size: var(--fs-16); }
 .fig-read { color: var(--ink-2); font-size: var(--fs-14); white-space: nowrap; }
 .cv { fill: none; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }

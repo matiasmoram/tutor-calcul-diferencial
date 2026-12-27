@@ -160,7 +160,7 @@ function cfStale(req, hash) {
 
 function cfAvis(...nodes) {
   // A notice about the whole quiz goes above it: the sheet goes up to show it.
-  $("#cf-avis").replaceChildren(...nodes);
+  $("#cf-avis").replaceChildren(...nodes.filter(Boolean));
   $("#cf-scroll").scrollTo({ top: 0, behavior: suau() });
   $("#cf-avis").focus({ preventScroll: true });
 }
@@ -175,7 +175,11 @@ function cfUnAltre() {
   cfAvis(
     el("p", { text: "No n'hi ha cap altre amb aquesta dificultat." }),
     ...(altres.length ? [el("p", { text: `Dificultats disponibles: ${altres.join(", ")}.` })] : []),
-    ...(CF.resultat && CF.disp[CF.dificultat] ? [boto("Torna a fer aquest", () => { if (!CF.busy) cfCarregar(); }, "btn small")] : []));
+    ...(CF.resultat && CF.disp[CF.dificultat] ? [boto("Torna a fer aquest", async () => {
+      if (CF.busy) return;
+      await cfCarregar();
+      $("#cf-full")?.focus({ preventScroll: true });
+    }, "btn small")] : []));
 }
 
 function cfBotoGenera() {
@@ -358,6 +362,7 @@ function cfPregunta(a, i) {
   ta.addEventListener("input", () => {
     const abans = !!r.justificacio.trim();
     r.justificacio = ta.value;
+    $("#cf-avis").replaceChildren();
     cfSaveDraft();
     if (abans !== !!r.justificacio.trim()) cfNums();
     cfBar();
@@ -545,12 +550,14 @@ async function cfEnviar() {
     cfOblidaDraft();
     // Sending again after a reload during a correction gets the grading of what was sent before it, which may not be what
     // is on screen: the page shows what the server graded.
-    if (CF.represa) return await cfCarregar({ repren: true });
-    CF.espera = "";
-    CF.resultat = resultat;
-    CF.i = RESUM;
-    estudi?.treuGrafic();
-    cfRender();
+    if (CF.represa) await cfCarregar({ repren: true });
+    else {
+      CF.espera = "";
+      CF.resultat = resultat;
+      CF.i = RESUM;
+      estudi?.treuGrafic();
+      cfRender();
+    }
     $("#cf-scroll").scrollTo({ top: 0, behavior: suau() });
     $("#cf-full").focus({ preventScroll: true });
   } catch (err) {

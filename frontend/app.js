@@ -688,7 +688,7 @@ async function continua() {
     l = null;
   }
   const ex = l?.exercicis.find((e) => e.id === ultim.id), fet = ex && acabat(ex.id);
-  const seguent = fet && l.exercicis[l.exercicis.indexOf(ex) + 1];
+  const seguent = fet && l.exercicis.slice(l.exercicis.indexOf(ex) + 1).find((e) => !acabat(e.id));
   if (!ex) {
     try { sessionStorage.removeItem("ultimExercici"); } catch { /* storage unavailable */ }
     return null;

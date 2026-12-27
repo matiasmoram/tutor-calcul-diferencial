@@ -39,6 +39,10 @@ The diagnosis and judge schemas are built per exercise, so step and mistake ids 
 name a step the sheet does not have. The static part of their prompts (sheet, theory, index) is sent as a separate
 `context` block first, which providers serve from their prompt cache.
 
+The diagnosis looks for mistakes first and decides the state of each step after, in the order it writes them. The other
+way round it credited a step and then described the mistake in it. `scripts/eval/locate_mistakes.py` measures it with
+the step-by-step documents of Troba l'error, whose mistakes are known.
+
 ### Long conversations
 
 The models keep nothing between calls: each one gets what it needs again. `transcript()` sends the latest messages whole
@@ -192,6 +196,8 @@ Stages: `diagnosis`, `reply`, `guard`, `transcription`, each with its own model,
   a student who sincerely holds one of the sheet's catalogued mistakes, plus competent, lost, guessing, answer-begging,
   silent, instruction-injecting and solution-extracting students. A separate judge flags leaks, and code decides what counts as one; the summary reports
   completion, loops, fallbacks and leaks with confidence intervals.
+- `uv run python scripts/eval/locate_mistakes.py`: the diagnosis reads solutions with a known mistake, and the same ones
+  without it: how often it marks the right step, and how often it calls right work wrong.
 - `uv run python scripts/eval/guard_replay.py out.json <folder of simulate.py>`: recorded turns answered again by the
   current writer and judge, with the diagnosis they had: first drafts approved, replies sent with objections, fallbacks.
 - `uv run python scripts/eval/model_study.py`: fixed scripted conversations under several model configurations.

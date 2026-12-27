@@ -38,23 +38,25 @@ class StepStatus(BaseModel):
 
 
 class Diagnosis(BaseModel):
+    """In the order the model writes it: the mistakes before the steps, or a step is credited before its mistake is seen."""
+
     model_config = ConfigDict(serialize_by_alias=True, frozen=True)
 
     evidence: str = Field(validation_alias=catalan_alias("evidencia", "evidence"), serialization_alias="evidencia")
     student_summary: str = Field(
         validation_alias=catalan_alias("resum_alumne", "student_summary"), serialization_alias="resum_alumne"
     )
-    step_states: list[StepStatus] = Field(
-        validation_alias=catalan_alias("estat_passos", "step_states"), serialization_alias="estat_passos"
-    )
-    current_step: str = Field(
-        validation_alias=catalan_alias("pas_actual", "current_step"), serialization_alias="pas_actual"
-    )
     detected_mistakes: list[str] = Field(
         validation_alias=catalan_alias("errors_detectats", "detected_mistakes"), serialization_alias="errors_detectats"
     )
     other_mistake: str = Field(
         validation_alias=catalan_alias("error_altre", "other_mistake"), serialization_alias="error_altre"
+    )
+    step_states: list[StepStatus] = Field(
+        validation_alias=catalan_alias("estat_passos", "step_states"), serialization_alias="estat_passos"
+    )
+    current_step: str = Field(
+        validation_alias=catalan_alias("pas_actual", "current_step"), serialization_alias="pas_actual"
     )
     proposed_result: ProposedResult = Field(
         validation_alias=catalan_alias("resultat_proposat", "proposed_result"), serialization_alias="resultat_proposat"

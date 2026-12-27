@@ -178,6 +178,7 @@ Content and live-model tools (the last three need an API key):
 - `scripts/lamb_assistants.py`: creates, updates and checks the tutor's assistants in LAMB.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.
+- `scripts/eval/locate_mistakes.py`: whether the diagnosis finds known mistakes, and accepts the right work.
 - `scripts/eval/guard_replay.py`: recorded turns answered again by the current writer and judge.
 - `scripts/eval/model_study.py`: the same scripted conversations under several model configurations.
 

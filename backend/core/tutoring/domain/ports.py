@@ -53,8 +53,10 @@ class ReplyJudge(Protocol):
         history: Sequence[ChatMessage],
         message: str,
         references: Sequence[TheoryItemId],
+        before: SessionState,
     ) -> tuple[GuardVerdict, ModelCall]:
-        """Whether a draft follows the plan, judged with the full solution."""
+        """Whether a draft follows the plan, judged with the full solution. ``before``: the state the turn started from,
+        to check a closing against what the student had already done."""
         ...
 
 

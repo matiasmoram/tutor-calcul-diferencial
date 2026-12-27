@@ -94,7 +94,9 @@ def allowed_content(ex: Exercise, plan: Plan, completed: Sequence[str], shown: S
     parts: list[str] = []
     done = [ex.step(s) for s in dict.fromkeys([*completed, *shown])]
     if done:
-        parts.append("Passos que l'alumne JA té resolts (pots referir-t'hi):")
+        # A closing opens the whole solution, whoever did each step.
+        closing = plan.action == "tancar"
+        parts.append("Passos de la solució:" if closing else "Passos que l'alumne JA té resolts (pots referir-t'hi):")
         parts += [f"  - {s.title}: {s.detail}" for s in done]
     # A concept is explained in general: with the next step in sight, the writer steers the answer to it.
     if plan.target_step and plan.action != "explicar_concepte":

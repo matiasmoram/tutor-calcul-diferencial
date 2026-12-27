@@ -259,10 +259,16 @@ def guard_context(course: Course, ex: Exercise) -> str:
 </teoria_de_l_exercici>"""
 
 
-# The guard is the second opinion on a closing: the plan comes from the diagnosis, which may be wrong.
-CLOSING_CHECK = """
+def _closing_check(before: SessionState) -> str:
+    """The guard is the second opinion on a closing: the plan comes from the diagnosis, which may be wrong."""
+    return f"""
 
-Aquest pla dona l'exercici per RESOLT. Abans de revisar el missatge, comprova-ho tu a la conversa: el que ha escrit l'ALUMNE ha d'arribar al resultat de la fitxa i justificar-lo, pel camí de la fitxa o per qualsevol altre de vàlid. No cal que ho digui tot en un sol missatge ni amb les paraules de la fitxa, i els passos que el tutor ha mostrat sencers o ha donat per bons també compten. Si no hi arriba, si el que diu és incorrecte, o si només dona el resultat sense cap raonament, felicitar-lo és fals: rebutja el missatge amb la infracció afirmacio_matematica_falsa i digues què falta."""
+<estat_abans_del_missatge>
+{_previous_state(before)}
+</estat_abans_del_missatge>
+
+Aquest pla dona l'exercici per RESOLT, i això encara no ho ha confirmat ningú. Abans de revisar el missatge, comprova-ho tu amb la conversa i l'estat d'abans: el que ha escrit l'ALUMNE ha d'arribar al resultat de la fitxa (o, si l'enunciat demana un exemple o un contraexemple, a un de vàlid, encara que sigui diferent) i justificar-lo, pel camí de la fitxa o per qualsevol altre de vàlid. No cal que ho digui tot en un sol missatge ni amb les paraules de la fitxa, i els passos completats o mostrats pel tutor abans d'aquest missatge compten com a fets.
+Si no hi arriba, si el que diu és incorrecte, si li falta un apartat de l'enunciat o si només dona el resultat sense cap raonament, rebutja el missatge amb la infracció "diagnostic_equivocat", digui el que digui el missatge, i explica què falta. No facis servir aquesta infracció per a res més."""
 
 
 def guard_user(
@@ -270,6 +276,7 @@ def guard_user(
     content: str,
     history: Sequence[ChatMessage],
     message: str,
+    before: SessionState,
     theory: Sequence[TheoryItem] = (),
     references: Sequence[TheoryItemId] = (),
 ) -> str:
@@ -289,7 +296,7 @@ def guard_user(
 {message}
 </missatge_a_revisar>
 
-Referències declarades pel redactor: {", ".join(references) or "cap"}{CLOSING_CHECK if plan.action == "tancar" else ""}"""
+Referències declarades pel redactor: {", ".join(references) or "cap"}{_closing_check(before) if plan.action == "tancar" else ""}"""
 
 
 def transcription_user(ex: Exercise) -> str:

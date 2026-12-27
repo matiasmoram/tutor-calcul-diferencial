@@ -39,9 +39,9 @@ from typing import NamedTuple
 
 from core.course.domain.entities.exercise import Exercise
 from core.tutoring.domain.services.content_gate import with_leak_gates
-from core.tutoring.domain.services.plan_choice import choose_plan, closing_not_confirmed
+from core.tutoring.domain.services.plan_choice import choose_plan, choose_plan_without_closing
 from core.tutoring.domain.services.turn_reading import HINT_ACTIONS, TurnReading, read_turn
-from core.tutoring.domain.values.diagnosis import Diagnosis
+from core.tutoring.domain.values.diagnosis import Diagnosis, StepState
 from core.tutoring.domain.values.plan import TEACHER_MOVES, Action, Plan
 from core.tutoring.domain.values.session_state import SessionState
 
@@ -58,12 +58,14 @@ def decide(ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_text
     return _decision(turn, choose_plan(turn))
 
 
-def decide_not_closed(
+def decide_without_closing(
     ex: Exercise, diagnosis: Diagnosis, state: SessionState, student_texts: Sequence[str]
 ) -> Decision:
-    """The decision for a message the diagnosis takes for the solution and the guard does not: the exercise goes on."""
-    turn = read_turn(ex, diagnosis, state, student_texts)
-    return _decision(turn, closing_not_confirmed(turn))
+    """The decision for a message the diagnosis takes for the solution and the guard does not confirm. Nothing of that
+    diagnosis counts: the steps it gave for done would open the result on the next request for help."""
+    known: dict[str, StepState] = {**state.step_states, **{s: "completat" for s in state.completed}}
+    turn = read_turn(ex, diagnosis.refuted(known), state, student_texts)
+    return _decision(turn, choose_plan_without_closing(turn))
 
 
 def _decision(turn: TurnReading, chosen: Plan) -> Decision:

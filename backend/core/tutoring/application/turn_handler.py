@@ -1,4 +1,5 @@
 import asyncio
+from dataclasses import dataclass
 
 from pydantic import BaseModel
 
@@ -25,11 +26,12 @@ from core.tutoring.domain.repository import TutorSessionRepository
 from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
 from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.guard import citation_problems, deterministic_check
-from core.tutoring.domain.services.policy import decide, decide_not_closed
+from core.tutoring.domain.services.policy import decide, decide_without_closing
 from core.tutoring.domain.services.theory_access import concept_question_ids
 from core.tutoring.domain.values.chat_message import ChatMessage, TurnOrigin
 from core.tutoring.domain.values.guard_verdict import GuardVerdict
 from core.tutoring.domain.values.plan import Plan
+from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.domain.values.turn_trace import CheckedDraft, DraftAttempt, FailedDraft, ModelCall, TurnTrace
 
 MAX_ATTEMPTS = 3  # first draft + 2 rewrites
@@ -58,6 +60,16 @@ class TurnResult(BaseModel):
 class _Reply(BaseModel):
     message: str
     references: list[TheoryItemId]
+
+
+@dataclass(frozen=True)
+class _Drafting:
+    """What came of writing the reply to one plan. ``final`` is None when no draft was approved."""
+
+    content: str
+    theory: list[TheoryItem]
+    attempts: list[DraftAttempt]
+    final: _Reply | None
 
 
 class TurnHandler:
@@ -147,31 +159,15 @@ class TurnHandler:
         student_texts = [m.text for m in history if m.role == "alumne"]
         # The policy may compare the student's text with the result in sympy: off the event loop.
         plan, state = await asyncio.to_thread(decide, ex, diagnosis, session.state, student_texts)
-        content = allowed_content(ex, plan, state.completed, state.shown)
-        theory = allowed_theory(self._course, ex, plan, state.completed)
-
-        # Where the reply may legitimately take formulas from (the sympy guard compares against these).
-        permitted = [content, ex.statement_md(), *[it.statement for it in theory], *student_texts]
-        attempts: list[DraftAttempt] = []
-        final: _Reply | None = None
-        feedback: str | None = None
-        for _ in range(MAX_ATTEMPTS):
-            attempt = await self._attempt(ex, history, plan, content, theory, permitted, feedback, calls)
-            attempts.append(attempt)
-            if isinstance(attempt, FailedDraft):
-                continue
-            if attempt.approved:
-                final = _Reply(message=attempt.message, references=attempt.references)
-                break
-            reasons = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
-            # Every rejected draft, not only the last: the writer keeps nothing between calls, and a rewrite that
-            # only knows the last reasons falls back into the first ones.
-            feedback = "\n\n".join(filter(None, [feedback, f"«{attempt.message}»\nMotius:\n{reasons}"]))
-
+        drafting = await self._draft(ex, history, plan, state, session.state, calls)
+        attempts = drafting.attempts
+        if drafting.final is None and plan.action == "tancar":
+            # Closing takes two opinions, and the guard's was missing: the message is answered under another plan.
+            plan, state = await asyncio.to_thread(decide_without_closing, ex, diagnosis, session.state, student_texts)
+            drafting = await self._draft(ex, history, plan, state, session.state, calls)
+            attempts = [*attempts, *drafting.attempts]
+        final, theory = drafting.final, drafting.theory
         used_fallback = final is None
-        if final is None and plan.action == "tancar":
-            # The authored congratulation would close the exercise on the diagnosis' word alone.
-            plan, state = await asyncio.to_thread(decide_not_closed, ex, diagnosis, session.state, student_texts)
         if final is None:
             message = fallback_message(ex, plan, theory)
             final = _Reply(message=message, references=cited_items(message, theory, ex.topic))
@@ -181,7 +177,7 @@ class TurnHandler:
             origin=origin,
             diagnosis=diagnosis,
             plan=plan,
-            allowed_content=content,
+            allowed_content=drafting.content,
             allowed_theory=[it.id for it in theory],
             attempts=attempts,
             fallback=used_fallback,
@@ -193,11 +189,45 @@ class TurnHandler:
         )
         return final, trace
 
+    async def _draft(
+        self,
+        ex: Exercise,
+        history: list[ChatMessage],
+        plan: Plan,
+        state: SessionState,
+        before: SessionState,
+        calls: list[ModelCall],
+    ) -> _Drafting:
+        """The reply to one plan: drafts until the guard approves one, it refutes the plan or the attempts run out."""
+        content = allowed_content(ex, plan, state.completed, state.shown)
+        theory = allowed_theory(self._course, ex, plan, state.completed)
+        student_texts = [m.text for m in history if m.role == "alumne"]
+        # Where the reply may legitimately take formulas from (the sympy guard compares against these).
+        permitted = [content, ex.statement_md(), *[it.statement for it in theory], *student_texts]
+        attempts: list[DraftAttempt] = []
+        feedback: str | None = None
+        for _ in range(MAX_ATTEMPTS):
+            attempt = await self._attempt(ex, history, plan, before, content, theory, permitted, feedback, calls)
+            attempts.append(attempt)
+            if isinstance(attempt, FailedDraft):
+                continue
+            if attempt.approved:
+                reply = _Reply(message=attempt.message, references=attempt.references)
+                return _Drafting(content, theory, attempts, reply)
+            if attempt.verdict is not None and attempt.verdict.refutes_the_diagnosis:
+                break
+            reasons = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
+            # Every rejected draft, not only the last: the writer keeps nothing between calls, and a rewrite that
+            # only knows the last reasons falls back into the first ones.
+            feedback = "\n\n".join(filter(None, [feedback, f"«{attempt.message}»\nMotius:\n{reasons}"]))
+        return _Drafting(content, theory, attempts, None)
+
     async def _attempt(
         self,
         ex: Exercise,
         history: list[ChatMessage],
         plan: Plan,
+        before: SessionState,
         content: str,
         theory: list[TheoryItem],
         permitted: list[str],
@@ -226,7 +256,7 @@ class TurnHandler:
         if not problems:
             # Only pay for the LLM judge once the cheap checks pass.
             try:
-                raw, call = await self._judge.judge(ex, plan, content, theory, history, message, references)
+                raw, call = await self._judge.judge(ex, plan, content, theory, history, message, references, before)
                 calls.append(call)
                 verdict = raw.consistent()
             except ModelOutputException as e:

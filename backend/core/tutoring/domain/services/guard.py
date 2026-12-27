@@ -4,20 +4,44 @@ The problems are Catalan: they are fed back to the writer as the reason a draft 
 
 import logging
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.services.citations import CITATION, CitationKey, citation_key, citation_keys
 from core.shared.math.latex_cas import explain, literal_tokens
 from core.shared.math.latex_vocabulary import unknown_commands
-from core.tutoring.domain.values.plan import Plan
+from core.tutoring.domain.services.turn_reading import MAX_HINT_LEVEL
+from core.tutoring.domain.values.guard_verdict import GuardVerdict, Violation
+from core.tutoring.domain.values.plan import Action, Plan
 
 _log = logging.getLogger(__name__)
 _DISPLAY = re.compile(r"\$\$.*?\$\$", re.DOTALL)
 _MATH = re.compile(r"\$[^$]*\$")
 _NOT_ENDS = re.compile(r"\b(p\. ?ex|etc|vs|cf|pàg|núm)\.|^\s*\d+\.\s", re.IGNORECASE | re.MULTILINE)
 _SENTENCE_END = re.compile(r"[.!?…]+(\s|$)")
+# The faults that are only a matter of degree, by action: a little too much help, or not quite what was asked. An action
+# that closes, shows or withholds something is missing here: not following it is not a matter of degree.
+_HELPS: frozenset[Violation] = frozenset({"excedeix_nivell_pista", "no_segueix_l_accio", "no_respon_a_l_alumne"})
+_QUESTIONS: frozenset[Violation] = frozenset({"excedeix_nivell_pista"})
+_TOLERATED: Mapping[Action, frozenset[Violation]] = {
+    "pista": _HELPS,
+    "validar_i_avancar": _HELPS,
+    "explicar_concepte": _HELPS,
+    "questionar_error": _QUESTIONS,
+    "questionar_resultat": _QUESTIONS,
+    "demanar_justificacio": _QUESTIONS,
+}
 CAS_ERROR_PROBLEM = "comprovació CAS: error intern"
+
+
+def tolerable(plan: Plan, verdict: GuardVerdict, reached: int = 0) -> bool:
+    """A rejected reply that still helps more than the authored message. A plan with its own question from the sheet has
+    a better one. `reached`: the hint level already given on the step."""
+    faults = set(verdict.violations)
+    # At the top level only the judge keeps the whole step back: too much help there may be all of it.
+    if "excedeix_nivell_pista" in faults and max(plan.hint_level, reached) >= MAX_HINT_LEVEL:
+        return False
+    return bool(faults) and not plan.suggested_question and faults <= _TOLERATED.get(plan.action, frozenset())
 
 
 def _compact(text: str) -> str:

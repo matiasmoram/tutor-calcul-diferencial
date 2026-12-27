@@ -14,14 +14,15 @@ from core.shared.llm.infra.logged_client import LoggedLLMClient
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application import turn_handler
-from core.tutoring.application.turn_handler import GUARD_TIMEOUT_PROBLEM, TurnHandler, TurnHandlerInput
+from core.tutoring.application.turn_handler import GUARD_TIMEOUT_PROBLEM, TurnHandler, TurnHandlerInput, TurnResult
 from core.tutoring.domain.exceptions import (
     ConcurrentTurnException,
     ModelOutputException,
     TurnTimeoutException,
     TutorSessionNotFoundException,
 )
-from core.tutoring.domain.services.guard import deterministic_check
+from core.tutoring.domain.services.guard import deterministic_check, tolerable
+from core.tutoring.domain.values.guard_verdict import GuardVerdict
 from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.infra.llm_diagnoser import LLMDiagnoser
@@ -264,9 +265,151 @@ async def test_a_failed_diagnosis_does_not_record_the_turn(session_provider: SQL
     assert stored.history == [] and stored.state.turns == 0
 
 
+NUANCE, SERIOUS = ["excedeix_nivell_pista"], ["revela_resultat"]
+
+
+async def _turn_with_verdicts(
+    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], **diagnosed: object
+) -> TurnResult:
+    """One turn whose drafts («Primer?», «Segon?», «Tercer?») get these violations; no violations approves the draft."""
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [diagnosis_json(**({"intencio": "demana_pista"} | diagnosed))],
+            Stage.REPLY: [{"text": t} for t in ("Primer?", "Segon?", "Tercer?")[: len(verdicts)]],
+            Stage.GUARD: [
+                {"veredicte": "rebutjat" if v else "ok", "infraccions": v, "explicacio": "x"} for v in verdicts
+            ],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    return await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))
+
+
+@pytest.mark.parametrize(
+    ("verdicts", "sent"),
+    [
+        ([NUANCE, NUANCE, []], 2),  # an approved draft is worth all the attempts
+        ([NUANCE, ["no_respon_a_l_alumne"], ["no_segueix_l_accio"]], 2),  # the last one knows every objection
+        ([NUANCE, SERIOUS, [*SERIOUS, *NUANCE]], 0),
+        ([SERIOUS, ["afirmacio_matematica_falsa"], [*NUANCE, "fa_la_feina_de_l_alumne"]], None),
+    ],
+)
+async def test_without_an_approved_draft_one_with_faults_of_degree_is_sent(
+    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], sent: int | None
+) -> None:
+    out = await _turn_with_verdicts(session_provider, verdicts)
+    assert out.trace.fallback == (sent is None) and len(out.trace.attempts) == 3
+    assert out.trace.tolerated == (sent if sent is not None and verdicts[sent] else None)
+    if sent is not None:
+        assert out.message == ("Primer?", "Segon?", "Tercer?")[sent]
+
+
+async def test_a_second_refuted_closing_is_not_answered_with_objections_either(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """Asked already for the whole argument, the turn goes on as a hint, where faults of degree are usually tolerated."""
+    steps = dict.fromkeys(EX4C.step_ids, "completat")
+    closing = diagnosis_json(
+        steps=steps,
+        intencio="proposa_resultat",
+        resultat_proposat="correcte",
+        resultat_justificat=True,
+        nivell_desorientacio="en_cami",
+    )
+    refuted: JsonObject = {"veredicte": "rebutjat", "infraccions": ["diagnostic_equivocat"], "explicacio": "x"}
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": ["no_respon_a_l_alumne"], "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [closing] * 2,
+            Stage.REPLY: [{"text": "Molt bé!"}, {"text": "Com ho justifiques?"}, {"text": "Molt bé!"}]
+            + [{"text": "I ara?"}] * 3,
+            Stage.GUARD: [refuted, OK, refuted, nuance, nuance, nuance],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    first = await t.turns.handle(TurnHandlerInput(session_id=sid, text="El límit és 0"))
+    second = await t.turns.handle(TurnHandlerInput(session_id=sid, text="El límit és 0, segur"))
+    assert first.trace.plan.action == "demanar_justificacio"
+    assert tolerable(second.trace.plan, GuardVerdict.model_validate(nuance)), second.trace.plan
+    assert second.trace.fallback and second.trace.tolerated is None
+
+
+async def test_the_level_already_reached_counts_in_a_question(session_provider: SQLModelSessionProvider) -> None:
+    """The theory released with it can be cited, and too much help can be the whole step."""
+    lost = diagnosis_json(intencio="demana_pista", nivell_desorientacio="perdut")
+    question = diagnosis_json(intencio="pregunta_conceptual", nivell_desorientacio="en_cami")
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": NUANCE, "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [lost, lost, lost, question],
+            Stage.REPLY: [{"text": "Com ho faries?"}] * 6,
+            Stage.GUARD: [OK, OK, OK, nuance, nuance, nuance],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    for text in ("no sé res", "ho he provat amb x=0 i em dona 0", "continuo igual"):
+        hint = await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))
+    target = hint.trace.plan.target_step
+    assert target and hint.trace.state.level_per_step[target] == 3
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="vaig bé?"))
+    assert out.trace.plan.hint_level == 0 and out.trace.fallback
+    assert {r.item_id for r in EX4C.step(target).theory} <= set(out.trace.allowed_theory)
+
+
+async def test_only_a_closing_can_be_refuted(session_provider: SQLModelSessionProvider) -> None:
+    """The judge is not asked about any other plan: if it says so all the same, the draft is rewritten like any other."""
+    out = await _turn_with_verdicts(session_provider, [["diagnostic_equivocat"], []])
+    assert out.message == "Segon?"
+
+
+async def test_a_rejection_without_reasons_is_not_a_fault_of_degree(session_provider: SQLModelSessionProvider) -> None:
+    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": [], "explicacio": ""}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista")],
+            Stage.REPLY: [{"text": "Pensa-hi?"}] * 3,
+            Stage.GUARD: [bad] * 3,
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    assert (await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))).trace.fallback
+
+
+async def test_a_closing_is_never_sent_with_objections(session_provider: SQLModelSessionProvider) -> None:
+    """Nor is the reply that takes its place: the judge has just refused what the diagnosis says."""
+    done = [{"pas": s.id, "estat": "completat", "cita": f"aquí faig el pas {s.id} de la solució"} for s in EX4C.steps]
+    nuance: JsonObject = {"veredicte": "rebutjat", "infraccions": NUANCE, "explicacio": "x"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [
+                diagnosis_json(
+                    estat_passos=done,
+                    pas_actual="cap",
+                    intencio="proposa_resultat",
+                    resultat_proposat="correcte",
+                    resultat_justificat=True,
+                    nivell_desorientacio="en_cami",
+                )
+            ],
+            Stage.REPLY: [{"text": "Perfecte, resolt."}] * 3 + [{"text": "Bé, com ho veus?"}] * 3,
+            Stage.GUARD: [nuance] * 6,
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    text = ". ".join(str(d["cita"]) for d in done)
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))
+    assert out.trace.fallback and not out.trace.state.closed and out.trace.plan.action == "demanar_justificacio"
+    assert len(out.trace.attempts) == 6
+
+
 async def test_fallback_delivers_the_planned_level(session_provider: SQLModelSessionProvider) -> None:
     """When every draft is rejected, the student still gets the content of the level the state records."""
-    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["no_segueix_l_accio"], "explicacio": "x"}
+    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["revela_pas_futur"], "explicacio": "x"}
     llm = ScriptedLLMClient(
         {
             Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista", nivell_desorientacio="perdut")],

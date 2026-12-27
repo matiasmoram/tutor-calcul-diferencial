@@ -74,7 +74,7 @@ async def test_the_concept_fallback_cites_the_answering_item_and_links_it(
     session_provider: SQLModelSessionProvider,
 ) -> None:
     background = EX4C.theory[0].item_id
-    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["no_segueix_l_accio"], "explicacio": "x"}
+    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["cita_teoria_incorrecta"], "explicacio": "x"}
     llm = ScriptedLLMClient(
         {
             Stage.DIAGNOSIS: [diagnosis_json(intencio="pregunta_conceptual", teoria_pregunta=[background])],

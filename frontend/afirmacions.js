@@ -110,16 +110,17 @@ function cfShell(tema) {
       el("div", { class: "marks-actions", id: "cf-actions" })));
 }
 
+// In sessionStorage: the quiz is shared, and what one student wrote must not be there for the next one.
 function cfDraftKey() { return `cf:${CF.q?.id}`; }
 function cfSaveDraft() {
-  try { localStorage.setItem(cfDraftKey(), JSON.stringify(CF.respostes)); } catch { /* storage unavailable */ }
+  try { sessionStorage.setItem(cfDraftKey(), JSON.stringify(CF.respostes)); } catch { /* storage unavailable */ }
 }
 function cfLoadDraft() {
-  try { return JSON.parse(localStorage.getItem(cfDraftKey()) || "{}") || {}; } catch { return {}; }
+  try { return JSON.parse(sessionStorage.getItem(cfDraftKey()) || "{}") || {}; } catch { return {}; }
 }
 
 function cfOblidaDraft() {
-  try { localStorage.removeItem(cfDraftKey()); } catch { /* storage unavailable */ }
+  try { sessionStorage.removeItem(cfDraftKey()); } catch { /* storage unavailable */ }
 }
 
 function cfBusy(on) {

@@ -18,7 +18,7 @@ The point is the justification: the verdict alone is worth 30% of a statement.
    `dificil` 10 statements.
 2. The quiz is one sheet: the statements numbered as a problem sheet, each with a short concept label. The student
    chooses «Cert» or «Fals» under the statement; the box for the justification appears then. Answers are kept in the
-   browser (localStorage) until the quiz is corrected.
+   tab (sessionStorage) until the quiz is corrected: another student on the same computer does not find them.
 3. A hint per statement is available on request («Pista (−15 %)»). It is recorded at once and multiplies that
    statement's points by 0.85.
 4. The student submits once from the bar at the bottom. The correction shows the score («72 / 100») at the top and,

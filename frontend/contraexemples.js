@@ -59,10 +59,10 @@ async function viewContraexemplesInici() {
 
 function ceDraftKey(id) { return `ce:${id}`; }
 function ceSaveDraft() {
-  try { localStorage.setItem(ceDraftKey(CE.repte.id), JSON.stringify(CE.entrada)); } catch { /* storage unavailable */ }
+  try { sessionStorage.setItem(ceDraftKey(CE.repte.id), JSON.stringify(CE.entrada)); } catch { /* storage unavailable */ }
 }
 function ceLoadDraft(id) {
-  try { return JSON.parse(localStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
+  try { return JSON.parse(sessionStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
 }
 
 function ceCert(prop) {

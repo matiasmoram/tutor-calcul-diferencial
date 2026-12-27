@@ -4,19 +4,30 @@ y = m x, and the directions in which the submission's paths leave the origin."""
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import BadCertificate, Ctx, H, M, T, at, parse_path
-from core.counterexamples.domain.services.deciders.one_variable import Limit, limit
-from core.counterexamples.domain.services.deciders.sampling import PROBE_DIRECTIONS
+from core.counterexamples.domain.services.deciders.one_variable import (
+    MAX_EXPANDED_DEGREE,
+    Limit,
+    expanded_degree,
+    limit,
+)
+from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS, PROBE_DIRECTIONS
+from core.counterexamples.domain.services.deciders.signs import never_negative
 
 
-def directions_to_try(ctx: Ctx) -> tuple[list[tuple[sp.Expr, sp.Expr]], bool]:
-    """The fixed directions, a direction every 7.5 degrees, the special directions (1, m) of f along y = m x, and the
-    direction in which each path of the submission leaves the origin (a feature along a line the student singled out
-    is where to look). False when the special directions could not all be found."""
+def special_directions(ctx: Ctx) -> tuple[list[tuple[sp.Expr, sp.Expr]], bool]:
+    """The usual directions, the special directions (1, m) of f along y = m x, and the direction in which each path of
+    the submission leaves the origin (a feature along a line the student singled out is where to look). False when the
+    special directions could not all be found."""
     special, complete = special_slopes(at(ctx.g, H, M * H))
-    out: list[tuple[sp.Expr, sp.Expr]] = [(sp.Integer(u), sp.Integer(w)) for u, w in PROBE_DIRECTIONS]
+    out: list[tuple[sp.Expr, sp.Expr]] = [(sp.Integer(u), sp.Integer(w)) for u, w in DIRECTIONS]
     out += [(sp.Integer(1), m) for m in special]
     out += path_directions(ctx)
     return list(dict.fromkeys(out)), complete
+
+
+def probe_directions() -> list[tuple[sp.Expr, sp.Expr]]:
+    """One every 7.5 degrees: what is left to try when the special directions, or a generic one, cannot be computed."""
+    return [(sp.Integer(u), sp.Integer(w)) for u, w in PROBE_DIRECTIONS]
 
 
 def path_directions(ctx: Ctx) -> list[tuple[sp.Expr, sp.Expr]]:
@@ -45,33 +56,51 @@ _MAX_SPECIAL = 12
 
 
 def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
-    """The real slopes m where f(h, m h) can behave differently from a generic m: the real roots of the coefficients
-    (polynomials in m) of the numerator and denominator of each piece of it that is a rational function of h (the
-    whole expression, or the arguments of the powers and functions it is built from). False when some piece that
-    depends on m is not of that kind, or there are too many roots: then the generic answer is not trusted for every
-    m."""
+    """The real slopes m where f(h, m h) can behave differently from a generic m, and whether they are all there.
+
+    Away from them, every part of f that matters for the limit has the leading term in h of a generic m. They are the
+    real roots of the coefficients (polynomials in m) of the rational functions of h that f is built from. A part that
+    matters is a denominator, or whatever is inside a function; a numerator that vanishes for some m only makes f
+    smaller. Where the leading term cannot be read (a difference of sines, sin(m)), the answer is not complete."""
     roots: set[sp.Expr] = set()
-    complete = True
 
-    def visit(e: sp.Basic) -> None:
-        nonlocal complete
-        if not complete or not e.has(M):
-            return
-        found = _coefficient_roots(e)
-        if found is not None:
+    def visit(e: sp.Basic, matters: bool) -> bool:
+        """Adds the special slopes of e; False when some may be missing."""
+        if not e.has(M):
+            return True
+        if expanded_degree(e) <= MAX_EXPANDED_DEGREE and (found := _coefficient_roots(e)) is not None:
             roots.update(found)
-        elif isinstance(e, sp.Pow) and not e.exp.has(M):
-            visit(e.base)
-        elif isinstance(e, sp.Add | sp.Mul | sp.Abs | sp.sign | sp.exp) or (isinstance(e, sp.Function) and e.has(H)):
-            for a in e.args:
-                visit(a)
-        else:  # sin(m), h**m...: zeros or singular values in m that no coefficient shows
-            complete = False
+            return True
+        if isinstance(e, sp.Pow) and not e.exp.has(M):
+            return visit(e.base, matters or e.exp.is_positive is not True)
+        if isinstance(e, sp.Mul):
+            return all([visit(a, matters) for a in e.args])
+        if isinstance(e, sp.Add):
+            # The leading terms of the summands can cancel: sin(m h) - sin(7 h) for m = 7. Not when none is negative;
+            # and, outside a denominator, not when each summand has its own finite limit.
+            alone = all(never_negative(a) for a in e.args)
+            if not alone and (matters or not all(limit(a, H).exists for a in e.args)):
+                return False
+            return all([visit(a, matters) for a in e.args])
+        if isinstance(e, sp.exp):  # never 0
+            return visit(e.args[0], True)
+        if isinstance(e, sp.Abs):
+            return visit(e.args[0], matters)
+        if isinstance(e, sp.sign) or (isinstance(e, sp.Function) and e.has(H)):
+            # In a denominator, sin(u) is 0 where u is a multiple of pi: u(m) must not settle on a value that moves.
+            return (not matters or isinstance(e, sp.sign) or _settles_on_zero(e.args)) and all(
+                [visit(a, True) for a in e.args]
+            )
+        return False  # sin(m), h**m...: zeros or singular values in m that no coefficient shows
 
-    visit(on_line)
-    if not complete or len(roots) > _MAX_SPECIAL:
+    complete = visit(on_line, False)
+    if len(roots) > _MAX_SPECIAL:
         return [], False
-    return sorted(roots, key=lambda r: float(r)), True
+    return sorted(roots, key=lambda r: float(r)), complete
+
+
+def _settles_on_zero(args: tuple[sp.Basic, ...]) -> bool:
+    return all(isinstance(a, sp.Expr) and limit(a, H).value == 0 for a in args)
 
 
 def _coefficient_roots(e: sp.Basic) -> set[sp.Expr] | None:

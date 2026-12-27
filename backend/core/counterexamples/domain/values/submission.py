@@ -119,8 +119,8 @@ def extreme_constant(e: sp.Basic) -> sp.Basic | None:
     return e if value > MAX_CONSTANT or 0 < value * MAX_CONSTANT < 1 else None
 
 
-def _exp_depth(e: sp.Basic) -> int:
-    inner = max((_exp_depth(a) for a in e.args), default=0)
+def exp_depth(e: sp.Basic) -> int:
+    inner = max((exp_depth(a) for a in e.args), default=0)
     grows = isinstance(e, _GROWING) or (isinstance(e, sp.Pow) and not e.exp.is_number)
     return inner + 1 if grows else inner
 
@@ -156,7 +156,7 @@ def _expression(text: str, what: str, allowed: set[str]) -> None:
         raise InvalidSubmissionException(f"{what}: {e}") from e
     if _has_huge_power(expr):
         raise InvalidSubmissionException(f"{what}: hi ha una potència massa gran (exponent com a molt {MAX_EXPONENT})")
-    if _exp_depth(expr) > MAX_EXP_DEPTH:
+    if exp_depth(expr) > MAX_EXP_DEPTH:
         raise InvalidSubmissionException(f"{what}: massa exponencials niades (com a molt {MAX_EXP_DEPTH})")
     if (constant := extreme_constant(expr)) is not None:
         raise InvalidSubmissionException(

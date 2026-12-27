@@ -49,3 +49,11 @@ def test_unreadable_input_is_a_422_with_the_reason(student: TestClient) -> None:
 def test_a_challenge_about_a_variety_says_which_one_the_plot_draws(student: TestClient) -> None:
     assert student.get("/api/contraexemples/hessiana-enganyosa").json()["varietat"] == {"x": "t", "y": "t**2"}
     assert student.get("/api/contraexemples/rectes-enganyoses").json()["varietat"] is None
+
+
+def test_a_formula_that_is_not_a_function_is_told_apart_from_a_property_that_fails(student: TestClient) -> None:
+    # xy/x^2 + y^2, typed without the parentheses of the denominator: the client shows it once, under the formula.
+    holed = student.post(f"{SPEC}/comprova", json={**GOOD, "funcio": "x*y/x**2+y**2"}).json()
+    assert not holed["superat"] and all(v["funcio_invalida"] for v in holed["veredictes"])
+    wrong = student.post(f"{SPEC}/comprova", json=BAD).json()
+    assert not any(v["funcio_invalida"] for v in wrong["veredictes"])

@@ -127,8 +127,9 @@ def test_found_by_simulated_students() -> None:
     # Every concrete direction works; sympy failing on a symbolic (a, b) must not reject it.
     cube = "sign(x**3+y**3)*Abs(x**3+y**3)**(1/3)"
     assert verdict("direccionals_existeixen", cube)[0] == "plausible"
-    # sympy loses a sign with atan(y/x) (the crossed derivatives are -1 and 1): undecided, never a wrong "falla".
-    assert verdict("creuades_diferents", "x*y*cos(2*atan(y/x))")[0] in ("ok", "indeterminat")
+    # The angle written as atan(y/x) does not exist on x = 0: told as a problem of the formula, not of the property.
+    status, detail = verdict("creuades_diferents", "x*y*cos(2*atan(y/x))")
+    assert status == "falla" and "no està definida" not in detail and "denominador" in detail
     # One path with a limit proves nothing about non-existence: the message says to add a second one.
     status, detail = verdict("limit_no_existeix", "x**2*y/(x**4+y**2)", camins=[{"x": "t", "y": "t**2"}])
     assert status == "indeterminat" and "segon camí" in detail

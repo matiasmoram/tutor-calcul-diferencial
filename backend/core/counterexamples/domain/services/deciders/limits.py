@@ -2,17 +2,27 @@
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import Ctx, H, M, Undecided, X, Y, at, describe, tex
+from core.counterexamples.domain.services.deciders.context import (
+    MISSING_CERTIFICATE,
+    Ctx,
+    H,
+    M,
+    Undecided,
+    X,
+    Y,
+    at,
+    describe,
+    tex,
+)
 from core.counterexamples.domain.services.deciders.directions import path_slopes, special_slopes
 from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
 from core.counterexamples.domain.services.deciders.sampling import SLOPES
-from core.counterexamples.domain.values.properties import PROPERTIES
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
 
 def _missing_paths(ctx: Ctx) -> None:
     if not ctx.cert.paths:
-        raise Undecided("Falta el certificat: " + PROPERTIES["limit_no_existeix"].help)
+        raise Undecided(MISSING_CERTIFICATE)
 
 
 def limit_refuted(ctx: Ctx, against_value: bool) -> tuple[VerdictStatus, str]:
@@ -33,7 +43,7 @@ def limit_refuted(ctx: Ctx, against_value: bool) -> tuple[VerdictStatus, str]:
     if len(found) == 2 and compare(found[0][1], found[1][1]) is False:
         return "ok", f"Els dos camins donen límits diferents: ${tex(found[0][1])}$ i ${tex(found[1][1])}$."
     if unknown:
-        raise Undecided("sympy no ha pogut calcular el límit per algun camí.")
+        raise Undecided("El verificador no ha pogut calcular el límit per algun camí.")
     if against_value:
         return (
             "indeterminat",
@@ -70,7 +80,7 @@ def _value(lim: Limit, label: str) -> sp.Expr:
     if lim.exists is False:
         raise _LineWithoutLimit(f"Per la recta ${label}$ el límit no existeix.")
     if lim.exists is None or lim.value is None:
-        raise Undecided(f"sympy no ha pogut calcular el límit per la recta ${label}$.")
+        raise Undecided(f"El verificador no ha pogut calcular el límit per la recta ${label}$.")
     return lim.value
 
 
@@ -89,18 +99,20 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     vertical = limit(at(ctx.g, 0, H), H)
     ctx.log(f"\\text{{Recta }} x=0: {describe(vertical)}")
     first = _value(vertical, "x=0")
+    special, complete = special_slopes(at(ctx.g, H, M * H))
+    generic = limit(at(ctx.g, H, M * H), H)
+    # With every special slope known and a limit for the generic one, the other fixed lines add nothing.
+    known = complete and generic.exists is True
     # Every fixed line has to have its limit before any two are compared.
-    fixed = [(_line_label(m), _along(ctx, m, _line_label(m))) for m in SLOPES]
+    fixed = [(_line_label(m), _along(ctx, m, _line_label(m))) for m in (SLOPES[:3] if known else SLOPES)]
     for label, value in fixed:
         if compare(value, first) is False:
             return _different(first, label, value)
-    special, complete = special_slopes(at(ctx.g, H, M * H))
     for m in dict.fromkeys([*special, *path_slopes(ctx)]):
         label = f"y={sp.latex(m)}\\,x"
         value = _along(ctx, m, label)
         if compare(value, first) is False:
             return _different(first, label, value)
-    generic = limit(at(ctx.g, H, M * H), H)
     shown = Limit(generic.exists, generic.value.subs(M, sp.Symbol("m"))) if generic.value is not None else generic
     ctx.log(f"\\text{{Recta }} y=mx: {describe(shown)}")
     if generic.exists is True and generic.value is not None:
@@ -113,38 +125,51 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     if not complete:
         raise Undecided(_INCOMPLETE_LINES.format(value=tex(first)))
     return "plausible", (
-        f"Per les rectes provades el límit és ${tex(first)}$; sympy no ha pogut fer el càlcul per a $m$ qualsevol."
+        f"Per les rectes provades el límit és ${tex(first)}$; el verificador no ha pogut fer el càlcul per a $m$ qualsevol."
     )
 
 
-def iterated(ctx: Ctx) -> tuple[VerdictStatus, str]:
+def _iterated(ctx: Ctx) -> list[Limit]:
+    """Along x last, then along y last."""
     results: list[Limit] = []
     for inner_var, outer_var, label in ((Y, X, "\\lim_{x\\to0}\\lim_{y\\to0}"), (X, Y, "\\lim_{y\\to0}\\lim_{x\\to0}")):
         inner = limit(ctx.g, inner_var)  # the other variable is a generic (nonzero) parameter
         outer = limit(inner.value, outer_var) if inner.exists is True and inner.value is not None else inner
         ctx.log(f"{label} f = {describe(outer)}")
         results.append(outer)
+    return results
+
+
+def iterated(ctx: Ctx, equal: bool) -> tuple[VerdictStatus, str]:
+    """Both iterated limits exist, and they are equal (or different)."""
+    results = _iterated(ctx)
     if any(r.exists is False for r in results):
         return "falla", "Algun dels límits iterats no existeix."
     if any(r.exists is None or r.value is None for r in results):
-        raise Undecided("sympy no ha pogut calcular els límits iterats.")
+        raise Undecided("El verificador no ha pogut calcular els límits iterats.")
     a, b = results[0].value, results[1].value
     assert a is not None and b is not None
     same = compare(a, b)
     if same is None:
-        raise Undecided("sympy no pot comparar els dos límits iterats.")
-    return (
-        ("ok", f"Els dos límits iterats valen ${tex(a)}$.")
-        if same
-        else (
-            "falla",
-            f"Els límits iterats són diferents: ${tex(a)}$ i ${tex(b)}$.",
-        )
-    )
+        raise Undecided("El verificador no pot comparar els dos límits iterats.")
+    if same:
+        detail = f"Els dos límits iterats valen ${tex(a)}$."
+    else:
+        detail = f"Els límits iterats són diferents: ${tex(a)}$ i ${tex(b)}$."
+    return ("ok" if same == equal else "falla"), detail
+
+
+def iterated_missing(ctx: Ctx) -> tuple[VerdictStatus, str]:
+    results = _iterated(ctx)
+    if any(r.exists is False for r in results):
+        return "ok", "Algun dels límits iterats no existeix."
+    if any(r.exists is None for r in results):
+        raise Undecided("El verificador no ha pogut calcular els límits iterats.")
+    return "falla", "Els dos límits iterats existeixen."
 
 
 _INCOMPLETE_LINES = (
-    "Per les rectes provades el límit és ${value}$, però $f$ sobre $y=mx$ no és d'un tipus on sympy pugui trobar "
+    "Per les rectes provades el límit és ${value}$, però $f$ sobre $y=mx$ no és d'un tipus on el verificador pugui trobar "
     "totes les pendents especials, i no es pot garantir per a tota $m$. Si hi ha una recta sospitosa, dona-la com a "
     "camí en un altre certificat."
 )

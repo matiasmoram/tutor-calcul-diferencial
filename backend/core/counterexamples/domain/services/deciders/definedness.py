@@ -1,117 +1,274 @@
-"""f must be a real function defined on the whole plane minus the origin."""
+"""f must be a real function defined on the whole plane minus the origin.
+
+The formula itself says where it can fail: a denominator that is 0, an even root or a logarithm of a negative number.
+Each of these conditions is proved from its shape (`signs`), or refuted at exact points, or left open; a verdict on a
+function with an open condition is never shown as proved."""
 
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from typing import Literal, NamedTuple
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import BadFunction, Undecided, X, Y, at
-from core.counterexamples.domain.services.deciders.numeric import float_function, number, real, safe
+from core.counterexamples.domain.services.deciders.context import InvalidFunction, Undecided, X, Y, at, real_roots
+from core.counterexamples.domain.services.deciders.numeric import float_function, real, safe, value_at
+from core.counterexamples.domain.services.deciders.one_variable import MAX_EXPANDED_DEGREE, expanded_degree
 from core.counterexamples.domain.services.deciders.sampling import (
     HUG_POWERS,
     PROBE_DIRECTIONS,
     SWEEP_ANGLES,
     SWEEP_RADII,
 )
+from core.counterexamples.domain.services.deciders.signs import never_negative, positive_off_origin
+from core.counterexamples.domain.values.submission import exp_depth
 
-DENOMINATOR_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
+CONDITION_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
 BISECTIONS = 50
+_LINE_STEP, _LINE_POINTS = 0.0125, 800
+_GRID_STEP, _GRID_POINTS, _DESCENT_STEPS = 0.25, 40, 80
+# Where a condition that changes no sign is looked for: (x-1)^2 + (y-1)^2 is 0 at a point no curve leads to.
+_LATTICE = tuple(sp.Rational(k, 2) for k in range(-6, 7))
 _HOLE = (
-    "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Si la fórmula té un forat (p. ex. "
-    "$\\sin(1/x)$), canvia-la per una definida a tot arreu (p. ex. $\\sin(1/(x^2+y^2))$)."
+    "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Escriu-la amb denominadors que només "
+    "s'anul·lin a l'origen (p. ex. $\\sin(1/(x^2+y^2))$ en lloc de $\\sin(1/x)$)."
 )
 _NOT_REAL = (
-    "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, i aquí pren un valor complex: una arrel "
-    "d'índex parell (sqrt, potència 1/2) o un logaritme d'un nombre negatiu, o una potència amb exponent decimal. "
-    "Les arrels d'índex senar ja són reals: cbrt(x*y) o (x*y)**(1/3) valen $-1$ a $(1,-1)$."
+    "ha de ser una funció real a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, i una arrel d'índex parell o un logaritme "
+    "d'un nombre negatiu no ho és. Posa-hi un valor absolut o un quadrat (p. ex. $\\sqrt{|x|}$). Les arrels d'índex "
+    "senar sí que són reals: $\\sqrt[3]{xy}$ val $-1$ a $(1,-1)$."
 )
+_TOTAL_FUNCTIONS = (
+    sp.exp, sp.sin, sp.cos, sp.atan, sp.sinh, sp.cosh, sp.tanh, sp.Abs, sp.sign, sp.floor, sp.Max, sp.Min,
+)  # fmt: skip
 
 
-def check_defined(g: sp.Expr) -> None:
-    """f must be a real function on the whole plane minus the origin: a hole on an axis would otherwise make a
-    difference quotient "not exist" (1/x has no partial derivative in y because it is not defined on x = 0)."""
-    # Numerically first, on a fine sweep of angles: a thin sector where f is complex (sqrt of a negative) is found.
+class _Condition(NamedTuple):
+    kind: Literal["not_zero", "not_negative"]
+    expr: sp.Expr
+
+
+def check_defined(g: sp.Expr, typed: sp.Expr) -> bool:
+    """Raises InvalidFunction where f is not a real function off the origin; True when it is proved to be one, False when
+    that rests on the points tried. `typed` is f before sympy simplifies it: x*y/y is not defined on y = 0."""
     try:
-        f_num = float_function(g, (X, Y))
-    except Exception:
-        f_num = None
-    for r in SWEEP_RADII if f_num is not None else ():
-        for theta in SWEEP_ANGLES:
-            x, y = r * math.cos(theta), r * math.sin(theta)
-            try:
-                value = complex(f_num(x, y))  # type: ignore[misc, arg-type]
-            except OverflowError:
+        conditions = list(_conditions(typed))
+    except _Unknown:
+        conditions, proved = [], False
+    else:
+        # A list, not a generator: every condition is checked, so a later one that fails is still found.
+        proved = all([_holds(c) for c in dict.fromkeys(conditions)])
+    if not proved:
+        _probe(g)
+    return proved
+
+
+class _Unknown(Exception):
+    """A part of the formula whose domain this module does not know."""
+
+
+def _computed(e: sp.Basic) -> sp.Expr:
+    value = e.doit()
+    if not isinstance(value, sp.Expr):
+        raise _Unknown
+    return real_roots(value)
+
+
+def _conditions(e: sp.Basic) -> Iterator[_Condition]:
+    for a in e.args:
+        yield from _conditions(a)
+    if isinstance(e, sp.Pow):
+        base, exponent = _computed(e.base), _computed(e.exp)
+        if isinstance(exponent, sp.Rational):
+            if exponent.q % 2 == 0:
+                yield _Condition("not_negative", base)
+            if exponent.is_negative:
+                yield from _factors(base)
+        elif not positive_off_origin(base):
+            yield _Condition("not_negative", base)
+            yield from _factors(base)
+    elif isinstance(e, sp.log):
+        base = _computed(e.args[0])
+        yield _Condition("not_negative", base)
+        yield from _factors(base)
+    elif isinstance(e, sp.tan):
+        yield _Condition("not_zero", sp.cos(_computed(e.args[0])))
+    elif isinstance(e, (sp.asin, sp.acos)):
+        yield _Condition("not_negative", 1 - _computed(e.args[0]) ** 2)
+    elif e.args and not isinstance(e, (sp.Add, sp.Mul, *_TOTAL_FUNCTIONS)) and not e.is_number:
+        raise _Unknown
+
+
+def _factors(e: sp.Basic) -> Iterator[_Condition]:
+    """e is not 0, as conditions on its factors: (y - x^2)^2 never changes sign, but y - x^2 does."""
+    if isinstance(e, sp.Mul):
+        for a in e.args:
+            yield from _factors(a)
+    elif isinstance(e, sp.Pow) and e.exp.is_number:
+        if e.exp.is_positive:  # a negative power is never 0, and its base has its own condition
+            yield from _factors(e.base)
+    elif isinstance(e, (sp.Abs, sp.sign)):
+        yield from _factors(e.args[0])
+    elif isinstance(e, sp.exp) or (e.is_number and e.is_nonzero):
+        return
+    elif isinstance(e, sp.Add) and not positive_off_origin(e) and (split := _split(e)) is not None:
+        yield from (_Condition("not_zero", f) for f in split)
+    else:
+        yield _Condition("not_zero", e)  # type: ignore[arg-type]
+
+
+def _split(e: sp.Expr) -> list[sp.Expr] | None:
+    """The irreducible factors of the numerator of a rational function; None when e is not one, or is too big."""
+    if not e.is_rational_function(X, Y) or expanded_degree(e) > MAX_EXPANDED_DEGREE:
+        return None
+    try:
+        numerator = sp.Poly(sp.fraction(sp.together(e))[0], X, Y, domain="QQ")
+        factors = numerator.factor_list()[1]
+    except (sp.PolynomialError, sp.CoercionFailed, NotImplementedError):
+        return None
+    # The factor as the student wrote it when there is only one: expanded, floats lose the sign of (y-x^4)^2+x^20.
+    return [f.as_expr() for f, _ in factors] if len(factors) > 1 or any(n > 1 for _, n in factors) else None
+
+
+def _holds(c: _Condition) -> bool:
+    """True when proved, False when open; raises InvalidFunction at an exact point where the condition fails."""
+    if c.kind == "not_negative":
+        if never_negative(c.expr) or positive_off_origin(c.expr):
+            return True
+        negative = _signs(c.expr).get(False)
+        if negative is not None:
+            x, y = negative
+            raise InvalidFunction(f"$f$ no és real a $(x,y)\\approx({x:.3g}, {y:.3g})$: {_NOT_REAL}")
+        return False
+    if positive_off_origin(c.expr) or positive_off_origin(-c.expr):
+        return True
+    shown = sp.latex(c.expr)
+    seen = _signs(c.expr)
+    if len(seen) == 2:
+        if _jumps(float_function(c.expr, (X, Y)), seen[True], seen[False]):
+            raise Undecided(
+                f"El denominador de $f$, ${shown}$, canvia de signe fent un salt, i no s'ha pogut decidir "
+                "si s'anul·la en algun punt."
+            )
+        raise InvalidFunction(
+            f"${shown}$ apareix en un denominador (o en un logaritme) i s'anul·la en alguna corba fora de l'origen: "
+            f"$f$ {_HOLE}"
+        )
+    for x in _LATTICE:
+        for y in _LATTICE:
+            if (x or y) and at(c.expr, x, y).is_zero:
+                raise InvalidFunction(
+                    f"${shown}$ apareix en un denominador (o en un logaritme) i s'anul·la a $({sp.latex(x)}, "
+                    f"{sp.latex(y)})$: $f$ {_HOLE}"
+                )
+    if (touched := _touches_zero(c.expr)) is not None:
+        raise Undecided(
+            f"El denominador de $f$, ${shown}$, sembla que s'anul·la a prop de $({touched[0]:.3g}, {touched[1]:.3g})$. "
+            "Fes-ne servir un que només pugui valer 0 a l'origen."
+        )
+    return False
+
+
+def _touches_zero(e: sp.Expr) -> tuple[float, float] | None:
+    """A point where |e| comes down to 0 without changing sign, as 1 + sin(x) does, found with floats on the axes, the
+    diagonals and a grid: enough to doubt, not to decide."""
+    e_num = float_function(e, (X, Y))
+    for u, w in ((1, 0), (0, 1), (1, 1), (1, -1)):
+
+        def size(t: float, u: int = u, w: int = w) -> float:
+            v = real(safe(e_num, u * t, w * t))
+            return math.inf if v is None else abs(v)
+
+        steps = [_LINE_STEP * k for k in range(-_LINE_POINTS, _LINE_POINTS + 1)]
+        sizes = [size(t) for t in steps]
+        for k in range(1, len(steps) - 1):
+            if not sizes[k] <= min(sizes[k - 1], sizes[k + 1]) or abs(steps[k]) < 2 * _LINE_STEP:
                 continue
-            except (ValueError, ZeroDivisionError, TypeError):
-                value = complex(math.nan)
-            if math.isnan(value.real) or abs(value.imag) > 1e-9 * max(1.0, abs(value.real)):
-                where = f"(x,y)\\approx({x:.3g}, {y:.3g})"
-                raise BadFunction(_undefined_at(g, sp.Rational(x), sp.Rational(y), where))
-    _check_denominator(g)
-    for u, w in PROBE_DIRECTIONS:
-        for h in (sp.Rational(1, 10), sp.Rational(1, 1000)):
-            value = at(g, h * u, h * w)
-            if value.has(sp.zoo, sp.nan) or number(value) in (
-                None,
-                math.inf,
-                -math.inf,
-            ):
-                raise BadFunction(_undefined_at(g, h * u, h * w, f"({sp.latex(h * u)}, {sp.latex(h * w)})"))
+            a, b = steps[k - 1], steps[k + 1]
+            for _ in range(BISECTIONS):
+                p, q = a + (b - a) / 3, b - (b - a) / 3
+                a, b = (a, q) if size(p) < size(q) else (p, b)
+            if size((a + b) / 2) < 1e-13 * max(sizes[k - 1], sizes[k + 1]):
+                return u * (a + b) / 2, w * (a + b) / 2
+    return _touches_zero_on_the_grid(e_num)
 
 
-def _undefined_at(g: sp.Expr, x: sp.Expr, y: sp.Expr, where: str) -> str:
-    """Why f is not a valid answer at (x, y): a value that is not real (sqrt of a negative) or no value (a hole)."""
+def _touches_zero_on_the_grid(e_num: Callable[..., object]) -> tuple[float, float] | None:
+    """The same for a zero in the open plane, as that of 2 + sin(x) + cos(y): from each lowest point of a grid, down by
+    halving steps."""
+
+    def size(p: tuple[float, float]) -> float:
+        v = real(safe(e_num, *p))
+        return math.inf if v is None else abs(v)
+
+    ks = range(-_GRID_POINTS, _GRID_POINTS + 1)
+    sizes = {(i, j): size((i * _GRID_STEP, j * _GRID_STEP)) for i in ks for j in ks}
+    around = [(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
+    for (i, j), here in sizes.items():
+        near = [sizes.get((i + a, j + b), -math.inf) for a, b in around]
+        if here > min(near) or not math.isfinite(here):
+            continue
+        point, best, step = (i * _GRID_STEP, j * _GRID_STEP), here, _GRID_STEP / 2
+        for _ in range(_DESCENT_STEPS):
+            lower = min(((point[0] + a * step, point[1] + b * step) for a, b in around), key=size)
+            if size(lower) < best:
+                point, best = lower, size(lower)
+            else:
+                step /= 2
+        # Down to the origin itself there is nothing to doubt.
+        if best < 1e-13 * max(near) and math.hypot(*point) > 1:
+            return point
+    return None
+
+
+def _signs(e: sp.Expr) -> dict[bool, tuple[float, float]]:
+    """A point where e is positive (True) and one where it is negative (False), those that are found. Near the origin
+    first, then away from it.
+
+    e is kept as written (no expansion: (y-x^4)^2+x^20 expanded loses its sign to rounding), floats only find
+    candidates, and a sign counts only once confirmed at an exact point."""
     try:
-        value = complex(sp.N(at(g, x, y), 30))
-    except (TypeError, ValueError, OverflowError, ZeroDivisionError):
-        value = complex(math.nan)
-    if math.isfinite(abs(value)) and abs(value.imag) > 1e-12 * max(1.0, abs(value.real)):
-        return f"$f$ no és real a ${where}$: {_NOT_REAL}"
-    return f"$f$ no està definida a ${where}$: {_HOLE}"
-
-
-def _check_denominator(g: sp.Expr) -> None:
-    """A denominator that is positive at a point and negative at another vanishes on the way: f has a hole along a curve
-    (x^4/(y-x^2) is undefined on the whole parabola, 1/(1-x) on a line), which no fixed set of probe points can be
-    relied on to hit. Near the origin first, then away from it.
-
-    The denominator is kept as written (no expansion: (y-x^4)^2+x^20 expanded loses its sign to rounding), floats
-    only find candidates, and a sign change counts only once confirmed at exact points to 50 digits. One that jumps over
-    zero (floor, sign) proves nothing."""
-    try:
-        den = sp.fraction(sp.together(g))[1]
+        e_num = float_function(e, (X, Y))
     except Exception:
-        return
-    if not den.free_symbols:
-        return
-    try:
-        d_num = float_function(den, (X, Y))
-    except Exception:
-        return
+        return {}
     seen: dict[bool, tuple[float, float]] = {}
-    for r in DENOMINATOR_RADII:
+    for r in CONDITION_RADII:
         thetas = (
             *SWEEP_ANGLES,
             *(b + s * r**p for b in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2) for s in (1, -1) for p in HUG_POWERS),
         )
         for theta in thetas:
             x, y = r * math.cos(theta), r * math.sin(theta)
-            v = real(safe(d_num, x, y))
+            v = real(safe(e_num, x, y))
             if v is None or not math.isfinite(v) or v == 0 or (v > 0) in seen:
                 continue
-            exact = number(sp.N(den.subs({X: sp.Rational(x), Y: sp.Rational(y)}), 50))
+            exact = value_at(e, {X: sp.Rational(x), Y: sp.Rational(y)})
             if exact is not None and exact != 0:
-                seen[exact > 0] = (x, y)
-            if len(seen) == 2 and _jumps(d_num, seen[True], seen[False]):
-                raise Undecided(
-                    f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe fent un salt, i no s'ha pogut decidir "
-                    "si s'anul·la en algun punt."
-                )
+                seen[bool(exact > 0)] = (x, y)
             if len(seen) == 2:
-                raise BadFunction(
-                    f"El denominador de $f$, ${sp.latex(den)}$, canvia de signe, així que s'anul·la en alguna "
-                    f"corba, i $f$ {_HOLE}"
-                )
+                return seen
+    return seen
+
+
+def _probe(g: sp.Expr) -> None:
+    """f at many points, when its domain is not proved: on a fine sweep of angles with floats, then along the probe
+    directions. A point counts as a hole only when the exact value there is not a real number: x^60/(x^60+y^60) is 0/0 in
+    floats, and exp(1/(x^2+y^2)) too big for one."""
+    try:
+        f_num = float_function(g, (X, Y))
+    except Exception:
+        f_num = None
+    # exp(exp(1/r^2)) has no exact value that fits in memory at the small radii.
+    nested = exp_depth(g) >= 2
+    for r in SWEEP_RADII if f_num is not None and not nested else ():
+        for theta in SWEEP_ANGLES:
+            x, y = r * math.cos(theta), r * math.sin(theta)
+            value = real(safe(f_num, x, y))  # type: ignore[arg-type]
+            if value is None and value_at(g, {X: sp.Rational(x), Y: sp.Rational(y)}) is None:
+                raise InvalidFunction(f"$f$ no està definida a $(x,y)\\approx({x:.3g}, {y:.3g})$: {_HOLE}")
+    for u, w in PROBE_DIRECTIONS:
+        for h in (sp.Rational(1, 10),) if nested else (sp.Rational(1, 10), sp.Rational(1, 1000)):
+            if value_at(g, {X: h * u, Y: h * w}) is None:
+                raise InvalidFunction(f"$f$ no està definida a $({sp.latex(h * u)}, {sp.latex(h * w)})$: {_HOLE}")
 
 
 def _jumps(f: Callable[..., object], a: tuple[float, float], b: tuple[float, float]) -> bool:

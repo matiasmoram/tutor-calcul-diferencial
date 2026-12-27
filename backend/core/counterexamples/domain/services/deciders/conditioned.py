@@ -7,6 +7,7 @@ they are only computed for an f that is smooth by construction (see `smooth`).""
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import (
+    MISSING_CERTIFICATE,
     BadCertificate,
     BadFunction,
     Ctx,
@@ -19,11 +20,11 @@ from core.counterexamples.domain.services.deciders.context import (
     tex,
 )
 from core.counterexamples.domain.services.deciders.one_variable import compare, limit
-from core.counterexamples.domain.values.properties import PROPERTIES, VARIETY
+from core.counterexamples.domain.values.properties import VARIETY
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
 MAX_ORDER = 12
-_ENTIRE = (sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.atan)
+_ENTIRE = (sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
 _ZERO = sp.Integer(0)
 
 
@@ -34,15 +35,24 @@ def at_origin(e: sp.Basic) -> sp.Expr:
 
 
 def _smooth_by_construction(e: sp.Basic) -> bool:
-    """Built from polynomials with operations that keep every derivative near the origin. Sufficient, not necessary."""
+    """Built from polynomials with operations that keep the second derivatives continuous near the origin. Sufficient,
+    not necessary."""
     if not e.free_symbols or isinstance(e, sp.Symbol):
         return True
+    if isinstance(e, (sp.Abs, sp.sign)):  # flat or odd around 0 only: away from it, u or -u
+        return _smooth_by_construction(e.args[0]) and _sign(at_origin(e.args[0])) is not None
+    if (rest := _without_smooth_corners(e)) is not None:
+        return _smooth_by_construction(rest)
     if not all(_smooth_by_construction(a) for a in e.args):
         return False
     if isinstance(e, (sp.Add, sp.Mul, *_ENTIRE)):
         return True
     if isinstance(e, sp.log):
         return _sign(at_origin(e.args[0])) == 1
+    if isinstance(e, sp.tan):
+        return _sign(at_origin(sp.cos(e.args[0]))) is not None
+    if isinstance(e, (sp.asin, sp.acos)):
+        return _sign(at_origin(1 - e.args[0] ** 2)) == 1  # type: ignore[operator]
     if isinstance(e, sp.Pow) and e.exp.is_number:
         if e.exp.is_Integer and e.exp.is_nonnegative:
             return True
@@ -51,10 +61,26 @@ def _smooth_by_construction(e: sp.Basic) -> bool:
     return isinstance(e, sp.Pow) and _sign(at_origin(e.base)) == 1
 
 
+def _without_smooth_corners(e: sp.Basic) -> sp.Expr | None:
+    """|u|^p u^k with p + k > 2 has continuous second derivatives although |u| has a corner: x^3 |x|, |x|^3. What is
+    left of the product e without those factors; None when e has no such factor."""
+    powers = [f.as_base_exp() for f in sp.Mul.make_args(e)]  # type: ignore[arg-type]
+    for corner in {b for b, _ in powers if isinstance(b, sp.Abs)}:
+        u = corner.args[0]
+        used = [(b, p) for b, p in powers if b in (corner, u)]
+        if (
+            all(p.is_positive and (b == corner or p.is_Integer) for b, p in used)
+            and sum(p for _, p in used) > 2
+            and _smooth_by_construction(u)
+        ):
+            return sp.Mul(*(b**p for b, p in powers if b not in (corner, u)))
+    return None
+
+
 def _is_zero(value: sp.Expr) -> bool:
     zero = compare(value, _ZERO)
     if zero is None:
-        raise Undecided(f"sympy no pot decidir si ${tex(value)}$ és $0$.")
+        raise Undecided(f"El verificador no pot decidir si ${tex(value)}$ és $0$.")
     return zero
 
 
@@ -71,7 +97,7 @@ def smooth(ctx: Ctx) -> tuple[VerdictStatus, str]:
         if not _smooth_by_construction(simpler):
             raise Undecided(
                 "No es pot garantir que $f$ sigui $\\mathcal{C}^2$ a prop de l'origen. Fes-la amb polinomis, $\\exp$, "
-                "$\\sin$, $\\cos$ o quocients amb el denominador no nul a l'origen."
+                "$\\sin$, $\\cos$, $\\log$ o quocients amb el denominador no nul a l'origen."
             )
         ctx.g = simpler
     value = sp.simplify(at_origin(ctx.g))
@@ -81,7 +107,7 @@ def smooth(ctx: Ctx) -> tuple[VerdictStatus, str]:
             f"$f$ no és contínua: a prop de l'origen tendeix a ${tex(value)}$, però $f(0,0) = {tex(ctx.c)}$.",
         )
     if compare(value, ctx.c) is None:
-        raise Undecided("sympy no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
+        raise Undecided("El verificador no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
     return "ok", "$f$ es fa amb operacions que conserven totes les derivades a prop de l'origen."
 
 
@@ -94,7 +120,7 @@ def _require_smooth(ctx: Ctx) -> None:
 def _partial(ctx: Ctx, *variables: sp.Symbol) -> sp.Expr:
     value = sp.simplify(at_origin(sp.diff(ctx.g, *variables)))
     if not value.is_real:
-        raise Undecided("sympy no ha pogut calcular les derivades a l'origen.")
+        raise Undecided("El verificador no ha pogut calcular les derivades a l'origen.")
     return value
 
 
@@ -157,6 +183,20 @@ def f_hessian_positive_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
     )
 
 
+def f_hessian_semidefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
+    """q >= 0 on the plane: both diagonal terms and the determinant are >= 0."""
+    _require_smooth(ctx)
+    a, b, d = _hessian(ctx)
+    det = sp.simplify(a * d - b**2)
+    for name, value in (("f_{xx}(0,0)", a), ("f_{yy}(0,0)", d), ("\\det Hf(0,0)", det)):
+        if not _is_zero(value) and _sign(sp.N(value, 30)) != 1:
+            return "falla", f"${name} = {tex(value)} < 0$: $q_{{Hf(0,0)}}$ pren valors negatius."
+    return "ok", (
+        f"$f_{{xx}}(0,0) = {tex(a)}$, $f_{{yy}}(0,0) = {tex(d)}$ i $\\det Hf(0,0) = {tex(det)}$ són $\\ge0$: "
+        "$q_{Hf(0,0)}$ no pren cap valor negatiu."
+    )
+
+
 def lagrangian_null_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
     a, _, _ = _hessian_of_lagrangian(ctx)
     return "ok" if _is_zero(a) else "falla", f"$T_M(0,0)=\\langle(1,0)\\rangle$ i $q_{{HF(0,0)}}(1,0) = {tex(a)}$."
@@ -169,7 +209,7 @@ def lagrangian_indefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
         return "ok", f"$\\det HF(0,0) = {tex(det)} < 0$: $q_{{HF(0,0)}}$ és indefinida."
     if det.is_nonnegative:
         return "falla", f"$\\det HF(0,0) = {tex(det)} \\ge 0$: $q_{{HF(0,0)}}$ no és indefinida."
-    raise Undecided("sympy no pot decidir el signe de $\\det HF(0,0)$.")
+    raise Undecided("El verificador no pot decidir el signe de $\\det HF(0,0)$.")
 
 
 def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
@@ -179,6 +219,11 @@ def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
         return None
     shown = sp.factor(sp.expand(phi)) if phi.is_polynomial(T) else sp.simplify(phi)
     ctx.log(f"{name} = {sp.latex(shown)}")
+    if phi.is_polynomial(T):  # the lowest power decides, whatever its order
+        (order,), lowest = sp.Poly(phi, T).terms()[-1]
+        sign = _sign(lowest)
+        if sign is not None:
+            return sign * (-1) ** order, sign
     for order in range(1, MAX_ORDER + 1):
         right = _coefficient(phi, order, "+")
         if right is None:
@@ -191,7 +236,7 @@ def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
             break
         ctx.log(f"\\lim_{{t\\to0}} \\frac{{{name}}}{{t^{{{order}}}}} = {tex(right)}")
         return before * (-1) ** order, after
-    raise Undecided("sympy no ha pogut trobar el signe a prop de l'origen.")
+    raise Undecided("El verificador no ha pogut trobar el signe a prop de l'origen.")
 
 
 def _coefficient(phi: sp.Expr, order: int, side: str) -> sp.Expr | None:
@@ -235,10 +280,13 @@ def no_conditioned_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
 def no_free_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
     """By witnesses: along the student's paths f takes values above and below f(0,0) as near the origin as wanted."""
     if not ctx.cert.paths:
-        raise Undecided("Falta el certificat: " + PROPERTIES["no_extrem_lliure"].help)
+        raise Undecided(MISSING_CERTIFICATE)
     signs: set[int] = set()
     for i, px, py in ctx.paths():
-        phi = at(ctx.g, px, py) - ctx.c
+        # t = s^6 covers the same points for t > 0, and makes sqrt(t) and cbrt(t) powers of s.
+        half = sp.Dummy("s", positive=True)
+        in_s: sp.Expr = sp.powdenest((at(ctx.g, px, py) - ctx.c).subs(T, half**6))  # type: ignore[assignment]
+        phi = in_s.subs(half, T)
         try:
             sides = _sides(ctx, phi, f"f({sp.latex(px)},{sp.latex(py)})-f(0,0)")
         except Undecided as e:

@@ -8,9 +8,16 @@ from core.counterexamples.domain.ports import PropertyChecker
 from core.counterexamples.domain.services.deciders import check_property, undecided
 from core.counterexamples.domain.values.submission import PropertyCheck
 from core.counterexamples.domain.values.verdict import PropertyVerdict
-from core.shared.math.infra.sympy_pool import POOL_UNAVAILABLE, UNAVAILABLE_DETAIL, SympyCheckPool
+from core.shared.math.infra.sympy_pool import POOL_UNAVAILABLE, TIMEOUT_DETAIL, UNAVAILABLE_DETAIL, SympyCheckPool
 
 CACHE_SIZE = 512
+
+# What the student reads when the pool gives up on a property.
+TOO_SLOW = (
+    "El càlcul ha trigat massa i s'ha aturat. Prova una fórmula més simple per a la mateixa idea: menys funcions l'una "
+    "dins de l'altra, exponents més petits."
+)
+NOT_NOW = "El verificador no està disponible ara mateix. Torna-ho a provar d'aquí a un moment."
 
 
 class VerdictCache:
@@ -56,7 +63,7 @@ class PoolPropertyChecker(PropertyChecker):
         given_up: set[int] = set()
 
         def gave_up(check: PropertyCheck, reason: str) -> PropertyVerdict:
-            verdict = undecided(check, reason)
+            verdict = undecided(check, TOO_SLOW if reason == TIMEOUT_DETAIL else NOT_NOW)
             given_up.add(id(verdict))
             return verdict
 

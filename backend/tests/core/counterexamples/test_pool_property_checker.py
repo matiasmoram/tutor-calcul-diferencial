@@ -6,8 +6,8 @@ from core.counterexamples.application.submission_grader import SubmissionGrader,
 from core.counterexamples.domain.values.spec_id import SpecId
 from core.counterexamples.domain.values.submission import Certificate, Path, PropertyCheck
 from core.counterexamples.domain.values.verdict import PropertyVerdict
-from core.counterexamples.infra.pool_property_checker import PoolPropertyChecker, VerdictCache
-from core.shared.math.infra.sympy_pool import TIMEOUT_DETAIL, UNAVAILABLE_DETAIL, SympyCheckPool
+from core.counterexamples.infra.pool_property_checker import NOT_NOW, TOO_SLOW, PoolPropertyChecker, VerdictCache
+from core.shared.math.infra.sympy_pool import SympyCheckPool
 from tests.fixtures.counterexamples import authored_challenges
 
 DISCONTINUOUS = PropertyCheck(
@@ -18,6 +18,15 @@ DISCONTINUOUS = PropertyCheck(
 )
 PARTIALS = PropertyCheck(
     kind="parcials_existeixen", function="x*y/(x**2+y**2)", origin_value="0", certificate=Certificate()
+)
+
+
+# Seconds of work: thousands of points and dozens of limits.
+SLOW = PropertyCheck(
+    kind="continua",
+    function="sin(x)*exp(y)*cbrt(x*y)",
+    origin_value="0",
+    certificate=Certificate(bound="9*r"),
 )
 
 
@@ -43,7 +52,7 @@ async def test_only_the_misses_go_to_the_pool() -> None:
     # DISCONTINUOUS is a miss: it reaches the closed pool, which cannot decide it (and it is not cached).
     again, miss = await PoolPropertyChecker(closed_pool(), cache=cache).check([PARTIALS, DISCONTINUOUS])
     assert again == hit
-    assert miss.status == "indeterminat" and miss.detail == UNAVAILABLE_DETAIL and len(cache) == 1
+    assert miss.status == "indeterminat" and miss.detail == NOT_NOW and len(cache) == 1
 
 
 async def test_a_pool_whose_workers_keep_dying_leaves_the_properties_undecided(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -55,17 +64,17 @@ async def test_a_pool_whose_workers_keep_dying_leaves_the_properties_undecided(m
 
     monkeypatch.setattr(pool, "_submit", broken)
     [verdict] = await PoolPropertyChecker(pool, cache=VerdictCache()).check([DISCONTINUOUS])
-    assert verdict.status == "indeterminat" and verdict.detail == UNAVAILABLE_DETAIL
+    assert verdict.status == "indeterminat" and verdict.detail == NOT_NOW
 
 
 async def test_a_timed_out_check_is_not_cached() -> None:
     cache = VerdictCache()
     pool = SympyCheckPool(max_workers=1, timeout_s=0.001)
     try:
-        [verdict] = await PoolPropertyChecker(pool, cache=cache).check([DISCONTINUOUS])
+        [verdict] = await PoolPropertyChecker(pool, cache=cache).check([SLOW])
     finally:
         pool.close()
-    assert verdict.status == "indeterminat" and verdict.detail == TIMEOUT_DETAIL
+    assert verdict.status == "indeterminat" and verdict.detail == TOO_SLOW
     assert len(cache) == 0
 
 

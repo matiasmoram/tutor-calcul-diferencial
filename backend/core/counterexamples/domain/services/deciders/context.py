@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.numeric import number
+from core.counterexamples.domain.services.deciders.numeric import value_at
 from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
 from core.counterexamples.domain.values.submission import MAX_CONSTANT, Certificate, Path, extreme_constant
 from core.shared.math.sympy_checks import SYMBOLS, InvalidExpression, parse
@@ -20,6 +20,9 @@ M = sp.Dummy("m", real=True)
 THETA = sp.Dummy("theta", real=True)
 
 
+MISSING_CERTIFICATE = "Falta el certificat: omple els camps d'aquesta propietat."
+
+
 class Undecided(Exception):
     pass
 
@@ -29,7 +32,11 @@ class BadCertificate(Exception):
 
 
 class BadFunction(Exception):
-    """f itself is not a valid answer (undefined off the origin, f(0,0) not a real number): "falla"."""
+    """f does not have the property, whatever the certificate: "falla"."""
+
+
+class InvalidFunction(BadFunction):
+    """f itself is not a valid answer (undefined off the origin, f(0,0) not a real number): no property of it is judged."""
 
 
 def at(g: sp.Expr, px: sp.Expr | int, py: sp.Expr | int) -> sp.Expr:
@@ -77,9 +84,10 @@ class Ctx:
         on_path = at(expr, px, py)
         # A path through a hole of f (a zero of a denominator, a log of a negative) proves nothing about the limit.
         for k in (2, 3, 4, 5, 7):
-            value = on_path.subs(T, sp.Rational(1, 10**k))
-            if value.has(sp.zoo, sp.nan, sp.oo, -sp.oo) or number(value) is None:
-                raise BadCertificate(f"${what}$ no està definida sobre el camí {i} (per exemple a $t=10^{{-{k}}}$).")
+            if value_at(on_path, {T: sp.Rational(1, 10**k)}) is None:
+                raise BadCertificate(
+                    f"No s'ha pogut calcular ${what}$ sobre el camí {i} (a $t=10^{{-{k}}}$): potser no hi està definida."
+                )
         lim = limit(on_path, T, "+")
         self.log(f"\\text{{Camí {i}: }}\\lim_{{t\\to0^+}} {what}({sp.latex(px)}, {sp.latex(py)}) = {describe(lim)}")
         return lim
@@ -97,7 +105,15 @@ def parse_expression(text: str, allowed: set[str], what: str) -> sp.Expr:
             f"{what}: la constant ${sp.latex(constant)}$ és massa gran o massa petita "
             f"(com a molt {MAX_CONSTANT:g} en valor absolut, i no per sota de {1 / MAX_CONSTANT:g})."
         )
-    return expr
+    return real_roots(expr)
+
+
+def parse_as_typed(text: str) -> sp.Expr:
+    """The formula before sympy simplifies it, where x*y/y still has its denominator."""
+    try:
+        return parse(text, evaluate=False, exact_decimals=True)
+    except InvalidExpression as e:
+        raise InvalidFunction(f"La funció: {e}") from e
 
 
 def real_roots(expr: sp.Expr) -> sp.Expr:

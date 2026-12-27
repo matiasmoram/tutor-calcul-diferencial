@@ -47,7 +47,8 @@ async def get_proof(
 async def check_order(
     proof_id: str, body: OrderRequest, checker: OrderChecker = Depends(_get_order_checker)
 ) -> CheckedOrderResponse:
-    """Rate limited so that the order cannot be found by trying them all."""
+    """Marks the lines sent, finished or not. Sent one at a time, they tell which ones are wrong: a few requests are
+    enough, and that is fine, because nothing is graded or kept. The rate limit only bounds the load on the server."""
     checked = await checker.check(OrderCheckerInput(proof_id=proof_id_of(proof_id), order=body.ordre))
     return CheckedOrderResponse.from_entity(checked)
 

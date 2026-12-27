@@ -28,7 +28,7 @@ const CE_SINTAXI = [
 ];
 
 // `enviant` is the challenge whose check is in flight (null when none).
-const CE = { reptes: null, repte: null, entrada: null, resultat: null, enviant: null, plot: null, dock: null, activa: null };
+const CE = { reptes: null, repte: null, entrada: null, resultat: null, enviant: null, plot: null, dock: null, activa: null, versio: 0 };
 
 async function getCeReptes() {
   CE.reptes ??= await api("/api/contraexemples");
@@ -70,10 +70,10 @@ async function viewContraexemplesInici() {
 
 function ceDraftKey(id) { return `ce:${id}`; }
 function ceSaveDraft() {
-  try { localStorage.setItem(ceDraftKey(CE.repte.id), JSON.stringify(CE.entrada)); } catch { /* storage unavailable */ }
+  try { sessionStorage.setItem(ceDraftKey(CE.repte.id), JSON.stringify(CE.entrada)); } catch { /* storage unavailable */ }
 }
 function ceLoadDraft(id) {
-  try { return JSON.parse(localStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
+  try { return JSON.parse(sessionStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
 }
 
 function ceCert(prop) {
@@ -98,15 +98,31 @@ async function viewContraexemple(id) {
 
 function ceInput(label, value, onInput, attrs = {}) {
   const input = el("input", { type: "text", class: "field ce-input", spellcheck: "false", autocomplete: "off", autocapitalize: "off", maxlength: String(CE_MAX), value, ...attrs });
-  input.addEventListener("input", () => { onInput(input.value); ceSaveDraft(); cePlot(); ceError(null); ceAntic(); });
+  input.addEventListener("input", () => { onInput(input.value); ceCanvi(); });
   return el("label", { class: "ce-field" }, math(el("span", { class: "ce-label", text: label })), input);
 }
 
-function ceAntic() {
-  // The verdicts on the page are about what was sent: once the answer changes they fade, and the bar says so.
-  if (!CE.resultat || CE.enviant) return;
-  $("#view-contraexemples .ce-scroll").classList.add("antic");
-  $("#ce-status").textContent = "Has canviat la resposta: torna a comprovar.";
+const CE_CANVIAT = "Has canviat la resposta: torna a comprovar.";
+
+function ceCanvi() {
+  // Every edit of the answer goes through here: the function, f(0,0), a certificate, the partial derivative chosen.
+  CE.versio++;
+  ceSaveDraft();
+  cePlot();
+  ceError(null);
+  ceRetira();
+}
+
+function ceRetira() {
+  // A verdict is about the text that was sent. Once the text is another one there is no verdict: nothing of it stays, nor
+  // the solution that passing had opened.
+  if (!CE.resultat) return;
+  const superat = CE.resultat.superat;
+  CE.resultat = null;
+  const root = $("#view-contraexemples");
+  root.querySelectorAll(`.ce-verdict, .ce-resum, .ce-invalida${superat ? ", .ce-exemple" : ""}`).forEach((n) => n.remove());
+  root.querySelectorAll(".ce-prop").forEach((n) => n.classList.remove("right", "wrong"));
+  $("#ce-status").textContent = CE_CANVIAT;
 }
 
 function ceLectura(parts, inputs) {
@@ -148,7 +164,7 @@ function ceCertificate(prop) {
     const select = el("select", { class: "field ce-input mid", "data-prop": prop.id },
       ...["x", "y"].map((v) => el("option", { value: v, text: `∂f/∂${v}` })));
     select.value = cert.parcial;
-    select.addEventListener("change", () => { cert.parcial = select.value; ceSaveDraft(); });
+    select.addEventListener("change", () => { cert.parcial = select.value; ceCanvi(); });
     body.append(el("label", { class: "ce-field" }, el("span", { class: "ce-label", text: "Derivada parcial" }), select), cePaths(cert, 2, prop.id));
   }
   if (prop.certificat === "fita") body.append(ceLectura(() => [["G(r)", cert.fita, ["r"]]], body));
@@ -458,12 +474,15 @@ async function ceComprova() {
   }
   ceError(null);
   CE.enviant = r;
+  const versio = CE.versio;
   $("#ce-comprova").disabled = true;
   $("#ce-status").textContent = "Comprovant… Pot trigar fins a mig minut.";
   try {
     const resultat = await api(`/api/contraexemples/${r.id}/comprova`, { method: "POST", body: JSON.stringify(body) });
     // Verdicts are indexed by property position: they must never be painted onto another challenge.
     if (CE.repte !== r) return;
+    // Nor onto an answer that was edited meanwhile.
+    if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
     CE.resultat = resultat;
     CE.plot?.destroy();
     CE.plot = null;
@@ -482,11 +501,12 @@ async function ceComprova() {
     const be = resultat.veredictes.filter((v) => ["ok", "plausible"].includes(v.estat)).length;
     const avis = $("#ce-status");
     // The bar is new too: a screen reader only announces what changes in it once it is there.
-    setTimeout(() => { avis.textContent = resultat.superat ? "Repte superat"
+    setTimeout(() => { if (CE.resultat === resultat) avis.textContent = resultat.superat ? "Repte superat"
       : resultat.veredictes.some((v) => v.funcio_invalida) ? "La fórmula no serveix"
         : `Encara no: ${be} de ${resultat.veredictes.length} propietats`; }, 100);
   } catch (err) {
     if (CE.repte !== r) return;
+    if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
     $("#ce-status").textContent = err.status === 422 ? "" : err.message;
     if (err.status === 422) ceError(err);
   } finally {

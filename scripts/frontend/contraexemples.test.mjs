@@ -38,3 +38,39 @@ test("an error says what to change, and in which field", () => {
     assert.throws(() => f(typed), (e) => { assert.match(e.message, message); assert.equal(e.camp, "funcio"); return true; }, typed);
   }
 });
+
+/* ---------- a verdict is about the text that was sent ---------- */
+
+const CE = vm.runInThisContext("CE");
+const node = () => ({ textContent: "", disabled: false, removed: false, classes: new Set(["right"]), classList: { remove() {} }, remove() { this.removed = true; } });
+
+function page() {
+  // Just enough of a page: the bar, one verdict, and what the code asks for by selector.
+  const status = node(), verdict = node(), button = node();
+  const root = { querySelectorAll: (s) => (s.includes(".ce-verdict") ? [verdict] : []), querySelector: () => null };
+  globalThis.$ = (s) => ({ "#ce-status": status, "#ce-comprova": button, "#view-contraexemples": root })[s] ?? node();
+  Object.assign(CE, { repte: { id: "x", propietats: [] }, entrada: { funcio: "xy", valor: "0", certificats: {} }, resultat: null, enviant: null, plot: null });
+  return { status, verdict };
+}
+
+test("any edit withdraws the verdict", () => {
+  const { status, verdict } = page();
+  CE.resultat = { superat: true, veredictes: [] };
+  globalThis.ceCanvi();
+  assert.equal(CE.resultat, null);
+  assert.ok(verdict.removed);
+  assert.match(status.textContent, /torna a comprovar/);
+});
+
+test("a verdict that arrives after an edit is not shown", async () => {
+  const { status } = page();
+  let answer;
+  globalThis.api = () => new Promise((resolve) => { answer = resolve; });
+  const checking = globalThis.ceComprova();
+  CE.entrada.funcio = "x";
+  globalThis.ceCanvi();
+  answer({ superat: true, veredictes: [] });
+  await checking;
+  assert.equal(CE.resultat, null);
+  assert.match(status.textContent, /torna a comprovar/);
+});

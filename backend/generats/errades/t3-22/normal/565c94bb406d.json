@@ -1,0 +1,207 @@
+{
+  "id": "565c94bb406d",
+  "exercici": "t3-22",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la composició",
+      "pas": "composicio",
+      "fragments": [
+        "Si $t\\neq 0$, substituïm $x=t$ i $y=t$ en la definició de $f$ i obtenim $(f\\circ\\gamma)(t)=f(t,t)=\\frac{t^2t}{t^2+t^2}=\\frac{t}{2}$.",
+        "Si $t=0$, tenim $\\gamma(0)=(0,0)$ i, per la definició de la funció, $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$. Per tant, $(f\\circ\\gamma)(t)=\\frac{t}{2}$ per a tot $t\\in\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Derivar a zero",
+      "pas": "derivada",
+      "fragments": [
+        "Aplicant la definició de derivada en una variable, $(f\\circ\\gamma)'(0)=\\lim_{t\\to0}\\frac{(f\\circ\\gamma)(t)-(f\\circ\\gamma)(0)}{t}=\\lim_{t\\to0}\\frac{t/2}{t}$.",
+        "Com que el quocient és $\\frac12$ per a tot $t\\neq0$, el límit existeix. Així, $(f\\circ\\gamma)'(0)=\\frac12$."
+      ],
+      "fragments_errats": [
+        "Aplicant la definició de derivada en una variable, $(f\\circ\\gamma)'(0)=\\lim_{t\\to0}\\frac{(f\\circ\\gamma)(t)-(f\\circ\\gamma)(0)}{t}=\\lim_{t\\to0}\\frac{t/2}{t}$.",
+        "Com que el quocient no està definit en $t=0$, el límit no existeix. Així, $(f\\circ\\gamma)'(0)$ no existeix."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "el quocient no està definit en $t=0$, el límit no existeix",
+        "inici": 8,
+        "fi": 66,
+        "tipus": "logica",
+        "explicacio": "L'existència del límit no exigeix que el quocient estigui definit en el punt al qual tendeix la variable. En aquest cas, per a cada $t\\neq0$ el quocient és exactament $\\frac12$, de manera que el límit existeix i val $\\frac12$.",
+        "correccio": "Cal dir que, com que el quocient és $\\frac12$ per a tot $t\\neq0$, el límit existeix i $(f\\circ\\gamma)'(0)=\\frac12$.",
+        "pista": "Quin valor pren $\\frac{t/2}{t}$ per a $t=0.1$, per a $t=-0.01$ i, en general, per a qualsevol $t\\neq0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament mitjançant la definició de derivada és correcte, però s'avalua malament el límit perquè es considera necessari que el quocient estigui definit en el punt. La derivada existeix i val $\\frac12$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que el quocient no està definit en $t=0$, el límit no existeix.",
+            "defensa": "Per calcular el límit només importen els valors amb $t\\neq0$ prou pròxims a zero. En aquests punts, $\\frac{t/2}{t}=\\frac12$, de manera que $\\lim_{t\\to0}\\frac{t/2}{t}=\\frac12$. Que el quocient no estigui definit exactament en $t=0$ no impedeix l'existència del límit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es confon l'existència del límit amb el valor de l'expressió en el punt. El límit existeix i val $\\frac12$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, $(f\\circ\\gamma)'(0)$ no existeix.",
+            "defensa": "La definició escrita al fragment 1 redueix la derivada al límit $\\lim_{t\\to0}\\frac{t/2}{t}$, que val $\\frac12$. Per tant, la derivada sí que existeix. Aquesta conclusió només prové de l'afirmació errònia anterior sobre el límit, així que la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "És una conseqüència de l'error anterior. En realitat, $(f\\circ\\gamma)'(0)=\\frac12$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25217,
+              "input_tokens": 6284,
+              "output_tokens": 2872,
+              "cached_tokens": 6121
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4488,
+              "input_tokens": 4521,
+              "output_tokens": 563,
+              "cached_tokens": 4169
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que el quocient no està definit en $t=0$, el límit no existeix.",
+                "defensa": "Per calcular el límit només importen els valors amb $t\\neq0$ prou pròxims a zero. En aquests punts, $\\frac{t/2}{t}=\\frac12$, de manera que $\\lim_{t\\to0}\\frac{t/2}{t}=\\frac12$. Que el quocient no estigui definit exactament en $t=0$ no impedeix l'existència del límit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confon l'existència del límit amb el valor de l'expressió en el punt. El límit existeix i val $\\frac12$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $(f\\circ\\gamma)'(0)$ no existeix.",
+                "defensa": "La definició escrita al fragment 1 redueix la derivada al límit $\\lim_{t\\to0}\\frac{t/2}{t}$, que val $\\frac12$. Per tant, la derivada sí que existeix. Aquesta conclusió només prové de l'afirmació errònia anterior sobre el límit, així que la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "És una conseqüència de l'error anterior. En realitat, $(f\\circ\\gamma)'(0)=\\frac12$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials de $f$ a l'origen",
+      "pas": "parcials",
+      "fragments": [
+        "Sobre l'eix horitzontal es compleix $f(t,0)=0$, de manera que $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0}{t}=0$.",
+        "Anàlogament, com que $f(0,t)=0$, tenim $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Per tant, $\\nabla f(0,0)=(0,0)$."
+      ],
+      "fragments_errats": [
+        "Sobre l'eix horitzontal es compleix $f(t,0)=0$, de manera que $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{0}{t}=0$.",
+        "Anàlogament, com que $f(0,t)=0$, tenim $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Per tant, $\\nabla f(0,0)=(0,0)$ i, per la Proposició 9 del Tema 3, $f$ és diferenciable a l'origen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "per la Proposició 9 del Tema 3, $f$ és diferenciable a l'origen",
+        "inici": 150,
+        "fi": 213,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 9 afirma que la diferenciabilitat implica l'existència de les parcials i la representació de les derivades direccionals mitjançant el gradient, però aquí s'aplica en el sentit invers. De fet, si $f$ fos diferenciable, tindríem $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$, mentre que les parts anteriors donen $D_{(1,1)}f(0,0)=(f\\circ\\gamma)'(0)=\\frac12$.",
+        "correccio": "Només es pot concloure que $\\nabla f(0,0)=(0,0)$; l'existència de les dues derivades parcials no implica que $f$ sigui diferenciable a l'origen.",
+        "pista": "Calcula $\\nabla f(0,0)\\cdot(1,1)$ i compara'l amb $(f\\circ\\gamma)'(0)$, obtingut a la part anterior per a $\\gamma(t)=(t,t)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les dues derivades parcials i la conclusió $\\nabla f(0,0)=(0,0)$ són correctes. L'únic error és deduir-ne la diferenciabilitat de $f$ a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i, per la Proposició 9 del Tema 3, $f$ és diferenciable a l'origen.",
+            "defensa": "La Proposició 9 afirma que, si $f$ és diferenciable, aleshores les derivades direccionals venen donades per la diferencial; no afirma el recíproc. A més, en aquest cas concret la defensa no aguanta: si $f$ fos diferenciable a l'origen, tindríem $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$. Però, segons el càlcul anterior de $(f\\circ\\gamma)'(0)$, aquesta derivada direccional val $\\frac12$. Per tant, $f$ no és diferenciable a l'origen.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de les dues derivades parcials no implica que la funció sigui diferenciable. S'està aplicant incorrectament el recíproc de la Proposició 9, i la conclusió és falsa per a aquesta funció."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8767,
+              "input_tokens": 6291,
+              "output_tokens": 1196,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5568,
+              "input_tokens": 4712,
+              "output_tokens": 624,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i, per la Proposició 9 del Tema 3, $f$ és diferenciable a l'origen.",
+                "defensa": "La Proposició 9 afirma que, si $f$ és diferenciable, aleshores les derivades direccionals venen donades per la diferencial; no afirma el recíproc. A més, en aquest cas concret la defensa no aguanta: si $f$ fos diferenciable a l'origen, tindríem $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$. Però, segons el càlcul anterior de $(f\\circ\\gamma)'(0)$, aquesta derivada direccional val $\\frac12$. Per tant, $f$ no és diferenciable a l'origen.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de les dues derivades parcials no implica que la funció sigui diferenciable. S'està aplicant incorrectament el recíproc de la Proposició 9, i la conclusió és falsa per a aquesta funció."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Per què falla la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Com que $\\gamma'(0)=(1,1)$, l'aplicació formal de la fórmula de la regla de la cadena donaria $\\nabla f(0,0)\\cdot\\gamma'(0)=(0,0)\\cdot(1,1)=0$, que no coincideix amb $(f\\circ\\gamma)'(0)=\\frac12$.",
+        "No hi ha cap contradicció, perquè la regla de la cadena exigeix que $f$ sigui diferenciable en $\\gamma(0)=(0,0)$. En efecte, per la definició de derivada direccional, $D_{(1,1)}f(0,0)=(f\\circ\\gamma)'(0)=\\frac12$.",
+        "Si $f$ fos diferenciable a l'origen, la Proposició 9 del Tema 3 implicaria $D_{(1,1)}f(0,0)=Df(0,0)(1,1)=\\nabla f(0,0)\\cdot(1,1)=0$, en contradicció amb el valor anterior. Per tant, $f$ no és diferenciable a l'origen i el resultat no es pot obtenir aplicant la regla de la cadena."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula la composició incloent el cas $t=0$, obté $(f\\circ\\gamma)'(0)=\\frac12$, calcula correctament les derivades parcials de $f$ a l'origen i justifica que la regla de la cadena no és aplicable perquè $f$ no hi és diferenciable.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4600,
+          "input_tokens": 3781,
+          "output_tokens": 794,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1324,
+          "input_tokens": 4274,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411650.9530063
+}

@@ -1,0 +1,224 @@
+{
+  "id": "0b4f774542fd",
+  "exercici": "t3-26a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parcials a l'origen",
+      "pas": "parcials_origen",
+      "fragments": [
+        "Per la definició de derivada parcial, $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}2t\\sin\\frac{1}{|t|}$. Com que $\\left|2t\\sin\\frac{1}{|t|}\\right|\\leq 2|t|\\to0$, el lema del sandvitx dona que aquest límit és zero.",
+        "A més, $f(x,y)=f(y,x)$, de manera que, per simetria, la derivada parcial respecte de $y$ a l'origen té el mateix valor. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Per la definició de derivada parcial, $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}2t\\sin\\frac{1}{|t|}$. Com que $\\left|2t\\sin\\frac{1}{|t|}\\right|\\leq 2|t|\\to0$, el lema del sandvitx dona que aquest límit és zero.",
+        "A més, $f(x,y)=f(y,x)$, de manera que, per simetria, la derivada parcial respecte de $y$ a l'origen té el mateix valor. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$; així, $f$ és constant en un entorn de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "així, $f$ és constant en un entorn de l'origen.",
+        "inici": 205,
+        "fi": 252,
+        "tipus": "logica",
+        "explicacio": "Que les dues derivades parcials s'anul·lin en un únic punt no implica que la funció sigui constant en cap entorn d'aquest punt. Si $t_n=1/(\\pi/2+2n\\pi)$, aleshores $(t_n,0)\\to(0,0)$ però $f(t_n,0)=2t_n^2\\neq0=f(0,0)$, de manera que qualsevol entorn de l'origen conté punts on $f$ pren valors diferents.",
+        "correccio": "Cal concloure només que $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$, sense deduir-ne que $f$ sigui localment constant.",
+        "pista": "Calcula $f(t_n,0)$ per a $t_n=1/(\\pi/2+2n\\pi)$, compara'l amb $f(0,0)$ i observa cap a quin punt tendeix $(t_n,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les dues derivades parcials a l'origen és correcte. L'únic error és la conclusió final, que afirma injustificadament i falsament que la funció és constant en un entorn de l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "així, $f$ és constant en un entorn de l'origen.",
+            "defensa": "Es podria intentar defensar la conclusió a partir del fet que les dues derivades parcials a l'origen són zero, però això només informa del comportament infinitesimal en aquell punt i no implica constància en cap entorn. De fet, si $x_n=\\frac{1}{\\pi/2+2\\pi n}$, aleshores $x_n\\to0$ i $f(x_n,0)=2x_n^2\\sin(1/x_n)=2x_n^2\\neq0=f(0,0)$. Per tant, en qualsevol entorn de l'origen hi ha punts on $f$ pren un valor diferent de zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que totes dues derivades parcials siguin zero en un únic punt no implica que la funció sigui constant en un entorn d'aquest punt. A més, en aquest cas concret la conclusió és falsa, perquè $f$ pren valors no nuls arbitràriament a prop de l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15246,
+              "input_tokens": 7046,
+              "output_tokens": 1888,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5169,
+              "input_tokens": 5147,
+              "output_tokens": 648,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per a la successió $t_n=\\frac{1}{n\\pi}$, $n\\geq1$, l'expressió $2t_n\\sin\\frac{1}{|t_n|}$ val zero; per la caracterització successional, aquest límit és zero.",
+                "defensa": "En efecte, $t_n\\to0$ i $\\sin(1/|t_n|)=\\sin(n\\pi)=0$. Tanmateix, la caracterització successoral exigeix comprovar que l'expressió tendeix al mateix valor per a tota successió que tendeixi a zero, no només per a una. Per tant, aquesta successió és compatible amb un límit zero, però no en demostra l'existència. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Trobar una sola successió al llarg de la qual l'expressió val zero no permet concloure que el límit existeix i val zero. Cal, per exemple, usar $\\left|2t\\sin(1/|t|)\\right|\\leq2|t|\\to0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$.",
+                "defensa": "La simetria $f(x,y)=f(y,x)$ implica correctament que, si existeix la parcial respecte de $x$ a l'origen, la parcial respecte de $y$ també existeix i té el mateix valor. El valor comú és realment zero, però que la parcial respecte de $x$ valgui zero no ha quedat demostrat pel raonament anterior. Així, el pas és correcte condicionat a la conclusió no justificada del fragment 1 i n'hereta el defecte. La defensa aguanta només donant per bona aquella conclusió anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La deducció per simetria és correcta, però la conclusió que totes dues parcials valen zero depèn del límit que el fragment 1 no ha justificat."
+              }
+            ],
+            "discrepancies": [
+              "l'error («per la caracterització successional, aquest límit és zero») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12939,
+              "input_tokens": 7154,
+              "output_tokens": 1561,
+              "cached_tokens": 6886
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4154,
+              "input_tokens": 5146,
+              "output_tokens": 513,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "així, $f$ és constant en un entorn de l'origen.",
+                "defensa": "Es podria intentar defensar la conclusió a partir del fet que les dues derivades parcials a l'origen són zero, però això només informa del comportament infinitesimal en aquell punt i no implica constància en cap entorn. De fet, si $x_n=\\frac{1}{\\pi/2+2\\pi n}$, aleshores $x_n\\to0$ i $f(x_n,0)=2x_n^2\\sin(1/x_n)=2x_n^2\\neq0=f(0,0)$. Per tant, en qualsevol entorn de l'origen hi ha punts on $f$ pren un valor diferent de zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que totes dues derivades parcials siguin zero en un únic punt no implica que la funció sigui constant en un entorn d'aquest punt. A més, en aquest cas concret la conclusió és falsa, perquè $f$ pren valors no nuls arbitràriament a prop de l'origen."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials fora de l'origen",
+      "pas": "parcials_fora",
+      "fragments": [
+        "Sigui $(x,y)\\neq(0,0)$ i posem $\\rho=\\sqrt{x^2+y^2}>0$. Aleshores $f(x,y)=2\\rho^2\\sin\\frac{1}{\\rho}$ i $\\frac{\\partial\\rho}{\\partial x}=\\frac{x}{\\rho}$.",
+        "Aplicant les regles del producte i de la cadena, obtenim $\\frac{\\partial f}{\\partial x}=4x\\sin\\frac{1}{\\rho}+2\\rho^2\\cos\\frac{1}{\\rho}\\left(-\\frac{1}{\\rho^2}\\right)\\frac{x}{\\rho}=4x\\sin\\frac{1}{\\rho}-\\frac{2x}{\\rho}\\cos\\frac{1}{\\rho}$.",
+        "Anàlogament, com que $\\frac{\\partial\\rho}{\\partial y}=\\frac{y}{\\rho}$, resulta $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac{1}{\\rho}-\\frac{2y}{\\rho}\\cos\\frac{1}{\\rho}$. Així, juntament amb el càlcul a l'origen, les dues derivades parcials existeixen a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "No continuïtat a l'origen",
+      "pas": "discontinuitat",
+      "fragments": [
+        "Sobre el semieix $y=0$, $x>0$, tenim $\\rho=x$ i, per tant, $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac{1}{x}-2\\cos\\frac{1}{x}$. El primer terme tendeix a zero perquè $\\left|4x\\sin\\frac{1}{x}\\right|\\leq4x\\to0$, però el segon terme oscil·la.",
+        "Considerem les successions $p_n=\\left(\\frac{1}{2n\\pi},0\\right)$ i $q_n=\\left(\\frac{1}{(2n+1)\\pi},0\\right)$, que tendeixen a $(0,0)$. Es compleix $\\frac{\\partial f}{\\partial x}(p_n)=-2$ i $\\frac{\\partial f}{\\partial x}(q_n)=2$ per a tot $n$.",
+        "Per la caracterització successional del límit, $\\lim_{(x,y)\\to(0,0)}\\frac{\\partial f}{\\partial x}(x,y)$ no existeix i, en particular, no pot coincidir amb $\\frac{\\partial f}{\\partial x}(0,0)=0$. Per simetria entre $x$ i $y$, ocorre el mateix amb l'altra parcial; per tant, cap de les dues derivades parcials és contínua a $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Sobre el semieix $y=0$, $x>0$, tenim $\\rho=x$ i, per tant, $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac{1}{x}-2\\cos\\frac{1}{x}$. El primer terme tendeix a zero perquè $\\left|4x\\sin\\frac{1}{x}\\right|\\leq4x\\to0$, però el segon terme oscil·la.",
+        "Considerem les successions $p_n=\\left(\\frac{1}{2n\\pi},0\\right)$ i $q_n=\\left(\\frac{1}{(2n+1)\\pi},0\\right)$, que tendeixen a $(0,0)$. Es compleix $\\frac{\\partial f}{\\partial x}(p_n)=-2$ i $\\frac{\\partial f}{\\partial x}(q_n)=2$ per a tot $n$.",
+        "Per la caracterització successional del límit, $\\lim_{(x,y)\\to(0,0)}\\frac{\\partial f}{\\partial x}(x,y)$ no existeix i, en particular, no pot coincidir amb $\\frac{\\partial f}{\\partial x}(0,0)=0$. Per simetria entre $x$ i $y$, ocorre el mateix amb l'altra parcial; per tant, cap de les dues derivades parcials és contínua en cap punt de $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "cap de les dues derivades parcials és contínua en cap punt de $\\mathbb{R}^2$",
+        "inici": 273,
+        "fi": 349,
+        "tipus": "conclusio",
+        "explicacio": "Les dues successions només demostren la manca de continuïtat a l'origen, no pas a tots els punts del pla. Si $(x,y)\\neq(0,0)$, aleshores $\\rho>0$ i les fórmules de les parcials són composicions de funcions contínues; per exemple, totes dues són contínues en un entorn de $(1,0)$.",
+        "correccio": "Cal dir que cap de les dues derivades parcials és contínua a $(0,0)$.",
+        "pista": "Quin comportament tenen les fórmules de la part 2 en un entorn de $(1,0)$, on $\\rho$ es manté positiu?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 justifiquen correctament, mitjançant dues successions, que la primera parcial no té límit a l'origen. El fragment 3 també trasllada correctament aquest resultat a la segona parcial per simetria, però acaba afirmant erròniament que les parcials no són contínues en cap punt, quan només fallen a l'origen.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "per tant, cap de les dues derivades parcials és contínua en cap punt de $\\mathbb{R}^2$.",
+            "defensa": "La simetria permet concloure que l'altra derivada parcial tampoc és contínua a l'origen, però no estén aquesta manca de continuïtat a tots els punts. De fet, en qualsevol punt $(x,y)\\neq(0,0)$, les fórmules $\\frac{\\partial f}{\\partial x}=4x\\sin\\frac1\\rho-\\frac{2x}{\\rho}\\cos\\frac1\\rho$ i $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho}\\cos\\frac1\\rho$, amb $\\rho=\\sqrt{x^2+y^2}>0$, són composicions i operacions de funcions contínues en un entorn del punt. Per tant, totes dues parcials són contínues fora de l'origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és massa forta i falsa: el raonament només prova que cap de les dues parcials és contínua a $(0,0)$. Fora de l'origen, totes dues són contínues. Cal substituir «en cap punt de $\\mathbb{R}^2$» per «a l'origen»."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6111,
+              "input_tokens": 7049,
+              "output_tokens": 702,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5085,
+              "input_tokens": 5745,
+              "output_tokens": 612,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "per tant, cap de les dues derivades parcials és contínua en cap punt de $\\mathbb{R}^2$.",
+                "defensa": "La simetria permet concloure que l'altra derivada parcial tampoc és contínua a l'origen, però no estén aquesta manca de continuïtat a tots els punts. De fet, en qualsevol punt $(x,y)\\neq(0,0)$, les fórmules $\\frac{\\partial f}{\\partial x}=4x\\sin\\frac1\\rho-\\frac{2x}{\\rho}\\cos\\frac1\\rho$ i $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho}\\cos\\frac1\\rho$, amb $\\rho=\\sqrt{x^2+y^2}>0$, són composicions i operacions de funcions contínues en un entorn del punt. Per tant, totes dues parcials són contínues fora de l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és massa forta i falsa: el raonament només prova que cap de les dues parcials és contínua a $(0,0)$. Fora de l'origen, totes dues són contínues. Cal substituir «en cap punt de $\\mathbb{R}^2$» per «a l'origen»."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula les dues derivades parcials a l'origen mitjançant la definició, obté correctament les fórmules fora de l'origen i justifica rigorosament la manca de continuïtat amb dues successions que donen valors diferents. La simetria s'aplica correctament en tots dos casos.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5803,
+          "input_tokens": 4472,
+          "output_tokens": 958,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1423,
+          "input_tokens": 5048,
+          "output_tokens": 97,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411700.4392786
+}

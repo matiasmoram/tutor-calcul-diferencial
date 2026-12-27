@@ -1,0 +1,201 @@
+{
+  "id": "fef088714094",
+  "exercici": "T3.18",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Suposem que totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$ existeixen en un entorn de $a$ i són contínues al punt $a$.",
+        "Aleshores $f$ és diferenciable al punt $a$, amb derivada $Df(a)=Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Suposem que totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$ existeixen en un entorn de $a$ i són contínues al punt $a$.",
+        "Aleshores $f$ és dues vegades diferenciable al punt $a$, amb derivada $Df(a)=Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és dues vegades diferenciable al punt $a$",
+        "inici": 14,
+        "fi": 55,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat de les primeres derivades parcials en $a$ només permet concloure la diferenciabilitat de $f$ en aquest punt, no l'existència de derivades segones. Per exemple, en dimensió $1$, $f(x)=|x|^{3/2}$ té $f'(0)=0$ i $f'$ és contínua en $0$, però $f''(0)$ no existeix perquè $f'(h)/h=3/(2\\sqrt{|h|})$ per a $h\\neq0$.",
+        "correccio": "Els apunts conclouen que $f$ és diferenciable al punt $a$, amb $Df(a)=Jf(a)$.",
+        "pista": "Calcula $f'(0)$ i el quocient incremental de $f'$ en $0$ per a $f(x)=|x|^{3/2}$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat reprodueix correctament les hipòtesis, però substitueix erròniament la diferenciabilitat per la diferenciabilitat dues vegades. Cal escriure: «Aleshores $f$ és diferenciable al punt $a$», mantenint la fórmula indicada per a $Df(a)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Aleshores $f$ és dues vegades diferenciable al punt $a$",
+            "defensa": "Les hipòtesis garanteixen la diferenciabilitat de $f$ a $a$, però no la diferenciabilitat de la seva derivada. En dimensió u, $f(x)=x|x|$ té derivada $f'(x)=2|x|$, que existeix en un entorn de $0$ i és contínua a $0$; per tant, satisfà les hipòtesis per a $a=0$. Tanmateix, $f'$ no és diferenciable a $0$, de manera que $f$ no és dues vegades diferenciable en aquest punt. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és més forta i falsa: només es pot concloure que $f$ és diferenciable al punt $a$. La fórmula posterior $Df(a)=Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$ sí que és correcta per a aquesta primera derivada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10720,
+              "input_tokens": 6021,
+              "output_tokens": 1297,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5248,
+              "input_tokens": 3529,
+              "output_tokens": 618,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aleshores $f$ és dues vegades diferenciable al punt $a$",
+                "defensa": "Les hipòtesis garanteixen la diferenciabilitat de $f$ a $a$, però no la diferenciabilitat de la seva derivada. En dimensió u, $f(x)=x|x|$ té derivada $f'(x)=2|x|$, que existeix en un entorn de $0$ i és contínua a $0$; per tant, satisfà les hipòtesis per a $a=0$. Tanmateix, $f'$ no és diferenciable a $0$, de manera que $f$ no és dues vegades diferenciable en aquest punt. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és més forta i falsa: només es pot concloure que $f$ és diferenciable al punt $a$. La fórmula posterior $Df(a)=Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$ sí que és correcta per a aquesta primera derivada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Reducció al cas escalar",
+      "pas": "",
+      "fragments": [
+        "Per equivalència de normes a $\\mathbb{R}^m$, existeix $\\mu>0$ tal que $\\|y\\|\\leq\\mu\\|y\\|_1$ per a tot $y\\in\\mathbb{R}^m$. Per tant, podem controlar la norma de l'error de $f$ mitjançant la suma dels errors de les seves components.",
+        "Si cada $f_i$ és diferenciable en $a$, la seva derivada és $Df_i(a)=Jf_i(a)=\\left(\\frac{\\partial f_i}{\\partial x_1}(a)\\ \\cdots\\ \\frac{\\partial f_i}{\\partial x_n}(a)\\right)$, i les files d'aquestes derivades formen $Jf(a)$. Així, hem establert que n'hi ha prou de provar la diferenciabilitat de cadascuna de les funcions component."
+      ],
+      "fragments_errats": [
+        "Per equivalència de normes a $\\mathbb{R}^m$, existeix $\\mu>0$ tal que $\\|y\\|\\leq\\mu\\|y\\|_1$ per a tot $y\\in\\mathbb{R}^m$. Per tant, podem controlar la norma de l'error de $f$ mitjançant la suma dels errors de les seves components.",
+        "Si $f_1+\\cdots+f_m$ és diferenciable en $a$, aleshores cada $f_i$ és diferenciable en $a$ i la seva derivada és $Df_i(a)=Jf_i(a)=\\left(\\frac{\\partial f_i}{\\partial x_1}(a)\\ \\cdots\\ \\frac{\\partial f_i}{\\partial x_n}(a)\\right)$, i les files d'aquestes derivades formen $Jf(a)$. Així, hem establert que n'hi ha prou de provar la diferenciabilitat de cadascuna de les funcions component."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Si $f_1+\\cdots+f_m$ és diferenciable en $a$, aleshores cada $f_i$ és diferenciable en $a$",
+        "inici": 0,
+        "fi": 89,
+        "tipus": "implicacio",
+        "explicacio": "La diferenciabilitat de la suma no implica la diferenciabilitat de cadascun dels sumands, perquè les seves irregularitats es poden cancel·lar. Per exemple, $f_1(x)=|x|$ i $f_2(x)=-|x|$ no són diferenciables en $0$, però $f_1+f_2=0$ sí que ho és.",
+        "correccio": "Els apunts afirmen que, si cada $f_i$ és diferenciable en $a$, les files de les derivades $Df_i(a)$ formen $Jf(a)$ i, per tant, $f$ és diferenciable en $a$.",
+        "pista": "Pren $f_1(x)=|x|$ i $f_2(x)=-|x|$ a $x=0$: quines de les tres funcions $f_1$, $f_2$ i $f_1+f_2$ són diferenciables?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La comparació de normes del fragment 1 és correcta. El fragment 2 formula una implicació falsa i aliena a la reducció necessària, tot i que la conclusió final que n'hi ha prou de provar la diferenciabilitat de totes les components sí que és correcta i es pot justificar a partir del fragment 1.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $f_1+\\cdots+f_m$ és diferenciable en $a$, aleshores cada $f_i$ és diferenciable en $a$",
+            "defensa": "Es podria intentar defensar-ho emprant les hipòtesis sobre les derivades parcials, però això exigiria precisament demostrar el teorema que s'està provant i seria circular. La diferenciabilitat d'una suma, per si sola, no permet recuperar la diferenciabilitat dels sumands: per exemple, per a $m=2$, $f_1(x)=|x|$ i $f_2(x)=-|x|$ no són diferenciables a $0$, mentre que $f_1+f_2=0$ sí que ho és. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La implicació està invertida i és falsa en general. El que cal usar en aquesta reducció és que, si cadascuna de les components $f_i$ és diferenciable en $a$, aleshores la funció vectorial $f=(f_1,\\ldots,f_m)$ és diferenciable en $a$; la desigualtat del fragment 1 permet demostrar-ho sumant els errors de les components. La diferenciabilitat de la suma escalar $f_1+\\cdots+f_m$ no estableix la diferenciabilitat separada de cada component."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 26290,
+              "input_tokens": 6026,
+              "output_tokens": 2924,
+              "cached_tokens": 5864
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12803,
+              "input_tokens": 3748,
+              "output_tokens": 1196,
+              "cached_tokens": 3300
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $f_1+\\cdots+f_m$ és diferenciable en $a$, aleshores cada $f_i$ és diferenciable en $a$",
+                "defensa": "Es podria intentar defensar-ho emprant les hipòtesis sobre les derivades parcials, però això exigiria precisament demostrar el teorema que s'està provant i seria circular. La diferenciabilitat d'una suma, per si sola, no permet recuperar la diferenciabilitat dels sumands: per exemple, per a $m=2$, $f_1(x)=|x|$ i $f_2(x)=-|x|$ no són diferenciables a $0$, mentre que $f_1+f_2=0$ sí que ho és. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La implicació està invertida i és falsa en general. El que cal usar en aquesta reducció és que, si cadascuna de les components $f_i$ és diferenciable en $a$, aleshores la funció vectorial $f=(f_1,\\ldots,f_m)$ és diferenciable en $a$; la desigualtat del fragment 1 permet demostrar-ho sumant els errors de les components. La diferenciabilitat de la suma escalar $f_1+\\cdots+f_m$ no estableix la diferenciabilitat separada de cada component."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descomposició de l'increment",
+      "pas": "",
+      "fragments": [
+        "Fixem $i\\in\\{1,\\ldots,m\\}$. Com que $a\\in\\mathring{\\Omega}$, existeix $\\delta_0>0$ tal que $R(a,\\delta_0)=\\prod_{j=1}^n(a_j-\\delta_0,a_j+\\delta_0)\\subseteq\\Omega$ i, reduint $\\delta_0$ si cal, totes les derivades parcials existeixen a $R(a,\\delta_0)$.",
+        "Per a $x\\in R(a,\\delta_0)$, descomponem $f_i(x)-f_i(a)$ canviant les coordenades d'una en una. Aplicant el teorema del valor mitjà a cada sumand, obtenim $\\displaystyle f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})(x_j-a_j)$, on $\\xi_j$ és interior a l'interval determinat per $a_j$ i $x_j$, i $(a_{<j},\\xi_j,x_{>j})=(a_1,\\ldots,a_{j-1},\\xi_j,x_{j+1},\\ldots,x_n)$.",
+        "Com que $\\xi_j$ és entre $a_j$ i $x_j$, quan $x\\to a$ també es compleix $(a_{<j},\\xi_j,x_{>j})\\to a$. Així, hem establert una representació de l'increment de $f_i$ en termes de les seves derivades parcials en punts que tendeixen a $a$."
+      ]
+    },
+    {
+      "titol": "Estimació de l'error",
+      "pas": "",
+      "fragments": [
+        "Restant el terme lineal $Jf_i(a)(x-a)$ i aplicant la desigualtat triangular, resulta $\\displaystyle |f_i(x)-f_i(a)-Jf_i(a)(x-a)|\\leq\\sum_{j=1}^n\\left|\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})-\\frac{\\partial f_i}{\\partial x_j}(a)\\right||x_j-a_j|$.",
+        "Fixat $\\varepsilon>0$, la continuïtat en $a$ de les derivades parcials permet escollir $0<\\delta_i<\\delta_0$ de manera que, si $\\|x-a\\|<\\delta_i$, cadascuna de les diferències anteriors és menor que $\\varepsilon/\\sqrt n$. Com que $\\|x-a\\|_1\\leq\\sqrt n\\|x-a\\|$, obtenim $|f_i(x)-f_i(a)-Jf_i(a)(x-a)|<\\varepsilon\\|x-a\\|$.",
+        "Per tant, $f_i$ és diferenciable en $a$ i $Df_i(a)=Jf_i(a)$. Com que $i$ era arbitrari, hem establert que totes les funcions component de $f$ són diferenciables en $a$."
+      ]
+    },
+    {
+      "titol": "Conclusió vectorial",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\varepsilon>0$. Per la diferenciabilitat de cada $f_i$, existeix $\\delta_i>0$ tal que, si $\\|x-a\\|<\\delta_i$, aleshores $\\displaystyle |f_i(x)-f_i(a)-Jf_i(a)(x-a)|<\\frac{\\varepsilon}{\\mu m}\\|x-a\\|$.",
+        "Prenent $\\delta=\\min_{1\\leq i\\leq m}\\delta_i$, si $\\|x-a\\|<\\delta$ tenim $\\displaystyle \\|f(x)-f(a)-Jf(a)(x-a)\\|\\leq\\mu\\sum_{i=1}^m|f_i(x)-f_i(a)-Jf_i(a)(x-a)|<\\varepsilon\\|x-a\\|$.",
+        "Aquesta desigualtat és precisament la condició de diferenciabilitat de $f$ en $a$, amb $Df(a)=Jf(a)$. Així, hem establert que $f$ és diferenciable al punt $a$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració és matemàticament correcta. La reducció a les components, l’aplicació coordenada a coordenada del teorema del valor mitjà, l’estimació mitjançant la continuïtat de les derivades parcials i la recomposició final de les components justifiquen la diferenciabilitat de $f$ en $a$ amb $Df(a)=Jf(a)$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 19427,
+          "input_tokens": 2888,
+          "output_tokens": 2736,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 9368,
+          "input_tokens": 4066,
+          "output_tokens": 1002,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411509.9976015
+}

@@ -1,0 +1,251 @@
+{
+  "id": "83a8d94ba00f",
+  "exercici": "t3-20",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la regla de la cadena",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "Les funcions $u(x,y,z)=xe^y$ i $v(x,y,z)=xy-z$ tenen derivades parcials contínues a tot $\\mathbb{R}^3$, i $g(u,v)=uv^2+\\sin(uv)$ en té a tot $\\mathbb{R}^2$. Pel Teorema 18 del Tema 3, totes tres funcions són diferenciables.",
+        "Si definim $F(x,y,z)=(u(x,y,z),v(x,y,z))$, aleshores $f=g\\circ F$ i $F(\\mathbb{R}^3)\\subseteq\\mathbb{R}^2$. Per tant, pel Teorema 21 del Tema 3, es pot aplicar la regla de la cadena i $f$ és diferenciable a tot $\\mathbb{R}^3$."
+      ]
+    },
+    {
+      "titol": "Parcials de la funció exterior",
+      "pas": "parcials_g",
+      "fragments": [
+        "Derivant $g(u,v)=uv^2+\\sin(uv)$ respecte de $u$ i mantenint $v$ constant, obtenim $g_u(u,v)=v^2+v\\cos(uv)$.",
+        "Respecte de $v$, la regla del producte i la derivació de la composició donen $g_v(u,v)=2uv+u\\cos(uv)$. Així, $g_u=v^2+v\\cos(uv)$ i $g_v=2uv+u\\cos(uv)$."
+      ],
+      "fragments_errats": [
+        "Derivant $g(u,v)=uv^2+\\sin(uv)$ respecte de $u$ i mantenint $v$ constant, obtenim $g_u(u,v)=v^2+v\\cos(uv)$.",
+        "Respecte de $v$, la regla del producte i la derivació de la composició donen $g_v(u,v)=2uv+u\\cos(uv)$. Així, $g_u=v^2+v\\cos(uv)$ i $g_v=2uv+u\\cos(uv)\\geq 2uv-u$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "i $g_v=2uv+u\\cos(uv)\\geq 2uv-u$",
+        "inici": 129,
+        "fi": 160,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat pressuposa que de $\\cos(uv)\\geq-1$ es pot deduir $u\\cos(uv)\\geq-u$ sense considerar el signe de $u$. Per exemple, amb $(u,v)=(-1,0)$, el membre esquerre val $-1$ i el dret val $1$, de manera que la desigualtat no es compleix.",
+        "correccio": "Cal escriure només $g_v=2uv+u\\cos(uv)$. Si es vol una fita inferior vàlida per a tot $u,v$, es pot afirmar $g_v\\geq 2uv-|u|$.",
+        "pista": "Quins valors prenen els dos membres de la desigualtat quan $(u,v)=(-1,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les derivades parcials de $g$ estan ben calculades, però la cota final per a $g_v$ és falsa quan $u<0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$g_v=2uv+u\\cos(uv)\\geq 2uv-u$",
+            "defensa": "Com que $\\cos(uv)\\geq -1$, si $u\\geq 0$ sí que se'n dedueix $u\\cos(uv)\\geq -u$. Però $u=xe^y$ pot ser negatiu. Per exemple, amb $u=-1$ i $v=0$, resulta $g_v=-1$, mentre que $2uv-u=1$, de manera que la desigualtat afirmada seria $-1\\geq 1$. La cota vàlida sense restringir el signe d'$u$ és $g_v\\geq 2uv-|u|$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat només és certa sota la hipòtesi $u\\geq 0$, que no es compleix necessàriament. En multiplicar $\\cos(uv)\\geq-1$ per un $u<0$, el sentit de la desigualtat s'inverteix. Les fórmules de les dues derivades parcials, en canvi, són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15585,
+              "input_tokens": 5442,
+              "output_tokens": 1712,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4586,
+              "input_tokens": 3772,
+              "output_tokens": 498,
+              "cached_tokens": 3373
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$g_v=2uv+u\\cos(uv)\\geq 2uv-u$",
+                "defensa": "Com que $\\cos(uv)\\geq -1$, si $u\\geq 0$ sí que se'n dedueix $u\\cos(uv)\\geq -u$. Però $u=xe^y$ pot ser negatiu. Per exemple, amb $u=-1$ i $v=0$, resulta $g_v=-1$, mentre que $2uv-u=1$, de manera que la desigualtat afirmada seria $-1\\geq 1$. La cota vàlida sense restringir el signe d'$u$ és $g_v\\geq 2uv-|u|$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat només és certa sota la hipòtesi $u\\geq 0$, que no es compleix necessàriament. En multiplicar $\\cos(uv)\\geq-1$ per un $u<0$, el sentit de la desigualtat s'inverteix. Les fórmules de les dues derivades parcials, en canvi, són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials de les funcions interiors",
+      "pas": "parcials_interiors",
+      "fragments": [
+        "Per a $u(x,y,z)=xe^y$, les derivades directes són $u_x=e^y$, $u_y=xe^y$ i $u_z=0$.",
+        "Per a $v(x,y,z)=xy-z$, obtenim $v_x=y$, $v_y=x$ i $v_z=-1$. Per tant, $J F(x,y,z)=\\begin{pmatrix}e^y&xe^y&0\\\\y&x&-1\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "Per a $u(x,y,z)=xe^y$, les derivades directes són $u_x=e^y$, $u_y=(x+1)e^y$ i $u_z=0$.",
+        "Per a $v(x,y,z)=xy-z$, obtenim $v_x=y$, $v_y=x$ i $v_z=-1$. Per tant, $J F(x,y,z)=\\begin{pmatrix}e^y&(x+1)e^y&0\\\\y&x&-1\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$u_y=(x+1)e^y$ i $u_z=0$",
+        "inici": 61,
+        "fi": 85,
+        "tipus": "calcul",
+        "explicacio": "En calcular la parcial respecte de $y$, la variable $x$ es manté constant i no aporta cap terme addicional. Per exemple, si fixem $x=2$, la funció respecte de $y$ és $2e^y$ i la seva derivada és $2e^y$, no $3e^y$.",
+        "correccio": "Cal escriure $u_y=xe^y$ i, en conseqüència, la primera fila de la jacobiana ha de ser $(e^y,xe^y,0)$.",
+        "pista": "Si fixes $x=2$ i $z=0$, quina és la derivada respecte de $y$ de la funció d'una variable $u(2,y,0)=2e^y$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les parcials de $v$ i les altres parcials de $u$ són correctes. L'únic error de càlcul és $u_y$, i aquest es transmet a la jacobiana.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$u_y=(x+1)e^y$",
+            "defensa": "En derivar $u(x,y,z)=xe^y$ respecte de $y$, $x$ es manté constant; per tant, $u_y=x\\frac{d}{dy}(e^y)=xe^y$. No apareix cap terme addicional $e^y$, de manera que la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada parcial correcta és $u_y=xe^y$, no pas $(x+1)e^y$."
+          },
+          {
+            "fragment": 2,
+            "cita": "$J F(x,y,z)=\\begin{pmatrix}e^y&(x+1)e^y&0\\\\y&x&-1\\end{pmatrix}$",
+            "defensa": "La matriu està construïda coherentment a partir de les parcials que s'acaben d'escriure: la primera fila conté $(u_x,u_y,u_z)$ i la segona, $(v_x,v_y,v_z)$. Així, el muntatge de la jacobiana aguanta donades aquelles dades, però hereta el valor incorrecte de $u_y$ del fragment 1.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'entrada $(1,2)$ de la jacobiana hauria de ser $xe^y$. La jacobiana correcta és $J F(x,y,z)=\\begin{pmatrix}e^y&xe^y&0\\\\y&x&-1\\end{pmatrix}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9044,
+              "input_tokens": 5443,
+              "output_tokens": 1023,
+              "cached_tokens": 5283
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5497,
+              "input_tokens": 3884,
+              "output_tokens": 596,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $J F(x,y,z)=\\begin{pmatrix}e^y&y\\\\xe^y&x\\\\0&-1\\end{pmatrix}$.",
+                "defensa": "La matriu escrita conté correctament totes les parcials i es podria interpretar com la matriu que té les columnes $\\nabla u$ i $\\nabla v$. Tanmateix, amb la convenció del curs, si $F:\\mathbb{R}^3\\to\\mathbb{R}^2$, la jacobiana ha de tenir dues files, una per cada component, i tres columnes, una per cada variable. Per tant, la defensa no aguanta: la matriu escrita és la transposada de $JF$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La jacobiana està transposada. Ha de ser $JF(x,y,z)=\\begin{pmatrix}e^y&xe^y&0\\\\y&x&-1\\end{pmatrix}$, una matriu $2\\times3$, i no la matriu $3\\times2$ escrita."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Per tant, $J F(x,y,z)=\\begin{pmatrix}e^y&y\\\\xe^y&x\\\\0&-1\\end{pmatrix}$.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16406,
+              "input_tokens": 5578,
+              "output_tokens": 1892,
+              "cached_tokens": 5283
+            },
+            "validacio": [
+              "els canvis són massa grans (115 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27529,
+              "input_tokens": 5506,
+              "output_tokens": 3249,
+              "cached_tokens": 5283
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6208,
+              "input_tokens": 3890,
+              "output_tokens": 661,
+              "cached_tokens": 3373
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$u_y=(x+1)e^y$",
+                "defensa": "En derivar $u(x,y,z)=xe^y$ respecte de $y$, $x$ es manté constant; per tant, $u_y=x\\frac{d}{dy}(e^y)=xe^y$. No apareix cap terme addicional $e^y$, de manera que la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada parcial correcta és $u_y=xe^y$, no pas $(x+1)e^y$."
+              },
+              {
+                "fragment": 2,
+                "cita": "$J F(x,y,z)=\\begin{pmatrix}e^y&(x+1)e^y&0\\\\y&x&-1\\end{pmatrix}$",
+                "defensa": "La matriu està construïda coherentment a partir de les parcials que s'acaben d'escriure: la primera fila conté $(u_x,u_y,u_z)$ i la segona, $(v_x,v_y,v_z)$. Així, el muntatge de la jacobiana aguanta donades aquelles dades, però hereta el valor incorrecte de $u_y$ del fragment 1.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'entrada $(1,2)$ de la jacobiana hauria de ser $xe^y$. La jacobiana correcta és $J F(x,y,z)=\\begin{pmatrix}e^y&xe^y&0\\\\y&x&-1\\end{pmatrix}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, $Jf=Jg(u,v)JF$, on les parcials de $g$ s'avaluen en $u=xe^y$ i $v=xy-z$. Així, $\\frac{\\partial f}{\\partial x}=g_u u_x+g_v v_x=\\big(v^2+v\\cos(uv)\\big)e^y+\\big(2uv+u\\cos(uv)\\big)y$.",
+        "Anàlogament, $\\frac{\\partial f}{\\partial y}=g_u u_y+g_v v_y=\\big(v^2+v\\cos(uv)\\big)xe^y+\\big(2uv+u\\cos(uv)\\big)x$.",
+        "Finalment, $\\frac{\\partial f}{\\partial z}=g_u u_z+g_v v_z=0-g_v=-\\big(2uv+u\\cos(uv)\\big)$. Per tant, aquestes són les tres derivades parcials, amb $u=xe^y$ i $v=xy-z$ en totes les expressions."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica adequadament la diferenciabilitat, calcula bé totes les derivades parcials de les funcions exterior i interiors, i aplica correctament la regla de la cadena amb les avaluacions corresponents.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4651,
+          "input_tokens": 2994,
+          "output_tokens": 757,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1500,
+          "input_tokens": 3436,
+          "output_tokens": 70,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411673.5004573
+}

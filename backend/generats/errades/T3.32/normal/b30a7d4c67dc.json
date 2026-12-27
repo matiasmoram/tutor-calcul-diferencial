@@ -1,0 +1,205 @@
+{
+  "id": "b30a7d4c67dc",
+  "exercici": "T3.32",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$ de classe $\\mathcal{C}^1(\\Omega)$, amb $\\Omega$ obert. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables.",
+        "La funció $F(y)=\\displaystyle\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$ de classe $\\mathcal{C}^1(\\Omega)$, amb $\\Omega$ obert. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables.",
+        "La funció $F(y)=\\displaystyle\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és de classe $\\mathcal{C}^1$ a $(c,d)$",
+        "inici": 210,
+        "fi": 248,
+        "tipus": "conclusio",
+        "explicacio": "La derivabilitat de $u$ i $v$ no implica que les seves derivades siguin contínues, de manera que $G$ no ha de ser de classe $\\mathcal{C}^1$. Per exemple, amb $f=1$, $u=0$ i $v(y)=1+y^2\\sin(1/y)$ si $y\\ne0$, $v(0)=1$, en un interval petit al voltant de $0$, tenim $G=v$, però $v'(y)=2y\\sin(1/y)-\\cos(1/y)$ per a $y\\ne0$ no és contínua a $0$.",
+        "correccio": "Els apunts afirmen només que $G$ és derivable a $(c,d)$, no que sigui de classe $\\mathcal{C}^1$.",
+        "pista": "Què passa amb la continuïtat de la derivada a $0$ si prens $f=1$, $u=0$ i $v(y)=1+y^2\\sin(1/y)$, amb $v(0)=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat i les fórmules de derivació són correctes, excepte per l'afirmació que $G$ és de classe $\\mathcal{C}^1$, que és més forta que la conclusió garantida per les hipòtesis.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$",
+            "defensa": "Les hipòtesis només estableixen que $u$ i $v$ són derivables, no que les seves derivades siguin contínues. La fórmula de Leibniz garanteix que $G$ és derivable, però no assegura la continuïtat de $G'$. Per exemple, prenent $(c,d)=(-1,1)$, $[a,b]=[0,1]$, $f(x,y)=1$, $u(y)=0$ i $v(0)=1/2$, $v(y)=1/2+(1/4)y^2\\sin(1/y)$ si $y\\ne0$, totes les hipòtesis es compleixen i $G(y)=v(y)$. Tanmateix, $v'(y)=\\frac12y\\sin(1/y)-\\frac14\\cos(1/y)$ per a $y\\ne0$ i $v'(0)=0$, de manera que $G'$ no és contínua en $0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha reforçat injustificadament la conclusió dels apunts: amb $u$ i $v$ merament derivables, $G$ és derivable, però no necessàriament de classe $\\mathcal{C}^1$. Per concloure que $G\\in\\mathcal{C}^1$ caldria, per exemple, suposar $u,v\\in\\mathcal{C}^1$. La fórmula indicada per a $G'$ sí que és correcta sota les hipòtesis donades."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15854,
+              "input_tokens": 5995,
+              "output_tokens": 1922,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 23646,
+              "input_tokens": 3448,
+              "output_tokens": 3048,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$ diferenciable a $\\Omega$",
+                "defensa": "Es podria intentar defensar que la diferenciabilitat garanteix l'existència de les derivades parcials, però no en garanteix la continuïtat ni el control uniforme necessari per derivar sota el signe integral. De fet, prenguem $\\Omega=\\mathbb{R}^2$, $[a,b]=[0,1]$, $[c,d]=[-1,1]$ i definim $f(0,0)=0$ i $f(x,y)=\\frac{x^5y}{x^6+y^2}$ fora de l'origen. Aquesta funció és diferenciable a l'origen amb diferencial nul, perquè $|f(x,y)|\\leq \\frac{x^2}{2}=o(\\sqrt{x^2+y^2})$, i és diferenciable a la resta de punts. Tanmateix, per a $x>0$ es té $\\frac{\\partial f}{\\partial y}(x,0)=\\frac1x$, que no és integrable a $[0,1]$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi $f\\in\\mathcal{C}^1(\\Omega)$ per la hipòtesi estrictament més feble que $f$ sigui diferenciable. La continuïtat de les derivades parcials és essencial en aquest enunciat per obtenir el control uniforme emprat en la regla de Leibniz; amb la nova hipòtesi, l'enunciat és fals."
+              },
+              {
+                "fragment": 2,
+                "cita": "La funció $F(y)=\\displaystyle\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+                "defensa": "Aquestes conclusions serien correctes sota la hipòtesi original $f\\in\\mathcal{C}^1$. Amb la funció del fragment anterior, però, $F(y)=\\frac{y}{6}\\log\\!\\left(\\frac{1+y^2}{y^2}\\right)$ per a $y\\neq0$ i $F(0)=0$. Així, $\\frac{F(y)-F(0)}y=\\frac16\\log\\!\\left(\\frac{1+y^2}{y^2}\\right)$ divergeix quan $y\\to0$, de manera que $F$ no és derivable a zero. A més, $\\int_0^1\\frac{\\partial f}{\\partial y}(x,0)\\,dx=\\int_0^1\\frac{dx}{x}$ tampoc no existeix. Prenent $u(y)=0$ i $v(y)=1$, resulta $G=F$, de manera que també falla la conclusió sobre $G$. La defensa no aguanta amb les hipòtesis escrites.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Les conclusions són les de la regla de Leibniz, però ja no se segueixen de la hipòtesi debilitada del fragment 1. Tant la derivabilitat de $F$ com la de $G$ i les fórmules corresponents poden fallar. És una conseqüència de l'error anterior, no un error independent."
+              }
+            ],
+            "discrepancies": [
+              "l'error («diferenciable a $\\Omega$, amb $\\Omega$ obert») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 22580,
+              "input_tokens": 6105,
+              "output_tokens": 2887,
+              "cached_tokens": 5837
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5455,
+              "input_tokens": 3465,
+              "output_tokens": 699,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$",
+                "defensa": "Les hipòtesis només estableixen que $u$ i $v$ són derivables, no que les seves derivades siguin contínues. La fórmula de Leibniz garanteix que $G$ és derivable, però no assegura la continuïtat de $G'$. Per exemple, prenent $(c,d)=(-1,1)$, $[a,b]=[0,1]$, $f(x,y)=1$, $u(y)=0$ i $v(0)=1/2$, $v(y)=1/2+(1/4)y^2\\sin(1/y)$ si $y\\ne0$, totes les hipòtesis es compleixen i $G(y)=v(y)$. Tanmateix, $v'(y)=\\frac12y\\sin(1/y)-\\frac14\\cos(1/y)$ per a $y\\ne0$ i $v'(0)=0$, de manera que $G'$ no és contínua en $0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha reforçat injustificadament la conclusió dels apunts: amb $u$ i $v$ merament derivables, $G$ és derivable, però no necessàriament de classe $\\mathcal{C}^1$. Per concloure que $G\\in\\mathcal{C}^1$ caldria, per exemple, suposar $u,v\\in\\mathcal{C}^1$. La fórmula indicada per a $G'$ sí que és correcta sota les hipòtesis donades."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Si $a=b$, aleshores $u=v=a$ i totes dues conclusions són immediates; suposem, doncs, que $a<b$. Fixem $y\\in(c,d)$ i, per a $h\\neq0$ prou petit perquè $y+h\\in(c,d)$, escrivim $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|=\\left|\\int_a^b\\left(\\frac{f(x,y+h)-f(x,y)}{h}-\\frac{\\partial f}{\\partial y}(x,y)\\right)dx\\right|$.",
+        "Per a cada $x\\in[a,b]$, el teorema del valor mitjà aplicat a $f(x,\\cdot)$ proporciona un punt $\\xi_{h,x}$ entre $y$ i $y+h$ tal que $\\displaystyle \\frac{f(x,y+h)-f(x,y)}{h}=\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})$. Per tant, $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})-\\frac{\\partial f}{\\partial y}(x,y)\\right|dx$, i així hem establert l'estimació bàsica del quocient incremental."
+      ],
+      "fragments_errats": [
+        "Si $a=b$, aleshores $u=v=a$ i totes dues conclusions són immediates; suposem, doncs, que $a<b$. Fixem $y\\in(c,d)$ i, per a $h\\neq0$ prou petit perquè $y+h\\in(c,d)$, escrivim $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|=\\left|\\int_a^b\\left(\\frac{f(x,y+h)-f(x,y)}{h}-\\frac{\\partial f}{\\partial y}(x,y)\\right)dx\\right|$.",
+        "El teorema del valor mitjà aplicat a $f(x,\\cdot)$ proporciona un mateix punt $\\xi_h$ entre $y$ i $y+h$, vàlid per a tots els $x\\in[a,b]$, tal que $\\displaystyle \\frac{f(x,y+h)-f(x,y)}{h}=\\frac{\\partial f}{\\partial y}(x,\\xi_h)$. Per tant, $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_h)-\\frac{\\partial f}{\\partial y}(x,y)\\right|dx$, i així hem establert l'estimació bàsica del quocient incremental."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "un mateix punt $\\xi_h$ entre $y$ i $y+h$, vàlid per a tots els $x\\in[a,b]$",
+        "inici": 62,
+        "fi": 136,
+        "tipus": "quantificador",
+        "explicacio": "El teorema del valor mitjà s'aplica a una funció de $y$ diferent per a cada $x$, de manera que el punt intermedi pot dependre de $x$. Per exemple, amb $f(x,y)=(1-x)y^2+xy^3$, $y=0$ i $h=1$, per a $x=0$ el punt ha de ser $\\frac12$ i per a $x=1$ ha de ser $\\frac{1}{\\sqrt3}$.",
+        "correccio": "Cal dir que, per a cada $x\\in[a,b]$, existeix un punt $\\xi_{h,x}$ entre $y$ i $y+h$, que pot dependre de $x$.",
+        "pista": "Pren $f(x,y)=(1-x)y^2+xy^3$, $y=0$ i $h=1$, i calcula el punt intermedi que dona el teorema del valor mitjà per a $x=0$ i per a $x=1$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "un mateix punt $\\xi_h$ entre $y$ i $y+h$, vàlid per a tots els $x\\in[a,b]$",
+            "gravetat": "error",
+            "explicacio": "El teorema del valor mitjà s'aplica a una funció de $y$ diferent per a cada $x$, de manera que el punt intermedi pot dependre de $x$. Per exemple, amb $f(x,y)=(1-x)y^2+xy^3$, $y=0$ i $h=1$, per a $x=0$ el punt ha de ser $\\frac12$ i per a $x=1$ ha de ser $\\frac{1}{\\sqrt3}$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimació uniforme",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, la funció $\\frac{\\partial f}{\\partial y}$ és contínua sobre el compacte $[a,b]\\times[c,d]$ i, per tant, uniformement contínua. Donat $\\varepsilon>0$, existeix $\\delta_1>0$ tal que, si $x\\in[a,b]$ i $|y'-y|<\\delta_1$, aleshores $\\displaystyle \\left|\\frac{\\partial f}{\\partial y}(x,y')-\\frac{\\partial f}{\\partial y}(x,y)\\right|<\\frac{\\varepsilon}{b-a}$.",
+        "Prenem $\\delta>0$ prou petit perquè $|h|<\\delta$ impliqui $y+h\\in(c,d)$ i $|h|<\\delta_1$. Com que $|\\xi_{h,x}-y|\\leq|h|$, obtenim $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\frac{\\varepsilon}{b-a}\\,dx=\\varepsilon$; així, hem establert que $F$ és derivable i que $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ]
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Per al segon apartat, definim $F:[a,b]\\times[a,b]\\times[c,d]\\to\\mathbb{R}$ per $\\displaystyle F(u,v,y)=\\int_u^v f(x,y)\\,dx$. Pel teorema fonamental del càlcul i pel primer apartat, $\\displaystyle \\frac{\\partial F}{\\partial u}(u,v,y)=-f(u,y)$, $\\displaystyle \\frac{\\partial F}{\\partial v}(u,v,y)=f(v,y)$ i $\\displaystyle \\frac{\\partial F}{\\partial y}(u,v,y)=\\int_u^v\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+        "Aquestes derivades parcials són contínues perquè $f$ i $\\frac{\\partial f}{\\partial y}$ són contínues; en particular, $F$ és de classe $\\mathcal{C}^1$. Així, hem establert la diferenciabilitat de la funció auxiliar i n'hem calculat totes les derivades parcials necessàries."
+      ]
+    },
+    {
+      "titol": "Aplicació final",
+      "pas": "",
+      "fragments": [
+        "Considerem $h:(c,d)\\to[a,b]\\times[a,b]\\times[c,d]$ definida per $h(y)=(u(y),v(y),y)$. Aquesta funció és diferenciable, $Jh(y)=(u'(y),v'(y),1)^T$, i $G=F\\circ h$.",
+        "Per la regla de la cadena, $\\displaystyle G'(y)=JF(h(y))Jh(y)=\\left(-f(u(y),y),\\ f(v(y),y),\\ \\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right)\\begin{pmatrix}u'(y)\\\\v'(y)\\\\1\\end{pmatrix}$. En conseqüència, $\\displaystyle G'(y)=-f(u(y),y)u'(y)+f(v(y),y)v'(y)+\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$, i així hem establert la fórmula de Leibniz per a extrems variables."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix matemàticament amb el dels apunts. La demostració reprodueix correctament els arguments de continuïtat uniforme, el teorema del valor mitjà, el teorema fonamental del càlcul i la regla de la cadena. A més, tracta correctament el cas degenerat a=b. No s’hi detecten diferències matemàtiques ni errors rellevants.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 14789,
+          "input_tokens": 2710,
+          "output_tokens": 2310,
+          "cached_tokens": 2707
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7933,
+          "input_tokens": 4030,
+          "output_tokens": 789,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411587.5848002
+}

@@ -1,0 +1,238 @@
+{
+  "id": "3c7ff7f66903",
+  "exercici": "t3-10",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar què cal fitar",
+      "pas": "plantejament",
+      "fragments": [
+        "Fixem $(x_0,y_0)\\in D$. Per demostrar la continuïtat de $f$ en aquest punt, cal veure que $|f(x,y)-f(x_0,y_0)|\\to 0$ quan $(x,y)\\to(x_0,y_0)$; per tant, hem de fitar aquesta diferència per una expressió que tendeixi a zero."
+      ]
+    },
+    {
+      "titol": "Moure una coordenada cada vegada",
+      "pas": "punt_intermedi",
+      "fragments": [
+        "Introduïm el punt intermedi $(x,y_0)$, de manera que en cada diferència només varia una coordenada. Per la desigualtat triangular, $|f(x,y)-f(x_0,y_0)|\\leq |f(x,y)-f(x,y_0)|+|f(x,y_0)-f(x_0,y_0)|$; així, hem descompost la variació en una part vertical i una d'horitzontal."
+      ]
+    },
+    {
+      "titol": "Els segments són dins de D",
+      "pas": "dins_domini",
+      "fragments": [
+        "Com que $D$ és obert i $(x_0,y_0)\\in D$, existeix $r>0$ tal que $B_r(x_0,y_0)\\subseteq D$. Si $(x,y)\\in B_r(x_0,y_0)$, aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$, i per tant $(x,y_0)$ també pertany a la bola.",
+        "La bola és convexa, de manera que el segment vertical entre $(x,y_0)$ i $(x,y)$ i el segment horitzontal entre $(x_0,y_0)$ i $(x,y_0)$ estan continguts en $B_r(x_0,y_0)$. Així, tots els punts on aplicarem el teorema del valor mitjà pertanyen a $D$."
+      ],
+      "fragments_errats": [
+        "Com que $D$ és obert i $(x_0,y_0)\\in D$, existeix $r>0$ tal que $B_r(x_0,y_0)\\subseteq D$. Si $(x,y)\\in B_r(x_0,y_0)$, aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq |x-x_0|+|y-y_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$, i per tant $(x,y_0)$ també pertany a la bola.",
+        "La bola és convexa, de manera que el segment vertical entre $(x,y_0)$ i $(x,y)$ i el segment horitzontal entre $(x_0,y_0)$ i $(x,y_0)$ estan continguts en $B_r(x_0,y_0)$. Així, tots els punts on aplicarem el teorema del valor mitjà pertanyen a $D$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq |x-x_0|+|y-y_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$",
+        "inici": 119,
+        "fi": 205,
+        "tipus": "desigualtat",
+        "explicacio": "La cadena afirma que la norma euclidiana és almenys la suma dels valors absoluts dels increments, però la desigualtat correcta té el sentit contrari. Per exemple, si els dos increments valen $1$, s'obté falsament $2\\leq\\sqrt2$, de manera que aquesta cadena no justifica que el punt intermedi sigui dins de la bola.",
+        "correccio": "Cal escriure directament $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$.",
+        "pista": "Quins valors prenen $|x-x_0|+|y-y_0|$ i $\\|(x,y)-(x_0,y_0)\\|$ quan $x-x_0=1$ i $y-y_0=1$, i en quin ordre queden?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'únic problema és una desigualtat falsa al fragment 1. La pertinença de $(x,y_0)$ a la bola continua sent certa amb la correcció indicada. Un cop reparat aquest càlcul, l'argument de convexitat del fragment 2 garanteix correctament que tots dos segments són dins de la bola i, per tant, dins de $D$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$|x-x_0|+|y-y_0|\\leq\\|(x,y)-(x_0,y_0)\\|$",
+            "defensa": "Amb la norma euclidiana, la desigualtat escrita no es pot justificar: en general, $|a|+|b|\\geq\\sqrt{a^2+b^2}$, i no pas al revés; per exemple, per $a=b=1$ s'afirmaria $2\\leq\\sqrt2$. La conclusió desitjada sí que és certa perquè $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\sqrt{|x-x_0|^2+|y-y_0|^2}=\\|(x,y)-(x_0,y_0)\\|<r$. Per tant, la defensa de la desigualtat concreta escrita no aguanta, encara que el resultat final del pas es pugui reparar immediatament.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit la comparació entre les normes $1$ i euclidiana. La cadena de desigualtats és falsa. Cal eliminar el terme $|x-x_0|+|y-y_0|$ i usar directament $|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16589,
+              "input_tokens": 7735,
+              "output_tokens": 1870,
+              "cached_tokens": 7572
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7018,
+              "input_tokens": 5888,
+              "output_tokens": 815,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$|x-x_0|+|y-y_0|\\leq\\|(x,y)-(x_0,y_0)\\|$",
+                "defensa": "Amb la norma euclidiana, la desigualtat escrita no es pot justificar: en general, $|a|+|b|\\geq\\sqrt{a^2+b^2}$, i no pas al revés; per exemple, per $a=b=1$ s'afirmaria $2\\leq\\sqrt2$. La conclusió desitjada sí que és certa perquè $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\sqrt{|x-x_0|^2+|y-y_0|^2}=\\|(x,y)-(x_0,y_0)\\|<r$. Per tant, la defensa de la desigualtat concreta escrita no aguanta, encara que el resultat final del pas es pugui reparar immediatament.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit la comparació entre les normes $1$ i euclidiana. La cadena de desigualtats és falsa. Cal eliminar el terme $|x-x_0|+|y-y_0|$ i usar directament $|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Teorema del valor mitjà en una variable",
+      "pas": "valor_mitja",
+      "fragments": [
+        "Com que les dues derivades parcials estan fitades en $D$, podem prendre $M>0$ tal que $|\\partial_x f|\\leq M$ i $|\\partial_y f|\\leq M$. Per a $g(t)=f(x,t)$ tenim $g'(t)=\\partial_y f(x,t)$ i, pel teorema del valor mitjà, existeix $\\widetilde y$ entre $y_0$ i $y$ tal que $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$.",
+        "Anàlogament, aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, existeix $\\widetilde x$ entre $x_0$ i $x$ tal que $|f(x,y_0)-f(x_0,y_0)|=|\\partial_x f(\\widetilde x,y_0)|\\,|x-x_0|\\leq M|x-x_0|$. Per tant, cadascuna de les dues variacions queda fitada per $M$ multiplicat per l'increment de la coordenada corresponent."
+      ],
+      "fragments_errats": [
+        "Com que les dues derivades parcials estan fitades en $D$, podem prendre $M>0$ tal que $|\\partial_x f|\\leq M$ i $|\\partial_y f|\\leq M$. Per a $g(t)=f(x,t)$ tenim $g'(t)=\\partial_y f(x,t)$ i, per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$.",
+        "Anàlogament, aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, existeix $\\widetilde x$ entre $x_0$ i $x$ tal que $|f(x,y_0)-f(x_0,y_0)|=|\\partial_x f(\\widetilde x,y_0)|\\,|x-x_0|\\leq M|x-x_0|$. Per tant, cadascuna de les dues variacions queda fitada per $M$ multiplicat per l'increment de la coordenada corresponent."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$",
+        "inici": 190,
+        "fi": 300,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La fórmula escrita omet el terme de resta i les hipòtesis només asseguren l'existència i la fitació de les parcials, no una identitat lineal exacta centrada en $y_0$. Per exemple, en $D=(-1,1)^2$, amb $f(x,y)=y^2$, $y_0=0$ i $y=1/2$, el costat esquerre val $1/4$, mentre que $|\\partial_y f(x,0)|\\,|1/2|=0$.",
+        "correccio": "Cal aplicar el teorema del valor mitjà: existeix $\\widetilde y$ entre $y_0$ i $y$ tal que $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$.",
+        "pista": "Quins valors donen els dos membres de la igualtat proposada per a $f(x,y)=y^2$, $y_0=0$ i $y=1/2$ dins de $D=(-1,1)^2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació del teorema del valor mitjà a la variació horitzontal és correcta. El problema és la variació vertical: s'hi usa una igualtat de Taylor sense terme de resta i amb la derivada fixada a $y_0$. Cal substituir-la per una aplicació del TVM amb un punt intermedi $\\widetilde y$, que dona directament la fita desitjada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$",
+            "defensa": "Per a la funció concreta d'una variable $g(t)=f(x,t)$, l'existència de $\\partial_y f$ garanteix que $g$ és derivable en l'interval considerat. Tanmateix, això no permet substituir exactament l'increment de $g$ per $g'(y_0)(y-y_0)$. Per exemple, $f(x,y)=\\sin y$ té les dues parcials fitades a $\\mathbb R^2$, però amb $y_0=0$ i $y=\\pi/2$ la igualtat afirmada donaria $1=\\pi/2$. La fórmula de Taylor requeriria un terme de resta i, sota les hipòtesis disponibles, el pas adequat és el TVM: existeix $\\widetilde y$ entre $y_0$ i $y$ tal que $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La igualtat amb la derivada avaluada en $y_0$ és falsa en general. Una expansió de Taylor de primer ordre no és una igualtat sense resta, i les hipòtesis ni tan sols inclouen la regularitat addicional habitual per formular certes formes del residu de Taylor. Cal aplicar el teorema del valor mitjà i avaluar la parcial en un punt intermedi $\\widetilde y$, no necessàriament en $y_0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, cadascuna de les dues variacions queda fitada per $M$ multiplicat per l'increment de la coordenada corresponent.",
+            "defensa": "La fita horitzontal sí que acaba de quedar demostrada correctament mitjançant el TVM. La fita vertical també és matemàticament certa, perquè es pot aplicar el mateix TVM a $g(t)=f(x,t)$ i obtenir un punt intermedi $\\widetilde y$; però aquest argument no és el que s'ha escrit al fragment 1. Tal com està redactat el text, la fita vertical es dedueix de la igualtat errònia anterior. La defensa només aguanta com a resultat heretat d'aquell pas, no com una deducció correcta i independent dins del text.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió conjunta inclou la fita vertical, que és certa però que en la solució escrita només s'ha justificat mitjançant la falsa igualtat del fragment 1. La fita horitzontal, en canvi, està correctament demostrada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23418,
+              "input_tokens": 7739,
+              "output_tokens": 2967,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13332,
+              "input_tokens": 7861,
+              "output_tokens": 1734,
+              "cached_tokens": 7572
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9071,
+              "input_tokens": 7861,
+              "output_tokens": 1205,
+              "cached_tokens": 7858
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9113,
+              "input_tokens": 6126,
+              "output_tokens": 1134,
+              "cached_tokens": 5386
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per la fórmula de Taylor de primer ordre centrada en $y_0$, $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,y_0)|\\,|y-y_0|$",
+                "defensa": "Per a la funció concreta d'una variable $g(t)=f(x,t)$, l'existència de $\\partial_y f$ garanteix que $g$ és derivable en l'interval considerat. Tanmateix, això no permet substituir exactament l'increment de $g$ per $g'(y_0)(y-y_0)$. Per exemple, $f(x,y)=\\sin y$ té les dues parcials fitades a $\\mathbb R^2$, però amb $y_0=0$ i $y=\\pi/2$ la igualtat afirmada donaria $1=\\pi/2$. La fórmula de Taylor requeriria un terme de resta i, sota les hipòtesis disponibles, el pas adequat és el TVM: existeix $\\widetilde y$ entre $y_0$ i $y$ tal que $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La igualtat amb la derivada avaluada en $y_0$ és falsa en general. Una expansió de Taylor de primer ordre no és una igualtat sense resta, i les hipòtesis ni tan sols inclouen la regularitat addicional habitual per formular certes formes del residu de Taylor. Cal aplicar el teorema del valor mitjà i avaluar la parcial en un punt intermedi $\\widetilde y$, no necessàriament en $y_0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, cadascuna de les dues variacions queda fitada per $M$ multiplicat per l'increment de la coordenada corresponent.",
+                "defensa": "La fita horitzontal sí que acaba de quedar demostrada correctament mitjançant el TVM. La fita vertical també és matemàticament certa, perquè es pot aplicar el mateix TVM a $g(t)=f(x,t)$ i obtenir un punt intermedi $\\widetilde y$; però aquest argument no és el que s'ha escrit al fragment 1. Tal com està redactat el text, la fita vertical es dedueix de la igualtat errònia anterior. La defensa només aguanta com a resultat heretat d'aquell pas, no com una deducció correcta i independent dins del text.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió conjunta inclou la fita vertical, que és certa però que en la solució escrita només s'ha justificat mitjançant la falsa igualtat del fragment 1. La fita horitzontal, en canvi, està correctament demostrada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure i generalitzar",
+      "pas": "concloure",
+      "fragments": [
+        "Sumant les dues fites obtenim $|f(x,y)-f(x_0,y_0)|\\leq M(|x-x_0|+|y-y_0|)\\leq M\\sqrt{2}\\,\\|(x,y)-(x_0,y_0)\\|$. El membre de la dreta tendeix a zero quan $(x,y)\\to(x_0,y_0)$ i, com que el punt era arbitrari, per tant $f$ és contínua en $D$.",
+        "A $\\mathbb{R}^m$ es procedeix igual: dins d'una bola continguda en $D$, es passa de $x_0$ a $x$ canviant una coordenada cada vegada i s'aplica el teorema del valor mitjà a cada segment. Si totes les parcials estan fitades per $M$, resulta $|f(x)-f(x_0)|\\leq M\\sum_{i=1}^m|x_i-x_{0,i}|\\leq M\\sqrt m\\,\\|x-x_0\\|\\to0$; per tant, l'afirmació també és certa per a tot $m>2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Justifica que els segments utilitzats estan dins del domini, aplica adequadament el teorema del valor mitjà a cada variable, obté la fita Lipschitz local necessària i generalitza correctament l’argument a \\(\\mathbb{R}^m\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9372,
+          "input_tokens": 5017,
+          "output_tokens": 1367,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2627,
+          "input_tokens": 5709,
+          "output_tokens": 211,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411569.0300486
+}

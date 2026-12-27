@@ -1,0 +1,191 @@
+{
+  "id": "b2c67a77633f",
+  "exercici": "t3-11a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Domini i derivades parcials",
+      "pas": "domini_parcials",
+      "fragments": [
+        "El logaritme exigeix $x+y+1>0$, mentre que la integral està definida per a qualsevol $x,y\\in\\mathbb{R}$. Per tant, el domini és $\\Omega=\\{(x,y)\\in\\mathbb{R}^2:x+y+1>0\\}$, que és un conjunt obert.",
+        "Escrivim $f(x,y)=\\log(x+y+1)+yG(x)$, on $G(x)=\\int_0^x\\cos(t^2)\\,dt$. Pel teorema fonamental del càlcul, $G'(x)=\\cos(x^2)$.",
+        "Derivant respecte de cada variable obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{1}{x+y+1}+G(x)$. Així, $f_x=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $f_y=\\frac{1}{x+y+1}+\\int_0^x\\cos(t^2)\\,dt$ en tot $\\Omega$."
+      ]
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "La funció $G$ és contínua perquè és una integral amb extrem variable d'una funció contínua, i $\\cos(x^2)$ també és contínua. A més, en $\\Omega$ es compleix $x+y+1>0$, de manera que el denominador de $\\frac{1}{x+y+1}$ no s'anul·la.",
+        "Per tant, $f_x$ i $f_y$ són contínues en l'obert $\\Omega$ i, per la condició suficient de diferenciabilitat, $f$ és diferenciable en tot el seu domini; de fet, $f\\in\\mathcal{C}^1(\\Omega)$."
+      ]
+    },
+    {
+      "titol": "Diferencial a l'origen",
+      "pas": "diferencial",
+      "fragments": [
+        "A l'origen, $G(0)=\\int_0^0\\cos(t^2)\\,dt=0$, i per això $f_x(0,0)=\\frac{1}{1}+0\\cos 0=1$ i $f_y(0,0)=\\frac{1}{1}+G(0)=1$.",
+        "La matriu de la diferencial és la jacobiana, de manera que $Jf(0,0)=\\begin{pmatrix}1&1\\end{pmatrix}$. Per tant, $Df(0,0)(h,k)=h+k$."
+      ],
+      "fragments_errats": [
+        "A l'origen, $G(0)=\\int_0^0\\cos(t^2)\\,dt=0$, i per això $f_x(0,0)=\\frac{1}{1}+0\\cos 0=1$ i $f_y(0,0)=\\frac{1}{1}+G(0)=1$.",
+        "La matriu de la diferencial és la jacobiana, de manera que $Jf(0,0)=\\begin{pmatrix}1&1\\end{pmatrix}$. Per tant, $D_uf(0,0)=1$ per a tot vector unitari $u$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 7,
+        "cita": "$D_uf(0,0)=1$ per a tot vector unitari $u$",
+        "inici": 112,
+        "fi": 154,
+        "tipus": "conclusio",
+        "explicacio": "La jacobiana $\\begin{pmatrix}1&1\\end{pmatrix}$ implica que, per a $u=(u_1,u_2)$, la derivada direccional és $D_uf(0,0)=u_1+u_2$, que depèn de la direcció. Per exemple, amb el vector unitari $u=(1/\\sqrt2,1/\\sqrt2)$ s'obté $D_uf(0,0)=\\sqrt2$, no pas $1$.",
+        "correccio": "Cal concloure que $Df(0,0)(h,k)=h+k$; equivalentment, $D_uf(0,0)=u_1+u_2$ per a cada vector unitari $u=(u_1,u_2)$.",
+        "pista": "Multiplica la jacobiana $\\begin{pmatrix}1&1\\end{pmatrix}$ pel vector unitari $u=(1/\\sqrt2,1/\\sqrt2)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les derivades parcials a l'origen i de la jacobiana és correcte, però la conclusió sobre les derivades direccionals és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $D_uf(0,0)=1$ per a tot vector unitari $u$.",
+            "defensa": "Amb la jacobiana calculada, si $u=(u_1,u_2)$ és unitari, aleshores $D_uf(0,0)=Jf(0,0)u=u_1+u_2$. Per a $u=(1,0)$ o $u=(0,1)$ val 1, però no per a tots els vectors unitaris: per exemple, per a $u=(-1,0)$ val $-1$, i per a $u=(1,-1)/\\sqrt{2}$ val 0. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada direccional depèn de la direcció. La conclusió correcta és $D_uf(0,0)=u_1+u_2$ per a $u=(u_1,u_2)$, no pas que valgui 1 per a tot vector unitari."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15462,
+              "input_tokens": 6039,
+              "output_tokens": 1767,
+              "cached_tokens": 5880
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4054,
+              "input_tokens": 4580,
+              "output_tokens": 481,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $D_uf(0,0)=1$ per a tot vector unitari $u$.",
+                "defensa": "Amb la jacobiana calculada, si $u=(u_1,u_2)$ és unitari, aleshores $D_uf(0,0)=Jf(0,0)u=u_1+u_2$. Per a $u=(1,0)$ o $u=(0,1)$ val 1, però no per a tots els vectors unitaris: per exemple, per a $u=(-1,0)$ val $-1$, i per a $u=(1,-1)/\\sqrt{2}$ val 0. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada direccional depèn de la direcció. La conclusió correcta és $D_uf(0,0)=u_1+u_2$ per a $u=(u_1,u_2)$, no pas que valgui 1 per a tot vector unitari."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aproximació lineal",
+      "pas": "aproximar",
+      "fragments": [
+        "Primer calculem $f(0,0)=\\log(1)+\\int_0^0 0\\cos(t^2)\\,dt=0$. Com que $f$ és diferenciable a l'origen, la seva aproximació afí és $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)$.",
+        "Substituint $(x,y)=(0.03,0.02)$, obtenim $f(0.03,0.02)\\approx 0+0.03+0.02$. Per tant, $f(0.03,0.02)\\approx 0.05$."
+      ],
+      "fragments_errats": [
+        "Primer calculem $f(0,0)=\\log(1)+\\int_0^0 0\\cos(t^2)\\,dt=0$. Com que $f$ és diferenciable a l'origen, la funció coincideix exactament amb l'expressió afí $f(x,y)=f(0,0)+Df(0,0)(x,y)$.",
+        "Substituint $(x,y)=(0.03,0.02)$, obtenim $f(0.03,0.02)\\approx 0+0.03+0.02$. Per tant, $f(0.03,0.02)\\approx 0.05$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "Com que $f$ és diferenciable a l'origen, la funció coincideix exactament amb l'expressió afí",
+        "inici": 60,
+        "fi": 152,
+        "tipus": "logica",
+        "explicacio": "La diferenciabilitat només permet escriure $f(x,y)=f(0,0)+Df(0,0)(x,y)+o(\\|(x,y)\\|)$ prop de l'origen; no implica que el terme de residu sigui nul. De fet, el càlcul directe dona $f(0.03,0.02)=\\log(1.05)+0.02\\int_0^{0.03}\\cos(t^2)\\,dt\\approx0.04939$, que no és exactament $0.05$.",
+        "correccio": "Cal dir que, prop de l'origen, $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)$, no que la funció coincideixi exactament amb aquesta expressió afí.",
+        "pista": "Què obtens en calcular directament $\\log(1.05)+0.02\\int_0^{0.03}\\cos(t^2)\\,dt$ i comparar-ho amb $0.05$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de $f(0,0)$ i l'aproximació final $f(0.03,0.02)\\approx0.05$ són correctes. L'únic error és afirmar que la funció coincideix exactament amb la seva aproximació afí; al fragment 2, l'ús del símbol d'aproximació corregeix de fet aquesta afirmació i dona el resultat demanat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f$ és diferenciable a l'origen, la funció coincideix exactament amb l'expressió afí $f(x,y)=f(0,0)+Df(0,0)(x,y)$.",
+            "defensa": "La diferenciabilitat garanteix que l'expressió afí aproxima $f$ prop de l'origen, però no que hi coincideixi exactament. En aquest cas concret, prenent $y=0$ s'obté $f(x,0)=\\log(1+x)$, mentre que l'expressió afí és $x$; per exemple, $f(0.03,0)=\\log(1.03)\\neq0.03$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós l'aproximació afí proporcionada per la diferenciabilitat amb una igualtat exacta. El que es pot afirmar és $f(x,y)=f(0,0)+Df(0,0)(x,y)+o(\\|(x,y)\\|)$ quan $(x,y)\\to(0,0)$, o bé $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)$ per a punts propers a l'origen. La funció no és afí."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16738,
+              "input_tokens": 6039,
+              "output_tokens": 2041,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4285,
+              "input_tokens": 4725,
+              "output_tokens": 565,
+              "cached_tokens": 3935
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f$ és diferenciable a l'origen, la funció coincideix exactament amb l'expressió afí $f(x,y)=f(0,0)+Df(0,0)(x,y)$.",
+                "defensa": "La diferenciabilitat garanteix que l'expressió afí aproxima $f$ prop de l'origen, però no que hi coincideixi exactament. En aquest cas concret, prenent $y=0$ s'obté $f(x,0)=\\log(1+x)$, mentre que l'expressió afí és $x$; per exemple, $f(0.03,0)=\\log(1.03)\\neq0.03$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós l'aproximació afí proporcionada per la diferenciabilitat amb una igualtat exacta. El que es pot afirmar és $f(x,y)=f(0,0)+Df(0,0)(x,y)+o(\\|(x,y)\\|)$ quan $(x,y)\\to(0,0)$, o bé $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)$ per a punts propers a l'origen. La funció no és afí."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina bé el domini, calcula correctament les derivades parcials, en justifica la continuïtat i la diferenciabilitat, obté la diferencial a l'origen i aplica adequadament l'aproximació afí per arribar a 0.05.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4798,
+          "input_tokens": 3554,
+          "output_tokens": 800,
+          "cached_tokens": 3551
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1450,
+          "input_tokens": 4037,
+          "output_tokens": 82,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411540.0554972
+}

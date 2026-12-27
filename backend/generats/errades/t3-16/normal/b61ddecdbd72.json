@@ -1,0 +1,190 @@
+{
+  "id": "b61ddecdbd72",
+  "exercici": "t3-16",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència de pla tangent",
+      "pas": "diferenciable",
+      "fragments": [
+        "Calculem les derivades parcials: $\\frac{\\partial f}{\\partial x}(x,y)=-y\\cos x$ i $\\frac{\\partial f}{\\partial y}(x,y)=1-\\sin x+3y^2$.",
+        "Com que totes dues són contínues a $\\mathbb{R}^2$, pel Teorema 18 del Tema 3 la funció $f$ és diferenciable a tot $\\mathbb{R}^2$. Per tant, la seva gràfica té pla tangent en cada punt."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades parcials: $\\frac{\\partial f}{\\partial x}(x,y)=-y\\cos x$ i $\\frac{\\partial f}{\\partial y}(x,y)=1-\\sin x+3y^2$.",
+        "Com que totes dues són contínues a $\\mathbb{R}^2$, pel Teorema 18 del Tema 3 la funció $f$ és diferenciable a tot $\\mathbb{R}^2$. Per tant, la seva gràfica té pla tangent paral·lel al pla $XY$ en cada punt."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "té pla tangent paral·lel al pla $XY$ en cada punt",
+        "inici": 156,
+        "fi": 205,
+        "tipus": "conclusio",
+        "explicacio": "La diferenciabilitat garanteix l'existència del pla tangent, però no que sigui horitzontal. Per exemple, a $(0,0)$ tenim $f_x(0,0)=0$ i $f_y(0,0)=1$, de manera que el pla tangent és $z=y$ i no és paral·lel al pla $XY$.",
+        "correccio": "Cal dir: «Per tant, la seva gràfica té pla tangent en cada punt.»",
+        "pista": "Quina equació té el pla tangent en $(0,0)$ quan hi substitueixes les derivades calculades?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les derivades parcials estan ben calculades i la seva continuïtat justifica correctament que $f$ és diferenciable a tot $\\mathbb{R}^2$ i, per tant, que existeix un pla tangent en cada punt. Tanmateix, és falsa la conclusió que tots aquests plans siguin paral·lels al pla $XY$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, la seva gràfica té pla tangent paral·lel al pla $XY$ en cada punt.",
+            "defensa": "La diferenciabilitat garanteix l'existència del pla tangent en cada punt, però no que sigui paral·lel al pla $XY$. En concret, a $(0,0)$ es té $\\nabla f(0,0)=(0,1)$ i el pla tangent és $z=y$, que no és paral·lel al pla $XY$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós l'existència del pla tangent amb la seva horitzontalitat. El pla tangent és paral·lel al pla $XY$ només als punts on s'anul·len totes dues derivades parcials, és a dir, on $\\nabla f=(0,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23669,
+              "input_tokens": 4818,
+              "output_tokens": 2652,
+              "cached_tokens": 4660
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3228,
+              "input_tokens": 3063,
+              "output_tokens": 371,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, la seva gràfica té pla tangent paral·lel al pla $XY$ en cada punt.",
+                "defensa": "La diferenciabilitat garanteix l'existència del pla tangent en cada punt, però no que sigui paral·lel al pla $XY$. En concret, a $(0,0)$ es té $\\nabla f(0,0)=(0,1)$ i el pla tangent és $z=y$, que no és paral·lel al pla $XY$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós l'existència del pla tangent amb la seva horitzontalitat. El pla tangent és paral·lel al pla $XY$ només als punts on s'anul·len totes dues derivades parcials, és a dir, on $\\nabla f=(0,0)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Traduir 'paral·lel al pla XY'",
+      "pas": "condicio",
+      "fragments": [
+        "En un punt $(a_1,a_2)$, l'equació del pla tangent és $z=f(a_1,a_2)+f_x(a_1,a_2)(x-a_1)+f_y(a_1,a_2)(y-a_2)$.",
+        "Aquest pla és paral·lel al pla $XY$ si no té pendent en cap de les dues direccions, és a dir, si $f_x(a_1,a_2)=f_y(a_1,a_2)=0$. Així, cal trobar els punts on $\\nabla f=(0,0)$."
+      ]
+    },
+    {
+      "titol": "Resoldre el sistema",
+      "pas": "resoldre",
+      "fragments": [
+        "Hem de resoldre el sistema $-y\\cos x=0$ i $1-\\sin x+3y^2=0$. Com que $1-\\sin x\\geq 0$ i $3y^2\\geq 0$, la segona equació només es pot complir si tots dos termes són zero.",
+        "Per tant, $y=0$ i $\\sin x=1$, d'on $x=\\frac{\\pi}{2}+2k\\pi$ amb $k\\in\\mathbb{Z}$. Amb $y=0$, la primera equació també es compleix, i així els punts buscats són $\\left(\\frac{\\pi}{2}+2k\\pi,0\\right)$, $k\\in\\mathbb{Z}$."
+      ],
+      "fragments_errats": [
+        "Hem de resoldre el sistema $-y\\cos x=0$ i $1-\\sin x+3y^2=0$. Com que $1-\\sin x\\geq 0$ i $3y^2\\geq 0$, la segona equació només es pot complir si tots dos termes són zero.",
+        "Per tant, $y=0$ i $\\sin x=1$, d'on $x=\\frac{\\pi}{2}+k\\pi$ amb $k\\in\\mathbb{Z}$. Amb $y=0$, la primera equació també es compleix, i així els punts buscats són $\\left(\\frac{\\pi}{2}+k\\pi,0\\right)$, $k\\in\\mathbb{Z}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "d'on $x=\\frac{\\pi}{2}+k\\pi$ amb $k\\in\\mathbb{Z}$",
+        "inici": 30,
+        "fi": 78,
+        "tipus": "calcul",
+        "explicacio": "La família proposada també inclou valors imparells de $k$, però aquests no resolen $\\sin x=1$. Per exemple, si $k=1$, aleshores $x=3\\pi/2$ i, amb $y=0$, la segona equació val $1-\\sin(3\\pi/2)=2\\neq0$.",
+        "correccio": "De $\\sin x=1$ se segueix $x=\\frac{\\pi}{2}+2k\\pi$, amb $k\\in\\mathbb{Z}$; per tant, els punts són $\\left(\\frac{\\pi}{2}+2k\\pi,0\\right)$.",
+        "pista": "Quin valor pren $\\sin x$ quan substitueixes $k=1$ en la família proposada?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament del sistema i l'argument de no-negativitat del fragment 1 són correctes. L'únic error és la resolució de $\\sin x=1$, que oblida que el període és $2\\pi$ i fa que el conjunt final inclogui punts que no són solucions.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\sin x=1$, d'on $x=\\frac{\\pi}{2}+k\\pi$ amb $k\\in\\mathbb{Z}$.",
+            "defensa": "Comprovem els valors proposats. Si $k$ és parell, s'obté $x=\\frac{\\pi}{2}+2m\\pi$ i efectivament $\\sin x=1$. Però, si $k$ és senar, per exemple $k=1$, s'obté $x=\\frac{3\\pi}{2}$ i $\\sin x=-1$; amb $y=0$, la segona equació val $1-(-1)=2\\neq0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Les solucions de $\\sin x=1$ són únicament $x=\\frac{\\pi}{2}+2k\\pi$, amb $k\\in\\mathbb{Z}$. La parametrizació escrita inclou també els valors amb $k$ senar, que no satisfan la segona equació. En conseqüència, el conjunt final de punts també conté punts espuris; els punts correctes són $\\left(\\frac{\\pi}{2}+2k\\pi,0\\right)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27950,
+              "input_tokens": 4817,
+              "output_tokens": 3249,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5180,
+              "input_tokens": 3362,
+              "output_tokens": 594,
+              "cached_tokens": 2854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\sin x=1$, d'on $x=\\frac{\\pi}{2}+k\\pi$ amb $k\\in\\mathbb{Z}$.",
+                "defensa": "Comprovem els valors proposats. Si $k$ és parell, s'obté $x=\\frac{\\pi}{2}+2m\\pi$ i efectivament $\\sin x=1$. Però, si $k$ és senar, per exemple $k=1$, s'obté $x=\\frac{3\\pi}{2}$ i $\\sin x=-1$; amb $y=0$, la segona equació val $1-(-1)=2\\neq0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les solucions de $\\sin x=1$ són únicament $x=\\frac{\\pi}{2}+2k\\pi$, amb $k\\in\\mathbb{Z}$. La parametrizació escrita inclou també els valors amb $k$ senar, que no satisfan la segona equació. En conseqüència, el conjunt final de punts també conté punts espuris; els punts correctes són $\\left(\\frac{\\pi}{2}+2k\\pi,0\\right)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Equació dels plans",
+      "pas": "plans",
+      "fragments": [
+        "En cadascun d'aquests punts, $f\\left(\\frac{\\pi}{2}+2k\\pi,0\\right)=(1-1)\\cdot 0+0^3=0$.",
+        "A més, les dues derivades parcials s'hi anul·len, de manera que l'equació del pla tangent queda $z=0+0\\cdot\\left(x-\\frac{\\pi}{2}-2k\\pi\\right)+0\\cdot y$. Per tant, en tots els punts trobats el pla tangent és $z=0$, que coincideix amb el pla $XY$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula bé les derivades parcials, justifica la diferenciabilitat i l'existència del pla tangent, tradueix correctament la condició de paral·lelisme amb el pla $XY$ com $\\nabla f=(0,0)$, resol el sistema sense perdre solucions i obté correctament que tots els plans tangents són $z=0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4242,
+          "input_tokens": 2467,
+          "output_tokens": 649,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1432,
+          "input_tokens": 2814,
+          "output_tokens": 111,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411596.527453
+}

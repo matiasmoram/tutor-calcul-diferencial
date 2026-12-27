@@ -1,0 +1,211 @@
+{
+  "id": "9a5456607784",
+  "exercici": "t3-31",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la igualtat",
+      "pas": "plantejar",
+      "fragments": [
+        "Calculem primer $F(1)-F(0)=(1^2,1^3)-(0^2,0^3)=(1,1)$. D'altra banda, la derivada és la matriu $2\\times 1$ donada per $DF(t_0)=(2t_0,3t_0^2)$.",
+        "Com que $1-0=1$, la igualtat demanada queda $(1,1)=(2t_0,3t_0^2)$. Per tant, aquests són explícitament els dos costats de la igualtat."
+      ]
+    },
+    {
+      "titol": "Resoldre el sistema",
+      "pas": "sistema",
+      "fragments": [
+        "La igualtat entre els dos vectors exigeix que el mateix $t_0$ compleixi simultàniament $2t_0=1$ i $3t_0^2=1$. La primera equació dona $t_0=\\frac12$.",
+        "Però, substituint aquest valor a la segona component, obtenim $3t_0^2=3\\left(\\frac12\\right)^2=\\frac34\\neq 1$; equivalentment, la segona equació requeriria $t_0=\\frac{1}{\\sqrt3}$ dins de $(0,1)$. Per tant, no existeix cap $t_0\\in(0,1)$ que satisfaci la igualtat vectorial."
+      ],
+      "fragments_errats": [
+        "La igualtat entre els dos vectors exigeix que el mateix $t_0$ compleixi simultàniament $2t_0=1$ i $3t_0^2=1$. Així, la igualtat vectorial té solució perquè totes dues equacions tenen arrels, i la primera equació dona $t_0=\\frac12$.",
+        "Però, substituint aquest valor a la segona component, obtenim $3t_0^2=3\\left(\\frac12\\right)^2=\\frac34\\neq 1$; equivalentment, la segona equació requeriria $t_0=\\frac{1}{\\sqrt3}$ dins de $(0,1)$. Per tant, existeix algun $t_0\\in(0,1)$ que satisfaci la igualtat vectorial."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la igualtat vectorial té solució perquè totes dues equacions tenen arrels",
+        "inici": 116,
+        "fi": 189,
+        "tipus": "logica",
+        "explicacio": "Que cadascuna de les dues equacions tingui una arrel no implica que hi hagi una arrel comuna. En concret, la primera exigeix $t_0=\\frac12$, mentre que la segona exigeix $t_0=\\frac{1}{\\sqrt3}$, i aquests valors són diferents.",
+        "correccio": "Cal dir que la igualtat vectorial no té solució, perquè cap únic valor de $t_0$ satisfà simultàniament les dues equacions.",
+        "pista": "Compara $\\frac12$ i $\\frac{1}{\\sqrt3}$ i substitueix cadascun d'aquests valors en totes dues equacions."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les dues components són correctes, però s'interpreta erròniament que tenir solucions diferents per separat proporciona una solució comuna del sistema. En realitat, els valors exigits són incompatibles.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, la igualtat vectorial té solució perquè totes dues equacions tenen arrels",
+            "defensa": "Les equacions tenen solucions per separat: $2t_0=1$ dona $t_0=\\frac12$, mentre que $3t_0^2=1$, restringida a $(0,1)$, dona $t_0=\\frac{1}{\\sqrt3}$. Tanmateix, una igualtat vectorial exigeix una arrel comuna, i aquests dos valors són diferents. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que cadascuna de les dues equacions tingui alguna arrel no implica que el sistema en tingui: el mateix $t_0$ ha de satisfer-les simultàniament. En aquest cas no hi ha cap arrel comuna."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, existeix algun $t_0\\in(0,1)$ que satisfaci la igualtat vectorial.",
+            "defensa": "El mateix fragment comprova que $t_0=\\frac12$, imposat per la primera component, no compleix la segona, ja que hi dona $\\frac34\\neq1$; també indica que la segona component requeriria $t_0=\\frac1{\\sqrt3}$, un valor diferent. Per tant, les dades escrites impliquen justament que no existeix cap $t_0$ comú. La defensa no aguanta.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error del fragment 1 i és, a més, contrària als càlculs immediatament anteriors. La conclusió correcta és que no existeix cap $t_0\\in(0,1)$ que satisfaci la igualtat vectorial."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27072,
+              "input_tokens": 5288,
+              "output_tokens": 3021,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «la igualtat vectorial té solució perquè totes dues equacions tenen arrels»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27505,
+              "input_tokens": 5380,
+              "output_tokens": 3054,
+              "cached_tokens": 5131
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6920,
+              "input_tokens": 3763,
+              "output_tokens": 878,
+              "cached_tokens": 3367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, la igualtat vectorial té solució perquè totes dues equacions tenen arrels",
+                "defensa": "Les equacions tenen solucions per separat: $2t_0=1$ dona $t_0=\\frac12$, mentre que $3t_0^2=1$, restringida a $(0,1)$, dona $t_0=\\frac{1}{\\sqrt3}$. Tanmateix, una igualtat vectorial exigeix una arrel comuna, i aquests dos valors són diferents. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que cadascuna de les dues equacions tingui alguna arrel no implica que el sistema en tingui: el mateix $t_0$ ha de satisfer-les simultàniament. En aquest cas no hi ha cap arrel comuna."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, existeix algun $t_0\\in(0,1)$ que satisfaci la igualtat vectorial.",
+                "defensa": "El mateix fragment comprova que $t_0=\\frac12$, imposat per la primera component, no compleix la segona, ja que hi dona $\\frac34\\neq1$; també indica que la segona component requeriria $t_0=\\frac1{\\sqrt3}$, un valor diferent. Per tant, les dades escrites impliquen justament que no existeix cap $t_0$ comú. La defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 1 i és, a més, contrària als càlculs immediatament anteriors. La conclusió correcta és que no existeix cap $t_0\\in(0,1)$ que satisfaci la igualtat vectorial."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Interpretar respecte del TVM",
+      "pas": "interpretar",
+      "fragments": [
+        "Això no contradiu el teorema del valor mitjà, perquè la versió escalar amb una igualtat vectorial i un únic punt intermedi no és aplicable directament a funcions amb valors a $\\mathbb{R}^2$. De fet, aplicada separadament a les components, dona $t_0=\\frac12$ per a $t^2$ i $t_0=\\frac{1}{\\sqrt3}$ per a $t^3$, que són punts diferents.",
+        "El teorema del valor mitjà dels apunts afirma que, per a cada $u\\in\\mathbb{R}^2$, existeix un punt $\\xi_u\\in(0,1)$ tal que $\\langle u,F(1)-F(0)\\rangle=\\langle u,DF(\\xi_u)(1-0)\\rangle$. Com que $\\xi_u$ pot dependre de $u$, el teorema no exigeix cap punt que serveixi simultàniament per a totes les direccions; així, no hi ha cap contradicció."
+      ],
+      "fragments_errats": [
+        "Això no contradiu el teorema del valor mitjà, perquè la versió escalar amb una igualtat vectorial i un únic punt intermedi no és aplicable directament a funcions amb valors a $\\mathbb{R}^2$. De fet, aplicada separadament a les components, dona $t_0=\\frac12$ per a $t^2$ i $t_0=\\frac{1}{\\sqrt3}$ per a $t^3$, que són punts diferents.",
+        "El teorema del valor mitjà dels apunts afirma que, per a cada $u\\in\\mathbb{R}^2$, existeix un punt $\\xi_u\\in(0,1)$ tal que $\\langle u,F(1)-F(0)\\rangle=\\langle u,DF(\\xi_u)(1-0)\\rangle$. Com que $\\xi_u$ pot dependre de $u$, el teorema no exigeix cap punt que serveixi simultàniament per a totes les direccions; així, el teorema conclou que no existeix cap punt comú."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "el teorema conclou que no existeix cap punt comú",
+        "inici": 315,
+        "fi": 363,
+        "tipus": "conclusio",
+        "explicacio": "El teorema afirma que per a cada $u$ existeix algun $\\xi_u$, però això no implica que no pugui haver-hi un mateix punt vàlid per a totes les direccions. En aquest exercici, la inexistència d'un punt comú se segueix del sistema $2t_0=1$ i $3t_0^2=1$, no pas del teorema del valor mitjà.",
+        "correccio": "Hauria de dir: «així, no hi ha cap contradicció». El teorema no exigeix un punt comú, però tampoc en conclou la inexistència.",
+        "pista": "Per a $G(t)=(t,t)$, calcula $G(1)-G(0)$ i $DG(\\xi)(1-0)$, i compara els punts intermedis que es poden triar per a $u=(1,0)$ i $u=(0,1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La interpretació principal és correcta: el TVM escalar aplicat a les dues components produeix punts intermedis diferents, i el TVM vectorial dels apunts permet que el punt depengui de $u$. Només és incorrecta l'última atribució: el teorema no conclou que no hi hagi cap punt comú.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "així, el teorema conclou que no existeix cap punt comú.",
+            "defensa": "En aquest exemple sí que no existeix cap punt comú, com ja s'ha demostrat resolent les dues equacions. Tanmateix, el TVM vectorial només garanteix, per a cada $u$, l'existència d'un punt $\\xi_u$ i permet que aquest depengui de $u$; això no implica que necessàriament no pugui haver-hi un mateix punt vàlid per a tots els $u$. Per exemple, per a una funció lineal, qualsevol punt intermedi pot servir simultàniament per a totes les direccions. Per tant, la defensa de l'atribució d'aquesta conclusió al teorema no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Del fet que $\\xi_u$ pugui dependre de $u$ només se segueix que el teorema no exigeix ni garanteix un punt comú, no pas que en conclogui la inexistència. En aquest cas concret, la inexistència del punt comú prové del sistema resolt anteriorment, no del TVM."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15368,
+              "input_tokens": 5288,
+              "output_tokens": 1786,
+              "cached_tokens": 5131
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5008,
+              "input_tokens": 3989,
+              "output_tokens": 568,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "així, el teorema conclou que no existeix cap punt comú.",
+                "defensa": "En aquest exemple sí que no existeix cap punt comú, com ja s'ha demostrat resolent les dues equacions. Tanmateix, el TVM vectorial només garanteix, per a cada $u$, l'existència d'un punt $\\xi_u$ i permet que aquest depengui de $u$; això no implica que necessàriament no pugui haver-hi un mateix punt vàlid per a tots els $u$. Per exemple, per a una funció lineal, qualsevol punt intermedi pot servir simultàniament per a totes les direccions. Per tant, la defensa de l'atribució d'aquesta conclusió al teorema no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Del fet que $\\xi_u$ pugui dependre de $u$ només se segueix que el teorema no exigeix ni garanteix un punt comú, no pas que en conclogui la inexistència. En aquest cas concret, la inexistència del punt comú prové del sistema resolt anteriorment, no del TVM."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: calcula adequadament els dos costats, comprova que les dues equacions requereixen punts diferents i interpreta correctament el teorema del valor mitjà per a funcions vectorials.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4389,
+          "input_tokens": 2970,
+          "output_tokens": 623,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1743,
+          "input_tokens": 3291,
+          "output_tokens": 138,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411761.068467
+}

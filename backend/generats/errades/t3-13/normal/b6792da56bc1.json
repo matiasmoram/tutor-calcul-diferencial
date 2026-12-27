@@ -1,0 +1,191 @@
+{
+  "id": "b6792da56bc1",
+  "exercici": "t3-13",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar la funció i el punt base",
+      "pas": "triar_funcio",
+      "fragments": [
+        "Considerem la funció $f(x,y)=\\sqrt{3+e^x\\cos y+5\\sin y}$, de manera que el nombre que volem aproximar és $f(-0.1,0.05)$.",
+        "Prenem com a punt base $(0,0)$, que és proper a $(-0.1,0.05)$ i on $f(0,0)=\\sqrt{3+1+0}=2$. Per tant, volem aproximar $f(-0.1,0.05)$ al voltant de $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Considerem la funció $f(x,y)=\\sqrt{3+e^x\\cos y+5\\sin y}$, de manera que el nombre que volem aproximar és $f(-0.1,0.05)$.",
+        "Prenem com a punt base $(0,0)$, que és proper a $(-0.1,0.05)$ i on $f(0,0)=\\sqrt{3+1+0}=2$. Per tant, el valor que volem aproximar compleix $f(-0.1,0.05)<f(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "el valor que volem aproximar compleix $f(-0.1,0.05)<f(0,0)$",
+        "inici": 102,
+        "fi": 161,
+        "tipus": "desigualtat",
+        "explicacio": "Numèricament, $e^{-0.1}\\cos0.05+5\\sin0.05\\approx1.1536>1$, de manera que el radicand en $(-0.1,0.05)$ és més gran que el radicand en $(0,0)$. Per tant, $f(-0.1,0.05)>f(0,0)=2$, i no pas menor.",
+        "correccio": "Hauria de dir: «Per tant, volem aproximar $f(-0.1,0.05)$ al voltant de $(0,0)$.»",
+        "pista": "Quin signe té $e^{-0.1}\\cos0.05+5\\sin0.05-1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La funció, el punt que es vol avaluar, el punt base i el valor $f(0,0)=2$ estan ben triats. L'únic error és la comparació final, que és falsa i tampoc no queda justificada pels passos precedents.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, el valor que volem aproximar compleix $f(-0.1,0.05)<f(0,0)$.",
+            "defensa": "Comprovem la comparació amb les dades concretes: l'argument de l'arrel en $(-0.1,0.05)$ és $3+e^{-0.1}\\cos(0.05)+5\\sin(0.05)\\approx 3+0.9037+0.2499=4.1536>4$. Com que l'arrel quadrada és creixent, se segueix que $f(-0.1,0.05)>2=f(0,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat té el sentit contrari. A més, no es dedueix de la proximitat dels punts: ser a prop del punt base no determina si el valor de la funció és superior o inferior. En realitat, $f(-0.1,0.05)\\approx2.038>2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23345,
+              "input_tokens": 5275,
+              "output_tokens": 2630,
+              "cached_tokens": 5113
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3725,
+              "input_tokens": 3441,
+              "output_tokens": 428,
+              "cached_tokens": 3223
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, el valor que volem aproximar compleix $f(-0.1,0.05)<f(0,0)$.",
+                "defensa": "Comprovem la comparació amb les dades concretes: l'argument de l'arrel en $(-0.1,0.05)$ és $3+e^{-0.1}\\cos(0.05)+5\\sin(0.05)\\approx 3+0.9037+0.2499=4.1536>4$. Com que l'arrel quadrada és creixent, se segueix que $f(-0.1,0.05)>2=f(0,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat té el sentit contrari. A més, no es dedueix de la proximitat dels punts: ser a prop del punt base no determina si el valor de la funció és superior o inferior. En realitat, $f(-0.1,0.05)\\approx2.038>2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "Si $g(x,y)=3+e^x\\cos y+5\\sin y$, aleshores $g$ és contínua i $g(0,0)=4>0$. Per continuïtat, existeix un entorn de $(0,0)$ on $g(x,y)>0$.",
+        "En aquest entorn, $f=\\sqrt{g}$ és composició de funcions de classe $\\mathcal{C}^1$, de manera que les seves derivades parcials existeixen i són contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable a $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Aplicant la regla de la cadena obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{e^x\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{e^x\\cos y}{2f(x,y)}$.",
+        "Anàlogament, $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{-e^x\\sin y+5\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{-e^x\\sin y+5\\cos y}{2f(x,y)}$.",
+        "Com que $f(0,0)=2$, tenim $f_x(0,0)=\\frac{1}{4}$ i $f_y(0,0)=\\frac{5}{4}$. Així, $\\nabla f(0,0)=\\left(\\frac14,\\frac54\\right)$."
+      ]
+    },
+    {
+      "titol": "Aproximar",
+      "pas": "aproximar",
+      "fragments": [
+        "L'aproximació afí de $f$ al voltant de $(0,0)$ és $f(x,y)\\approx f(0,0)+f_x(0,0)x+f_y(0,0)y=2+\\frac14x+\\frac54y$.",
+        "Substituint l'increment $(x,y)=(-0.1,0.05)$, obtenim $f(-0.1,0.05)\\approx2+\\frac14(-0.1)+\\frac54(0.05)=2-0.025+0.0625$. Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$."
+      ],
+      "fragments_errats": [
+        "L'aproximació afí de $f$ al voltant de $(0,0)$ és $f(x,y)\\approx f(0,0)+f_x(0,0)x+f_y(0,0)y=2+\\frac14x+\\frac54y$.",
+        "Substituint l'increment $(x,y)=(-0.1,0.05)$, obtenim $f(-0.1,0.05)\\approx2+\\frac14(-0.1)+\\frac54(0.05)=2-0.025+0.0625$. Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}<2.0375$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}<2.0375$.",
+        "inici": 120,
+        "fi": 175,
+        "tipus": "conclusio",
+        "explicacio": "L'aproximació afí proporciona un valor aproximat, però no determina per si sola a quin costat queda el valor exacte. De fet, l'expressió val aproximadament $2.0380$, que és més gran que $2.0375$.",
+        "correccio": "Cal dir $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$, sense deduir-ne una desigualtat.",
+        "pista": "Quin valor obtens en avaluar numèricament l'expressió exacta i comparar-lo amb $2.0375$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aproximació afí i el càlcul de $2.0375$ són correctes, però la conclusió final substitueix erròniament el signe d'aproximació per una desigualtat estricta falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}<2.0375$.",
+            "defensa": "L'aproximació afí dona el valor $2.0375$, però per si sola no determina el signe de l'error. A més, calculant el valor de l'expressió s'obté aproximadament $2.0380$, que és més gran que $2.0375$. Per tant, la defensa de la desigualtat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha convertit injustificadament una aproximació en una fita superior. No s'ha estimat el residu ni se n'ha determinat el signe i, de fet, la desigualtat escrita és falsa: el valor exacte és aproximadament $2.0380>2.0375$. La conclusió correcta en aquest punt és $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6844,
+              "input_tokens": 5270,
+              "output_tokens": 781,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6454,
+              "input_tokens": 3950,
+              "output_tokens": 709,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}<2.0375$.",
+                "defensa": "L'aproximació afí dona el valor $2.0375$, però per si sola no determina el signe de l'error. A més, calculant el valor de l'expressió s'obté aproximadament $2.0380$, que és més gran que $2.0375$. Per tant, la defensa de la desigualtat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha convertit injustificadament una aproximació en una fita superior. No s'ha estimat el residu ni se n'ha determinat el signe i, de fet, la desigualtat escrita és falsa: el valor exacte és aproximadament $2.0380>2.0375$. La conclusió correcta en aquest punt és $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Tria adequadament la funció i el punt base, justifica la diferenciabilitat en un entorn de l'origen, calcula correctament el gradient i aplica l'aproximació afí amb els increments correctes. El valor aproximat obtingut coincideix amb el resultat de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4528,
+          "input_tokens": 2839,
+          "output_tokens": 691,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1614,
+          "input_tokens": 3272,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411551.5970788
+}

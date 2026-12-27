@@ -1,0 +1,140 @@
+{
+  "id": "ffa05fdd1773",
+  "exercici": "t3-33a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $\\det$ en coordenades",
+      "pas": "coordenades",
+      "fragments": [
+        "Mitjançant la identificació $F$, el vector $(a,b,c,d)^T$ correspon a la matriu $F^{-1}(a,b,c,d)=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$. Per tant, $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$."
+      ],
+      "fragments_errats": [
+        "Mitjançant la identificació $F$, el vector $(a,b,c,d)^T$ correspon a la matriu $F^{-1}(a,b,c,d)=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$. Per la linealitat del determinant en les quatre coordenades, $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Per la linealitat del determinant en les quatre coordenades",
+        "inici": 135,
+        "fi": 194,
+        "tipus": "logica",
+        "explicacio": "El determinant és multilineal respecte de les files o de les columnes per separat, però no és lineal respecte de les quatre coordenades alhora. En efecte, $\\det(I)=1$, mentre que $\\det(2I)=4\\neq2\\det(I)$.",
+        "correccio": "Cal dir que, aplicant directament la fórmula del determinant a $F^{-1}(a,b,c,d)=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$, s'obté $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$.",
+        "pista": "Calcula $\\det(I)$, $\\det(2I)$ i $2\\det(I)$ i compara'ls."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació de coordenades i la fórmula $ad-bc$ són correctes, però la justificació mitjançant la linealitat del determinant en les quatre coordenades és falsa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per la linealitat del determinant en les quatre coordenades, $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$.",
+            "defensa": "La fórmula final és correcta: per la definició del determinant d'una matriu $2\\times2$, $\\det\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}=ad-bc$. Tanmateix, no es pot defensar la justificació donada: el determinant no és lineal com a funció conjunta de les quatre coordenades. Per exemple, $(\\det\\circ F^{-1})(1,0,0,1)=1$, però en multiplicar el vector per $2$ s'obté determinant $4$, no $2$. El determinant és multilineal respecte de les files o les columnes, no lineal respecte del vector de quatre entrades. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'invoca una propietat falsa. La igualtat $ad-bc$ és correcta, però s'ha d'obtenir aplicant directament la fórmula del determinant $2\\times2$, no per una suposada linealitat en les quatre coordenades."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10628,
+              "input_tokens": 4132,
+              "output_tokens": 1273,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4762,
+              "input_tokens": 2654,
+              "output_tokens": 590,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la linealitat del determinant en les quatre coordenades, $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$.",
+                "defensa": "La fórmula final és correcta: per la definició del determinant d'una matriu $2\\times2$, $\\det\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}=ad-bc$. Tanmateix, no es pot defensar la justificació donada: el determinant no és lineal com a funció conjunta de les quatre coordenades. Per exemple, $(\\det\\circ F^{-1})(1,0,0,1)=1$, però en multiplicar el vector per $2$ s'obté determinant $4$, no $2$. El determinant és multilineal respecte de les files o les columnes, no lineal respecte del vector de quatre entrades. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'invoca una propietat falsa. La igualtat $ad-bc$ és correcta, però s'ha d'obtenir aplicant directament la fórmula del determinant $2\\times2$, no per una suposada linealitat en les quatre coordenades."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Condició suficient",
+      "pas": "parcials_continues",
+      "fragments": [
+        "Calculem les derivades parcials de la funció en aquestes coordenades: $\\frac{\\partial\\det}{\\partial a}=d$, $\\frac{\\partial\\det}{\\partial b}=-c$, $\\frac{\\partial\\det}{\\partial c}=-b$ i $\\frac{\\partial\\det}{\\partial d}=a$. Així, el vector de derivades parcials és $(d,-c,-b,a)$.",
+        "Aquestes derivades parcials són funcions lineals i, per tant, contínues en tot punt de $\\mathbb{R}^4$. Pel Teorema 18 del Tema 3, $\\det$ és diferenciable, de fet de classe $\\mathcal{C}^1$, a tot $\\mathbb{R}^4\\cong M_2(\\mathbb{R})$."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades parcials de la funció en aquestes coordenades: $\\frac{\\partial\\det}{\\partial a}=d$, $\\frac{\\partial\\det}{\\partial b}=-c$, $\\frac{\\partial\\det}{\\partial c}=-b$ i $\\frac{\\partial\\det}{\\partial d}=a$. Així, el vector de derivades parcials és $(d,-c,-b,a)$.",
+        "Aquestes derivades parcials existeixen en tot punt de $\\mathbb{R}^4$ i, com que l'existència de totes les derivades parcials garanteix la diferenciabilitat, $\\det$ és diferenciable a tot $\\mathbb{R}^4\\cong M_2(\\mathbb{R})$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "l'existència de totes les derivades parcials garanteix la diferenciabilitat",
+        "inici": 80,
+        "fi": 155,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "L'existència de les derivades parcials no implica la diferenciabilitat: el Teorema 18 exigeix, a més, que siguin contínues. Per exemple, $f(x,y)=\\frac{x^2y}{x^2+y^2}$, amb $f(0,0)=0$, té les dues parcials nul·les a l'origen, però $D_{(1,1)}f(0,0)=\\frac12$, de manera que no hi és diferenciable.",
+        "correccio": "Cal dir que les quatre derivades parcials són contínues en tot punt, perquè són funcions lineals de $(a,b,c,d)$; aleshores el Teorema 18 del Tema 3 dona que $\\det$ és diferenciable.",
+        "pista": "Per a $f(x,y)=\\frac{x^2y}{x^2+y^2}$ amb $f(0,0)=0$, calcula les dues derivades parcials a l'origen i $D_{(1,1)}f(0,0)$, i compara'l amb $\\langle\\nabla f(0,0),(1,1)\\rangle$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "l'existència de totes les derivades parcials garanteix la diferenciabilitat",
+            "gravetat": "error",
+            "explicacio": "L'existència de les derivades parcials no implica la diferenciabilitat: el Teorema 18 exigeix, a més, que siguin contínues. Per exemple, $f(x,y)=\\frac{x^2y}{x^2+y^2}$, amb $f(0,0)=0$, té les dues parcials nul·les a l'origen, però $D_{(1,1)}f(0,0)=\\frac12$, de manera que no hi és diferenciable."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa: identifica adequadament la funció determinant en coordenades, calcula totes les derivades parcials i en justifica la continuïtat abans d'aplicar correctament el teorema suficient de diferenciabilitat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2518,
+          "input_tokens": 2087,
+          "output_tokens": 300,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1772,
+          "input_tokens": 2128,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411726.4694777
+}

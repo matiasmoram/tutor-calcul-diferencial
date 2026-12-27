@@ -1,0 +1,190 @@
+{
+  "id": "6ca6427f845f",
+  "exercici": "t3-19",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades parcials a l'origen",
+      "pas": "parcials",
+      "fragments": [
+        "Com que els eixos no pertanyen a $A$, prop de l'origen tenim $f(t,0)=f(0,t)=1$, i també $g(0,0)=f(0,0)=1$.",
+        "Per definició, $\\frac{\\partial g}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{g(t,0)-g(0,0)}{t}=\\lim_{t\\to0}\\frac{1+t-1}{t}=1$. Anàlogament, $\\frac{\\partial g}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{1+2t-1}{t}=2$; per tant, les derivades parcials són $1$ i $2$."
+      ]
+    },
+    {
+      "titol": "Plantejar la condició de diferenciabilitat",
+      "pas": "quocient",
+      "fragments": [
+        "Si $g$ fos diferenciable a l'origen, la seva diferencial tindria necessàriament la matriu jacobiana $Jg(0,0)=(1\\ \\ 2)$, és a dir, $Dg(0,0)(x,y)=x+2y$.",
+        "Així, el quocient de la definició de diferenciabilitat és $\\frac{|g(x,y)-g(0,0)-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)+x+2y-1-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)-1|}{\\|(x,y)\\|}$. Per tant, aquest és el quocient que hauria de tendir a $0$."
+      ],
+      "fragments_errats": [
+        "Si $g$ fos diferenciable a l'origen, la seva diferencial tindria necessàriament la matriu jacobiana $Jg(0,0)=(1\\ \\ 2)$, és a dir, $Dg(0,0)(x,y)=x+2y$.",
+        "Així, el quocient de la definició de diferenciabilitat és $\\frac{|g(x,y)-g(0,0)-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)+x+2y-1-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)-1|}{\\|(x,y)\\|}$. Per tant, n'hi ha prou que aquest quocient satisfaci $\\frac{|f(x,y)-1|}{\\|(x,y)\\|}\\leq 1$ en algun entorn de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "n'hi ha prou que aquest quocient satisfaci $\\frac{|f(x,y)-1|}{\\|(x,y)\\|}\\leq 1$",
+        "inici": 178,
+        "fi": 257,
+        "tipus": "desigualtat",
+        "explicacio": "La definició exigeix que el quocient tendeixi a $0$, no només que estigui fitat per $1$ prop de l'origen. Per exemple, si $h(0,0)=0$ i $h(x,y)=|xy|/\\sqrt{x^2+y^2}$ fora de l'origen, el quocient respecte de la candidata nul·la és $|xy|/(x^2+y^2)\\leq1/2$, però sobre $y=x$ val $1/2$ i no tendeix a $0$.",
+        "correccio": "Ha de dir que aquest quocient hauria de tendir a $0$.",
+        "pista": "Per a $h(x,y)=\\frac{|xy|}{\\sqrt{x^2+y^2}}$ amb $h(0,0)=0$, calcula les parcials a l'origen i el quocient de la definició de diferenciabilitat sobre $y=x$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament de la diferencial candidata i la simplificació del quocient són correctes. L'última frase formula una condició inadequada: cal provar que el quocient tendeix a zero, i de fet aquí és no fitat sobre punts d'$A$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, n'hi ha prou que aquest quocient satisfaci $\\frac{|f(x,y)-1|}{\\|(x,y)\\|}\\leq 1$ en algun entorn de l'origen.",
+            "defensa": "La diferenciabilitat exigeix que el quocient tendeixi a $0$, no només que estigui fitat. Amb les dades concretes, sobre $A$ el quocient val $1/\\|(x,y)\\|$ i, per exemple, sobre $y=x^2/2$ tendeix a $+\\infty$; per tant, ni tan sols compleix la desigualtat proposada en cap entorn de l'origen. En qualsevol cas, una cota constant igual a $1$ no justificaria per si sola un límit igual a $0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la condició que el quocient tendeixi a $0$ per la mera cota $\\leq1$. Cal estudiar el límit; en aquest cas, el camí $y=x^2/2$ mostra que el quocient divergeix."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21998,
+              "input_tokens": 7049,
+              "output_tokens": 2542,
+              "cached_tokens": 6888
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11941,
+              "input_tokens": 5377,
+              "output_tokens": 1391,
+              "cached_tokens": 4912
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, n'hi ha prou que aquest quocient satisfaci $\\frac{|f(x,y)-1|}{\\|(x,y)\\|}\\leq 1$ en algun entorn de l'origen.",
+                "defensa": "La diferenciabilitat exigeix que el quocient tendeixi a $0$, no només que estigui fitat. Amb les dades concretes, sobre $A$ el quocient val $1/\\|(x,y)\\|$ i, per exemple, sobre $y=x^2/2$ tendeix a $+\\infty$; per tant, ni tan sols compleix la desigualtat proposada en cap entorn de l'origen. En qualsevol cas, una cota constant igual a $1$ no justificaria per si sola un límit igual a $0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la condició que el quocient tendeixi a $0$ per la mera cota $\\leq1$. Cal estudiar el límit; en aquest cas, el camí $y=x^2/2$ mostra que el quocient divergeix."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El quocient no tendeix a 0",
+      "pas": "no_diferenciable",
+      "fragments": [
+        "Prenem el camí $y=x^2/2$ amb $x\\ne0$, que queda dins de $A$ perquè $0<x^2/2<x^2$; sobre aquest camí, $f(x,x^2/2)=0$.",
+        "El quocient val aleshores $\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{\\sqrt{x^2+x^4/4}}$, que tendeix a $+\\infty$ quan $x\\to0$. Per tant, el quocient no tendeix a $0$ i $g$ no és diferenciable a l'origen."
+      ],
+      "fragments_errats": [
+        "Prenem el camí $y=x^2/2$ amb $x\\ne0$, que queda dins de $A$ perquè $0<x^2/2<x^2$; sobre aquest camí, $f(x,x^2/2)=0$.",
+        "El quocient val aleshores $\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{x\\sqrt{1+x^2/4}}$, que no té límit quan $x\\to0$. Per tant, el quocient no tendeix a $0$ i $g$ no és diferenciable a l'origen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{x\\sqrt{1+x^2/4}}$, que no té límit",
+        "inici": 26,
+        "fi": 98,
+        "tipus": "calcul",
+        "explicacio": "En extreure $x^2$ de l'arrel cal usar $\\sqrt{x^2}=|x|$, no pas $x$, perquè el camí també inclou valors negatius de $x$. Així, el quocient és $\\frac{1}{|x|\\sqrt{1+x^2/4}}$ i tendeix a $+\\infty$ pels dos costats.",
+        "correccio": "Cal escriure $\\frac{1}{\\sqrt{x^2+x^4/4}}=\\frac{1}{|x|\\sqrt{1+x^2/4}}$, que tendeix a $+\\infty$ quan $x\\to0$.",
+        "pista": "Quin valor té $\\sqrt{x^2}$ quan $x<0$, i quin signe ha de tenir una norma?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'elecció del camí és correcta i permet provar la no diferenciabilitat. Només hi ha un error en simplificar la norma: cal escriure $|x|$ en lloc de $x$; corregit això, el quocient tendeix a $+\\infty$ i la conclusió final es manté.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El quocient val aleshores $\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{x\\sqrt{1+x^2/4}}$",
+            "defensa": "Calculant la norma, $\\|(x,x^2/2)\\|=\\sqrt{x^2+x^4/4}=|x|\\sqrt{1+x^2/4}$. Per tant, la igualtat escrita només és certa quan $x>0$; per a $x<0$, el membre de la dreta escrit és negatiu, cosa impossible per a aquest quocient. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el valor absolut de $x$ al denominador. L'expressió correcta és $\\frac{1}{|x|\\sqrt{1+x^2/4}}$, que tendeix a $+\\infty$ quan $x\\to0$. Malgrat l'error de càlcul, la conclusió que el quocient no tendeix a $0$ i que $g$ no és diferenciable és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18341,
+              "input_tokens": 7050,
+              "output_tokens": 2148,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5054,
+              "input_tokens": 5502,
+              "output_tokens": 558,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El quocient val aleshores $\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{x\\sqrt{1+x^2/4}}$",
+                "defensa": "Calculant la norma, $\\|(x,x^2/2)\\|=\\sqrt{x^2+x^4/4}=|x|\\sqrt{1+x^2/4}$. Per tant, la igualtat escrita només és certa quan $x>0$; per a $x<0$, el membre de la dreta escrit és negatiu, cosa impossible per a aquest quocient. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el valor absolut de $x$ al denominador. L'expressió correcta és $\\frac{1}{|x|\\sqrt{1+x^2/4}}$, que tendeix a $+\\infty$ quan $x\\to0$. Malgrat l'error de càlcul, la conclusió que el quocient no tendeix a $0$ i que $g$ no és diferenciable és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "És el pla tangent?",
+      "pas": "pla_tangent",
+      "fragments": [
+        "Com que $g$ no és diferenciable a l'origen, la seva gràfica no té pla tangent en el sentit de la Proposició 9 del Tema 3. La fórmula construïda formalment amb les parcials donaria $z=g(0,0)+g_x(0,0)x+g_y(0,0)y=1+x+2y$, però això no garanteix que sigui un pla tangent.",
+        "De fet, per a qualsevol $u=(u_1,u_2)\\ne(0,0)$, la recta $tu$ queda fora de $A$ per a $t$ prou petit i, per això, $D_uf(0,0)=0$ i $D_ug(0,0)=u_1+2u_2$. Així, $z=x+2y+1$ conté les rectes tangents de totes les seccions direccionals, però no és el pla tangent a la gràfica de $g$, que no en té a l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Calcula bé les derivades parcials, identifica la matriu candidata a diferencial, demostra mitjançant un camí dins d’A que el quocient de diferenciabilitat no tendeix a zero i conclou correctament que la funció no és diferenciable. També distingeix adequadament entre el pla construït formalment amb les parcials i un veritable pla tangent, i justifica correctament el comportament de les derivades direccionals.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9277,
+          "input_tokens": 4534,
+          "output_tokens": 1283,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2824,
+          "input_tokens": 5033,
+          "output_tokens": 252,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411626.266179
+}

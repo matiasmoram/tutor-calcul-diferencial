@@ -1,0 +1,208 @@
+{
+  "id": "726f4eb8a697",
+  "exercici": "t3-25a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat i jacobiana de $G$",
+      "pas": "jacobiana_G",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, les seves derivades parcials són contínues i, pel Teorema 18 del Tema 3, $f$ és diferenciable. Les components de $G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$ també tenen derivades parcials contínues en $\\mathbb{R}^+\\times(0,2\\pi)$, de manera que $G$ és diferenciable.",
+        "Derivant les dues components de $G$ respecte de $r$ i de $\\varphi$, obtenim $JG(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$. Per tant, $f$ i $G$ són diferenciables i aquesta és la jacobiana de $G$."
+      ]
+    },
+    {
+      "titol": "Primeres fórmules",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$. Així, amb les parcials de $f$ avaluades a $(x,y)=G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$, tenim $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "Multiplicant les matrius, resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Per tant, aquestes són les relacions de les derivades de $F$ en funció de les derivades de $f$."
+      ],
+      "fragments_errats": [
+        "Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$. Així, amb les parcials de $f$ avaluades a $(x,y)=G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$, tenim $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "Multiplicant les matrius, resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Per tant, si $\\frac{\\partial F}{\\partial r}=0$, aleshores $\\frac{\\partial f}{\\partial x}=\\frac{\\partial f}{\\partial y}=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "si $\\frac{\\partial F}{\\partial r}=0$, aleshores $\\frac{\\partial f}{\\partial x}=\\frac{\\partial f}{\\partial y}=0$",
+        "inici": 283,
+        "fi": 394,
+        "tipus": "conclusio",
+        "explicacio": "L'anul·lació de la derivada radial només imposa una equació al gradient i no obliga que totes dues components siguin nul·les. Per exemple, si $f(x,y)=y$, aleshores $F(r,\\varphi)=r\\sin\\varphi$ i, en $(r,\\varphi)=(1,\\pi)$, tenim $\\frac{\\partial F}{\\partial r}=0$ però $\\frac{\\partial f}{\\partial y}=1$.",
+        "correccio": "Cal dir simplement que aquestes són les relacions de les derivades de $F$ en funció de les derivades de $f$; per concloure que les dues parcials de $f$ s'anul·len, cal que s'anul·lin tant $\\frac{\\partial F}{\\partial r}$ com $\\frac{\\partial F}{\\partial\\varphi}$.",
+        "pista": "Per a $f(x,y)=y$, quins valors tenen $\\frac{\\partial F}{\\partial r}$, $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$ en $(r,\\varphi)=(1,\\pi)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació de la regla de la cadena i les dues fórmules obtingudes són correctes. Només és falsa la conclusió final derivada de l'anul·lació d'una única derivada parcial de $F$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, si $\\frac{\\partial F}{\\partial r}=0$, aleshores $\\frac{\\partial f}{\\partial x}=\\frac{\\partial f}{\\partial y}=0$.",
+            "defensa": "La hipòtesi només proporciona l'equació $\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi=0$, una sola equació per a dues parcials. Aquesta equació admet solucions no nul·les. Per exemple, si $f(x,y)=x$ i $\\varphi=\\pi/2$, aleshores $F(r,\\varphi)=r\\cos\\varphi$ i $\\frac{\\partial F}{\\partial r}=\\cos\\varphi=0$, però $\\frac{\\partial f}{\\partial x}=1$ i $\\frac{\\partial f}{\\partial y}=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'anul·lació de la derivada radial només implica que el gradient de $f$ és ortogonal a la direcció radial $(\\cos\\varphi,\\sin\\varphi)$; no implica que el gradient sigui nul. Per concloure que totes dues parcials s'anul·len caldria informació independent addicional, com ara també $\\frac{\\partial F}{\\partial\\varphi}=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19766,
+              "input_tokens": 7152,
+              "output_tokens": 2317,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4268,
+              "input_tokens": 5270,
+              "output_tokens": 576,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, si $\\frac{\\partial F}{\\partial r}=0$, aleshores $\\frac{\\partial f}{\\partial x}=\\frac{\\partial f}{\\partial y}=0$.",
+                "defensa": "La hipòtesi només proporciona l'equació $\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi=0$, una sola equació per a dues parcials. Aquesta equació admet solucions no nul·les. Per exemple, si $f(x,y)=x$ i $\\varphi=\\pi/2$, aleshores $F(r,\\varphi)=r\\cos\\varphi$ i $\\frac{\\partial F}{\\partial r}=\\cos\\varphi=0$, però $\\frac{\\partial f}{\\partial x}=1$ i $\\frac{\\partial f}{\\partial y}=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'anul·lació de la derivada radial només implica que el gradient de $f$ és ortogonal a la direcció radial $(\\cos\\varphi,\\sin\\varphi)$; no implica que el gradient sigui nul. Per concloure que totes dues parcials s'anul·len caldria informació independent addicional, com ara també $\\frac{\\partial F}{\\partial\\varphi}=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aïllar les parcials de $f$",
+      "pas": "invertir",
+      "fragments": [
+        "Les dues igualtats anteriors formen un sistema lineal en $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$, i la seva matriu té determinant $r\\cos^2\\varphi+r\\sin^2\\varphi=r$. Com que $r>0$ en el domini de $G$, el sistema és invertible.",
+        "Multiplicant la primera igualtat per $\\cos\\varphi$ i restant-li la segona multiplicada per $\\frac{\\sin\\varphi}{r}$, s'obté $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$. Anàlogament, multiplicant la primera per $\\sin\\varphi$ i sumant-hi la segona multiplicada per $\\frac{\\cos\\varphi}{r}$, obtenim $\\frac{\\partial f}{\\partial y}=\\sin\\varphi\\frac{\\partial F}{\\partial r}+\\frac{\\cos\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$.",
+        "Per tant, les parcials de $f$ queden aïllades en termes de $r$, $\\varphi$ i les parcials de $F$."
+      ],
+      "fragments_errats": [
+        "Les dues igualtats anteriors formen un sistema lineal en $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$, i la seva matriu té determinant $r\\cos^2\\varphi+r\\sin^2\\varphi=r$. Com que $r>0$ en el domini de $G$, el sistema és invertible.",
+        "Multiplicant la primera igualtat per $\\cos\\varphi$ i restant-li la segona multiplicada per $\\sin\\varphi$, s'obté $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\sin\\varphi\\frac{\\partial F}{\\partial\\varphi}$. Anàlogament, multiplicant la primera per $\\sin\\varphi$ i sumant-hi la segona multiplicada per $\\frac{\\cos\\varphi}{r}$, obtenim $\\frac{\\partial f}{\\partial y}=\\sin\\varphi\\frac{\\partial F}{\\partial r}+\\frac{\\cos\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$.",
+        "Per tant, les parcials de $f$ queden aïllades en termes de $r$, $\\varphi$ i les parcials de $F$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "segona multiplicada per $\\sin\\varphi$",
+        "inici": 67,
+        "fi": 104,
+        "tipus": "calcul",
+        "explicacio": "La segona igualtat conté un factor $r$, de manera que cal multiplicar-la per $\\sin\\varphi/r$ perquè es cancel·lin correctament els termes. Per exemple, si $f(x,y)=y$, $r=2$ i $\\varphi=\\pi/4$, la fórmula modificada dona $-1/2$ per a $\\partial f/\\partial x$, però aquesta derivada és $0$.",
+        "correccio": "Cal multiplicar la segona igualtat per $\\frac{\\sin\\varphi}{r}$ i obtenir $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$.",
+        "pista": "Quin valor dona la fórmula per a $\\frac{\\partial f}{\\partial x}$ si prens $f(x,y)=y$, $r=2$ i $\\varphi=\\pi/4$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La invertibilitat del sistema està ben justificada i l'expressió de $\\frac{\\partial f}{\\partial y}$ és correcta. Tanmateix, en aïllar $\\frac{\\partial f}{\\partial x}$ s'omet el factor $1/r$ davant de $\\frac{\\partial F}{\\partial\\varphi}$, cosa que invalida aquesta fórmula i la conclusió conjunta posterior.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Multiplicant la primera igualtat per $\\cos\\varphi$ i restant-li la segona multiplicada per $\\sin\\varphi$, s'obté $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\sin\\varphi\\frac{\\partial F}{\\partial\\varphi}$.",
+            "defensa": "Substituint les igualtats anteriors, $\\cos\\varphi\\,F_r-\\sin\\varphi\\,F_\\varphi$ dona $f_x(\\cos^2\\varphi+r\\sin^2\\varphi)+f_y(1-r)\\sin\\varphi\\cos\\varphi$, que en general no és $f_x$. Per cancel·lar $f_y$ i obtenir coeficient unitari davant de $f_x$, cal calcular $\\cos\\varphi\\,F_r-\\frac{\\sin\\varphi}{r}F_\\varphi$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el factor $1/r$ en multiplicar la segona igualtat. La fórmula correcta és $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$. En canvi, el càlcul posterior de $\\frac{\\partial f}{\\partial y}$ sí que és correcte."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, les parcials de $f$ queden aïllades en termes de $r$, $\\varphi$ i les parcials de $F$.",
+            "defensa": "El sistema és invertible i la fórmula escrita per a $f_y$ és correcta, però la fórmula anterior per a $f_x$ no resol el sistema excepte en casos particulars. Per tant, no s'han obtingut correctament totes dues parcials. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error anterior: $\\frac{\\partial f}{\\partial x}$ no ha quedat correctament aïllada, tot i que $\\frac{\\partial f}{\\partial y}$ sí."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11565,
+              "input_tokens": 7162,
+              "output_tokens": 1290,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7309,
+              "input_tokens": 5550,
+              "output_tokens": 982,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Multiplicant la primera igualtat per $\\cos\\varphi$ i restant-li la segona multiplicada per $\\sin\\varphi$, s'obté $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\sin\\varphi\\frac{\\partial F}{\\partial\\varphi}$.",
+                "defensa": "Substituint les igualtats anteriors, $\\cos\\varphi\\,F_r-\\sin\\varphi\\,F_\\varphi$ dona $f_x(\\cos^2\\varphi+r\\sin^2\\varphi)+f_y(1-r)\\sin\\varphi\\cos\\varphi$, que en general no és $f_x$. Per cancel·lar $f_y$ i obtenir coeficient unitari davant de $f_x$, cal calcular $\\cos\\varphi\\,F_r-\\frac{\\sin\\varphi}{r}F_\\varphi$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el factor $1/r$ en multiplicar la segona igualtat. La fórmula correcta és $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$. En canvi, el càlcul posterior de $\\frac{\\partial f}{\\partial y}$ sí que és correcte."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, les parcials de $f$ queden aïllades en termes de $r$, $\\varphi$ i les parcials de $F$.",
+                "defensa": "El sistema és invertible i la fórmula escrita per a $f_y$ és correcta, però la fórmula anterior per a $f_x$ no resol el sistema excepte en casos particulars. Per tant, no s'han obtingut correctament totes dues parcials. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error anterior: $\\frac{\\partial f}{\\partial x}$ no ha quedat correctament aïllada, tot i que $\\frac{\\partial f}{\\partial y}$ sí."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Passar a $x$, $y$",
+      "pas": "cartesianes",
+      "fragments": [
+        "Com que $(x,y)=(r\\cos\\varphi,r\\sin\\varphi)$ i $r>0$, tenim $r=\\sqrt{x^2+y^2}$, $\\cos\\varphi=\\frac{x}{\\sqrt{x^2+y^2}}$ i $\\sin\\varphi=\\frac{y}{\\sqrt{x^2+y^2}}$. En particular, $\\frac{\\sin\\varphi}{r}=\\frac{y}{x^2+y^2}$ i $\\frac{\\cos\\varphi}{r}=\\frac{x}{x^2+y^2}$.",
+        "Substituint aquestes expressions en les fórmules anteriors, obtenim $\\frac{\\partial f}{\\partial x}=\\frac{\\partial F}{\\partial r}\\frac{x}{\\sqrt{x^2+y^2}}-\\frac{\\partial F}{\\partial\\varphi}\\frac{y}{x^2+y^2}$ i $\\frac{\\partial f}{\\partial y}=\\frac{\\partial F}{\\partial r}\\frac{y}{\\sqrt{x^2+y^2}}+\\frac{\\partial F}{\\partial\\varphi}\\frac{x}{x^2+y^2}$. Per tant, aquestes són les relacions demanades en coordenades cartesianes."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, rigorosa i completa. Aplica adequadament la regla de la cadena, calcula la jacobiana de G, justifica la invertibilitat del sistema perquè r>0, aïlla correctament les parcials de f i transforma els coeficients a coordenades cartesianes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8569,
+          "input_tokens": 4290,
+          "output_tokens": 1440,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2780,
+          "input_tokens": 5143,
+          "output_tokens": 229,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411669.332001
+}

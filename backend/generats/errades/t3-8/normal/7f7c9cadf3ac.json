@@ -1,0 +1,237 @@
+{
+  "id": "7f7c9cadf3ac",
+  "exercici": "t3-8",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fora de l'origen",
+      "pas": "fora_origen",
+      "fragments": [
+        "En l'obert $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ podem escriure $f(x,y)=1+\\frac{2xy}{x^2+y^2}$. Com que $x^2+y^2\\neq 0$, l'àlgebra de funcions contínues i diferenciables garanteix que $f$ és contínua i diferenciable en tots aquests punts.",
+        "Aplicant la regla del quocient obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{2y(x^2+y^2)-4x^2y}{(x^2+y^2)^2}=\\frac{2y(y^2-x^2)}{(x^2+y^2)^2}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{2x(x^2+y^2)-4xy^2}{(x^2+y^2)^2}=\\frac{2x(x^2-y^2)}{(x^2+y^2)^2}$. Per tant, fora de l'origen $f$ és contínua, té aquestes dues derivades parcials i és diferenciable."
+      ],
+      "fragments_errats": [
+        "En l'obert $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ podem escriure $f(x,y)=1+\\frac{2xy}{x^2+y^2}$. Com que $x^2+y^2\\neq 0$, l'àlgebra de funcions contínues i diferenciables garanteix que $f$ és contínua, diferenciable i globalment Lipschitz en aquest obert.",
+        "Aplicant la regla del quocient obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{2y(x^2+y^2)-4x^2y}{(x^2+y^2)^2}=\\frac{2y(y^2-x^2)}{(x^2+y^2)^2}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{2x(x^2+y^2)-4xy^2}{(x^2+y^2)^2}=\\frac{2x(x^2-y^2)}{(x^2+y^2)^2}$. Per tant, fora de l'origen $f$ és contínua, té aquestes dues derivades parcials i és diferenciable."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "globalment Lipschitz en aquest obert",
+        "inici": 212,
+        "fi": 248,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La diferenciabilitat en cada punt només proporciona una propietat local, no una constant de Lipschitz comuna a tot l'obert. En efecte, per als punts $(t,0)$ i $(t,t)$, els valors de $f$ són respectivament $1$ i $2$, mentre que la distància entre els punts és $|t|$; per tant, el quocient Lipschitz és $1/|t|$ i no està fitat quan $t$ tendeix a zero.",
+        "correccio": "Hauria de dir que $f$ és contínua i diferenciable en tots aquests punts, sense concloure que sigui globalment Lipschitz en l'obert.",
+        "pista": "Quin valor pren el quocient $|f(t,t)-f(t,0)|/\\|(t,t)-(t,0)\\|$ quan $t$ s'acosta a zero?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La resta és correcta: la reescriptura de la funció, l'aplicació de la regla del quocient, les dues derivades parcials i les conclusions de continuïtat i diferenciabilitat fora de l'origen coincideixen amb el resultat correcte.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $x^2+y^2\\neq 0$, l'àlgebra de funcions contínues i diferenciables garanteix que $f$ és contínua, diferenciable i globalment Lipschitz en aquest obert.",
+            "defensa": "La continuïtat i la diferenciabilitat sí que se segueixen de l'àlgebra de funcions contínues i diferenciables, perquè el denominador no s'anul·la en l'obert. Tanmateix, la defensa de la propietat globalment Lipschitz no aguanta: prenent $p_t=(t,0)$ i $q_t=(t,t)$, amb $t>0$, tenim $f(p_t)=1$, $f(q_t)=2$ i $\\|p_t-q_t\\|=t$. Per tant, $|f(p_t)-f(q_t)|/\\|p_t-q_t\\|=1/t$, que no està fitat quan $t\\to0$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La funció no és globalment Lipschitz en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Ser diferenciable en tot l'obert només permet concloure continuïtat i una propietat Lipschitz puntual/local a cada punt, no l'existència d'una única constant de Lipschitz per a tot l'obert."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15327,
+              "input_tokens": 5738,
+              "output_tokens": 1847,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6710,
+              "input_tokens": 3952,
+              "output_tokens": 673,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "com que hi té derivades parcials, també és diferenciable en tots aquests punts",
+                "defensa": "En aquest cas concret, la conclusió és certa: els polinomis són diferenciables i el denominador $x^2+y^2$ no s’anul·la fora de l’origen, de manera que la regla del quocient per a funcions diferenciables garanteix que $f$ hi és diferenciable. Tanmateix, la justificació escrita no usa aquest argument, sinó l’existència de derivades parcials, que per si sola no implica diferenciabilitat. Per tant, la defensa de la conclusió aguanta, però la de la inferència escrita no.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "L’existència de totes les derivades parcials en un punt no implica, en general, que la funció hi sigui diferenciable. Cal justificar la diferenciabilitat aplicant l’àlgebra de funcions diferenciables als polinomis i al quocient, ja que $x^2+y^2\\neq0$ fora de l’origen; alternativament, es podria provar que les parcials calculades són contínues en aquest obert."
+              }
+            ],
+            "discrepancies": [
+              "l'error («com que hi té derivades parcials, també és diferenciable en tots aquests punts») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15328,
+              "input_tokens": 5851,
+              "output_tokens": 1788,
+              "cached_tokens": 5575
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4601,
+              "input_tokens": 3949,
+              "output_tokens": 554,
+              "cached_tokens": 3599
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $x^2+y^2\\neq 0$, l'àlgebra de funcions contínues i diferenciables garanteix que $f$ és contínua, diferenciable i globalment Lipschitz en aquest obert.",
+                "defensa": "La continuïtat i la diferenciabilitat sí que se segueixen de l'àlgebra de funcions contínues i diferenciables, perquè el denominador no s'anul·la en l'obert. Tanmateix, la defensa de la propietat globalment Lipschitz no aguanta: prenent $p_t=(t,0)$ i $q_t=(t,t)$, amb $t>0$, tenim $f(p_t)=1$, $f(q_t)=2$ i $\\|p_t-q_t\\|=t$. Per tant, $|f(p_t)-f(q_t)|/\\|p_t-q_t\\|=1/t$, que no està fitat quan $t\\to0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La funció no és globalment Lipschitz en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Ser diferenciable en tot l'obert només permet concloure continuïtat i una propietat Lipschitz puntual/local a cada punt, no l'existència d'una única constant de Lipschitz per a tot l'obert."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat a l'origen",
+      "pas": "continuitat_origen",
+      "fragments": [
+        "Considerem els camins rectilinis $y=mx$. Si $x\\neq 0$, tenim $f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{(1+m)^2}{1+m^2}$, de manera que el valor depèn del pendent $m$.",
+        "En particular, sobre $y=0$ s'obté $f(x,0)=1$, mentre que sobre $y=x$ s'obté $f(x,x)=2$. Per tant, el límit de $f(x,y)$ quan $(x,y)\\to(0,0)$ no existeix i $f$ no és contínua a l'origen."
+      ],
+      "fragments_errats": [
+        "Considerem els camins rectilinis $y=mx$. Si $x\\neq 0$, tenim $f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{1+m+m^2}{1+m^2}$, de manera que el valor depèn del pendent $m$.",
+        "En particular, sobre $y=0$ s'obté $f(x,0)=1$, mentre que sobre $y=x$ s'obté $f(x,x)=\\frac{3}{2}$. Per tant, el límit de $f(x,y)$ quan $(x,y)\\to(0,0)$ no existeix i $f$ no és contínua a l'origen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "tenim $f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{1+m+m^2}{1+m^2}$",
+        "inici": 55,
+        "fi": 120,
+        "tipus": "calcul",
+        "explicacio": "En desenvolupar el numerador s'ha omès un factor en el terme creuat: $(1+m)^2=1+2m+m^2$, no pas $1+m+m^2$. Per exemple, amb $m=1$ la funció val $4/2=2$, mentre que l'expressió errònia dona $3/2$.",
+        "correccio": "Cal escriure $f(x,mx)=\\frac{(1+m)^2}{1+m^2}$ i, en particular, $f(x,x)=2$.",
+        "pista": "Desenvolupa $(1+m)^2$ terme a terme i avalua després l'expressió obtinguda en $m=1$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament per camins és correcte i la conclusió de discontinuïtat també, però hi ha un error algebraic en desenvolupar $(1+m)^2$, que provoca el valor incorrecte sobre $y=x$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{1+m+m^2}{1+m^2}$",
+            "defensa": "Simplificant per $x^2$ s'obté $\\frac{(1+m)^2}{1+m^2}$. Però $(1+m)^2=1+2m+m^2$, no pas $1+m+m^2$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha desenvolupat incorrectament el quadrat. L'expressió correcta és $f(x,mx)=\\frac{1+2m+m^2}{1+m^2}=\\frac{(1+m)^2}{1+m^2}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "sobre $y=x$ s'obté $f(x,x)=\\frac{3}{2}$",
+            "defensa": "Substituint directament $y=x$ per a $x\\neq0$, resulta $f(x,x)=\\frac{(2x)^2}{2x^2}=2$. El valor $\\frac{3}{2}$ prové de substituir $m=1$ en la fórmula errònia del fragment anterior. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El valor correcte sobre $y=x$ és $2$, no $\\frac{3}{2}$. És una conseqüència de l'expansió incorrecta anterior. Tanmateix, la conclusió posterior continua sent correcta: els valors sobre $y=0$ i $y=x$ són diferents i, per tant, el límit no existeix."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 44114,
+              "input_tokens": 5739,
+              "output_tokens": 5001,
+              "cached_tokens": 5575
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5085,
+              "input_tokens": 4107,
+              "output_tokens": 675,
+              "cached_tokens": 3599
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{1+m+m^2}{1+m^2}$",
+                "defensa": "Simplificant per $x^2$ s'obté $\\frac{(1+m)^2}{1+m^2}$. Però $(1+m)^2=1+2m+m^2$, no pas $1+m+m^2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha desenvolupat incorrectament el quadrat. L'expressió correcta és $f(x,mx)=\\frac{1+2m+m^2}{1+m^2}=\\frac{(1+m)^2}{1+m^2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "sobre $y=x$ s'obté $f(x,x)=\\frac{3}{2}$",
+                "defensa": "Substituint directament $y=x$ per a $x\\neq0$, resulta $f(x,x)=\\frac{(2x)^2}{2x^2}=2$. El valor $\\frac{3}{2}$ prové de substituir $m=1$ en la fórmula errònia del fragment anterior. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El valor correcte sobre $y=x$ és $2$, no $\\frac{3}{2}$. És una conseqüència de l'expansió incorrecta anterior. Tanmateix, la conclusió posterior continua sent correcta: els valors sobre $y=0$ i $y=x$ són diferents i, per tant, el límit no existeix."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials a l'origen",
+      "pas": "parcials_origen",
+      "fragments": [
+        "Per la definició de derivada parcial i tenint en compte que $f(0,0)=1$, resulta $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}$. Com que $f(t,0)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, aquest quocient és zero i $\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+        "Anàlogament, $f(0,t)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, i per això $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, a l'origen existeixen totes dues derivades parcials i valen zero."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat a l'origen",
+      "pas": "diferenciabilitat_origen",
+      "fragments": [
+        "Per la Proposició 14 del Tema 3, tota funció diferenciable en un punt és contínua en aquell punt. Com que ja hem comprovat que $f$ no és contínua a $(0,0)$, no pot ser-hi diferenciable.",
+        "Per tant, $f$ no és diferenciable a l'origen, malgrat que hi existeixen les dues derivades parcials i són nul·les."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Estudia adequadament la continuïtat, les derivades parcials i la diferenciabilitat tant fora de l'origen com a l'origen, i coincideix amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5068,
+          "input_tokens": 3231,
+          "output_tokens": 842,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1257,
+          "input_tokens": 3727,
+          "output_tokens": 73,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411790.1351264
+}

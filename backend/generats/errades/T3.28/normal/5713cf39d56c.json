@@ -1,0 +1,219 @@
+{
+  "id": "5713cf39d56c",
+  "exercici": "T3.28",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert pre-convex $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert pre-convex $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $f$ no és constant a $\\Omega$, aleshores $Jf(a)\\ne0$ per a tot $a\\in\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Si $f$ no és constant a $\\Omega$, aleshores $Jf(a)\\ne0$ per a tot $a\\in\\Omega$.",
+        "inici": 0,
+        "fi": 79,
+        "tipus": "implicacio",
+        "explicacio": "El contrarecíproc correcte només permet deduir que, si $f$ no és constant, existeix algun $a\\in\\Omega$ tal que $Jf(a)\\ne0$, no que la jacobiana sigui no nul·la en tots els punts. Per exemple, amb $\\Omega=\\mathbb{R}$ i $f(x)=x^2$, la funció no és constant però $Jf(0)=f'(0)=0$.",
+        "correccio": "Els apunts afirmen que, si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$.",
+        "pista": "Per a $f(x)=x^2$ sobre $\\mathbb{R}$, calcula $f'(0)$ i compara $f(0)$ amb $f(1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè formula una conclusió estrictament més forta que la contraposició del corol·lari.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $f$ no és constant a $\\Omega$, aleshores $Jf(a)\\ne0$ per a tot $a\\in\\Omega$.",
+            "defensa": "La contraposició del corol·lari només permet deduir que, si $f$ no és constant, existeix algun $a\\in\\Omega$ tal que $Jf(a)\\ne0$. No permet afirmar-ho per a tot punt. De fet, amb $n=m=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^2$, la funció és diferenciable i no constant, però $Jf(0)=f'(0)=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat incorrectament el quantificador existencial de la contraposició per un quantificador universal. L'afirmació correcta és: si $f$ no és constant a $\\Omega$, aleshores existeix $a\\in\\Omega$ tal que $Jf(a)\\ne0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13330,
+              "input_tokens": 3883,
+              "output_tokens": 1765,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3140,
+              "input_tokens": 1984,
+              "output_tokens": 382,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $f$ no és constant a $\\Omega$, aleshores $Jf(a)\\ne0$ per a tot $a\\in\\Omega$.",
+                "defensa": "La contraposició del corol·lari només permet deduir que, si $f$ no és constant, existeix algun $a\\in\\Omega$ tal que $Jf(a)\\ne0$. No permet afirmar-ho per a tot punt. De fet, amb $n=m=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^2$, la funció és diferenciable i no constant, però $Jf(0)=f'(0)=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat incorrectament el quantificador existencial de la contraposició per un quantificador universal. L'afirmació correcta és: si $f$ no és constant a $\\Omega$, aleshores existeix $a\\in\\Omega$ tal que $Jf(a)\\ne0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció dels punts",
+      "pas": "",
+      "fragments": [
+        "Siguin $a,b\\in\\Omega$ dos punts qualssevol. Com que $\\Omega$ és pre-convex, existeixen punts $z_0=a,z_1,\\ldots,z_r=b$ tals que $[z_{i-1},z_i]\\subseteq\\Omega$ per a tot $i=1,\\ldots,r$; així, hem establert una cadena de segments que connecta $a$ amb $b$ dins de $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Siguin $a,b\\in\\Omega$ dos punts qualssevol. Com que $\\Omega$ és pre-convex, existeixen punts $z_0=a,z_1,\\ldots,z_r=b$ tals que $[z_{i-1},z_i]\\subseteq\\Omega$ per a tot $i=1,\\ldots,r$; així, la unió d'aquests segments és convexa i connecta $a$ amb $b$ dins de $\\Omega$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "la unió d'aquests segments és convexa",
+        "inici": 190,
+        "fi": 227,
+        "tipus": "pas_injustificat",
+        "explicacio": "La pre-convexitat proporciona una cadena finita de segments dins de l'obert, però no implica que la seva unió sigui convexa. Per exemple, $\\Omega=\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és obert i pre-convex; si $a=(-1,0)$ i $b=(1,0)$, qualsevol conjunt convex que contingui tots dos punts també conté el seu punt mitjà $(0,0)$ i, per tant, no pot estar contingut en $\\Omega$.",
+        "correccio": "Els apunts només conclouen que existeix una cadena de segments consecutius, cadascun contingut en $\\Omega$, que connecta $a$ amb $b$; no afirmen que la unió dels segments sigui convexa.",
+        "pista": "Per a $\\Omega=\\mathbb{R}^2\\setminus\\{(0,0)\\}$, $a=(-1,0)$ i $b=(1,0)$, quin punt ha de contenir qualsevol conjunt convex que contingui $a$ i $b$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'elecció dels punts i la inclusió de cada segment en $\\Omega$ són correctes. L'únic error és afirmar que la unió de la cadena de segments és convexa; sí que és connectada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "així, la unió d'aquests segments és convexa i connecta $a$ amb $b$ dins de $\\Omega$.",
+            "defensa": "La cadena de segments consecutius sí que forma un conjunt connectat que uneix $a$ amb $b$ dins de $\\Omega$. Tanmateix, no se'n dedueix que la unió sigui convexa: els segments poden formar una línia poligonal amb canvis de direcció. Per exemple, en un obert anular pre-convex es poden connectar dos punts mitjançant una cadena que envolti el forat, però la unió no pot ser convexa, perquè aleshores contindria el segment directe entre els extrems, que pot travessar el forat. Per tant, la defensa de la convexitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La pre-convexitat garanteix l'existència d'una cadena de segments consecutius continguts en $\\Omega$, però no que la seva unió sigui convexa. La unió és connectada i això basta per expressar que la cadena connecta $a$ amb $b$; l'afirmació addicional de convexitat és falsa i no és necessària per continuar la demostració."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16295,
+              "input_tokens": 3882,
+              "output_tokens": 1996,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5377,
+              "input_tokens": 2085,
+              "output_tokens": 668,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $\\Omega$ és pre-convex, podem prendre $r=1$, $z_0=a$ i $z_1=b$, de manera que $[z_{i-1},z_i]\\subseteq\\Omega$ per a tot $i=1,\\ldots,r$",
+                "defensa": "La tria $r=1$ seria vàlida si $\\Omega$ fos convex, o si per als punts concrets $a,b$ se sabés que $[a,b]\\subseteq\\Omega$. Però la pre-convexitat només garanteix l'existència d'una cadena finita de segments continguts en $\\Omega$, no que el segment directe $[a,b]$ hi estigui contingut. Per exemple, en un anell obert de $\\mathbb{R}^2$ es poden connectar dos punts mitjançant una cadena de segments dins de l'anell, mentre que el segment directe pot travessar-ne el forat. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha confós pre-convexitat amb convexitat. Cal prendre el nombre $r$ i els punts intermedis $z_1,\\ldots,z_{r-1}$ proporcionats per la pre-convexitat; en general no es pot imposar $r=1$ ni afirmar que $[a,b]\\subseteq\\Omega$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («podem prendre $r=1$, $z_0=a$ i $z_1=b$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15910,
+              "input_tokens": 3999,
+              "output_tokens": 1803,
+              "cached_tokens": 3723
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5460,
+              "input_tokens": 2085,
+              "output_tokens": 608,
+              "cached_tokens": 1816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "així, la unió d'aquests segments és convexa i connecta $a$ amb $b$ dins de $\\Omega$.",
+                "defensa": "La cadena de segments consecutius sí que forma un conjunt connectat que uneix $a$ amb $b$ dins de $\\Omega$. Tanmateix, no se'n dedueix que la unió sigui convexa: els segments poden formar una línia poligonal amb canvis de direcció. Per exemple, en un obert anular pre-convex es poden connectar dos punts mitjançant una cadena que envolti el forat, però la unió no pot ser convexa, perquè aleshores contindria el segment directe entre els extrems, que pot travessar el forat. Per tant, la defensa de la convexitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La pre-convexitat garanteix l'existència d'una cadena de segments consecutius continguts en $\\Omega$, però no que la seva unió sigui convexa. La unió és connectada i això basta per expressar que la cadena connecta $a$ amb $b$; l'afirmació addicional de convexitat és falsa i no és necessària per continuar la demostració."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicació segment a segment",
+      "pas": "",
+      "fragments": [
+        "Fixem $u\\in\\mathbb{R}^m$. Per a cada $i=1,\\ldots,r$, aplicant el teorema del valor mitjà a la funció escalar obtinguda en restringir $x\\mapsto\\langle u,f(x)\\rangle$ al segment $[z_{i-1},z_i]$, existeix $\\xi_i\\in[z_{i-1},z_i]$ tal que $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,Jf(\\xi_i)(z_i-z_{i-1})\\rangle$.",
+        "Com que $Jf(\\xi_i)=0$, resulta que $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,0\\rangle=0$ per a tot $i=1,\\ldots,r$. Així, hem establert que tots els increments de $f$ al llarg de la cadena són ortogonals a qualsevol $u\\in\\mathbb{R}^m$."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Sumant les igualtats anteriors i telescopant, obtenim $\\langle u,f(b)-f(a)\\rangle=\\displaystyle\\sum_{i=1}^r\\langle u,f(z_i)-f(z_{i-1})\\rangle=0$.",
+        "Prenent $u=f(b)-f(a)$, se segueix que $0=\\langle f(b)-f(a),f(b)-f(a)\\rangle=\\|f(b)-f(a)\\|^2$, i per tant $f(b)=f(a)$. Com que $a,b\\in\\Omega$ eren qualssevol, hem establert que $f$ és constant a $\\Omega$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és matemàticament correcta. La reformulació mitjançant l'aplicació del teorema del valor mitjà a la funció escalar restringida a cada segment és equivalent al desenvolupament de la referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6016,
+          "input_tokens": 1407,
+          "output_tokens": 810,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2383,
+          "input_tokens": 1900,
+          "output_tokens": 188,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411493.5835857
+}

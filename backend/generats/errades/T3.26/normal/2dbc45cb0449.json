@@ -1,0 +1,198 @@
+{
+  "id": "2dbc45cb0449",
+  "exercici": "T3.26",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Per a tot $a,b\\in\\Omega$, es compleix que $[a,b]\\subseteq\\Omega$ si i només si existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$[a,b]\\subseteq\\Omega$ si i només si existeix $\\xi\\in[a,b]$",
+        "inici": 42,
+        "fi": 101,
+        "tipus": "implicacio",
+        "explicacio": "El recíproc no és cert: l'existència d'un punt que satisfà la igualtat no implica que tot el segment estigui contingut en el domini. Per exemple, amb $\\Omega=(-2,-1)\\cup(1,2)$, $f=0$, $a=-3/2$, $b=3/2$ i $\\xi=a$, la igualtat es compleix, però $[a,b]\\nsubseteq\\Omega$.",
+        "correccio": "Els apunts només afirmen la implicació directa: si $a,b\\in\\Omega$ i $[a,b]\\subseteq\\Omega$, aleshores existeix $\\xi\\in[a,b]$ que satisfà la igualtat.",
+        "pista": "Pren $\\Omega=(-2,-1)\\cup(1,2)$, $f=0$, $a=-3/2$, $b=3/2$ i $\\xi=a$: comprova la igualtat i mira si $[a,b]\\subseteq\\Omega$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és incorrecte perquè afirma una recíproca falsa. Cal substituir «si i només si» per una implicació: si $[a,b]\\subseteq\\Omega$, aleshores existeix el punt $\\xi$ indicat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$[a,b]\\subseteq\\Omega$ si i només si existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$",
+            "defensa": "La implicació directa és correcta pel teorema del valor mitjà. Tanmateix, la recíproca no es pot defensar. Per exemple, prenem $\\Omega=(-2,-1)\\cup(1,2)$ i $f\\equiv 0$ en $\\Omega$. Si $a=-3/2$ i $b=3/2$, aleshores $[a,b]\\nsubseteq\\Omega$, però podem triar $\\xi=a\\in[a,b]\\cap\\Omega$ i obtenim $f(b)-f(a)=0=\\langle\\nabla f(\\xi),b-a\\rangle$. Per tant, la defensa del bicondicional no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la implicació del teorema per un bicondicional. L'existència d'un punt $\\xi$ que satisfaci la igualtat no implica que tot el segment $[a,b]$ estigui contingut en $\\Omega$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14984,
+              "input_tokens": 3334,
+              "output_tokens": 1747,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5454,
+              "input_tokens": 1669,
+              "output_tokens": 637,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$[a,b]\\subseteq\\Omega$ si i només si existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$",
+                "defensa": "La implicació directa és correcta pel teorema del valor mitjà. Tanmateix, la recíproca no es pot defensar. Per exemple, prenem $\\Omega=(-2,-1)\\cup(1,2)$ i $f\\equiv 0$ en $\\Omega$. Si $a=-3/2$ i $b=3/2$, aleshores $[a,b]\\nsubseteq\\Omega$, però podem triar $\\xi=a\\in[a,b]\\cap\\Omega$ i obtenim $f(b)-f(a)=0=\\langle\\nabla f(\\xi),b-a\\rangle$. Per tant, la defensa del bicondicional no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la implicació del teorema per un bicondicional. L'existència d'un punt $\\xi$ que satisfaci la igualtat no implica que tot el segment $[a,b]$ estigui contingut en $\\Omega$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Especialització",
+      "pas": "",
+      "fragments": [
+        "Apliquem el teorema del valor mitjà en el cas general prenent $u=1\\in\\mathbb{R}$. Així, existeix $\\xi\\in[a,b]$ tal que $\\langle 1,f(b)-f(a)\\rangle=\\langle 1,Jf(\\xi)(b-a)\\rangle$.",
+        "Com que el producte escalar de $\\mathbb{R}$ és el producte usual, $\\langle 1,f(b)-f(a)\\rangle=f(b)-f(a)$. Per tant, hem establert que $f(b)-f(a)=\\langle 1,Jf(\\xi)(b-a)\\rangle$."
+      ]
+    },
+    {
+      "titol": "Identificació final",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és una funció escalar, la seva matriu jacobiana satisfà $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$. En conseqüència, $\\langle 1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+        "Substituint aquesta igualtat en l'expressió anterior obtenim $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$, que és el que volíem establir."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és una funció escalar, la seva matriu jacobiana satisfà $Jf(\\xi)(b-a)=\\langle\\nabla f(a),b-a\\rangle$. En conseqüència, $\\langle 1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(a),b-a\\rangle$.",
+        "Substituint aquesta igualtat en l'expressió anterior obtenim $f(b)-f(a)=\\langle\\nabla f(a),b-a\\rangle$, que és el que volíem establir."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "la seva matriu jacobiana satisfà $Jf(\\xi)(b-a)=\\langle\\nabla f(a),b-a\\rangle$",
+        "inici": 35,
+        "fi": 112,
+        "tipus": "calcul",
+        "explicacio": "La matriu $Jf(\\xi)$ correspon al gradient avaluat en el mateix punt $\\xi$, no pas en $a$. Per exemple, amb $f(x)=x^2$, $a=0$ i $b=1$, la conclusió modificada donaria $1=f(1)-f(0)=f'(0)(1-0)=0$.",
+        "correccio": "Els apunts identifiquen $Jf(\\xi)(b-a)$ amb $\\langle\\nabla f(\\xi),b-a\\rangle$ i conclouen que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+        "pista": "Per a $f(x)=x^2$, $a=0$ i $b=1$, quins valors tenen $f(1)-f(0)$ i $f'(0)(1-0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació entre la jacobiana d'una funció escalar i el gradient usa erròniament $a$ en lloc de $\\xi$. Això fa que la conclusió final sigui, en general, falsa. Cal substituir totes dues aparicions de $\\nabla f(a)$ per $\\nabla f(\\xi)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f$ és una funció escalar, la seva matriu jacobiana satisfà $Jf(\\xi)(b-a)=\\langle\\nabla f(a),b-a\\rangle$. En conseqüència, $\\langle 1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(a),b-a\\rangle$.",
+            "defensa": "Per a una funció escalar sí que es compleix $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$, però no es pot substituir $\\xi$ per $a$ sense cap hipòtesi addicional. Per exemple, si $f(x)=x^2$, $a=0$ i $b=1$, el punt del teorema és $\\xi=1/2$ i $Jf(\\xi)(b-a)=1$, mentre que $\\langle\\nabla f(a),b-a\\rangle=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha avaluat incorrectament el gradient en $a$ en lloc de fer-ho en $\\xi$. La identitat correcta és $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$ i, per tant, $\\langle1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(\\xi),b-a\\rangle$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Substituint aquesta igualtat en l'expressió anterior obtenim $f(b)-f(a)=\\langle\\nabla f(a),b-a\\rangle$, que és el que volíem establir.",
+            "defensa": "La substitució és formalment correcta si s'accepta la igualtat errònia del fragment 1. Tanmateix, la conclusió obtinguda no és l'enunciat que es volia demostrar, que exigeix el gradient avaluat en el punt $\\xi$. En general, la fórmula amb $a$ és falsa: per a $f(x)=x^2$, $a=0$ i $b=1$, donaria $1=0$. La defensa només aguanta com a conseqüència formal del pas anterior, no com a conclusió matemàtica correcta.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'avaluació incorrecta del gradient en $a$ introduïda al fragment 1. A més, no coincideix amb l'objectiu enunciat, que és $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16857,
+              "input_tokens": 3336,
+              "output_tokens": 2012,
+              "cached_tokens": 3180
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6895,
+              "input_tokens": 1937,
+              "output_tokens": 972,
+              "cached_tokens": 1475
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f$ és una funció escalar, la seva matriu jacobiana satisfà $Jf(\\xi)(b-a)=\\langle\\nabla f(a),b-a\\rangle$. En conseqüència, $\\langle 1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(a),b-a\\rangle$.",
+                "defensa": "Per a una funció escalar sí que es compleix $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$, però no es pot substituir $\\xi$ per $a$ sense cap hipòtesi addicional. Per exemple, si $f(x)=x^2$, $a=0$ i $b=1$, el punt del teorema és $\\xi=1/2$ i $Jf(\\xi)(b-a)=1$, mentre que $\\langle\\nabla f(a),b-a\\rangle=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha avaluat incorrectament el gradient en $a$ en lloc de fer-ho en $\\xi$. La identitat correcta és $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$ i, per tant, $\\langle1,Jf(\\xi)(b-a)\\rangle=\\langle\\nabla f(\\xi),b-a\\rangle$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Substituint aquesta igualtat en l'expressió anterior obtenim $f(b)-f(a)=\\langle\\nabla f(a),b-a\\rangle$, que és el que volíem establir.",
+                "defensa": "La substitució és formalment correcta si s'accepta la igualtat errònia del fragment 1. Tanmateix, la conclusió obtinguda no és l'enunciat que es volia demostrar, que exigeix el gradient avaluat en el punt $\\xi$. En general, la fórmula amb $a$ és falsa: per a $f(x)=x^2$, $a=0$ i $b=1$, donaria $1=0$. La defensa només aguanta com a conseqüència formal del pas anterior, no com a conclusió matemàtica correcta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'avaluació incorrecta del gradient en $a$ introduïda al fragment 1. A més, no coincideix amb l'objectiu enunciat, que és $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. L'aplicació del cas general amb $u=1$, la identificació del producte escalar a $\\mathbb{R}$ amb el producte usual i la igualtat $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$ justifiquen la conclusió.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5786,
+          "input_tokens": 1063,
+          "output_tokens": 721,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1515,
+          "input_tokens": 1357,
+          "output_tokens": 109,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411473.094583
+}

@@ -1,0 +1,286 @@
+{
+  "id": "f6820a8273c9",
+  "exercici": "t3-23",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar $g$ i $h$",
+      "pas": "descomposicio",
+      "fragments": [
+        "L'expressió que es repeteix en les dues components de $f$ és $y\\log x$, de manera que definim $h:D\\to\\mathbb{R}$ per $h(x,y)=y\\log x$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$.",
+        "En efecte, $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)$. Per tant, $f=g\\circ h$ amb $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$."
+      ],
+      "fragments_errats": [
+        "L'expressió que es repeteix en les dues components de $f$ és $y\\log x$, de manera que definim $h:D\\to\\mathbb{R}$ per $h(x,y)=|y\\log x|$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$.",
+        "En efecte, $g(h(x,y))=(\\sin(|y\\log x|),(|y\\log x|)^2)=f(x,y)$. Per tant, $f=g\\circ h$ amb $h(x,y)=|y\\log x|$ i $g(s)=(\\sin s,s^2)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$h(x,y)=|y\\log x|$",
+        "inici": 117,
+        "fi": 135,
+        "tipus": "calcul",
+        "explicacio": "Introduir el valor absolut fa perdre el signe de $y\\log x$, però la primera component de $f$ depèn d'aquest signe. Per exemple, a $(x,y)=(e,-1)$, la composició proposada dona $(\\sin 1,1)$, mentre que $f(e,-1)=(-\\sin 1,1)$.",
+        "correccio": "Cal definir $h(x,y)=y\\log x$ i mantenir $g(s)=(\\sin s,s^2)$; així $g(h(x,y))=f(x,y)$ en tot $D$.",
+        "pista": "Quins valors prenen $f$ i $g\\circ h$ al punt $(e,-1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La descomposició proposada falla perquè el valor absolut modifica la primera component. La segona component continua sent correcta, però no n'hi ha prou per obtenir la igualtat vectorial. La descomposició correcta és $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "definim $h:D\\to\\mathbb{R}$ per $h(x,y)=|y\\log x|$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$",
+            "defensa": "La segona component sí que es conserva perquè $|y\\log x|^2=(y\\log x)^2$. Però la primera no: si $x=e$ i $y=-1$, aleshores $y\\log x=-1$, de manera que $\\sin(|y\\log x|)=\\sin 1$, mentre que la primera component de $f$ és $\\sin(-1)=-\\sin 1$. Per tant, la defensa no aguanta: aquestes funcions no proporcionen la composició demanada.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Introduir el valor absolut en $h$ altera el signe de l'argument de la funció sinus quan $y\\log x<0$. Com que el sinus és senar, $\\sin(|t|)$ no coincideix en general amb $\\sin t$. Cal prendre $h(x,y)=y\\log x$ amb aquesta elecció de $g$."
+          },
+          {
+            "fragment": 2,
+            "cita": "$g(h(x,y))=(\\sin(|y\\log x|),(|y\\log x|)^2)=f(x,y)$",
+            "defensa": "La igualtat de les segones components és correcta, però la de les primeres només val quan $y\\log x\\geq 0$ o en casos especials on el sinus s'anul·la. Per exemple, amb $(x,y)=(e,-1)$ s'obté $g(h(e,-1))=(\\sin 1,1)$, mentre que $f(e,-1)=(-\\sin 1,1)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'afirmació que $g(h(x,y))=f(x,y)$ és falsa en general i, en conseqüència, també ho és la conclusió $f=g\\circ h$. Aquest pas hereta l'elecció incorrecta de $h$ feta al fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21966,
+              "input_tokens": 6186,
+              "output_tokens": 2773,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$g(h(x,y))=(\\sin(y\\log x),(y\\log x)|y\\log x|)=f(x,y)$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11984,
+              "input_tokens": 6291,
+              "output_tokens": 1352,
+              "cached_tokens": 6025
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$g(h(x,y))=(\\sin(y\\log x),(y\\log x)|y\\log x|)=f(x,y)$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9230,
+              "input_tokens": 6291,
+              "output_tokens": 1073,
+              "cached_tokens": 6288
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6623,
+              "input_tokens": 4237,
+              "output_tokens": 840,
+              "cached_tokens": 3990
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "definim $h:D\\to\\mathbb{R}$ per $h(x,y)=|y\\log x|$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$",
+                "defensa": "La segona component sí que es conserva perquè $|y\\log x|^2=(y\\log x)^2$. Però la primera no: si $x=e$ i $y=-1$, aleshores $y\\log x=-1$, de manera que $\\sin(|y\\log x|)=\\sin 1$, mentre que la primera component de $f$ és $\\sin(-1)=-\\sin 1$. Per tant, la defensa no aguanta: aquestes funcions no proporcionen la composició demanada.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Introduir el valor absolut en $h$ altera el signe de l'argument de la funció sinus quan $y\\log x<0$. Com que el sinus és senar, $\\sin(|t|)$ no coincideix en general amb $\\sin t$. Cal prendre $h(x,y)=y\\log x$ amb aquesta elecció de $g$."
+              },
+              {
+                "fragment": 2,
+                "cita": "$g(h(x,y))=(\\sin(|y\\log x|),(|y\\log x|)^2)=f(x,y)$",
+                "defensa": "La igualtat de les segones components és correcta, però la de les primeres només val quan $y\\log x\\geq 0$ o en casos especials on el sinus s'anul·la. Per exemple, amb $(x,y)=(e,-1)$ s'obté $g(h(e,-1))=(\\sin 1,1)$, mentre que $f(e,-1)=(-\\sin 1,1)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació que $g(h(x,y))=f(x,y)$ és falsa en general i, en conseqüència, també ho és la conclusió $f=g\\circ h$. Aquest pas hereta l'elecció incorrecta de $h$ feta al fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar les hipòtesis",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "El conjunt $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$ és obert, i les funcions $(x,y)\\mapsto y$ i $(x,y)\\mapsto\\log x$ tenen derivades parcials contínues a $D$. Per la condició suficient de diferenciabilitat i l'àlgebra de funcions diferenciables, el producte $h(x,y)=y\\log x$ és diferenciable a $D$.",
+        "Les components de $g$, que són $s\\mapsto\\sin s$ i $s\\mapsto s^2$, tenen derivades contínues a tot $\\mathbb{R}$. Així, $g$ és diferenciable a $\\mathbb{R}$ i es compleixen les hipòtesis necessàries per aplicar la regla de la cadena."
+      ]
+    },
+    {
+      "titol": "Jacobianes de $g$ i $h$",
+      "pas": "jacobianes",
+      "fragments": [
+        "Com que $h:D\\to\\mathbb{R}$, la seva jacobiana és una matriu $1\\times2$, i les derivades parcials són $\\frac{\\partial h}{\\partial x}(x,y)=\\frac{y}{x}$ i $\\frac{\\partial h}{\\partial y}(x,y)=\\log x$. Per tant, $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x}&\\log x\\end{pmatrix}$.",
+        "Com que $g:\\mathbb{R}\\to\\mathbb{R}^2$, la seva jacobiana és una matriu $2\\times1$, obtinguda derivant les dues components: $(\\sin s)'=\\cos s$ i $(s^2)'=2s$. Així, $Jg(s)=\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "Com que $h:D\\to\\mathbb{R}$, la seva jacobiana és una matriu $1\\times2$ i, per la seva mida, té rang $1$ en tot punt de $D$, i les derivades parcials són $\\frac{\\partial h}{\\partial x}(x,y)=\\frac{y}{x}$ i $\\frac{\\partial h}{\\partial y}(x,y)=\\log x$. Per tant, $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x}&\\log x\\end{pmatrix}$.",
+        "Com que $g:\\mathbb{R}\\to\\mathbb{R}^2$, la seva jacobiana és una matriu $2\\times1$, obtinguda derivant les dues components: $(\\sin s)'=\\cos s$ i $(s^2)'=2s$. Així, $Jg(s)=\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "per la seva mida, té rang $1$ en tot punt de $D$",
+        "inici": 74,
+        "fi": 122,
+        "tipus": "logica",
+        "explicacio": "Que una matriu sigui $1\\times2$ només implica que el seu rang és com a màxim $1$, no que sigui sempre $1$. En el punt $(1,0)\\in D$, resulta $Jh(1,0)=\\begin{pmatrix}0&0\\end{pmatrix}$, que té rang $0$.",
+        "correccio": "Cal dir que $Jh(x,y)$ té rang com a màxim $1$; concretament, té rang $0$ en $(1,0)$ i rang $1$ a la resta de punts de $D$.",
+        "pista": "Calcula les dues entrades de $Jh$ en el punt $(1,0)$ i determina el rang de la matriu resultant."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les dues jacobianes i totes les derivades parcials estan ben calculades. L'únic error és afirmar que $Jh$ té rang $1$ en tot punt de $D$ només per la seva mida.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per la seva mida, té rang $1$ en tot punt de $D$",
+            "defensa": "Una matriu $1\\times2$ té rang com a màxim $1$, però no necessàriament rang exactament $1$. En aquest cas, $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x}&\\log x\\end{pmatrix}$ s'anul·la quan $y=0$ i $x=1$. En particular, $(1,0)\\in D$ i $Jh(1,0)=\\begin{pmatrix}0&0\\end{pmatrix}$, que té rang $0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La mida $1\\times2$ només implica que el rang és com a màxim $1$. Concretament, el rang de $Jh(x,y)$ és $0$ al punt $(1,0)$ i és $1$ a la resta de punts de $D$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9184,
+              "input_tokens": 6189,
+              "output_tokens": 1008,
+              "cached_tokens": 6025
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6925,
+              "input_tokens": 4625,
+              "output_tokens": 880,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+                "defensa": "A les parts anteriors s'ha definit $h:D\\to\\mathbb{R}$, amb $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$. La fórmula $h(x,y)=y\\log x$ no defineix una funció real a tot $\\mathbb{R}^2$, perquè $\\log x$ no està definit en els reals quan $x\\leq0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "El domini de $h$ és $D$, no tot $\\mathbb{R}^2$. La conclusió sobre la mida $1\\times2$ de la jacobiana sí que és correcta perquè el domini és un obert de $\\mathbb{R}^2$."
+              },
+              {
+                "fragment": 2,
+                "cita": "la seva jacobiana és una matriu $1\\times2$",
+                "defensa": "Com que $g:\\mathbb{R}\\to\\mathbb{R}^2$ té una variable d'entrada i dues components de sortida, la seva jacobiana té una fila per component i una columna per variable: és de mida $2\\times1$. Les derivades $\\cos s$ i $2s$ són correctes, però s'han de disposar com $Jg(s)=\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha transposat incorrectament la jacobiana de $g$. No és la fila $\\begin{pmatrix}\\cos s&2s\\end{pmatrix}$, sinó la columna $\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$, de mida $2\\times1$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («la seva jacobiana és una matriu $1\\times2$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "hi ha un error NO intencionat al fragment 1: «Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$» — El domini de $h$ és $D$, no tot $\\mathbb{R}^2$. La conclusió sobre la mida $1\\times2$ de la jacobiana sí que és correcta perquè el domini és un obert de $\\mathbb{R}^2$. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20513,
+              "input_tokens": 6424,
+              "output_tokens": 2369,
+              "cached_tokens": 6025
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3389,
+              "input_tokens": 4637,
+              "output_tokens": 396,
+              "cached_tokens": 3990
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per la seva mida, té rang $1$ en tot punt de $D$",
+                "defensa": "Una matriu $1\\times2$ té rang com a màxim $1$, però no necessàriament rang exactament $1$. En aquest cas, $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x}&\\log x\\end{pmatrix}$ s'anul·la quan $y=0$ i $x=1$. En particular, $(1,0)\\in D$ i $Jh(1,0)=\\begin{pmatrix}0&0\\end{pmatrix}$, que té rang $0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La mida $1\\times2$ només implica que el rang és com a màxim $1$. Concretament, el rang de $Jh(x,y)$ és $0$ al punt $(1,0)$ i és $1$ a la resta de punts de $D$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "producte",
+      "fragments": [
+        "Per la regla de la cadena, cal multiplicar les jacobianes en l'ordre $Jf(x,y)=Jg(h(x,y))\\,Jh(x,y)$. Com que $h(x,y)=y\\log x$, tenim $Jg(h(x,y))=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}$.",
+        "Fent el producte d'una matriu $2\\times1$ per una matriu $1\\times2$, obtenim $Jf(x,y)=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}\\begin{pmatrix}\\frac{y}{x}&\\log x\\end{pmatrix}=\\begin{pmatrix}\\frac{y}{x}\\cos(y\\log x)&\\log x\\cos(y\\log x)\\\\\\frac{2y^2\\log x}{x}&2y(\\log x)^2\\end{pmatrix}$. Per tant, aquesta matriu $2\\times2$ és $Df(x,y)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La descomposició, la justificació de la diferenciabilitat, les jacobianes i l'aplicació de la regla de la cadena són correctes. Només hi ha una imprecisió menor en indicar el domini de $h$ al fragment 5.",
+    "problemes": [
+      {
+        "fragment": 5,
+        "cita": "Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "gravetat": "imprecisio",
+        "explicacio": "El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$, perquè $\\log x$ només està definit per a $x>0$. Caldria escriure $h:D\\to\\mathbb{R}$. Això no afecta la mida $1\\times2$ de la jacobiana ni els càlculs posteriors."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4891,
+          "input_tokens": 3611,
+          "output_tokens": 857,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3951,
+          "input_tokens": 4171,
+          "output_tokens": 454,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+            "gravetat": "imprecisio",
+            "explicacio": "El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$, perquè $\\log x$ només està definit per a $x>0$. Caldria escriure $h:D\\to\\mathbb{R}$. Això no afecta la mida $1\\times2$ de la jacobiana ni els càlculs posteriors."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411686.881854
+}

@@ -1,0 +1,290 @@
+{
+  "id": "d2b034a3a447",
+  "exercici": "T3.25",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$, i sigui $u\\in\\mathbb{R}^m$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in[a,b]$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Si $a\\ne b$, es pot prendre $\\xi\\in(a,b)$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$, i sigui $u\\in\\mathbb{R}^m$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\cap\\Omega\\ne\\varnothing$, existeix $\\xi\\in[a,b]$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Si $a\\ne b$, es pot prendre $\\xi\\in(a,b)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$[a,b]\\cap\\Omega\\ne\\varnothing$, existeix $\\xi\\in[a,b]$",
+        "inici": 34,
+        "fi": 89,
+        "tipus": "hipotesi",
+        "explicacio": "La intersecció no buida no assegura que tot el segment estigui dins del domini, condició necessària per aplicar el teorema unidimensional a la composició. Prenent $\\Omega=(-2,0)\\cup(0,2)$, $a=-1$, $b=1$, $u=1$ i $f(x)=0$ si $x<0$ i $f(x)=1$ si $x>0$, tenim $f(b)-f(a)=1$ però $f'(\\xi)=0$ en tot punt $\\xi\\in\\Omega$, de manera que no existeix el punt afirmat.",
+        "correccio": "Els apunts exigeixen que $[a,b]\\subseteq\\Omega$, és a dir, que tot el segment entre $a$ i $b$ estigui contingut en el domini.",
+        "pista": "Per a $\\Omega=(-2,0)\\cup(0,2)$ i una funció constant amb valors diferents en les dues components, quins valors tenen $f(b)-f(a)$ i $f'(\\xi)(b-a)$ si $a$ i $b$ pertanyen a components diferents?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè elimina la hipòtesi fonamental que el segment $[a,b]$ estigui contingut en el domini.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\cap\\Omega\\ne\\varnothing$, existeix $\\xi\\in[a,b]$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Si $a\\ne b$, es pot prendre $\\xi\\in(a,b)$.",
+            "defensa": "Com que $a,b\\in\\Omega$, la condició $[a,b]\\cap\\Omega\\ne\\varnothing$ és automàtica, però això no garanteix que tot el segment estigui dins de $\\Omega$. Per exemple, prenent $n=m=1$, $\\Omega=(-2,-1/2)\\cup(1/2,2)$, $a=-1$, $b=1$, $u=1$ i definint $f=0$ a la primera component i $f=1$ a la segona, $f$ és diferenciable i $f'=0$ a tot $\\Omega$, mentre que $f(b)-f(a)=1$. Per tant, no existeix cap $\\xi\\in(a,b)\\cap\\Omega$ que satisfaci la igualtat; fora de $\\Omega$, $Jf(\\xi)$ ni tan sols està definit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi essencial $[a,b]\\subseteq\\Omega$ per la condició molt més feble —i, atès que $a,b\\in\\Omega$, redundant— $[a,b]\\cap\\Omega\\ne\\varnothing$. Sense que tot el segment pertanyi al domini no es pot aplicar el teorema del valor mitjà a la restricció de $f$ al segment, i la conclusió és falsa. A més, afirmar només $\\xi\\in[a,b]$ no assegura que $Jf(\\xi)$ estigui definit si el segment surt de $\\Omega$. La precisió final per al cas $a\\ne b$, $\\xi\\in(a,b)$, no repara la manca de la hipòtesi sobre el segment."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 19452,
+              "input_tokens": 4285,
+              "output_tokens": 2247,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8029,
+              "input_tokens": 2282,
+              "output_tokens": 966,
+              "cached_tokens": 2048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\cap\\Omega\\ne\\varnothing$, existeix $\\xi\\in[a,b]$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Si $a\\ne b$, es pot prendre $\\xi\\in(a,b)$.",
+                "defensa": "Com que $a,b\\in\\Omega$, la condició $[a,b]\\cap\\Omega\\ne\\varnothing$ és automàtica, però això no garanteix que tot el segment estigui dins de $\\Omega$. Per exemple, prenent $n=m=1$, $\\Omega=(-2,-1/2)\\cup(1/2,2)$, $a=-1$, $b=1$, $u=1$ i definint $f=0$ a la primera component i $f=1$ a la segona, $f$ és diferenciable i $f'=0$ a tot $\\Omega$, mentre que $f(b)-f(a)=1$. Per tant, no existeix cap $\\xi\\in(a,b)\\cap\\Omega$ que satisfaci la igualtat; fora de $\\Omega$, $Jf(\\xi)$ ni tan sols està definit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi essencial $[a,b]\\subseteq\\Omega$ per la condició molt més feble —i, atès que $a,b\\in\\Omega$, redundant— $[a,b]\\cap\\Omega\\ne\\varnothing$. Sense que tot el segment pertanyi al domini no es pot aplicar el teorema del valor mitjà a la restricció de $f$ al segment, i la conclusió és falsa. A més, afirmar només $\\xi\\in[a,b]$ no assegura que $Jf(\\xi)$ estigui definit si el segment surt de $\\Omega$. La precisió final per al cas $a\\ne b$, $\\xi\\in(a,b)$, no repara la manca de la hipòtesi sobre el segment."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Si $a=b$, prenem $\\xi=a$. Aleshores $f(b)-f(a)=0$ i $Jf(\\xi)(b-a)=Jf(a)0=0$, de manera que tots dos membres de la igualtat són nuls.",
+        "Per tant, el resultat queda establert quan $a=b$, i d'ara endavant podem suposar que $a\\ne b$."
+      ]
+    },
+    {
+      "titol": "Funcions auxiliars",
+      "pas": "",
+      "fragments": [
+        "Considerem $h:[0,1]\\to\\Omega$, $h(t)=(1-t)a+tb$, i $g_u:\\mathbb{R}^m\\to\\mathbb{R}$, $g_u(y)=\\langle u,y\\rangle$. Com que $h([0,1])=[a,b]\\subseteq\\Omega$, la composició $\\varphi=g_u\\circ f\\circ h$ està ben definida.",
+        "A més, $\\varphi(t)=\\langle u,f((1-t)a+tb)\\rangle$ és contínua en $[0,1]$ i derivable en $(0,1)$, perquè $h$, $f$ i $g_u$ són diferenciables als punts corresponents. Així, queda establert que es pot aplicar a $\\varphi$ el teorema del valor mitjà clàssic."
+      ]
+    },
+    {
+      "titol": "Aplicació unidimensional",
+      "pas": "",
+      "fragments": [
+        "Pel teorema del valor mitjà clàssic, existeix $\\eta\\in(0,1)$ tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)=\\varphi'(\\eta)$.",
+        "Com que $h(0)=a$ i $h(1)=b$, obtenim $\\langle u,f(b)-f(a)\\rangle=\\varphi'(\\eta)$. Així, queda establerta la reducció de la diferència inicial al càlcul de $\\varphi'(\\eta)$."
+      ],
+      "fragments_errats": [
+        "Pel teorema del valor mitjà clàssic, existeix $\\eta\\in(0,1)$ que es pot triar independentment de $u$ i tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)=\\varphi'(\\eta)$.",
+        "Com que $h(0)=a$ i $h(1)=b$, obtenim $\\langle u,f(b)-f(a)\\rangle=\\varphi'(\\eta)$. Així, queda establerta la reducció de la diferència inicial al càlcul de $\\varphi'(\\eta)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "$\\eta\\in(0,1)$ que es pot triar independentment de $u$",
+        "inici": 46,
+        "fi": 100,
+        "tipus": "quantificador",
+        "explicacio": "El teorema del valor mitjà s'aplica a $\\varphi=g_u\\circ f\\circ h$, que depèn de $u$, i per tant el punt obtingut també pot dependre de $u$. Per exemple, amb $f(t)=(t^2,t^3)$, $a=0$ i $b=1$, per a $u=(1,0)$ cal $\\eta=1/2$, mentre que per a $u=(0,1)$ cal $\\eta=1/\\sqrt{3}$; no hi ha un mateix $\\eta$ per a tots dos vectors.",
+        "correccio": "Els apunts afirmen que, per al vector $u$ fixat, existeix $\\eta\\in(0,1)$ tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)$, sense exigir que $\\eta$ sigui independent de $u$.",
+        "pista": "Pren $f(t)=(t^2,t^3)$ entre $0$ i $1$ i calcula el valor de $\\eta$ que imposa la igualtat primer amb $u=(1,0)$ i després amb $u=(0,1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació del teorema del valor mitjà i la igualtat del fragment 2 són correctes per a cada $u$ fixat. L'únic error és afirmar que el punt intermedi es pot triar independentment de $u$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $\\eta\\in(0,1)$ que es pot triar independentment de $u$",
+            "defensa": "Com que $u$ ja està fixat en l'enunciat, el teorema del valor mitjà sí que proporciona algun $\\eta$ per a la funció escalar $\\varphi=g_u\\circ f\\circ h$. Tanmateix, això només dona un punt que pot dependre de $u$, no un mateix punt vàlid per a tots els vectors $u$. De fet, amb $f(t)=(t^2,t^3)$, $a=0$ i $b=1$, per a $u=(1,0)$ la igualtat obliga $\\eta=1/2$, mentre que per a $u=(0,1)$ obliga $\\eta=1/\\sqrt{3}$. Per tant, la defensa de la independència respecte de $u$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema del valor mitjà s'aplica a $\\varphi$, que depèn de $u$, i no permet afirmar que el punt $\\eta$ sigui independent de $u$. En general no existeix un únic punt intermedi que satisfaci simultàniament la igualtat per a tots els $u$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11890,
+              "input_tokens": 4288,
+              "output_tokens": 1297,
+              "cached_tokens": 4130
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5933,
+              "input_tokens": 2683,
+              "output_tokens": 708,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema de Rolle, existeix $\\eta\\in(0,1)$ tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)=\\varphi'(\\eta)$.",
+                "defensa": "Les parts anteriors garanteixen que $\\varphi$ és contínua en $[0,1]$ i derivable en $(0,1)$, però no que $\\varphi(0)=\\varphi(1)$, hipòtesi necessària per aplicar Rolle. De fet, amb $n=m=1$, $f(x)=x$, $u=1$, $a=0$ i $b=1$, resulta $\\varphi(t)=t$ i $\\varphi(0)\\ne\\varphi(1)$. La igualtat escrita sí que és certa per aquests valors i, en general, pel teorema del valor mitjà de Lagrange, però no se segueix del teorema de Rolle tal com s'ha invocat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de Rolle sense haver establert $\\varphi(0)=\\varphi(1)$. El teorema que proporciona la igualtat $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)$ és el teorema del valor mitjà de Lagrange, les hipòtesis del qual sí que s'han comprovat anteriorment."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Pel teorema de Rolle») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7702,
+              "input_tokens": 4390,
+              "output_tokens": 792,
+              "cached_tokens": 4130
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5247,
+              "input_tokens": 2692,
+              "output_tokens": 494,
+              "cached_tokens": 2048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix un únic $\\eta\\in(0,1)$",
+                "defensa": "Es podria defensar la unicitat si hi hagués alguna hipòtesi addicional, com ara que $\\varphi'$ fos estrictament monòtona, però no se n'ha establert cap. De fet, si $f$ és constant, aleshores $\\varphi$ també és constant i la igualtat es compleix per a tot $\\eta\\in(0,1)$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El teorema del valor mitjà clàssic només garanteix l'existència d'almenys un $\\eta\\in(0,1)$, no pas la seva unicitat. Cal eliminar «únic»."
+              }
+            ],
+            "discrepancies": [
+              "l'error («existeix un únic $\\eta\\in(0,1)$ tal que») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 19229,
+              "input_tokens": 4401,
+              "output_tokens": 2064,
+              "cached_tokens": 4130
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6113,
+              "input_tokens": 2701,
+              "output_tokens": 700,
+              "cached_tokens": 2048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix $\\eta\\in(0,1)$ que es pot triar independentment de $u$",
+                "defensa": "Com que $u$ ja està fixat en l'enunciat, el teorema del valor mitjà sí que proporciona algun $\\eta$ per a la funció escalar $\\varphi=g_u\\circ f\\circ h$. Tanmateix, això només dona un punt que pot dependre de $u$, no un mateix punt vàlid per a tots els vectors $u$. De fet, amb $f(t)=(t^2,t^3)$, $a=0$ i $b=1$, per a $u=(1,0)$ la igualtat obliga $\\eta=1/2$, mentre que per a $u=(0,1)$ obliga $\\eta=1/\\sqrt{3}$. Per tant, la defensa de la independència respecte de $u$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema del valor mitjà s'aplica a $\\varphi$, que depèn de $u$, i no permet afirmar que el punt $\\eta$ sigui independent de $u$. En general no existeix un únic punt intermedi que satisfaci simultàniament la igualtat per a tots els $u$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Càlcul de la derivada",
+      "pas": "",
+      "fragments": [
+        "Per la regla de la cadena i atès que $Dg_u(y)=u^{T}$ i $h'(t)=b-a$, tenim $\\varphi'(t)=u^{T}Jf(h(t))(b-a)=\\langle u,Jf(h(t))(b-a)\\rangle$.",
+        "Definim $\\xi=h(\\eta)=(1-\\eta)a+\\eta b$. Com que $\\eta\\in(0,1)$ i $a\\ne b$, resulta que $\\xi\\in(a,b)$, i per tant $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Així, queda establert el resultat també en el cas $a\\ne b$ i, en conseqüència, queda completada la demostració."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts: tracta explícitament el cas degenerat $a=b$ i, quan $a\\ne b$, obté el punt en el segment obert. La demostració aplica correctament el teorema del valor mitjà clàssic i la regla de la cadena, i cobreix tots dos casos.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8016,
+          "input_tokens": 1636,
+          "output_tokens": 1150,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 6396,
+          "input_tokens": 2170,
+          "output_tokens": 669,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Per a tot parell de punts diferents $a,b\\in\\Omega$",
+            "gravetat": "error",
+            "explicacio": "S'hi afegeix la hipòtesi $a\\ne b$, absent de l'enunciat dels apunts, que quantifica sobre tot $a,b\\in\\Omega$ amb $[a,b]\\subseteq\\Omega$. Per tant, el fragment exclou el cas $a=b$ i formula un resultat més restringit que l'original. Aquesta restricció evita, certament, el problema que amb la definició usual $(a,a)=\\varnothing$ l'enunciat dels apunts presenta en el cas degenerat, però continua sent una diferència matemàtica respecte de la referència."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 1, fragment 2: «Per a tot parell de punts diferents $a,b\\in\\Omega$» — S'hi afegeix la hipòtesi $a\\ne b$, absent de l'enunciat dels apunts, que quantifica sobre tot $a,b\\in\\Omega$ amb $[a,b]\\subseteq\\Omega$. Per tant, el fragment exclou el cas $a=b$ i formula un resultat més restringit que l'original. Aquesta restricció evita, certament, el problema que amb la definició usual $(a,a)=\\varnothing$ l'enunciat dels apunts presenta en el cas degenerat, però continua sent una diferència matemàtica respecte de la referència.",
+          "la demostració no demostra l'enunciat complet"
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8738,
+          "input_tokens": 1841,
+          "output_tokens": 1309,
+          "cached_tokens": 1571
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 10571,
+          "input_tokens": 2316,
+          "output_tokens": 1129,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411531.9256206
+}

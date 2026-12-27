@@ -1,0 +1,229 @@
+{
+  "id": "83436442acbc",
+  "exercici": "t3-27a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts amb $y\\neq0$",
+      "pas": "fora_eix",
+      "fragments": [
+        "En l'obert $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$, la funció té l'expressió $f(x,y)=xy^2\\sin\\left(\\frac1y\\right)$. Les derivades parcials són $f_x(x,y)=y^2\\sin\\left(\\frac1y\\right)$ i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)-x\\cos\\left(\\frac1y\\right)$.",
+        "Aquestes dues parcials són contínues quan $y\\neq0$, perquè s'obtenen mitjançant sumes, productes i composicions de funcions contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$."
+      ],
+      "fragments_errats": [
+        "En l'obert $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$, la funció té l'expressió $f(x,y)=xy^2\\sin\\left(\\frac1y\\right)$. Les derivades parcials són $f_x(x,y)=y^2\\sin\\left(\\frac1y\\right)$ i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)+xy^2\\cos\\left(\\frac1y\\right)$.",
+        "Aquestes dues parcials són contínues quan $y\\neq0$, perquè s'obtenen mitjançant sumes, productes i composicions de funcions contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)+xy^2\\cos\\left(\\frac1y\\right)$.",
+        "inici": 176,
+        "fi": 246,
+        "tipus": "calcul",
+        "explicacio": "En derivar el factor $\\sin(1/y)$ respecte de $y$, cal aplicar la regla de la cadena: la derivada de $1/y$ és $-1/y^2$. Així, el terme corresponent és $xy^2\\cos(1/y)(-1/y^2)=-x\\cos(1/y)$, no $xy^2\\cos(1/y)$.",
+        "correccio": "La segona derivada parcial ha de ser $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)-x\\cos\\left(\\frac1y\\right)$.",
+        "pista": "Fixa $x=1$ i deriva $y\\mapsto y^2\\sin(1/y)$ en $y=\\frac{1}{2\\pi}$; compara el resultat amb el valor que dona la fórmula escrita."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estudi fora de l'eix segueix l'estratègia adequada, però conté un error en la regla de la cadena en calcular $f_y$. Corregida aquesta derivada, les dues parcials són contínues en $\\{y\\neq0\\}$ i la conclusió de diferenciabilitat és correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)+xy^2\\cos\\left(\\frac1y\\right)$",
+            "defensa": "Derivant $xy^2\\sin(1/y)$ respecte de $y$ i aplicant la regla del producte i la de la cadena, s'obté $2xy\\sin(1/y)+xy^2\\cos(1/y)(-1/y^2)=2xy\\sin(1/y)-x\\cos(1/y)$. Per tant, la defensa no aguanta: manca el factor $-1/y^2$ procedent de la derivada de $1/y$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada parcial respecte de $y$ està mal calculada. La fórmula correcta és $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Aquestes dues parcials són contínues quan $y\\neq0$, perquè s'obtenen mitjançant sumes, productes i composicions de funcions contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$.",
+            "defensa": "Les dues expressions mostrades al fragment 1 són contínues en l'obert $y\\neq0$, però la segona no és $f_y$. Tanmateix, la derivada correcta, $2xy\\sin(1/y)-x\\cos(1/y)$, també és contínua en aquest obert, de manera que la conclusió sobre la diferenciabilitat és certa. La defensa del raonament tal com està escrit no aguanta, perquè aplica el criteri a una expressió erròniament identificada com a derivada parcial; sí que queda reparat substituint-la per la derivada correcta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El pas hereta l'error del fragment 1: no s'ha establert la continuïtat de l'autèntica derivada $f_y$, sinó la d'una expressió incorrecta. La conclusió final és certa, perquè la derivada correcta també és contínua quan $y\\neq0$, però no queda justificada pel càlcul escrit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14374,
+              "input_tokens": 5885,
+              "output_tokens": 1761,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6326,
+              "input_tokens": 4119,
+              "output_tokens": 832,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquestes dues parcials són contínues quan $y\\neq0$, perquè $|f_x(x,y)|\\leq y^2$ i $|f_y(x,y)|\\leq 2|xy|+|x|$.",
+                "defensa": "Les dues desigualtats són certes, ja que $|\\sin(1/y)|\\leq1$ i $|\\cos(1/y)|\\leq1$. A més, les fórmules escrites per a $f_x$ i $f_y$ sí que defineixen funcions contínues en l'obert $\\{y\\neq0\\}$, perquè s'obtenen mitjançant composicions, productes i sumes de funcions contínues. Per tant, la conclusió de continuïtat es dedueix de les fórmules anteriors, però no de les acotacions adduïdes. La defensa aguanta pel que fa a la conclusió, no pel que fa al motiu expressat.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "Estar acotada per una funció no implica que una funció sigui contínua, de manera que aquestes desigualtats no justifiquen la continuïtat de les parcials. Tanmateix, les parcials són efectivament contínues per l'àlgebra i la composició de funcions contínues en $y\\neq0$; així, la posterior aplicació de la condició suficient de diferenciabilitat és correcta."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («Aquestes dues parcials són contínues quan $y\\neq0$, perquè $|f_x(x,y)|\\leq y^2$ i $|f_y(x,y)|\\leq 2|xy|+|x|$.») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23310,
+              "input_tokens": 6018,
+              "output_tokens": 2617,
+              "cached_tokens": 5718
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6289,
+              "input_tokens": 4108,
+              "output_tokens": 811,
+              "cached_tokens": 3836
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)+xy^2\\cos\\left(\\frac1y\\right)$",
+                "defensa": "Derivant $xy^2\\sin(1/y)$ respecte de $y$ i aplicant la regla del producte i la de la cadena, s'obté $2xy\\sin(1/y)+xy^2\\cos(1/y)(-1/y^2)=2xy\\sin(1/y)-x\\cos(1/y)$. Per tant, la defensa no aguanta: manca el factor $-1/y^2$ procedent de la derivada de $1/y$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada parcial respecte de $y$ està mal calculada. La fórmula correcta és $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aquestes dues parcials són contínues quan $y\\neq0$, perquè s'obtenen mitjançant sumes, productes i composicions de funcions contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$.",
+                "defensa": "Les dues expressions mostrades al fragment 1 són contínues en l'obert $y\\neq0$, però la segona no és $f_y$. Tanmateix, la derivada correcta, $2xy\\sin(1/y)-x\\cos(1/y)$, també és contínua en aquest obert, de manera que la conclusió sobre la diferenciabilitat és certa. La defensa del raonament tal com està escrit no aguanta, perquè aplica el criteri a una expressió erròniament identificada com a derivada parcial; sí que queda reparat substituint-la per la derivada correcta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El pas hereta l'error del fragment 1: no s'ha establert la continuïtat de l'autèntica derivada $f_y$, sinó la d'una expressió incorrecta. La conclusió final és certa, perquè la derivada correcta també és contínua quan $y\\neq0$, però no queda justificada pel càlcul escrit."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials als punts de l'eix",
+      "pas": "parcials_eix",
+      "fragments": [
+        "Fixem un punt $(a,0)$, amb $a\\in\\mathbb{R}$. Com que $f(a+t,0)=f(a,0)=0$, tenim $f_x(a,0)=\\lim_{t\\to0}\\frac{f(a+t,0)-f(a,0)}{t}=0$.",
+        "Per a l'altra parcial, $f_y(a,0)=\\lim_{k\\to0}\\frac{f(a,k)-f(a,0)}{k}=\\lim_{k\\to0}ak\\sin\\left(\\frac1k\\right)=0$, ja que $\\left|ak\\sin\\left(\\frac1k\\right)\\right|\\leq |a||k|\\to0$. Així, si $f$ és diferenciable a $(a,0)$, la seva diferencial candidata és $Df(a,0)(h,k)=0$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat a l'eix",
+      "pas": "diferenciable_eix",
+      "fragments": [
+        "Comprovem la definició de diferenciabilitat amb aquesta diferencial candidata. Si $k\\neq0$, aleshores $\\frac{|f(a+h,k)-f(a,0)-Df(a,0)(h,k)|}{\\|(h,k)\\|}=\\frac{|a+h|k^2\\left|\\sin\\left(\\frac1k\\right)\\right|}{\\|(h,k)\\|}\\leq |a+h|\\frac{k^2}{\\|(h,k)\\|}\\leq |a+h||k|$, perquè $|k|\\leq\\|(h,k)\\|$.",
+        "Si $k=0$, el quocient anterior és directament $0$, ja que $f(a+h,0)=0$. Com que $|a+h||k|\\to0$ quan $(h,k)\\to(0,0)$, el teorema del sandvitx dona que el quocient tendeix a $0$; per tant, $f$ és diferenciable a cada $(a,0)$ amb $Df(a,0)=0$ i, juntament amb el cas $y\\neq0$, és diferenciable a tot $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Comprovem la definició de diferenciabilitat amb aquesta diferencial candidata. Si $k\\neq0$, aleshores $\\frac{|f(a+h,k)-f(a,0)-Df(a,0)(h,k)|}{\\|(h,k)\\|}=\\frac{|a+h|k^2\\left|\\sin\\left(\\frac1k\\right)\\right|}{\\|(h,k)\\|}\\leq |a+h|\\frac{k^2}{\\|(h,k)\\|}\\leq |a+h||k|$, perquè $|k|\\leq\\|(h,k)\\|$.",
+        "Si $k=0$, el quocient anterior és directament $0$, ja que $f(a+h,0)=0$. Com que $|a+h||k|\\to0$ quan $(h,k)\\to(0,0)$, el teorema del sandvitx dona que el quocient tendeix a $0$; per tant, $f$ és diferenciable a cada $(a,0)$ amb $Df(a,0)=0$ i, juntament amb el cas $y\\neq0$, és de classe $C^1$ a tot $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "és de classe $C^1$ a tot $\\mathbb{R}^2$",
+        "inici": 273,
+        "fi": 312,
+        "tipus": "conclusio",
+        "explicacio": "La diferenciabilitat en tots els punts no implica que la diferencial sigui contínua. Si $a\\neq0$ i $y_n=1/(2\\pi n)$, aleshores $f_y(a,y_n)=-a$, mentre que $f_y(a,0)=0$; per tant, $f_y$ no és contínua a $(a,0)$.",
+        "correccio": "Cal concloure que $f$ és diferenciable a tot $\\mathbb{R}^2$, no que és de classe $C^1$ a tot $\\mathbb{R}^2$.",
+        "pista": "Què val $f_y(a,1/(2\\pi n))$ per a $a\\neq0$, i amb quin valor sobre l'eix s'ha de comparar quan $n\\to\\infty$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La comprovació de la diferenciabilitat als punts de l'eix és correcta. L'únic error és la conclusió final, excessivament forta, que afirma regularitat $C^1$ global.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i, juntament amb el cas $y\\neq0$, és de classe $C^1$ a tot $\\mathbb{R}^2$.",
+            "defensa": "Perquè $f$ sigui de classe $C^1$ a tot $\\mathbb{R}^2$, les seves derivades parcials han de ser contínues també als punts de l'eix. Tanmateix, si $a\\neq0$ i prenem $(x,y)=(a,1/(2\\pi n))$, aleshores $f_y(x,y)=2ay\\sin(1/y)-a\\cos(1/y)=-a$, mentre que $f_y(a,0)=0$. Per tant, $f_y(x,y)$ no tendeix a $f_y(a,0)$ quan $(x,y)\\to(a,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La diferenciabilitat a tot $\\mathbb{R}^2$ ha quedat demostrada correctament, però no implica que $f$ sigui de classe $C^1$. De fet, $f_y$ és discontínua en cada punt $(a,0)$ amb $a\\neq0$ a causa del terme $-x\\cos(1/y)$. Així, la conclusió correcta és només que $f$ és diferenciable a tot $\\mathbb{R}^2$, no que sigui $C^1$ a tot l'espai."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21361,
+              "input_tokens": 5886,
+              "output_tokens": 2518,
+              "cached_tokens": 5718
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6039,
+              "input_tokens": 4575,
+              "output_tokens": 749,
+              "cached_tokens": 3836
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i, juntament amb el cas $y\\neq0$, és de classe $C^1$ a tot $\\mathbb{R}^2$.",
+                "defensa": "Perquè $f$ sigui de classe $C^1$ a tot $\\mathbb{R}^2$, les seves derivades parcials han de ser contínues també als punts de l'eix. Tanmateix, si $a\\neq0$ i prenem $(x,y)=(a,1/(2\\pi n))$, aleshores $f_y(x,y)=2ay\\sin(1/y)-a\\cos(1/y)=-a$, mentre que $f_y(a,0)=0$. Per tant, $f_y(x,y)$ no tendeix a $f_y(a,0)$ quan $(x,y)\\to(a,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La diferenciabilitat a tot $\\mathbb{R}^2$ ha quedat demostrada correctament, però no implica que $f$ sigui de classe $C^1$. De fet, $f_y$ és discontínua en cada punt $(a,0)$ amb $a\\neq0$ a causa del terme $-x\\cos(1/y)$. Així, la conclusió correcta és només que $f$ és diferenciable a tot $\\mathbb{R}^2$, no que sigui $C^1$ a tot l'espai."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula bé les derivades parcials fora de l'eix, en justifica la continuïtat i la diferenciabilitat; després tracta tots els punts $(a,0)$, determina correctament la diferencial candidata nul·la i verifica rigorosament la definició de diferenciabilitat, incloent separadament el cas $k=0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4555,
+          "input_tokens": 3453,
+          "output_tokens": 750,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1514,
+          "input_tokens": 3871,
+          "output_tokens": 101,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411713.4502928
+}

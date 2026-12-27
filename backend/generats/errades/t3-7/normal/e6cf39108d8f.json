@@ -1,0 +1,215 @@
+{
+  "id": "e6cf39108d8f",
+  "exercici": "t3-7",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat fora de l'origen",
+      "pas": "continuitat_fora",
+      "fragments": [
+        "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són contínues. A més, si $(x,y)\\neq(0,0)$, aleshores $\\sqrt{x^2+y^2}>0$.",
+        "Per l'àlgebra i la composició de funcions contínues, el quocient $f(x,y)=\\frac{x|y|}{\\sqrt{x^2+y^2}}$ és continu sempre que $(x,y)\\neq(0,0)$. Per tant, $f$ és contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ]
+    },
+    {
+      "titol": "Continuïtat a l'origen",
+      "pas": "continuitat_origen",
+      "fragments": [
+        "Per a $(x,y)\\neq(0,0)$, com que $|x|\\leq\\sqrt{x^2+y^2}$, tenim $|f(x,y)|=\\frac{|x||y|}{\\sqrt{x^2+y^2}}\\leq |y|$.",
+        "Quan $(x,y)\\to(0,0)$, es compleix $0\\leq |f(x,y)|\\leq |y|\\to0$; pel teorema del sandvitx, $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$. Així, $f$ és contínua a l'origen i, en conseqüència, a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat on y no és zero",
+      "pas": "diferenciable_fora_eix",
+      "fragments": [
+        "Si $y>0$, aleshores $|y|=y$ i $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$; si $y<0$, aleshores $|y|=-y$ i $f(x,y)=-\\frac{xy}{\\sqrt{x^2+y^2}}$.",
+        "En cadascun dels oberts $\\{y>0\\}$ i $\\{y<0\\}$, el denominador és no nul i aquestes expressions tenen derivades parcials contínues, perquè són quocients de funcions de classe $\\mathcal C^1$. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tot punt amb $y\\neq0$."
+      ],
+      "fragments_errats": [
+        "Si $y>0$, aleshores $|y|=y$ i $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$; si $y<0$, aleshores $|y|=-y$ i $f(x,y)=-\\frac{xy}{\\sqrt{x^2+y^2}}$.",
+        "En cadascun dels oberts $\\{y>0\\}$ i $\\{y<0\\}$, el denominador és no nul i aquestes expressions tenen derivades parcials contínues, perquè són quocients de funcions de classe $\\mathcal C^1$. Per la condició suficient de diferenciabilitat, la continuïtat de $f$ permet estendre aquest resultat a l'eix fora de l'origen; així, $f$ és diferenciable a tot punt no nul."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "la continuïtat de $f$ permet estendre aquest resultat a l'eix fora de l'origen",
+        "inici": 238,
+        "fi": 316,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La continuïtat de $f$ a l'eix no permet estendre-hi la diferenciabilitat obtinguda als dos semiplans. En un punt $(x_0,0)$ amb $x_0\\neq0$, el quocient incremental respecte de $y$ té límits laterals $x_0/|x_0|$ i $-x_0/|x_0|$, de manera que ni tan sols existeix aquesta derivada parcial.",
+        "correccio": "La condició suficient només permet concloure que $f$ és diferenciable en tot punt amb $y\\neq0$; no permet incloure els punts de l'eix.",
+        "pista": "Quins límits s'obtenen quan $t\\to0^+$ i quan $t\\to0^-$ en el quocient $\\frac{f(x_0,t)-f(x_0,0)}{t}$, amb $x_0\\neq0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment identifica correctament les expressions de $f$ als dos semiplans i hi justifica la diferenciabilitat. L'extensió a l'eix basada en la continuïtat és incorrecta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per la condició suficient de diferenciabilitat, la continuïtat de $f$ permet estendre aquest resultat a l'eix fora de l'origen; així, $f$ és diferenciable a tot punt no nul.",
+            "defensa": "La condició suficient sí que prova la diferenciabilitat dins dels oberts $\\{y>0\\}$ i $\\{y<0\\}$, on les expressions són de classe $\\mathcal C^1$. Tanmateix, no permet arribar als punts frontera amb $y=0$ només per continuïtat. De fet, si $x_0\\neq0$, el quocient de la parcial respecte de $y$ és $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$, i els seus límits laterals són oposats. Per tant, $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix i $f$ no és diferenciable en aquests punts. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat no permet estendre la diferenciabilitat als punts de l'eix $y=0$. En concret, en qualsevol $(x_0,0)$ amb $x_0\\neq0$ ni tan sols existeix la parcial respecte de $y$. Per això també és falsa la conclusió que $f$ sigui diferenciable en tot punt no nul: només queda justificada, en aquest fragment, als punts amb $y\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14790,
+              "input_tokens": 6779,
+              "output_tokens": 1796,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4351,
+              "input_tokens": 4966,
+              "output_tokens": 506,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la condició suficient de diferenciabilitat, la continuïtat de $f$ permet estendre aquest resultat a l'eix fora de l'origen; així, $f$ és diferenciable a tot punt no nul.",
+                "defensa": "La condició suficient sí que prova la diferenciabilitat dins dels oberts $\\{y>0\\}$ i $\\{y<0\\}$, on les expressions són de classe $\\mathcal C^1$. Tanmateix, no permet arribar als punts frontera amb $y=0$ només per continuïtat. De fet, si $x_0\\neq0$, el quocient de la parcial respecte de $y$ és $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$, i els seus límits laterals són oposats. Per tant, $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix i $f$ no és diferenciable en aquests punts. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat no permet estendre la diferenciabilitat als punts de l'eix $y=0$. En concret, en qualsevol $(x_0,0)$ amb $x_0\\neq0$ ni tan sols existeix la parcial respecte de $y$. Per això també és falsa la conclusió que $f$ sigui diferenciable en tot punt no nul: només queda justificada, en aquest fragment, als punts amb $y\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts de l'eix fora de l'origen",
+      "pas": "eix_sense_origen",
+      "fragments": [
+        "Fixem un punt $(x_0,0)$ amb $x_0\\neq0$. Per la definició de derivada parcial respecte de $y$, cal estudiar $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$.",
+        "Quan $t\\to0^+$, aquest quocient tendeix a $\\frac{x_0}{|x_0|}$, mentre que quan $t\\to0^-$ tendeix a $-\\frac{x_0}{|x_0|}$. Com que els límits laterals són diferents, no existeix $\\frac{\\partial f}{\\partial y}(x_0,0)$ i, per tant, $f$ no és diferenciable en cap punt $(x_0,0)$ amb $x_0\\neq0$."
+      ],
+      "fragments_errats": [
+        "Fixem un punt $(x_0,0)$ amb $x_0\\neq0$. Per la definició de derivada parcial respecte de $y$, cal estudiar $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$.",
+        "Quan $t\\to0^+$, aquest quocient tendeix a $\\frac{x_0}{|x_0|}$, i, de $|t|\\geq t$, deduïm $\\frac{|t|}{t}\\geq1$ i el mateix límit quan $t\\to0^-$. Com que els límits laterals coincideixen, existeix $\\frac{\\partial f}{\\partial y}(x_0,0)$ i, per tant, no es descarta la diferenciabilitat en aquests punts."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "$|t|\\geq t$, deduïm $\\frac{|t|}{t}\\geq1$",
+        "inici": 69,
+        "fi": 109,
+        "tipus": "desigualtat",
+        "explicacio": "Quan $t<0$, en dividir $|t|\\geq t$ per $t$ cal invertir el sentit de la desigualtat. De fet, $\\frac{|t|}{t}=-1$ per a $t<0$, de manera que el límit lateral esquerre és $-\\frac{x_0}{|x_0|}$ i no coincideix amb el dret.",
+        "correccio": "Cal dir que quan $t\\to0^-$ el quocient tendeix a $-\\frac{x_0}{|x_0|}$. Per tant, els límits laterals són diferents, no existeix $\\frac{\\partial f}{\\partial y}(x_0,0)$ i $f$ no és diferenciable en aquests punts.",
+        "pista": "Avalua $\\frac{|t|}{t}$ en $t=-1$ i, amb $x_0=1$, el quocient incremental en $t=-0.001$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament del quocient incremental és correcte, però el límit lateral esquerre es calcula malament en dividir per $t<0$. La parcial respecte de $y$ no existeix i, per tant, la funció no és diferenciable en aquests punts.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "de $|t|\\geq t$, deduïm $\\frac{|t|}{t}\\geq1$ i el mateix límit quan $t\\to0^-$",
+            "defensa": "Per a $t<0$, la desigualtat $|t|\\geq t$ és certa, però en dividir-la per $t<0$ cal invertir-ne el sentit: $\\frac{|t|}{t}\\leq1$. De fet, per a tot $t<0$, $|t|=-t$ i, per tant, $\\frac{|t|}{t}=-1$. Així, el quocient tendeix a $-\\frac{x_0}{|x_0|}$ quan $t\\to0^-$, no pas a $\\frac{x_0}{|x_0|}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha dividit una desigualtat per un nombre negatiu sense invertir-ne el sentit i no s'ha calculat correctament el límit lateral esquerre. Els dos límits laterals són oposats: $\\frac{x_0}{|x_0|}$ per la dreta i $-\\frac{x_0}{|x_0|}$ per l'esquerra."
+          },
+          {
+            "fragment": 2,
+            "cita": "Com que els límits laterals coincideixen, de manera que existeix $\\frac{\\partial f}{\\partial y}(x_0,0)$ i, per tant, no es descarta la diferenciabilitat en aquests punts.",
+            "defensa": "Si els dos límits laterals realment coincidissin, seria correcte concloure que existiria la derivada parcial respecte de $y$, i aquesta existència per si sola no descartaria la diferenciabilitat. Tanmateix, la premissa prové del càlcul lateral erroni anterior: en realitat els laterals són oposats perquè $x_0\\neq0$. La defensa només aguanta condicionalment, no amb els valors reals.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error anterior. En realitat, $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix; com que la diferenciabilitat implica l'existència de totes les parcials, això sí que descarta la diferenciabilitat en qualsevol punt $(x_0,0)$ amb $x_0\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18501,
+              "input_tokens": 6779,
+              "output_tokens": 2494,
+              "cached_tokens": 6610
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8685,
+              "input_tokens": 5152,
+              "output_tokens": 1118,
+              "cached_tokens": 4362
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de $|t|\\geq t$, deduïm $\\frac{|t|}{t}\\geq1$ i el mateix límit quan $t\\to0^-$",
+                "defensa": "Per a $t<0$, la desigualtat $|t|\\geq t$ és certa, però en dividir-la per $t<0$ cal invertir-ne el sentit: $\\frac{|t|}{t}\\leq1$. De fet, per a tot $t<0$, $|t|=-t$ i, per tant, $\\frac{|t|}{t}=-1$. Així, el quocient tendeix a $-\\frac{x_0}{|x_0|}$ quan $t\\to0^-$, no pas a $\\frac{x_0}{|x_0|}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha dividit una desigualtat per un nombre negatiu sense invertir-ne el sentit i no s'ha calculat correctament el límit lateral esquerre. Els dos límits laterals són oposats: $\\frac{x_0}{|x_0|}$ per la dreta i $-\\frac{x_0}{|x_0|}$ per l'esquerra."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que els límits laterals coincideixen, de manera que existeix $\\frac{\\partial f}{\\partial y}(x_0,0)$ i, per tant, no es descarta la diferenciabilitat en aquests punts.",
+                "defensa": "Si els dos límits laterals realment coincidissin, seria correcte concloure que existiria la derivada parcial respecte de $y$, i aquesta existència per si sola no descartaria la diferenciabilitat. Tanmateix, la premissa prové del càlcul lateral erroni anterior: en realitat els laterals són oposats perquè $x_0\\neq0$. La defensa només aguanta condicionalment, no amb els valors reals.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error anterior. En realitat, $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix; com que la diferenciabilitat implica l'existència de totes les parcials, això sí que descarta la diferenciabilitat en qualsevol punt $(x_0,0)$ amb $x_0\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferenciabilitat a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "A l'origen tenim $f(t,0)=0$ i $f(0,t)=0$, de manera que $\\frac{\\partial f}{\\partial x}(0,0)=0$ i $\\frac{\\partial f}{\\partial y}(0,0)=0$. Per tant, si $f$ fos diferenciable a l'origen, l'única candidata a diferencial seria $Df(0,0)=0$.",
+        "Amb aquesta candidata, la definició de diferenciabilitat exigiria que $\\frac{f(x,y)-f(0,0)}{\\sqrt{x^2+y^2}}=\\frac{x|y|}{x^2+y^2}$ tendís a $0$ quan $(x,y)\\to(0,0)$.",
+        "Sobre el camí $y=x$, per a $x\\neq0$, el quocient val $\\frac{x|x|}{2x^2}$, que és $\\frac12$ si $x>0$ i $-\\frac12$ si $x<0$; per tant, ni tan sols té límit sobre aquest camí. Així, $f$ no és diferenciable a l'origen i és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica la continuïtat tant fora de l'origen com a l'origen, prova la diferenciabilitat als punts amb y diferent de zero, descarta correctament els punts no nuls de l'eix y=0 mitjançant la inexistència de la derivada parcial respecte de y, i descarta la diferenciabilitat a l'origen aplicant-ne la definició i examinant el camí y=x.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6943,
+          "input_tokens": 4009,
+          "output_tokens": 1212,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1720,
+          "input_tokens": 4749,
+          "output_tokens": 120,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411770.1193082
+}

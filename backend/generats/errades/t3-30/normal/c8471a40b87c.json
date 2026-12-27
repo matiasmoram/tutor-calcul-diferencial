@@ -1,0 +1,222 @@
+{
+  "id": "c8471a40b87c",
+  "exercici": "t3-30",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Primera derivada",
+      "pas": "derivada_primera",
+      "fragments": [
+        "Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$. Aplicant formalment la regla de Leibniz (la justificació es fa a la part 3), obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "Com que $g(x,x)=f(x)\\sin 0=0$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, resulta $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$."
+      ],
+      "fragments_errats": [
+        "Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$. Com que $f$ és contínua, $g$ és de classe $\\mathcal{C}^1$. Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "Com que $g(x,x)=f(x)\\sin 0=0$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, resulta $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Com que $f$ és contínua, $g$ és de classe $\\mathcal{C}^1$.",
+        "inici": 37,
+        "fi": 95,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat de $f$ no implica que $g$ tingui derivada parcial contínua respecte de $\\xi$. Per exemple, si $f(\\xi)=|\\xi|$, aleshores $g(\\xi,\\pi/2)=|\\xi|\\cos\\xi$ no és derivable respecte de $\\xi$ en $\\xi=0$, de manera que no es pot aplicar directament la versió enunciada de la regla de Leibniz.",
+        "correccio": "Cal dir que $g$ i $\\partial g/\\partial x$ són contínues i justificar una versió més feble de Leibniz, o bé separar el sinus amb una identitat trigonomètrica i aplicar el teorema fonamental del càlcul.",
+        "pista": "Què passa amb la derivada parcial respecte de $\\xi$ si tries $f(\\xi)=|\\xi|$ i fixes $x=\\pi/2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la primera derivada i el resultat final són correctes. L'únic problema és afirmar que la continuïtat de $f$ fa que l'integrand sigui $\\mathcal{C}^1$ i aplicar sobre aquesta base la versió de la regla de Leibniz dels apunts.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f$ és contínua, $g$ és de classe $\\mathcal{C}^1$. Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+            "defensa": "La derivada parcial respecte de $x$ sí que existeix i és contínua: $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$. Això basta per a una versió més general de la regla de Leibniz, i per tant la fórmula obtinguda és certa. Tanmateix, no implica que $g$ sigui $\\mathcal{C}^1$ en les dues variables: si, per exemple, $f(\\xi)=|\\xi|$, la derivada parcial respecte de $\\xi$ pot no existir. En concret, per a $x$ amb $\\sin x\\neq0$, la funció $g(\\xi,x)=|\\xi|\\sin(x-\\xi)$ no és derivable respecte de $\\xi$ en $\\xi=0$. Per tant, la defensa de l'afirmació $g\\in\\mathcal{C}^1$ i de l'aplicació directa del teorema T3.32 no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat de $f$ no garanteix que $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ sigui de classe $\\mathcal{C}^1$, perquè $f$ pot no ser derivable respecte de $\\xi$. Així, la regla de Leibniz T3.32 dels apunts, que exigeix un integrand $\\mathcal{C}^1$, no queda justificada tal com s'invoca. La fórmula per a $\\varphi'$ és, malgrat això, correcta: es pot justificar amb una versió més feble de Leibniz que només requereixi la continuïtat de $g$ i de $\\partial g/\\partial x$, o mitjançant la identitat trigonomètrica indicada a la referència."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7910,
+              "input_tokens": 4647,
+              "output_tokens": 904,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8190,
+              "input_tokens": 2863,
+              "output_tokens": 1034,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+                "defensa": "La fórmula obtinguda és certa: com que $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$, es pot separar la integral i aplicar el teorema fonamental del càlcul a integrands continus. Tanmateix, la regla de Leibniz citada als apunts exigeix que $g$ sigui de classe $\\mathcal C^1$, i $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ pot no ser-ho perquè només se suposa que $f$ és contínua. Per tant, la defensa no aguanta com a aplicació directa del teorema invocat, encara que el resultat es pugui justificar per una altra via.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No s'han verificat les hipòtesis de la regla de Leibniz disponible: la continuïtat de $f$ no garanteix l'existència de la derivada de $g$ respecte de $\\xi$ ni que $g\\in\\mathcal C^1$. Cal justificar una versió més feble de Leibniz que només requereixi la continuïtat de $g$ i de $\\partial g/\\partial x$, o bé separar els sinus i cosinus i aplicar el teorema fonamental del càlcul."
+              },
+              {
+                "fragment": 2,
+                "cita": "i $\\varphi$ és creixent.",
+                "defensa": "Per deduir que $\\varphi$ és creixent caldria tenir $\\varphi'(x)\\geq0$ per a tot $x$, però la integral $\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$ no té signe determinat. Per exemple, si $f\\equiv-1$, que és contínua, aleshores $\\varphi'(x)=-\\sin x$, que és negativa per a $x\\in(0,\\pi)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi només imposa que $f$ sigui contínua i no permet concloure que la derivada sigui no negativa. De fet, hi ha funcions admissibles per a les quals $\\varphi$ no és creixent."
+              }
+            ],
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 1: «Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.» — No s'han verificat les hipòtesis de la regla de Leibniz disponible: la continuïtat de $f$ no garanteix l'existència de la derivada de $g$ respecte de $\\xi$ ni que $g\\in\\mathcal C^1$. Cal justificar una versió més feble de Leibniz que només requereixi la continuïtat de $g$ i de $\\partial g/\\partial x$, o bé separar els sinus i cosinus i aplicar el teorema fonamental del càlcul. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17272,
+              "input_tokens": 4880,
+              "output_tokens": 1885,
+              "cached_tokens": 4490
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6763,
+              "input_tokens": 2878,
+              "output_tokens": 856,
+              "cached_tokens": 2620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f$ és contínua, $g$ és de classe $\\mathcal{C}^1$. Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+                "defensa": "La derivada parcial respecte de $x$ sí que existeix i és contínua: $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$. Això basta per a una versió més general de la regla de Leibniz, i per tant la fórmula obtinguda és certa. Tanmateix, no implica que $g$ sigui $\\mathcal{C}^1$ en les dues variables: si, per exemple, $f(\\xi)=|\\xi|$, la derivada parcial respecte de $\\xi$ pot no existir. En concret, per a $x$ amb $\\sin x\\neq0$, la funció $g(\\xi,x)=|\\xi|\\sin(x-\\xi)$ no és derivable respecte de $\\xi$ en $\\xi=0$. Per tant, la defensa de l'afirmació $g\\in\\mathcal{C}^1$ i de l'aplicació directa del teorema T3.32 no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat de $f$ no garanteix que $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ sigui de classe $\\mathcal{C}^1$, perquè $f$ pot no ser derivable respecte de $\\xi$. Així, la regla de Leibniz T3.32 dels apunts, que exigeix un integrand $\\mathcal{C}^1$, no queda justificada tal com s'invoca. La fórmula per a $\\varphi'$ és, malgrat això, correcta: es pot justificar amb una versió més feble de Leibniz que només requereixi la continuïtat de $g$ i de $\\partial g/\\partial x$, o mitjançant la identitat trigonomètrica indicada a la referència."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Segona derivada",
+      "pas": "derivada_segona",
+      "fragments": [
+        "Tornem a aplicar la regla de Leibniz a l'expressió de $\\varphi'$. Així, $\\varphi''(x)=f(x)\\cos 0+\\int_0^x f(\\xi)(-\\sin(x-\\xi))\\,d\\xi$.",
+        "Com que $\\cos 0=1$ i la integral $\\int_0^x f(\\xi)\\sin(x-\\xi)\\,d\\xi$ és precisament $\\varphi(x)$, tenim $\\varphi''(x)=f(x)-\\varphi(x)$. Per tant, $\\varphi''(x)+\\varphi(x)=f(x)$ per a tot $x\\in\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Tornem a aplicar la regla de Leibniz a l'expressió de $\\varphi'$. Així, $\\varphi''(x)=f(x)\\cos 0+\\int_0^x f(\\xi)(-\\sin(x-\\xi))\\,d\\xi$.",
+        "Com que $\\cos 0=1$ i la integral $\\int_0^x f(\\xi)\\sin(x-\\xi)\\,d\\xi$ és precisament $\\varphi(x)$, tenim $\\varphi''(x)=f(x)-\\varphi(x)$. Per tant, per la desigualtat triangular, $|\\varphi''(x)|\\leq |f(x)|-|\\varphi(x)|$ per a tot $x\\in\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "per la desigualtat triangular, $|\\varphi''(x)|\\leq |f(x)|-|\\varphi(x)|$",
+        "inici": 145,
+        "fi": 216,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat triangular aplicada a $\\varphi''(x)=f(x)-\\varphi(x)$ dona $|\\varphi''(x)|\\leq |f(x)|+|\\varphi(x)|$, no pas una resta. Per exemple, si $f\\equiv1$, aleshores $\\varphi(x)=1-\\cos x$ i, en $x=\\pi$, la desigualtat proposada afirmaria $1\\leq-1$.",
+        "correccio": "Ha de dir: «Per tant, $\\varphi''(x)+\\varphi(x)=f(x)$ per a tot $x\\in\\mathbb{R}$.»",
+        "pista": "Què obtens en la desigualtat proposada si prens la funció constant $f\\equiv1$, calcules $\\varphi(x)=1-\\cos x$ i avalues els dos membres en $x=\\pi$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la segona derivada i la identitat $\\varphi''(x)=f(x)-\\varphi(x)$ són correctes. L'únic error és la desigualtat final, que no es dedueix de la desigualtat triangular i és falsa en general.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per la desigualtat triangular, $|\\varphi''(x)|\\leq |f(x)|-|\\varphi(x)|$ per a tot $x\\in\\mathbb{R}$.",
+            "defensa": "De $\\varphi''(x)=f(x)-\\varphi(x)$, la desigualtat triangular dona $|\\varphi''(x)|=|f(x)-\\varphi(x)|\\leq |f(x)|+|\\varphi(x)|$, no pas una resta. La desigualtat escrita tampoc és certa en general: si $f\\equiv1$, aleshores $\\varphi(x)=1-\\cos x$ i $\\varphi''(x)=\\cos x$; per $x=\\pi$, afirmaria $1\\leq1-2=-1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha aplicat incorrectament la desigualtat triangular. El signe davant de $|\\varphi(x)|$ ha de ser positiu: només es pot concloure $|\\varphi''(x)|\\leq |f(x)|+|\\varphi(x)|$. La desigualtat amb una resta és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18053,
+              "input_tokens": 4647,
+              "output_tokens": 2152,
+              "cached_tokens": 4490
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9716,
+              "input_tokens": 3019,
+              "output_tokens": 1226,
+              "cached_tokens": 2620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, per la desigualtat triangular, $|\\varphi''(x)|\\leq |f(x)|-|\\varphi(x)|$ per a tot $x\\in\\mathbb{R}$.",
+                "defensa": "De $\\varphi''(x)=f(x)-\\varphi(x)$, la desigualtat triangular dona $|\\varphi''(x)|=|f(x)-\\varphi(x)|\\leq |f(x)|+|\\varphi(x)|$, no pas una resta. La desigualtat escrita tampoc és certa en general: si $f\\equiv1$, aleshores $\\varphi(x)=1-\\cos x$ i $\\varphi''(x)=\\cos x$; per $x=\\pi$, afirmaria $1\\leq1-2=-1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha aplicat incorrectament la desigualtat triangular. El signe davant de $|\\varphi(x)|$ ha de ser positiu: només es pot concloure $|\\varphi''(x)|\\leq |f(x)|+|\\varphi(x)|$. La desigualtat amb una resta és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Justificar les hipòtesis",
+      "pas": "hipotesis",
+      "fragments": [
+        "Com que $f$ només és contínua, l'integrand $g(\\xi,x)$ no ha de ser de classe $\\mathcal{C}^1$ respecte de totes dues variables. Per justificar rigorosament les derivacions, usem $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$ i escrivim $\\varphi(x)=\\sin x\\,A(x)-\\cos x\\,B(x)$, on $A(x)=\\int_0^x f(\\xi)\\cos\\xi\\,d\\xi$ i $B(x)=\\int_0^x f(\\xi)\\sin\\xi\\,d\\xi$.",
+        "Pel teorema fonamental del càlcul, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$. Derivant, els termes amb $f(x)\\sin x\\cos x$ es cancel·len i obtenim $\\varphi'(x)=\\cos x\\,A(x)+\\sin x\\,B(x)$.",
+        "Una nova derivació dona $\\varphi''(x)=-\\sin x\\,A(x)+\\cos x\\,B(x)+f(x)(\\cos^2x+\\sin^2x)=f(x)-\\varphi(x)$. Així, sota l'única hipòtesi que $f$ és contínua, queda justificat que $\\varphi''(x)+\\varphi(x)=f(x)$ per a tot $x\\in\\mathbb{R}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula adequadament les dues derivades, inclou els termes de frontera i els signes correctes, i arriba a \\(\\varphi''(x)+\\varphi(x)=f(x)\\). A més, justifica rigorosament les derivacions sota la sola hipòtesi de continuïtat de \\(f\\) mitjançant la identitat trigonomètrica i el teorema fonamental del càlcul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5576,
+          "input_tokens": 2238,
+          "output_tokens": 835,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1768,
+          "input_tokens": 2657,
+          "output_tokens": 122,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411727.1381054
+}

@@ -6,7 +6,7 @@
    One statement at a time on the sheet: the row of numbers says which ones are answered and leads to any of them, the
    justification opens once a verdict is chosen, and the bar goes on to the next. A corrected quiz opens on its summary.
    Shares el(), math(), api(), crumbs(), show(), theoryButton() and the
-   difficulty helpers with app.js, and segments(), verdicte(), icona(), fila(), titolTema(), generant() with errades.js. */
+   difficulty helpers with app.js, and segments(), verdicte(), icona(), generant() with errades.js. */
 
 const CF_JUST = {
   correcta: ["ok", "Justificació correcta"],
@@ -53,21 +53,21 @@ async function viewAfirmacionsInici() {
     el("p", { class: "lede", text: "Decideix si cada afirmació és certa; demostra-la o dona'n un contraexemple." }),
     ...data.temes.map((t) => {
       // A row for the topic and, under it, one for each result with a quiz. Who may generate has all the results, folded.
-      const files = t.items.filter((it) => POT_GENERAR || dificultatsPreparades(it.disponibles)).map((it) => cfFont(it, "",
+      const files = t.items.filter((it) => POT_GENERAR || dificultatsPreparades(it.disponibles)).map((it) => cfFont(it,
         el("span", { class: "quiz-source-label", text: etiquetaCurta(it.etiqueta) }), it.nom ? math(el("span", { text: it.nom })) : null));
       return el("section", { class: "quiz-topic" },
-        el("h2", {}, cfFont(t, "", el("span", { class: "hang", "aria-hidden": "true", text: String(t.tema) }), el("span", {}, el("span", { class: "sr", text: `Tema ${t.tema}. ` }), math(el("span", { text: t.titol }))))),
+        el("h2", {}, cfFont(t, el("span", { class: "hang", "aria-hidden": "true", text: String(t.tema) }), el("span", {}, el("span", { class: "sr", text: `Tema ${t.tema}. ` }), math(el("span", { text: t.titol }))))),
         !files.length ? null : POT_GENERAR ? el("details", { class: "by-result" }, el("summary", { text: "Per resultat" }), ...files)
           : el("div", {}, ...files));
     }));
 }
 
-function cfFont(font, cls, ...nom) {
+function cfFont(font, ...nom) {
   // A source of quizzes, with the difficulties that are ready. With nothing ready, nor allowed to generate, it is text.
   const llest = dificultatsPreparades(font.disponibles);
   const cos = [el("span", { class: "quiz-source-name" }, ...nom), el("span", { class: "quiz-source-ready", text: llest || "Encara no n'hi ha cap" })];
-  return llest || POT_GENERAR ? el("a", { class: `quiz-source ${cls}`, href: `#/afirmacions/${font.id}` }, ...cos)
-    : el("span", { class: `quiz-source ${cls}` }, ...cos);
+  return llest || POT_GENERAR ? el("a", { class: "quiz-source", href: `#/afirmacions/${font.id}` }, ...cos)
+    : el("span", { class: "quiz-source" }, ...cos);
 }
 
 /* ---------- a quiz ---------- */
@@ -123,7 +123,7 @@ function cfShell(tema) {
   estudi = muntaEstudi({ host: root, tema: CF.tema, teoria: CF.item ? [CF.item] : [] });
   full.append(
     el("header", { class: "page-head" }, titol, el("div", { class: "tools", id: "cf-controls" }, dificultats, genera, nova)),
-    el("div", { class: "doc-notice", id: "cf-avis", role: "status" }),
+    el("div", { class: "doc-notice", id: "cf-avis", role: "status", tabindex: "-1" }),
     el("div", { class: "parts-nav hidden", id: "cf-nums" }),
     el("section", { class: "quiz", id: "cf-full", tabindex: "-1" }),
     el("div", { class: "quiz-bar hidden", id: "cf-bar" },
@@ -158,6 +158,13 @@ function cfStale(req, hash) {
   return req !== CF.req || location.hash !== hash;
 }
 
+function cfAvis(...nodes) {
+  // A notice about the whole quiz goes above it: the sheet goes up to show it.
+  $("#cf-avis").replaceChildren(...nodes);
+  $("#cf-scroll").scrollTo({ top: 0, behavior: suau() });
+  $("#cf-avis").focus({ preventScroll: true });
+}
+
 function cfUnAltre() {
   // With more than one ready quiz, "another" picks a different one (no API cost); otherwise generating a new one needs
   // an explicit click, and the quiz on screen stays until then.
@@ -165,11 +172,10 @@ function cfUnAltre() {
   if ((CF.disp[CF.dificultat] || 0) > 1) return cfCarregar();
   if (!CF.q) return cfOferirGenerar();
   const altres = DIFICULTATS.filter((d) => CF.disp[d.id] && d.id !== CF.dificultat).map((d) => d.label);
-  $("#cf-avis").replaceChildren(
+  cfAvis(
     el("p", { text: "No n'hi ha cap altre amb aquesta dificultat." }),
     ...(altres.length ? [el("p", { text: `Dificultats disponibles: ${altres.join(", ")}.` })] : []),
-    ...(CF.resultat && CF.disp[CF.dificultat] ? [boto("Torna a fer aquest", () => { if (!CF.busy) cfCarregar(); })] : []),
-    ...(POT_GENERAR ? [cfBotoGenera()] : []));
+    ...(CF.resultat && CF.disp[CF.dificultat] ? [boto("Torna a fer aquest", () => { if (!CF.busy) cfCarregar(); }, "btn small")] : []));
 }
 
 function cfBotoGenera() {
@@ -295,7 +301,7 @@ function cfVes(i) {
 
 function cfNums() {
   // The row of numbers. Answered: bold and filled; corrected: with its mark. The text for screen readers says it in words.
-  const boto = (i, text, diu, cls, marca) => {
+  const numero = (i, text, diu, cls, marca) => {
     const b = el("button", { type: "button", class: cls, ...(i === CF.i ? { "aria-current": "true" } : {}), "aria-label": `${text}${diu}` },
       el("span", {}, i === CF.i ? anella() : null, text), marca);
     b.addEventListener("click", () => cfVes(i));
@@ -303,17 +309,24 @@ function cfNums() {
   };
   const tenia = $("#cf-nums").contains(document.activeElement) && document.activeElement !== document.body;
   const nums = el("nav", { class: "nums", "aria-label": "Afirmacions" },
-    CF.resultat ? boto(RESUM, "Resum", "", "", null) : null,
+    CF.resultat ? numero(RESUM, "Resum", "", "", null) : null,
     ...CF.q.afirmacions.map((a, i) => {
       const res = CF.resultat?.afirmacions.find((x) => x.id === a.id);
-      if (res) return boto(i, String(i + 1), res.encert ? ": correcta" : res.resposta ? ": incorrecta" : ": sense resposta", "", icona(cfMarca(res)));
+      if (res) return numero(i, String(i + 1), `: ${cfComHaAnat(res).toLowerCase()}`, "", icona(cfMarca(res)));
       const r = cfResposta(a.id);
-      return boto(i, String(i + 1), !r.veredicte ? ": sense contestar" : r.justificacio.trim() ? ": contestada" : ": sense justificar",
+      return numero(i, String(i + 1), !r.veredicte ? ": sense contestar" : r.justificacio.trim() ? ": contestada" : ": sense justificar",
         r.veredicte ? (r.justificacio.trim() ? "answered" : "answered bare") : "", null);
     }));
   $("#cf-nums").replaceChildren(nums);
   $("#cf-nums").classList.remove("hidden");
-  if (tenia) nums.querySelector("[aria-current]")?.focus({ preventScroll: true });
+  const actual = nums.querySelector("[aria-current]");
+  nums.scrollLeft = actual.offsetLeft - (nums.clientWidth - actual.offsetWidth) / 2;  // on a phone the row scrolls
+  if (tenia) actual.focus({ preventScroll: true });
+}
+
+function cfComHaAnat(res) {
+  if (!res.resposta) return "Sense resposta";
+  return res.encert ? (CF_JUST[res.justificacio] || CF_JUST.absent)[1] : `Incorrecte: és ${res.veredicte === "cert" ? "certa" : "falsa"}`;
 }
 
 const cfMarca = (res) => (!res.resposta ? "neutral" : !res.encert ? "bad" : res.justificacio === "correcta" ? "ok" : "warn");
@@ -335,7 +348,7 @@ function cfPregunta(a, i) {
   const verdict = segments({ label: `Veredicte de l'afirmació ${i + 1}`, cls: "quiz-verdict", actual: r.veredicte, auto: true, buida: true,
     ocupat: () => CF.busy,
     options: [{ id: "cert", label: "Cert" }, { id: "fals", label: "Fals" }],
-    onPick: (v) => { r.veredicte = v; cfSaveDraft(); mostra(); cfNums(); cfBar(); } });
+    onPick: (v) => { r.veredicte = v; $("#cf-avis").replaceChildren(); cfSaveDraft(); mostra(); cfNums(); cfBar(); } });
   ta.value = r.justificacio;
   let t = null;
   const renderPreview = () => {
@@ -354,13 +367,13 @@ function cfPregunta(a, i) {
   renderPreview();
   mostra();
 
-  const eines = el("div", { class: "quiz-tools" }), grafic = cfGrafic(a, i);
-  const posaPista = (text) => {
-    const p = math(el("p", { class: "hint-text", tabindex: "-1", text }));
-    eines.replaceChildren(p);
+  const eines = el("div", { class: "quiz-tools", id: "cf-pista" }), grafic = cfGrafic(a, i);
+  const posaPista = (caixa) => {
+    const p = math(el("p", { class: "hint-text", tabindex: "-1", text: CF.pistes[a.id] }));
+    caixa.replaceChildren(p);
     return p;
   };
-  if (CF.pistes[a.id]) posaPista(CF.pistes[a.id]);
+  if (CF.pistes[a.id]) posaPista(eines);
   else {
     const hint = el("button", { type: "button", class: "btn small quiet quiz-hint", text: "Pista (−15 %)" });
     const error = el("span", { class: "error-text", role: "alert" });
@@ -374,12 +387,9 @@ function cfPregunta(a, i) {
         const p = await api(`/api/afirmacions/sessions/${sid}/pista/${a.id}`, { method: "POST" });
         if (CF.sessionId !== sid || CF.resultat) return;  // another quiz, or already corrected: the hint is late
         CF.pistes[a.id] = p.pista;
-        if (!eines.isConnected) {  // the student went on to another one, and maybe came back
-          if (CF.q.afirmacions[CF.i]?.id === a.id) cfRender();
-          return;
-        }
+        if (CF.q.afirmacions[CF.i]?.id !== a.id) return;  // the student went on to another one
         const tenia = document.activeElement === hint;
-        const nou = posaPista(p.pista);
+        const nou = posaPista($("#cf-pista"));  // not `eines`: they may have gone and come back
         if (tenia) nou.focus({ preventScroll: true });
       } catch (err) {
         if (CF.sessionId !== sid) return;
@@ -470,6 +480,13 @@ function cfPas(text, i, cls = "btn") {
   return b;
 }
 
+function cfBotoCurt(curt, resta, fes, cls) {
+  // A phone shows only the first words, so that the bar takes one row.
+  const b = boto("", fes, cls);
+  b.append(el("span", {}, curt, el("span", { class: "wide-only", text: ` ${resta}` })));
+  return b;
+}
+
 function cfBar() {
   const bar = $("#cf-bar");
   if (!bar) return;
@@ -478,8 +495,8 @@ function cfBar() {
   if (CF.espera) return cfBarra([el("span", { class: "loading-line", text: CF.espera })], []);
   const n = CF.q.afirmacions.length, ultima = CF.i === n - 1;
   if (CF.resultat) {
-    const again = boto("Un altre qüestionari", cfUnAltre, ultima ? "btn primary" : "btn");
-    return cfBarra([el("strong", { text: nota100(CF.resultat.nota) }),
+    const again = cfBotoCurt("Un altre", "qüestionari", cfUnAltre, ultima ? "btn primary" : "btn");
+    return cfBarra(CF.i === RESUM ? [] : [el("strong", { text: nota100(CF.resultat.nota) }),
       el("span", { text: `${CF.resultat.encerts} de ${CF.resultat.total} encertades` })],
     CF.i === RESUM ? [again, cfPas("Repassa-les", 0, "btn primary")]
       : [cfPas("Anterior", CF.i - 1), ultima ? null : cfPas("Següent", CF.i + 1, "btn primary"), ultima ? again : null].filter(Boolean));
@@ -487,7 +504,7 @@ function cfBar() {
   const fets = CF.q.afirmacions.filter((a) => cfResposta(a.id).veredicte).length;
   const sense = CF.q.afirmacions.filter((a) => cfResposta(a.id).veredicte && !cfResposta(a.id).justificacio.trim()).length;
   // The next step is the next statement, until all of them are answered or there are no more.
-  const envia = fets === n || ultima ? boto("Envia les respostes", cfDemanaEnviar, "btn primary") : null;
+  const envia = fets === n || ultima ? cfBotoCurt("Envia", "les respostes", cfDemanaEnviar, "btn primary") : null;
   if (envia) envia.disabled = fets === 0;
   cfBarra([el("span", { text: `${fets} de ${n} contestades` }),
     sense ? el("span", { class: "warn-text", text: `${sense} sense justificar` }) : null],
@@ -495,17 +512,20 @@ function cfBar() {
 }
 
 function cfDemanaEnviar() {
-  // The statements are not all in sight: sending with some unanswered is confirmed first, with a way to each of them.
+  // The statements are not all in sight: sending with something missing is confirmed first, with a way to it.
   if (CF.busy) return;
-  const falten = CF.q.afirmacions.map((a, i) => (cfResposta(a.id).veredicte ? null : i)).filter((i) => i != null);
+  const quines = (falta) => CF.q.afirmacions.map((a, i) => (falta(cfResposta(a.id)) ? i : null)).filter((i) => i != null);
+  const respostes = quines((r) => !r.veredicte), justificacions = quines((r) => r.veredicte && !r.justificacio.trim());
+  const falten = [...respostes, ...justificacions].sort((a, b) => a - b);
   if (!falten.length) return cfEnviar();
-  const envia = boto("Envia-les igualment", () => { $("#cf-avis").replaceChildren(); cfEnviar(); }, "btn small");
-  $("#cf-avis").replaceChildren(
-    el("p", { text: falten.length === 1 ? `Et falta l'afirmació ${falten[0] + 1}. Sense resposta val 0.`
-      : `Et falten ${falten.length} afirmacions. Sense resposta valen 0.` }),
-    el("div", { class: "tools" }, falten[0] === CF.i ? null : boto(`Ves a la ${falten[0] + 1}`, () => cfVes(falten[0]), "btn small"), envia));
-  $("#cf-scroll").scrollTo({ top: 0, behavior: suau() });
-  $("#cf-avis button").focus({ preventScroll: true });
+  const numeros = (l) => l.map((i) => i + 1).join(", ").replace(/, (\d+)$/, " i $1");
+  const primera = falten.find((i) => i !== CF.i);
+  cfAvis(
+    respostes.length ? el("p", { text: respostes.length === 1 ? `Et falta contestar l'afirmació ${numeros(respostes)}: val 0.`
+      : `Et falta contestar les afirmacions ${numeros(respostes)}: valen 0.` }) : null,
+    justificacions.length ? el("p", { text: `Et falta justificar ${justificacions.length === 1 ? "la" : "les"} ${numeros(justificacions)}: la justificació val el 70 %.` }) : null,
+    el("div", { class: "tools" }, primera == null ? null : boto(`Ves a la ${primera + 1}`, () => cfVes(primera), "btn small"),
+      boto("Envia-les igualment", cfEnviar, "btn small")));
 }
 
 async function cfEnviar() {
@@ -513,6 +533,7 @@ async function cfEnviar() {
   const req = CF.req;
   const hash = location.hash;
   CF.espera = "Corregint…";
+  $("#cf-avis").replaceChildren();
   cfBusy(true);
   cfBar();
   try {
@@ -535,8 +556,10 @@ async function cfEnviar() {
   } catch (err) {
     if (cfStale(req, hash)) return;
     CF.espera = "";
+    CF.represa = true;  // the server may have graded what it was sent, and the student can change it now
     cfBar();
     $("#cf-status").append(el("span", { class: "error-text", text: err.message }));
+    if (document.activeElement === document.body) $("#cf-actions .primary").focus({ preventScroll: true });
   } finally {
     if (req === CF.req) cfBusy(false);
   }
@@ -555,10 +578,8 @@ function cfResum() {
     el("ol", { class: "quiz-rows" }, ...CF.q.afirmacions.map((a, i) => {
       const res = r.afirmacions.find((x) => x.id === a.id);
       if (!res) return null;
-      const diu = !res.resposta ? "Sense resposta" : !res.encert ? `Incorrecte: és ${res.veredicte === "cert" ? "certa" : "falsa"}`
-        : (CF_JUST[res.justificacio] || CF_JUST.absent)[1];
       const b = el("button", { type: "button", class: "quiz-summary-row" }, el("span", { class: "quiz-summary-num", text: String(i + 1) }),
-        el("span", { class: "quiz-summary-name", text: a.concepte }), verdicte(cfMarca(res), diu),
+        el("span", { class: "quiz-summary-name", text: a.concepte }), verdicte(cfMarca(res), cfComHaAnat(res)),
         el("span", { class: "quiz-points", text: nota100(Math.round(res.punts * 100)) }));
       b.addEventListener("click", () => cfVes(i));
       return el("li", {}, b);

@@ -250,7 +250,7 @@
       if (has("labels") && o.labels) S.labels = o.labels;
       if (has("name")) S.name = o.name || "f";
       if (has("params") && o.params) { S.spec = o.params; S.params = {}; for (const [k, v] of Object.entries(o.params)) S.params[k] = typeof v === "number" ? { min: -3, max: 3, step: 0.05, value: v } : { min: -3, max: 3, step: 0.05, value: 1, ...v }; }
-      if (has("a") && o.a) { S.a = o.a.slice(); S.p = o.a.slice(); }
+      if (has("a") && o.a) { S.aPicked = false; S.a = o.a.slice(); S.p = o.a.slice(); }
       else if (has("a") && o.a === null && first) S.a = null;
       if (has("fa")) { S.fa = o.fa == null || o.fa === "" ? null : number(o.fa); S.faText = o.fa == null ? "" : String(o.fa); }
       if (has("pieces")) S.pieces = o.pieces;
@@ -523,6 +523,14 @@
     const apart = (p) => (S.a && S.fa != null && Math.abs(p[0] - S.a[0]) < 1e-12 && Math.abs(p[1] - S.a[1]) < 1e-12) || !S.jetFn.regular(...p);
     const gradAt = (p) => Vis.gradient(S.F, apart(p) ? null : S.jetFn.jet, p);
 
+    function firstPoint() {
+      // The point of the problem or, without one, a point off the centre: nothing degenerate sits on it.
+      if (S.a) return S.a.slice();
+      if (S.kind === "none") return S.p;  // nothing is computed there
+      const [X, Y] = S.win, [u, v] = S.kind === "map" ? [0.62, 0.58] : [0.65, 0.6];
+      return [X[0] + (X[1] - X[0]) * u, Y[0] + (Y[1] - Y[0]) * v];
+    }
+
     const limitPoint = () => S.a || S.p;
     const clipPath = (a, reach) => (p) => (Math.abs(p[0] - a[0]) < reach * 1.2 && Math.abs(p[1] - a[1]) < reach * 1.2 ? p : [NaN, NaN]);
 
@@ -638,7 +646,7 @@
         S.dir += (e.key === "[" ? 1 : -1) * Math.PI / 36;
         if (el.dirSlider) { const q = (S.dir * 180 / Math.PI + 720) % 360; el.dirSlider.value = q; el.dirOut.textContent = `${txt(q, 0)}°`; }
         overlay(); strip(); readout(); link3d();
-      } else if (e.key === "Enter" && m === "limit" && !S.a) { e.preventDefault(); S.a = S.p.slice(); redraw(); changed("a"); }
+      } else if (e.key === "Enter" && m === "limit" && !S.a) { e.preventDefault(); S.a = S.p.slice(); S.aPicked = true; redraw(); changed("a"); }
     }
 
     /* ---------- strip ---------- */
@@ -1150,6 +1158,10 @@
             S.crit = S.cand = null;
             S.plane = S.taylor = S.linear = S.detCurve = false;
             S.tail = "quotient";
+            // The point may be on one of the points that were computed, and so may the one chosen for the limit.
+            if (S.aPicked) { S.a = null; S.aPicked = false; }
+            S.p = firstPoint();
+            S.snapped = false;
           }
           controls(); fillMore();
           redraw(false);
@@ -1216,8 +1228,8 @@
       S.p = [S.win[0][0] + R * 0.65, S.win[1][0] + R * 0.6];
     }
     rebuild();
-    if (!S.a && S.kind === "f") { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.65, Y[0] + (Y[1] - Y[0]) * 0.6]; }
-    if (S.kind === "map" && !opts.a) { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.62, Y[0] + (Y[1] - Y[0]) * 0.58]; S.size = 0.3 * Math.min(X[1] - X[0], Y[1] - Y[0]); }
+    if (!S.a) S.p = firstPoint();
+    if (S.kind === "map" && !S.a) { const [X, Y] = S.win; S.size = 0.3 * Math.min(X[1] - X[0], Y[1] - Y[0]); }
     if (S.kind === "map") S.size = Math.min(S.size, 0.35 * Math.min(S.win[0][1] - S.win[0][0], S.win[1][1] - S.win[1][0]));
     controls();
     redraw();

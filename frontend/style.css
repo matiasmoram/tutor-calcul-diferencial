@@ -192,7 +192,7 @@ img { max-width: 100%; }
 .seg > * + * { border-left: var(--bw) solid var(--rule); border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .seg > *:hover { background: var(--tint); color: var(--ink); text-decoration: none; }
 .seg > [aria-pressed="true"], .seg > [aria-checked="true"], .seg > [aria-current] { background: var(--blue); color: var(--on-blue); font-weight: 500; }
-.seg > [aria-disabled="true"] { color: color-mix(in srgb, var(--ink-2) 60%, transparent); cursor: default; background: none; }
+.seg > [aria-disabled="true"] { color: color-mix(in srgb, var(--ink-2) 86%, transparent); font-weight: 400; text-decoration: line-through; cursor: default; background: none; }
 
 .tabs { display: flex; gap: var(--s4); align-self: stretch; }
 .tabs > * { position: relative; border: 0; padding: 0; min-height: var(--hit); background: none; color: var(--ink-2); cursor: pointer; }
@@ -249,7 +249,7 @@ img { max-width: 100%; }
 
 .index-topic { padding: var(--s2) 0 var(--s3); }
 .index-topic h2 { position: relative; display: flex; align-items: baseline; gap: var(--s3); font: 600 1.25rem/1.3 var(--font-course); }
-.index-topic h2 a { color: var(--ink); }
+.index-topic h2 a { padding: calc((var(--hit) - 1.3em) / 2) 0; color: var(--ink); }
 .index-topic h2 a:hover { color: var(--blue); }
 .index-topic h2 .katex { font-size: 1.04em; }
 .index-count { margin-left: auto; color: var(--ink-2); font: 400 var(--fs-14)/1 var(--font-ui); white-space: nowrap; }
@@ -262,6 +262,8 @@ img { max-width: 100%; }
 .resume { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4) var(--s5); align-items: center; padding-bottom: var(--s5); margin-bottom: var(--s4); border-bottom: var(--bw) solid var(--rule); }
 .resume-where { font: 500 var(--fs-16)/1.4 var(--font-ui); margin-bottom: 2px; }
 .resume .prose + .prose { margin-top: .2em; }
+/* Enough of the statement to know which one it is: it fades after two lines. */
+.resume-text { max-height: 4.2em; overflow: hidden; mask-image: linear-gradient(#000 2.8em, transparent 4.2em); }
 /* The activities: a row each, with a sample of what is inside on the right. */
 .activities a { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; align-items: center; gap: 2px var(--s5); min-height: 76px; padding: var(--s3); margin: 0 calc(-1 * var(--s3)); border-radius: var(--r-control); color: var(--ink); }
 .activities li + li { border-top: var(--bw) solid var(--rule); }
@@ -283,8 +285,8 @@ img { max-width: 100%; }
 .home-topics ol a { display: flex; align-items: center; gap: var(--s3); min-height: var(--hit); padding: var(--s1) 0; }
 .topic-num { color: var(--ink-2); font: 600 var(--fs-18)/1 var(--font-course); }
 .others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s6); }
-.others a { font-weight: 500; }
-.others p { margin-top: 2px; color: var(--ink-2); font-size: var(--fs-14); }
+.others a { display: flex; align-items: center; min-height: var(--hit); font-weight: 500; }
+.others p { color: var(--ink-2); font-size: var(--fs-14); }
 .how { margin-top: var(--s6); }
 .how summary { color: var(--blue); width: max-content; max-width: 100%; min-height: var(--hit); align-items: center; }
 .how p { margin-top: var(--s2); max-width: var(--measure); }
@@ -476,12 +478,14 @@ body.workspace { height: 100dvh; overflow: hidden; }
 
 /* ---------- The study dock (estudi.js): the notes under the cited ones ---------- */
 
-.estudi-teoria { display: grid; align-content: start; gap: var(--s3); padding-bottom: var(--s4); }
+.estudi-teoria { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s3); padding-bottom: var(--s4); }
 .estudi-teoria > .course:empty { display: none; }
 .estudi-index > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); font-weight: 500; }
 .estudi-index > .field { width: 100%; margin-bottom: var(--s2); }
 .estudi-index .result > summary { margin: 0; padding: 6px 0; }  /* the dock has no margin to hang the row in */
 .estudi-index .result-body { padding-left: 0; }
+/* A formula in the line of the text does not break: its result scrolls, not the tab. The padding is for italics that overhang. */
+.estudi-teoria :is(.result-body, .theory-body) { overflow: auto hidden; padding-right: 3px; }
 
 /* Troba l'error and Cert o fals: the dock beside the sheet, as high as the workspace. */
 .marks > .dock { grid-row: 1 / -1; grid-column: 2; }
@@ -634,6 +638,7 @@ pre.block { margin: 0; padding: var(--s2) var(--s3); max-height: 240px; overflow
   .resume { grid-template-columns: minmax(0, 1fr); }
   .resume .btn { justify-self: start; }
   .others, .home-topics ol { grid-template-columns: minmax(0, 1fr); }
+  .wide-only { display: none; }  /* the part of a label that a phone leaves out */
   .activities a { grid-template-columns: minmax(0, 1fr); }
   .activity-text { grid-row: auto; }
   .sample { display: none; }

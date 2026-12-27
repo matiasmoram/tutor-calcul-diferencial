@@ -129,8 +129,10 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
       plot = null;
       dock.setTabs(pestanyes());
     },
-    mostra(items) {
-      // Cited results go first and open; the others stay below, closed.
+    mostra(cites) {
+      // Cited results go first and open; the others stay below, closed. The result under review does not open.
+      const items = cites.filter((it) => it.id !== reservat);
+      if (!items.length) return;
       const nous = items.map((it) => ({ clau: it.id, node: cartaTeoria(it, true) }));
       const claus = new Set(nous.map((c) => c.clau));
       const queden = cartes.filter((c) => !claus.has(c.clau));
@@ -151,6 +153,8 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
         pintaCartes();
       }
       posaReservat?.();
+      // The cards wait outside the page until the tab is opened.
+      for (const node of [index, ...cartes.map((c) => c.node)]) if (node) relinkCitations(node);
     },
     destroy() {
       host.removeEventListener("dockchange", onDock);
@@ -164,7 +168,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
 function cartaTeoria(it, open = false) {
   // A result as a card: whole if the server already sent it, or an entry of the index, read when it opens.
   if (it.enunciat != null) return theoryCard(it, open);
-  const body = el("div", { class: "theory-body" });
+  const body = el("div", { class: "theory-body", "data-cites": it.tema });
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: it.etiqueta }),
       it.nom ? math(el("span", { class: "theory-name", text: ` ${it.nom}` })) : null), body);

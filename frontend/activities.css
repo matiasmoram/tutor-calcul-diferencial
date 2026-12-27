@@ -149,7 +149,7 @@ div.pick, div.pick .pick-label { color: var(--ink-2); }
 .note textarea[readonly] { color: var(--ink-2); }
 .note-block { display: grid; gap: 2px; }
 .note-label { color: var(--ink-2); font-size: var(--fs-14); font-weight: 500; }
-.note-student { padding: var(--s2) var(--s3); background: var(--tint); border-radius: var(--r-panel); white-space: pre-wrap; }
+.note-student { padding: var(--s2) var(--s3); background: var(--tint); border-radius: var(--r-panel); white-space: pre-wrap; overflow-wrap: anywhere; }
 .marks-desk .note-student { background: var(--tint-ground); }
 .note-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .frag-notes { display: grid; gap: var(--s2); margin: var(--s2) 0 var(--s4); font: 400 var(--fs-16)/var(--lh-ui) var(--font-ui); }
@@ -175,7 +175,7 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 
 .quiz:focus { outline: none; }
 .quiz { flex: 1; width: 100%; max-width: var(--measure); padding: var(--s5) 0 var(--s6); }
-.quiz-body { display: grid; gap: var(--s4); min-width: 0; }
+.quiz-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .quiz-head { display: grid; gap: var(--s2); }
 .quiz-concept { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s4); color: var(--ink-2); font-size: var(--fs-14); }
 .quiz-statement { font-size: var(--fs-22); line-height: 1.5; overflow: auto hidden; }
@@ -189,6 +189,7 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 #cf-nums { margin-top: 0; padding: var(--s2) 0; }
 #cf-nums .nums { margin-left: 0; flex-wrap: wrap; }
 #cf-nums .nums > * { place-items: center; }
+.quiz-summary { container-type: inline-size; }
 .quiz-summary .result-block { padding-top: 0; }
 .quiz-rows li + li { border-top: var(--bw) solid var(--rule); }
 .quiz-summary-row { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) 14rem 4.5rem; align-items: center; gap: var(--s1) var(--s3); width: calc(100% + 2 * var(--s3)); min-height: 48px; margin: 0 calc(-1 * var(--s3)); padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-control); background: none; text-align: left; cursor: pointer; }
@@ -209,6 +210,7 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .quiz-points { font-weight: 500; }
 .quiz-solution > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); }
 .quiz-solution { display: grid; gap: var(--s3); }
+.quiz-solution > p { overflow: auto hidden; }
 .prose-list { padding-left: 1.2em; list-style: "–  "; }
 .quiz-checks ul { display: grid; gap: var(--s1); }
 .check { display: flex; align-items: baseline; gap: var(--s2); min-width: 0; font-size: var(--fs-14); }
@@ -223,6 +225,11 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 #view-afirmacions.work .title { font-size: var(--fs-28); }
 #view-afirmacions.work .title .doc-label { font-weight: inherit; }
 
+/* The summary is narrow on a phone and also beside the open dock. */
+@container (max-width: 34rem) {
+  .quiz-summary-row { grid-template-columns: 1.5em minmax(0, 1fr) auto; }
+  .quiz-summary-row > .verdict { grid-area: 2 / 2 / 3 / 4; }
+}
 @media (max-width: 900px) {
   .marks-grid { grid-template-columns: minmax(0, 1fr); }
   .marks-desk { padding-top: 0; background: var(--sheet); }
@@ -244,12 +251,12 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
   .quiz-statement { font-size: 1.1875rem; }
   .quiz-verdict { max-width: none; }
   .quiz-source { flex-direction: column; gap: 0; }
-  .quiz-summary-row { grid-template-columns: 1.5em minmax(0, 1fr) auto; }
-  .quiz-summary-row > .verdict { grid-area: 2 / 2 / 3 / 4; }
+  .quiz-source-label { display: block; }
+  #cf-nums .nums { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  #cf-nums .nums > * { flex: none; min-width: var(--num-w); }
   .marks-sheet .work-path { flex-basis: 100%; }
   .marks-bar > .work-col { flex-basis: 100%; padding: 0 var(--gutter); }
   .marks-actions { flex: 1; }
-  .marks-actions > .btn { flex: 1 1 auto; white-space: nowrap; }
   .quiz-bar { margin: var(--s4) calc(-1 * var(--gutter)) 0 calc(-1 * (var(--gutter) + var(--margin-col))); padding: var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom)); }
   .marks-actions { padding: 0 var(--gutter); }
 }

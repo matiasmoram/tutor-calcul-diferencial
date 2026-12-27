@@ -355,6 +355,16 @@ function linkCitations(node, defaultTema) {
   return node;
 }
 
+function relinkCitations(root) {
+  // The citations of the notes already on screen under `root`, after the result under review has changed (`reservat`): the
+  // links to it go back to text, and what was text because of it becomes a link.
+  for (const box of root.querySelectorAll("[data-cites]")) {
+    for (const a of box.querySelectorAll("a.cita")) if (a.dataset.id === estudi?.reservat) a.replaceWith(a.textContent);
+    box.normalize();
+    linkCitations(box, Number(box.dataset.cites));
+  }
+}
+
 function indexTeoria(data) {
   data.byKey = {};
   // etiqueta = "Teorema 12 (Tema 3)" -> key "Teorema 12|3"
@@ -369,7 +379,7 @@ function plana(s) { return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase
 
 function resultatTeoria(it) {
   // One row of the notes; its statement is read and shown in place when the row opens.
-  const body = el("div", { class: "result-body" });
+  const body = el("div", { class: "result-body", "data-cites": it.tema });
   const d = el("details", { class: "result" },
     el("summary", {},
       el("span", { class: "result-label", text: etiquetaCurta(it.etiqueta) }),
@@ -573,7 +583,7 @@ function theoryCard(item, open = false) {
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: item.etiqueta }),
       item.nom ? math(el("span", { class: "theory-name", text: ` ${item.nom}` })) : null),
-    el("div", { class: "theory-body" }, ...theoryContent(item)));
+    el("div", { class: "theory-body", "data-cites": item.tema }, ...theoryContent(item)));
   if (open) d.open = true;
   return d;
 }
@@ -677,16 +687,19 @@ async function continua() {
     if (err.status !== 404) throw err;
     l = null;
   }
-  const ex = l?.exercicis.find((e) => e.id === ultim.id);
+  const ex = l?.exercicis.find((e) => e.id === ultim.id), fet = ex && acabat(ex.id);
+  const seguent = fet && l.exercicis[l.exercicis.indexOf(ex) + 1];
   if (!ex) {
     try { sessionStorage.removeItem("ultimExercici"); } catch { /* storage unavailable */ }
     return null;
   }
-  return el("section", { class: "resume", "aria-label": "Últim exercici obert" },
+  // Finished, the way on is the next one of the list.
+  const mostra = seguent || ex;
+  return el("section", { class: "resume", "aria-label": seguent ? "Exercici següent" : "Últim exercici obert" },
     el("div", { class: "course" },
-      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${ex.etiqueta}` }),
-      ex.preambul ? prose(ex.preambul) : null, enunciat(ex)),
-    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${ex.id}`, text: "Continua" }));
+      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${mostra.etiqueta}` }),
+      el("div", { class: "resume-text" }, mostra.preambul ? prose(mostra.preambul) : null, enunciat(mostra))),
+    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${mostra.id}`, text: seguent ? "Exercici següent" : fet ? "Torna-hi" : "Continua" }));
 }
 
 async function viewLanding() {
@@ -706,12 +719,12 @@ async function viewLanding() {
   root.replaceChildren(
     el("div", { class: "home-sheet" },
       el("h1", { class: "title", text: "Càlcul Diferencial" }),
-      el("p", { class: "lede", text: "Practica els sis temes del curs. Aquí ningú et dona la solució: t'ajuda a trobar-la." }),
+      el("p", { class: "lede", text: "Practica els sis temes del curs, amb pistes i correccions." }),
       ultimBloc,
       el("ul", { class: "activities" }, ...PRACTICA.map(([nom, href, text, mostra]) => el("li", {},
         el("a", { href }, el("span", { class: "activity-name", text: nom }), el("span", { class: "activity-text", text }),
           el("span", { class: "sample", "aria-hidden": "true" }, mostra()))))),
-      el("section", { class: "home-topics" }, el("h2", { text: "Per temes" }),
+      el("section", { class: "home-topics" }, el("h2", { text: "Exercicis per temes" }),
         el("ol", {}, ...llistes.map((l) => el("li", {},
           el("a", { href: `#/exercicis/${l.id}` }, el("span", { class: "topic-num", "aria-hidden": "true", text: String(l.tema ?? "") }),
             el("span", {}, el("span", { class: "sr", text: `${l.etiqueta}. ` }), math(el("span", { text: l.titol })))))))),

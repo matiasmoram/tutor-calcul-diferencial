@@ -23,8 +23,8 @@ The point is the justification: the verdict alone is worth 30% of a statement.
    without a verdict.
 3. A hint per statement is available on request («Pista (−15 %)»). It is recorded at once and multiplies that
    statement's points by 0.85.
-4. The student submits once, from the bar at the bottom; with statements unanswered, the page says which and asks
-   again. The correction opens on a summary: the score («72 / 100») and a row per statement. Each statement then shows
+4. The student submits once, from the bar at the bottom; with statements unanswered or not justified, the page
+   says which and asks again. The correction opens on a summary: the score («72 / 100») and a row per statement. Each statement then shows
    the right verdict, the grade of the justification with feedback, its points, the model solution or counterexample, the key ideas, the cited items of the notes and the sympy checks, both the quiz's own and those run
    on the student's computations. Under the score: «Correcció automàtica: es pot equivocar.»
 

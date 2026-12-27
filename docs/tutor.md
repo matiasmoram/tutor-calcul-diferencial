@@ -74,9 +74,10 @@ with a test (`backend/tests/core/tutoring/test_policy*.py`, plus a fuzzer in `po
   concrete first attempt.
 - **Terminal closing.** `tancar` needs reasoning in the message; after it the session stays closed. A right result
   given before its justification counts at the end, unless the student has given another one since (`resultat_donat`).
-- **A closing takes two opinions.** The diagnosis proposes it and the judge has to approve the congratulation, after
-  checking in the conversation that the student got there. If no draft is approved the exercise is not closed: the
-  student is asked for the whole argument in one message.
+- **A closing takes two opinions.** The diagnosis proposes it, and the judge checks in the conversation that the student
+  got there. When it does not (`diagnostic_equivocat`), or no congratulation is approved, that diagnosis is discarded
+  with the steps it gave for done, and the message is answered under another plan (`decide_without_closing`): the
+  student is asked for the whole argument in one message; asked already, the turn goes on like any other.
 - **No dead end.** A mistake repeated at the top of the ladder, or a request for the solution after an attempt, shows
   the step.
 
@@ -102,7 +103,7 @@ Only a draft that passes all of them goes to the LLM judge, which checks leaks, 
 student's work, false mathematics, not following the action, not answering the student, wrong citations, language, and
 obeying the student against the plan. A rejected draft is rewritten with every earlier draft and its reasons in view,
 three drafts at most. If none passes, the student gets an authored fallback built from the sheet
-(`domain/services/fallback.py`). The one plan with no such fallback is `tancar` (see the policy).
+(`domain/services/fallback.py`).
 
 Failures close: a judge error or invalid output rejects the draft, and a sympy check that exceeds 20 s rejects it too.
 

@@ -107,7 +107,7 @@ function generant(text, passos) {
 }
 
 /* The session this tab has open in each activity, by source and difficulty: a reload or a return to the page goes on with
-   the same work instead of another document. In sessionStorage under "sessio:" (a new entry from Atenea clears it, app.js). */
+   the same work instead of another document. In sessionStorage: a new entry from Atenea clears it (app.js). */
 const feinaKey = (clau) => `sessio:feina:${clau}`;
 
 function llegeixFeina(clau) {
@@ -613,7 +613,7 @@ function renderHelp() {
 
 /* ---------- unsent marks: a reload of the tab does not lose them ---------- */
 
-// By document and part, in sessionStorage (a new entry from Atenea clears everything under "esborrany:", app.js). They
+// By document and part, in sessionStorage (a new entry from Atenea clears it, app.js). They
 // come back only if the same document opens and each one still quotes its text.
 const marquesKey = () => `esborrany:errades:${E.sol.id}:${perParts() ? E.pp.actual?.part : 0}`;
 

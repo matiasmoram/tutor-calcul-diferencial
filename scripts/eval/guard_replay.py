@@ -167,7 +167,7 @@ async def main(args: argparse.Namespace) -> None:
     turns = sample(recorded(args.folder), args.actions.split(",") if args.actions else [], args.per_action, args.seed)
     gate = asyncio.Semaphore(CONCURRENCY)
 
-    async def one(turn: dict[str, Any]) -> dict | None:
+    async def one(turn: dict[str, Any]) -> dict[str, Any] | None:
         async with gate:
             try:
                 return await replay(turn, course, llm)

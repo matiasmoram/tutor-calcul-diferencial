@@ -2,7 +2,7 @@
 
 A web application for the course Càlcul Diferencial (FME-UPC). It covers the whole problem collection (Temes 1–6,
 333 exercises) and the course notes (188 numbered definitions, theorems and other items). A student picks an exercise and explains their work, and the
-tutor guides them with questions and graded hints, citing the notes, without giving the solution away. Four further
+tutor guides them with questions and graded hints, citing the notes, without giving the solution away. Five further
 practice modes reuse the same content. The interface is in Catalan; code and documentation are in English.
 
 ## Modes
@@ -13,6 +13,7 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Troba l'error | `#/errades` | Highlights and explains the errors planted in a worked solution or in a result of the notes, one part at a time (Pas a pas) or in the whole text (Document sencer) | Documents generated and verified in advance; one grading call per submission, or per part | Available | [docs/troba-l-error.md](docs/troba-l-error.md) |
 | Cert o fals | `#/afirmacions` | Decides whether 6–10 statements are true or false and justifies each one | Quizzes generated and verified in advance; grading plus sympy | Available | [docs/cert-o-fals.md](docs/cert-o-fals.md) |
 | Contraexemples | `#/contraexemples` | Writes a function whose properties at the origin look incompatible, with certificates | None: sympy only | Beta | [docs/contraexemples.md](docs/contraexemples.md) |
+| Ordena la demostració | `#/ordena` | Rebuilds a proof of the notes from its shuffled lines, some of them wrong | None: marked in code | Available | [docs/ordena.md](docs/ordena.md) |
 | Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Beta | [docs/visualitzador.md](docs/visualitzador.md) |
 
 `#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
@@ -85,6 +86,7 @@ adapters, SQLModel repositories, file sources).
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
 | `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter`, `QuizSessionExporter` |
 | `counterexamples` | Contraexemples | `SubmissionGrader` |
+| `proofs` | Ordena la demostració | `OrderChecker`, `AnswerChecker` |
 | `shared` | Kernel: ids, exceptions, clock, contract aliases; the LLM port, provider clients and call log; async storage; the LaTeX-to-sympy CAS, sympy checks and worker pool | — |
 
 Dependencies point inwards: `domain` imports no framework, SDK or database code; `application` sees only domain types
@@ -117,6 +119,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `GET /api/errades/sessions/{id}`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `GET /api/afirmacions/sessions/{id}`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |
 | Contraexemples | `GET /api/contraexemples`, `GET /api/contraexemples/{id}`, `POST /api/contraexemples/{id}/comprova` |
+| Ordena la demostració | `GET /api/ordena`, `GET /api/ordena/{id}`, `POST /api/ordena/{id}/comprova`, `POST /api/ordena/{id}/preguntes/{num}` |
 | Entrance | `POST /lti/launch`, the LTI 1.1 launch of a learning platform; `DELETE /api/acces` to leave ([docs/access.md](docs/access.md)) |
 | Operations | `GET /health`; `/pdf/...` serves the course PDFs |
 
@@ -207,6 +210,7 @@ backend/
   exercicis/            solution sheets, one YAML file per tema
   teoria/               the course notes as numbered items, one YAML file per tema
   contraexemples/       counterexample challenges (reptes.yaml)
+  demostracions/        proofs of the notes cut into lines, one YAML file per tema
   generats/             pre-generated "Troba l'error" documents and "Cert o fals" quizzes
   tests/                mirrors core/, apps/ and scripts/
 frontend/               static UI: index.html, app.js and the scripts of each mode

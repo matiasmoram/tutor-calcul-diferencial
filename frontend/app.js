@@ -294,7 +294,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "error"];
+const VIEWS = ["landing", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -638,6 +638,7 @@ const ACTIVITATS = [
   ["Troba l'error", "#/errades", "Marca els errors d'una demostració o d'una resolució."],
   ["Cert o fals", "#/afirmacions", "Decideix si cada afirmació és certa i justifica-ho."],
   ["Contraexemples", "#/contraexemples", "Escriu una funció amb les propietats que es demanen."],
+  ["Ordena la demostració", "#/ordena", "Reconstrueix una demostració dels apunts a partir de les seves línies."],
   ["Visualitzador", "#/visual", "Dibuixa una funció: gràfica, corbes de nivell i punts crítics."],
   ["Teoria", "#/teoria", "Apunts del curs, per temes."],
 ];
@@ -1231,6 +1232,7 @@ async function route() {
     else if (mode === "visual") await viewVisual(location.hash.replace(/^#\/?visual\/?/, ""));  // "", "explorador?f=…", "?f=…"
     else if (mode === "afirmacions") await (llista ? viewAfirmacions(llista) : viewAfirmacionsInici());
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());
+    else if (mode === "ordena") await (llista ? viewOrdena(llista) : viewOrdenaInici());
     else if (mode === "professor" && llista === "estadistiques") await viewEstadistiques();
     else if (mode === "professor") await (llista ? viewProfessorSessio(llista) : viewProfessor());
     else if (mode === "errades" && !llista) await viewErradesInici();

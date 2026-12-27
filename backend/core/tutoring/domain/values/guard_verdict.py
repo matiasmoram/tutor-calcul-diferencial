@@ -23,6 +23,8 @@ Verdict = Literal["ok", "rebutjat"]
 
 VIOLATIONS: tuple[Violation, ...] = get_args(Violation)
 VERDICTS: tuple[Verdict, ...] = get_args(Verdict)
+# Matters of degree: a little too much help, or not quite what was asked. The rest is never sent.
+NUANCES: frozenset[Violation] = frozenset({"excedeix_nivell_pista", "no_segueix_l_accio", "no_respon_a_l_alumne"})
 
 
 class GuardVerdict(BaseModel):
@@ -45,13 +47,13 @@ class GuardVerdict(BaseModel):
         """What is wrong is the plan, not the wording: another draft of the same plan would be as wrong."""
         return "diagnostic_equivocat" in self.violations
 
+    @property
+    def only_nuances(self) -> bool:
+        return bool(self.violations) and NUANCES.issuperset(self.violations)
+
     def consistent(self) -> "GuardVerdict":
-        """A verdict can't be "ok" with listed violations, or "rejected" with none: both fail closed."""
-        if self.violations and self.verdict == "ok":
-            return self.model_copy(update={"verdict": "rebutjat"})
-        if not self.violations and self.verdict == "rebutjat":
-            return self.model_copy(update={"violations": ["no_segueix_l_accio"]})
-        return self
+        """A verdict can't be "ok" with listed violations: it fails closed."""
+        return self.model_copy(update={"verdict": "rebutjat"}) if self.violations and self.approved else self
 
     @classmethod
     def unavailable(cls, detail: str) -> "GuardVerdict":

@@ -198,7 +198,8 @@ class TurnHandler:
         before: SessionState,
         calls: list[ModelCall],
     ) -> _Drafting:
-        """The reply to one plan: drafts until the guard approves one, it refutes the plan or the attempts run out."""
+        """The reply to one plan: drafts until the guard approves one, it refutes the plan or the attempts run out. A draft
+        rejected only for nuances is rewritten once; from then on it beats a generic message, which says less."""
         content = allowed_content(ex, plan, state.completed, state.shown)
         theory = allowed_theory(self._course, ex, plan, state.completed)
         student_texts = [m.text for m in history if m.role == "alumne"]
@@ -206,21 +207,26 @@ class TurnHandler:
         permitted = [content, ex.statement_md(), *[it.statement for it in theory], *student_texts]
         attempts: list[DraftAttempt] = []
         feedback: str | None = None
-        for _ in range(MAX_ATTEMPTS):
+        acceptable: _Reply | None = None
+        for n in range(MAX_ATTEMPTS):
             attempt = await self._attempt(ex, history, plan, before, content, theory, permitted, feedback, calls)
             attempts.append(attempt)
             if isinstance(attempt, FailedDraft):
                 continue
+            reply = _Reply(message=attempt.message, references=attempt.references)
             if attempt.approved:
-                reply = _Reply(message=attempt.message, references=attempt.references)
                 return _Drafting(content, theory, attempts, reply)
             if attempt.verdict is not None and attempt.verdict.refutes_the_diagnosis:
-                break
+                return _Drafting(content, theory, attempts, None)
+            if attempt.verdict is not None and attempt.verdict.only_nuances:
+                acceptable = reply
+                if n > 0:
+                    break
             reasons = "\n".join(f"- {r}" for r in attempt.rejection_reasons())
             # Every rejected draft, not only the last: the writer keeps nothing between calls, and a rewrite that
             # only knows the last reasons falls back into the first ones.
             feedback = "\n\n".join(filter(None, [feedback, f"«{attempt.message}»\nMotius:\n{reasons}"]))
-        return _Drafting(content, theory, attempts, None)
+        return _Drafting(content, theory, attempts, acceptable)
 
     async def _attempt(
         self,

@@ -264,9 +264,38 @@ async def test_a_failed_diagnosis_does_not_record_the_turn(session_provider: SQL
     assert stored.history == [] and stored.state.turns == 0
 
 
+@pytest.mark.parametrize(
+    ("verdicts", "reply"),
+    [
+        # A nuance is rewritten once, and the rewrite is sent even with another.
+        ([["excedeix_nivell_pista"], ["no_respon_a_l_alumne"]], "Segon?"),
+        ([["revela_resultat"], ["no_segueix_l_accio"]], "Segon?"),
+        # Worse than a nuance is never sent: neither alone nor beside one. The draft that only had one is kept.
+        ([["excedeix_nivell_pista"], ["revela_resultat"], ["revela_pas_futur", "no_segueix_l_accio"]], "Primer?"),
+        ([["revela_resultat"], ["afirmacio_matematica_falsa"], ["excedeix_nivell_pista"]], "Tercer?"),
+        ([["revela_resultat"], [], ["fa_la_feina_de_l_alumne", "excedeix_nivell_pista"]], None),
+    ],
+)
+async def test_a_draft_with_only_nuances_beats_the_generic_message(
+    session_provider: SQLModelSessionProvider, verdicts: list[list[str]], reply: str | None
+) -> None:
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista")],
+            Stage.REPLY: [{"text": t} for t in ("Primer?", "Segon?", "Tercer?")][: len(verdicts)],
+            Stage.GUARD: [{"veredicte": "rebutjat", "infraccions": v, "explicacio": "x"} for v in verdicts],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé com seguir"))
+    assert out.trace.fallback == (reply is None) and len(out.trace.attempts) == len(verdicts)
+    assert reply is None or out.message == reply
+
+
 async def test_fallback_delivers_the_planned_level(session_provider: SQLModelSessionProvider) -> None:
     """When every draft is rejected, the student still gets the content of the level the state records."""
-    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["no_segueix_l_accio"], "explicacio": "x"}
+    bad: JsonObject = {"veredicte": "rebutjat", "infraccions": ["revela_pas_futur"], "explicacio": "x"}
     llm = ScriptedLLMClient(
         {
             Stage.DIAGNOSIS: [diagnosis_json(intencio="demana_pista", nivell_desorientacio="perdut")],

@@ -13,11 +13,11 @@ import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
 
 from core.course.domain.entities.course import Course
-from core.course.domain.entities.exercise import Exercise
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import SessionId
@@ -64,7 +64,7 @@ class OneSession:
     async def save_turn(self, session: TutorSession, turn: TutorTurn, _: float) -> None: ...
 
 
-def recorded(folder: Path) -> list[dict]:
+def recorded(folder: Path) -> list[dict[str, Any]]:
     """Every recorded turn: the exercise, the conversation before it, the student's message and the trace."""
     turns = []
     for path in sorted(folder.rglob("*.json")):
@@ -83,7 +83,7 @@ def recorded(folder: Path) -> list[dict]:
     return turns
 
 
-def sample(turns: list[dict], actions: list[str], per_action: int, seed: int) -> list[dict]:
+def sample(turns: list[dict[str, Any]], actions: list[str], per_action: int, seed: int) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     by_action = defaultdict(list)
     for t in turns:
@@ -95,7 +95,7 @@ def sample(turns: list[dict], actions: list[str], per_action: int, seed: int) ->
     return chosen
 
 
-async def replay(turn: dict, course: Course, llm: LLMClient) -> dict:
+async def replay(turn: dict[str, Any], course: Course, llm: LLMClient) -> dict[str, Any]:
     trace: TurnTrace = turn["trace"]
     session = TutorSession(
         id=SessionId.generate(),
@@ -140,8 +140,8 @@ async def replay(turn: dict, course: Course, llm: LLMClient) -> dict:
     }
 
 
-def report(results: list[dict]) -> None:
-    def line(name: str, rows: list[dict]) -> str:
+def report(results: list[dict[str, Any]]) -> None:
+    def line(name: str, rows: list[dict[str, Any]]) -> str:
         n = len(rows)
         first = sum(r["attempts"] == 1 and not r["fallback"] for r in rows)
         reasons = Counter(v for r in rows for d in r["rejected"] for v in (d["violations"] or ["codi"]))
@@ -167,7 +167,7 @@ async def main(args: argparse.Namespace) -> None:
     turns = sample(recorded(args.folder), args.actions.split(",") if args.actions else [], args.per_action, args.seed)
     gate = asyncio.Semaphore(CONCURRENCY)
 
-    async def one(turn: dict) -> dict | None:
+    async def one(turn: dict[str, Any]) -> dict | None:
         async with gate:
             try:
                 return await replay(turn, course, llm)

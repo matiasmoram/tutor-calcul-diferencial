@@ -45,7 +45,7 @@ dashed); everything else in the text inks. Contrast of every curve with every fi
 
 ## Beside an exercise: the study dock
 
-`muntaEstudi({ host, tema, visual, teoria, reservat, acabat, tabs, accions })` builds one dock (`estudi`) for the tutor,
+`muntaEstudi({ host, tema, visual, teoria, reservat, tabs, accions })` builds one dock (`estudi`) for the tutor,
 Troba l'error and Cert o fals. **Visualitza** opens the plot of the exercise (in Cert o fals, of the statement whose button
 was pressed) and **Teoria** the notes: first the results the tutor works with or that were cited, below every result of
 the topic, with a search. The place, the draft and the marks stay as they were. A citation («Teorema 12 del Tema 3»)
@@ -55,8 +55,11 @@ to the PDF.
 What it must not give away:
 
 - While the exercise is not finished (tutor: `progres.tancat`; the others: not corrected) the plot is mounted with
-  `reveal: "work"`: the formula, the drawing, the value at the point and what the student moves, but no gradient, Hessian,
-  Jacobian, critical points, candidates, conclusion, «det JF = 0», error of the plane or $f$ along the boundary. Then `api.set({ reveal: "ask" })`.
+  `reveal: "work"`: only $f$ itself (the formula, its curves and surface, the value at the point, the graph on the path or
+  in the direction the student chooses) and nothing computed from its limits or derivatives: no value of the limit on a
+  path, «Cercles», «Fita», tangent plane or its error, «DF(a)», «det JF = 0», $f$ along the boundary, gradient, Hessian,
+  Jacobian, critical points, candidates or conclusion. When the work is corrected, `api.set({ reveal: "ask" })`; going back
+  to `"work"` (another document) takes away everything that had been shown.
 - In Troba l'error › Teoremes the original text of the result is the answer key (`reservat`): until the correction it is
   not listed, and its citations are plain text.
 - The dock is closed on arrival. In a few exercises the drawing is itself the question (t2-12b, t4-6d, t4-10, t5-9a).

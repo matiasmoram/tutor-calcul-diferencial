@@ -115,8 +115,10 @@
     const map2 = Vis.createMap({ onView: () => drawImage() });
     const surface = Vis.create3d();
     // "free" (the page), "ask" (first «Què creus que veuràs?»), "never", or "work": an exercise still being solved, where
-    // nothing that computes its answer is offered. api.set({ reveal }) changes it when the exercise ends.
+    // only f itself is on offer (its values, curves and graph on a path), and nothing computed from its limits or its
+    // derivatives. api.set({ reveal }) changes it when the exercise ends or another one starts.
     let revealMode = opts.reveal || "free";
+    const working = () => revealMode === "work";
     let alive = true, frame = 0, inputTimer = 0;
 
     /* ---------- elements ---------- */
@@ -341,7 +343,6 @@
         f.value = S.levelText;
         f.addEventListener("change", () => { S.levelText = f.value; S.levelsAsked = f.value.split(/[;\s]+/).map(number).filter((v) => v != null); base(); overlay(); });
         kids.push(h("label", { class: "vz-field" }, h("span", { class: "vz-label", text: "Nivell" }), f));
-        kids.push(...gradientControls());
       } else if (m === "limit") {
         if (S.paths) kids.push(check("Camí propi", S.own, (v) => { S.own = v; redraw(); }));
         if (S.own) {
@@ -353,29 +354,32 @@
           el.mOut = s.output;
           kids.push(sel, s);
         }
-        kids.push(check("Cercles", S.tail === "cercles", (v) => { S.tail = v ? "cercles" : "quotient"; strip(); }));
-        if (S.bound) kids.push(check("Fita", S.tail === "fita", (v) => { S.tail = v ? "fita" : "quotient"; strip(); }));
+        if (!working()) kids.push(check("Cercles", S.tail === "cercles", (v) => { S.tail = v ? "cercles" : "quotient"; strip(); }));
+        if (S.bound && !working()) kids.push(check("Fita", S.tail === "fita", (v) => { S.tail = v ? "fita" : "quotient"; strip(); }));
       } else if (m === "derivades") {
         const s = slider("Direcció", (S.dir * 180 / Math.PI + 360) % 360, 0, 359, 1, (v) => { S.dir = v * Math.PI / 180; overlay(); strip(); readout(); link3d(); }, (v) => `${txt(v, 0)}°`);
         el.dirSlider = s.input; el.dirOut = s.output;
         // Where f has a value apart the plane of the partial derivatives may not be tangent: the student decides.
-        kids.push(s, check(S.fa != null || S.pieces ? "Pla tangent candidat" : "Pla tangent", S.plane, (v) => { S.plane = v; redraw(); }));
-        if (S.plane && revealMode !== "work") kids.push(check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); }));
-        if (opts.taylor || S.taylorShown) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
+        kids.push(s);
+        if (!working()) {
+          const error = check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); });
+          error.hidden = !S.plane;
+          kids.push(check(S.fa != null || S.pieces ? "Pla tangent candidat" : "Pla tangent", S.plane, (v) => { S.plane = v; error.hidden = !v; redraw(); }), error);
+        }
+        if ((opts.taylor || S.taylorShown) && !working()) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
         if (S.a && Math.hypot(S.p[0] - S.a[0], S.p[1] - S.a[1]) > 1e-9) kids.push(button(`Torna a ${point2(S.a)}`, () => { S.p = S.a.slice(); redraw(); }));
       } else if (m === "extrems") {
-        if (S.cons.length && revealMode !== "work") kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
+        if (S.cons.length && !working()) kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
       } else if (m === "canvi") {
         kids.push(slider("Quadradet", S.size, 0.05, 2, 0.05, (v) => { S.size = v; overlay(); drawImage(); }, (v) => txt(v, 2)));
-        kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }));
-        // The curve det JF = 0 is an answer: it goes with the reveals.
-        if (revealMode !== "work") kids.push(check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+        if (!working()) {
+          kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }));
+          kids.push(check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+        }
       }
       el.ctl.replaceChildren(...kids);
       el.ctl.hidden = !kids.length;
     }
-
-    function gradientControls() { return []; }
 
     function bar() {
       const list = modeList();
@@ -645,7 +649,7 @@
       if (S.kind === "f" && S.F) {
         if (m === "limit") spec = limitStrip();
         else if (m === "derivades") spec = S.plane && S.tail === "error" ? errorStrip() : quotientStrip();
-        else if (m === "extrems" && S.cons.length && S.tail !== "off" && revealMode !== "work") spec = boundaryStrip();
+        else if (m === "extrems" && S.cons.length && S.tail !== "off" && !working()) spec = boundaryStrip();
       }
       el.stripBox.hidden = !spec;
       if (spec) drawStrip(el.strip, spec);
@@ -673,7 +677,7 @@
         for (let k = 0; k <= n; k++) { const t = -T + (2 * T * k) / n, q = S.fam.at(t, S.m); if (Math.abs(t) < 1e-12) { x.push(0); y.push(NaN); continue; } x.push(t); y.push(F(a[0] + q[0], a[1] + q[1])); }
         out.push({ x, y, color: "point" });
       }
-      return { curves: out, zero: S.paths && !S.own ? 0 : 0, xlabel: "t → 0", empty: "Sense valors al camí" };
+      return { curves: out, zero: 0, xlabel: "t → 0", empty: "Sense valors al camí" };
     }
 
     function boundStrip(a) {
@@ -725,7 +729,6 @@
     function limitValue(a) {
       const r = S.own ? Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => { const q = S.fam.at(t, S.m); return S.F(a[0] + q[0], a[1] + q[1]); })) : { state: "nodef" };
       if (r.state === "ok") return r.value;
-      if (revealMode === "work") return null;  // only what the student's own path shows
       const st = Vis.limit(S.F, a, S.fa);
       return st.state === "existeix" || st.state === "evitable" || st.state === "dubtos" ? st.L : null;
     }
@@ -762,6 +765,7 @@
     }
 
     function pathText(a) {
+      if (working()) return `Pel camí ${pathName(txt, "²")}`;  // the strip draws f on it; what it tends to is the question
       const r = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, 1), q = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, -1);
       const say = (x) => (x.state === "ok" ? `≈ ${txt(x.value)}` : x.state === "creix" ? "creix sense parar" : "no s'estabilitza");
       const both = r.state === q.state && r.state === "ok" && Math.abs(r.value - q.value) < 1e-3 * (1 + Math.abs(r.value));
@@ -771,6 +775,7 @@
     function hostText(a) {
       const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => S.F(x.f(t), y.f(t)))); return r; };
       void a;
+      if (working()) return "";
       return (S.paths || []).map((p, i) => { const r = one(p); return r ? `${p.name ? `Sobre ${p.name}` : `Camí ${i + 1}`}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
     }
 
@@ -907,7 +912,7 @@
     function fillMore() {
       const m = currentMode(), items = [];
       const add = (id, label, render) => items.push(reveal(id, label, render));
-      if (revealMode !== "never" && revealMode !== "work") {
+      if (revealMode !== "never" && !working()) {
         if (m === "nivells" && S.F) add("grad", "Mostra el gradient", () => gradText(S.p));
         if (m === "limit" && S.F) add("conc", "Mostra la conclusió", () => limitText());
         if (m === "derivades" && S.F) {
@@ -1051,6 +1056,7 @@
       const p = m === "limit" ? limitPoint() : S.p, v = S.F ? S.F(...p) : NaN;
       if (m === "limit") {
         const path = pathName(c, "^2").replace(/−/g, "-");
+        if (working()) return { kind: "cami", text: `Miro $f$ pel camí $${path}$ quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
         const r = Vis.alongPath(S.F, p, { at: (t) => S.fam.at(t, S.m) }, 1);
         return { kind: "cami", text: `Pel camí $${path}$, $f$ ${r.state === "ok" ? `sembla acostar-se a $${c(r.value)}$` : "no s'estabilitza"} quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
       }
@@ -1107,7 +1113,6 @@
       S.open.clear();
       compileAll();
       if (!keepWindow) chooseWindow();
-      if (S.kind === "f" && S.a) S.p = S.mode === "limit" ? S.p : S.p;
       S.mode = S.kind === "f" ? (S.modeSet ? S.mode : defaultMode()) : S.mode;
       S.modeSet = true;
       stage(); bar(); sideRows(); controls(); fillMore(); previewFormula();
@@ -1138,7 +1143,17 @@
 
     const api = {
       set(partial) {
-        if (partial.reveal && partial.reveal !== revealMode) { revealMode = partial.reveal; controls(); fillMore(); strip(); }
+        if (partial.reveal && partial.reveal !== revealMode) {
+          revealMode = partial.reveal;
+          if (working()) {  // another exercise begins: what was shown of the last one goes, from the plot too
+            S.open.clear(); S.asked.clear();
+            S.crit = S.cand = null;
+            S.plane = S.taylor = S.linear = S.detCurve = false;
+            S.tail = "quotient";
+          }
+          controls(); fillMore();
+          redraw(false);
+        }
         if (Object.keys(partial).every((k) => k === "reveal")) return;
         // Typing in the host changes the formula: the window stays unless the function is a new one.
         const sameF = partial.f === undefined || partial.f === S.src || (S.src && partial.f && S.kind === "f");

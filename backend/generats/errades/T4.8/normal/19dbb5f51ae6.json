@@ -1,0 +1,233 @@
+{
+  "id": "19dbb5f51ae6",
+  "exercici": "T4.8",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és també obert."
+      ],
+      "fragments_errats": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\geq 0$ per a tot $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és també obert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\det Jf(a)\\geq 0$ per a tot $a\\in U$",
+        "inici": 107,
+        "fi": 144,
+        "tipus": "desigualtat",
+        "explicacio": "Aquesta condició permet que el jacobià sigui singular. Per exemple, si $n=1$ i $f(x)=0$ per a $x\\leq 0$ i $f(x)=x^3$ per a $x>0$, aleshores $f$ és de classe $\\mathcal{C}^1$, compleix $f'(x)\\geq 0$, però $f((-1,1))=[0,1)$ no és obert.",
+        "correccio": "Els apunts exigeixen $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "pista": "Per a $f(x)=0$ si $x\\leq 0$ i $f(x)=x^3$ si $x>0$, quins són els valors de $f'(x)$ i quina és la imatge de l'obert $(-1,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè la hipòtesi sobre el determinant ha estat afeblida: cal exigir que sigui no nul en tot punt, no simplement no negatiu.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\det Jf(a)\\geq 0$ per a tot $a\\in U$",
+            "defensa": "La condició permet que el determinant sigui zero. Per exemple, si $U=V=\\mathbb{R}^n$ i $f(x)=0$, aleshores $f$ és de classe $\\mathcal{C}^1$, $Jf(a)=0$ i $\\det Jf(a)=0\\geq 0$ per a tot $a\\in U$. Tanmateix, per a qualsevol obert no buit $B$, es té $f(B)=\\{0\\}$, que no és obert a $\\mathbb{R}^n$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi necessària $\\det Jf(a)\\neq 0$ per la condició més feble $\\det Jf(a)\\geq 0$. Aquesta permet determinants nuls, de manera que no es pot aplicar localment el teorema de la funció inversa i la conclusió que $f$ és una aplicació oberta és falsa en general."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10326,
+              "input_tokens": 3607,
+              "output_tokens": 1124,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4779,
+              "input_tokens": 1871,
+              "output_tokens": 507,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\det Jf(a)\\geq 0$ per a tot $a\\in U$",
+                "defensa": "La condició permet que el determinant sigui zero. Per exemple, si $U=V=\\mathbb{R}^n$ i $f(x)=0$, aleshores $f$ és de classe $\\mathcal{C}^1$, $Jf(a)=0$ i $\\det Jf(a)=0\\geq 0$ per a tot $a\\in U$. Tanmateix, per a qualsevol obert no buit $B$, es té $f(B)=\\{0\\}$, que no és obert a $\\mathbb{R}^n$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi necessària $\\det Jf(a)\\neq 0$ per la condició més feble $\\det Jf(a)\\geq 0$. Aquesta permet determinants nuls, de manera que no es pot aplicar localment el teorema de la funció inversa i la conclusió que $f$ és una aplicació oberta és falsa en general."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Consideració local",
+      "pas": "",
+      "fragments": [
+        "Fixem $x_0\\in B$. Com que $\\det Jf(x_0)\\neq 0$, el teorema de la funció inversa proporciona entorns oberts $U_0$ de $x_0$ i $V_0$ de $f(x_0)$ tals que $f|_{U_0}:U_0\\to V_0$ és bijectiva i la seva inversa $g:V_0\\to U_0$ és contínua.",
+        "El conjunt $W=U_0\\cap B$ és obert i conté $x_0$. Per la continuïtat de $g$, el conjunt $g^{-1}(W)$ és obert en $V_0$ i, com que $V_0$ és obert en $\\mathbb{R}^n$, també ho és en $\\mathbb{R}^n$; a més, $g^{-1}(W)=f(W)\\subseteq f(B)$ i $f(x_0)\\in f(W)$. Així queda establert que $f(x_0)$ té un entorn obert contingut en $f(B)$."
+      ],
+      "fragments_errats": [
+        "Fixem $x_0\\in B$. Com que $\\det Jf(x_0)\\neq 0$, el teorema de la funció inversa proporciona entorns oberts $U_0$ de $x_0$ i $V_0$ de $f(x_0)$ tals que $f|_{U_0}:U_0\\to V_0$ és bijectiva i la seva inversa $g:V_0\\to U_0$ és contínua.",
+        "El conjunt $W=U_0\\cap B$ és obert i conté $x_0$. Per la continuïtat de $g$, el conjunt $g^{-1}(W)$ és obert en $V_0$ i, com que $V_0$ és obert en $\\mathbb{R}^n$, també ho és en $\\mathbb{R}^n$; a més, $g^{-1}(W)=f(B)\\cap V_0$ i $f(x_0)\\in f(W)$. Així queda establert que $f(x_0)$ té un entorn obert contingut en $f(B)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "a més, $g^{-1}(W)=f(B)\\cap V_0$",
+        "inici": 193,
+        "fi": 224,
+        "tipus": "cas_oblidat",
+        "explicacio": "La igualtat oblida que punts de $B$ situats fora de $U_0$ també poden tenir imatge dins de $V_0$, mentre que $g^{-1}(W)$ només recull les imatges dels punts de $W=B\\cap U_0$. Per exemple, amb $U=(-2,0)\\cup(0,2)$, $f(x)=x^2$, $x_0=1$, $U_0=(1/2,3/2)$ i $B=(0.9,1.1)\\cup(-1.5,-1.4)$, els dos conjunts de la igualtat proposada són diferents.",
+        "correccio": "Cal dir $g^{-1}(W)=f(W)\\subseteq f(B)$, perquè $g$ és la inversa de la restricció $f|_{U_0}$.",
+        "pista": "Per a $f(x)=x^2$ sobre $(-2,0)\\cup(0,2)$, pren $x_0=1$, $U_0=(1/2,3/2)$ i $B=(0.9,1.1)\\cup(-1.5,-1.4)$, i compara explícitament $g^{-1}(U_0\\cap B)$ amb $f(B)\\cap V_0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració local és essencialment correcta, però conté una igualtat injustificada que s'ha de substituir per $g^{-1}(W)=f(W)\\subseteq f(B)\\cap V_0$. Amb aquesta correcció, la conclusió queda demostrada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$g^{-1}(W)=f(B)\\cap V_0$",
+            "defensa": "Com que $g$ és la inversa de $f|_{U_0}$ i $W=B\\cap U_0$, sí que es té $g^{-1}(W)=f(W)=f(B\\cap U_0)$. Això dona la inclusió $g^{-1}(W)\\subseteq f(B)\\cap V_0$. La inclusió contrària pot fallar si un punt de $V_0$ té una altra antiimatge, situada fora d'$U_0$, que pertany a $B$; les hipòtesis només garanteixen la injectivitat de $f$ sobre $U_0$, no sobre tot $U$. Per tant, la defensa de la igualtat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La igualtat correcta és $g^{-1}(W)=f(W)=f(B\\cap U_0)\\subseteq f(B)\\cap V_0$, i la inclusió pot ser estricta perquè $f$ no ha de ser globalment injectiva. Això no invalida la conclusió final: $g^{-1}(W)$ és obert, conté $f(x_0)$ i està contingut en $f(B)$, de manera que ja és l'entorn obert requerit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25852,
+              "input_tokens": 3608,
+              "output_tokens": 3128,
+              "cached_tokens": 3450
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10067,
+              "input_tokens": 2120,
+              "output_tokens": 1106,
+              "cached_tokens": 1689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "a més, $g^{-1}(W)=f(W)\\subseteq f(B)$",
+                "defensa": "Com que $W=U_0$ i $g$ és la inversa de $f|_{U_0}$, sí que es compleix $g^{-1}(W)=g^{-1}(U_0)=V_0=f(U_0)=f(W)$. Tanmateix, de les dades només sabem que $x_0\\in U_0\\cap B$, no que $U_0\\subseteq B$. Per tant, no es pot deduir que $f(W)\\subseteq f(B)$. La defensa no aguanta pel que fa a aquesta inclusió.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'entorn $U_0$ proporcionat pel teorema de la funció inversa no ha estat triat dins de $B$. Així, $W=U_0$ pot contenir punts que no pertanyen a $B$, i la inclusió $f(W)\\subseteq f(B)$ no està justificada i pot ser falsa. Cal prendre, per exemple, $W=U_0\\cap B$; aleshores $W$ és obert, conté $x_0$ i està contingut en $B$, i $g^{-1}(W)=f(W)$ és un obert que conté $f(x_0)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així queda establert que $f(x_0)$ té un entorn obert contingut en $f(B)$.",
+                "defensa": "El conjunt $g^{-1}(W)=V_0$ és efectivament un entorn obert de $f(x_0)$. Ara bé, perquè estigui contingut en $f(B)$ cal la inclusió anterior $f(W)\\subseteq f(B)$, que no s'ha pogut demostrar perquè $W=U_0$ no necessàriament està contingut en $B$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió depèn directament de la inclusió errònia $f(W)\\subseteq f(B)$. Amb l'elecció escrita, només queda establert que $f(x_0)$ té l'entorn obert $V_0=f(U_0)$, no que aquest entorn estigui contingut en $f(B)$."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («$W=U_0$ és obert i conté $x_0$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15470,
+              "input_tokens": 3708,
+              "output_tokens": 1932,
+              "cached_tokens": 3450
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «a més, $g^{-1}(W)=f(B)\\cap V_0$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10920,
+              "input_tokens": 3702,
+              "output_tokens": 1285,
+              "cached_tokens": 3450
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12571,
+              "input_tokens": 2123,
+              "output_tokens": 1337,
+              "cached_tokens": 1689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$g^{-1}(W)=f(B)\\cap V_0$",
+                "defensa": "Com que $g$ és la inversa de $f|_{U_0}$ i $W=B\\cap U_0$, sí que es té $g^{-1}(W)=f(W)=f(B\\cap U_0)$. Això dona la inclusió $g^{-1}(W)\\subseteq f(B)\\cap V_0$. La inclusió contrària pot fallar si un punt de $V_0$ té una altra antiimatge, situada fora d'$U_0$, que pertany a $B$; les hipòtesis només garanteixen la injectivitat de $f$ sobre $U_0$, no sobre tot $U$. Per tant, la defensa de la igualtat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La igualtat correcta és $g^{-1}(W)=f(W)=f(B\\cap U_0)\\subseteq f(B)\\cap V_0$, i la inclusió pot ser estricta perquè $f$ no ha de ser globalment injectiva. Això no invalida la conclusió final: $g^{-1}(W)$ és obert, conté $f(x_0)$ i està contingut en $f(B)$, de manera que ja és l'entorn obert requerit."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Com que $x_0\\in B$ era arbitrari, per a tot $y\\in f(B)$ existeix $x_0\\in B$ amb $y=f(x_0)$, i el pas anterior dona un obert $f(W)$ tal que $y\\in f(W)\\subseteq f(B)$. Per tant, queda establert que $f(B)$ és obert."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració alternativa aplica correctament el teorema de la funció inversa de manera local. Cada punt de $f(B)$ disposa d’un entorn obert contingut en $f(B)$, de manera que es prova que $f(B)$ és obert.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 10541,
+          "input_tokens": 1277,
+          "output_tokens": 1179,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2367,
+          "input_tokens": 1619,
+          "output_tokens": 199,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411113.307504
+}

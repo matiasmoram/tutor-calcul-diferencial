@@ -1,0 +1,205 @@
+{
+  "id": "ee2a5d49b4a2",
+  "exercici": "t4-24a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts solució",
+      "pas": "punts_solucio",
+      "fragments": [
+        "Substituint $x=1$ i $y=0$ en la primera equació obtenim $t_0-\\frac{25}{4}t_0^3=t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$, de manera que $t_0\\in\\left\\{0,\\frac25,-\\frac25\\right\\}$.",
+        "En canvi, la segona equació queda $-3(t_0+1)-t_0+3=-4t_0=0$, i per tant exigeix $t_0=0$. Així, l'únic punt solució de la forma indicada és $(1,0,0)$."
+      ],
+      "fragments_errats": [
+        "Substituint $x=1$ i $y=0$ en la primera equació obtenim $t_0-\\frac{25}{4}t_0^3=t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$, i, dividint per $t_0$, obtenim $t_0\\in\\left\\{\\frac25,-\\frac25\\right\\}$.",
+        "En canvi, la segona equació queda $-3(t_0+1)-t_0+3=-4t_0=0$, i per tant exigeix $t_0=0$. Així, no hi ha cap punt solució de la forma indicada."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "dividint per $t_0$, obtenim $t_0\\in\\left\\{\\frac25,-\\frac25\\right\\}$",
+        "inici": 122,
+        "fi": 189,
+        "tipus": "calcul",
+        "explicacio": "En dividir per $t_0$ s'està suposant que $t_0\\neq0$, de manera que es perd el cas $t_0=0$, que també anul·la el producte. Precisament aquest valor satisfà la segona equació, mentre que $t_0=\\pm\\frac25$ no la satisfan.",
+        "correccio": "Cal conservar el cas $t_0=0$: de la primera equació s'obté $t_0\\in\\left\\{0,\\frac25,-\\frac25\\right\\}$ i, en combinar-ho amb la segona, l'únic punt solució és $(1,0,0)$.",
+        "pista": "Què obtens en substituir $(x,y,t)=(1,0,0)$ en cadascuna de les dues equacions del sistema?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La divisió per $t_0$ elimina indegudament la solució nul·la i provoca la conclusió falsa que no existeix cap punt solució. El punt correcte és $(1,0,0)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "i, dividint per $t_0$, obtenim $t_0\\in\\left\\{\\frac25,-\\frac25\\right\\}$",
+            "defensa": "De $t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$ es dedueix que $t_0=0$ o bé $1-\\frac{25}{4}t_0^2=0$, que dona $t_0=\\pm\\frac25$. No es pot dividir directament per $t_0$ perquè $t_0$ pot ser zero; de fet, és una arrel. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha perdut la solució $t_0=0$ en dividir per una quantitat que pot ser nul·la. Les solucions de la primera equació són $t_0\\in\\left\\{0,\\frac25,-\\frac25\\right\\}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, no hi ha cap punt solució de la forma indicada.",
+            "defensa": "Si les úniques solucions de la primera equació fossin $t_0=\\pm\\frac25$, com s'ha afirmat erròniament al fragment 1, cap no satisfaria la segona equació, que exigeix $t_0=0$. Per tant, la conclusió se segueix del resultat anterior, però aquest resultat havia eliminat indegudament $t_0=0$. Substituint $t_0=0$ en totes dues equacions, amb $x=1$ i $y=0$, ambdues s'anul·len. La defensa no aguanta respecte del sistema real.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error del fragment 1. En realitat, $t_0=0$ satisfà simultàniament les dues equacions, de manera que $(1,0,0)$ és l'únic punt solució de la forma indicada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15282,
+              "input_tokens": 4584,
+              "output_tokens": 1925,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (218 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15985,
+              "input_tokens": 4647,
+              "output_tokens": 1855,
+              "cached_tokens": 4419
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4923,
+              "input_tokens": 2919,
+              "output_tokens": 645,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "i, dividint per $t_0$, obtenim $t_0\\in\\left\\{\\frac25,-\\frac25\\right\\}$",
+                "defensa": "De $t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$ es dedueix que $t_0=0$ o bé $1-\\frac{25}{4}t_0^2=0$, que dona $t_0=\\pm\\frac25$. No es pot dividir directament per $t_0$ perquè $t_0$ pot ser zero; de fet, és una arrel. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha perdut la solució $t_0=0$ en dividir per una quantitat que pot ser nul·la. Les solucions de la primera equació són $t_0\\in\\left\\{0,\\frac25,-\\frac25\\right\\}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, no hi ha cap punt solució de la forma indicada.",
+                "defensa": "Si les úniques solucions de la primera equació fossin $t_0=\\pm\\frac25$, com s'ha afirmat erròniament al fragment 1, cap no satisfaria la segona equació, que exigeix $t_0=0$. Per tant, la conclusió se segueix del resultat anterior, però aquest resultat havia eliminat indegudament $t_0=0$. Substituint $t_0=0$ en totes dues equacions, amb $x=1$ i $y=0$, ambdues s'anul·len. La defensa no aguanta respecte del sistema real.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 1. En realitat, $t_0=0$ satisfà simultàniament les dues equacions, de manera que $(1,0,0)$ és l'únic punt solució de la forma indicada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Hipòtesi del teorema de la funció implícita",
+      "pas": "jacobiana",
+      "fragments": [
+        "Definim $\\Phi_1(x,y,t)=tx^3+xy^2+y-\\frac{25}{4}t^3$ i $\\Phi_2(x,y,t)=3xy+t^2y^3-3x^2(t+1)-t+3$, que són funcions polinòmiques i, per tant, de classe $\\mathcal{C}^\\infty$. La jacobiana respecte de les variables que volem aïllar, $(x,y)$, és $\\frac{\\partial(\\Phi_1,\\Phi_2)}{\\partial(x,y)}=\\begin{pmatrix}3tx^2+y^2&2xy+1\\\\3y-6x(t+1)&3x+3t^2y^2\\end{pmatrix}$.",
+        "En el punt $(1,0,0)$ aquesta matriu val $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}$, i el seu determinant és $0\\cdot3-1\\cdot(-6)=6\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen funcions $x(t)$ i $y(t)$ de classe $\\mathcal{C}^\\infty$ en un entorn de $t=0$ que satisfan el sistema, amb $x(0)=1$ i $y(0)=0$. Per tant, el sistema defineix localment $x$ i $y$ com a funcions derivables de $t$ al voltant de l'únic punt $(1,0,0)$."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi_1(x,y,t)=tx^3+xy^2+y-\\frac{25}{4}t^3$ i $\\Phi_2(x,y,t)=3xy+t^2y^3-3x^2(t+1)-t+3$, que són funcions polinòmiques i, per tant, de classe $\\mathcal{C}^\\infty$. La jacobiana respecte de les variables que volem aïllar, $(x,y)$, és $\\frac{\\partial(\\Phi_1,\\Phi_2)}{\\partial(x,y)}=\\begin{pmatrix}3tx^2+y^2&2xy+1\\\\3y-6x(t+1)&3x+3t^2y^2\\end{pmatrix}$.",
+        "En el punt $(1,0,0)$ aquesta matriu val $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}$, i el seu determinant és $0\\cdot3-1\\cdot(-6)=6\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen funcions $x(t)$ i $y(t)$ de classe $\\mathcal{C}^\\infty$ en un entorn de $t=0$ que satisfan el sistema, amb $x(0)=1$ i $y(0)=0$. Per tant, el sistema defineix localment $x$ i $y$ com a funcions derivables de $t$ al voltant de l'únic punt $(1,0,0)$. Com que la jacobiana és invertible, $x'(0)=y'(0)=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "la jacobiana és invertible, $x'(0)=y'(0)=0$",
+        "inici": 303,
+        "fi": 346,
+        "tipus": "conclusio",
+        "explicacio": "La invertibilitat de la jacobiana respecte de $(x,y)$ permet determinar les derivades implícites, però no implica que siguin nul·les. En derivar el sistema en $t=0$ s'obté $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}\\binom{x'(0)}{y'(0)}+\\binom{1}{-4}=\\binom00$, d'on $y'(0)=-1$ i $x'(0)=-\\frac76$.",
+        "correccio": "Cal dir que les derivades es determinen resolent el sistema obtingut per derivació implícita i que valen $x'(0)=-\\frac76$ i $y'(0)=-1$.",
+        "pista": "Quin sistema lineal s'obté en derivar respecte de $t$ les dues equacions i avaluar-les en $(x,y,t)=(1,0,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la jacobiana, la comprovació que el determinant val $6$ i l'aplicació del teorema de la funció implícita són correctes. Només és incorrecta l'afirmació final sobre $x'(0)$ i $y'(0)$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que la jacobiana és invertible, $x'(0)=y'(0)=0$.",
+            "defensa": "La invertibilitat de la jacobiana respecte de $(x,y)$ garanteix l'existència i la regularitat de les funcions implícites, però no que les seves derivades siguin nul·les. Derivant el sistema respecte de $t$ en $(1,0,0)$ s'obté $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}\\binom{x'(0)}{y'(0)}=-\\binom{1}{-4}=\\binom{-1}{4}$. Per tant, $y'(0)=-1$ i $x'(0)=-7/6$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió sobre les derivades és falsa i no es dedueix de la invertibilitat de la jacobiana. Els valors correctes són $x'(0)=-7/6$ i $y'(0)=-1$, no pas zero."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20134,
+              "input_tokens": 4595,
+              "output_tokens": 2360,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4182,
+              "input_tokens": 3304,
+              "output_tokens": 563,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que la jacobiana és invertible, $x'(0)=y'(0)=0$.",
+                "defensa": "La invertibilitat de la jacobiana respecte de $(x,y)$ garanteix l'existència i la regularitat de les funcions implícites, però no que les seves derivades siguin nul·les. Derivant el sistema respecte de $t$ en $(1,0,0)$ s'obté $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}\\binom{x'(0)}{y'(0)}=-\\binom{1}{-4}=\\binom{-1}{4}$. Per tant, $y'(0)=-1$ i $x'(0)=-7/6$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió sobre les derivades és falsa i no es dedueix de la invertibilitat de la jacobiana. Els valors correctes són $x'(0)=-7/6$ i $y'(0)=-1$, no pas zero."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina adequadament l'únic punt solució, calcula la jacobiana respecte de $(x,y)$, comprova que el determinant val $6\\neq 0$ i aplica correctament el teorema de la funció implícita.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3634,
+          "input_tokens": 2283,
+          "output_tokens": 546,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1362,
+          "input_tokens": 2577,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411229.2719347
+}

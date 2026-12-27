@@ -1,0 +1,196 @@
+{
+  "id": "9314c84b3b9a",
+  "exercici": "t4-4",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades respecte de t",
+      "pas": "derivades_t",
+      "fragments": [
+        "Aplicant la regla de la cadena respecte de $t$ a cada sumand, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$.",
+        "En efecte, $\\frac{\\partial}{\\partial t}[-c f'(x-ct)]=c^2f''(x-ct)$ i $\\frac{\\partial}{\\partial t}[c g'(x+ct)]=c^2g''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$."
+      ]
+    },
+    {
+      "titol": "Derivades respecte de x",
+      "pas": "derivades_x",
+      "fragments": [
+        "Com que $\\frac{\\partial}{\\partial x}(x-ct)=\\frac{\\partial}{\\partial x}(x+ct)=1$, la regla de la cadena dona $\\varphi_x(x,t)=f'(x-ct)+g'(x+ct)$.",
+        "Derivant novament respecte de $x$, obtenim $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$. Així, aquesta és la segona derivada parcial de $\\varphi$ respecte de $x$."
+      ],
+      "fragments_errats": [
+        "Com que $\\frac{\\partial}{\\partial x}(x-ct)=\\frac{\\partial}{\\partial x}(x+ct)=1$, la regla de la cadena dona $\\varphi_x(x,t)=f'(x-ct)+g'(x+ct)$.",
+        "Derivant novament respecte de $x$, obtenim $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$. Així, aquesta segona derivada parcial de $\\varphi$ respecte de $x$ és contínua."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "aquesta segona derivada parcial de $\\varphi$ respecte de $x$ és contínua",
+        "inici": 90,
+        "fi": 162,
+        "tipus": "conclusio",
+        "explicacio": "Que $f$ i $g$ siguin dues vegades diferenciables no implica que les seves segones derivades siguin contínues. Per exemple, si $g=0$ i $f(u)=u^4\\sin(1/u)$ per a $u\\ne0$, amb $f(0)=0$, aleshores $f$ és dues vegades diferenciable però $f''$ no és contínua a $0$; prenent $t=0$, tampoc no ho és $\\varphi_{xx}(x,0)=f''(x)$.",
+        "correccio": "Cal dir: «Així, aquesta és la segona derivada parcial de $\\varphi$ respecte de $x$». No se'n pot afirmar la continuïtat sense suposar que $f$ i $g$ són de classe $C^2$.",
+        "pista": "Què obtens si prens $g=0$, $f(0)=0$ i $f(u)=u^4\\sin(1/u)$ per a $u\\ne0$, calcules $f''(0)$ i compares aquest valor amb $f''(u)$ quan $u\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de $\\varphi_x$ i $\\varphi_{xx}$ són correctes. L'únic error és afirmar la continuïtat de $\\varphi_{xx}$, que no es dedueix de les hipòtesis i pot ser falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, aquesta segona derivada parcial de $\\varphi$ respecte de $x$ és contínua.",
+            "defensa": "La fórmula $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$ és correcta, però de les hipòtesis només se sap que $f$ i $g$ són dues vegades diferenciables, no que $f''$ i $g''$ siguin contínues. De fet, prenent $g=0$ i $f(0)=0$, $f(u)=u^4\\sin(1/u)$ per a $u\\ne0$, la funció $f$ és dues vegades diferenciable, però $f''$ no és contínua a $0$; per tant, $\\varphi_{xx}(x,t)=f''(x-ct)$ no és contínua als punts amb $x-ct=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de les derivades segones no implica que siguin contínues. Caldria suposar que $f$ i $g$ són de classe $C^2$ per poder concloure directament la continuïtat de $\\varphi_{xx}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15431,
+              "input_tokens": 4292,
+              "output_tokens": 1917,
+              "cached_tokens": 4133
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5885,
+              "input_tokens": 2789,
+              "output_tokens": 761,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, aquesta segona derivada parcial de $\\varphi$ respecte de $x$ és contínua.",
+                "defensa": "La fórmula $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$ és correcta, però de les hipòtesis només se sap que $f$ i $g$ són dues vegades diferenciables, no que $f''$ i $g''$ siguin contínues. De fet, prenent $g=0$ i $f(0)=0$, $f(u)=u^4\\sin(1/u)$ per a $u\\ne0$, la funció $f$ és dues vegades diferenciable, però $f''$ no és contínua a $0$; per tant, $\\varphi_{xx}(x,t)=f''(x-ct)$ no és contínua als punts amb $x-ct=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de les derivades segones no implica que siguin contínues. Caldria suposar que $f$ i $g$ són de classe $C^2$ per poder concloure directament la continuïtat de $\\varphi_{xx}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Substituir a l'equació",
+      "pas": "substituir",
+      "fragments": [
+        "Substituïm les derivades calculades en el membre esquerre de l'equació: $\\frac{1}{c^2}\\varphi_{tt}-\\varphi_{xx}=\\frac{1}{c^2}\\left(c^2f''(x-ct)+c^2g''(x+ct)\\right)-\\left(f''(x-ct)+g''(x+ct)\\right)$.",
+        "Simplificant, resulta $f''(x-ct)+g''(x+ct)-f''(x-ct)-g''(x+ct)=0$. Per tant, $\\varphi$ satisfà l'equació d'ones $\\frac{1}{c^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$."
+      ],
+      "fragments_errats": [
+        "Substituïm les derivades calculades en el membre esquerre de l'equació: $\\frac{1}{c^2}\\varphi_{tt}-\\varphi_{xx}=\\frac{1}{c^2}\\left(c^2f''(x-ct)+c^2g''(x+ct)\\right)-\\left(f''(x-ct)+g''(x+ct)\\right)$.",
+        "Simplificant, resulta $f''(x-ct)+g''(x+ct)-f''(x-ct)-g''(x+ct)=0$. Per tant, el mateix càlcul és vàlid si $c=c(x,t)>0$ és una funció: $\\varphi$ satisfà l'equació d'ones $\\frac{1}{c(x,t)^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "el mateix càlcul és vàlid si $c=c(x,t)>0$ és una funció",
+        "inici": 77,
+        "fi": 132,
+        "tipus": "hipotesi",
+        "explicacio": "Les derivades calculades anteriorment fan servir que $c$ és constant; si depèn de $(x,t)$, la regla de la cadena produeix termes amb derivades de $c$. Per exemple, amb $c(x,t)=e^t$, $f(s)=s$ i $g(s)=0$, tenim $\\varphi=x-te^t$ i, en $(0,0)$, $\\frac{1}{c^2}\\varphi_{tt}-\\varphi_{xx}=-2\\neq0$.",
+        "correccio": "Cal mantenir la hipòtesi que $c>0$ és constant i concloure únicament que, en aquest cas, $\\varphi$ satisfà l'equació d'ones indicada.",
+        "pista": "Quin valor pren el membre esquerre en $(0,0)$ si fas $c(x,t)=e^t$, $f(s)=s$ i $g(s)=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La substitució i la simplificació fins a obtenir zero són correctes per a una constant $c>0$. L'únic problema és la generalització final a $c=c(x,t)$, que no se segueix del càlcul i és falsa en general.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, el mateix càlcul és vàlid si $c=c(x,t)>0$ és una funció: $\\varphi$ satisfà l'equació d'ones $\\frac{1}{c(x,t)^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$.",
+            "defensa": "Si se substitueix la constant $c$ per una funció $c(x,t)$ en $\\varphi(x,t)=f(x-tc(x,t))+g(x+tc(x,t))$, les derivades interiors ja no són simplement $-c$, $c$ i $1$: apareixen derivades de $c$. La conclusió tampoc no és certa en general. Per exemple, prenent $c(x,t)=e^t>0$, $f(s)=s$ i $g(s)=0$, s'obté $\\varphi(x,t)=x-te^t$. Aleshores $\\varphi_{tt}=-(t+2)e^t$ i $\\varphi_{xx}=0$, de manera que $\\frac{1}{c(x,t)^2}\\varphi_{tt}-\\varphi_{xx}=-(t+2)e^{-t}$, que no és idènticament zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El càlcul anterior depèn essencialment que $c$ sigui constant. Si $c$ depèn de $x$ o de $t$, la regla de la cadena i la regla del producte generen termes amb $c_x$, $c_t$ i derivades d'ordre superior de $c$. Per tant, no es poden reutilitzar les derivades calculades anteriorment i la generalització a una velocitat variable és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22493,
+              "input_tokens": 4295,
+              "output_tokens": 2874,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6547,
+              "input_tokens": 3007,
+              "output_tokens": 763,
+              "cached_tokens": 2448
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, el mateix càlcul és vàlid si $c=c(x,t)>0$ és una funció: $\\varphi$ satisfà l'equació d'ones $\\frac{1}{c(x,t)^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$.",
+                "defensa": "Si se substitueix la constant $c$ per una funció $c(x,t)$ en $\\varphi(x,t)=f(x-tc(x,t))+g(x+tc(x,t))$, les derivades interiors ja no són simplement $-c$, $c$ i $1$: apareixen derivades de $c$. La conclusió tampoc no és certa en general. Per exemple, prenent $c(x,t)=e^t>0$, $f(s)=s$ i $g(s)=0$, s'obté $\\varphi(x,t)=x-te^t$. Aleshores $\\varphi_{tt}=-(t+2)e^t$ i $\\varphi_{xx}=0$, de manera que $\\frac{1}{c(x,t)^2}\\varphi_{tt}-\\varphi_{xx}=-(t+2)e^{-t}$, que no és idènticament zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El càlcul anterior depèn essencialment que $c$ sigui constant. Si $c$ depèn de $x$ o de $t$, la regla de la cadena i la regla del producte generen termes amb $c_x$, $c_t$ i derivades d'ordre superior de $c$. Per tant, no es poden reutilitzar les derivades calculades anteriorment i la generalització a una velocitat variable és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta. Calcula adequadament totes les derivades parcials mitjançant la regla de la cadena i verifica per substitució que el membre esquerre de l'equació d'ones és zero. Només hi ha una imprecisió menor en la descripció inicial del nombre d'aplicacions de la regla de la cadena.",
+    "problemes": [
+      {
+        "fragment": 1,
+        "cita": "Aplicando dues vegades la regla de la cadena respecte de $t$, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$.",
+        "gravetat": "imprecisio",
+        "explicacio": "Per obtenir $\\varphi_t$ la regla de la cadena s'aplica una vegada a cadascun dels dos sumands, no dues vegades successivament. Aplicar-la successivament dues vegades correspondria al càlcul de $\\varphi_{tt}$. La fórmula obtinguda és, tanmateix, correcta."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3193,
+          "input_tokens": 2058,
+          "output_tokens": 498,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3391,
+          "input_tokens": 2290,
+          "output_tokens": 361,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 1,
+            "cita": "Aplicando dues vegades la regla de la cadena respecte de $t$, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$.",
+            "gravetat": "imprecisio",
+            "explicacio": "Per obtenir $\\varphi_t$ la regla de la cadena s'aplica una vegada a cadascun dels dos sumands, no dues vegades successivament. Aplicar-la successivament dues vegades correspondria al càlcul de $\\varphi_{tt}$. La fórmula obtinguda és, tanmateix, correcta."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411284.136548
+}

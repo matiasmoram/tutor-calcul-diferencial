@@ -1,0 +1,182 @@
+{
+  "id": "d888d44d4fcb",
+  "exercici": "t4-17a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,t)=(x-2y-z,\\,x+yt)$, de manera que el sistema equival a $\\Phi(x,y,z,t)=(0,0)$.",
+        "Respectant l'ordre de les coordenades $(x,y,z,t)$, tenim $\\Phi(1,1,-1,-1)=(1-2+1,\\,1-1)=(0,0)$. Per tant, $(1,1,-1,-1)$ és una solució del sistema."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,t)=(x-2y-z,\\,x+yt)$, de manera que el sistema equival a $\\Phi(x,y,z,t)=(0,0)$.",
+        "Respectant l'ordre de les coordenades $(x,y,z,t)$, tenim $\\Phi(1,1,-1,-1)=(1-2+1,\\,1-1)=(0,0)$. Per tant, $(1,1,-1,-1)$ és l'única solució del sistema."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és l'única solució del sistema",
+        "inici": 120,
+        "fi": 150,
+        "tipus": "conclusio",
+        "explicacio": "La comprovació feta només demostra que el punt donat és una solució, no que sigui l'única. Per exemple, $(0,1,-2,0)$ també satisfà les dues equacions, ja que $0-2+2=0$ i $0+1\\cdot 0=0$.",
+        "correccio": "Hauria de dir que $(1,1,-1,-1)$ és una solució del sistema.",
+        "pista": "Què obtens en substituir el punt $(0,1,-2,0)$ en cadascuna de les dues equacions?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La definició de $\\Phi$ i la comprovació que $(1,1,-1,-1)$ és una solució són correctes, però la conclusió d'unicitat és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $(1,1,-1,-1)$ és l'única solució del sistema.",
+            "defensa": "L'avaluació anterior només comprova que el punt satisfà les dues equacions. De fet, no és únic: per exemple, $(0,0,0,0)$ també satisfà el sistema, ja que $0-0-0=0$ i $0+0\\cdot 0=0$. Més encara, prop del punt donat, per a qualsevol $(x,y)$ amb $y\\neq 0$ es poden prendre $z=x-2y$ i $t=-x/y$. Per tant, la defensa de la unicitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De comprovar que un punt és solució no se'n dedueix que sigui l'única. El sistema té infinites solucions; el que es pretén demostrar posteriorment és la unicitat local de $(z,t)$ com a funcions de cada $(x,y)$ proper a $(1,1)$, no pas la unicitat del punt complet $(x,y,z,t)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6450,
+              "input_tokens": 7095,
+              "output_tokens": 643,
+              "cached_tokens": 6938
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4382,
+              "input_tokens": 5398,
+              "output_tokens": 491,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $(1,1,-1,-1)$ és l'única solució del sistema.",
+                "defensa": "L'avaluació anterior només comprova que el punt satisfà les dues equacions. De fet, no és únic: per exemple, $(0,0,0,0)$ també satisfà el sistema, ja que $0-0-0=0$ i $0+0\\cdot 0=0$. Més encara, prop del punt donat, per a qualsevol $(x,y)$ amb $y\\neq 0$ es poden prendre $z=x-2y$ i $t=-x/y$. Per tant, la defensa de la unicitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De comprovar que un punt és solució no se'n dedueix que sigui l'única. El sistema té infinites solucions; el que es pretén demostrar posteriorment és la unicitat local de $(z,t)$ com a funcions de cada $(x,y)$ proper a $(1,1)$, no pas la unicitat del punt complet $(x,y,z,t)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Menor respecte de $(z,t)$",
+      "pas": "menor",
+      "fragments": [
+        "Com que volem expressar $(z,t)$ en funció de $(x,y)$, calculem la matriu de derivades respecte de $(z,t)$: $\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&y\\end{pmatrix}$.",
+        "El seu determinant és $-y$ i, en el punt donat, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=-1\\neq 0$. Per tant, el menor corresponent a les variables $(z,t)$ és no nul en aquest punt."
+      ]
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Les components de $\\Phi$ són polinomis i, per tant, $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. Com que $\\Phi(1,1,-1,-1)=(0,0)$ i el determinant respecte de $(z,t)$ no és nul, es compleixen totes les hipòtesis del teorema de la funció implícita.",
+        "Així, existeix un entorn $\\Omega$ de $(1,1)$ i una funció $(g_1,g_2)\\in\\mathcal{C}^{\\infty}(\\Omega)$ tal que $(g_1(1,1),g_2(1,1))=(-1,-1)$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$. Per tant, el sistema defineix localment i de manera única les funcions diferenciables $z=g_1(x,y)$ i $t=g_2(x,y)$ al voltant del punt donat."
+      ],
+      "fragments_errats": [
+        "Les components de $\\Phi$ són polinomis i, per tant, $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. Com que $\\Phi(1,1,-1,-1)=(0,0)$ i el determinant respecte de $(z,t)$ no és nul, es compleixen totes les hipòtesis del teorema de la funció implícita.",
+        "Així, podem prendre $\\Omega=\\mathbb{R}^2$ i una funció $(g_1,g_2)\\in\\mathcal{C}^{\\infty}(\\Omega)$ tal que $(g_1(1,1),g_2(1,1))=(-1,-1)$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$. Per tant, el sistema defineix localment i de manera única les funcions diferenciables $z=g_1(x,y)$ i $t=g_2(x,y)$ al voltant del punt donat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "podem prendre $\\Omega=\\mathbb{R}^2$",
+        "inici": 6,
+        "fi": 41,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció implícita només proporciona les funcions en algun entorn de $(1,1)$, no en tot $\\mathbb{R}^2$. De fet, per a $(x,y)=(1,0)$, la segona equació esdevé $1+0t=0$, que no té cap solució, de manera que $g_2$ no es pot definir allí.",
+        "correccio": "Cal dir que existeix un entorn $\\Omega$ de $(1,1)$ i una funció $(g_1,g_2)$ definida en aquest entorn.",
+        "pista": "Què obtens en substituir $(x,y)=(1,0)$ a la segona equació i intentar determinar $t$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació local del teorema de la funció implícita és correcta, però se n'exagera injustificadament l'abast en afirmar que l'entorn pot ser tot $\\mathbb{R}^2$. Cal substituir aquesta afirmació per l'existència d'algun entorn obert $\\Omega$ de $(1,1)$; en aquest entorn, les funcions són $g_1(x,y)=x-2y$ i $g_2(x,y)=-x/y$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, podem prendre $\\Omega=\\mathbb{R}^2$ i una funció $(g_1,g_2)\\in\\mathcal{C}^{\\infty}(\\Omega)$ tal que $(g_1(1,1),g_2(1,1))=(-1,-1)$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$.",
+            "defensa": "El teorema de la funció implícita només proporciona algun entorn obert $\\Omega$ de $(1,1)$, no permet prendre necessàriament tot $\\mathbb{R}^2$. En aquest sistema, les equacions obliguen $g_1(x,y)=x-2y$ i, quan $y\\neq0$, $g_2(x,y)=-x/y$. Aquesta segona expressió no es pot estendre a tot $\\mathbb{R}^2$ satisfent el sistema: per exemple, en $(x,y)=(1,0)$, la segona equació seria $1+0\\,g_2(1,0)=0$, que és impossible. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que es pugui prendre $\\Omega=\\mathbb{R}^2$ i obtenir una solució global. Només es pot assegurar un entorn de $(1,1)$ contingut, per exemple, en la regió $y\\neq0$. La conclusió local i d'unicitat de l'última frase sí que és correcta i se segueix directament del teorema aplicat amb les hipòtesis comprovades al fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10046,
+              "input_tokens": 7104,
+              "output_tokens": 1188,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5246,
+              "input_tokens": 5787,
+              "output_tokens": 650,
+              "cached_tokens": 5179
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, podem prendre $\\Omega=\\mathbb{R}^2$ i una funció $(g_1,g_2)\\in\\mathcal{C}^{\\infty}(\\Omega)$ tal que $(g_1(1,1),g_2(1,1))=(-1,-1)$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$.",
+                "defensa": "El teorema de la funció implícita només proporciona algun entorn obert $\\Omega$ de $(1,1)$, no permet prendre necessàriament tot $\\mathbb{R}^2$. En aquest sistema, les equacions obliguen $g_1(x,y)=x-2y$ i, quan $y\\neq0$, $g_2(x,y)=-x/y$. Aquesta segona expressió no es pot estendre a tot $\\mathbb{R}^2$ satisfent el sistema: per exemple, en $(x,y)=(1,0)$, la segona equació seria $1+0\\,g_2(1,0)=0$, que és impossible. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que es pugui prendre $\\Omega=\\mathbb{R}^2$ i obtenir una solució global. Només es pot assegurar un entorn de $(1,1)$ contingut, per exemple, en la regió $y\\neq0$. La conclusió local i d'unicitat de l'última frase sí que és correcta i se segueix directament del teorema aplicat amb les hipòtesis comprovades al fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova que el punt satisfà el sistema, calcula el menor jacobià respecte de les variables que es volen aïllar, verifica que el determinant és no nul, justifica la regularitat de \\Phi i aplica correctament el teorema de la funció implícita, incloent-hi la unicitat local.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4216,
+          "input_tokens": 4790,
+          "output_tokens": 564,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1550,
+          "input_tokens": 5089,
+          "output_tokens": 97,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411144.1398375
+}

@@ -1,0 +1,188 @@
+{
+  "id": "37e92a7a4113",
+  "exercici": "t4-2",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades primeres",
+      "pas": "primeres",
+      "fragments": [
+        "Si $y\\neq 0$, derivem amb les regles habituals i obtenim $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$.",
+        "Sobre l'eix $y=0$ cal aplicar la definició de derivada parcial: $f_x(x,0)=\\lim_{h\\to0}\\frac{f(x+h,0)-f(x,0)}{h}=0$.",
+        "Anàlogament, $f_y(x,0)=\\lim_{k\\to0}\\frac{f(x,k)-f(x,0)}{k}=\\lim_{k\\to0}xk\\sin(1/k)=0$, ja que $|xk\\sin(1/k)|\\leq |xk|\\to0$.",
+        "Per tant, $f_x(x,y)=\\begin{cases}y^2\\sin(1/y)&y\\neq0,\\\\0&y=0,\\end{cases}$ i $f_y(x,y)=\\begin{cases}2xy\\sin(1/y)-x\\cos(1/y)&y\\neq0,\\\\0&y=0.\\end{cases}$"
+      ],
+      "fragments_errats": [
+        "Si $y\\neq 0$, derivem amb les regles habituals i obtenim $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$.",
+        "Sobre l'eix $y=0$ cal aplicar la definició de derivada parcial: $f_x(x,0)=\\lim_{h\\to0}\\frac{f(x+h,0)-f(x,0)}{h}=0$.",
+        "Anàlogament, $f_y(x,0)=\\lim_{k\\to0}\\frac{f(x,k)-f(x,0)}{k}=\\lim_{k\\to0}xk\\sin(1/k)=0$, aplicant el teorema de l'Hôpital a $x\\sin(1/k)/(1/k)$.",
+        "Per tant, $f_x(x,y)=\\begin{cases}y^2\\sin(1/y)&y\\neq0,\\\\0&y=0,\\end{cases}$ i $f_y(x,y)=\\begin{cases}2xy\\sin(1/y)-x\\cos(1/y)&y\\neq0,\\\\0&y=0.\\end{cases}$"
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "aplicant el teorema de l'Hôpital a $x\\sin(1/k)/(1/k)$",
+        "inici": 87,
+        "fi": 140,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El pas pretén obtenir el límit aplicant l'Hôpital al quocient indicat. Per a $x\\neq0$, el quocient de les derivades és $x\\cos(1/k)$, que no té límit quan $k\\to0$, de manera que el teorema no permet concloure que el límit valgui zero.",
+        "correccio": "Cal justificar el límit per comparació: $|xk\\sin(1/k)|\\leq |xk|\\to0$.",
+        "pista": "Quin és el quocient de les derivades del numerador i del denominador de $x\\sin(1/k)/(1/k)$, i quin límit té quan $k\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les fórmules de les derivades primeres són correctes, tant per a $y\\neq0$ com sobre l'eix $y=0$. L'únic problema és la justificació incorrecta del límit de $f_y(x,0)$ mitjançant l'Hôpital; el límit i la conclusió obtinguda són, però, correctes.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "aplicant el teorema de l'Hôpital a $x\\sin(1/k)/(1/k)$",
+            "defensa": "La igualtat $xk\\sin(1/k)=x\\sin(1/k)/(1/k)$ és correcta i el límit val efectivament $0$, perquè $|xk\\sin(1/k)|\\le |x||k|\\to0$. Tanmateix, la forma del quocient no és ni $0/0$ ni $\\infty/\\infty$: el numerador $x\\sin(1/k)$ és fitat i oscil·lant, mentre que el denominador $1/k$ divergeix lateralment. A més, el quocient de les derivades seria $x\\cos(1/k)$, que no té límit en general. Per tant, la defensa de l'aplicació de l'Hôpital no aguanta, encara que el valor final del límit sigui correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema de l'Hôpital no és aplicable a aquest quocient. El límit s'ha de justificar mitjançant l'acotació $|xk\\sin(1/k)|\\le |x||k|$ i el teorema del sandvitx."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14577,
+              "input_tokens": 5360,
+              "output_tokens": 1750,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5615,
+              "input_tokens": 3536,
+              "output_tokens": 677,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "aplicant el teorema de l'Hôpital a $x\\sin(1/k)/(1/k)$",
+                "defensa": "La igualtat $xk\\sin(1/k)=x\\sin(1/k)/(1/k)$ és correcta i el límit val efectivament $0$, perquè $|xk\\sin(1/k)|\\le |x||k|\\to0$. Tanmateix, la forma del quocient no és ni $0/0$ ni $\\infty/\\infty$: el numerador $x\\sin(1/k)$ és fitat i oscil·lant, mentre que el denominador $1/k$ divergeix lateralment. A més, el quocient de les derivades seria $x\\cos(1/k)$, que no té límit en general. Per tant, la defensa de l'aplicació de l'Hôpital no aguanta, encara que el valor final del límit sigui correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de l'Hôpital no és aplicable a aquest quocient. El límit s'ha de justificar mitjançant l'acotació $|xk\\sin(1/k)|\\le |x||k|$ i el teorema del sandvitx."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades creuades a l'origen",
+      "pas": "creuades_origen",
+      "fragments": [
+        "Seguint l'ordre dels subíndexs, $f_{xy}$ significa derivar primer respecte de $x$ i després respecte de $y$. Així, $f_{xy}(0,0)=\\frac{\\partial}{\\partial y}(f_x)(0,0)=\\lim_{k\\to0}\\frac{k^2\\sin(1/k)-0}{k}=\\lim_{k\\to0}k\\sin(1/k)=0$.",
+        "De la mateixa manera, $f_{yx}(0,0)=\\frac{\\partial}{\\partial x}(f_y)(0,0)=\\lim_{h\\to0}\\frac{f_y(h,0)-f_y(0,0)}{h}=\\lim_{h\\to0}\\frac{0}{h}=0$. Per tant, les dues derivades creuades coincideixen a l'origen i valen $f_{xy}(0,0)=f_{yx}(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "La hipòtesi de Schwarz no es compleix",
+      "pas": "hipotesi_falla",
+      "fragments": [
+        "Per a $y\\neq0$, derivant primer $f_x$ respecte de $y$ obtenim $f_{xy}(x,y)=2y\\sin(1/y)-\\cos(1/y)$. Derivant primer $f_y$ respecte de $x$ també resulta $f_{yx}(x,y)=2y\\sin(1/y)-\\cos(1/y)$.",
+        "Considerem la successió $(x_n,y_n)=(0,1/(n\\pi))$, que tendeix a $(0,0)$. En aquests punts, les dues derivades creuades valen $2y_n\\sin(1/y_n)-\\cos(1/y_n)=-\\cos(n\\pi)=(-1)^{n+1}$, successió que no té límit.",
+        "Com que aquest límit no existeix però $f_{xy}(0,0)=f_{yx}(0,0)=0$, les derivades creuades no són contínues a l'origen i, per tant, no poden ser contínues en cap entorn seu. Així, no se satisfà la hipòtesi de continuïtat del teorema de Schwarz ni la de la seva versió forta, encara que les derivades creuades coincideixen a $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Per a $y\\neq0$, derivant primer $f_x$ respecte de $y$ obtenim $f_{xy}(x,y)=2y\\sin(1/y)-\\cos(1/y)$. Derivant primer $f_y$ respecte de $x$ també resulta $f_{yx}(x,y)=2y\\sin(1/y)-\\cos(1/y)$.",
+        "Considerem la successió $(x_n,y_n)=(0,1/(n\\pi))$, que tendeix a $(0,0)$. En aquests punts, les dues derivades creuades valen $2y_n\\sin(1/y_n)-\\cos(1/y_n)=-\\cos(n\\pi)=(-1)^{n+1}$, successió que no té límit.",
+        "Com que aquest límit no existeix però $f_{xy}(0,0)=f_{yx}(0,0)=0$, les derivades creuades no són contínues a l'origen i, per tant, no poden ser contínues en cap punt de cap entorn seu. Així, no se satisfà la hipòtesi de continuïtat del teorema de Schwarz ni la de la seva versió forta, encara que les derivades creuades coincideixen a $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "no poden ser contínues en cap punt de cap entorn seu",
+        "inici": 131,
+        "fi": 183,
+        "tipus": "conclusio",
+        "explicacio": "La discontinuïtat a l'origen impedeix que les derivades creuades siguin contínues en tot un entorn, però no implica que siguin discontínues en cadascun dels seus punts. Per exemple, al voltant de $(0,1/\\pi)$ es compleix $y\\neq0$ i l'expressió $2y\\sin(1/y)-\\cos(1/y)$ és contínua.",
+        "correccio": "Hauria de dir que les derivades creuades no poden ser contínues en cap entorn de l'origen, és a dir, com a funcions definides sobre tot l'entorn.",
+        "pista": "Estudia la continuïtat de $2y\\sin(1/y)-\\cos(1/y)$ en un petit entorn del punt $(0,1/\\pi)$ que no talli l'eix $y=0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades creuades i la successió que prova la manca de continuïtat a l'origen són correctes. També és correcta la conclusió que no es compleixen les hipòtesis de continuïtat dels teoremes de Schwarz en cap entorn de l'origen. Només hi ha una afirmació intermèdia excessivament forta sobre la discontinuïtat en tots els punts dels entorns.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "no poden ser contínues en cap punt de cap entorn seu",
+            "defensa": "La manca de límit a l'origen només demostra que les derivades creuades no són contínues a $(0,0)$ i, per tant, que no són contínues en tot cap entorn de l'origen. No demostra que siguin discontínues en cada punt d'aquests entorns. De fet, en qualsevol punt amb $y\\neq0$, la funció $2y\\sin(1/y)-\\cos(1/y)$ és contínua, i qualsevol entorn de l'origen conté punts d'aquest tipus. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma erròniament que les derivades creuades no són contínues en cap punt de cap entorn de l'origen. El que s'ha justificat —i el que cal per descartar la hipòtesi de Schwarz— és que no són contínues a l'origen i, en conseqüència, no són contínues en tot un entorn de l'origen. En canvi, sí que són contínues en tots els punts amb $y\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15808,
+              "input_tokens": 5362,
+              "output_tokens": 1739,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6588,
+              "input_tokens": 4040,
+              "output_tokens": 744,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "no poden ser contínues en cap punt de cap entorn seu",
+                "defensa": "La manca de límit a l'origen només demostra que les derivades creuades no són contínues a $(0,0)$ i, per tant, que no són contínues en tot cap entorn de l'origen. No demostra que siguin discontínues en cada punt d'aquests entorns. De fet, en qualsevol punt amb $y\\neq0$, la funció $2y\\sin(1/y)-\\cos(1/y)$ és contínua, i qualsevol entorn de l'origen conté punts d'aquest tipus. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma erròniament que les derivades creuades no són contínues en cap punt de cap entorn de l'origen. El que s'ha justificat —i el que cal per descartar la hipòtesi de Schwarz— és que no són contínues a l'origen i, en conseqüència, no són contínues en tot un entorn de l'origen. En canvi, sí que són contínues en tots els punts amb $y\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Calcula adequadament les derivades primeres tant fora de l'eix com sobre $y=0$ mitjançant la definició, obté les dues derivades creuades a l'origen i comprova que coincideixen i valen $0$. També justifica correctament, amb una successió, que les derivades creuades no són contínues a l'origen i que, per tant, fallen les hipòtesis de continuïtat dels teoremes de Schwarz indicats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9529,
+          "input_tokens": 2785,
+          "output_tokens": 1291,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3454,
+          "input_tokens": 3350,
+          "output_tokens": 301,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411185.1988287
+}

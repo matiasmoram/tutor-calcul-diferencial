@@ -1,0 +1,182 @@
+{
+  "id": "2493e6fd7f28",
+  "exercici": "t4-15b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punt on avaluar la jacobiana",
+      "pas": "antiimatge",
+      "fragments": [
+        "Com que $f'$ és contínua i no s'anul·la a $\\mathbb{R}$, té signe constant; per tant, $f$ és estrictament monòtona i $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva.",
+        "Si $G(x_0,y_0)=(u_0,v_0)$, aleshores $f(x_0)=u_0$ i $-y_0+x_0f(x_0)=v_0$. Per tant, $x_0=f^{-1}(u_0)$ és únic i $y_0=x_0u_0-v_0$."
+      ],
+      "fragments_errats": [
+        "Com que $f'$ és contínua i no s'anul·la a $\\mathbb{R}$, té signe constant; per tant, $f$ és estrictament monòtona i $f:\\mathbb{R}\\to\\mathbb{R}$ és bijectiva.",
+        "Si $G(x_0,y_0)=(u_0,v_0)$, aleshores $f(x_0)=u_0$ i $-y_0+x_0f(x_0)=v_0$. Per tant, $x_0=f^{-1}(u_0)$ és únic i $y_0=x_0u_0-v_0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$f:\\mathbb{R}\\to\\mathbb{R}$ és bijectiva",
+        "inici": 116,
+        "fi": 156,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Que $f'$ sigui contínua i no s'anul·li implica que $f$ és estrictament monòtona, però no que sigui exhaustiva sobre tot $\\mathbb{R}$. Per exemple, $f(x)=e^x$ compleix $f'(x)>0$ per a tot $x$, però la seva imatge és $(0,\\infty)$; el teorema només dona bijectivitat sobre $f(\\mathbb{R})$.",
+        "correccio": "Cal dir que $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva.",
+        "pista": "Quina és la imatge de la funció $f(x)=e^x$, i quines hipòtesis de l'enunciat compleix?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació de l'antiimatge és correcta, però cal substituir l'afirmació de bijectivitat $f:\\mathbb{R}\\to\\mathbb{R}$ per la bijectivitat $f:\\mathbb{R}\\to f(\\mathbb{R})$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f:\\mathbb{R}\\to\\mathbb{R}$ és bijectiva.",
+            "defensa": "La continuïtat i la no-anul·lació de $f'$ sí que impliquen que $f'$ té signe constant i, per tant, que $f$ és estrictament monòtona i injectiva. Tanmateix, no impliquen que la seva imatge sigui tot $\\mathbb{R}$: per exemple, $f(x)=e^x$ compleix $f'(x)=e^x\\neq 0$ per a tot $x$, però $f(\\mathbb{R})=(0,\\infty)$. La defensa no aguanta pel que fa a la sobrejectivitat sobre $\\mathbb{R}$; només es pot concloure que $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma injustificadament que $f$ és sobrejectiva sobre $\\mathbb{R}$. Les hipòtesis només garanteixen que és estrictament monòtona i, doncs, bijectiva entre $\\mathbb{R}$ i la seva imatge $f(\\mathbb{R})$. Això no invalida el fragment 2, perquè $(u_0,v_0)\\in\\operatorname{Im}G$ garanteix que $u_0\\in f(\\mathbb{R})$, i la injectivitat garanteix la unicitat de $x_0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9586,
+              "input_tokens": 4698,
+              "output_tokens": 1091,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4797,
+              "input_tokens": 3014,
+              "output_tokens": 613,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f:\\mathbb{R}\\to\\mathbb{R}$ és bijectiva.",
+                "defensa": "La continuïtat i la no-anul·lació de $f'$ sí que impliquen que $f'$ té signe constant i, per tant, que $f$ és estrictament monòtona i injectiva. Tanmateix, no impliquen que la seva imatge sigui tot $\\mathbb{R}$: per exemple, $f(x)=e^x$ compleix $f'(x)=e^x\\neq 0$ per a tot $x$, però $f(\\mathbb{R})=(0,\\infty)$. La defensa no aguanta pel que fa a la sobrejectivitat sobre $\\mathbb{R}$; només es pot concloure que $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma injustificadament que $f$ és sobrejectiva sobre $\\mathbb{R}$. Les hipòtesis només garanteixen que és estrictament monòtona i, doncs, bijectiva entre $\\mathbb{R}$ i la seva imatge $f(\\mathbb{R})$. Això no invalida el fragment 2, perquè $(u_0,v_0)\\in\\operatorname{Im}G$ garanteix que $u_0\\in f(\\mathbb{R})$, i la injectivitat garanteix la unicitat de $x_0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobiana al punt",
+      "pas": "jacobiana",
+      "fragments": [
+        "Derivant les dues components de $G$, obtenim $JG(x,y)=\\begin{pmatrix}f'(x)&0\\\\ f(x)+xf'(x)&-1\\end{pmatrix}$.",
+        "Com que $f(x_0)=u_0$, en avaluar a l'antiimatge resulta $JG(x_0,y_0)=\\begin{pmatrix}f'(x_0)&0\\\\ u_0+x_0f'(x_0)&-1\\end{pmatrix}$. Així, aquesta és la jacobiana de $G$ al punt $G^{-1}(u_0,v_0)$."
+      ]
+    },
+    {
+      "titol": "Diferencial de la inversa",
+      "pas": "invertir",
+      "fragments": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$, de manera que podem aplicar el teorema de la funció inversa i escriure $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\ -(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$, de manera que podem aplicar el teorema de la funció inversa i escriure $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\ -(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$. Com que aquesta matriu no depèn de $v_0$, la funció $G^{-1}$ tampoc no depèn de $v_0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "la funció $G^{-1}$ tampoc no depèn de $v_0$",
+        "inici": 300,
+        "fi": 343,
+        "tipus": "logica",
+        "explicacio": "Que la diferencial tingui la mateixa expressió per a tots els valors de $v_0$ no implica que la funció sigui independent de $v_0$. De fet, $G^{-1}(u,v)=(f^{-1}(u),uf^{-1}(u)-v)$, de manera que la segona component varia amb $v$ i la seva derivada respecte de $v$ és $-1$.",
+        "correccio": "Cal mantenir només la fórmula de $DG^{-1}(u_0,v_0)$; la independència de la matriu respecte de $v_0$ no permet concloure que $G^{-1}$ sigui independent de $v_0$.",
+        "pista": "Fixa un mateix valor d'$u$ i calcula la diferència entre $G^{-1}(u,v_1)$ i $G^{-1}(u,v_2)$ quan $v_1\\neq v_2$: què obtens?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del determinant, l'aplicació del teorema de la funció inversa i la inversió de la matriu són correctes. Només és incorrecta la conclusió final sobre la independència respecte de $v_0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que aquesta matriu no depèn de $v_0$, la funció $G^{-1}$ tampoc no depèn de $v_0$.",
+            "defensa": "La independència de la jacobiana respecte de $v_0$ només indica que les derivades parcials no varien amb aquesta coordenada, no que la funció sigui independent de $v_0$. De fet, resolent explícitament, $G^{-1}(u,v)=(f^{-1}(u),u f^{-1}(u)-v)$, que sí que depèn de $v$; coherentment, la segona columna de $DG^{-1}$ és $(0,-1)^T$, no pas zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és falsa. Una derivada que no depèn d'una variable pot correspondre a una dependència afí en aquesta variable. En aquest cas, la segona component de $G^{-1}(u,v)$ conté el terme $-v$, de manera que $G^{-1}$ depèn efectivament de $v$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22616,
+              "input_tokens": 4695,
+              "output_tokens": 2363,
+              "cached_tokens": 4530
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4912,
+              "input_tokens": 3416,
+              "output_tokens": 568,
+              "cached_tokens": 2779
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que aquesta matriu no depèn de $v_0$, la funció $G^{-1}$ tampoc no depèn de $v_0$.",
+                "defensa": "La independència de la jacobiana respecte de $v_0$ només indica que les derivades parcials no varien amb aquesta coordenada, no que la funció sigui independent de $v_0$. De fet, resolent explícitament, $G^{-1}(u,v)=(f^{-1}(u),u f^{-1}(u)-v)$, que sí que depèn de $v$; coherentment, la segona columna de $DG^{-1}$ és $(0,-1)^T$, no pas zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa. Una derivada que no depèn d'una variable pot correspondre a una dependència afí en aquesta variable. En aquest cas, la segona component de $G^{-1}(u,v)$ conté el terme $-v$, de manera que $G^{-1}$ depèn efectivament de $v$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica de manera única l'antiimatge, calcula la jacobiana al punt adequat, comprova que el determinant no és nul, aplica correctament el teorema de la funció inversa i obté la matriu indicada a la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4725,
+          "input_tokens": 2386,
+          "output_tokens": 678,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1813,
+          "input_tokens": 2688,
+          "output_tokens": 84,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411149.8794458
+}

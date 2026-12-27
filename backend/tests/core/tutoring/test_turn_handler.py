@@ -137,6 +137,35 @@ async def test_asked_for_the_argument_already_a_refuted_closing_gets_a_hint(
     assert actions == ["demanar_justificacio", "pista"]
 
 
+async def test_with_every_step_done_a_refuted_closing_never_shows_the_conclusion(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    done = diagnosis_json(steps=dict.fromkeys(EX4C.step_ids, "completat"), intencio="mostra_treball")
+    stuck = diagnosis_json(
+        steps=dict.fromkeys(EX4C.step_ids, "completat"),
+        intencio="proposa_resultat",
+        nivell_desorientacio="encallat",
+        resultat_proposat="correcte",
+        resultat_justificat=True,
+    )
+    asks: JsonObject = {"text": "Com ho redactaries tot?"}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [done, stuck, stuck],
+            Stage.REPLY: [{"text": "Com ho conclouries?"}, CONGRATULATION, asks, CONGRATULATION, asks],
+            Stage.GUARD: [OK, REFUTED, OK, REFUTED, OK],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    actions = [
+        (await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))).trace.plan.action
+        for text in ("he fet els tres passos", "dona 0", "dona 0 i prou")
+    ]
+    assert actions == ["demanar_conclusio", "demanar_justificacio", "demanar_justificacio"]
+    assert not (await t.sessions.get(sid)).state.closed
+
+
 async def test_a_closing_no_draft_was_approved_for_does_not_close(session_provider: SQLModelSessionProvider) -> None:
     """With the guard out of order the student who did solve it waits for the next turn, and is told nothing."""
     unavailable: JsonObject = {"veredicte": "potser"}

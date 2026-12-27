@@ -106,7 +106,7 @@
   /* ---------- the component ---------- */
 
   function mountVisual(container, opts = {}) {
-    const S = { src: "", pieces: null, name: opts.name || "f", labels: opts.labels || PAIR, kind: "f", F: null, main: null, fns: [], thin: [], fa: null, faText: "",
+    const S = { src: "", pieces: null, mapPieces: null, name: opts.name || "f", labels: opts.labels || PAIR, kind: "f", F: null, main: null, fns: [], thin: [], fa: null, faText: "",
       a: null, p: [0.6, 0.4], cons: [], consText: "", curveRels: [], params: {}, spec: {}, mode: "nivells", view: "corbes", m: 1, fam: FAMILIES[0], dir: 0.3,
       own: true, paths: null, bound: null, win: [[-2, 2], [-2, 2]], levelText: "", levelsAsked: [], open: new Set(), asked: new Set(), plane: false, taylor: false, tail: "quotient", size: 0.6, jac: false,
       detCurve: false, linear: false, crit: null, cand: null, sample: null, lv: null, bd: null, snapped: false, shown: false, error: "" };
@@ -114,7 +114,11 @@
     const map = Vis.createMap({ onDrag, onPick, onView, onKey });
     const map2 = Vis.createMap({ onView: () => drawImage() });
     const surface = Vis.create3d();
-    const revealMode = opts.reveal || "free";
+    // "free" (the page), "ask" (first «Què creus que veuràs?»), "never", or "work": an exercise still being solved, where
+    // only f itself is on offer (its values, curves and graph on a path), and nothing computed from its limits or its
+    // derivatives. api.set({ reveal }) changes it when the exercise ends or another one starts.
+    let revealMode = opts.reveal || "free";
+    const working = () => revealMode === "work";
     let alive = true, frame = 0, inputTimer = 0;
 
     /* ---------- elements ---------- */
@@ -128,7 +132,7 @@
     el.params = h("div", { class: "vz-params" });
     el.fa = h("input", { type: "text", class: "field vz-fa", "aria-label": "Valor de la funció a a", inputmode: "decimal" });
     el.faRow = h("label", { class: "vz-fa-row" }, h("span", { class: "vz-label" }, "Valor a ", texNode("a")), el.fa);
-    el.cons = h("textarea", { class: "field vz-cons", rows: "2", spellcheck: "false", placeholder: "x^2 + y^2 <= 1", "aria-label": "Restriccions, una per línia" });
+    el.cons = h("textarea", { class: "field vz-cons", rows: "2", spellcheck: "false", placeholder: opts.compact ? null : "x^2 + y^2 <= 1", "aria-label": "Restriccions, una per línia" });
     el.consRow = h("label", { class: "vz-cons-row" }, h("span", { class: "vz-label", text: "Restriccions (una per línia)" }), el.cons);
     el.consError = h("div", { class: "vz-error", role: "alert" });
     el.others = h("div", { class: "seg vz-others", role: "group", "aria-label": "Funció" });
@@ -164,7 +168,7 @@
     function compile(text, { keepPieces = false } = {}) {
       // Throws ParseError. Builds S.F (with the value at a), S.main (what is drawn), S.kind.
       const src = text.trim();
-      if (!keepPieces) S.pieces = null;
+      if (!keepPieces) S.pieces = S.mapPieces = null;
       if (S.pieces) {
         const g = Vis.piecewise(S.pieces, varOpts());
         for (const p of g.parts) for (const n of p.params) addParam(n);
@@ -180,7 +184,7 @@
       if (isMap) {
         const parts = splitTop(src.slice(1, -1));
         parts.forEach((p) => Vis.parse(p, { vars: S.labels }).params.forEach(addParam));
-        S.fns = parts.map((p) => Vis.fn(p, varOpts()));
+        S.fns = parts.map((p, i) => (S.mapPieces ? Vis.piecewise(S.mapPieces[i], varOpts()) : Vis.fn(p, varOpts())));
         S.kind = "map"; S.fn = null; S.main = null; S.jetFn = null; S.thin = [];
         return;
       }
@@ -246,10 +250,11 @@
       if (has("labels") && o.labels) S.labels = o.labels;
       if (has("name")) S.name = o.name || "f";
       if (has("params") && o.params) { S.spec = o.params; S.params = {}; for (const [k, v] of Object.entries(o.params)) S.params[k] = typeof v === "number" ? { min: -3, max: 3, step: 0.05, value: v } : { min: -3, max: 3, step: 0.05, value: 1, ...v }; }
-      if (has("a") && o.a) { S.a = o.a.slice(); S.p = o.a.slice(); }
+      if (has("a") && o.a) { S.aPicked = false; S.a = o.a.slice(); S.p = o.a.slice(); }
       else if (has("a") && o.a === null && first) S.a = null;
       if (has("fa")) { S.fa = o.fa == null || o.fa === "" ? null : number(o.fa); S.faText = o.fa == null ? "" : String(o.fa); }
       if (has("pieces")) S.pieces = o.pieces;
+      if (has("mapPieces") || has("map") || has("f")) S.mapPieces = o.mapPieces || null;
       if (has("paths")) S.paths = o.paths;
       if (has("bound")) S.bound = o.bound;
       if (has("direction") && o.direction) S.dir = Math.atan2(o.direction[1], o.direction[0]);
@@ -286,7 +291,7 @@
       S.curveRels = [];
       for (const c of S.curvesText || []) { try { S.curveRels.push(Vis.relation(c, varOpts())); } catch { /* a curve in other variables */ } }
       if (!S.src.trim()) { S.kind = "none"; S.fn = null; S.main = null; S.F = null; return; }
-      parse(S.src, { keepPieces: !!S.pieces });
+      parse(S.src, { keepPieces: !!(S.pieces || S.mapPieces) });
     }
 
     function chooseWindow() {
@@ -294,13 +299,13 @@
       if (S.a) pts.push(S.a);
       if (S.kind === "map") {
         const box = opts.a || [];
-        S.win = Vis.autoWindow(null, S.cons.filter((c) => !c.eq || S.cons.length > 1), box.length ? [box] : [[0, 0]]);
+        S.win = Vis.autoWindow(null, S.cons.filter((c) => !c.eq || S.cons.length > 1), box.length ? [box] : S.curveRels.length ? [] : [[0, 0]], S.curveRels);
         if (S.labels[1] === "φ" || S.labels[1] === "t") { const r = S.win[0]; S.win = [[Math.min(0, r[0]), Math.max(2, r[1])], [-4, 4]]; }
-        if (!S.cons.length && !S.a) S.win = S.labels[1] === "φ" ? [[0, 2], [0, 6.3]] : [[-2, 2], [-2, 2]];
+        if (!S.cons.length && !S.curveRels.length && !S.a) S.win = S.labels[1] === "φ" ? [[0, 2], [0, 6.3]] : [[-2, 2], [-2, 2]];
       } else if (S.kind === "f") {
         const f = S.fn && !S.pieces ? S.fn : null;
-        S.win = Vis.autoWindow(f ? { jet: f.jet, hess: f.hess, f: f.f } : null, S.cons, pts);
-      } else S.win = Vis.autoWindow(null, S.cons, pts);
+        S.win = Vis.autoWindow(f ? { jet: f.jet, hess: f.hess, f: f.f } : null, S.cons, pts, S.curveRels);
+      } else S.win = Vis.autoWindow(null, S.cons, pts, S.curveRels);
       S.win = S.win.map((r) => [r[0], r[1]]);
       map.setWindow(...S.win);
     }
@@ -315,7 +320,7 @@
 
     function currentMode() {
       if (S.kind === "map") return "canvi";
-      if (S.kind === "none") return S.cons.length ? "regio" : "nivells";
+      if (S.kind === "none") return S.cons.length || S.curveRels.length ? "regio" : "nivells";
       return S.mode;
     }
 
@@ -338,7 +343,6 @@
         f.value = S.levelText;
         f.addEventListener("change", () => { S.levelText = f.value; S.levelsAsked = f.value.split(/[;\s]+/).map(number).filter((v) => v != null); base(); overlay(); });
         kids.push(h("label", { class: "vz-field" }, h("span", { class: "vz-label", text: "Nivell" }), f));
-        kids.push(...gradientControls());
       } else if (m === "limit") {
         if (S.paths) kids.push(check("Camí propi", S.own, (v) => { S.own = v; redraw(); }));
         if (S.own) {
@@ -350,26 +354,32 @@
           el.mOut = s.output;
           kids.push(sel, s);
         }
-        kids.push(check("Cercles", S.tail === "cercles", (v) => { S.tail = v ? "cercles" : "quotient"; strip(); }));
-        if (S.bound) kids.push(check("Fita", S.tail === "fita", (v) => { S.tail = v ? "fita" : "quotient"; strip(); }));
+        if (!working()) kids.push(check("Cercles", S.tail === "cercles", (v) => { S.tail = v ? "cercles" : "quotient"; strip(); }));
+        if (S.bound && !working()) kids.push(check("Fita", S.tail === "fita", (v) => { S.tail = v ? "fita" : "quotient"; strip(); }));
       } else if (m === "derivades") {
         const s = slider("Direcció", (S.dir * 180 / Math.PI + 360) % 360, 0, 359, 1, (v) => { S.dir = v * Math.PI / 180; overlay(); strip(); readout(); link3d(); }, (v) => `${txt(v, 0)}°`);
         el.dirSlider = s.input; el.dirOut = s.output;
-        kids.push(s, check("Pla tangent", S.plane, (v) => { S.plane = v; redraw(); }));
-        if (S.plane) kids.push(check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); }));
-        if (opts.taylor || S.taylorShown) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
+        // Where f has a value apart the plane of the partial derivatives may not be tangent: the student decides.
+        kids.push(s);
+        if (!working()) {
+          const error = check("Error del pla tangent", S.tail === "error", (v) => { S.tail = v ? "error" : "quotient"; strip(); });
+          error.hidden = !S.plane;
+          kids.push(check(S.fa != null || S.pieces ? "Pla tangent candidat" : "Pla tangent", S.plane, (v) => { S.plane = v; error.hidden = !v; redraw(); }), error);
+        }
+        if ((opts.taylor || S.taylorShown) && !working()) kids.push(check("Taylor d'ordre 2", S.taylor, (v) => { S.taylor = v; redraw(); }));
         if (S.a && Math.hypot(S.p[0] - S.a[0], S.p[1] - S.a[1]) > 1e-9) kids.push(button(`Torna a ${point2(S.a)}`, () => { S.p = S.a.slice(); redraw(); }));
       } else if (m === "extrems") {
-        if (S.cons.length) kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
+        if (S.cons.length && !working()) kids.push(check("f a la vora", S.tail === "vora" || S.tail === "quotient", (v) => { S.tail = v ? "vora" : "off"; strip(); }));
       } else if (m === "canvi") {
         kids.push(slider("Quadradet", S.size, 0.05, 2, 0.05, (v) => { S.size = v; overlay(); drawImage(); }, (v) => txt(v, 2)));
-        kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }), check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+        if (!working()) {
+          kids.push(check("DF(a)", S.linear, (v) => { S.linear = v; drawImage(); }));
+          kids.push(check("det JF = 0", S.detCurve, (v) => { S.detCurve = v; base(); drawImage(); }));
+        }
       }
       el.ctl.replaceChildren(...kids);
       el.ctl.hidden = !kids.length;
     }
-
-    function gradientControls() { return []; }
 
     function bar() {
       const list = modeList();
@@ -434,8 +444,7 @@
       const line = (rel) => Vis.segments(Vis.sample(rel.g.f, X, Y, 121, 121), 0);
       for (const r of S.thin) thin.push(line(r));
       const curves = [];
-      const cons = S.cons.concat(S.curveRels);
-      for (const c of S.kind === "map" ? S.cons : cons) if (!c.eq || S.kind !== "f" || true) curves.push({ segs: line(c), dash: c.strict ? [4, 5] : [], width: c.eq ? 3 : 2.2 });
+      for (const c of S.cons.concat(S.curveRels)) curves.push({ segs: line(c), dash: c.strict ? [4, 5] : [], width: c.eq ? 3 : 2.2 });
       const inequalities = S.cons.filter((c) => !c.eq);
       const inside = inequalities.length ? (x, y) => inequalities.every((c) => c.h(x, y) <= 0) : null;
       const scene = { axes: S.labels, sample: S.sample, levels: S.lv?.list || [], lo: S.lv?.lo, hi: S.lv?.hi, veil: inside, thin, curves };
@@ -458,7 +467,7 @@
       const v = F(...S.p);
       if (m === "nivells") {
         if (Number.isFinite(v)) o.levelAt = v;
-        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: S.jetFn.grad(...S.p), kind: "point", label: "∇f" });
+        if (S.open.has("grad")) o.arrows.push({ from: S.p, vec: gradAt(S.p), kind: "point", label: "∇f" });
         o.handles.push({ id: "point", p: S.p, kind: "point" });
       } else if (m === "limit") {
         const a = limitPoint();
@@ -474,7 +483,7 @@
         o.arrows.push({ from: S.p, vec: u, px: len / map.unitsPerPixel(), kind: "ink", label: "u" });
         o.handles.push({ id: "dir", p: [S.p[0] + u[0] * len, S.p[1] + u[1] * len], kind: "ink", r: 6 });
         if (S.open.has("grad")) {
-          const g = S.jetFn.grad(...S.p), n = Math.hypot(...g);
+          const g = gradAt(S.p), n = Math.hypot(...g);
           if (n > 1e-12) { o.arrows.push({ from: S.p, vec: g, kind: "point", label: "∇f" }); away[0] += g[0] / n; away[1] += g[1] / n; }
         }
         // The name of the point goes on the side where no arrow leaves it.
@@ -508,6 +517,19 @@
     }
 
     /* ---------- points and paths ---------- */
+
+    /* The gradient of f with the values it has apart. The derivatives of the formula are those of f only where the formula
+       holds around the point: at the special point, on a curve with another value or at a corner, the quotients decide. */
+    const apart = (p) => (S.a && S.fa != null && Math.abs(p[0] - S.a[0]) < 1e-12 && Math.abs(p[1] - S.a[1]) < 1e-12) || !S.jetFn.regular(...p);
+    const gradAt = (p) => Vis.gradient(S.F, apart(p) ? null : S.jetFn.jet, p);
+
+    function firstPoint() {
+      // The point of the problem or, without one, a point off the centre: nothing degenerate sits on it.
+      if (S.a) return S.a.slice();
+      if (S.kind === "none") return S.p;  // nothing is computed there
+      const [X, Y] = S.win, [u, v] = S.kind === "map" ? [0.62, 0.58] : [0.65, 0.6];
+      return [X[0] + (X[1] - X[0]) * u, Y[0] + (Y[1] - Y[0]) * v];
+    }
 
     const limitPoint = () => S.a || S.p;
     const clipPath = (a, reach) => (p) => (Math.abs(p[0] - a[0]) < reach * 1.2 && Math.abs(p[1] - a[1]) < reach * 1.2 ? p : [NaN, NaN]);
@@ -624,7 +646,7 @@
         S.dir += (e.key === "[" ? 1 : -1) * Math.PI / 36;
         if (el.dirSlider) { const q = (S.dir * 180 / Math.PI + 720) % 360; el.dirSlider.value = q; el.dirOut.textContent = `${txt(q, 0)}°`; }
         overlay(); strip(); readout(); link3d();
-      } else if (e.key === "Enter" && m === "limit" && !S.a) { e.preventDefault(); S.a = S.p.slice(); redraw(); changed("a"); }
+      } else if (e.key === "Enter" && m === "limit" && !S.a) { e.preventDefault(); S.a = S.p.slice(); S.aPicked = true; redraw(); changed("a"); }
     }
 
     /* ---------- strip ---------- */
@@ -635,7 +657,7 @@
       if (S.kind === "f" && S.F) {
         if (m === "limit") spec = limitStrip();
         else if (m === "derivades") spec = S.plane && S.tail === "error" ? errorStrip() : quotientStrip();
-        else if (m === "extrems" && S.cons.length && S.tail !== "off") spec = boundaryStrip();
+        else if (m === "extrems" && S.cons.length && S.tail !== "off" && !working()) spec = boundaryStrip();
       }
       el.stripBox.hidden = !spec;
       if (spec) drawStrip(el.strip, spec);
@@ -663,7 +685,7 @@
         for (let k = 0; k <= n; k++) { const t = -T + (2 * T * k) / n, q = S.fam.at(t, S.m); if (Math.abs(t) < 1e-12) { x.push(0); y.push(NaN); continue; } x.push(t); y.push(F(a[0] + q[0], a[1] + q[1])); }
         out.push({ x, y, color: "point" });
       }
-      return { curves: out, zero: S.paths && !S.own ? 0 : 0, xlabel: "t → 0", empty: "Sense valors al camí" };
+      return { curves: out, zero: 0, xlabel: "t → 0", empty: "Sense valors al camí" };
     }
 
     function boundStrip(a) {
@@ -724,7 +746,7 @@
     function readout() {
       const m = currentMode();
       let t = "";
-      if (S.kind === "none") t = S.cons.length ? regionText() : "Escriu una funció de x i y.";
+      if (S.kind === "none") t = currentMode() === "regio" ? regionText() : "Escriu una funció de x i y.";
       else if (m === "canvi") t = mapText();
       else if (!S.F) t = S.error ? "" : "Escriu una funció de x i y.";
       else {
@@ -735,7 +757,7 @@
         else if (m === "derivades") {
           t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
           if (S.open.has("slope")) { const g = Vis.directional(S.F, p, v, [Math.cos(S.dir), Math.sin(S.dir)]); t += Number.isFinite(g.value) ? ` · pendent ≈ ${txt(g.value)}` : " · sense pendent numèric"; }
-        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapped ? " (a la vora)" : ""}`;
+        } else t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}${S.snapped ? " (a la vora)" : S.cons.every((c) => c.holds(...p)) ? "" : " (fora del conjunt)"}`;
       }
       el.read.textContent = t;
     }
@@ -751,6 +773,7 @@
     }
 
     function pathText(a) {
+      if (working()) return `Pel camí ${pathName(txt, "²")}`;  // the strip draws f on it; what it tends to is the question
       const r = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, 1), q = Vis.alongPath(S.F, a, { at: (t) => S.fam.at(t, S.m) }, -1);
       const say = (x) => (x.state === "ok" ? `≈ ${txt(x.value)}` : x.state === "creix" ? "creix sense parar" : "no s'estabilitza");
       const both = r.state === q.state && r.state === "ok" && Math.abs(r.value - q.value) < 1e-3 * (1 + Math.abs(r.value));
@@ -760,10 +783,12 @@
     function hostText(a) {
       const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => S.F(x.f(t), y.f(t)))); return r; };
       void a;
+      if (working()) return "";
       return (S.paths || []).map((p, i) => { const r = one(p); return r ? `${p.name ? `Sobre ${p.name}` : `Camí ${i + 1}`}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
     }
 
     function regionText() {
+      if (!S.cons.length) return point2(S.p);
       const inn = S.cons.every((c) => c.holds(...S.p));
       return `${point2(S.p)} ${inn ? "és del conjunt" : "no és del conjunt"}`;
     }
@@ -790,9 +815,10 @@
       return { families: fam, fill: false, sample: null, levels: [], ...extra };
     }
 
-    const jacobian = (p) => { const [A, B] = S.fns; return [A.grad(...p), B.grad(...p)]; };
-    const det = (p) => { const J = jacobian(p); return J[0][0] * J[1][1] - J[0][1] * J[1][0]; };
-    function detSegments() { const [X, Y] = map.window(); return Vis.segments(Vis.sample((x, y) => det([x, y]), X, Y, 121, 121), 0); }
+    const jacobian = (p) => S.fns.map((c) => Vis.gradient(c.f, c.regular(...p) ? c.jet : null, p));
+    // On the grid of «det JF = 0» only the formulas: the quotients would cost thousands of evaluations a point.
+    const det = (p, J = jacobian(p)) => J[0][0] * J[1][1] - J[0][1] * J[1][0];
+    function detSegments() { const [X, Y] = map.window(); return Vis.segments(Vis.sample((x, y) => det([x, y], S.fns.map((c) => c.grad(x, y))), X, Y, 121, 121), 0); }
 
     function drawImage() {
       if (S.kind !== "map" || !map2.size[0]) return;
@@ -868,7 +894,7 @@
         const u = [Math.cos(S.dir), Math.sin(S.dir)], R = 0.4 * (X[1] - X[0]) / 2;
         scene.paths.push(curve3(Vis.linspace(-R, R, 60).map((t) => [p[0] + t * u[0], p[1] + t * u[1]])));
         if (S.plane || S.taylor) {
-          const fa = F(...p), g = S.jetFn.grad(...p);
+          const fa = F(...p), g = gradAt(p);
           if (Number.isFinite(fa) && g.every(Number.isFinite)) {
             const R2 = 0.35 * (X[1] - X[0]) / 2, a = Vis.linspace(p[0] - R2, p[0] + R2, 12), b = Vis.linspace(p[1] - R2, p[1] + R2, 12);
             if (S.plane) scene.plane.push({ xs: a, ys: b, z: b.map((y) => a.map((x) => fa + g[0] * (x - p[0]) + g[1] * (y - p[1]))), opacity: 0.3, color: "ink" });
@@ -894,7 +920,7 @@
     function fillMore() {
       const m = currentMode(), items = [];
       const add = (id, label, render) => items.push(reveal(id, label, render));
-      if (revealMode !== "never") {
+      if (revealMode !== "never" && !working()) {
         if (m === "nivells" && S.F) add("grad", "Mostra el gradient", () => gradText(S.p));
         if (m === "limit" && S.F) add("conc", "Mostra la conclusió", () => limitText());
         if (m === "derivades" && S.F) {
@@ -909,7 +935,7 @@
         }
         if (m === "canvi") add("jac", "Mostra la jacobiana", () => jacText());
       }
-      if (opts.compact && !items.length) { el.more.hidden = true; return; }
+      if (revealMode === "never" && opts.compact) { el.more.hidden = true; return; }
       el.more.hidden = false;
       const extra = [button("Adapta la finestra", () => { chooseWindow(); redraw(); })];
       if (!opts.compact && m !== "canvi" && S.kind === "f") extra.push(button("Baixa la imatge", download));
@@ -948,8 +974,9 @@
     const vec = (v) => `(${v.map((x) => txt(x)).join("; ")})`;
 
     function gradText(p) {
-      const g = S.jetFn.grad(...p);
-      return g.every(Number.isFinite) ? [`∇f${point2(p)} ≈ ${vec(g)}`] : [`No hi ha gradient a ${point2(p)}.`];
+      if (!Number.isFinite(S.F(...p))) return [`f no està definida a ${point2(p)}.`];
+      const g = gradAt(p);
+      return g.every(Number.isFinite) ? [`∇f${point2(p)} ≈ ${vec(g)}`] : [`Sembla que no hi ha gradient a ${point2(p)}: falta alguna derivada parcial.`];
     }
     function slopeText() {
       const v = S.F(...S.p), g = Vis.directional(S.F, S.p, v, [Math.cos(S.dir), Math.sin(S.dir)]);
@@ -987,15 +1014,16 @@
     function critText() {
       S.crit ??= Vis.critical(S.jetFn, ...S.win);
       if (S.crit.many && !S.crit.points.length) return ["Sembla que hi ha infinits punts crítics. Busca'n la corba."];
-      const out = S.crit.many ? ["Sembla que, a més, hi ha infinits punts crítics."] : [];
+      const out = S.crit.many ? ["Sembla que hi ha infinits punts crítics, a més d'aquests:"] : [];
       if (!S.crit.points.length) return [out.length ? out[0] : "Cap punt crític a la finestra.", ...out.slice(1)];
       const label = { mínim: "mínim local", màxim: "màxim local", sella: "punt de sella", degenerat: "degenerat: la hessiana no decideix" };
       out.push(list(S.crit.points.map((q) => ({ p: q.p, text: `${label[q.kind]}, f ≈ ${txt(q.v)}` }))));
       return out;
     }
     function hessText() {
-      const H = S.jetFn.hess(...S.p), g = S.jetFn.grad(...S.p);
-      if (!H.flat().every(Number.isFinite)) return [`No hi ha hessiana a ${point2(S.p)}.`];
+      if (!Number.isFinite(S.F(...S.p))) return [`f no està definida a ${point2(S.p)}.`];
+      const H = S.jetFn.hess(...S.p), g = gradAt(S.p);
+      if (apart(S.p) || !H.flat().every(Number.isFinite)) return [`A ${point2(S.p)} la fórmula no dona la hessiana: cal calcular-hi les derivades segones amb la definició.`];
       const e = Vis.eig(H), out = [`Hf${point2(S.p)} ≈ ((${txt(H[0][0])}; ${txt(H[0][1])}), (${txt(H[1][0])}; ${txt(H[1][1])})), valors propis ≈ ${txt(e[0])} i ${txt(e[1])}`];
       if (Math.hypot(...g) > 1e-3) out.push("En aquest punt el gradient no és 0.");
       return out;
@@ -1011,6 +1039,8 @@
     }
     function jacText() {
       const J = jacobian(S.p), d = det(S.p);
+      if (!S.fns.every((f) => Number.isFinite(f.f(...S.p)))) return [`F no està definida a ${point2(S.p)}.`];
+      if (!Number.isFinite(d)) return [`Sembla que no hi ha jacobiana a ${point2(S.p)}: falta alguna derivada parcial.`];
       return [`JF${point2(S.p)} ≈ ((${txt(J[0][0])}; ${txt(J[0][1])}), (${txt(J[1][0])}; ${txt(J[1][1])})), det ≈ ${txt(d)}`,
         Math.abs(d) > 1e-6 ? "det ≠ 0: inversa local a prop de a (Teorema 5 del Tema 4)." : "det = 0 (numèricament): el teorema de la funció inversa no s'aplica."];
     }
@@ -1028,11 +1058,13 @@
     function cite() {
       const m = currentMode();
       const c = (v) => pl(v, 2);
+      if (S.kind === "none" && !S.cons.length) return { kind: "punt", text: `Miro el punt $(${c(S.p[0])},${c(S.p[1])})$. ` };
       if (S.kind === "none") return { kind: "punt", text: `El punt $(${c(S.p[0])},${c(S.p[1])})$ ${S.cons.every((k) => k.holds(...S.p)) ? "és" : "no és"} del conjunt. ` };
       if (m === "canvi") { const y = S.fns.map((f) => f.f(...S.p)); return { kind: "punt", text: `$F(${c(S.p[0])},${c(S.p[1])})\\approx(${c(y[0])},${c(y[1])})$. ` }; }
       const p = m === "limit" ? limitPoint() : S.p, v = S.F ? S.F(...p) : NaN;
       if (m === "limit") {
         const path = pathName(c, "^2").replace(/−/g, "-");
+        if (working()) return { kind: "cami", text: `Miro $f$ pel camí $${path}$ quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
         const r = Vis.alongPath(S.F, p, { at: (t) => S.fam.at(t, S.m) }, 1);
         return { kind: "cami", text: `Pel camí $${path}$, $f$ ${r.state === "ok" ? `sembla acostar-se a $${c(r.value)}$` : "no s'estabilitza"} quan m'acosto a $(${c(p[0])},${c(p[1])})$. ` };
       }
@@ -1073,7 +1105,7 @@
     }
     function reparam() {
       // New values of the parameters: same formula, same window.
-      if (S.src.trim() && !parse(S.src, { keepPieces: !!S.pieces })) return false;
+      if (S.src.trim() && !parse(S.src, { keepPieces: !!(S.pieces || S.mapPieces) })) return false;
       readConstraints(el.cons.value);
       S.crit = S.cand = S.bd = null;
       return true;
@@ -1089,7 +1121,6 @@
       S.open.clear();
       compileAll();
       if (!keepWindow) chooseWindow();
-      if (S.kind === "f" && S.a) S.p = S.mode === "limit" ? S.p : S.p;
       S.mode = S.kind === "f" ? (S.modeSet ? S.mode : defaultMode()) : S.mode;
       S.modeSet = true;
       stage(); bar(); sideRows(); controls(); fillMore(); previewFormula();
@@ -1098,7 +1129,7 @@
     }
     function setNote() {
       const src = opts.source && opts.fromStatement !== false && S.src && !opts.readOnly ? `Fórmula llegida de l'enunciat${opts.source?.label ? ` de l'exercici ${opts.source.label}` : ""}. Comprova-la.` : "";
-      el.note.textContent = src ? `${src} ${NOTE}` : opts.compact ? NOTE : `En proves. ${NOTE}`;
+      el.note.textContent = src ? `${src} ${NOTE}` : NOTE;
     }
 
     el.formula.addEventListener("input", () => {
@@ -1106,7 +1137,7 @@
       inputTimer = setTimeout(() => {
         S.src = el.formula.value;
         opts.fromStatement = false;
-        S.pieces = null;
+        S.pieces = S.mapPieces = null;
         S.spec = {};
         S.fa = null;
         S.faText = "";
@@ -1114,12 +1145,28 @@
         changed("f");
       }, 150);
     });
-    el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; opts.fromStatement = false; S.pieces = null; rebuild({ keepWindow: true }); changed("f"); } });
+    el.formula.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(inputTimer); S.src = el.formula.value; opts.fromStatement = false; S.pieces = S.mapPieces = null; rebuild({ keepWindow: true }); changed("f"); } });
     el.cons.addEventListener("change", () => { S.consText = el.cons.value; S.snapped = false; S.crit = S.cand = S.bd = null; if (readConstraints(S.consText)) { chooseWindow(); sideRows(); controls(); fillMore(); redraw(); changed("f"); } });
     el.fa.addEventListener("change", () => { const v = el.fa.value.trim() ? number(el.fa.value) : null; el.fa.setAttribute("aria-invalid", String(el.fa.value.trim() !== "" && v == null)); S.fa = v; S.faText = el.fa.value; setF(); redraw(); changed("f"); });
 
     const api = {
       set(partial) {
+        if (partial.reveal && partial.reveal !== revealMode) {
+          revealMode = partial.reveal;
+          if (working()) {  // another exercise begins: what was shown of the last one goes, from the plot too
+            S.open.clear(); S.asked.clear();
+            S.crit = S.cand = null;
+            S.plane = S.taylor = S.linear = S.detCurve = false;
+            S.tail = "quotient";
+            // The point may be on one of the points that were computed, and so may the one chosen for the limit.
+            if (S.aPicked) { S.a = null; S.aPicked = false; }
+            S.p = firstPoint();
+            S.snapped = false;
+          }
+          controls(); fillMore();
+          redraw(false);
+        }
+        if (Object.keys(partial).every((k) => k === "reveal")) return;
         // Typing in the host changes the formula: the window stays unless the function is a new one.
         const sameF = partial.f === undefined || partial.f === S.src || (S.src && partial.f && S.kind === "f");
         adopt(partial);
@@ -1181,8 +1228,8 @@
       S.p = [S.win[0][0] + R * 0.65, S.win[1][0] + R * 0.6];
     }
     rebuild();
-    if (!S.a && S.kind === "f") { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.65, Y[0] + (Y[1] - Y[0]) * 0.6]; }
-    if (S.kind === "map" && !opts.a) { const [X, Y] = S.win; S.p = [X[0] + (X[1] - X[0]) * 0.62, Y[0] + (Y[1] - Y[0]) * 0.58]; S.size = 0.3 * Math.min(X[1] - X[0], Y[1] - Y[0]); }
+    if (!S.a) S.p = firstPoint();
+    if (S.kind === "map" && !S.a) { const [X, Y] = S.win; S.size = 0.3 * Math.min(X[1] - X[0], Y[1] - Y[0]); }
     if (S.kind === "map") S.size = Math.min(S.size, 0.35 * Math.min(S.win[0][1] - S.win[0][0], S.win[1][1] - S.win[1][0]));
     controls();
     redraw();

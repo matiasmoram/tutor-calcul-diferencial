@@ -16,6 +16,7 @@ from core.tutoring.domain.values.diagnosis import (
     Diagnosis,
 )
 from core.tutoring.domain.values.guard_verdict import VERDICTS, VIOLATIONS
+from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.transcription import LEGIBILITIES, PHOTO_CONTENTS
 
 NO_STEP = "cap"
@@ -106,7 +107,9 @@ def diagnosis_schema(ex: Exercise, theory_ids: Sequence[str] = ()) -> JsonObject
     }  # fmt: skip
 
 
-def guard_schema() -> JsonObject:
+def guard_schema(plan: Plan) -> JsonObject:
+    # Only a closing asks the judge about the plan itself.
+    violations = [v for v in VIOLATIONS if v != "diagnostic_equivocat" or plan.action == "tancar"]
     return {
         "type": "object",
         "additionalProperties": False,
@@ -115,7 +118,7 @@ def guard_schema() -> JsonObject:
             "veredicte": _enum(VERDICTS, "rebutjat si hi ha alguna infracció."),
             "infraccions": {
                 "type": "array",
-                "items": _enum(VIOLATIONS, "Tipus d'infracció."),
+                "items": _enum(violations, "Tipus d'infracció."),
             },
             "explicacio": {"type": "string", "description": "Una frase justificant el veredicte."},
         },

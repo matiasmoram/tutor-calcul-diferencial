@@ -161,6 +161,8 @@ const COM_ES_PUNTUA = {
 const CORRECCIO_AUTOMATICA = "Correcció automàtica: es pot equivocar.";
 const MARCA_MAX = 1500;  // characters of an explanation the server accepts (annotation.py)
 const ESTRET = matchMedia("(max-width: 900px)");  // each note under its paragraph; the same breakpoint as activities.css
+// With the study dock open, its column takes the place of the desk of the notes.
+const notesSotaText = () => ESTRET.matches || $("#view-errades").classList.contains("dock-open");
 
 const E = {
   font: "problema", llista: null, ex: null, item: null, dificultat: "normal", sessionId: null, sol: null,
@@ -352,6 +354,8 @@ function obreTaula() {
   E.busy = false;
   E.espera = "";
   if (!(perParts() ? E.pp && !E.pp.actual : E.resultat)) E.sol = null;
+  tancaEstudi();
+  posaNotes.dock = false;
   $("#view-errades").replaceChildren(el("div", { class: "marks-scroll" },
     el("div", { class: "marks-grid" }, el("section", { class: "marks-sheet" }, el("div", { class: "work-col" }, carregant())))));
 }
@@ -408,6 +412,10 @@ function renderShell() {
         E.item.nom ? math(el("span", { text: ` ${E.item.nom}` })) : null)
     : el("h1", { class: "doc-title", text: `Exercici ${E.ex.etiqueta}` });
 
+  // The study dock is of the exercise, not of the document: another format or document leaves it as it is.
+  estudi ||= muntaEstudi({ host: $("#view-errades"), tema: (E.item || E.ex).tema, visual: teoria ? null : graficDe(E.ex),
+    reservat: teoria ? E.item.id : null });
+  const dock = $("#view-errades > .dock");
   $("#view-errades").replaceChildren(
     el("div", { class: "marks-scroll", id: "er-scroll" },
       el("div", { class: "marks-grid" },
@@ -430,7 +438,9 @@ function renderShell() {
         el("aside", { class: "marks-desk", id: "er-rail", "aria-label": "Marques" }))),
     el("div", { class: "marks-bar hidden", id: "er-bar" },
       el("div", { class: "work-col" }, el("div", { class: "marks-status", id: "er-status", role: "status" })),
-      el("div", { class: "marks-actions", id: "er-actions" })));
+      // In the bar, and not at the top of the sheet: at hand wherever the student is reading.
+      el("div", { class: "marks-actions" }, el("span", { class: "dock-tools" }, ...estudi.botons()), el("div", { class: "marks-actions-own", id: "er-actions" }))), dock);
+  estudi.pintaBotons();
 
   // Keep the selection alive (pointerdown also covers touch, where mousedown arrives too late).
   $("#er-mark").addEventListener("mousedown", (e) => e.preventDefault());
@@ -486,6 +496,7 @@ function unAltre() {
 function resetDoc() {
   Object.assign(E, { sessionId: null, sol: null, pp: null, anotacions: [], actiu: null, resultat: null,
     revelats: new Set(), pistes: new Set(), notes: [], espera: "" });
+  estudi?.acaba(false);
   $("#er-nova").classList.remove("hidden");
   for (const id of ["er-help", "er-parts", "er-result", "er-original"]) $(`#${id}`).classList.add("hidden");
   $("#er-mark").classList.add("hidden");
@@ -592,6 +603,8 @@ async function carregar({ nova = false, repren = false } = {}) {
 }
 
 function renderDoc() {
+  // First: whether the result under review is still the answer key decides if its citations are links.
+  estudi?.acaba(!!(perParts() ? E.pp.final : E.resultat));
   renderHelp();
   renderPaper();
   renderPartsNav();
@@ -1283,7 +1296,7 @@ function posaNotes() {
   const focus = E.notes.some((n) => n.contains(document.activeElement)) ? document.activeElement : null;
   const [ini, fi] = focus?.matches("textarea") ? [focus.selectionStart, focus.selectionEnd] : [];
   $("#er-paper-wrap").querySelectorAll(".frag-notes").forEach((s) => s.remove());
-  if (!ESTRET.matches) rail.replaceChildren(...E.notes);
+  if (!notesSotaText()) rail.replaceChildren(...E.notes);
   else {
     const desk = [];
     for (const n of E.notes) {
@@ -1387,7 +1400,7 @@ function alignRail() {
   const rail = $("#er-rail");
   const paper = $("#er-paper");
   if (!rail || !paper) return;
-  if (ESTRET.matches) {
+  if (notesSotaText()) {
     for (const n of E.notes) n.style.top = "";
     rail.style.minHeight = "";
     return;
@@ -1408,5 +1421,12 @@ function alignRail() {
 
 window.addEventListener("resize", () => requestAnimationFrame(alignRail));
 ESTRET.addEventListener("change", posaNotes);
+$("#view-errades").addEventListener("dockchange", (e) => {
+  // Only when the dock opens or closes: a change of tab moves nothing.
+  const obert = !!e.detail.open;
+  if (obert === posaNotes.dock) return;
+  posaNotes.dock = obert;
+  posaNotes();
+});
 // The fonts change the height of the paragraphs after the first paint.
 document.fonts?.ready.then(() => alignRail());

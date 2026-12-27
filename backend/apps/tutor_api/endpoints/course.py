@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends
 
-from apps.tutor_api.dependencies import get_course
+from apps.tutor_api.dependencies import get_course, get_course_map
 from apps.tutor_api.schemas.course import (
     PROBLEMS_PDF,
+    NeighbourhoodResponse,
     SheetResponse,
     SheetSummaryResponse,
     TheoryIndexResponse,
@@ -11,6 +12,7 @@ from apps.tutor_api.schemas.course import (
     pdf_url,
 )
 from core.course.domain.entities.course import Course
+from core.course.domain.services.course_map import CourseMap
 
 router = APIRouter()
 
@@ -39,3 +41,9 @@ async def theory_index(course: Course = Depends(get_course)) -> TheoryIndexRespo
 @router.get("/api/teoria/{item_id}")
 async def get_theory_item(item_id: str, course: Course = Depends(get_course)) -> TheoryItemResponse:
     return TheoryItemResponse.from_entity(course.theory_item(item_id))
+
+
+@router.get("/api/mapa/{node}")
+async def map_around(node: str, course_map: CourseMap = Depends(get_course_map)) -> NeighbourhoodResponse:
+    """What a result of the notes needs and what needs it, or what to know before an exercise."""
+    return NeighbourhoodResponse.from_entity(course_map.around(node))

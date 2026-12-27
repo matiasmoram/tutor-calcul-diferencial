@@ -433,6 +433,7 @@ async function viewTeoria() {
     const blocs = [...seccions].map(([sec, items]) => {
       const rows = items.map((it) => {
         const row = resultatTeoria(it);
+        row.append(el("p", { class: "result-map" }, el("a", { href: `#/teoria/mapa/${it.id}`, text: "En què es recolza i on es fa servir" })));
         files.push({ row, clau: plana(`${it.etiqueta} ${it.nom || ""}`) });
         return row;
       });
@@ -471,6 +472,7 @@ async function viewTeoria() {
     el("header", { class: "page-head" },
       el("h1", { class: "title", text: "Teoria" }),
       el("div", { class: "tools" }, cerca,
+        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa" }),
         el("a", { class: "btn small", href: data.problemes_pdf, target: "_blank", rel: "noopener", text: "Col·lecció de problemes (PDF)" }))),
     cap, ...temes);
 }
@@ -1107,7 +1109,7 @@ function graficDe(ex) {
 }
 
 function muntaDock(ex, data) {
-  estudi = muntaEstudi({ host: $("#view-exercici"), tema: ex.tema, visual: graficDe(ex), teoria: data.teoria,
+  estudi = muntaEstudi({ host: $("#view-exercici"), tema: ex.tema, mapa: ex.id, visual: graficDe(ex), teoria: data.teoria,
     tabs: PROFESSOR ? [{ id: "panell", label: "Panell", mount: muntaPanell }] : [],
     accions: (v) => [{ id: "cita", label: "Cita al missatge", run: (payload) => insereix(payload?.text ?? v().cite().text) }] });
   $("#dock-tools").replaceChildren(...estudi.botons());
@@ -1261,7 +1263,7 @@ async function route() {
       if (req !== routeReq) return;  // the student moved on meanwhile: that navigation draws its own page
     }
     const problema = PROBLEMA.exec(ex || "")?.[1];
-    if (mode === "teoria") await viewTeoria();
+    if (mode === "teoria") await (llista === "mapa" ? viewMapa(ex) : viewTeoria());
     else if (mode === "visual") await viewVisual(location.hash.replace(/^#\/?visual\/?/, ""));  // "", "explorador?f=…", "?f=…"
     else if (mode === "afirmacions") await (llista ? viewAfirmacions(llista) : viewAfirmacionsInici());
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());

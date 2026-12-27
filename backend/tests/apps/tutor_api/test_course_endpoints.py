@@ -18,6 +18,17 @@ def test_theory_index_and_items(api: TestClient) -> None:
     assert api.get("/api/teoria/T9.999").status_code == 404
 
 
+def test_the_map_around_a_result(api: TestClient) -> None:
+    around = api.get("/api/mapa/T2.23").json()
+    needs = {n["id"]: n for n in around["necessita"]}
+    assert "la demostració fa servir «compacte»" in needs["T1.24"]["motius"] and needs["T1.24"]["proposta"] is False
+    assert needs["T2.21"]["proposta"] is True and needs["T2.21"]["motius"][0].startswith("proposta sense revisar")
+    assert needs["T1.12"]["motius"] == []  # behind another one
+    assert "T2.33" in {n["id"] for n in around["serveix"]}
+    assert "t2-15a" in {n["id"] for n in api.get("/api/mapa/T1.24").json()["exercicis"]}
+    assert api.get("/api/mapa/T9.999").status_code == 404 and api.get("/api/mapa/t9-99").status_code == 404
+
+
 def test_config_and_static_frontend(api: TestClient) -> None:
     cfg = api.get("/api/config").json()
     assert cfg["panell_professor"] is True and cfg["provider"] == "openai" and cfg["api_key"] is True

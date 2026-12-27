@@ -1,0 +1,132 @@
+{
+  "id": "3f6c8e47846d",
+  "exercici": "t6-4a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "El conjunt $K$ és la intersecció dels quatre semiespais tancats definits per $x\\geq 0$, $y\\geq 0$, $z\\geq 0$ i $x+y+z\\leq \\frac{\\pi}{2}$, de manera que és tancat. A més, per a tot $(x,y,z)\\in K$ tenim $0\\leq x,y,z\\leq \\frac{\\pi}{2}$, i per tant $K$ és fitat.",
+        "Pel teorema de Heine-Borel, $K$ és compacte, i $f(x,y,z)=\\sin x\\sin y\\sin z$ és contínua a $\\mathbb{R}^3$. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $K$."
+      ]
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Com que $0\\leq x,y,z\\leq \\frac{\\pi}{2}$ a $K$, es compleix $\\sin x,\\sin y,\\sin z\\geq 0$ i, en conseqüència, $f(x,y,z)\\geq 0$.",
+        "En aquest interval, $\\sin t=0$ si i només si $t=0$, de manera que $f(x,y,z)=0$ exactament quan $x=0$, $y=0$ o $z=0$. Així, el mínim absolut és $0$ i s'assoleix en tots els punts de les tres cares de $K$ donades per $x=0$, $y=0$ o $z=0$."
+      ]
+    },
+    {
+      "titol": "Punts crítics a l'interior",
+      "pas": "interior",
+      "fragments": [
+        "Si $(x,y,z)\\in\\operatorname{int}K$, aleshores $x,y,z>0$ i $x+y+z<\\frac{\\pi}{2}$, per la qual cosa $0<x,y,z<\\frac{\\pi}{2}$. En particular, $f_x(x,y,z)=\\cos x\\sin y\\sin z>0$, i així no hi ha cap punt crític a l'interior de $K$.",
+        "D'altra banda, $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\frac18>0$, mentre que a les cares on alguna coordenada és nul·la val $0$. Per tant, el màxim absolut ha d'estar a la cara obliqua $x+y+z=\\frac{\\pi}{2}$, en un punt amb $x,y,z>0$."
+      ],
+      "fragments_errats": [
+        "Si $(x,y,z)\\in\\operatorname{int}K$, aleshores $x,y,z>0$ i $x+y+z<\\frac{\\pi}{2}$, per la qual cosa $0<x,y,z<\\frac{\\pi}{2}$. En particular, $f_x(x,y,z)=\\cos x\\sin y\\sin z>0$, i així no hi ha cap punt crític a l'interior de $K$.",
+        "D'altra banda, $\\max_{K}f\\geq f\\left(\\frac{\\pi}{4},\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)=\\frac{\\sqrt2}{4}>0$, mentre que a les cares on alguna coordenada és nul·la val $0$. Per tant, el màxim absolut ha d'estar a la cara obliqua $x+y+z=\\frac{\\pi}{2}$, en un punt amb $x,y,z>0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "D'altra banda, $\\max_{K}f\\geq f\\left(\\frac{\\pi}{4},\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)=\\frac{\\sqrt2}{4}>0$",
+        "inici": 0,
+        "fi": 105,
+        "tipus": "desigualtat",
+        "explicacio": "El punt $\\left(\\frac{\\pi}{4},\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)$ no pertany a $K$, perquè la suma de les coordenades és $\\frac{3\\pi}{4}>\\frac{\\pi}{2}$. Per tant, el seu valor no proporciona una cota inferior per al màxim sobre $K$; de fet, el màxim correcte és $\\frac18<\\frac{\\sqrt2}{4}$.",
+        "correccio": "Cal emprar un punt de $K$, per exemple $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\frac18>0$.",
+        "pista": "Per a què serveix cadascun dels valors de $f$ que es comparen, i en quin punt s'ha calculat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte: a l'interior, $f_x>0$ implica que el gradient no es pot anul·lar. Al fragment 2, el punt escollit per provar que el màxim és positiu queda fora de $K$; amb un testimoni admissible, la resta de la conclusió és correcta. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\max_{K}f\\geq f\\left(\\frac{\\pi}{4},\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)=\\frac{\\sqrt2}{4}>0$",
+            "defensa": "El valor de la funció està ben calculat: $\\sin^3(\\pi/4)=(\\sqrt2/2)^3=\\sqrt2/4$. Tanmateix, $(\\pi/4,\\pi/4,\\pi/4)\\notin K$, perquè la suma de les coordenades és $3\\pi/4>\\pi/2$. Per tant, aquest valor no es pot emprar per minorar $\\max_K f$. La defensa no aguanta. Es pot reparar triant, per exemple, $(\\pi/6,\\pi/6,\\pi/6)\\in K$, on $f=1/8>0$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat compara el màxim de $f$ sobre $K$ amb el valor de $f$ en un punt que no pertany a $K$, de manera que no està justificada. La conclusió posterior sobre la ubicació del màxim és certa i queda reparada substituint aquest punt per un punt admissible amb valor positiu."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24495,
+              "input_tokens": 5858,
+              "output_tokens": 2654,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13550,
+              "input_tokens": 4376,
+              "output_tokens": 1276,
+              "cached_tokens": 3722
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\max_{K}f\\geq f\\left(\\frac{\\pi}{4},\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)=\\frac{\\sqrt2}{4}>0$",
+                "defensa": "El valor de la funció està ben calculat: $\\sin^3(\\pi/4)=(\\sqrt2/2)^3=\\sqrt2/4$. Tanmateix, $(\\pi/4,\\pi/4,\\pi/4)\\notin K$, perquè la suma de les coordenades és $3\\pi/4>\\pi/2$. Per tant, aquest valor no es pot emprar per minorar $\\max_K f$. La defensa no aguanta. Es pot reparar triant, per exemple, $(\\pi/6,\\pi/6,\\pi/6)\\in K$, on $f=1/8>0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat compara el màxim de $f$ sobre $K$ amb el valor de $f$ en un punt que no pertany a $K$, de manera que no està justificada. La conclusió posterior sobre la ubicació del màxim és certa i queda reparada substituint aquest punt per un punt admissible amb valor positiu."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La cara $x+y+z=\\pi/2$",
+      "pas": "cara_obliqua",
+      "fragments": [
+        "Considerem la restricció $\\Phi(x,y,z)=x+y+z-\\frac{\\pi}{2}=0$. Pel teorema dels multiplicadors de Lagrange, en un extrem condicionat amb coordenades positives s'ha de complir $\\cos x\\sin y\\sin z=\\sin x\\cos y\\sin z=\\sin x\\sin y\\cos z=\\lambda$.",
+        "Com que els tres sinus són positius, dividint les igualtats pel producte $\\sin x\\sin y\\sin z$ obtenim $\\cot x=\\cot y=\\cot z$. La funció cotangent és injectiva a $\\left(0,\\frac{\\pi}{2}\\right)$, de manera que $x=y=z$ i, juntament amb $x+y+z=\\frac{\\pi}{2}$, resulta $x=y=z=\\frac{\\pi}{6}$.",
+        "En aquest punt, $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\left(\\frac12\\right)^3=\\frac18$, mentre que a les arestes de la cara obliqua alguna coordenada és nul·la i $f=0$. Per tant, el màxim absolut és $\\frac18$ i s'assoleix únicament en $\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència dels extrems, identifica exactament el conjunt de punts on s'assoleix el mínim, descarta adequadament l'interior i les cares coordenades per al màxim, i aplica correctament els multiplicadors de Lagrange a la cara obliqua. També queda justificada la unicitat del punt de màxim.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7104,
+          "input_tokens": 3334,
+          "output_tokens": 1117,
+          "cached_tokens": 3331
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2527,
+          "input_tokens": 3991,
+          "output_tokens": 171,
+          "cached_tokens": 3055
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389906.2348282
+}

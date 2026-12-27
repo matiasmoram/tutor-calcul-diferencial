@@ -1,0 +1,164 @@
+{
+  "id": "20841abf7f33",
+  "exercici": "t6-14",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El recinte",
+      "pas": "recinte",
+      "fragments": [
+        "Completant quadrats, $x^2+y^2-2x\\leq 0$ equival a $(x-1)^2+y^2\\leq 1$. Juntament amb $x\\geq 1$, això mostra que $D$ és el semidisc dret del disc de centre $(1,0)$ i radi $1$, i en particular $1\\leq x\\leq 2$.",
+        "Com que $D$ està definit per desigualtats no estrictes de funcions contínues, és tancat, i també és fitat; pel teorema de Heine-Borel, és compacte. La funció $f$ és polinòmica i, per tant, contínua, de manera que el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts a $D$."
+      ]
+    },
+    {
+      "titol": "Punts crítics interiors",
+      "pas": "interior",
+      "fragments": [
+        "Calculem les derivades parcials: $f_x=4x^3+2xy^2+2y^2$ i $f_y=2y(x^2+2x+12)$. Com que $x^2+2x+12=(x+1)^2+11>0$, la condició $f_y=0$ implica $y=0$.",
+        "Substituint $y=0$ a $f_x=0$, obtenim $4x^3=0$ i, per tant, $x=0$. Com que $(0,0)\\notin D$, no hi ha cap punt crític de $f$ a l'interior de $D$."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades parcials: $f_x=4x^3+2xy^2+2y^2$ i $f_y=2y(x^2+2x+12)$. Com que $x^2+2x+12=(x+1)^2+11>0$, la condició $f_y=0$ implica $y=0$.",
+        "Substituint $y=0$ a $f_x=0$, obtenim $4x^3=0$ i, per tant, $x=0$. Com que $(0,0)\\notin D$, la restricció $f|_D$ no té cap extrem local."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "la restricció $f|_D$ no té cap extrem local",
+        "inici": 91,
+        "fi": 134,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "L'absència de punts crítics a l'interior només descarta extrems locals interiors, perquè la condició del gradient nul no s'aplica als punts de la frontera de $D$. De fet, $f|_D$ té un mínim local en $(1,0)$: per a tot $(x,y)\\in D$ tenim $x\\geq1$ i $f(x,y)=x^4+y^2(x^2+2x+12)\\geq1=f(1,0)$.",
+        "correccio": "Cal dir que no hi ha cap punt crític de $f$ a l'interior de $D$; els possibles extrems sobre la frontera encara s'han d'estudiar.",
+        "pista": "En quins punts de $D$ es pot aplicar la condició necessària del gradient nul?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la restricció $f|_D$ no té cap extrem local",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'absència de punts crítics a l'interior només descarta extrems locals interiors, perquè la condició del gradient nul no s'aplica als punts de la frontera de $D$. De fet, $f|_D$ té un mínim local en $(1,0)$: per a tot $(x,y)\\in D$ tenim $x\\geq1$ i $f(x,y)=x^4+y^2(x^2+2x+12)\\geq1=f(1,0)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Podem agrupar els termes de la funció com $f(x,y)=x^4+y^2(x^2+2x+12)$. Atès que $x\\geq 1$, $y^2\\geq 0$ i $x^2+2x+12>0$, tenim $f(x,y)\\geq x^4\\geq 1$ a tot $D$.",
+        "Perquè hi hagi igualtat cal que $y=0$ i $x^4=1$; com que $x\\geq 1$, això obliga que $x=1$. Així, el mínim absolut és $f(1,0)=1$ i només s'assoleix en $(1,0)$."
+      ],
+      "fragments_errats": [
+        "Podem agrupar els termes de la funció com $f(x,y)=x^4+y^2(x^2+2x+12)$. Atès que $x\\geq 1$, $y^2\\geq 0$ i $x^2+2x+12>0$, tenim $f(x,y)\\geq x^4\\geq 1$ a tot $D$.",
+        "Perquè hi hagi igualtat cal que $y=0$ i $x^4=1$; com que $x\\geq 1$, això obliga que $x=1$. Així, el mínim absolut és $f(1,0)=1$ i només s'assoleix en $(1,0)$. A més, com que per a cada $x$ fix $f$ creix amb $y$, el màxim de $f$ a $D$ només es pot assolir a la meitat superior de l'arc."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "per a cada $x$ fix $f$ creix amb $y$, el màxim de $f$ a $D$ només es pot assolir a la meitat superior de l'arc",
+        "inici": 174,
+        "fi": 284,
+        "tipus": "logica",
+        "explicacio": "La variable $y$ només apareix a $f$ mitjançant $y^2$, de manera que, per a $x$ fix, $f$ creix amb $|y|$ i no amb $y$: per exemple, $f(1,-1)=16>1=f(1,0)$. Com que $f(x,-y)=f(x,y)$ i $D$ és simètric respecte de l'eix $OX$, si el màxim s'assoleix en $(x,y)$ també s'assoleix en $(x,-y)$, a la meitat inferior.",
+        "correccio": "Per a cada $x$ fix, $f$ creix amb $|y|$. Per tant, el màxim s'assoleix sobre l'arc, però tant a la meitat superior com a la inferior.",
+        "pista": "Què passa amb el valor de $f(x,y)$ quan $y$ és negatiu?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a cada $x$ fix $f$ creix amb $y$, el màxim de $f$ a $D$ només es pot assolir a la meitat superior de l'arc",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La variable $y$ només apareix a $f$ mitjançant $y^2$, de manera que, per a $x$ fix, $f$ creix amb $|y|$ i no amb $y$: per exemple, $f(1,-1)=16>1=f(1,0)$. Com que $f(x,-y)=f(x,y)$ i $D$ és simètric respecte de l'eix $OX$, si el màxim s'assoleix en $(x,y)$ també s'assoleix en $(x,-y)$, a la meitat inferior."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La frontera",
+      "pas": "frontera",
+      "fragments": [
+        "La frontera consta del segment $x=1$, amb $y\\in[-1,1]$, i de l'arc $(x-1)^2+y^2=1$, amb $x\\in[1,2]$. Sobre el segment, $f(1,y)=1+15y^2$, de manera que els seus valors estan compresos entre $1$ i $16$.",
+        "Sobre l'arc tenim $y^2=2x-x^2$, i per tant $f(x,y)=x^4+(2x-x^2)(x^2+2x+12)=-8x^2+24x=:g(x)$, amb $x\\in[1,2]$. Com que $g'(x)=-16x+24$, l'únic punt crític és $x=\\frac32$, on $g\\left(\\frac32\\right)=18$.",
+        "Als extrems de l'interval s'obté $g(1)=g(2)=16$, mentre que per $x=\\frac32$ l'equació de l'arc dona $y^2=2\\cdot\\frac32-\\left(\\frac32\\right)^2=\\frac34$. Per tant, el màxim sobre la frontera és $18$ i s'assoleix en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$."
+      ]
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "Comparant els valors obtinguts, $1<16<18$. Així, el mínim absolut de $f$ a $D$ és $1$, assolit només en $(1,0)$, i el màxim absolut és $18$, assolit en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$."
+      ],
+      "fragments_errats": [
+        "Comparant els valors obtinguts, $1<16<18$. Així, el mínim absolut de $f$ a $D$ és $1$, assolit només en $(1,0)$, i el màxim absolut és $18$, assolit en $\\left(\\frac32,\\frac{\\sqrt3}{2}\\right)$ i $\\left(\\frac32,-\\frac{\\sqrt3}{2}\\right)$. A més, com que $g'(2)=-8<0$, el punt $(2,0)$ és un mínim local de la restricció $f|_D$, amb valor $16$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "com que $g'(2)=-8<0$, el punt $(2,0)$ és un mínim local de la restricció $f|_D$",
+        "inici": 243,
+        "fi": 322,
+        "tipus": "logica",
+        "explicacio": "La funció $g$ només dona els valors de $f$ sobre l'arc: que hi creixi en allunyar-se de $(2,0)$ no diu res dels altres punts de $D$. De fet, els punts $(x,0)$ amb $1\\leq x<2$ són de $D$, s'acosten a $(2,0)$ tant com es vulgui i compleixen $f(x,0)=x^4<16$; per tant, $(2,0)$ no és un mínim local de $f|_D$.",
+        "correccio": "Cal dir només quins són els extrems absoluts. Sobre l'arc, $f$ té un mínim local en $(2,0)$, però a $D$ aquest punt no és ni màxim ni mínim local.",
+        "pista": "Per quins punts de $D$ es pot arribar a $(2,0)$, i quins d'aquests punts descriu la funció $g$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com que $g'(2)=-8<0$, el punt $(2,0)$ és un mínim local de la restricció $f|_D$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La funció $g$ només dona els valors de $f$ sobre l'arc: que hi creixi en allunyar-se de $(2,0)$ no diu res dels altres punts de $D$. De fet, els punts $(x,0)$ amb $1\\leq x<2$ són de $D$, s'acosten a $(2,0)$ tant com es vulgui i compleixen $f(x,0)=x^4<16$; per tant, $(2,0)$ no és un mínim local de $f|_D$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència dels extrems, estudia adequadament l'interior i totes les components de la frontera, i identifica correctament tant els valors extrems com tots els punts on s'assoleixen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7520,
+          "input_tokens": 6276,
+          "output_tokens": 1189,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3288,
+          "input_tokens": 6989,
+          "output_tokens": 78,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389968.8211505
+}

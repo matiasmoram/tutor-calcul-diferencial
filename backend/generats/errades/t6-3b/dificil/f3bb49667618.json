@@ -1,0 +1,205 @@
+{
+  "id": "f3bb49667618",
+  "exercici": "t6-3b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a una variable",
+      "pas": "reduir",
+      "fragments": [
+        "Del lligam $xy=1$ es dedueix que $x\\neq 0$ i que $y=\\frac{1}{x}$. Substituint-ho en la funció, obtenim $f\\left(x,\\frac{1}{x}\\right)=x^2\\frac{1}{x}=x$.",
+        "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $\\mathbb{R}\\setminus\\{0\\}$."
+      ],
+      "fragments_errats": [
+        "Del lligam $xy=1$ es dedueix que $x>0$ i que $y=\\frac{1}{x}$. Substituint-ho en la funció, obtenim $f\\left(x,\\frac{1}{x}\\right)=x^2\\frac{1}{x}=x$.",
+        "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+        "inici": 0,
+        "fi": 38,
+        "tipus": "desigualtat",
+        "explicacio": "Del fet que el producte sigui positiu només se segueix que $x$ i $y$ tenen el mateix signe, no pas que tots dos siguin positius. Per exemple, $(-1,-1)$ compleix $xy=1$, de manera que restringir el domini a $(0,+\\infty)$ elimina tota la branca negativa de la hipèrbola.",
+        "correccio": "Cal deduir que $x\\neq 0$ i escriure $y=1/x$; per tant, el domini de la funció restringida és $\\mathbb{R}\\setminus\\{0\\}$.",
+        "pista": "Dona uns quants punts que compleixin el lligam: quins valors hi pren $x$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La simplificació de la funció és correcta, però la reducció només considera la branca positiva del lligam. Cal mantenir $x\\neq0$ i incloure també $x<0$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+            "defensa": "Del lligam es dedueix que $x\\neq 0$ i $y=1/x$, i també que $x$ i $y$ tenen el mateix signe. Tanmateix, no se'n dedueix que siguin positius: per exemple, $(-1,-1)$ compleix $xy=1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'exclou injustificadament tota la branca negativa de la hipèrbola. La conclusió correcta és $x\\neq0$, no pas $x>0$. La substitució posterior $f(x,1/x)=x$ sí que és correcta per a tot $x\\neq0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$.",
+            "defensa": "Si s'acceptés l'afirmació errònia anterior que $x>0$, aquest seria el domini parametritzat. Però el lligam també conté els punts $(x,1/x)$ amb $x<0$, de manera que el domini real de la reducció és $\\mathbb{R}\\setminus\\{0\\}$. La defensa no aguanta per al lligam complet.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El domini $(0,+\\infty)$ hereta l'exclusió errònia de la branca negativa feta al fragment 1. La restricció completa és $g(x)=x$ amb domini $\\mathbb{R}\\setminus\\{0\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16442,
+              "input_tokens": 3709,
+              "output_tokens": 1637,
+              "cached_tokens": 3551
+            },
+            "validacio": [
+              "els canvis són massa grans (146 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9848,
+              "input_tokens": 3772,
+              "output_tokens": 1065,
+              "cached_tokens": 3551
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6001,
+              "input_tokens": 2374,
+              "output_tokens": 710,
+              "cached_tokens": 2183
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+                "defensa": "Del lligam es dedueix que $x\\neq 0$ i $y=1/x$, i també que $x$ i $y$ tenen el mateix signe. Tanmateix, no se'n dedueix que siguin positius: per exemple, $(-1,-1)$ compleix $xy=1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'exclou injustificadament tota la branca negativa de la hipèrbola. La conclusió correcta és $x\\neq0$, no pas $x>0$. La substitució posterior $f(x,1/x)=x$ sí que és correcta per a tot $x\\neq0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$.",
+                "defensa": "Si s'acceptés l'afirmació errònia anterior que $x>0$, aquest seria el domini parametritzat. Però el lligam també conté els punts $(x,1/x)$ amb $x<0$, de manera que el domini real de la reducció és $\\mathbb{R}\\setminus\\{0\\}$. La defensa no aguanta per al lligam complet.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El domini $(0,+\\infty)$ hereta l'exclusió errònia de la branca negativa feta al fragment 1. La restricció completa és $g(x)=x$ amb domini $\\mathbb{R}\\setminus\\{0\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar la funció d'una variable",
+      "pas": "estudiar",
+      "fragments": [
+        "Quan $x\\to +\\infty$, tenim $g(x)=x\\to +\\infty$, mentre que, quan $x\\to-\\infty$, resulta que $g(x)=x\\to-\\infty$. Així, la funció restringida no és fitada ni superiorment ni inferiorment.",
+        "A més, en cadascuna de les dues branques la funció $g(x)=x$ és estrictament creixent, de manera que tampoc no hi ha extrems locals condicionats. Per tant, $f$ no té cap màxim ni mínim absolut sobre la hipèrbola $xy=1$."
+      ],
+      "fragments_errats": [
+        "Quan $x\\to +\\infty$, tenim $g(x)=x\\to +\\infty$, mentre que, quan $x\\to-\\infty$, resulta que $g(x)=x\\to-\\infty$. Així, la funció restringida no és fitada ni superiorment ni inferiorment.",
+        "A més, sobre el lligam tenim $\\nabla f(x,y)=(2xy,x^2)=(2,x^2)\\neq(0,0)$ i, per la Proposició 23 del Tema 5, tampoc no hi ha extrems locals condicionats. Per tant, $f$ no té cap màxim ni mínim absolut sobre la hipèrbola $xy=1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "per la Proposició 23 del Tema 5, tampoc no hi ha extrems locals condicionats",
+        "inici": 75,
+        "fi": 151,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 23 del Tema 5 (els extrems locals són punts crítics) parla d'extrems locals de la funció en un obert de l'espai ambient, mentre que aquí els extrems es consideren només sobre el lligam. Per exemple, $h(x,y)=x$ restringida a la recta $x=0$ és constant i té extrems condicionats en tots els seus punts, malgrat que $\\nabla h=(1,0)\\neq(0,0)$.",
+        "correccio": "Cal justificar l'absència d'extrems locals observant que, en cadascuna de les dues branques, la restricció $g(x)=x$ és estrictament creixent.",
+        "pista": "Quina condició necessària compleixen els extrems condicionats, i en què es diferencia de la dels extrems lliures?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte i demostra que no hi ha màxim ni mínim absolut. Al fragment 2, el càlcul del gradient i les conclusions finals són certes, però el teorema de Fermat s'aplica incorrectament per descartar extrems locals condicionats. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "sobre el lligam tenim $\\nabla f(x,y)=(2xy,x^2)=(2,x^2)\\neq(0,0)$ i, per la Proposició 23 del Tema 5, tampoc no hi ha extrems locals condicionats",
+            "defensa": "El càlcul del gradient és correcte i, com que $xy=1$, efectivament $\\nabla f=(2,x^2)\\neq(0,0)$. Tanmateix, el teorema de Fermat aplicat a $f$ en l'espai ambient només descarta extrems locals no condicionats; un extrem sobre una corba pot tenir gradient no nul. En aquest cas concret sí que no hi ha extrems locals condicionats, però això s'ha de deduir de la restricció $g(x)=x$, que és estrictament creixent i té $g'(x)=1$ a tot el domini. Per tant, la defensa de l'aplicació escrita del teorema de Fermat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que $\\nabla f$ no s'anul·li no exclou extrems condicionats. Cal aplicar Fermat a una parametrització o a la funció restringida, o bé emprar la condició de Lagrange. La conclusió concreta és certa, però no se segueix del raonament indicat. La conclusió posterior sobre la inexistència d'extrems absoluts sí que ja queda justificada independentment per la manca de fitació demostrada al fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18585,
+              "input_tokens": 3714,
+              "output_tokens": 2166,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6662,
+              "input_tokens": 2540,
+              "output_tokens": 749,
+              "cached_tokens": 2183
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "sobre el lligam tenim $\\nabla f(x,y)=(2xy,x^2)=(2,x^2)\\neq(0,0)$ i, pel teorema de Fermat, tampoc no hi ha extrems locals condicionats",
+                "defensa": "El càlcul del gradient és correcte i, com que $xy=1$, efectivament $\\nabla f=(2,x^2)\\neq(0,0)$. Tanmateix, el teorema de Fermat aplicat a $f$ en l'espai ambient només descarta extrems locals no condicionats; un extrem sobre una corba pot tenir gradient no nul. En aquest cas concret sí que no hi ha extrems locals condicionats, però això s'ha de deduir de la restricció $g(x)=x$, que és estrictament creixent i té $g'(x)=1$ a tot el domini. Per tant, la defensa de l'aplicació escrita del teorema de Fermat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que $\\nabla f$ no s'anul·li no exclou extrems condicionats. Cal aplicar Fermat a una parametrització o a la funció restringida, o bé emprar la condició de Lagrange. La conclusió concreta és certa, però no se segueix del raonament indicat. La conclusió posterior sobre la inexistència d'extrems absoluts sí que ja queda justificada independentment per la manca de fitació demostrada al fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: redueix adequadament el lligam a una variable, respecta el domini $\\mathbb{R}\\setminus\\{0\\}$, demostra que la funció restringida no és fitada ni superiorment ni inferiorment i conclou correctament que no hi ha extrems absoluts. També justifica correctament l'absència d'extrems locals condicionats en totes dues branques.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2465,
+          "input_tokens": 1780,
+          "output_tokens": 281,
+          "cached_tokens": 1777
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2386,
+          "input_tokens": 1828,
+          "output_tokens": 194,
+          "cached_tokens": 1501
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389581.1384892
+}

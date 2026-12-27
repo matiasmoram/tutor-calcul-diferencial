@@ -1,0 +1,228 @@
+{
+  "id": "a2f0d4fa2e8d",
+  "exercici": "t6-3e",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "El conjunt del lligam $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$ és tancat i fitat, ja que és l'esfera de radi $\\sqrt2$. Pel teorema de Heine-Borel, $S$ és compacte.",
+        "La funció $f(x,y,z)=x-y+z$ és contínua perquè és lineal. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $S$."
+      ],
+      "fragments_errats": [
+        "El conjunt del lligam $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$ és tancat i fitat, ja que és l'esfera de radi $\\sqrt2$. Pel teorema de Heine-Borel, $S$ és compacte.",
+        "La funció $f(x,y,z)=x-y+z$ és contínua perquè és lineal. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim absolut de valor $\\sqrt2$ i un mínim absolut de valor $-\\sqrt2$ sobre $S$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "un màxim absolut de valor $\\sqrt2$ i un mínim absolut de valor $-\\sqrt2$",
+        "inici": 108,
+        "fi": 180,
+        "tipus": "conclusio",
+        "explicacio": "El teorema de Weierstrass només garanteix que els extrems absoluts s'assoleixen, però no en determina els valors. De fet, $(1,-1,0)\\in S$ i $f(1,-1,0)=2>\\sqrt2$, de manera que $\\sqrt2$ no pot ser el màxim.",
+        "correccio": "Cal dir que $f$ assoleix un màxim i un mínim absoluts sobre $S$, sense atribuir-los encara cap valor.",
+        "pista": "Què assegura exactament el teorema de Weierstrass?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La compactesa del lligam i la continuïtat de $f$ estan ben justificades, de manera que l'existència dels extrems queda demostrada. Tanmateix, s'assignen valors incorrectes als extrems sense cap càlcul que els justifiqui. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim absolut de valor $\\sqrt2$ i un mínim absolut de valor $-\\sqrt2$ sobre $S$.",
+            "defensa": "Weierstrass garanteix que, com que $S$ és compacte i $f$ és contínua, els extrems absoluts existeixen, però no en determina els valors. A més, el punt $(\\sqrt{2/3},-\\sqrt{2/3},\\sqrt{2/3})$ pertany a $S$ i hi dona $f=3\\sqrt{2/3}=\\sqrt6>\\sqrt2$; el seu oposat hi dona $-\\sqrt6<-\\sqrt2$. Per tant, la defensa dels valors afirmats no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els valors dels extrems són incorrectes i no es dedueixen del teorema de Weierstrass. Els valors correctes són màxim $\\sqrt6$ i mínim $-\\sqrt6$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7249,
+              "input_tokens": 4521,
+              "output_tokens": 803,
+              "cached_tokens": 4362
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5053,
+              "input_tokens": 2910,
+              "output_tokens": 554,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, pel teorema de Weierstrass, $f$ assoleix un únic màxim i un únic mínim absoluts sobre $S$.",
+                "defensa": "En aquest cas concret, el màxim i el mínim són efectivament únics: per Cauchy-Schwarz, la igualtat extrema només es produeix quan $(x,y,z)$ és proporcional a $(1,-1,1)$, i el lligam determina un únic punt per a cada signe. Tanmateix, aquest argument no està escrit i la unicitat no és una conclusió del teorema de Weierstrass. Per tant, la defensa de la deducció tal com està formulada no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El teorema de Weierstrass garanteix que una funció contínua sobre un compacte assoleix almenys un màxim i un mínim absoluts, però no que siguin únics. Cal demostrar separadament la unicitat dels punts extremals; per exemple, mitjançant el cas d'igualtat de Cauchy-Schwarz."
+              }
+            ],
+            "discrepancies": [
+              "l'error («$f$ assoleix un únic màxim i un únic mínim absoluts sobre $S$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8835,
+              "input_tokens": 4640,
+              "output_tokens": 1137,
+              "cached_tokens": 4362
+            },
+            "validacio": [
+              "els canvis són massa grans (169 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12077,
+              "input_tokens": 4584,
+              "output_tokens": 1270,
+              "cached_tokens": 4362
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4357,
+              "input_tokens": 2919,
+              "output_tokens": 483,
+              "cached_tokens": 2689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim absolut de valor $\\sqrt2$ i un mínim absolut de valor $-\\sqrt2$ sobre $S$.",
+                "defensa": "Weierstrass garanteix que, com que $S$ és compacte i $f$ és contínua, els extrems absoluts existeixen, però no en determina els valors. A més, el punt $(\\sqrt{2/3},-\\sqrt{2/3},\\sqrt{2/3})$ pertany a $S$ i hi dona $f=3\\sqrt{2/3}=\\sqrt6>\\sqrt2$; el seu oposat hi dona $-\\sqrt6<-\\sqrt2$. Per tant, la defensa dels valors afirmats no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els valors dels extrems són incorrectes i no es dedueixen del teorema de Weierstrass. Els valors correctes són màxim $\\sqrt6$ i mínim $-\\sqrt6$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar $f$",
+      "pas": "fitar",
+      "fragments": [
+        "Podem escriure $f$ com el producte escalar $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. Per la desigualtat de Cauchy-Schwarz, $|f(x,y,z)|\\leq\\|(1,-1,1)\\|\\,\\|(x,y,z)\\|$.",
+        "Sobre el lligam tenim $\\|(x,y,z)\\|=\\sqrt{x^2+y^2+z^2}=\\sqrt2$, mentre que $\\|(1,-1,1)\\|=\\sqrt3$. Així, $|f(x,y,z)|\\leq\\sqrt3\\sqrt2=\\sqrt6$, és a dir, $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$."
+      ],
+      "fragments_errats": [
+        "Podem escriure $f$ com el producte escalar $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. Per la desigualtat de Cauchy-Schwarz, $|f(x,y,z)|\\leq\\|(1,-1,1)\\|\\,\\|(x,y,z)\\|$.",
+        "Sobre el lligam tenim $\\|(x,y,z)\\|=\\sqrt{x^2+y^2+z^2}=\\sqrt2$, mentre que $\\|(1,-1,1)\\|=\\sqrt3$. Així, $|f(x,y,z)|\\leq\\sqrt3\\sqrt2=\\sqrt6$, és a dir, $0\\leq f(x,y,z)\\leq\\sqrt6$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "és a dir, $0\\leq f(x,y,z)\\leq\\sqrt6$",
+        "inici": 140,
+        "fi": 176,
+        "tipus": "desigualtat",
+        "explicacio": "De $|f(x,y,z)|\\leq\\sqrt6$ se segueix una fita inferior negativa, no pas que $f$ sigui no negativa. De fet, el punt $(-\\sqrt{2/3},\\sqrt{2/3},-\\sqrt{2/3})$ pertany al lligam i hi tenim $f=-\\sqrt6<0$.",
+        "correccio": "Ha de dir: $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$.",
+        "pista": "Comprova la conclusió sobre $f$ en alguns punts concrets de l'esfera."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aplicació de Cauchy-Schwarz i el càlcul de les normes són correctes. Només falla la conversió de la desigualtat amb valor absolut en una desigualtat bilateral; la conclusió correcta és $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "és a dir, $0\\leq f(x,y,z)\\leq\\sqrt6$",
+            "defensa": "De $|f(x,y,z)|\\leq\\sqrt6$ es dedueix $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$, però no pas que $f(x,y,z)\\geq0$. De fet, el punt $(-\\sqrt2,0,0)$ pertany al lligam i hi tenim $f(-\\sqrt2,0,0)=-\\sqrt2<0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La fita inferior és incorrecta: el valor absolut proporciona la fita $-\\sqrt6\\leq f$, no $0\\leq f$. La funció pren valors negatius sobre l'esfera."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7658,
+              "input_tokens": 4520,
+              "output_tokens": 752,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3677,
+              "input_tokens": 3075,
+              "output_tokens": 390,
+              "cached_tokens": 2689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "és a dir, $0\\leq f(x,y,z)\\leq\\sqrt6$",
+                "defensa": "De $|f(x,y,z)|\\leq\\sqrt6$ es dedueix $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$, però no pas que $f(x,y,z)\\geq0$. De fet, el punt $(-\\sqrt2,0,0)$ pertany al lligam i hi tenim $f(-\\sqrt2,0,0)=-\\sqrt2<0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fita inferior és incorrecta: el valor absolut proporciona la fita $-\\sqrt6\\leq f$, no $0\\leq f$. La funció pren valors negatius sobre l'esfera."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts on s'assoleix la fita",
+      "pas": "igualtat",
+      "fragments": [
+        "La igualtat en Cauchy-Schwarz s'assoleix exactament quan els vectors són proporcionals, de manera que cal tenir $(x,y,z)=t(1,-1,1)$. Imposant el lligam obtenim $t^2+(-t)^2+t^2=3t^2=2$, i per tant $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$.",
+        "Si $t=\\frac{\\sqrt6}{3}$, aleshores $f(t,-t,t)=3t=\\sqrt6$; si $t=-\\frac{\\sqrt6}{3}$, aleshores $f(t,-t,t)=3t=-\\sqrt6$. Per tant, el màxim absolut és $\\sqrt6$ i s'assoleix a $\\frac{\\sqrt6}{3}(1,-1,1)=\\left(\\sqrt{\\frac23},-\\sqrt{\\frac23},\\sqrt{\\frac23}\\right)$, mentre que el mínim absolut és $-\\sqrt6$ i s'assoleix a $-\\frac{\\sqrt6}{3}(1,-1,1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica l'existència dels extrems mitjançant Heine-Borel i Weierstrass, obté les fites amb Cauchy-Schwarz, comprova quan s'assoleix la igualtat i identifica correctament tant els valors extrems com els punts on s'assoleixen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4755,
+          "input_tokens": 2292,
+          "output_tokens": 610,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1532,
+          "input_tokens": 2635,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798388853.046473
+}

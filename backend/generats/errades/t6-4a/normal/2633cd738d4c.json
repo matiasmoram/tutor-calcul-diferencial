@@ -1,0 +1,195 @@
+{
+  "id": "2633cd738d4c",
+  "exercici": "t6-4a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "El conjunt $K$ és la intersecció dels quatre semiespais tancats definits per $x\\geq 0$, $y\\geq 0$, $z\\geq 0$ i $x+y+z\\leq \\frac{\\pi}{2}$, de manera que és tancat. A més, per a tot $(x,y,z)\\in K$ tenim $0\\leq x,y,z\\leq \\frac{\\pi}{2}$, i per tant $K$ és fitat.",
+        "Pel teorema de Heine-Borel, $K$ és compacte, i la funció $f(x,y,z)=\\sin x\\sin y\\sin z$ és contínua. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $K$."
+      ],
+      "fragments_errats": [
+        "El conjunt $K$ és la intersecció dels quatre semiespais tancats definits per $x\\geq 0$, $y\\geq 0$, $z\\geq 0$ i $x+y+z\\leq \\frac{\\pi}{2}$, de manera que és tancat. A més, per a tot $(x,y,z)\\in K$ tenim $0\\leq x,y,z\\leq \\frac{\\pi}{2}$, i per tant $K$ és fitat.",
+        "Pel teorema de Heine-Borel, $K$ és compacte, i la funció $f(x,y,z)=\\sin x\\sin y\\sin z$ és contínua. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $K$, cadascun en un únic punt."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "un màxim i un mínim absoluts sobre $K$, cadascun en un únic punt",
+        "inici": 151,
+        "fi": 215,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Weierstrass garanteix l'existència dels extrems absoluts, però no que els punts on s'assoleixen siguin únics. De fet, $(0,0,0)$ i $(0,\\frac{\\pi}{4},0)$ són dos punts diferents de $K$ on $f=0$, que és el mínim perquè tots tres sinus són no negatius a $K$.",
+        "correccio": "Cal dir que $f$ assoleix un màxim i un mínim absoluts sobre $K$, sense afirmar que cadascun s'assoleix en un únic punt.",
+        "pista": "Què garanteix exactament el teorema de Weierstrass?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La justificació de l'existència dels extrems és correcta. L'únic error és afegir una unicitat que Weierstrass no proporciona i que, en el cas del mínim, és falsa. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f$ assoleix un màxim i un mínim absoluts sobre $K$, cadascun en un únic punt.",
+            "defensa": "Weierstrass garanteix que, com que $K$ és compacte i $f$ és contínua, el màxim i el mínim absoluts s'assoleixen, però no en garanteix la unicitat. A més, concretament, $(0,0,0)$ i $(\\frac{\\pi}{2},0,0)$ són dos punts diferents de $K$ i en tots dos $f=0$. Com que a $K$ tots els sinus són no negatius, aquest valor és el mínim absolut. Per tant, la defensa de la unicitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que cadascun dels dos extrems s'assoleixi en un únic punt. El mínim absolut és $0$ i s'assoleix en tots els punts de $K$ que tenen almenys una coordenada nul·la. D'altra banda, encara que el màxim sí que resultarà únic, aquesta unicitat tampoc no es dedueix del teorema de Weierstrass i requeriria una demostració posterior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9242,
+              "input_tokens": 5943,
+              "output_tokens": 1094,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4501,
+              "input_tokens": 4004,
+              "output_tokens": 497,
+              "cached_tokens": 3722
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$f$ assoleix un màxim i un mínim absoluts sobre $K$, cadascun en un únic punt.",
+                "defensa": "Weierstrass garanteix que, com que $K$ és compacte i $f$ és contínua, el màxim i el mínim absoluts s'assoleixen, però no en garanteix la unicitat. A més, concretament, $(0,0,0)$ i $(\\frac{\\pi}{2},0,0)$ són dos punts diferents de $K$ i en tots dos $f=0$. Com que a $K$ tots els sinus són no negatius, aquest valor és el mínim absolut. Per tant, la defensa de la unicitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que cadascun dels dos extrems s'assoleixi en un únic punt. El mínim absolut és $0$ i s'assoleix en tots els punts de $K$ que tenen almenys una coordenada nul·la. D'altra banda, encara que el màxim sí que resultarà únic, aquesta unicitat tampoc no es dedueix del teorema de Weierstrass i requeriria una demostració posterior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El mínim",
+      "pas": "minim",
+      "fragments": [
+        "Com que a $K$ es compleix $0\\leq x,y,z\\leq \\frac{\\pi}{2}$, tenim $\\sin x,\\sin y,\\sin z\\geq 0$ i, en conseqüència, $f(x,y,z)\\geq 0$.",
+        "En aquest interval, $\\sin t=0$ si i només si $t=0$, de manera que $f(x,y,z)=0$ exactament quan $x=0$, $y=0$ o $z=0$. Per tant, el mínim absolut és $0$ i s'assoleix en tots els punts de les tres cares de $K$ donades per $x=0$, $y=0$ o $z=0$."
+      ]
+    },
+    {
+      "titol": "Punts crítics a l'interior",
+      "pas": "interior",
+      "fragments": [
+        "Si $(x,y,z)\\in\\operatorname{int}K$, aleshores $x,y,z>0$ i $x+y+z<\\frac{\\pi}{2}$, de manera que $0<x,y,z<\\frac{\\pi}{2}$. En particular, tots els sinus i cosinus que apareixen són positius.",
+        "La derivada parcial respecte de $x$ és $f_x(x,y,z)=\\cos x\\sin y\\sin z>0$, així que $\\nabla f$ no es pot anul·lar en cap punt de l'interior. Com que un extrem interior d'una funció diferenciable ha de ser un punt crític, no hi ha extrems a $\\operatorname{int}K$.",
+        "D'altra banda, $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\frac18>0$, mentre que a les cares amb alguna coordenada nul·la val $0$. Per tant, el màxim absolut s'ha d'assolir a la cara obliqua $x+y+z=\\frac{\\pi}{2}$, en un punt amb $x,y,z>0$."
+      ],
+      "fragments_errats": [
+        "Si $(x,y,z)\\in\\operatorname{int}K$, aleshores $x,y,z>0$ i $x+y+z<\\frac{\\pi}{2}$, de manera que $0<x,y,z<\\frac{\\pi}{2}$. En particular, tots els sinus i cosinus que apareixen són positius.",
+        "La derivada parcial respecte de $x$ és $f_x(x,y,z)=\\cos x\\sin y\\sin z>0$, així que $\\nabla f$ no es pot anul·lar en cap punt de l'interior. Com que un extrem interior d'una funció diferenciable ha de ser un punt crític, no hi ha extrems a $\\operatorname{int}K$.",
+        "D'altra banda, $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\frac18>0$, mentre que a les cares amb alguna coordenada nul·la val $0$. Per tant, aquest punt és el màxim absolut de $f$ sobre $K$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Per tant, aquest punt és el màxim absolut de $f$ sobre $K$",
+        "inici": 145,
+        "fi": 203,
+        "tipus": "conclusio",
+        "explicacio": "La conclusió no se segueix del que s'ha provat: només s'ha vist que en aquest punt $f$ val $\\frac18$ i que a les cares amb alguna coordenada nul·la val $0$. Això no descarta que un altre punt de la cara obliqua, amb les tres coordenades positives, tingui un valor superior a $\\frac18$. Que el punt sigui realment el màxim s'ha de demostrar estudiant aquesta cara.",
+        "correccio": "Cal concloure únicament que el màxim absolut s'ha d'assolir a la cara obliqua $x+y+z=\\frac{\\pi}{2}$, en un punt amb $x,y,z>0$, i després estudiar aquesta cara.",
+        "pista": "Quins punts de $K$ s'han descartat fins aquí, i amb quin argument?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els fragments 1 i 2 descarten correctament els punts crítics i els extrems a l'interior. El fragment 3 identifica un candidat correcte, però conclou prematurament que és el màxim absolut sense optimitzar sobre la cara obliqua de la frontera. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, aquest punt és el màxim absolut de $f$ sobre $K$.",
+            "defensa": "El punt $(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6})$ pertany a $K$, és a la cara $x+y+z=\\frac{\\pi}{2}$ i dona efectivament $f=\\frac18$. Els fragments anteriors també descarten que el màxim sigui a l'interior o a les cares amb alguna coordenada nul·la. Tanmateix, encara queden tots els altres punts de la cara obliqua $x+y+z=\\frac{\\pi}{2}$, amb $x,y,z>0$, i no s'ha demostrat que en aquests punts $f\\leq\\frac18$. La defensa no aguanta: la conclusió és certa, però no se segueix dels arguments escrits.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Comparar el valor del punt només amb el valor de les tres cares coordenades no basta per provar que és un màxim absolut. Cal estudiar la cara obliqua $x+y+z=\\frac{\\pi}{2}$, per exemple amb multiplicadors de Lagrange o mitjançant una desigualtat, i demostrar que el producte no supera $\\frac18$ en aquesta cara."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19105,
+              "input_tokens": 5947,
+              "output_tokens": 1969,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7008,
+              "input_tokens": 4402,
+              "output_tokens": 687,
+              "cached_tokens": 3725
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, aquest punt és el màxim absolut de $f$ sobre $K$.",
+                "defensa": "El punt $(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6})$ pertany a $K$, és a la cara $x+y+z=\\frac{\\pi}{2}$ i dona efectivament $f=\\frac18$. Els fragments anteriors també descarten que el màxim sigui a l'interior o a les cares amb alguna coordenada nul·la. Tanmateix, encara queden tots els altres punts de la cara obliqua $x+y+z=\\frac{\\pi}{2}$, amb $x,y,z>0$, i no s'ha demostrat que en aquests punts $f\\leq\\frac18$. La defensa no aguanta: la conclusió és certa, però no se segueix dels arguments escrits.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Comparar el valor del punt només amb el valor de les tres cares coordenades no basta per provar que és un màxim absolut. Cal estudiar la cara obliqua $x+y+z=\\frac{\\pi}{2}$, per exemple amb multiplicadors de Lagrange o mitjançant una desigualtat, i demostrar que el producte no supera $\\frac18$ en aquesta cara."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La cara $x+y+z=\\pi/2$",
+      "pas": "cara_obliqua",
+      "fragments": [
+        "Considerem la restricció $\\Phi(x,y,z)=x+y+z-\\frac{\\pi}{2}=0$. Com que $\\nabla\\Phi=(1,1,1)\\neq(0,0,0)$, el teorema dels multiplicadors de Lagrange dona el sistema $\\cos x\\sin y\\sin z=\\sin x\\cos y\\sin z=\\sin x\\sin y\\cos z=\\lambda$.",
+        "Com que $x,y,z\\in(0,\\frac{\\pi}{2})$, podem dividir pels sinus, i obtenim $\\cot x=\\cot y=\\cot z$. La funció cotangent és injectiva en aquest interval, de manera que $x=y=z$ i, usant la restricció, $3x=\\frac{\\pi}{2}$; així, $x=y=z=\\frac{\\pi}{6}$.",
+        "En aquest punt, $f\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)=\\left(\\frac12\\right)^3=\\frac18$, mentre que a les arestes de la cara obliqua alguna coordenada és nul·la i $f=0$. Per tant, el màxim absolut és $\\frac18$, assolit només en $\\left(\\frac{\\pi}{6},\\frac{\\pi}{6},\\frac{\\pi}{6}\\right)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència dels extrems, identifica exactament el mínim i el seu conjunt d'assoliment, descarta correctament els extrems a l'interior i estudia tota la frontera rellevant mitjançant multiplicadors de Lagrange. També justifica la unicitat del punt de màxim.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7010,
+          "input_tokens": 3334,
+          "output_tokens": 1118,
+          "cached_tokens": 3331
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3844,
+          "input_tokens": 4049,
+          "output_tokens": 316,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389717.741537
+}

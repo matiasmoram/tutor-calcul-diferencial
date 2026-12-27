@@ -1,0 +1,145 @@
+{
+  "id": "2ee7d6c3a6c3",
+  "exercici": "t6-2e",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Equació de l'el·lipsoide",
+      "pas": "equacio",
+      "fragments": [
+        "L’el·lipsoide de semieixos $a,b,c>0$ centrat a l’origen té equació $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$. Si $(X,Y,Z)$ compleix $X^2+Y^2+Z^2=1$, aleshores $(x,y,z)=(aX,bY,cZ)$ compleix l’equació de l’el·lipsoide; per tant, aquest s’obté de l’esfera unitat mitjançant un canvi d’escala en cada eix."
+      ],
+      "fragments_errats": [
+        "L’el·lipsoide de semieixos $a,b,c>0$ centrat a l’origen té equació $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$. Si $(X,Y,Z)$ compleix $X^2+Y^2+Z^2=1$, aleshores $(x,y,z)=(aX,bY,cZ)$ compleix l’equació de l’el·lipsoide; per tant, aquest s’obté de l’esfera unitat mitjançant un canvi d’escala en cada eix i, com passa a l’esfera, el vector $(x,y,z)$ és normal a la superfície en cada punt $(x,y,z)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "com passa a l’esfera, el vector $(x,y,z)$ és normal a la superfície en cada punt $(x,y,z)$",
+        "inici": 314,
+        "fi": 404,
+        "tipus": "logica",
+        "explicacio": "Un canvi d’escala diferent en cada eix no conserva els angles i, per tant, no conserva la perpendicularitat. Amb $\\Phi(x,y,z)=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}-1$, l’espai normal és generat per $\\nabla\\Phi$, proporcional a $\\left(\\frac{x}{a^2},\\frac{y}{b^2},\\frac{z}{c^2}\\right)$. Per exemple, si $a=2$ i $b=c=1$, en el punt $\\left(\\sqrt2,\\frac{\\sqrt2}{2},0\\right)$ el gradient té la direcció de $(1,2,0)$, mentre que $(x,y,z)$ té la de $(2,1,0)$.",
+        "correccio": "El vector normal en un punt de l’el·lipsoide és $\\left(\\frac{x}{a^2},\\frac{y}{b^2},\\frac{z}{c^2}\\right)$, que en general no és proporcional a $(x,y,z)$ si els semieixos són diferents.",
+        "pista": "Com es calcula un vector normal a una superfície a partir de la seva equació?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com passa a l’esfera, el vector $(x,y,z)$ és normal a la superfície en cada punt $(x,y,z)$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Un canvi d’escala diferent en cada eix no conserva els angles i, per tant, no conserva la perpendicularitat. Amb $\\Phi(x,y,z)=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}-1$, l’espai normal és generat per $\\nabla\\Phi$, proporcional a $\\left(\\frac{x}{a^2},\\frac{y}{b^2},\\frac{z}{c^2}\\right)$. Per exemple, si $a=2$ i $b=c=1$, en el punt $\\left(\\sqrt2,\\frac{\\sqrt2}{2},0\\right)$ el gradient té la direcció de $(1,2,0)$, mentre que $(x,y,z)$ té la de $(2,1,0)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar",
+      "pas": "parametritzar",
+      "fragments": [
+        "Partint de la parametrització esfèrica $(X,Y,Z)=(\\cos u\\cos v,\\sin u\\cos v,\\sin v)$ i aplicant-hi les escales $a,b,c$, obtenim $\\varphi(u,v)=(a\\cos u\\cos v,\\,b\\sin u\\cos v,\\,c\\sin v)$. Així, podem prendre $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$, i la parametrització és de classe $\\mathcal C^\\infty$ perquè les seves components ho són."
+      ],
+      "fragments_errats": [
+        "Partint de la parametrització esfèrica $(X,Y,Z)=(\\cos u\\cos v,\\sin u\\cos v,\\sin v)$ i aplicant-hi les escales $a,b,c$, obtenim $\\varphi(u,v)=(a\\cos u\\cos v,\\,b\\sin u\\cos v,\\,c\\sin v)$. Així, podem prendre $(u,v)\\in[0,2\\pi]\\times[0,\\pi]$, i la parametrització és de classe $\\mathcal C^\\infty$ perquè les seves components ho són."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "podem prendre $(u,v)\\in[0,2\\pi]\\times[0,\\pi]$",
+        "inici": 191,
+        "fi": 236,
+        "tipus": "conclusio",
+        "explicacio": "Amb $v\\in[0,\\pi]$ tenim $\\sin v\\geq0$, de manera que $z=c\\sin v\\geq0$ i només s’obté la meitat superior de l’el·lipsoide (gairebé tota recorreguda dues vegades). Per exemple, el punt $(0,0,-c)$ no és la imatge de cap $(u,v)$ d’aquest domini. L’interval $[0,\\pi]$ seria el correcte si $v$ fos l’angle amb l’eix $OZ$, però aquí és l’angle amb el pla $XY$.",
+        "correccio": "Amb aquesta fórmula cal prendre $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$, perquè $\\sin v$ recorri tot l’interval $[-1,1]$.",
+        "pista": "Quins valors pren cada coordenada quan $(u,v)$ recorre aquest domini?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "podem prendre $(u,v)\\in[0,2\\pi]\\times[0,\\pi]$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Amb $v\\in[0,\\pi]$ tenim $\\sin v\\geq0$, de manera que $z=c\\sin v\\geq0$ i només s’obté la meitat superior de l’el·lipsoide (gairebé tota recorreguda dues vegades). Per exemple, el punt $(0,0,-c)$ no és la imatge de cap $(u,v)$ d’aquest domini. L’interval $[0,\\pi]$ seria el correcte si $v$ fos l’angle amb l’eix $OZ$, però aquí és l’angle amb el pla $XY$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "La matriu jacobiana de la parametrització és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\0&\\cos v\\end{pmatrix}$. Com que $a,b,c>0$, la matriu $\\operatorname{diag}(a,b,c)$ és invertible i, per tant, no modifica el rang.",
+        "Quan $\\cos v\\neq0$, les dues columnes de la matriu de la dreta són linealment independents i el rang és $2$. En canvi, si $v=\\pm\\pi/2$, la primera columna és nul·la i la segona no ho és, de manera que el rang és $1$; per tant, $\\varphi$ és regular exactament quan $\\cos v\\neq0$."
+      ],
+      "fragments_errats": [
+        "La matriu jacobiana de la parametrització és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\0&\\cos v\\end{pmatrix}$. Com que $a,b,c>0$, la matriu $\\operatorname{diag}(a,b,c)$ és invertible i, per tant, no modifica el rang.",
+        "Quan $\\cos v\\neq0$, les dues columnes de la matriu de la dreta són linealment independents i el rang és $2$. En canvi, si $v=\\pm\\pi/2$, la primera columna és nul·la i la segona no ho és, de manera que el rang és $1$; per tant, l’el·lipsoide no és una $2$-varietat a l’entorn dels pols $(0,0,\\pm c)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 4,
+        "cita": "l’el·lipsoide no és una $2$-varietat a l’entorn dels pols $(0,0,\\pm c)$",
+        "inici": 227,
+        "fi": 298,
+        "tipus": "logica",
+        "explicacio": "Que el rang baixi en $v=\\pm\\pi/2$ és un defecte d’aquesta parametrització, no de la superfície: altres parametritzacions poden ser regulars als pols. De fet, amb $\\Phi(x,y,z)=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}-1$ tenim $\\nabla\\Phi(0,0,\\pm c)=\\left(0,0,\\pm\\frac2c\\right)\\neq0$, i la Definició 2 mostra que l’el·lipsoide també és una $2$-varietat a l’entorn dels pols.",
+        "correccio": "Cal dir només que la parametrització $\\varphi$ és regular exactament quan $\\cos v\\neq0$.",
+        "pista": "Estudia el punt $(0,0,c)$ a partir de l’equació implícita de l’el·lipsoide."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Error reescrit a la revisió dels documents generats (revisio-lot3) i llegit després a cegues, sense l'error declarat: s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "l’el·lipsoide no és una $2$-varietat a l’entorn dels pols $(0,0,\\pm c)$",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que el rang baixi en $v=\\pm\\pi/2$ és un defecte d’aquesta parametrització, no de la superfície: altres parametritzacions poden ser regulars als pols. De fet, amb $\\Phi(x,y,z)=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}-1$ tenim $\\nabla\\Phi(0,0,\\pm c)=\\left(0,0,\\pm\\frac2c\\right)\\neq0$, i la Definició 2 mostra que l’el·lipsoide també és una $2$-varietat a l’entorn dels pols."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: obté la parametrització indicada, en dona un domini que recobreix tot l’el·lipsoide, justifica que és de classe \\(\\mathcal C^\\infty\\) i determina correctament que el rang és \\(2\\) exactament quan \\(\\cos v\\neq 0\\), mentre que als pols és \\(1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5992,
+          "input_tokens": 2290,
+          "output_tokens": 765,
+          "cached_tokens": 2287
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2386,
+          "input_tokens": 2553,
+          "output_tokens": 174,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389787.0063863
+}

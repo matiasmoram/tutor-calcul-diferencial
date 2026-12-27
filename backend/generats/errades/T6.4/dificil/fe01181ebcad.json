@@ -1,0 +1,301 @@
+{
+  "id": "fe01181ebcad",
+  "exercici": "T6.4",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $M\\subseteq\\mathbb{R}^n$ i siguin $m\\leq n$ i $r\\geq 1$.",
+        "La definició 2, en forma implícita, i la definició 3, en forma paramètrica, de varietat de dimensió $m$ i classe $\\mathcal{C}^r$ en $\\mathbb{R}^n$ són equivalents."
+      ],
+      "fragments_errats": [
+        "Sigui $M\\subseteq\\mathbb{R}^n$ i siguin $m\\leq n$ i $r\\geq 1$.",
+        "La definició 2, en forma implícita, i la definició 3, en forma paramètrica, de varietat de dimensió $m$ i classe $\\mathcal{C}^r$ en $\\mathbb{R}^n$ són tals que, si la primera es compleix prop d'algun punt de $M$, la segona es compleix prop de tots."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "si la primera es compleix prop d'algun punt de $M$, la segona es compleix prop de tots",
+        "inici": 161,
+        "fi": 247,
+        "tipus": "quantificador",
+        "explicacio": "Prenem $n=2$, $m=1$ i $M=\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$. Prop de $(1,0)$, el conjunt és el nivell regular $y=0$, però cap entorn de l'origen dins de $M$ no és homeomorf a un interval obert: en treure l'origen apareixen quatre branques, no dues.",
+        "correccio": "Els apunts afirmen que la definició 2 i la definició 3 són equivalents quan les condicions corresponents es compleixen localment en cada punt de $M$; complir-ne una només prop d'un punt no permet concloure res sobre els altres punts.",
+        "pista": "Prova l'enunciat amb el conjunt $\\{(x,y)\\in\\mathbb{R}^2:xy=0\\}$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte, però el fragment 2 altera els quantificadors i substitueix l'equivalència local punt per punt per una implicació falsa entre punts diferents. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La definició 2, en forma implícita, i la definició 3, en forma paramètrica, de varietat de dimensió $m$ i classe $\\mathcal{C}^r$ en $\\mathbb{R}^n$ són tals que, si la primera es compleix prop d'algun punt de $M$, la segona es compleix prop de tots.",
+            "defensa": "Es podria intentar interpretar «algun punt» com un punt arbitrari fixat, però la conclusió «prop de tots» relaciona indegudament punts diferents. Per exemple, en $\\mathbb{R}^2$, sigui $M=(\\mathbb{R}\\times\\{0\\})\\cup\\{(0,1)\\}$ i $m=1$. Prop de $(1,0)$, $M$ té forma implícita mitjançant $\\Phi(x,y)=y$, amb rang $1$. En canvi, $(0,1)$ és un punt aïllat de $M$, i cap parametrització regular des d'un obert no buit de $\\mathbb{R}$ pot donar localment només aquest punt. A més, el teorema afirma una equivalència, no únicament una implicació de la definició 2 a la 3. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els quantificadors locals han estat canviats: la forma implícita prop d'un sol punt no implica la forma paramètrica prop de tots els punts de $M$. La correspondència correcta s'estableix punt per punt: per a cada $\\mathbf a\\in M$, la forma implícita es compleix localment prop de $\\mathbf a$ si i només si s'hi compleix la forma paramètrica. També s'ha omès la implicació recíproca, de manera que l'enunciat no expressa l'equivalència de les definicions 2 i 3."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9124,
+              "input_tokens": 8003,
+              "output_tokens": 1090,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5248,
+              "input_tokens": 4977,
+              "output_tokens": 573,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "són equivalents si i només si $m=n-m$.",
+                "defensa": "Es podria intentar defensar la condició pensant que les dimensions de l'espai de paràmetres i del codomini de la funció implícita han de coincidir. Però aquestes dimensions són, respectivament, $m$ i $n-m$, i no cal que siguin iguals: compleixen funcions diferents. Per exemple, per a $n=3$ i $m=1$, la forma paramètrica usa un paràmetre i la forma implícita usa dues equacions, i les dues definicions continuen essent equivalents. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "L'equivalència és vàlida per a totes les dimensions admissibles $m\\leq n$, sense la condició $m=n-m$. La condició afegida restringeix falsament el teorema als casos $n=2m$ i converteix l'enunciat en fals quan, per exemple, $n=3$ i $m=1$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («són equivalents si i només si $m=n-m$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17804,
+              "input_tokens": 8111,
+              "output_tokens": 1724,
+              "cached_tokens": 7839
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10736,
+              "input_tokens": 4995,
+              "output_tokens": 1224,
+              "cached_tokens": 4789
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La definició 2, en forma implícita, i la definició 3, en forma paramètrica, de varietat de dimensió $m$ i classe $\\mathcal{C}^r$ en $\\mathbb{R}^n$ són tals que, si la primera es compleix prop d'algun punt de $M$, la segona es compleix prop de tots.",
+                "defensa": "Es podria intentar interpretar «algun punt» com un punt arbitrari fixat, però la conclusió «prop de tots» relaciona indegudament punts diferents. Per exemple, en $\\mathbb{R}^2$, sigui $M=(\\mathbb{R}\\times\\{0\\})\\cup\\{(0,1)\\}$ i $m=1$. Prop de $(1,0)$, $M$ té forma implícita mitjançant $\\Phi(x,y)=y$, amb rang $1$. En canvi, $(0,1)$ és un punt aïllat de $M$, i cap parametrització regular des d'un obert no buit de $\\mathbb{R}$ pot donar localment només aquest punt. A més, el teorema afirma una equivalència, no únicament una implicació de la definició 2 a la 3. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els quantificadors locals han estat canviats: la forma implícita prop d'un sol punt no implica la forma paramètrica prop de tots els punts de $M$. La correspondència correcta s'estableix punt per punt: per a cada $\\mathbf a\\in M$, la forma implícita es compleix localment prop de $\\mathbf a$ si i només si s'hi compleix la forma paramètrica. També s'ha omès la implicació recíproca, de manera que l'enunciat no expressa l'equivalència de les definicions 2 i 3."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $M$ satisfà la definició 2 i fixem $\\mathbf{a}\\in M$. Existeixen un obert $G$, amb $\\mathbf{a}\\in G\\subseteq\\mathbb{R}^n$, i una aplicació $\\Phi\\colon G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\operatorname{rang}(D\\Phi(\\mathbf{x}))=n-m$ per a tot $\\mathbf{x}\\in G$ i $M\\cap G=\\{\\mathbf{x}\\in G\\mid \\Phi(\\mathbf{x})=\\mathbf{0}\\}$.",
+        "Com que $\\Phi(\\mathbf{a})=\\mathbf{0}$ i $\\operatorname{rang}(D\\Phi(\\mathbf{a}))=n-m$, algun menor d'ordre $n-m$ de $D\\Phi(\\mathbf{a})$ té determinant no nul. Reordenant les variables si cal i escrivint $\\mathbf{x}=(x,y)\\in\\mathbb{R}^m\\times\\mathbb{R}^{n-m}$, podem suposar que $\\det D_y\\Phi(\\mathbf{a})\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen un obert $V\\subseteq G$ que conté $\\mathbf{a}$, un obert $\\Omega\\subseteq\\mathbb{R}^m$ i una funció $\\varphi\\colon\\Omega\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\{\\mathbf{x}\\in V\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$. Així, hem establert que $M$ és localment el gràfic d'una aplicació de classe $\\mathcal{C}^r$."
+      ],
+      "fragments_errats": [
+        "Suposem que $M$ satisfà la definició 2 i fixem $\\mathbf{a}\\in M$. Existeixen un obert $G$, amb $\\mathbf{a}\\in G\\subseteq\\mathbb{R}^n$, i una aplicació $\\Phi\\colon G\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\operatorname{rang}(D\\Phi(\\mathbf{x}))=n-m$ per a tot $\\mathbf{x}\\in G$ i $M\\cap G=\\{\\mathbf{x}\\in G\\mid \\Phi(\\mathbf{x})=\\mathbf{0}\\}$.",
+        "Com que $\\Phi(\\mathbf{a})=\\mathbf{0}$ i $\\operatorname{rang}(D\\Phi(\\mathbf{a}))=n-m$, algun menor d'ordre $n-m$ de $D\\Phi(\\mathbf{a})$ té determinant no nul. Reordenant les variables si cal i escrivint $\\mathbf{x}=(x,y)\\in\\mathbb{R}^m\\times\\mathbb{R}^{n-m}$, podem suposar que $\\det D_y\\Phi(\\mathbf{a})\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen un obert $V\\subseteq G$ que conté $\\mathbf{a}$, un obert $\\Omega\\subseteq\\mathbb{R}^m$ i una funció $\\varphi\\colon\\Omega\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\{\\mathbf{x}\\in G\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$. Així, hem establert que $M$ és localment el gràfic d'una aplicació de classe $\\mathcal{C}^r$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "tals que $\\{\\mathbf{x}\\in G\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$",
+        "inici": 214,
+        "fi": 335,
+        "tipus": "conclusio",
+        "explicacio": "El teorema de la funció implícita només descriu els zeros en un entorn prou petit de $\\mathbf{a}$, no necessàriament en tot $G$. Per exemple, amb $M=S^1$, $G=\\mathbb{R}^2\\setminus\\{0\\}$, $\\Phi(x,y)=x^2+y^2-1$ i $\\mathbf{a}=(0,1)$, totes les hipòtesis es compleixen, però el cercle sencer no és el gràfic d'una funció de $x$, ja que sobre $x=0$ té els punts $(0,1)$ i $(0,-1)$.",
+        "correccio": "Els apunts afirmen que existeix un obert $V\\subseteq G$ que conté $\\mathbf{a}$ i que la igualtat amb el gràfic es compleix només per als zeros de $\\Phi$ dins de $V$.",
+        "pista": "Aplica aquest pas a la circumferència unitat, amb $\\mathbf{a}=(0,1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els fragments 1 i 2 són correctes. En el fragment 3, l'aplicació del teorema de la funció implícita afirma erròniament una representació global del conjunt de zeros en tot $G$; la representació només és vàlida en un entorn $V$ de $\\mathbf a$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Pel teorema de la funció implícita, existeixen un obert $V\\subseteq G$ que conté $\\mathbf{a}$, un obert $\\Omega\\subseteq\\mathbb{R}^m$ i una funció $\\varphi\\colon\\Omega\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\{\\mathbf{x}\\in G\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$.",
+            "defensa": "Es podria intentar defensar la igualtat observant que $D_y\\Phi(\\mathbf a)$ és invertible, però el teorema de la funció implícita només descriu el conjunt de zeros en un entorn prou petit de $\\mathbf a$, no en tot $G$. Ni tan sols la hipòtesi de rang màxim en tot $G$ dona necessàriament una representació global com un únic gràfic. Per exemple, $\\Phi(s,t)=e^s\\sin t$ en $G=\\mathbb R^2$ té rang $1$ a tot arreu i $D_t\\Phi(0,0)=1$, però el conjunt de zeros és la unió de les rectes $t=k\\pi$, no el gràfic d'una única funció de $s$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament l'entorn local $V$ per tot l'obert $G$. La conclusió correcta del teorema és $\\{\\mathbf{x}\\in V\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$, després d'escollir adequadament $V$ i $\\Omega$. Amb aquesta correcció sí que se segueix que $M$ és localment un gràfic."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10184,
+              "input_tokens": 8007,
+              "output_tokens": 1244,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11461,
+              "input_tokens": 5405,
+              "output_tokens": 1357,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Pel teorema de la funció implícita, existeixen un obert $V\\subseteq G$ que conté $\\mathbf{a}$, un obert $\\Omega\\subseteq\\mathbb{R}^m$ i una funció $\\varphi\\colon\\Omega\\to\\mathbb{R}^{n-m}$ de classe $\\mathcal{C}^r$ tals que $\\{\\mathbf{x}\\in G\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$.",
+                "defensa": "Es podria intentar defensar la igualtat observant que $D_y\\Phi(\\mathbf a)$ és invertible, però el teorema de la funció implícita només descriu el conjunt de zeros en un entorn prou petit de $\\mathbf a$, no en tot $G$. Ni tan sols la hipòtesi de rang màxim en tot $G$ dona necessàriament una representació global com un únic gràfic. Per exemple, $\\Phi(s,t)=e^s\\sin t$ en $G=\\mathbb R^2$ té rang $1$ a tot arreu i $D_t\\Phi(0,0)=1$, però el conjunt de zeros és la unió de les rectes $t=k\\pi$, no el gràfic d'una única funció de $s$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament l'entorn local $V$ per tot l'obert $G$. La conclusió correcta del teorema és $\\{\\mathbf{x}\\in V\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}=\\{(\\mathbf{u},\\varphi(\\mathbf{u}))\\mid\\mathbf{u}\\in\\Omega\\}$, després d'escollir adequadament $V$ i $\\Omega$. Amb aquesta correcció sí que se segueix que $M$ és localment un gràfic."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció local",
+      "pas": "",
+      "fragments": [
+        "Definim $\\rho\\colon\\Omega\\to\\mathbb{R}^n$ per $\\rho(\\mathbf{u})=(\\mathbf{u},\\varphi(\\mathbf{u}))$. Aquesta aplicació és injectiva, de classe $\\mathcal{C}^r$, i la identitat anterior dona $\\rho(\\Omega)=M\\cap V$.",
+        "Per a tot $\\mathbf{u}\\in\\Omega$ tenim $\\displaystyle D\\rho(\\mathbf{u})=\\begin{pmatrix}\\operatorname{Id}_{m\\times m}\\\\ D\\varphi(\\mathbf{u})\\end{pmatrix}$, de manera que $\\operatorname{rang}(D\\rho(\\mathbf{u}))=m$. A més, $\\rho^{-1}\\colon M\\cap V\\to\\Omega$ és la restricció de la projecció $(x,y)\\mapsto x$ i, per tant, és contínua.",
+        "Així, $\\rho\\colon\\Omega\\to M\\cap V$ és una parametrització bijectiva amb rang diferencial $m$, i hem establert que la definició 2 implica la definició 3."
+      ]
+    },
+    {
+      "titol": "Segona implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem ara que $M$ satisfà la definició 3 i fixem $\\mathbf{a}\\in M$. Existeixen un obert $G$ amb $\\mathbf{a}\\in G$, un obert $\\Omega\\subseteq\\mathbb{R}^m$ i una aplicació $\\rho\\colon\\Omega\\to\\mathbb{R}^n$ de classe $\\mathcal{C}^r$ tals que $\\rho\\colon\\Omega\\to M\\cap G$ és bijectiva, $\\rho^{-1}$ és contínua i $\\operatorname{rang}(D\\rho(\\mathbf{u}))=m$ per a tot $\\mathbf{u}\\in\\Omega$. Si $\\mathbf{b}=\\rho^{-1}(\\mathbf{a})$, aleshores $\\operatorname{rang}(D\\rho(\\mathbf{b}))=m$.",
+        "Reordenant les coordenades de $\\mathbb{R}^n$ si cal, escrivim $\\rho=(\\rho_m,\\rho_{n-m})$, on $\\rho_m\\colon\\Omega\\to\\mathbb{R}^m$, de manera que $\\det D\\rho_m(\\mathbf{b})\\neq0$. Pel teorema de la funció inversa, existeix un obert $\\Omega'\\subseteq\\Omega$ que conté $\\mathbf{b}$ tal que $U=\\rho_m(\\Omega')$ és obert, $\\rho_m\\colon\\Omega'\\to U$ és bijectiva i $\\rho_m^{-1}\\in\\mathcal{C}^r(U)$.",
+        "Posem $G'=U\\times\\mathbb{R}^{n-m}$ i definim $\\Phi\\colon G\\cap G'\\to\\mathbb{R}^{n-m}$ per $\\Phi(x,y)=y-\\rho_{n-m}(\\rho_m^{-1}(x))$. Aquesta aplicació és de classe $\\mathcal{C}^r$ i $D\\Phi(x,y)=\\bigl(-D(\\rho_{n-m}\\circ\\rho_m^{-1})(x)\\mid\\operatorname{Id}_{n-m}\\bigr)$, de manera que $\\operatorname{rang}(D\\Phi(x,y))=n-m$.",
+        "Així, hem establert l'existència, en un entorn de $\\mathbf{a}$, d'una aplicació de classe $\\mathcal{C}^r$ amb diferencial de rang $n-m$ els zeros de la qual descriuen el gràfic local de la parametrització."
+      ]
+    },
+    {
+      "titol": "Restricció de l'entorn",
+      "pas": "",
+      "fragments": [
+        "Com que $\\rho^{-1}\\colon M\\cap G\\to\\Omega$ és contínua i $\\Omega'$ és obert, $\\rho(\\Omega')=(\\rho^{-1})^{-1}(\\Omega')$ és obert en $M\\cap G$. Per tant, existeix un obert $G''\\subseteq\\mathbb{R}^n$ tal que $\\rho(\\Omega')=G''\\cap(M\\cap G)$; com que $\\mathbf{b}\\in\\Omega'$, també $\\mathbf{a}\\in G''$.",
+        "Considerem l'obert $\\mathcal{G}=G\\cap G'\\cap G''$, que conté $\\mathbf{a}$. Si $\\mathbf{x}=(x,y)\\in\\mathcal{G}$ i $\\Phi(\\mathbf{x})=\\mathbf{0}$, aleshores, posant $\\mathbf{u}=\\rho_m^{-1}(x)\\in\\Omega'$, tenim $\\rho_m(\\mathbf{u})=x$ i $\\rho_{n-m}(\\mathbf{u})=y$, i per tant $\\mathbf{x}=\\rho(\\mathbf{u})\\in M$.",
+        "Recíprocament, si $\\mathbf{x}=(x,y)\\in M\\cap\\mathcal{G}$, aleshores $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$, de manera que existeix $\\mathbf{u}\\in\\Omega'$ amb $\\rho(\\mathbf{u})=\\mathbf{x}$. Així, $x=\\rho_m(\\mathbf{u})$, $y=\\rho_{n-m}(\\mathbf{u})$ i $\\Phi(\\mathbf{x})=y-\\rho_{n-m}(\\rho_m^{-1}(x))=\\mathbf{0}$.",
+        "Per tant, $M\\cap\\mathcal{G}=\\{\\mathbf{x}\\in\\mathcal{G}\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ i $\\operatorname{rang}(D\\Phi)=n-m$ en $\\mathcal{G}$. Així, hem establert que la definició 3 implica la definició 2 i, en conseqüència, que totes dues definicions són equivalents."
+      ],
+      "fragments_errats": [
+        "Com que $\\rho^{-1}\\colon M\\cap G\\to\\Omega$ és contínua i $\\Omega'$ és obert, $\\rho(\\Omega')=(\\rho^{-1})^{-1}(\\Omega')$ és obert en $M\\cap G$. Per tant, existeix un obert $G''\\subseteq\\mathbb{R}^n$ tal que $\\rho(\\Omega')=G''\\cap(M\\cap G)$; com que $\\mathbf{b}\\in\\Omega'$, també $\\mathbf{a}\\in G''$.",
+        "Considerem l'obert $\\mathcal{G}=G\\cap G'\\cap G''$, que conté $\\mathbf{a}$. Si $\\mathbf{x}=(x,y)\\in\\mathcal{G}$ i $\\Phi(\\mathbf{x})=\\mathbf{0}$, aleshores, posant $\\mathbf{u}=\\rho_m^{-1}(x)\\in\\Omega'$, tenim $\\rho_m(\\mathbf{u})=x$ i $\\rho_{n-m}(\\mathbf{u})=y$, i per tant $\\mathbf{x}=\\rho(\\mathbf{u})\\in M$.",
+        "Recíprocament, si $\\mathbf{x}=(x,y)\\in M\\cap G\\cap G'$, aleshores $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$, de manera que existeix $\\mathbf{u}\\in\\Omega'$ amb $\\rho(\\mathbf{u})=\\mathbf{x}$. Així, $x=\\rho_m(\\mathbf{u})$, $y=\\rho_{n-m}(\\mathbf{u})$ i $\\Phi(\\mathbf{x})=y-\\rho_{n-m}(\\rho_m^{-1}(x))=\\mathbf{0}$.",
+        "Per tant, $M\\cap\\mathcal{G}=\\{\\mathbf{x}\\in\\mathcal{G}\\mid\\Phi(\\mathbf{x})=\\mathbf{0}\\}$ i $\\operatorname{rang}(D\\Phi)=n-m$ en $\\mathcal{G}$. Així, hem establert que la definició 3 implica la definició 2 i, en conseqüència, que totes dues definicions són equivalents."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 15,
+        "cita": "si $\\mathbf{x}=(x,y)\\in M\\cap G\\cap G'$, aleshores $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$",
+        "inici": 15,
+        "fi": 112,
+        "tipus": "hipotesi",
+        "explicacio": "La nova hipòtesi no garanteix que $\\mathbf{x}\\in G''$, de manera que no permet concloure que $\\mathbf{x}\\in\\rho(\\Omega')$. Per exemple, per a $\\rho(u)=(u^2,u)$, $\\Omega'= (1/2,3/2)$ i $U=(1/4,9/4)$, el punt $(1,-1)$ pertany a $M\\cap G\\cap G'$ però no a $\\rho(\\Omega')$.",
+        "correccio": "Els apunts parteixen de $\\mathbf{x}\\in M\\cap\\mathcal{G}$, on $\\mathcal{G}=G\\cap G'\\cap G''$; així sí que $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$.",
+        "pista": "Compara el conjunt del qual es pren $\\mathbf{x}$ en aquest paràgraf amb el del paràgraf anterior."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La construcció de l'entorn i la primera inclusió són correctes. Hi ha una omissió essencial de la condició de pertinença a $G''$ en la hipòtesi del fragment 3; un cop substituït $M\\cap G\\cap G'$ per $M\\cap\\mathcal{G}$, la demostració queda completada correctament. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Recíprocament, si $\\mathbf{x}=(x,y)\\in M\\cap G\\cap G'$, aleshores $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$",
+            "defensa": "De $\\mathbf{x}\\in M\\cap G\\cap G'$ només se sap que $x\\in U=\\rho_m(\\Omega')$. Això no obliga que el punt complet $(x,y)$ pertanyi a la branca local $\\rho(\\Omega')$: una altra part de $M\\cap G$ pot tenir la mateixa primera coordenada $x$ i quedar fora de $G''$. La igualtat $G''\\cap(M\\cap G)=\\rho(\\Omega')$ només es pot aplicar després de saber que $\\mathbf{x}\\in G''$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta imposar $\\mathbf{x}\\in G''$. La hipòtesi correcta és $\\mathbf{x}\\in M\\cap\\mathcal{G}=M\\cap G\\cap G'\\cap G''$. Amb aquesta correcció sí que es dedueix $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$ i el càlcul posterior de $\\Phi(\\mathbf{x})$ és vàlid. La igualtat final del fragment 4 continua sent correcta perquè només requereix aplicar aquest argument als punts de $M\\cap\\mathcal{G}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 24172,
+              "input_tokens": 8014,
+              "output_tokens": 2867,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11534,
+              "input_tokens": 6690,
+              "output_tokens": 1226,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Recíprocament, si $\\mathbf{x}=(x,y)\\in M\\cap G\\cap G'$, aleshores $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$",
+                "defensa": "De $\\mathbf{x}\\in M\\cap G\\cap G'$ només se sap que $x\\in U=\\rho_m(\\Omega')$. Això no obliga que el punt complet $(x,y)$ pertanyi a la branca local $\\rho(\\Omega')$: una altra part de $M\\cap G$ pot tenir la mateixa primera coordenada $x$ i quedar fora de $G''$. La igualtat $G''\\cap(M\\cap G)=\\rho(\\Omega')$ només es pot aplicar després de saber que $\\mathbf{x}\\in G''$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta imposar $\\mathbf{x}\\in G''$. La hipòtesi correcta és $\\mathbf{x}\\in M\\cap\\mathcal{G}=M\\cap G\\cap G'\\cap G''$. Amb aquesta correcció sí que es dedueix $\\mathbf{x}\\in G''\\cap(M\\cap G)=\\rho(\\Omega')$ i el càlcul posterior de $\\Phi(\\mathbf{x})$ és vàlid. La igualtat final del fragment 4 continua sent correcta perquè només requereix aplicar aquest argument als punts de $M\\cap\\mathcal{G}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada reprodueix correctament l'enunciat i les dues implicacions. Les reformulacions, canvis de notació i condensacions respecte dels apunts són matemàticament equivalents, i la restricció final a l'obert \\(\\mathcal{G}\\) resol correctament la qüestió local en la implicació de la forma paramètrica a la forma implícita.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 19964,
+          "input_tokens": 4377,
+          "output_tokens": 3022,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 12060,
+          "input_tokens": 6190,
+          "output_tokens": 1140,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798408697.7332091
+}

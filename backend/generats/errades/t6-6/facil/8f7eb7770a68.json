@@ -1,0 +1,143 @@
+{
+  "id": "8f7eb7770a68",
+  "exercici": "t6-6",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les corbes no es tallen",
+      "pas": "no_es_tallen",
+      "fragments": [
+        "Per a un punt $(x,y)$, la distància a la recta $x+y=4$ és $\\frac{|x+y-4|}{\\sqrt2}$. Per tant, la distància entre les dues corbes és el mínim d'aquesta expressió sobre l'el·lipse $E=\\{(x,y):x^2+4y^2=4\\}$.",
+        "El conjunt $E$ és tancat i fitat i, pel teorema de Heine-Borel, és compacte; com que la funció distància és contínua, el teorema de Weierstrass garanteix que el mínim existeix. A més, de $x^2+4y^2=4$ obtenim $|x|\\leq2$ i $|y|\\leq1$.",
+        "Així, per a tot $(x,y)\\in E$ tenim $x+y\\leq |x|+|y|\\leq3<4$, de manera que les corbes no es tallen i $|x+y-4|=4-(x+y)$. Per tant, cal maximitzar $x+y$ sobre $E$ per minimitzar la distància $\\frac{4-(x+y)}{\\sqrt2}$."
+      ]
+    },
+    {
+      "titol": "Extrems de $x+y$ sobre l'el·lipse",
+      "pas": "maxim_suma",
+      "fragments": [
+        "Considerem $f(x,y)=x+y$ amb la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi(x,y)=(2x,8y)$ no es pot anul·lar sobre $E$, podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "Les equacions de Lagrange són $(1,1)=\\lambda(2x,8y)$, és a dir, $1=2\\lambda x$ i $1=8\\lambda y$. Comparant-les obtenim $2\\lambda x=8\\lambda y$ i, com que $\\lambda\\neq0$, resulta $x=4y$.",
+        "Substituint-ho en la restricció, $(4y)^2+4y^2=4$, d'on $20y^2=4$ i $y=\\pm\\frac1{\\sqrt5}$; per tant, $x=\\pm\\frac4{\\sqrt5}$ amb el mateix signe. Els valors de $f$ són $\\pm\\sqrt5$, així que el màxim és $\\sqrt5$, assolit a $\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$."
+      ]
+    },
+    {
+      "titol": "Calcular la distància",
+      "pas": "distancia",
+      "fragments": [
+        "Substituint el màxim trobat en la fórmula de la distància, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$.",
+        "Si $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$, el vector normal a la recta és $(1,1)$ i el peu de la perpendicular és $Q=P+t(1,1)$. Imposant $Q_x+Q_y=4$, resulta $\\sqrt5+2t=4$ i, per tant, $t=\\frac{4-\\sqrt5}{2}$.",
+        "Així, la distància s'assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(\\frac4{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac1{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$, i val $d=\\frac{4-\\sqrt5}{\\sqrt2}$."
+      ],
+      "fragments_errats": [
+        "Substituint el màxim trobat en la fórmula de la distància, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt5}2\\approx1.71$.",
+        "Si $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$, el vector normal a la recta és $(1,1)$ i el peu de la perpendicular és $Q=P+t(1,1)$. Imposant $Q_x+Q_y=4$, resulta $\\sqrt5+2t=4$ i, per tant, $t=\\frac{4-\\sqrt5}{2}$.",
+        "Així, la distància s'assoleix entre $P=\\left(\\frac4{\\sqrt5},\\frac1{\\sqrt5}\\right)$ i $Q=\\left(\\frac4{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac1{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$, i val $d=\\frac{4\\sqrt2-\\sqrt5}{2}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 7,
+        "cita": "obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt5}2\\approx1.71$.",
+        "inici": 59,
+        "fi": 129,
+        "tipus": "calcul",
+        "explicacio": "En racionalitzar el denominador cal multiplicar també $\\sqrt5$ per $\\sqrt2$, de manera que $\\sqrt5\\,\\sqrt2=\\sqrt{10}$, no pas $\\sqrt5$. Per tant, la segona expressió no és igual a $\\frac{4-\\sqrt5}{\\sqrt2}$.",
+        "correccio": "Ha de dir $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$.",
+        "pista": "Troba el valor numèric de cadascuna de les expressions de $d$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El plantejament i els punts on s'assoleix la distància són correctes, però la racionalització i l'aproximació decimal de la distància són incorrectes. El valor correcte és $\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\approx1.25$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt5}2\\approx1.71$",
+            "defensa": "Racionalitzant, \\(\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{(4-\\sqrt5)\\sqrt2}{2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\), no pas \\(\\frac{4\\sqrt2-\\sqrt5}{2}\\). A més, el valor numèric és aproximadament \\(1.247\\), no \\(1.71\\). La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La racionalització és incorrecta perquè també cal multiplicar \\(\\sqrt5\\) per \\(\\sqrt2\\), cosa que dona \\(\\sqrt{10}\\). L'aproximació decimal també és errònia: \\(d\\approx1.25\\)."
+          },
+          {
+            "fragment": 3,
+            "cita": "i val $d=\\frac{4\\sqrt2-\\sqrt5}{2}$",
+            "defensa": "Els punts \\(P\\) i \\(Q\\) indicats són correctes i \\(Q-P=\\frac{4-\\sqrt5}{2}(1,1)\\). Per tant, la seva distància és \\(\\|Q-P\\|=\\frac{4-\\sqrt5}{2}\\sqrt2=\\frac{4\\sqrt2-\\sqrt{10}}2\\), no el valor escrit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El valor final de la distància repeteix la racionalització errònia del fragment 1. Els punts entre els quals s'assoleix la distància sí que són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11822,
+              "input_tokens": 5364,
+              "output_tokens": 1373,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5381,
+              "input_tokens": 4199,
+              "output_tokens": 736,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt5}2\\approx1.71$",
+                "defensa": "Racionalitzant, \\(\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{(4-\\sqrt5)\\sqrt2}{2}=\\frac{4\\sqrt2-\\sqrt{10}}2\\), no pas \\(\\frac{4\\sqrt2-\\sqrt5}{2}\\). A més, el valor numèric és aproximadament \\(1.247\\), no \\(1.71\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La racionalització és incorrecta perquè també cal multiplicar \\(\\sqrt5\\) per \\(\\sqrt2\\), cosa que dona \\(\\sqrt{10}\\). L'aproximació decimal també és errònia: \\(d\\approx1.25\\)."
+              },
+              {
+                "fragment": 3,
+                "cita": "i val $d=\\frac{4\\sqrt2-\\sqrt5}{2}$",
+                "defensa": "Els punts \\(P\\) i \\(Q\\) indicats són correctes i \\(Q-P=\\frac{4-\\sqrt5}{2}(1,1)\\). Per tant, la seva distància és \\(\\|Q-P\\|=\\frac{4-\\sqrt5}{2}\\sqrt2=\\frac{4\\sqrt2-\\sqrt{10}}2\\), no el valor escrit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El valor final de la distància repeteix la racionalització errònia del fragment 1. Els punts entre els quals s'assoleix la distància sí que són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència del mínim, comprova que les corbes no es tallen, aplica correctament els multiplicadors de Lagrange, calcula el màxim pertinent i identifica els punts on s'assoleix la distància.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7208,
+          "input_tokens": 2928,
+          "output_tokens": 1071,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1673,
+          "input_tokens": 3511,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798408648.940999
+}

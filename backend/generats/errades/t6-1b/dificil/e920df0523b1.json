@@ -1,0 +1,254 @@
+{
+  "id": "e920df0523b1",
+  "exercici": "t6-1b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar una gràfica",
+      "pas": "grafica",
+      "fragments": [
+        "Per parametritzar la gràfica $y=f(x)$, prenem l'abscissa com a paràmetre, és a dir, $x=t$. Per tant, $\\gamma(t)=(t,f(t))=(t,2^t-2t)$."
+      ],
+      "fragments_errats": [
+        "Per parametritzar la gràfica $y=f(x)$, prenem l'ordenada com a paràmetre, és a dir, $y=t$. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "prenem l'ordenada com a paràmetre",
+        "inici": 39,
+        "fi": 72,
+        "tipus": "logica",
+        "explicacio": "L'ordenada no pot servir com a únic paràmetre global d'aquest tros, perquè $f(1)=f(2)=0$ i, per tant, els punts diferents $(1,0)$ i $(2,0)$ tindrien el mateix valor del paràmetre. A més, intercanviar les coordenades no dona la gràfica: per exemple, amb $t=2$ s'obté $(0,2)$, però $f(0)=1$.",
+        "correccio": "Cal prendre l'abscissa com a paràmetre, és a dir, $x=t$, i escriure $\\gamma(t)=(t,f(t))=(t,2^t-2t)$.",
+        "pista": "Dona el valor $t=2$ i comprova si el punt obtingut és de la gràfica de $f$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment no obté una parametrització de la gràfica indicada perquè confon l'abscissa amb l'ordenada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per parametritzar la gràfica $y=f(x)$, prenem l'ordenada com a paràmetre, és a dir, $y=t$. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$.",
+            "defensa": "Si es fixa l'ordenada com a paràmetre, $y=t$, la primera coordenada hauria de ser una solució de $f(x)=t$, no pas $f(t)$. En efecte, amb la fórmula proposada i $t=2$ s'obté $\\gamma(2)=(0,2)$, però aquest punt no pertany a la gràfica perquè $f(0)=1\\neq2$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han intercanviat indegudament les coordenades. La corba $(f(t),t)$ no parametritza en general la gràfica $y=f(x)$, sinó una corba amb les coordenades permutades. La parametrització natural correcta és $\\gamma(t)=(t,f(t))=(t,2^t-2t)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28189,
+              "input_tokens": 3955,
+              "output_tokens": 3111,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6539,
+              "input_tokens": 2477,
+              "output_tokens": 738,
+              "cached_tokens": 2333
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per parametritzar la gràfica $y=f(x)$, prenem l'ordenada com a paràmetre, és a dir, $y=t$. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$.",
+                "defensa": "Si es fixa l'ordenada com a paràmetre, $y=t$, la primera coordenada hauria de ser una solució de $f(x)=t$, no pas $f(t)$. En efecte, amb la fórmula proposada i $t=2$ s'obté $\\gamma(2)=(0,2)$, però aquest punt no pertany a la gràfica perquè $f(0)=1\\neq2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat indegudament les coordenades. La corba $(f(t),t)$ no parametritza en general la gràfica $y=f(x)$, sinó una corba amb les coordenades permutades. La parametrització natural correcta és $\\gamma(t)=(t,f(t))=(t,2^t-2t)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar l'interval",
+      "pas": "interval",
+      "fragments": [
+        "Comprovem els extrems: $f(0)=2^0-2\\cdot0=1$ i $f(3)=2^3-2\\cdot3=8-6=2$. Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[0,3]$."
+      ],
+      "fragments_errats": [
+        "Comprovem els extrems: $f(0)=2^0-2\\cdot0=1$ i $f(3)=2^3-2\\cdot3=8-6=2$. Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[-1,4]$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "l'interval és $t\\in[-1,4]$",
+        "inici": 131,
+        "fi": 157,
+        "tipus": "conclusio",
+        "explicacio": "Que l'interval contingui els valors de paràmetre $0$ i $3$ no basta perquè recorri exactament el tros demanat. Amb $t\\in[-1,4]$, la corba també inclou, per exemple, $\\gamma(-1)=(-1,5/2)$ i $\\gamma(4)=(4,8)$, que queden fora del tram amb abscisses entre $0$ i $3$.",
+        "correccio": "L'interval ha de ser $t\\in[0,3]$.",
+        "pista": "Quins punts de la gràfica recorre $\\gamma$ quan $t$ recorre tot l'interval indicat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs dels valors als extrems són correctes, però la tria final de l'interval és incorrecta. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[-1,4]$.",
+            "defensa": "Es podria intentar defensar $[-1,4]$ perquè conté els valors $0$ i $3$, però la imatge de $\\gamma$ en aquest interval inclou punts de la gràfica amb abscisses fora de $[0,3]$. En concret, $\\gamma(-1)=(-1,5/2)$ i $\\gamma(4)=(4,8)$, de manera que no parametritza només el tram entre els punts indicats. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Com que la primera component és $x=t$, els punts extrems donats corresponen als valors de paràmetre $t=0$ i $t=3$. Per tant, l'interval correcte és $[0,3]$, no $[-1,4]$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9956,
+              "input_tokens": 3952,
+              "output_tokens": 1033,
+              "cached_tokens": 3788
+            },
+            "validacio": [
+              "els canvis són massa grans (86 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8375,
+              "input_tokens": 4015,
+              "output_tokens": 997,
+              "cached_tokens": 3788
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5129,
+              "input_tokens": 2571,
+              "output_tokens": 543,
+              "cached_tokens": 2333
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[-1,4]$.",
+                "defensa": "Es podria intentar defensar $[-1,4]$ perquè conté els valors $0$ i $3$, però la imatge de $\\gamma$ en aquest interval inclou punts de la gràfica amb abscisses fora de $[0,3]$. En concret, $\\gamma(-1)=(-1,5/2)$ i $\\gamma(4)=(4,8)$, de manera que no parametritza només el tram entre els punts indicats. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Com que la primera component és $x=t$, els punts extrems donats corresponen als valors de paràmetre $t=0$ i $t=3$. Per tant, l'interval correcte és $[0,3]$, no $[-1,4]$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar que és $\\mathcal{C}^1$ i regular",
+      "pas": "regularitat",
+      "fragments": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^{\\infty}$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$."
+      ],
+      "fragments_errats": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^{\\infty}$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$. Pel rang unitari, la Definició 3 del Tema 6 també garanteix que la imatge és una $1$-varietat de classe $\\mathcal{C}^{\\infty}$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 4,
+        "cita": "Pel rang unitari, la Definició 3 del Tema 6 també garanteix que la imatge és una $1$-varietat",
+        "inici": 307,
+        "fi": 400,
+        "tipus": "hipotesi",
+        "explicacio": "Tenir rang unitari només comprova la condició diferencial, però la Definició 3 exigeix també un domini obert i un homeomorfisme local. En concret, als punts extrems la imatge té entorns relatius homeomorfs a un interval semiobert, no a un obert de $\\mathbb{R}$, de manera que aquest tros de corba no és una varietat sense vora segons aquesta definició.",
+        "correccio": "Cal limitar-se a concloure que $\\gamma$ és una parametrització regular de classe $\\mathcal{C}^{\\infty}$; la imatge és una corba amb vora, no una $1$-varietat en el sentit de la Definició 3.",
+        "pista": "Quines altres hipòtesis, a més del rang de la derivada, exigeix la Definició 3, i què passa localment als dos extrems de la corba?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La derivació i la comprovació de regularitat són correctes. També és correcte concloure que $\\gamma$ és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ del tros indicat. Només és incorrecta l'afirmació addicional que la imatge tancada és una $1$-varietat segons la Definició 3 citada. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel rang unitari, la Definició 3 del Tema 6 també garanteix que la imatge és una $1$-varietat de classe $\\mathcal{C}^{\\infty}$.",
+            "defensa": "La derivada té rang $1$ a tot arreu i, com que la primera component és $t$, la parametrització és injectiva i és un homeomorfisme sobre la seva imatge. Tanmateix, la Definició 3 exigeix cartes amb domini obert de $\\mathbb{R}$; aquí el domini és $[0,3]$, i als punts extrems la imatge té localment forma de seminterval. Per tant, amb la definició donada, la imatge del tros tancat no és una $1$-varietat sense vora. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El rang unitari, tot sol, no permet aplicar la Definició 3: també cal una parametrització local des d'un obert de $\\mathbb{R}$ que sigui un homeomorfisme sobre la intersecció corresponent. Als extrems $(0,1)$ i $(3,2)$, el tros de corba és localment un seminterval, no un interval obert. Es podria afirmar que és una varietat amb vora, o bé que el tros sense extrems és una $1$-varietat; la gràfica completa sobre un domini obert també ho és."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16622,
+              "input_tokens": 3967,
+              "output_tokens": 1893,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5659,
+              "input_tokens": 2805,
+              "output_tokens": 618,
+              "cached_tokens": 2336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel rang unitari, la Definició 3 del Tema 6 també garanteix que la imatge és una $1$-varietat de classe $\\mathcal{C}^{\\infty}$.",
+                "defensa": "La derivada té rang $1$ a tot arreu i, com que la primera component és $t$, la parametrització és injectiva i és un homeomorfisme sobre la seva imatge. Tanmateix, la Definició 3 exigeix cartes amb domini obert de $\\mathbb{R}$; aquí el domini és $[0,3]$, i als punts extrems la imatge té localment forma de seminterval. Per tant, amb la definició donada, la imatge del tros tancat no és una $1$-varietat sense vora. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El rang unitari, tot sol, no permet aplicar la Definició 3: també cal una parametrització local des d'un obert de $\\mathbb{R}$ que sigui un homeomorfisme sobre la intersecció corresponent. Als extrems $(0,1)$ i $(3,2)$, el tros de corba és localment un seminterval, no un interval obert. Es podria afirmar que és una varietat amb vora, o bé que el tros sense extrems és una $1$-varietat; la gràfica completa sobre un domini obert també ho és."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: parametritza naturalment la gràfica, determina l'interval mitjançant els extrems, calcula correctament la derivada i comprova tant la regularitat com la classe \\(\\mathcal{C}^{\\infty}\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2544,
+          "input_tokens": 1938,
+          "output_tokens": 365,
+          "cached_tokens": 1935
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2666,
+          "input_tokens": 2049,
+          "output_tokens": 80,
+          "cached_tokens": 1654
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798390585.8186648
+}

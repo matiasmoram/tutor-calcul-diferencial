@@ -1,0 +1,128 @@
+{
+  "id": "6e96eaa81aae",
+  "exercici": "t6-13",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar el problema",
+      "pas": "plantejament",
+      "fragments": [
+        "Siguin $x_1,x_2$, $y_1,y_2$ i $z_1,z_2$ les coordenades dels plans que delimiten el paral·lelepípede. Comparant dos vèrtexs que només difereixen en la coordenada $x$, l'equació de l'el·lipsoide dona $x_1^2=x_2^2$; com que són diferents, $x_2=-x_1$, i anàlogament passa amb $y$ i $z$.",
+        "Per simetria, doncs, podem descriure el paral·lelepípede com $[-x,x]\\times[-y,y]\\times[-z,z]$, on $x,y,z\\geq 0$ i $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$. Les longituds de les arestes són $2x$, $2y$ i $2z$, de manera que el volum que cal maximitzar és $V(x,y,z)=8xyz$.",
+        "El conjunt $S^+=\\{(x,y,z)\\in\\mathbb{R}^3:x,y,z\\geq0,\\ \\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1\\}$ és tancat i fitat, i per Heine-Borel és compacte. Com que $V$ és contínua, el teorema de Weierstrass garanteix que assoleix un màxim a $S^+$.",
+        "A la frontera on alguna coordenada és zero tenim $V=0$, mentre que, per exemple, en un punt de $S^+$ amb les tres coordenades positives tenim $V>0$; per tant, el màxim compleix $x,y,z>0$. A més, si $\\Phi(x,y,z)=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}-1$, aleshores $\\nabla\\Phi=(\\frac{2x}{a^2},\\frac{2y}{b^2},\\frac{2z}{c^2})\\neq(0,0,0)$ sobre l'el·lipsoide, que és una $2$-varietat; així, el màxim existeix i és un màxim local condicionat en un punt amb $xyz>0$."
+      ]
+    },
+    {
+      "titol": "Sistema de Lagrange",
+      "pas": "lagrange",
+      "fragments": [
+        "Pel teorema dels multiplicadors de Lagrange, en el punt de màxim existeix $\\lambda\\in\\mathbb{R}$ tal que $\\nabla V=\\lambda\\nabla\\Phi$. Això dona el sistema $8yz=\\lambda\\frac{2x}{a^2}$, $8xz=\\lambda\\frac{2y}{b^2}$ i $8xy=\\lambda\\frac{2z}{c^2}$, juntament amb la restricció de l'el·lipsoide.",
+        "Multiplicant les tres equacions respectivament per $x$, $y$ i $z$, obtenim $8xyz=2\\lambda\\frac{x^2}{a^2}=2\\lambda\\frac{y^2}{b^2}=2\\lambda\\frac{z^2}{c^2}$. Com que $xyz>0$, el membre $8xyz$ és positiu i, en particular, $\\lambda\\neq0$.",
+        "Podem dividir les igualtats per $2\\lambda$ i concloure que $\\frac{x^2}{a^2}=\\frac{y^2}{b^2}=\\frac{z^2}{c^2}$. Per tant, les tres contribucions a l'equació de l'el·lipsoide són iguals."
+      ]
+    },
+    {
+      "titol": "Resoldre i calcular el volum",
+      "pas": "resoldre",
+      "fragments": [
+        "Si denotem per $t$ el valor comú dels tres quocients, la restricció esdevé $t+t+t=1$, i per tant $t=\\frac13$. Com que $x,y,z>0$, resulta $x=\\frac{a}{\\sqrt3}$, $y=\\frac{b}{\\sqrt3}$ i $z=\\frac{c}{\\sqrt3}$.",
+        "Aquest és l'únic candidat de Lagrange amb les tres coordenades positives; com que el màxim existeix i necessàriament es troba en aquesta regió, aquest candidat és el màxim global. Els vuit vèrtexs del paral·lelepípede òptim són, doncs, $\\left(\\pm\\frac{a}{\\sqrt3},\\pm\\frac{b}{\\sqrt3},\\pm\\frac{c}{\\sqrt3}\\right)$.",
+        "Substituint les coordenades en el volum, obtenim $V_{\\max}=8\\left(\\frac{a}{\\sqrt3}\\right)\\left(\\frac{b}{\\sqrt3}\\right)\\left(\\frac{c}{\\sqrt3}\\right)=\\frac{8abc}{3\\sqrt3}=\\frac{8\\sqrt3}{9}abc$. Així, el màxim volum és $\\frac{8abc}{3\\sqrt3}$."
+      ],
+      "fragments_errats": [
+        "Si denotem per $t$ el valor comú dels tres quocients, la restricció esdevé $t+t+t=1$, i per tant $t=\\frac13$. Com que $x,y,z>0$, resulta $x=\\frac{a}{\\sqrt3}$, $y=\\frac{b}{\\sqrt3}$ i $z=\\frac{c}{\\sqrt3}$.",
+        "Com que satisfà les equacions de Lagrange, aquest candidat és necessàriament el màxim global. Els vuit vèrtexs del paral·lelepípede òptim són, doncs, $\\left(\\pm\\frac{a}{\\sqrt3},\\pm\\frac{b}{\\sqrt3},\\pm\\frac{c}{\\sqrt3}\\right)$.",
+        "Substituint les coordenades en el volum, obtenim $V_{\\max}=8\\left(\\frac{a}{\\sqrt3}\\right)\\left(\\frac{b}{\\sqrt3}\\right)\\left(\\frac{c}{\\sqrt3}\\right)=\\frac{8abc}{3\\sqrt3}=\\frac{8\\sqrt3}{9}abc$. Així, el màxim volum és $\\frac{8abc}{3\\sqrt3}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 9,
+        "cita": "Com que satisfà les equacions de Lagrange, aquest candidat és necessàriament el màxim global",
+        "inici": 0,
+        "fi": 92,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Lagrange afirma que tot extrem condicionat regular satisfà les equacions de Lagrange, però no que qualsevol solució d'aquestes equacions sigui un màxim global. Aquí la conclusió requereix combinar l'existència del màxim, el fet que té coordenades positives i la unicitat del candidat en aquesta regió.",
+        "correccio": "Aquest és l'únic candidat de Lagrange amb les tres coordenades positives; com que el màxim existeix i necessàriament es troba en aquesta regió, aquest candidat és el màxim global.",
+        "pista": "Què afirma exactament el teorema dels multiplicadors de Lagrange sobre els punts que satisfan el sistema?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs dels fragments 1 i 3 són correctes, així com els vèrtexs i el valor final del volum. L'únic problema és la justificació del caràcter de màxim al fragment 2; la conclusió és certa, però no pel simple fet de satisfer les equacions de Lagrange. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que satisfà les equacions de Lagrange, aquest candidat és necessàriament el màxim global.",
+            "defensa": "En aquest problema concret, les parts anteriors garanteixen que existeix un màxim global, que aquest té $x,y,z>0$ i que, per Lagrange, ha de complir la igualtat dels tres quocients. El fragment 1 mostra que l'únic punt positiu que pot ser aquest màxim és $\\left(\\frac{a}{\\sqrt3},\\frac{b}{\\sqrt3},\\frac{c}{\\sqrt3}\\right)$. Per tant, el candidat és efectivament el màxim global. Tanmateix, la justificació literal donada no aguanta: satisfer les equacions de Lagrange és només una condició necessària per a un extrem i no implica, per si sol, ser un màxim global.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'inverteix el sentit del teorema de Lagrange: un extrem condicionat regular satisfà les equacions de Lagrange, però una solució d'aquestes equacions no és necessàriament un màxim global. La conclusió correcta s'ha de justificar combinant l'existència prèvia del màxim, el fet que és interior en $S^+$ i la unicitat del candidat positiu obtingut al fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10067,
+              "input_tokens": 5937,
+              "output_tokens": 1039,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6646,
+              "input_tokens": 4737,
+              "output_tokens": 700,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que satisfà les equacions de Lagrange, aquest candidat és necessàriament el màxim global.",
+                "defensa": "En aquest problema concret, les parts anteriors garanteixen que existeix un màxim global, que aquest té $x,y,z>0$ i que, per Lagrange, ha de complir la igualtat dels tres quocients. El fragment 1 mostra que l'únic punt positiu que pot ser aquest màxim és $\\left(\\frac{a}{\\sqrt3},\\frac{b}{\\sqrt3},\\frac{c}{\\sqrt3}\\right)$. Per tant, el candidat és efectivament el màxim global. Tanmateix, la justificació literal donada no aguanta: satisfer les equacions de Lagrange és només una condició necessària per a un extrem i no implica, per si sol, ser un màxim global.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'inverteix el sentit del teorema de Lagrange: un extrem condicionat regular satisfà les equacions de Lagrange, però una solució d'aquestes equacions no és necessàriament un màxim global. La conclusió correcta s'ha de justificar combinant l'existència prèvia del màxim, el fet que és interior en $S^+$ i la unicitat del candidat positiu obtingut al fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Justifica la forma centrada del paral·lelepípede, formula adequadament el volum, prova l'existència del màxim, verifica les hipòtesis per aplicar Lagrange, resol el sistema sense divisions injustificades i obté tant els vèrtexs òptims com el volum màxim de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9999,
+          "input_tokens": 3143,
+          "output_tokens": 1518,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3059,
+          "input_tokens": 4087,
+          "output_tokens": 257,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389892.0180137
+}

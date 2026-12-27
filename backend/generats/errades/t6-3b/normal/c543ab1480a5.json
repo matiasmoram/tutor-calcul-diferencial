@@ -1,0 +1,192 @@
+{
+  "id": "c543ab1480a5",
+  "exercici": "t6-3b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a una variable",
+      "pas": "reduir",
+      "fragments": [
+        "Del lligam $xy=1$ es dedueix que $x\\neq 0$ i que $y=\\frac{1}{x}$. Substituint-ho en la funció, obtenim $f\\left(x,\\frac{1}{x}\\right)=x^2\\frac{1}{x}=x$.",
+        "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $\\mathbb{R}\\setminus\\{0\\}$."
+      ],
+      "fragments_errats": [
+        "Del lligam $xy=1$ es dedueix que $x>0$ i que $y=\\frac{1}{x}$. Substituint-ho en la funció, obtenim $f\\left(x,\\frac{1}{x}\\right)=x^2\\frac{1}{x}=x$.",
+        "Per tant, la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+        "inici": 0,
+        "fi": 38,
+        "tipus": "desigualtat",
+        "explicacio": "El lligam només obliga que $x$ i $y$ tinguin el mateix signe, no pas que siguin positius. Per exemple, $(-1,-1)$ compleix $xy=1$, de manera que també cal considerar els valors $x<0$.",
+        "correccio": "Cal afirmar que $x\\neq 0$ i, per tant, que el domini de la funció restringida és $\\mathbb{R}\\setminus\\{0\\}$.",
+        "pista": "Dona uns quants punts que compleixin el lligam: quins valors hi pren $x$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La substitució i la simplificació de la funció són correctes, però s'elimina sense justificació la branca negativa del lligam; en conseqüència, el domini de la funció reduïda és incomplet. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+            "defensa": "Si $xy=1$, els dos factors han de tenir el mateix signe, però no necessàriament han de ser positius. Per exemple, $x=-1$ i $y=-1$ satisfan el lligam. Per tant, només es pot deduir que $x\\neq0$ i $y=1/x$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'exclou injustificadament tota la branca negativa de la hipèrbola. El lligam $xy=1$ admet tant $x>0,y>0$ com $x<0,y<0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$",
+            "defensa": "La fórmula $g(x)=x$ és correcta perquè $f(x,1/x)=x$ per a tot $x\\neq0$. Tanmateix, el domini $(0,+\\infty)$ només parametritza la branca positiva; el domini que representa tot el lligam és $\\mathbb{R}\\setminus\\{0\\}$. La defensa del domini no aguanta, però aquest domini prové directament de l'exclusió errònia feta al fragment 1.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El domini indicat hereta l'error anterior i omet els valors $x<0$. La restricció completa correspon a $g(x)=x$ sobre $\\mathbb{R}\\setminus\\{0\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6998,
+              "input_tokens": 3707,
+              "output_tokens": 731,
+              "cached_tokens": 3549
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5386,
+              "input_tokens": 2374,
+              "output_tokens": 557,
+              "cached_tokens": 2371
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Del lligam $xy=1$ es dedueix que $x>0$",
+                "defensa": "Si $xy=1$, els dos factors han de tenir el mateix signe, però no necessàriament han de ser positius. Per exemple, $x=-1$ i $y=-1$ satisfan el lligam. Per tant, només es pot deduir que $x\\neq0$ i $y=1/x$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'exclou injustificadament tota la branca negativa de la hipèrbola. El lligam $xy=1$ admet tant $x>0,y>0$ com $x<0,y<0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "la restricció de $f$ al lligam és la funció $g(x)=x$ amb domini $(0,+\\infty)$",
+                "defensa": "La fórmula $g(x)=x$ és correcta perquè $f(x,1/x)=x$ per a tot $x\\neq0$. Tanmateix, el domini $(0,+\\infty)$ només parametritza la branca positiva; el domini que representa tot el lligam és $\\mathbb{R}\\setminus\\{0\\}$. La defensa del domini no aguanta, però aquest domini prové directament de l'exclusió errònia feta al fragment 1.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El domini indicat hereta l'error anterior i omet els valors $x<0$. La restricció completa correspon a $g(x)=x$ sobre $\\mathbb{R}\\setminus\\{0\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar la funció d'una variable",
+      "pas": "estudiar",
+      "fragments": [
+        "Quan $x\\to +\\infty$, tenim $g(x)=x\\to +\\infty$, mentre que, quan $x\\to-\\infty$, resulta que $g(x)=x\\to-\\infty$. Així, la funció restringida no és fitada ni superiorment ni inferiorment.",
+        "A més, a cada branca del lligam la funció $g(x)=x$ és estrictament creixent, de manera que tampoc no hi ha extrems locals condicionats. Per tant, $f$ no té cap màxim ni mínim absolut sobre la hipèrbola $xy=1$."
+      ],
+      "fragments_errats": [
+        "Quan $x\\to +\\infty$, tenim $g(x)=x\\to +\\infty$, mentre que, quan $x\\to-\\infty$, resulta que $g(x)=x\\to-\\infty$. Així, la funció restringida no és fitada ni superiorment ni inferiorment.",
+        "A més, la funció no és fitada ni superiorment ni inferiorment, de manera que tampoc no hi ha extrems locals condicionats. Per tant, $f$ no té cap màxim ni mínim absolut sobre la hipèrbola $xy=1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la funció no és fitada ni superiorment ni inferiorment, de manera que tampoc no hi ha extrems locals condicionats",
+        "inici": 7,
+        "fi": 120,
+        "tipus": "logica",
+        "explicacio": "Que una funció no sigui fitada globalment no impedeix que tingui extrems locals. Per exemple, $h(x)=x^3-3x$ no és fitada ni superiorment ni inferiorment, però té un màxim local a $x=-1$ i un mínim local a $x=1$.",
+        "correccio": "Cal dir que, a cada branca del lligam, $g(x)=x$ és estrictament creixent i que, per tant, no hi ha extrems locals condicionats.",
+        "pista": "Quina propietat de $g$ fa que cap punt no sigui un extrem local? És la que s'ha fet servir?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El fragment 1 és correcte i la conclusió final sobre la inexistència d'extrems absoluts també ho és. L'únic problema és la inferència falsa que dedueix l'absència d'extrems locals a partir de la no-fitació global, encara que en aquest cas aquesta absència es pot demostrar directament perquè $g(x)=x$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "A més, la funció no és fitada ni superiorment ni inferiorment, de manera que tampoc no hi ha extrems locals condicionats.",
+            "defensa": "En aquest cas concret, la conclusió és certa: per a qualsevol $x_0\\neq0$, es poden triar punts del domini arbitràriament pròxims a $x_0$, un de menor i un de major que $x_0$; com que $g(x)=x$, els seus valors són respectivament menors i majors que $g(x_0)$. Per tant, cap punt és un extrem local condicionat. Tanmateix, això no se segueix del fet que la funció no sigui fitada: una funció no fitada pot tenir extrems locals. La defensa de la inferència escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La no-fitació global no implica l'absència d'extrems locals. Cal justificar separadament que, al voltant de cada $x_0\\neq0$, la funció $g(x)=x$ pren tant valors menors com majors que $g(x_0)$. La conclusió local és correcta en aquest exemple, però el raonament adduït no la justifica. En canvi, la conclusió posterior que no hi ha màxim ni mínim absolut sí que se segueix directament de la no-fitació superior i inferior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16344,
+              "input_tokens": 3712,
+              "output_tokens": 1792,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5763,
+              "input_tokens": 2515,
+              "output_tokens": 648,
+              "cached_tokens": 2183
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "A més, la funció no és fitada ni superiorment ni inferiorment, de manera que tampoc no hi ha extrems locals condicionats.",
+                "defensa": "En aquest cas concret, la conclusió és certa: per a qualsevol $x_0\\neq0$, es poden triar punts del domini arbitràriament pròxims a $x_0$, un de menor i un de major que $x_0$; com que $g(x)=x$, els seus valors són respectivament menors i majors que $g(x_0)$. Per tant, cap punt és un extrem local condicionat. Tanmateix, això no se segueix del fet que la funció no sigui fitada: una funció no fitada pot tenir extrems locals. La defensa de la inferència escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La no-fitació global no implica l'absència d'extrems locals. Cal justificar separadament que, al voltant de cada $x_0\\neq0$, la funció $g(x)=x$ pren tant valors menors com majors que $g(x_0)$. La conclusió local és correcta en aquest exemple, però el raonament adduït no la justifica. En canvi, la conclusió posterior que no hi ha màxim ni mínim absolut sí que se segueix directament de la no-fitació superior i inferior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Redueix adequadament el lligam a una variable, respecta el domini, demostra que la funció restringida no és fitada ni superiorment ni inferiorment i justifica també l'absència d'extrems locals condicionats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2549,
+          "input_tokens": 1780,
+          "output_tokens": 279,
+          "cached_tokens": 1777
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1863,
+          "input_tokens": 1826,
+          "output_tokens": 146,
+          "cached_tokens": 1501
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389656.0997946
+}

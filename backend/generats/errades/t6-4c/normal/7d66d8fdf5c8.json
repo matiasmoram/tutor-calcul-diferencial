@@ -1,0 +1,209 @@
+{
+  "id": "7d66d8fdf5c8",
+  "exercici": "t6-4c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Descriure el recinte",
+      "pas": "recinte",
+      "fragments": [
+        "Les rectes que delimiten el recinte són $x+y=-3$, $x=y$ i $y=0$. Les seves interseccions dues a dues són, respectivament, $\\left(-\\frac32,-\\frac32\\right)$, $(0,0)$ i $(-3,0)$, de manera que $K$ és el triangle amb aquests tres vèrtexs.",
+        "Com que les desigualtats són no estrictes i estan definides per funcions contínues, $K$ és tancat; a més, és fitat perquè és un triangle. Pel teorema de Heine-Borel és compacte i, com que $f$ és contínua, el teorema de Weierstrass garanteix que hi assoleix els extrems absoluts; per tant, existeixen un màxim i un mínim absoluts de $f$ sobre $K$."
+      ]
+    },
+    {
+      "titol": "Punts crítics",
+      "pas": "interior",
+      "fragments": [
+        "Calculem $f_x(x,y)=2x-y+1$ i $f_y(x,y)=2y-x+1$. El sistema $2x-y+1=0$, $2y-x+1=0$ dona $x=y=-1$, i per tant l'únic punt crític de $f$ és $(-1,-1)$.",
+        "Aquest punt pertany a $K$, ja que $x+y=-2\\geqslant-3$, $x=y$ i $y=-1\\leqslant0$, però és a la frontera perquè compleix $x=y$. A més, $f(-1,-1)=1+1-1-1-1=-1$; així, no hi ha punts crítics a l'interior i $(-1,-1)$ és un candidat de la frontera amb valor $-1$."
+      ],
+      "fragments_errats": [
+        "Calculem $f_x(x,y)=2x-y+1$ i $f_y(x,y)=2y-x+1$. El sistema $2x-y+1=0$, $2y-x+1=0$ dona $x=y=-1$, i per tant l'únic punt on $f$ pot assolir un extrem absolut sobre $K$ és $(-1,-1)$.",
+        "Aquest punt pertany a $K$, ja que $x+y=-2\\geqslant-3$, $x=y$ i $y=-1\\leqslant0$, però és a la frontera perquè compleix $x=y$. A més, $f(-1,-1)=1+1-1-1-1=-1$; així, no hi ha punts crítics a l'interior i $(-1,-1)$ és un candidat de la frontera amb valor $-1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "l'únic punt on $f$ pot assolir un extrem absolut sobre $K$ és $(-1,-1)$",
+        "inici": 108,
+        "fi": 179,
+        "tipus": "logica",
+        "explicacio": "La condició $\\nabla f=0$ només és necessària per als extrems situats a l'interior; un extrem sobre la frontera de $K$ pot tenir gradient no nul. De fet, $(-3,0)\\in K$ i $f(-3,0)=6>-1=f(-1,-1)$, de manera que el màxim absolut, que existeix per Weierstrass, s'ha d'assolir en un altre punt.",
+        "correccio": "Cal dir que $(-1,-1)$ és l'únic punt crític de $f$ i que no hi ha punts crítics a l'interior de $K$; encara s'han d'estudiar tots els costats de la frontera per trobar-hi possibles extrems absoluts.",
+        "pista": "En quins punts de $K$ és necessari que un extrem compleixi $\\nabla f=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs de les derivades, la resolució del sistema i l'estudi de $(-1,-1)$ del fragment 2 són correctes. L'únic problema és l'afirmació del fragment 1 que descarta injustificadament tots els possibles extrems de la frontera. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "El sistema $2x-y+1=0$, $2y-x+1=0$ dona $x=y=-1$, i per tant l'únic punt on $f$ pot assolir un extrem absolut sobre $K$ és $(-1,-1)$.",
+            "defensa": "El sistema està ben resolt: substituint $y=2x+1$ en $2y-x+1=0$ s'obté $3x+3=0$, de manera que $x=y=-1$. Això només identifica l'únic punt crític de $f$ i permet descartar extrems situats a l'interior de $K$ en altres punts. No permet descartar extrems absoluts a la frontera: de fet, $(-3,0)\\in K$, no és crític perquè $\\nabla f(-3,0)=(-5,4)\\neq(0,0)$, i és on s'assoleix el màxim absolut. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició $\\nabla f=0$ és necessària per a un extrem local en un punt interior, però no per a un extrem de la restricció de $f$ a $K$ situat a la frontera. Per tant, $(-1,-1)$ és l'únic punt crític de $f$, però no l'únic punt on $f$ pot assolir un extrem absolut sobre $K$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14789,
+              "input_tokens": 8769,
+              "output_tokens": 1631,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5003,
+              "input_tokens": 7139,
+              "output_tokens": 577,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "El sistema $2x-y+1=0$, $2y-x+1=0$ dona $x=y=-1$, i per tant l'únic punt on $f$ pot assolir un extrem absolut sobre $K$ és $(-1,-1)$.",
+                "defensa": "El sistema està ben resolt: substituint $y=2x+1$ en $2y-x+1=0$ s'obté $3x+3=0$, de manera que $x=y=-1$. Això només identifica l'únic punt crític de $f$ i permet descartar extrems situats a l'interior de $K$ en altres punts. No permet descartar extrems absoluts a la frontera: de fet, $(-3,0)\\in K$, no és crític perquè $\\nabla f(-3,0)=(-5,4)\\neq(0,0)$, i és on s'assoleix el màxim absolut. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició $\\nabla f=0$ és necessària per a un extrem local en un punt interior, però no per a un extrem de la restricció de $f$ a $K$ situat a la frontera. Per tant, $(-1,-1)$ és l'únic punt crític de $f$, però no l'únic punt on $f$ pot assolir un extrem absolut sobre $K$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els tres costats",
+      "pas": "costats",
+      "fragments": [
+        "En el costat $y=0$, amb $x\\in[-3,0]$, queda $g(x)=f(x,0)=x^2+x$. Com que $g'(x)=2x+1$, el punt crític és $x=-\\frac12$ i els valors que cal considerar són $g\\left(-\\frac12\\right)=-\\frac14$, $g(-3)=6$ i $g(0)=0$.",
+        "En el costat $y=x$, amb $x\\in\\left[-\\frac32,0\\right]$, obtenim $h(x)=f(x,x)=x^2+2x$. Com que $h'(x)=2x+2=0$ per a $x=-1$, tenim $h(-1)=-1$, mentre que als extrems $h\\left(-\\frac32\\right)=-\\frac34$ i $h(0)=0$.",
+        "En el costat $x+y=-3$ posem $y=-3-x$, amb $x\\in\\left[-3,-\\frac32\\right]$, i resulta $p(x)=f(x,-3-x)=3x^2+9x+6$. La derivada $p'(x)=6x+9$ només s'anul·la en $x=-\\frac32$, que és un extrem de l'interval, i $p\\left(-\\frac32\\right)=-\\frac34$, mentre que $p(-3)=6$; així, els valors candidats dels tres costats són $0$, $6$, $-\\frac14$, $-1$ i $-\\frac34$."
+      ],
+      "fragments_errats": [
+        "En el costat $y=0$, amb $x\\in[-3,0]$, queda $g(x)=f(x,0)=x^2+x$. Com que $g'(x)=2x+1$, el punt crític és $x=-\\frac12$ i els valors que cal considerar són $g\\left(-\\frac12\\right)=-\\frac14$, $g(-3)=6$ i $g(0)=0$.",
+        "En el costat $y=x$, amb $x\\in\\left[-\\frac32,0\\right]$, obtenim $h(x)=f(x,x)=x^2+2x$. Com que $h'(x)=2x+2\\geqslant0$ per a tot $x\\in\\left[-\\frac32,0\\right]$, $h$ és creixent en tot l'interval, mentre que als extrems $h\\left(-\\frac32\\right)=-\\frac34$ i $h(0)=0$.",
+        "En el costat $x+y=-3$ posem $y=-3-x$, amb $x\\in\\left[-3,-\\frac32\\right]$, i resulta $p(x)=f(x,-3-x)=3x^2+9x+6$. La derivada $p'(x)=6x+9$ només s'anul·la en $x=-\\frac32$, que és un extrem de l'interval, i $p\\left(-\\frac32\\right)=-\\frac34$, mentre que $p(-3)=6$; així, els valors candidats dels tres costats són $0$, $6$, $-\\frac14$ i $-\\frac34$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$h'(x)=2x+2\\geqslant0$ per a tot $x\\in\\left[-\\frac32,0\\right]$",
+        "inici": 93,
+        "fi": 155,
+        "tipus": "desigualtat",
+        "explicacio": "La derivada no és no negativa en tot l'interval: per exemple, $h'\\left(-\\frac32\\right)=-1<0$. De fet, és negativa abans de $x=-1$ i positiva després, de manera que $x=-1$ és un mínim del costat i aporta el valor candidat $-1$.",
+        "correccio": "Cal dir que $h'(x)=2x+2$ s'anul·la en $x=-1$, punt interior de l'interval, i considerar $h(-1)=-1$ juntament amb els valors dels extrems.",
+        "pista": "Estudia el signe de la derivada de cada restricció en tot l'interval corresponent."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els càlculs dels costats $y=0$ i $x+y=-3$ són correctes. En el costat $y=x$ s'analitza incorrectament el signe de la derivada i, com a conseqüència, s'omet el candidat $(-1,-1)$ amb valor $-1$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $h'(x)=2x+2\\geqslant0$ per a tot $x\\in\\left[-\\frac32,0\\right]$, $h$ és creixent en tot l'interval",
+            "defensa": "En l'interval indicat, $h'(x)=2x+2$. Però $h'\\left(-\\frac32\\right)=-1<0$; de fet, la derivada és negativa en $\\left[-\\frac32,-1\\right)$, s'anul·la en $x=-1$ i és positiva en $(-1,0]$. Per tant, la defensa no aguanta: $h$ no és creixent en tot l'interval.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat sobre la derivada és falsa. S'omet el punt crític interior $x=-1$, on $h(-1)=-1$. La funció decreix fins a $x=-1$ i després creix."
+          },
+          {
+            "fragment": 3,
+            "cita": "així, els valors candidats dels tres costats són $0$, $6$, $-\\frac14$ i $-\\frac34$",
+            "defensa": "Aquesta llista recull els valors calculats en els extrems dels costats i en $x=-\\frac12$ del costat $y=0$, però no inclou el valor $-1$ en $(-1,-1)$, que ja havia estat identificat abans com a candidat de la frontera i que pertany al costat $y=x$. La defensa no aguanta, tot i que l'omissió prové de l'error del fragment 2.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La llista és incompleta: també hi ha el valor candidat $h(-1)=-1$ sobre el costat $y=x$. Aquesta omissió és conseqüència de l'afirmació errònia del fragment 2 que $h$ és creixent en tot l'interval."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23315,
+              "input_tokens": 8771,
+              "output_tokens": 2674,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8405,
+              "input_tokens": 7510,
+              "output_tokens": 944,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $h'(x)=2x+2\\geqslant0$ per a tot $x\\in\\left[-\\frac32,0\\right]$, $h$ és creixent en tot l'interval",
+                "defensa": "En l'interval indicat, $h'(x)=2x+2$. Però $h'\\left(-\\frac32\\right)=-1<0$; de fet, la derivada és negativa en $\\left[-\\frac32,-1\\right)$, s'anul·la en $x=-1$ i és positiva en $(-1,0]$. Per tant, la defensa no aguanta: $h$ no és creixent en tot l'interval.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat sobre la derivada és falsa. S'omet el punt crític interior $x=-1$, on $h(-1)=-1$. La funció decreix fins a $x=-1$ i després creix."
+              },
+              {
+                "fragment": 3,
+                "cita": "així, els valors candidats dels tres costats són $0$, $6$, $-\\frac14$ i $-\\frac34$",
+                "defensa": "Aquesta llista recull els valors calculats en els extrems dels costats i en $x=-\\frac12$ del costat $y=0$, però no inclou el valor $-1$ en $(-1,-1)$, que ja havia estat identificat abans com a candidat de la frontera i que pertany al costat $y=x$. La defensa no aguanta, tot i que l'omissió prové de l'error del fragment 2.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La llista és incompleta: també hi ha el valor candidat $h(-1)=-1$ sobre el costat $y=x$. Aquesta omissió és conseqüència de l'afirmació errònia del fragment 2 que $h$ és creixent en tot l'interval."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparar valors",
+      "pas": "comparar",
+      "fragments": [
+        "Comparant tots els valors candidats, obtenim $-1<-\\frac34<-\\frac14<0<6$. Per tant, el màxim absolut és $6$ i s'assoleix en $(-3,0)$, mentre que el mínim absolut és $-1$ i s'assoleix en $(-1,-1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Identifica adequadament el recinte i en justifica la compacitat, estudia el punt crític i els tres costats amb els intervals corresponents, inclou els vèrtexs i compara correctament tots els valors candidats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8559,
+          "input_tokens": 6275,
+          "output_tokens": 1205,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1617,
+          "input_tokens": 6887,
+          "output_tokens": 81,
+          "cached_tokens": 5996
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389758.921602
+}

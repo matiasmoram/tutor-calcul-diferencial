@@ -1,0 +1,121 @@
+{
+  "id": "6a9a1c70f4d0",
+  "exercici": "t6-1b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar una gràfica",
+      "pas": "grafica",
+      "fragments": [
+        "Com que la corba és la gràfica $y=f(x)$, prenem l'abscissa com a paràmetre, és a dir, $x=t$. Per tant, una parametrització és $\\gamma(t)=(t,f(t))=(t,2^t-2t)$."
+      ]
+    },
+    {
+      "titol": "Triar l'interval",
+      "pas": "interval",
+      "fragments": [
+        "Comprovem els extrems: $f(0)=2^0-2\\cdot0=1$ i $f(3)=2^3-2\\cdot3=8-6=2$. Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[0,3]$."
+      ]
+    },
+    {
+      "titol": "Comprovar que és $\\mathcal{C}^1$ i regular",
+      "pas": "regularitat",
+      "fragments": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^\\infty$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^1$ —de fet, $\\mathcal{C}^\\infty$— del tros de corba demanat."
+      ],
+      "fragments_errats": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^\\infty$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^1$ —de fet, $\\mathcal{C}^\\infty$— del tros de corba demanat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "obtenim $\\gamma'(t)=(1,2^t-2)$",
+        "inici": 101,
+        "fi": 131,
+        "tipus": "calcul",
+        "explicacio": "La derivada de $2^t$ no és $2^t$, sinó $2^t\\ln 2$, perquè la base de l'exponencial és $2$. Per tant, la segona component de la derivada s'ha calculat incorrectament.",
+        "correccio": "Cal escriure $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "pista": "Quina és la fórmula general per derivar una funció exponencial $a^t$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Hi ha un error en el càlcul de la derivada. Tanmateix, la conclusió del fragment 2 és correcta: la primera component de la derivada és efectivament sempre $1$, de manera que la velocitat no s'anul·la i el rang és $1$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "derivant component a component obtenim $\\gamma'(t)=(1,2^t-2)$",
+            "defensa": "La primera component deriva correctament: $(t)'=1$. Per a la segona, però, $(2^t-2t)'=2^t\\ln 2-2$, ja que $(a^t)'=a^t\\ln a$. Per tant, la fórmula escrita només seria correcta si $\\ln 2=1$, cosa que és falsa. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada de $2^t$ no és $2^t$, sinó $2^t\\ln 2$. La derivada correcta és $\\gamma'(t)=(1,2^t\\ln 2-2)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7915,
+              "input_tokens": 3939,
+              "output_tokens": 880,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7271,
+              "input_tokens": 2769,
+              "output_tokens": 525,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "derivant component a component obtenim $\\gamma'(t)=(1,2^t-2)$",
+                "defensa": "La primera component deriva correctament: $(t)'=1$. Per a la segona, però, $(2^t-2t)'=2^t\\ln 2-2$, ja que $(a^t)'=a^t\\ln a$. Per tant, la fórmula escrita només seria correcta si $\\ln 2=1$, cosa que és falsa. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada de $2^t$ no és $2^t$, sinó $2^t\\ln 2$. La derivada correcta és $\\gamma'(t)=(1,2^t\\ln 2-2)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: parametritza naturalment la gràfica, determina l'interval a partir dels extrems, calcula correctament la derivada i justifica tant la regularitat com la classe \\(\\mathcal{C}^\\infty\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2624,
+          "input_tokens": 1938,
+          "output_tokens": 379,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1403,
+          "input_tokens": 2060,
+          "output_tokens": 79,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389064.3762724
+}

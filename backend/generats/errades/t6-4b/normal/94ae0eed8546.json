@@ -1,0 +1,259 @@
+{
+  "id": "94ae0eed8546",
+  "exercici": "t6-4b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència",
+      "pas": "existencia",
+      "fragments": [
+        "El recinte $K=[-1,1]^2$ és tancat i fitat i, pel teorema de Heine-Borel, és compacte. Com que $f(x,y)=x^4+2x^2y-x^3+3y^2$ és polinòmica, és contínua a $K$.",
+        "Pel teorema de Weierstrass, una funció contínua sobre un compacte assoleix els seus extrems absoluts. Per tant, $f$ té màxim i mínim absoluts a $K$."
+      ],
+      "fragments_errats": [
+        "El recinte $K=[-1,1]^2$ és tancat i fitat i, pel teorema de Heine-Borel, és compacte. Com que $f(x,y)=x^4+2x^2y-x^3+3y^2$ és polinòmica, és contínua a $K$.",
+        "Pel teorema de Weierstrass, una funció contínua sobre un compacte assoleix els seus extrems absoluts. Per tant, $f$ té màxim i mínim absoluts a $K$ i, com que $K$ és un polígon, aquests extrems s'assoleixen en vèrtexs de $K$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$K$ és un polígon, aquests extrems s'assoleixen en vèrtexs de $K$",
+        "inici": 159,
+        "fi": 224,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Weierstrass garanteix l'existència dels extrems, però no que s'assoleixin als vèrtexs; aquesta propietat és pròpia, per exemple, de certes funcions afins sobre polígons, i $f$ no és afí. De fet, $f\\left(1,-\\frac13\\right)=-\\frac13$, mentre que als quatre vèrtexs pren els valors $5,1,7,3$, de manera que el mínim no s'assoleix en cap vèrtex.",
+        "correccio": "Cal dir només: «Per tant, $f$ té màxim i mínim absoluts a $K$.» La localització dels extrems s'ha de determinar estudiant l'interior i tota la frontera.",
+        "pista": "Per a quina mena de funcions és cert que els extrems sobre un polígon s'assoleixen en els vèrtexs?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La justificació de l'existència del màxim i del mínim absoluts és correcta. És incorrecta, però, la conclusió addicional que tots dos han d'assolir-se en vèrtexs pel fet que $K$ sigui un polígon. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que $K$ és un polígon, aquests extrems s'assoleixen en vèrtexs de $K$.",
+            "defensa": "Es pot comprovar directament si, per a aquesta funció concreta, els extrems són als vèrtexs. Els seus valors són $f(1,1)=5$, $f(1,-1)=1$, $f(-1,1)=7$ i $f(-1,-1)=3$. Tanmateix, el punt $(1,-\\frac13)$ pertany a un costat de $K$ i compleix $f(1,-\\frac13)=-\\frac13$, valor inferior al de tots els vèrtexs. Per tant, almenys el mínim absolut no pot assolir-se en cap vèrtex. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que el domini sigui un polígon no implica que els extrems d'una funció contínua arbitrària s'assoleixin als vèrtexs. Weierstrass només garanteix que s'assoleixen en algun punt de $K$. En aquest cas concret, el mínim absolut s'assoleix en $(1,-\\frac13)$, que no és un vèrtex."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18100,
+              "input_tokens": 8890,
+              "output_tokens": 1805,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5569,
+              "input_tokens": 6879,
+              "output_tokens": 560,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $f$ té màxim i mínim absoluts a l'interior de $K$.",
+                "defensa": "El teorema de Weierstrass només garanteix que els extrems s'assoleixen en algun punt de $K$, no necessàriament al seu interior. En aquest cas concret tampoc no es pot salvar l'afirmació: el màxim absolut s'assoleix a $(-1,1)$ i el mínim absolut a $\\left(1,-\\frac13\\right)$, tots dos punts de la frontera de $K$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f$ té màxim i mínim absoluts a $K$. Weierstrass no permet afirmar que s'assoleixin a l'interior, i de fet aquí tots dos extrems absoluts s'assoleixen a la frontera."
+              }
+            ],
+            "discrepancies": [
+              "l'error («té màxim i mínim absoluts a l'interior de $K$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20986,
+              "input_tokens": 9002,
+              "output_tokens": 2320,
+              "cached_tokens": 8731
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4896,
+              "input_tokens": 6904,
+              "output_tokens": 505,
+              "cached_tokens": 6669
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $K$ és un polígon, aquests extrems s'assoleixen en vèrtexs de $K$.",
+                "defensa": "Es pot comprovar directament si, per a aquesta funció concreta, els extrems són als vèrtexs. Els seus valors són $f(1,1)=5$, $f(1,-1)=1$, $f(-1,1)=7$ i $f(-1,-1)=3$. Tanmateix, el punt $(1,-\\frac13)$ pertany a un costat de $K$ i compleix $f(1,-\\frac13)=-\\frac13$, valor inferior al de tots els vèrtexs. Per tant, almenys el mínim absolut no pot assolir-se en cap vèrtex. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que el domini sigui un polígon no implica que els extrems d'una funció contínua arbitrària s'assoleixin als vèrtexs. Weierstrass només garanteix que s'assoleixen en algun punt de $K$. En aquest cas concret, el mínim absolut s'assoleix en $(1,-\\frac13)$, que no és un vèrtex."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts crítics interiors",
+      "pas": "interior",
+      "fragments": [
+        "Cal resoldre $\\nabla f=0$, és a dir, $f_x=4x^3+4xy-3x^2=0$ i $f_y=2x^2+6y=0$. De la segona equació obtenim $y=-\\frac{x^2}{3}$.",
+        "Substituint-ho a la primera equació resulta $4x^3-\\frac{4}{3}x^3-3x^2=x^2\\left(\\frac{8}{3}x-3\\right)=0$, de manera que $x=0$ o $x=\\frac98$. Els punts crítics són $(0,0)$ i $\\left(\\frac98,-\\frac{27}{64}\\right)$, però el segon queda fora de $K$ perquè $\\frac98>1$.",
+        "Avaluant l'únic candidat interior, tenim $f(0,0)=0$. Per tant, el candidat procedent de l'interior és $(0,0)$, amb valor $0$."
+      ]
+    },
+    {
+      "titol": "Els quatre costats",
+      "pas": "costats",
+      "fragments": [
+        "Al costat $x=1$, la restricció és $g_1(y)=3y^2+2y$, amb $g_1'(y)=6y+2$, de manera que el punt crític és $y=-\\frac13$ i $g_1\\left(-\\frac13\\right)=-\\frac13$. Al costat $x=-1$, tenim $g_2(y)=3y^2+2y+2$, que també té el punt crític $y=-\\frac13$, amb valor $g_2\\left(-\\frac13\\right)=\\frac53$.",
+        "Al costat $y=1$, la restricció és $h_1(x)=x^4-x^3+2x^2+3$ i $h_1'(x)=x(4x^2-3x+4)$. Com que $4x^2-3x+4$ no té arrels reals, l'únic punt crític és $x=0$, on $h_1(0)=3$.",
+        "Al costat $y=-1$, obtenim $h_2(x)=x^4-x^3-2x^2+3$ i $h_2'(x)=x(4x^2-3x-4)$. Dins de $[-1,1]$ els punts crítics són $x=0$, amb valor $3$, i $x=\\frac{3-\\sqrt{73}}8$, amb valor $\\frac{709+73\\sqrt{73}}{512}\\approx2{,}60$; l'altra arrel, $\\frac{3+\\sqrt{73}}8$, és més gran que $1$.",
+        "Finalment, cal considerar els extrems dels quatre intervals, és a dir, els vèrtexs: $f(1,1)=5$, $f(1,-1)=1$, $f(-1,1)=7$ i $f(-1,-1)=3$. Així, aquests punts crítics dels costats i els quatre vèrtexs són tots els candidats de la frontera de $K$."
+      ],
+      "fragments_errats": [
+        "Al costat $x=1$, la restricció és $g_1(y)=3y^2+2y$, amb $g_1'(y)=6y+2$, de manera que el punt crític és $y=-\\frac13$ i $g_1\\left(-\\frac13\\right)=-\\frac13$. Al costat $x=-1$, tenim $g_2(y)=3y^2+2y+2$, que també té el punt crític $y=-\\frac13$, amb valor $g_2\\left(-\\frac13\\right)=\\frac53$.",
+        "Al costat $y=1$, la restricció és $h_1(x)=x^4-x^3+2x^2+3$ i $h_1'(x)=x(4x^2-3x+4)$. Com que $4x^2-3x+4$ no té arrels reals, l'únic punt crític és $x=0$, on $h_1(0)=3$.",
+        "Al costat $y=-1$, obtenim $h_2(x)=x^4-x^3-2x^2+3$ i $h_2'(x)=x(4x^2-3x-2)$. Dins de $[-1,1]$ els punts crítics són $x=0$, amb valor $3$, i $x=\\frac{3-\\sqrt{41}}8$, amb valor $\\frac{837+89\\sqrt{41}}{512}\\approx2{,}75$; l'altra arrel, $\\frac{3+\\sqrt{41}}8$, és més gran que $1$.",
+        "Finalment, cal considerar els extrems dels quatre intervals, és a dir, els vèrtexs: $f(1,1)=5$, $f(1,-1)=1$, $f(-1,1)=7$ i $f(-1,-1)=3$. Així, aquests punts crítics dels costats i els quatre vèrtexs són tots els candidats de la frontera de $K$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "i $h_2'(x)=x(4x^2-3x-2)$",
+        "inici": 50,
+        "fi": 74,
+        "tipus": "calcul",
+        "explicacio": "En derivar $h_2(x)=x^4-x^3-2x^2+3$, el terme $-2x^2$ dona $-4x$, no $-2x$. Així, la derivada és $4x^3-3x^2-4x=x(4x^2-3x-4)$, i les arrels no contenen $\\sqrt{41}$ sinó $\\sqrt{73}$.",
+        "correccio": "Cal escriure $h_2'(x)=x(4x^2-3x-4)$; dins de $[-1,1]$, els punts crítics són $x=0$ i $x=\\frac{3-\\sqrt{73}}8$, aquest darrer amb valor $\\frac{709+73\\sqrt{73}}{512}\\approx2{,}60$.",
+        "pista": "Comprova les derivades de les restriccions terme a terme."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'estudi dels costats $x=\\pm1$ i $y=1$, així com l'avaluació dels vèrtexs, és correcte. Al costat $y=-1$ hi ha un error en derivar, que provoca una llista incorrecta i no exhaustiva de candidats de la frontera. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "$h_2'(x)=x(4x^2-3x-2)$",
+            "defensa": "Derivant directament $h_2(x)=x^4-x^3-2x^2+3$ s'obté $h_2'(x)=4x^3-3x^2-4x=x(4x^2-3x-4)$. Per tant, el factor constant dins del parèntesi ha de ser $-4$, no $-2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada de $-2x^2$ és $-4x$. Així, la derivada i l'equació emprada per trobar els punts crítics són incorrectes."
+          },
+          {
+            "fragment": 3,
+            "cita": "Dins de $[-1,1]$ els punts crítics són $x=0$, amb valor $3$, i $x=\\frac{3-\\sqrt{41}}8$, amb valor $\\frac{837+89\\sqrt{41}}{512}\\approx2,75$; l'altra arrel, $\\frac{3+\\sqrt{41}}8$, és més gran que $1$.",
+            "defensa": "A partir de la derivada escrita erròniament, les arrels no nul·les sí que serien $\\frac{3\\pm\\sqrt{41}}8$, i l'arrel positiva és superior a $1$; a més, el valor indicat en l'arrel negativa és correcte. Tanmateix, amb la derivada correcta cal resoldre $4x^2-3x-4=0$, que dona $x=\\frac{3\\pm\\sqrt{73}}8$. L'arrel negativa $\\frac{3-\\sqrt{73}}8$ pertany a $[-1,1]$, mentre que la positiva és superior a $1$. La defensa només aguanta condicionada a la derivada anterior equivocada.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "S'identifica com a crític un punt que no ho és i s'omet el punt crític correcte $x=\\frac{3-\\sqrt{73}}8$. En aquest punt correcte, el valor és $\\frac{709+73\\sqrt{73}}{512}\\approx2,60$."
+          },
+          {
+            "fragment": 4,
+            "cita": "Així, aquests punts crítics dels costats i els quatre vèrtexs són tots els candidats de la frontera de $K$.",
+            "defensa": "El procediment és correcte: en cada costat, els candidats són els punts crítics interiors de l'interval i els seus extrems, que són els vèrtexs. Si els punts crítics anteriors s'haguessin calculat bé, la llista seria exhaustiva. Però la llista del costat $y=-1$ inclou un punt no crític i omet el punt crític $x=\\frac{3-\\sqrt{73}}8$. La defensa només aguanta condicionada al càlcul anterior erroni.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió que ja s'han obtingut tots els candidats de la frontera hereta l'error de la derivada del fragment 3: falta el candidat $\\left(\\frac{3-\\sqrt{73}}8,-1\\right)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16716,
+              "input_tokens": 8898,
+              "output_tokens": 1990,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 14013,
+              "input_tokens": 7570,
+              "output_tokens": 1757,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "$h_2'(x)=x(4x^2-3x-2)$",
+                "defensa": "Derivant directament $h_2(x)=x^4-x^3-2x^2+3$ s'obté $h_2'(x)=4x^3-3x^2-4x=x(4x^2-3x-4)$. Per tant, el factor constant dins del parèntesi ha de ser $-4$, no $-2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada de $-2x^2$ és $-4x$. Així, la derivada i l'equació emprada per trobar els punts crítics són incorrectes."
+              },
+              {
+                "fragment": 3,
+                "cita": "Dins de $[-1,1]$ els punts crítics són $x=0$, amb valor $3$, i $x=\\frac{3-\\sqrt{41}}8$, amb valor $\\frac{837+89\\sqrt{41}}{512}\\approx2,75$; l'altra arrel, $\\frac{3+\\sqrt{41}}8$, és més gran que $1$.",
+                "defensa": "A partir de la derivada escrita erròniament, les arrels no nul·les sí que serien $\\frac{3\\pm\\sqrt{41}}8$, i l'arrel positiva és superior a $1$; a més, el valor indicat en l'arrel negativa és correcte. Tanmateix, amb la derivada correcta cal resoldre $4x^2-3x-4=0$, que dona $x=\\frac{3\\pm\\sqrt{73}}8$. L'arrel negativa $\\frac{3-\\sqrt{73}}8$ pertany a $[-1,1]$, mentre que la positiva és superior a $1$. La defensa només aguanta condicionada a la derivada anterior equivocada.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "S'identifica com a crític un punt que no ho és i s'omet el punt crític correcte $x=\\frac{3-\\sqrt{73}}8$. En aquest punt correcte, el valor és $\\frac{709+73\\sqrt{73}}{512}\\approx2,60$."
+              },
+              {
+                "fragment": 4,
+                "cita": "Així, aquests punts crítics dels costats i els quatre vèrtexs són tots els candidats de la frontera de $K$.",
+                "defensa": "El procediment és correcte: en cada costat, els candidats són els punts crítics interiors de l'interval i els seus extrems, que són els vèrtexs. Si els punts crítics anteriors s'haguessin calculat bé, la llista seria exhaustiva. Però la llista del costat $y=-1$ inclou un punt no crític i omet el punt crític $x=\\frac{3-\\sqrt{73}}8$. La defensa només aguanta condicionada al càlcul anterior erroni.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que ja s'han obtingut tots els candidats de la frontera hereta l'error de la derivada del fragment 3: falta el candidat $\\left(\\frac{3-\\sqrt{73}}8,-1\\right)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparar valors",
+      "pas": "comparar",
+      "fragments": [
+        "Comparant els valors candidats $0$, $-\\frac13$, $\\frac53$, $3$, $\\frac{709+73\\sqrt{73}}{512}\\approx2{,}60$, $5$, $1$, $7$ i $3$, el més gran és $7$ i el més petit és $-\\frac13$. Per tant, el màxim absolut és $7$, assolit en $(-1,1)$, i el mínim absolut és $-\\frac13$, assolit en $\\left(1,-\\frac13\\right)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica l'existència dels extrems absoluts, estudia correctament els punts crítics interiors, els quatre costats i els vèrtexs, descarta els candidats fora del recinte i compara tots els valors pertinents.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9995,
+          "input_tokens": 6277,
+          "output_tokens": 1495,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2758,
+          "input_tokens": 7015,
+          "output_tokens": 182,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389738.7539892
+}

@@ -1,0 +1,202 @@
+{
+  "id": "4f5f87370c02",
+  "exercici": "t6-2e",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Equació de l'el·lipsoide",
+      "pas": "equacio",
+      "fragments": [
+        "L’el·lipsoide de semieixos $a,b,c>0$ centrat a l’origen s’obté aplicant a l’esfera unitat el canvi d’escala $(X,Y,Z)\\mapsto(aX,bY,cZ)$. En efecte, si $X^2+Y^2+Z^2=1$ i $(x,y,z)=(aX,bY,cZ)$, aleshores $X=x/a$, $Y=y/b$ i $Z=z/c$.",
+        "Per tant, l’equació de l’el·lipsoide és $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$."
+      ]
+    },
+    {
+      "titol": "Parametritzar",
+      "pas": "parametritzar",
+      "fragments": [
+        "Segons la parametrització angular de l’esfera unitat, podem prendre $(X,Y,Z)=(\\cos u\\cos v,\\sin u\\cos v,\\sin v)$. Aplicant el canvi d’escala anterior obtenim $\\varphi(u,v)=(a\\cos u\\cos v,b\\sin u\\cos v,c\\sin v)$.",
+        "Com que $\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v=1$, la imatge de $\\varphi$ pertany a l’el·lipsoide i els angles recorren tota la superfície. Així, una parametrització és $\\varphi(u,v)=(a\\cos u\\cos v,b\\sin u\\cos v,c\\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$."
+      ],
+      "fragments_errats": [
+        "Segons la parametrització angular de l’esfera unitat, podem prendre $(X,Y,Z)=(\\cos u\\cos v,\\sin u\\cos v,\\sin v)$. Aplicant el canvi d’escala anterior obtenim $\\varphi(u,v)=(a\\cos u\\cos v,b\\sin u\\cos v,c\\sin v)$.",
+        "Com que $\\cos^2v(\\cos^2u+\\sin^2u)+\\sin^2v=1$, la imatge de $\\varphi$ pertany a l’el·lipsoide i cada punt de la superfície correspon a un únic parell d’angles. Així, una parametrització és $\\varphi(u,v)=(a\\cos u\\cos v,b\\sin u\\cos v,c\\sin v)$, amb $(u,v)\\in[0,2\\pi]\\times[-\\pi/2,\\pi/2]$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "cada punt de la superfície correspon a un únic parell d’angles",
+        "inici": 95,
+        "fi": 157,
+        "tipus": "conclusio",
+        "explicacio": "La parametrització no associa un únic parell d’angles a cada punt: per exemple, $\\varphi(0,v)=\\varphi(2\\pi,v)$ per a tot $v$. A més, quan $v=\\pm\\pi/2$, el valor de $u$ és irrellevant i tots els parells corresponents donen un mateix pol.",
+        "correccio": "Cal dir que els angles recorren tota la superfície, sense afirmar que la representació sigui única.",
+        "pista": "Per comprovar-ho, mira què passa a les vores del domini dels angles."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La fórmula i el domini donen una parametrització global correcta de l’el·lipsoide. L’únic error és afirmar que cada punt correspon a un únic parell d’angles. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "cada punt de la superfície correspon a un únic parell d’angles",
+            "defensa": "Es pot intentar defensar la unicitat restringint els angles als intervals indicats, però aquests intervals encara identifiquen valors diferents: per exemple, \\(\\varphi(0,0)=\\varphi(2\\pi,0)=(a,0,0)\\). A més, als pols \\(v=\\pm\\pi/2\\), el valor de \\(\\varphi(u,v)\\) és independent de \\(u\\), de manera que tots els valors de \\(u\\) representen el mateix punt. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La correspondència no és única. Hi ha duplicació a la costura \\(u=0,2\\pi\\), i als pols qualsevol valor de \\(u\\) dona el mateix punt. La fórmula sí que recobreix tot l’el·lipsoide, però no és injectiva en aquest domini."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7243,
+              "input_tokens": 4593,
+              "output_tokens": 726,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5423,
+              "input_tokens": 3135,
+              "output_tokens": 552,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "cada punt de la superfície correspon a un únic parell d’angles",
+                "defensa": "Es pot intentar defensar la unicitat restringint els angles als intervals indicats, però aquests intervals encara identifiquen valors diferents: per exemple, \\(\\varphi(0,0)=\\varphi(2\\pi,0)=(a,0,0)\\). A més, als pols \\(v=\\pm\\pi/2\\), el valor de \\(\\varphi(u,v)\\) és independent de \\(u\\), de manera que tots els valors de \\(u\\) representen el mateix punt. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La correspondència no és única. Hi ha duplicació a la costura \\(u=0,2\\pi\\), i als pols qualsevol valor de \\(u\\) dona el mateix punt. La fórmula sí que recobreix tot l’el·lipsoide, però no és injectiva en aquest domini."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les components de $\\varphi$ són funcions trigonomètriques i, per tant, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$. La seva matriu jacobiana és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$.",
+        "Com que $a,b,c>0$, la matriu $\\operatorname{diag}(a,b,c)$ és invertible i no altera el rang. En la matriu restant, la primera columna té norma $|\\cos v|$, la segona té norma $1$ i el seu producte escalar és $0$, de manera que són linealment independents quan $\\cos v\\neq0$.",
+        "Si $\\cos v=0$, la primera columna és nul·la i la segona no ho és, per la qual cosa el rang és $1$. Per tant, $\\varphi$ és regular, és a dir, $\\operatorname{rang}D\\varphi=2$, exactament quan $\\cos v\\neq0$."
+      ],
+      "fragments_errats": [
+        "Les components de $\\varphi$ són funcions trigonomètriques i, per tant, $\\varphi$ és de classe $\\mathcal{C}^{\\infty}$. La seva matriu jacobiana és $D\\varphi(u,v)=\\operatorname{diag}(a,b,c)\\begin{pmatrix}-\\sin u\\cos v&-\\cos u\\sin v\\\\ \\cos u\\cos v&-\\sin u\\sin v\\\\ 0&\\cos v\\end{pmatrix}$.",
+        "Com que $a,b,c>0$, la matriu $\\operatorname{diag}(a,b,c)$ és invertible i no altera el rang. En la matriu restant, la primera columna té norma $|\\cos v|$, la segona té norma $1$ i el seu producte escalar és $0$, de manera que són linealment independents només quan $\\cos v\\sin v\\neq0$.",
+        "Si $\\cos v=0$, la primera columna és nul·la i la segona no ho és, per la qual cosa el rang és $1$. Per tant, $\\varphi$ és regular, és a dir, $\\operatorname{rang}D\\varphi=2$, exactament quan $\\cos v\\sin v\\neq0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "són linealment independents només quan $\\cos v\\sin v\\neq0$",
+        "inici": 226,
+        "fi": 284,
+        "tipus": "conclusio",
+        "explicacio": "La condició $\\sin v\\neq0$ no és necessària per a la independència lineal. En particular, si $v=0$, les columnes de la matriu restant són $(-\\sin u,\\cos u,0)^T$ i $(0,0,1)^T$, que són linealment independents, de manera que el rang també és $2$.",
+        "correccio": "Les columnes són linealment independents quan $\\cos v\\neq0$; per tant, $\\varphi$ és regular exactament quan $\\cos v\\neq0$.",
+        "pista": "Què cal exactament perquè dos vectors ortogonals siguin linealment independents?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La matriu jacobiana i l'argument d'invariància del rang sota la multiplicació per $\\operatorname{diag}(a,b,c)$ són correctes. També és correcte que als pols, on $\\cos v=0$, el rang sigui $1$. L'únic error de base és introduir indegudament la condició $\\sin v\\neq0$, que porta a una caracterització final massa restrictiva de la regularitat. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "de manera que són linealment independents només quan $\\cos v\\sin v\\neq0$",
+            "defensa": "Les dues columnes són ortogonals, la primera té norma $|\\cos v|$ i la segona té norma $1$. Per tant, la segona mai no és nul·la i la primera és no nul·la exactament quan $\\cos v\\neq0$. En particular, si $\\sin v=0$, continuen sent dues columnes no nul·les i ortogonals. La defensa no aguanta: el factor $\\sin v$ no ha d'aparèixer en la condició d'independència.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La independència lineal es dona exactament quan $\\cos v\\neq0$, no quan $\\cos v\\sin v\\neq0$. Per exemple, per $v=0$ les columnes són $(-\\sin u,\\cos u,0)^T$ i $(0,0,1)^T$, que són linealment independents."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, $\\varphi$ és regular, és a dir, $\\operatorname{rang}D\\varphi=2$, exactament quan $\\cos v\\sin v\\neq0$.",
+            "defensa": "La comprovació anterior d'aquest fragment mostra correctament que el rang és $1$ quan $\\cos v=0$, però no justifica que el rang també disminueixi quan $\\sin v=0$. De fet, si $\\sin v=0$, aleshores $|\\cos v|=1$ i les dues columnes són no nul·les i ortogonals, de manera que el rang és $2$. La conclusió només se segueix adoptant la condició errònia del fragment 2; la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La caracterització de la regularitat hereta l'error del fragment 2. La condició correcta és $\\cos v\\neq0$; no cal que $\\sin v\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14172,
+              "input_tokens": 4598,
+              "output_tokens": 1546,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8396,
+              "input_tokens": 3411,
+              "output_tokens": 1012,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que són linealment independents només quan $\\cos v\\sin v\\neq0$",
+                "defensa": "Les dues columnes són ortogonals, la primera té norma $|\\cos v|$ i la segona té norma $1$. Per tant, la segona mai no és nul·la i la primera és no nul·la exactament quan $\\cos v\\neq0$. En particular, si $\\sin v=0$, continuen sent dues columnes no nul·les i ortogonals. La defensa no aguanta: el factor $\\sin v$ no ha d'aparèixer en la condició d'independència.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La independència lineal es dona exactament quan $\\cos v\\neq0$, no quan $\\cos v\\sin v\\neq0$. Per exemple, per $v=0$ les columnes són $(-\\sin u,\\cos u,0)^T$ i $(0,0,1)^T$, que són linealment independents."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, $\\varphi$ és regular, és a dir, $\\operatorname{rang}D\\varphi=2$, exactament quan $\\cos v\\sin v\\neq0$.",
+                "defensa": "La comprovació anterior d'aquest fragment mostra correctament que el rang és $1$ quan $\\cos v=0$, però no justifica que el rang també disminueixi quan $\\sin v=0$. De fet, si $\\sin v=0$, aleshores $|\\cos v|=1$ i les dues columnes són no nul·les i ortogonals, de manera que el rang és $2$. La conclusió només se segueix adoptant la condició errònia del fragment 2; la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La caracterització de la regularitat hereta l'error del fragment 2. La condició correcta és $\\cos v\\neq0$; no cal que $\\sin v\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: obté l’equació de l’el·lipsoide, dona la parametrització amb el domini adequat, comprova que és de classe \\(\\mathcal{C}^{\\infty}\\) i determina correctament que el rang és \\(2\\) exactament quan \\(\\cos v\\neq 0\\), mentre que als pols és \\(1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7403,
+          "input_tokens": 2290,
+          "output_tokens": 972,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2696,
+          "input_tokens": 2713,
+          "output_tokens": 220,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389472.8235526
+}

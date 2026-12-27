@@ -1,0 +1,174 @@
+{
+  "id": "4a85017ab7e3",
+  "exercici": "t6-3c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Avaluar $f$ sobre el lligam",
+      "pas": "observar",
+      "fragments": [
+        "Si $(x,y)$ compleix el lligam $x^2+y^2=1$, aleshores $f(x,y)=x^2+y^2=1$. Per tant, $f$ és constant i val $1$ sobre tota la circumferència."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)$ compleix el lligam $x^2+y^2=1$, aleshores $f(x,y)=x^2+y^2=1$. Per continuïtat, $f$ és constant i val $1$ sobre tot el disc tancat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Per continuïtat, $f$ és constant i val $1$ sobre tot el disc tancat.",
+        "inici": 73,
+        "fi": 141,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La continuïtat no implica que una funció constant a la frontera d'un conjunt sigui constant al seu interior. En efecte, $(0,0)$ pertany al disc tancat, però $f(0,0)=0$, no pas $1$.",
+        "correccio": "Cal dir que $f$ és constant i val $1$ només sobre la circumferència definida pel lligam.",
+        "pista": "Quins punts compleixen la igualtat $x^2+y^2=1$ que s'ha fet servir?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'avaluació de $f$ sobre el lligam és correcta: en tots els punts amb $x^2+y^2=1$, es té $f=1$. Tanmateix, és falsa i injustificada l'extensió d'aquesta constància a tot el disc tancat. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per continuïtat, $f$ és constant i val $1$ sobre tot el disc tancat.",
+            "defensa": "Es podria intentar usar la continuïtat per estendre el valor de la circumferència al seu interior, però la continuïtat no permet fer-ho. De fet, amb la funció concreta donada, $(0,0)$ pertany al disc tancat i $f(0,0)=0$, no $1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que una funció contínua sigui constant a la frontera d'un disc no implica que sigui constant a tot el disc. Aquí $f(x,y)=x^2+y^2$ pren valors entre $0$ i $1$ al disc tancat i només val $1$ sobre la circumferència del lligam."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8200,
+              "input_tokens": 3580,
+              "output_tokens": 938,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4099,
+              "input_tokens": 2241,
+              "output_tokens": 381,
+              "cached_tokens": 2091
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per continuïtat, $f$ és constant i val $1$ sobre tot el disc tancat.",
+                "defensa": "Es podria intentar usar la continuïtat per estendre el valor de la circumferència al seu interior, però la continuïtat no permet fer-ho. De fet, amb la funció concreta donada, $(0,0)$ pertany al disc tancat i $f(0,0)=0$, no $1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que una funció contínua sigui constant a la frontera d'un disc no implica que sigui constant a tot el disc. Aquí $f(x,y)=x^2+y^2$ pren valors entre $0$ i $1$ al disc tancat i només val $1$ sobre la circumferència del lligam."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure segons la definició",
+      "pas": "concloure",
+      "fragments": [
+        "Fixem qualsevol punt $\\mathbf{a}$ de la circumferència. Per a tot punt $\\mathbf{x}$ del lligam es té $f(\\mathbf{x})=f(\\mathbf{a})=1$, de manera que simultàniament $f(\\mathbf{x})\\leq f(\\mathbf{a})$ i $f(\\mathbf{x})\\geq f(\\mathbf{a})$.",
+        "Per la definició de màxim i mínim condicionats, qualsevol punt de la circumferència és alhora màxim i mínim absolut no estricte. Així, el valor màxim i el valor mínim absoluts són tots dos $1$."
+      ],
+      "fragments_errats": [
+        "Fixem qualsevol punt $\\mathbf{a}$ de la circumferència. Per a tot punt $\\mathbf{x}$ del lligam es té $f(\\mathbf{x})=f(\\mathbf{a})=1$, de manera que simultàniament $f(\\mathbf{x})\\leq f(\\mathbf{a})$ i $f(\\mathbf{x})\\geq f(\\mathbf{a})$.",
+        "Per la definició de màxim i mínim condicionats, qualsevol punt de la circumferència és alhora màxim absolut estricte i mínim absolut estricte. Així, el valor màxim i el valor mínim absoluts són tots dos $1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "és alhora màxim absolut estricte i mínim absolut estricte",
+        "inici": 84,
+        "fi": 141,
+        "tipus": "conclusio",
+        "explicacio": "Perquè un punt sigui un extrem absolut estricte, la desigualtat corresponent ha de ser estricta en qualsevol altre punt del lligam. Però, si $\\mathbf{b}\\neq\\mathbf{a}$ és un altre punt de la circumferència, es té $f(\\mathbf{b})=f(\\mathbf{a})=1$, de manera que aquesta condició no es compleix.",
+        "correccio": "Qualsevol punt de la circumferència és alhora màxim i mínim absolut no estricte.",
+        "pista": "Escriu la definició que s'hi fa servir i aplica-la a dos punts concrets de la circumferència."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La deducció és correcta excepte per l'ús indegut de l'adjectiu «estricte». Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "qualsevol punt de la circumferència és alhora màxim absolut estricte i mínim absolut estricte",
+            "defensa": "Les igualtats del fragment [1] sí que demostren que qualsevol punt és màxim i mínim absolut en sentit no estricte. Ara bé, fixat qualsevol punt \\(\\mathbf a\\), hi ha altres punts \\(\\mathbf x\\neq\\mathbf a\\) de la circumferència i per a tots ells \\(f(\\mathbf x)=f(\\mathbf a)=1\\); per tant, no es compleixen les desigualtats estrictes exigides per a un extrem estricte. La defensa de l'adjectiu «estricte» no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Tots els punts de la circumferència són màxims i mínims absoluts no estrictes, però cap no és un extrem estricte, perquè la funció té el mateix valor en tots els altres punts del lligam. La conclusió final que tant el valor màxim com el mínim són \\(1\\) sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12406,
+              "input_tokens": 3579,
+              "output_tokens": 1280,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4406,
+              "input_tokens": 2394,
+              "output_tokens": 442,
+              "cached_tokens": 2094
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "qualsevol punt de la circumferència és alhora màxim absolut estricte i mínim absolut estricte",
+                "defensa": "Les igualtats del fragment [1] sí que demostren que qualsevol punt és màxim i mínim absolut en sentit no estricte. Ara bé, fixat qualsevol punt \\(\\mathbf a\\), hi ha altres punts \\(\\mathbf x\\neq\\mathbf a\\) de la circumferència i per a tots ells \\(f(\\mathbf x)=f(\\mathbf a)=1\\); per tant, no es compleixen les desigualtats estrictes exigides per a un extrem estricte. La defensa de l'adjectiu «estricte» no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Tots els punts de la circumferència són màxims i mínims absoluts no estrictes, però cap no és un extrem estricte, perquè la funció té el mateix valor en tots els altres punts del lligam. La conclusió final que tant el valor màxim com el mínim són \\(1\\) sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completament correcta. Observa que la funció coincideix amb l'expressió del lligam i, per tant, és constant igual a 1 sobre tota la circumferència. Després aplica correctament les definicions de màxim i mínim absoluts no estrictes per concloure que tots els punts del lligam són alhora màxims i mínims absoluts, amb valor 1.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2266,
+          "input_tokens": 1691,
+          "output_tokens": 234,
+          "cached_tokens": 1688
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1778,
+          "input_tokens": 1683,
+          "output_tokens": 109,
+          "cached_tokens": 1409
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389667.1600807
+}

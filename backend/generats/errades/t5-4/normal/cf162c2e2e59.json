@@ -1,0 +1,233 @@
+{
+  "id": "cf162c2e2e59",
+  "exercici": "t5-4",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Valor al punt",
+      "pas": "valor",
+      "fragments": [
+        "En el punt $(0,1)$, l’argument del logaritme és $1+0^2+0\\cdot1+1^2=2$. Com que $g(0,1)=0$, la integral té els dos extrems iguals i, per tant, $F(0,1)=\\log 2$."
+      ]
+    },
+    {
+      "titol": "Taylor del logaritme",
+      "pas": "part_log",
+      "fragments": [
+        "Posem $v=y-1$ i $L(x,y)=\\log(1+x^2+xy+y^2)$. Aleshores $1+x^2+x(1+v)+(1+v)^2=2+w$, on $w=x+2v+x^2+xv+v^2$.",
+        "El desenvolupament $\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{8}+O_3$ dona $\\frac{w}{2}=\\frac{x}{2}+v+\\frac{x^2+xv+v^2}{2}$ i $\\frac{w^2}{8}=\\frac{(x+2v)^2}{8}+O_3$. En cancel·lar els termes en $xv$ i $v^2$, obtenim, per tant, $P_{2,L}(x,y)=\\log 2+\\frac{x}{2}+(y-1)+\\frac{3}{8}x^2$."
+      ]
+    },
+    {
+      "titol": "Taylor de la part integral",
+      "pas": "part_integral",
+      "fragments": [
+        "Definim $\\Phi(s)=\\int_0^s f(t)\\,dt$, de manera que $G=\\Phi\\circ g$. Pel teorema fonamental del càlcul, $\\Phi'(s)=f(s)$ i $\\Phi''(s)=f'(s)$, i la regla de la cadena dona $G_i=f(g)g_i$.",
+        "Derivant de nou, amb $G_{xy}=\\frac{\\partial}{\\partial y}(G_x)$ quan correspon, resulta $G_{ij}=f'(g)g_i g_j+f(g)g_{ij}$. Com que $g(0,1)=0$, $f(0)=1$ i $f'(0)=-\\frac18$, tenim $JG(0,1)=(2\\ \\ -3)$.",
+        "La hessiana és $HG(0,1)=-\\frac18\\begin{pmatrix}4&-6\\\\-6&9\\end{pmatrix}+\\begin{pmatrix}\\frac34&\\frac54\\\\\\frac54&\\frac54\\end{pmatrix}=\\begin{pmatrix}\\frac14&2\\\\2&\\frac18\\end{pmatrix}$. Com que $G(0,1)=0$, per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi(s)=\\int_0^s f(t)\\,dt$, de manera que $G=\\Phi\\circ g$. Pel teorema fonamental del càlcul, $\\Phi'(s)=f(s)$ i $\\Phi''(s)=f'(s)$, i la regla de la cadena dona $G_i=f(g)g_i$.",
+        "Derivant de nou, amb $G_{xy}=\\frac{\\partial}{\\partial y}(G_x)$ quan correspon, resulta $G_{ij}=f'(g)g_i g_j+f(g)g_{ij}$. Com que $g(0,1)=0$, $f(0)=1$ i $f'(0)=-\\frac18$, tenim $JG(0,1)=(2\\ \\ -3)$.",
+        "La hessiana és $HG(0,1)=-\\frac18\\begin{pmatrix}4&-6\\\\-6&9\\end{pmatrix}+\\begin{pmatrix}\\frac34&\\frac54\\\\\\frac54&\\frac54\\end{pmatrix}=\\begin{pmatrix}\\frac14&2\\\\2&\\frac18\\end{pmatrix}$. Com que $G(0,1)=0$, per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+\\frac1{16}(y-1)^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+\\frac1{16}(y-1)^2$",
+        "inici": 203,
+        "fi": 266,
+        "tipus": "calcul",
+        "explicacio": "El terme quadràtic de Taylor és la meitat de la forma quadràtica associada a la hessiana. Com que $G_{xy}=G_{yx}=2$, els dos sumands mixtos aporten $\\frac12(2x(y-1)+2(y-1)x)=2x(y-1)$, que no es pot ometre.",
+        "correccio": "Cal escriure $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$.",
+        "pista": "Quins termes s'obtenen en desenvolupar explícitament $\\frac12\\sum_{i,j=1}^2G_{ij}(0,1)h_i h_j$ amb $h=(x,y-1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les derivades, del jacobià i de la hessiana és correcte, però el polinomi final de la part integral omet el terme creuat determinat per la hessiana.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $G(0,1)=0$, per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+\\frac1{16}(y-1)^2$.",
+            "defensa": "A partir de la hessiana calculada, la part quadràtica ha de ser $\\frac12\\bigl(\\frac14x^2+2\\cdot2x(y-1)+\\frac18(y-1)^2\\bigr)=\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$. Per tant, el terme creuat no es pot ometre. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el terme creuat $2x(y-1)$. Les dues entrades no diagonals de la hessiana són iguals a $2$ i, en aplicar el factor $\\frac12$ de la fórmula de Taylor, produeixen $\\frac12(2+2)x(y-1)=2x(y-1)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21140,
+              "input_tokens": 6605,
+              "output_tokens": 2357,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4298,
+              "input_tokens": 5142,
+              "output_tokens": 471,
+              "cached_tokens": 4444
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $G(0,1)=0$, per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+\\frac1{16}(y-1)^2$.",
+                "defensa": "A partir de la hessiana calculada, la part quadràtica ha de ser $\\frac12\\bigl(\\frac14x^2+2\\cdot2x(y-1)+\\frac18(y-1)^2\\bigr)=\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$. Per tant, el terme creuat no es pot ometre. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el terme creuat $2x(y-1)$. Les dues entrades no diagonals de la hessiana són iguals a $2$ i, en aplicar el factor $\\frac12$ de la fórmula de Taylor, produeixen $\\frac12(2+2)x(y-1)=2x(y-1)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Sumar",
+      "pas": "sumar",
+      "fragments": [
+        "Per linealitat de les derivades, el polinomi de Taylor de $F=L+G$ és la suma dels dos polinomis calculats: $P_2=\\log 2+\\left(\\frac12+2\\right)x+(1-3)(y-1)+\\left(\\frac38+\\frac18\\right)x^2+2x(y-1)+\\frac1{16}(y-1)^2$. Per tant, $P_2(x,y)=\\log 2+\\frac52x-2(y-1)+\\frac12x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+      ],
+      "fragments_errats": [
+        "Per linealitat de les derivades, el polinomi de Taylor de $F=L+G$ és la suma dels dos polinomis calculats: $P_2=\\log 2+\\left(\\frac12+2\\right)x+(1-3)(y-1)+\\left(\\frac38+\\frac18\\right)x^2+2x(y-1)+\\frac1{16}(y-1)^2$. Per tant, $P_2(x,y)=\\log 2+\\frac52x-2(y-1)+\\frac12x^2+2x(y-1)+\\frac1{16}(y-1)^2$. A més, el residu satisfà $F(x,y)-P_2(x,y)=O(\\|(x,y)-(0,1)\\|^3)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "el residu satisfà $F(x,y)-P_2(x,y)=O(\\|(x,y)-(0,1)\\|^3)$",
+        "inici": 303,
+        "fi": 359,
+        "tipus": "hipotesi",
+        "explicacio": "Les hipòtesis només garanteixen que $F$ és de classe $\\mathcal C^2$, de manera que el residu és $o(\\|(x,y)-(0,1)\\|^2)$, però no necessàriament d'ordre cúbic. Per exemple, es pot afegir $|x|^{5/2}$ a una funció $g$ amb el mateix valor, gradient i hessiana prescrits; prenent $f(t)=1-t/8$, el residu sobre $y=1$ conté un terme $|x|^{5/2}$, que no és $O(|x|^3)$.",
+        "correccio": "Cal conservar el polinomi calculat i afirmar només que $F(x,y)-P_2(x,y)=o(\\|(x,y)-(0,1)\\|^2)$. Per obtenir un residu $O(\\|(x,y)-(0,1)\\|^3)$ caldrien hipòtesis addicionals de regularitat i control de les derivades de tercer ordre.",
+        "pista": "Quin ordre té, al llarg de $y=1$, el residu si s’afegeix $|x|^{5/2}$ a una funció $g$ amb el mateix valor, gradient i hessiana al punt?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La suma dels polinomis i el polinomi final són correctes. L’únic error és afirmar un residu $O(\\|h\\|^3)$ sense prou regularitat; només es garanteix un residu $o(\\|h\\|^2)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "A més, el residu satisfà $F(x,y)-P_2(x,y)=O(\\|(x,y)-(0,1)\\|^3)$.",
+            "defensa": "La part logarítmica és suau i sí que admet un residu d’ordre cúbic. Tanmateix, de les hipòtesis només se sap que $f\\in\\mathcal C^1$ i $g\\in\\mathcal C^2$, de manera que $G=\\Phi\\circ g$ només queda garantit de classe $\\mathcal C^2$. Això dona un residu $o(\\|(x,y)-(0,1)\\|^2)$, però no necessàriament $O(\\|(x,y)-(0,1)\\|^3)$. De fet, es pot prendre $f(t)=1-\\frac18t+|t|^{3/2}$ i una funció polinòmica $g$ amb les dades prescrites. Aleshores la integral conté un terme proporcional a $\\operatorname{sgn}(g)|g|^{5/2}$; com que $Jg(0,1)\\neq0$, en direccions adequades aquest terme és d’ordre $\\|(x,y)-(0,1)\\|^{5/2}$ i no és $O(\\|(x,y)-(0,1)\\|^3)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L’estimació cúbica del residu no es dedueix de la regularitat disponible i pot ser falsa. La conclusió general justificada és $F(x,y)-P_2(x,y)=o(\\|(x,y)-(0,1)\\|^2)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14151,
+              "input_tokens": 6596,
+              "output_tokens": 1591,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (169 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13636,
+              "input_tokens": 6659,
+              "output_tokens": 1497,
+              "cached_tokens": 6442
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9552,
+              "input_tokens": 5293,
+              "output_tokens": 962,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $F=L+G$ és de classe $\\mathcal{C}^1$, el polinomi de Taylor de $F=L+G$ és la suma dels dos polinomis calculats",
+                "defensa": "Amb les dades concretes, $L$ és suau en un entorn de $(0,1)$ i $G=\\Phi\\circ g$ és de classe $\\mathcal{C}^2$, ja que $f\\in\\mathcal{C}^1$ implica $\\Phi\\in\\mathcal{C}^2$ i $g\\in\\mathcal{C}^2$. Per tant, $F=L+G$ és realment de classe $\\mathcal{C}^2$, i la linealitat de les derivades fins a ordre dos justifica que $P_{2,F}=P_{2,L}+P_{2,G}$. Els coeficients sumats també són correctes. Tanmateix, la justificació escrita només invoca que $F\\in\\mathcal{C}^1$, regularitat que no garanteix l'existència d'un polinomi de Taylor de grau dos. Així, la conclusió concreta és certa, però la defensa tal com està escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Ser de classe $\\mathcal{C}^1$ no és suficient per parlar del polinomi de Taylor de grau dos ni per justificar-ne la suma, perquè calen derivades segones. Cal indicar que $F$ és de classe $\\mathcal{C}^2$, fet que sí que es dedueix de les hipòtesis i dels passos anteriors. La suma i el resultat final són correctes."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Com que $F=L+G$ és de classe $\\mathcal{C}^1$, el polinomi de Taylor de $F=L+G$ és la suma») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28163,
+              "input_tokens": 6728,
+              "output_tokens": 3335,
+              "cached_tokens": 6442
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6572,
+              "input_tokens": 5315,
+              "output_tokens": 749,
+              "cached_tokens": 4438
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "A més, el residu satisfà $F(x,y)-P_2(x,y)=O(\\|(x,y)-(0,1)\\|^3)$.",
+                "defensa": "La part logarítmica és suau i sí que admet un residu d’ordre cúbic. Tanmateix, de les hipòtesis només se sap que $f\\in\\mathcal C^1$ i $g\\in\\mathcal C^2$, de manera que $G=\\Phi\\circ g$ només queda garantit de classe $\\mathcal C^2$. Això dona un residu $o(\\|(x,y)-(0,1)\\|^2)$, però no necessàriament $O(\\|(x,y)-(0,1)\\|^3)$. De fet, es pot prendre $f(t)=1-\\frac18t+|t|^{3/2}$ i una funció polinòmica $g$ amb les dades prescrites. Aleshores la integral conté un terme proporcional a $\\operatorname{sgn}(g)|g|^{5/2}$; com que $Jg(0,1)\\neq0$, en direccions adequades aquest terme és d’ordre $\\|(x,y)-(0,1)\\|^{5/2}$ i no és $O(\\|(x,y)-(0,1)\\|^3)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L’estimació cúbica del residu no es dedueix de la regularitat disponible i pot ser falsa. La conclusió general justificada és $F(x,y)-P_2(x,y)=o(\\|(x,y)-(0,1)\\|^2)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula adequadament el valor al punt, desenvolupa el terme logarítmic al voltant de $(0,1)$, aplica correctament el teorema fonamental del càlcul i la regla de la cadena a la part integral, obté la hessiana amb tots els termes necessaris i suma correctament els dos polinomis de Taylor.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9318,
+          "input_tokens": 4051,
+          "output_tokens": 1249,
+          "cached_tokens": 4048
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1649,
+          "input_tokens": 4605,
+          "output_tokens": 103,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410141.921924
+}

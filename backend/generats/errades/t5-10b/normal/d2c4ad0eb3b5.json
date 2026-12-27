@@ -1,0 +1,198 @@
+{
+  "id": "d2c4ad0eb3b5",
+  "exercici": "t5-10b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Calcular les derivades parcials",
+      "pas": "derivades",
+      "fragments": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. Aplicant la regla de la cadena, obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$.",
+        "Derivant respecte de cada variable, resulta $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$ i $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. Per tant, aquestes són les dues derivades parcials que cal anul·lar per trobar els punts crítics."
+      ],
+      "fragments_errats": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. Aplicant la regla de la cadena, obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2g(x)}$.",
+        "Derivant respecte de cada variable, resulta $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$ i $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{g(x)}$. Per tant, aquestes són les dues derivades parcials que cal anul·lar per trobar els punts crítics."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2g(x)}$",
+        "inici": 97,
+        "fi": 159,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "En aplicar la regla de la cadena a $h(g(x))$ amb $h(u)=\\sqrt{u}$, cal usar $h'(u)=1/(2\\sqrt{u})$, no pas $1/(2u)$. Per exemple, com que $g(0)=2$ i $g'(0)=1$, la derivada correcta en $x=0$ és $1/(2\\sqrt{2})$, mentre que la fórmula escrita dona $1/4$.",
+        "correccio": "Cal escriure $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$ i, en conseqüència, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$.",
+        "pista": "Si poses $h(u)=\\sqrt{u}$, quins valors obtens per a $h'(u)$ i per a $(h\\circ g)'(0)$ sabent que $g(0)=2$ i $g'(0)=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La derivada $f_y$ està ben calculada, però la regla de la cadena s'aplica incorrectament a $\\sqrt{g(x)}$, cosa que provoca una fórmula errònia per a $f_x$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2g(x)}$",
+            "defensa": "Per la regla de la cadena, si $h(x)=\\sqrt{g(x)}$, aleshores $h'(x)=\\frac{g'(x)}{2\\sqrt{g(x)}}$. Com que $g(x)=e^x+e^{-x^2}>0$, la fórmula és aplicable, però el denominador ha de ser $2\\sqrt{g(x)}$, no $2g(x)$. Per exemple, en $x=0$ la derivada correcta és $\\frac{1}{2\\sqrt{2}}$, mentre que la fórmula escrita dona $\\frac14$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha derivat incorrectament l'arrel quadrada. La fórmula correcta és $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "$f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{g(x)}$",
+            "defensa": "Aquesta expressió sí que s'obté formalment si s'utilitza la derivada errònia del fragment 1: el terme $2y^2\\sqrt{g(x)}$ aportaria $2y^2\\frac{g'(x)}{2g(x)}=y^2\\frac{g'(x)}{g(x)}$. Per tant, el càlcul és coherent amb aquell pas, però hereta el seu denominador incorrecte. La derivada real té $\\sqrt{g(x)}$ al denominador. La defensa només aguanta condicionada a l'error anterior i no com a càlcul de la derivada correcta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La fórmula de $f_x$ hereta l'error del fragment 1. La derivada correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. En canvi, el càlcul de $f_y$ i l'afirmació que cal anul·lar les dues derivades parcials són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16057,
+              "input_tokens": 4291,
+              "output_tokens": 1809,
+              "cached_tokens": 4125
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6341,
+              "input_tokens": 2697,
+              "output_tokens": 839,
+              "cached_tokens": 2428
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2g(x)}$",
+                "defensa": "Per la regla de la cadena, si $h(x)=\\sqrt{g(x)}$, aleshores $h'(x)=\\frac{g'(x)}{2\\sqrt{g(x)}}$. Com que $g(x)=e^x+e^{-x^2}>0$, la fórmula és aplicable, però el denominador ha de ser $2\\sqrt{g(x)}$, no $2g(x)$. Per exemple, en $x=0$ la derivada correcta és $\\frac{1}{2\\sqrt{2}}$, mentre que la fórmula escrita dona $\\frac14$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha derivat incorrectament l'arrel quadrada. La fórmula correcta és $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "$f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{g(x)}$",
+                "defensa": "Aquesta expressió sí que s'obté formalment si s'utilitza la derivada errònia del fragment 1: el terme $2y^2\\sqrt{g(x)}$ aportaria $2y^2\\frac{g'(x)}{2g(x)}=y^2\\frac{g'(x)}{g(x)}$. Per tant, el càlcul és coherent amb aquell pas, però hereta el seu denominador incorrecte. La derivada real té $\\sqrt{g(x)}$ al denominador. La defensa només aguanta condicionada a l'error anterior i no com a càlcul de la derivada correcta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La fórmula de $f_x$ hereta l'error del fragment 1. La derivada correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. En canvi, el càlcul de $f_y$ i l'afirmació que cal anul·lar les dues derivades parcials són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas $y=0$",
+      "pas": "cas_y_zero",
+      "fragments": [
+        "De $f_y=0$ obtenim com a primer cas $y=0$. Substituint-ho a l'altra derivada, $f_x(x,0)=2xe^{-x^2}=0$, i com que $e^{-x^2}>0$, necessàriament $x=0$.",
+        "A més, en $(0,0)$ s'anul·len tant $f_x$ com $f_y$. Per tant, en aquest cas obtenim el punt crític $(0,0)$."
+      ]
+    },
+    {
+      "titol": "L'altre factor de $f_y$",
+      "pas": "cas_altre_factor",
+      "fragments": [
+        "L'altre cas que prové de $f_y=0$ és $\\sqrt{g(x)}-y^2=0$, és a dir, $y^2=\\sqrt{g(x)}$. Substituint aquesta relació en $f_x$, tenim $f_x=2xe^{-x^2}+\\big(e^x-2xe^{-x^2}\\big)=e^x$.",
+        "Com que $e^x>0$ per a tot $x\\in\\mathbb{R}$, en aquest cas $f_x$ no es pot anul·lar i no apareix cap punt crític. Així, l'únic punt crític de $f$ és $(0,0)$."
+      ],
+      "fragments_errats": [
+        "L'altre cas que prové de $f_y=0$ és $\\sqrt{g(x)}-y^2=0$, és a dir, $y=\\sqrt[4]{g(x)}$. Substituint aquesta relació en $f_x$, tenim $f_x=2xe^{-x^2}+\\big(e^x-2xe^{-x^2}\\big)=e^x$.",
+        "Com que $e^x>0$ per a tot $x\\in\\mathbb{R}$, en aquest cas $f_x$ no es pot anul·lar i no apareix cap punt crític. Així, l'únic punt crític de $f$ és $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "és a dir, $y=\\sqrt[4]{g(x)}$",
+        "inici": 57,
+        "fi": 85,
+        "tipus": "logica",
+        "explicacio": "L’equació $y^2=\\sqrt{g(x)}$ té dues branques, però el text només conserva la positiva. Per exemple, si $x=0$, aleshores $g(0)=2$ i $y=-\\sqrt[4]{2}$ també anul·la l’altre factor de $f_y$, tot i que no compleix la relació escrita.",
+        "correccio": "Cal mantenir $y^2=\\sqrt{g(x)}$ o escriure, equivalentment, $y=\\pm\\sqrt[4]{g(x)}$; la substitució posterior en $f_x$ cobreix totes dues branques.",
+        "pista": "Pren $x=0$, on $g(0)=2$, i resol $f_y(0,y)=0$. Compara les solucions amb les que recullen els dos casos del text."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La resolució arriba correctament a la conclusió i exclou de fet tot l'altre cas mitjançant la relació $y^2=\\sqrt{g(x)}$, però conté una equivalència falsa en ometre l'arrel negativa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\sqrt{g(x)}-y^2=0$, és a dir, $y=\\sqrt[4]{g(x)}$",
+            "defensa": "Com que $g(x)=e^x+e^{-x^2}>0$, l'equació equival a $y^2=\\sqrt{g(x)}>0$. Per tant, té dues solucions reals: $y=\\pm\\sqrt[4]{g(x)}$, no només la positiva. La defensa no aguanta. Tanmateix, el càlcul posterior de $f_x$ utilitza únicament $y^2=\\sqrt{g(x)}$ i, per això, és vàlid per a tots dos signes.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès la solució negativa $y=-\\sqrt[4]{g(x)}$, de manera que l'equivalència escrita és falsa. Cal escriure $y=\\pm\\sqrt[4]{g(x)}$ o, preferiblement, conservar directament la relació $y^2=\\sqrt{g(x)}$. Aquesta errada no invalida el càlcul següent, perquè $f_x$ depèn de $y$ mitjançant $y^2$ i la substitució dona $f_x=e^x$ per a tots dos signes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10724,
+              "input_tokens": 4293,
+              "output_tokens": 1154,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7576,
+              "input_tokens": 2975,
+              "output_tokens": 814,
+              "cached_tokens": 2428
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\sqrt{g(x)}-y^2=0$, és a dir, $y=\\sqrt[4]{g(x)}$",
+                "defensa": "Com que $g(x)=e^x+e^{-x^2}>0$, l'equació equival a $y^2=\\sqrt{g(x)}>0$. Per tant, té dues solucions reals: $y=\\pm\\sqrt[4]{g(x)}$, no només la positiva. La defensa no aguanta. Tanmateix, el càlcul posterior de $f_x$ utilitza únicament $y^2=\\sqrt{g(x)}$ i, per això, és vàlid per a tots dos signes.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès la solució negativa $y=-\\sqrt[4]{g(x)}$, de manera que l'equivalència escrita és falsa. Cal escriure $y=\\pm\\sqrt[4]{g(x)}$ o, preferiblement, conservar directament la relació $y^2=\\sqrt{g(x)}$. Aquesta errada no invalida el càlcul següent, perquè $f_x$ depèn de $y$ mitjançant $y^2$ i la substitució dona $f_x=e^x$ per a tots dos signes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: calcula bé les derivades parcials, considera exhaustivament els dos casos derivats de $f_y=0$ i justifica que només $(0,0)$ anul·la simultàniament les dues derivades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5621,
+          "input_tokens": 2039,
+          "output_tokens": 628,
+          "cached_tokens": 2036
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1312,
+          "input_tokens": 2282,
+          "output_tokens": 73,
+          "cached_tokens": 1752
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410014.0052497
+}

@@ -1,0 +1,232 @@
+{
+  "id": "88fc5a1d86bb",
+  "exercici": "t5-2",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a una funció d'una variable",
+      "pas": "reduir_una_variable",
+      "fragments": [
+        "Posem $S=x_1+\\cdots+x_m$ i definim $g(s)=\\varphi(e^{as})$; aleshores $f(\\mathbf{x})=g(S)$. Com que $\\frac{\\partial S}{\\partial x_i}=1$, la regla de la cadena dona $D_i f(\\mathbf{x})=g'(S)$ per a tot $i$.",
+        "Derivant successivament, per a qualsevol tria d'índexs $i_1,\\ldots,i_k$ i $k\\leq 3$, obtenim $D_{i_1\\cdots i_k}f(\\mathbf{x})=g^{(k)}(S)$; per exemple, derivant primer respecte de $x_i$ i després respecte de $x_j$, $D_{ij}f=\\frac{\\partial}{\\partial x_j}\\left(\\frac{\\partial f}{\\partial x_i}\\right)=g''(S)$. Així, $f$ és de classe $\\mathcal{C}^3$.",
+        "A l'origen, $D_{i_1\\cdots i_k}f(\\mathbf{0})=g^{(k)}(0)$, de manera que $\\sum_{i_1,\\ldots,i_k=1}^m D_{i_1\\cdots i_k}f(\\mathbf{0})x_{i_1}\\cdots x_{i_k}=g^{(k)}(0)\\sum_{i_1,\\ldots,i_k=1}^m x_{i_1}\\cdots x_{i_k}$. Per tant, el terme d'ordre $k$ es redueix a $g^{(k)}(0)S^k$."
+      ]
+    },
+    {
+      "titol": "Derivades de $g$ a $0$",
+      "pas": "derivades_g",
+      "fragments": [
+        "Com que $g(s)=\\varphi(e^{as})$, la regla de la cadena dona $g'(s)=ae^{as}\\varphi'(e^{as})$. Derivant amb la regla del producte, obtenim $g''(s)=a^2e^{as}\\varphi'(e^{as})+a^2e^{2as}\\varphi''(e^{as})$.",
+        "Derivant una vegada més cada terme, resulta $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+3e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$.",
+        "Com que $e^{a\\cdot 0}=1$, tenim $g(0)=\\varphi(1)$, $g'(0)=a\\varphi'(1)$ i $g''(0)=a^2\\left(\\varphi'(1)+\\varphi''(1)\\right)$. Així, $g'''(0)=a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$."
+      ],
+      "fragments_errats": [
+        "Com que $g(s)=\\varphi(e^{as})$, la regla de la cadena dona $g'(s)=ae^{as}\\varphi'(e^{as})$. Derivant amb la regla del producte, obtenim $g''(s)=a^2e^{as}\\varphi'(e^{as})+a^2e^{2as}\\varphi''(e^{as})$.",
+        "Derivant una vegada més cada terme, resulta $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+2e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$.",
+        "Com que $e^{a\\cdot 0}=1$, tenim $g(0)=\\varphi(1)$, $g'(0)=a\\varphi'(1)$ i $g''(0)=a^2\\left(\\varphi'(1)+\\varphi''(1)\\right)$. Així, $g'''(0)=a^3\\left(\\varphi'(1)+2\\varphi''(1)+\\varphi'''(1)\\right)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "resulta $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+2e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$",
+        "inici": 36,
+        "fi": 144,
+        "tipus": "calcul",
+        "explicacio": "En derivar el primer sumand de $g''$, la regla del producte produeix una contribució $a^3e^{2as}\\varphi''(e^{as})$. El segon sumand en produeix dues més, $2a^3e^{2as}\\varphi''(e^{as})$, de manera que el coeficient total és $3$, no $2$.",
+        "correccio": "Cal escriure $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+3e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$ i, per tant, $g'''(0)=a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$.",
+        "pista": "Quines contribucions amb el factor $e^{2as}\\varphi''(e^{as})$ s'obtenen en derivar per separat els dos sumands de $g''(s)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les derivades primera i segona i les seves avaluacions a zero són correctes. En la tercera derivada falta una de les tres contribucions a $\\varphi''$, fet que provoca també un valor incorrecte de $g'''(0)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+2e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$",
+            "defensa": "Derivant el primer terme de $g''$, s'obté $a^3e^{as}\\varphi'(e^{as})+a^3e^{2as}\\varphi''(e^{as})$. Derivant el segon, s'obté $2a^3e^{2as}\\varphi''(e^{as})+a^3e^{3as}\\varphi'''(e^{as})$. Per tant, les dues contribucions amb $\\varphi''$ sumen un coeficient $1+2=3$, no $2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès la contribució $a^3e^{2as}\\varphi''(e^{as})$ que apareix en derivar $a^2e^{as}\\varphi'(e^{as})$. La fórmula correcta és $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+3e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$."
+          },
+          {
+            "fragment": 3,
+            "cita": "$g'''(0)=a^3\\left(\\varphi'(1)+2\\varphi''(1)+\\varphi'''(1)\\right)$",
+            "defensa": "Si s'avalua a $s=0$ la fórmula escrita al fragment 2, com que $e^0=1$, s'obté exactament aquesta expressió. Així, el pas d'avaluació és coherent amb el resultat anterior, però hereta el coeficient incorrecte de $\\varphi''$. La defensa aguanta només com a conseqüència del càlcul anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'avaluació a zero està ben feta a partir de la fórmula anterior, però el valor hereta l'error del fragment 2. El resultat correcte és $g'''(0)=a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16817,
+              "input_tokens": 5698,
+              "output_tokens": 2083,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6049,
+              "input_tokens": 4141,
+              "output_tokens": 795,
+              "cached_tokens": 3411
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+2e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$",
+                "defensa": "Derivant el primer terme de $g''$, s'obté $a^3e^{as}\\varphi'(e^{as})+a^3e^{2as}\\varphi''(e^{as})$. Derivant el segon, s'obté $2a^3e^{2as}\\varphi''(e^{as})+a^3e^{3as}\\varphi'''(e^{as})$. Per tant, les dues contribucions amb $\\varphi''$ sumen un coeficient $1+2=3$, no $2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès la contribució $a^3e^{2as}\\varphi''(e^{as})$ que apareix en derivar $a^2e^{as}\\varphi'(e^{as})$. La fórmula correcta és $g'''(s)=a^3\\left(e^{as}\\varphi'(e^{as})+3e^{2as}\\varphi''(e^{as})+e^{3as}\\varphi'''(e^{as})\\right)$."
+              },
+              {
+                "fragment": 3,
+                "cita": "$g'''(0)=a^3\\left(\\varphi'(1)+2\\varphi''(1)+\\varphi'''(1)\\right)$",
+                "defensa": "Si s'avalua a $s=0$ la fórmula escrita al fragment 2, com que $e^0=1$, s'obté exactament aquesta expressió. Així, el pas d'avaluació és coherent amb el resultat anterior, però hereta el coeficient incorrecte de $\\varphi''$. La defensa aguanta només com a conseqüència del càlcul anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'avaluació a zero està ben feta a partir de la fórmula anterior, però el valor hereta l'error del fragment 2. El resultat correcte és $g'''(0)=a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Muntar el polinomi",
+      "pas": "muntar",
+      "fragments": [
+        "Per la fórmula del polinomi de Taylor en diverses variables i la reducció anterior, $P_3(\\mathbf{x})=g(0)+g'(0)S+\\frac{g''(0)}{2!}S^2+\\frac{g'''(0)}{3!}S^3$, on $S=x_1+\\cdots+x_m$. En particular, les potències de $S$ incorporen també tots els termes creuats.",
+        "Substituint-hi les derivades calculades, obtenim $P_3(\\mathbf{x})=\\varphi(1)+a\\varphi'(1)S+\\frac{a^2\\left(\\varphi'(1)+\\varphi''(1)\\right)}{2}S^2+\\frac{a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)}{6}S^3$. Per tant, aquest és el polinomi de Taylor de grau $3$ de $f$ centrat a l'origen."
+      ],
+      "fragments_errats": [
+        "Per la fórmula del polinomi de Taylor en diverses variables i la reducció anterior, $P_3(\\mathbf{x})=g(0)+g'(0)S+\\frac{g''(0)}{2!}S^2+\\frac{g'''(0)}{3!}S^3$, on $S=x_1+\\cdots+x_m$. En particular, les potències de $S$ incorporen també tots els termes creuats.",
+        "Substituint-hi les derivades calculades, obtenim $P_3(\\mathbf{x})=\\varphi(1)+a\\varphi'(1)S+\\frac{a^2\\left(\\varphi'(1)+\\varphi''(1)\\right)}{2}S^2+\\frac{a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)}{6}S^3$. Per tant, aquest polinomi té grau exactament $3$ i és el polinomi de Taylor d'ordre $3$ de $f$ centrat a l'origen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "aquest polinomi té grau exactament $3$",
+        "inici": 226,
+        "fi": 264,
+        "tipus": "conclusio",
+        "explicacio": "El coeficient de $S^3$ és $\\frac{a^3}{6}\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$, que pot ser zero amb les dades de l'enunciat. Per exemple, si $a=0$, el polinomi es redueix a la constant $\\varphi(1)$ i no té grau exactament $3$.",
+        "correccio": "Cal dir que és el polinomi de Taylor d'ordre $3$, que té grau com a màxim $3$; només té grau exactament $3$ si $a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)\\neq 0$.",
+        "pista": "Pren $a=0$, simplifica l'expressió obtinguda i determina el grau del polinomi resultant."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció i la fórmula de $P_3$ són correctes, inclosa la incorporació dels termes creuats mitjançant les potències de $S$. L'únic error és afirmar que el grau és necessàriament exactament $3$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, aquest polinomi té grau exactament $3$ i és el polinomi de Taylor d'ordre $3$ de $f$ centrat a l'origen.",
+            "defensa": "El coeficient de $S^3$ és $\\frac{a^3}{6}\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$. El polinomi tindria grau exactament $3$ si aquest coeficient fos no nul, però les hipòtesis no ho garanteixen. Per exemple, si $a=0$, aleshores $f$ és constant i $P_3=\\varphi(1)$; també pot anul·lar-se la combinació de derivades encara que $a\\neq0$. La defensa no aguanta pel que fa al grau exacte, tot i que sí que és el polinomi de Taylor d'ordre $3$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "No es pot afirmar que el polinomi tingui grau exactament $3$. En general té grau com a màxim $3$ i pot tenir grau inferior. Per assegurar el grau exacte caldria imposar $a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8979,
+              "input_tokens": 5690,
+              "output_tokens": 799,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7829,
+              "input_tokens": 4372,
+              "output_tokens": 642,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema de Taylor en diverses variables amb residu d'ordre quatre",
+                "defensa": "La fórmula escrita per a $P_3$ només requereix les derivades de $f$ fins a ordre $3$, que existeixen perquè $f\\in\\mathcal{C}^3$. Tanmateix, el teorema de Taylor amb residu d'ordre $4$ citat als apunts exigeix que $f$ sigui de classe $\\mathcal{C}^4$, mentre que l'enunciat només suposa $\\varphi\\in\\mathcal{C}^3$ i, per tant, només garanteix $f\\in\\mathcal{C}^3$. No es pot justificar aquest residu amb les hipòtesis disponibles. La defensa no aguanta pel que fa a la invocació del teorema amb residu, encara que la fórmula del polinomi sigui correcta per definició.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de Taylor amb residu d'ordre quatre sense disposar de la hipòtesi $f\\in\\mathcal{C}^4$. Cal limitar-se a construir el polinomi de Taylor de grau $3$ a partir de les derivades fins a ordre $3$, sense afirmar l'existència del residu d'ordre quatre en la forma del teorema citat."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Pel teorema de Taylor en diverses variables amb residu d'ordre quatre») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6600,
+              "input_tokens": 5801,
+              "output_tokens": 779,
+              "cached_tokens": 5525
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3587,
+              "input_tokens": 4380,
+              "output_tokens": 464,
+              "cached_tokens": 3408
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquest polinomi té grau exactament $3$ i és el polinomi de Taylor d'ordre $3$ de $f$ centrat a l'origen.",
+                "defensa": "El coeficient de $S^3$ és $\\frac{a^3}{6}\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)$. El polinomi tindria grau exactament $3$ si aquest coeficient fos no nul, però les hipòtesis no ho garanteixen. Per exemple, si $a=0$, aleshores $f$ és constant i $P_3=\\varphi(1)$; també pot anul·lar-se la combinació de derivades encara que $a\\neq0$. La defensa no aguanta pel que fa al grau exacte, tot i que sí que és el polinomi de Taylor d'ordre $3$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No es pot afirmar que el polinomi tingui grau exactament $3$. En general té grau com a màxim $3$ i pot tenir grau inferior. Per assegurar el grau exacte caldria imposar $a^3\\left(\\varphi'(1)+3\\varphi''(1)+\\varphi'''(1)\\right)\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Redueix adequadament el problema a una variable, calcula totes les derivades fins a ordre tres amb les regles de la cadena i del producte, incorpora els termes creuats mitjançant les potències de $S$ i aplica correctament els factors factorials de la fórmula de Taylor.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7525,
+          "input_tokens": 3021,
+          "output_tokens": 1145,
+          "cached_tokens": 3018
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2860,
+          "input_tokens": 3683,
+          "output_tokens": 260,
+          "cached_tokens": 2738
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410080.442478
+}

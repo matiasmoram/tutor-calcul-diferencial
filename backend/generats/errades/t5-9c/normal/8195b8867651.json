@@ -1,0 +1,185 @@
+{
+  "id": "8195b8867651",
+  "exercici": "t5-9c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts propers amb $f>0$",
+      "pas": "punts_positius",
+      "fragments": [
+        "Tenim $f(0,0)=0$. Si $0<t<\\varepsilon$, el punt $(t,0)$ pertany a $B((0,0),\\varepsilon)$ i $f(t,0)=(t^2+2t)t^3=t^5+2t^4>0$.",
+        "Per tant, tota bola centrada a l'origen conté punts on $f(t,0)>f(0,0)$."
+      ],
+      "fragments_errats": [
+        "Tenim $f(0,0)=0$. Si $0<t<\\varepsilon$, el punt $(t,0)$ pertany a $B((0,0),\\varepsilon)$ i $f(t,0)=(t^2+2t)t^3=t^5+2t^4>0$.",
+        "Per tant, l'origen és un mínim local estricte de $f$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l'origen és un mínim local estricte de $f$",
+        "inici": 10,
+        "fi": 52,
+        "tipus": "conclusio",
+        "explicacio": "El càlcul només estudia els punts de l'eix horitzontal amb $x>0$ i no permet controlar tots els punts d'una bola. De fet, per a $s>0$, el punt $(-s,\\sqrt{2s})$ tendeix a l'origen i compleix $f(-s,\\sqrt{2s})=-s^5<0=f(0,0)$, cosa que descarta el mínim local.",
+        "correccio": "Cal dir que tota bola centrada a l'origen conté punts on $f(t,0)>f(0,0)$; això, tot sol, només descarta que l'origen sigui un màxim local.",
+        "pista": "Quin valor pren $f$ en els punts $(-s,\\sqrt{2s})$ quan $s>0$ és petit, i com es compara amb $f(0,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del fragment 1 és correcte, però la conclusió del fragment 2 no se'n segueix i és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, l'origen és un mínim local estricte de $f$.",
+            "defensa": "El fragment 1 només prova que hi ha punts arbitriàriament propers a l'origen amb valor positiu. Per demostrar un mínim local estricte caldria provar que tots els punts prou propers, excepte l'origen, compleixen $f(x,y)>0$. De fet, per a $s>0$, els punts $(-s,\\sqrt{2s})$ tendeixen a l'origen i satisfan $f(-s,\\sqrt{2s})=-s^5<0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de punts propers amb $f>f(0,0)$ no implica que l'origen sigui un mínim local estricte; caldria una desigualtat per a tots els punts d'algun entorn. Com que hi ha punts amb valor negatiu arbitràriament propers a l'origen, aquest no és cap mínim local."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22770,
+              "input_tokens": 4583,
+              "output_tokens": 2367,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4482,
+              "input_tokens": 2832,
+              "output_tokens": 455,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, l'origen és un mínim local estricte de $f$.",
+                "defensa": "El fragment 1 només prova que hi ha punts arbitriàriament propers a l'origen amb valor positiu. Per demostrar un mínim local estricte caldria provar que tots els punts prou propers, excepte l'origen, compleixen $f(x,y)>0$. De fet, per a $s>0$, els punts $(-s,\\sqrt{2s})$ tendeixen a l'origen i satisfan $f(-s,\\sqrt{2s})=-s^5<0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de punts propers amb $f>f(0,0)$ no implica que l'origen sigui un mínim local estricte; caldria una desigualtat per a tots els punts d'algun entorn. Com que hi ha punts amb valor negatiu arbitràriament propers a l'origen, aquest no és cap mínim local."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts propers amb $f<0$",
+      "pas": "punts_negatius",
+      "fragments": [
+        "Per a $s>0$, considerem el punt $(-s,\\sqrt{2s})$. En aquest punt, $x^2+y^2+2x=s^2+2s-2s=s^2>0$ i $x=-s<0$, de manera que és a la regió exterior del disc dins del semiplà esquerre.",
+        "A més, $f(-s,\\sqrt{2s})=s^2(-s)^3=-s^5<0$, mentre que la seva distància a l'origen és $\\sqrt{s^2+2s}$, que tendeix a $0$ quan $s\\to0^+$.",
+        "Per tant, tota bola centrada a l'origen conté punts on $f(-s,\\sqrt{2s})<f(0,0)$."
+      ],
+      "fragments_errats": [
+        "Per a $s>0$, considerem el punt $(-s,\\sqrt{2s})$. En aquest punt, $x^2+y^2+2x=s^2+2s-2s=s^2>0$ i $x=-s<0$, de manera que és a la regió exterior del disc dins del semiplà esquerre.",
+        "A més, $f(-s,\\sqrt{2s})=s^2(-s)^3=-s^5<0$, mentre que la seva distància a l'origen és $\\sqrt{s^2+2s}$, que és menor que $s$ per a tot $s>0$ i, per tant, tendeix a $0$ quan $s\\to0^+$.",
+        "Per tant, tota bola centrada a l'origen conté punts on $f(-s,\\sqrt{2s})<f(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "$\\sqrt{s^2+2s}$, que és menor que $s$ per a tot $s>0$",
+        "inici": 86,
+        "fi": 139,
+        "tipus": "desigualtat",
+        "explicacio": "Per a $s=1$, la desigualtat afirmaria $\\sqrt{3}<1$, que és fals. De fet, si $s>0$, tenim $s^2+2s>s^2$ i, per tant, $\\sqrt{s^2+2s}>s$; així, el límit no se segueix de la desigualtat escrita.",
+        "correccio": "Cal dir directament que $\\sqrt{s^2+2s}\\to0$ quan $s\\to0^+$; per exemple, si $0<s\\leq1$, aleshores $s^2+2s\\leq3s$ i $0\\leq\\sqrt{s^2+2s}\\leq\\sqrt{3s}\\to0$.",
+        "pista": "Calcula $\\sqrt{s^2+2s}$ per a $s=1$ i per a $s=\\frac14$, i rellegeix la frase sobre la distància amb aquests valors."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'elecció dels punts i el càlcul del signe de $f$ són correctes. També és correcta la conclusió que aquests punts tendeixen a l'origen i, per tant, n'hi ha en tota bola centrada a l'origen. L'únic error és la desigualtat emprada per justificar aquesta convergència; el límit mateix és cert i es corregeix fàcilment.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la seva distància a l'origen és $\\sqrt{s^2+2s}$, que és menor que $s$ per a tot $s>0$ i, per tant, tendeix a $0$ quan $s\\to0^+$",
+            "defensa": "Per comprovar la desigualtat, com que totes dues quantitats són positives, podem elevar-les al quadrat. La desigualtat $\\sqrt{s^2+2s}<s$ equivaldria a $s^2+2s<s^2$, és a dir, $2s<0$, cosa falsa per a $s>0$. De fet, $\\sqrt{s^2+2s}>s$. La conclusió sobre el límit sí que és certa, perquè $s^2+2s\\to0$ i, per continuïtat de l'arrel quadrada, $\\sqrt{s^2+2s}\\to0$. Per tant, la defensa de la desigualtat i de la justificació escrita del límit no aguanta, encara que el límit afirmat sigui correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat $\\sqrt{s^2+2s}<s$ és falsa per a tot $s>0$, i no pot justificar el límit indicat. Cal demostrar directament que $\\sqrt{s^2+2s}\\to0$, o donar una fita correcta, per exemple $\\sqrt{s^2+2s}<\\sqrt{3s}$ quan $0<s<1$. Amb aquesta correcció, la conclusió del fragment 3 queda justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20550,
+              "input_tokens": 4585,
+              "output_tokens": 2359,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5971,
+              "input_tokens": 3049,
+              "output_tokens": 652,
+              "cached_tokens": 2655
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la seva distància a l'origen és $\\sqrt{s^2+2s}$, que és menor que $s$ per a tot $s>0$ i, per tant, tendeix a $0$ quan $s\\to0^+$",
+                "defensa": "Per comprovar la desigualtat, com que totes dues quantitats són positives, podem elevar-les al quadrat. La desigualtat $\\sqrt{s^2+2s}<s$ equivaldria a $s^2+2s<s^2$, és a dir, $2s<0$, cosa falsa per a $s>0$. De fet, $\\sqrt{s^2+2s}>s$. La conclusió sobre el límit sí que és certa, perquè $s^2+2s\\to0$ i, per continuïtat de l'arrel quadrada, $\\sqrt{s^2+2s}\\to0$. Per tant, la defensa de la desigualtat i de la justificació escrita del límit no aguanta, encara que el límit afirmat sigui correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat $\\sqrt{s^2+2s}<s$ és falsa per a tot $s>0$, i no pot justificar el límit indicat. Cal demostrar directament que $\\sqrt{s^2+2s}\\to0$, o donar una fita correcta, per exemple $\\sqrt{s^2+2s}<\\sqrt{3s}$ quan $0<s<1$. Amb aquesta correcció, la conclusió del fragment 3 queda justificada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "En tota bola $B((0,0),\\varepsilon)$ hi ha punts amb valor estrictament superior a $f(0,0)$ i punts amb valor estrictament inferior. Per la definició d'extrem local, no es pot complir en tota una bola ni $f(x,y)\\leq f(0,0)$ ni $f(x,y)\\geq f(0,0)$.",
+        "D'altra banda, $f(x,y)=x^5+x^3y^2+2x^4$, i per això $f_x=5x^4+3x^2y^2+8x^3$ i $f_y=2x^3y$. Així, $Df(0,0)=(0,0)$ i l'origen és un punt crític.",
+        "Com que arbitràriament a prop de l'origen hi ha valors menors i majors que $f(0,0)=0$, es compleix la definició de punt de sella. Per tant, $(0,0)$ no és cap extrem local de $f$, sinó un punt de sella."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Exhibeix punts amb valors positius i negatius arbitràriament propers a l'origen, comprova correctament que $Df(0,0)=(0,0)$ i conclou justificadament que $(0,0)$ no és un extrem local, sinó un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6845,
+          "input_tokens": 2265,
+          "output_tokens": 825,
+          "cached_tokens": 2262
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1488,
+          "input_tokens": 2583,
+          "output_tokens": 92,
+          "cached_tokens": 1982
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410168.8009937
+}

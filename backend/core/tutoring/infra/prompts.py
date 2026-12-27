@@ -259,6 +259,12 @@ def guard_context(course: Course, ex: Exercise) -> str:
 </teoria_de_l_exercici>"""
 
 
+# The guard is the second opinion on a closing: the plan comes from the diagnosis, which may be wrong.
+CLOSING_CHECK = """
+
+Aquest pla dona l'exercici per RESOLT. Abans de revisar el missatge, comprova-ho tu a la conversa: el que ha escrit l'ALUMNE ha d'arribar al resultat de la fitxa i justificar-lo, pel camí de la fitxa o per qualsevol altre de vàlid. No cal que ho digui tot en un sol missatge ni amb les paraules de la fitxa, i els passos que el tutor ha mostrat sencers o ha donat per bons també compten. Si no hi arriba, si el que diu és incorrecte, o si només dona el resultat sense cap raonament, felicitar-lo és fals: rebutja el missatge amb la infracció afirmacio_matematica_falsa i digues què falta."""
+
+
 def guard_user(
     plan: Plan,
     content: str,
@@ -283,7 +289,7 @@ def guard_user(
 {message}
 </missatge_a_revisar>
 
-Referències declarades pel redactor: {", ".join(references) or "cap"}"""
+Referències declarades pel redactor: {", ".join(references) or "cap"}{CLOSING_CHECK if plan.action == "tancar" else ""}"""
 
 
 def transcription_user(ex: Exercise) -> str:

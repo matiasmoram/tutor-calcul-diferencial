@@ -81,6 +81,51 @@ async def test_falls_back_when_every_draft_is_rejected(session_provider: SQLMode
     assert out.message == EX4C.mistake("camins_com_a_prova").question
 
 
+async def test_a_closing_no_draft_was_approved_for_does_not_close(session_provider: SQLModelSessionProvider) -> None:
+    """The diagnosis takes a student who has solved nothing for done; the guard rejects every congratulation."""
+    solved = diagnosis_json(intencio="mostra_treball", resultat_proposat="correcte", resultat_justificat=True)
+    bad: JsonObject = {
+        "veredicte": "rebutjat",
+        "infraccions": ["afirmacio_matematica_falsa"],
+        "explicacio": "no l'ha resolt",
+    }
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [solved, solved],
+            Stage.REPLY: [{"text": "Molt bé, ja ho tens!"}] * 4,
+            Stage.GUARD: [bad] * 3 + [{"veredicte": "ok", "infraccions": [], "explicacio": ""}],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="crec que és fàcil i dona això"))
+    assert out.trace.fallback and out.trace.plan.action == "demanar_justificacio"
+    assert not out.trace.plan.may_state_result and "Molt bé" not in out.message and out.message.endswith("?")
+    stored = await t.sessions.get(sid)
+    assert not stored.state.closed and not stored.state.result_confirmed and stored.state.completed == []
+    # Once the guard agrees, the same student can close it.
+    out = await t.turns.handle(TurnHandlerInput(session_id=sid, text="ara sí: ho acoto i dona 0"))
+    assert out.trace.plan.action == "tancar" and (await t.sessions.get(sid)).state.closed
+
+
+async def test_the_guard_checks_a_closing_against_the_conversation(session_provider: SQLModelSessionProvider) -> None:
+    solved = diagnosis_json(intencio="mostra_treball", resultat_proposat="correcte", resultat_justificat=True)
+    ok: JsonObject = {"veredicte": "ok", "infraccions": [], "explicacio": ""}
+    llm = ScriptedLLMClient(
+        {
+            Stage.DIAGNOSIS: [diagnosis_json(), solved],
+            Stage.REPLY: [{"text": "Què has provat?"}, {"text": "Molt bé!"}],
+            Stage.GUARD: [ok, ok],
+        }
+    )
+    t = tutoring(llm, session_provider)
+    sid = (await t.starter.start(EX4C.id)).session.id
+    for text in ("hola", "ho acoto i dona 0"):
+        await t.turns.handle(TurnHandlerInput(session_id=sid, text=text))
+    hint, closing = _users(llm, Stage.GUARD)
+    assert "RESOLT" not in hint and "dona l'exercici per RESOLT" in closing
+
+
 async def test_guard_verdict_inconsistency_is_fail_closed(session_provider: SQLModelSessionProvider) -> None:
     llm = ScriptedLLMClient(
         {

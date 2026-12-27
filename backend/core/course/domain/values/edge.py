@@ -25,7 +25,6 @@ _WHERE: dict[Part, str] = {
     "demostracio": "la demostració",
     "objectiu": "l'objectiu del pas",
     "pas": "la solució del pas",
-    "fons": "la teoria de partida",
     "reservada": "la fitxa, com a teoria que el resol",
     "error": "la fitxa, en un error habitual",
 }
@@ -50,7 +49,7 @@ class Edge(BaseModel):
         if self.part == "pas" and self.layer == "fitxa":
             return f"el pas cita {self.evidence}, segons la fitxa"
         if self.part == "fons":
-            return "la fitxa el dona com a teoria de partida"
+            return "és teoria de partida de l'exercici"
         if self.layer == "fitxa":
             return f"{_WHERE[self.part]}: {self.evidence}"
         return f"{_WHERE[self.part]} {'cita' if self.layer == 'cita' else 'fa servir'} «{self.evidence}»"

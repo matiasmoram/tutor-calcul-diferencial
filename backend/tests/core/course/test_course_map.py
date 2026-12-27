@@ -48,10 +48,11 @@ def test_what_solves_an_exercise_is_never_shown() -> None:
             _edge("T1.24", "T4.13"),  # a theorem, of one of its steps
             _edge("T1.24", "T1.18"),
             _edge("T1.24", "T2.14", part="demostracio"),
+            _edge("t4-18", "T4.12", part="fons"),
         ]
     )
     course_map = CourseMap(course, graph)
-    assert {n.id for n in course_map.around("t4-18").needs} == {"T1.24", "T1.18"}
+    assert {n.id for n in course_map.around("t4-18").needs} == {"T1.24", "T1.18", "T4.12"}
     assert course_map.around("T1.20").exercises == []
     assert [n.id for n in course_map.around("T1.24").exercises] == ["t4-18"]
 

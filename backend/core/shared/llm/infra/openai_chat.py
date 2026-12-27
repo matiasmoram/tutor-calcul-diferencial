@@ -85,7 +85,8 @@ class ChatEndpoint:
         try:
             return await call
         except openai.RateLimitError as e:
-            if e.code == "insufficient_quota":
+            # `code` says which quota (a balance spent is "credit_balance_exhausted"); `type` is the same for all.
+            if "insufficient_quota" in (e.type, e.code):
                 logger.error("LLM quota exhausted, not retrying: {}", e.message)
                 raise LLMQuotaExhaustedError(e.message) from e
             error = self._gateway.error_object(e.body)

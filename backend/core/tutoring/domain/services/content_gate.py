@@ -98,8 +98,10 @@ def allowed_content(ex: Exercise, plan: Plan, completed: Sequence[str], shown: S
         closing = plan.action == "tancar"
         parts.append("Passos de la solució:" if closing else "Passos que l'alumne JA té resolts (pots referir-t'hi):")
         parts += [f"  - {s.title}: {s.detail}" for s in done]
-    # A concept is explained in general: with the next step in sight, the writer steers the answer to it.
-    if plan.target_step and plan.action != "explicar_concepte":
+    # To a student on track the question is answered with what they wrote: with the next step in sight, the writer steers
+    # the answer to it.
+    answers_only = plan.action == "explicar_concepte" and plan.hint_level == 0
+    if plan.target_step and not answers_only:
         s = ex.step(plan.target_step)
         parts.append(f"PAS OBJECTIU: {s.title}")
         if plan.hint_level >= 1:

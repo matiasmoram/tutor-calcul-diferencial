@@ -74,7 +74,8 @@ def test_concept_questions_do_not_move_the_hint_ladder() -> None:
     plans, _ = run_policy(
         [dict(intencio="pregunta_conceptual"), dict(intencio="mostra_treball", nivell_desorientacio="en_cami")]
     )
-    assert plans[0].action == "explicar_concepte" and plans[0].hint_level == 0
+    # Level 1, what the step is for, is what answers «per on començo?»; the ladder does not record it.
+    assert plans[0].action == "explicar_concepte" and plans[0].hint_level == 1
     assert plans[1].action == "pista" and plans[1].hint_level == 1
 
 

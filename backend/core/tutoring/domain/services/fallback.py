@@ -37,14 +37,16 @@ def fallback_message(ex: Exercise, plan: Plan, theory: Sequence[TheoryItem] = ()
     if plan.action in FIXED_MESSAGES:
         return FIXED_MESSAGES[plan.action]
     if plan.action == "explicar_concepte":
-        # The item that answers the question; only without one, the first allowed item (usually background). A
-        # concept answer never delivers step content: it does not move the hint ladder.
+        # The item the question is about; without one, what the step is for. No idea nor detail: a question does not
+        # move the hint ladder.
         by_id: dict[str, TheoryItem] = {str(it.id): it for it in theory}
-        it = next((by_id[i] for i in plan.extra_theory if i in by_id), theory[0] if theory else None)
-        if it is None:
-            return "Quin concepte concret no et quadra? Explica'm amb les teves paraules com l'entens ara."
-        where = "" if it.number is None else " als apunts"
-        return f"Mira {_named(it)}{where}. Com creus que s'aplica a aquest exercici?"
+        it = next((by_id[i] for i in plan.extra_theory if i in by_id), None)
+        if it is not None:
+            where = "" if it.number is None else " als apunts"
+            return f"Mira {_named(it)}{where}. Com creus que s'aplica a aquest exercici?"
+        if plan.target_step:
+            return f"Ara l'objectiu és aquest: {ex.step(plan.target_step).objective.strip()} Com ho començaries?"
+        return "Què és el que no et quadra? Explica'm amb les teves paraules com ho entens ara."
     if plan.suggested_question:
         return plan.suggested_question
     if plan.target_step:

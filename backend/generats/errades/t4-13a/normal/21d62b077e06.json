@@ -1,0 +1,191 @@
+{
+  "id": "21d62b077e06",
+  "exercici": "t4-13a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Signe constant de la derivada",
+      "pas": "signe_constant",
+      "fragments": [
+        "Com que $g\\in\\mathcal{C}^1(I)$, la derivada $g'$ és contínua. A més, $I$ és un interval i, per tant, és connex; així, la imatge $g'(I)$ també és connexa.",
+        "Com que $g'(x)\\neq 0$ per a tot $x\\in I$, tenim $0\\notin g'(I)$. Un subconjunt connex de $\\mathbb{R}$ que no conté el zero no pot tenir alhora valors positius i negatius; per tant, $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$, i així $g'$ té signe constant a $I$."
+      ],
+      "fragments_errats": [
+        "Com que $g\\in\\mathcal{C}^1(I)$, la derivada $g'$ és contínua. A més, $I$ és un interval i, per tant, és connex; així, la imatge $g'(I)$ també és connexa.",
+        "Com que $g'(x)\\neq 0$ per a tot $x\\in I$, tenim $0\\notin g'(I)$. Un subconjunt connex de $\\mathbb{R}$ que no conté el zero no pot tenir alhora valors positius i negatius; per tant, $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$, i així $g'$ té signe constant a $I$ i està uniformement separada de zero."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$g'$ té signe constant a $I$ i està uniformement separada de zero.",
+        "inici": 249,
+        "fi": 315,
+        "tipus": "conclusio",
+        "explicacio": "Que $g'(I)$ estigui contingut en un dels dos semieixos oberts no implica que la seva distància a zero sigui positiva. Per exemple, si $I=\\mathbb{R}$ i $g(x)=e^x$, aleshores $g'(x)=e^x>0$ per a tot $x$, però $\\inf_{x\\in\\mathbb{R}}|g'(x)|=0$.",
+        "correccio": "Cal concloure només que $g'$ té signe constant a $I$; no es pot afirmar que estigui uniformement separada de zero.",
+        "pista": "Pren $I=\\mathbb{R}$ i $g(x)=e^x$, i calcula l'ínfim de $|g'(x)|$ quan $x$ recorre $I$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El raonament prova correctament que $g'$ té signe constant. L'únic error és afegir que està uniformement separada de zero, afirmació que no es desprèn de les hipòtesis i és falsa en general.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i està uniformement separada de zero.",
+            "defensa": "De $g'(x)\\neq 0$ i del signe constant només es dedueix que $g'(x)>0$ per a tot $x\\in I$ o que $g'(x)<0$ per a tot $x\\in I$. No se'n dedueix l'existència d'una constant $c>0$ tal que $|g'(x)|\\geq c$ a tot $I$. Per exemple, amb $I=\\mathbb{R}$ i $g(x)=e^x$, tenim $g\\in\\mathcal{C}^1(\\mathbb{R})$ i $g'(x)=e^x>0$, però $\\inf_{x\\in\\mathbb{R}}|g'(x)|=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat i la no-anul·lació de $g'$ en un interval obert garanteixen signe constant, però no una cota inferior positiva uniforme per a $|g'|$. Aquesta separació uniforme sí que es podria obtenir en un domini compacte, però $I$ només és un interval obert."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6826,
+              "input_tokens": 6133,
+              "output_tokens": 785,
+              "cached_tokens": 5968
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3941,
+              "input_tokens": 4162,
+              "output_tokens": 443,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i està uniformement separada de zero.",
+                "defensa": "De $g'(x)\\neq 0$ i del signe constant només es dedueix que $g'(x)>0$ per a tot $x\\in I$ o que $g'(x)<0$ per a tot $x\\in I$. No se'n dedueix l'existència d'una constant $c>0$ tal que $|g'(x)|\\geq c$ a tot $I$. Per exemple, amb $I=\\mathbb{R}$ i $g(x)=e^x$, tenim $g\\in\\mathcal{C}^1(\\mathbb{R})$ i $g'(x)=e^x>0$, però $\\inf_{x\\in\\mathbb{R}}|g'(x)|=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat i la no-anul·lació de $g'$ en un interval obert garanteixen signe constant, però no una cota inferior positiva uniforme per a $|g'|$. Aquesta separació uniforme sí que es podria obtenir en un domini compacte, però $I$ només és un interval obert."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Monotonia estricta i injectivitat",
+      "pas": "injectivitat",
+      "fragments": [
+        "Siguin $x_1,x_2\\in I$ amb $x_1<x_2$. Com que $I$ és un interval, $[x_1,x_2]\\subseteq I$, i pel teorema del valor mitjà existeix $\\xi\\in(x_1,x_2)$ tal que $g(x_2)-g(x_1)=g'(\\xi)(x_2-x_1)$.",
+        "Com que $x_2-x_1>0$, aquesta diferència té el signe constant i no nul de $g'$. Per tant, $g$ és estrictament creixent si $g'>0$ i estrictament decreixent si $g'<0$; en tots dos casos és injectiva, i així $g:I\\to g(I)$ és bijectiva."
+      ]
+    },
+    {
+      "titol": "La imatge és un interval obert",
+      "pas": "imatge_oberta",
+      "fragments": [
+        "La funció $g$ és contínua i $I$ és connex, de manera que $g(I)$ és connex i, per tant, és un interval de $\\mathbb{R}$.",
+        "D'altra banda, com que $I$ és obert, $g\\in\\mathcal{C}^1(I)$ i el seu jacobià en una variable és $g'(x)\\neq 0$, el teorema de l'aplicació oberta implica que $g(I)$ és obert. Per tant, $g(I)$ és un interval obert."
+      ],
+      "fragments_errats": [
+        "La funció $g$ és contínua i $I$ és connex, de manera que $g(I)$ és connex i, per tant, és un interval de $\\mathbb{R}$.",
+        "D'altra banda, com que $I$ és obert, $g'$ és contínua i no s'anul·la, el teorema de l'aplicació oberta aplicat a $g'$ implica que $g(I)$ és obert. Per tant, $g(I)$ és un interval obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "el teorema de l'aplicació oberta aplicat a $g'$ implica que $g(I)$ és obert",
+        "inici": 70,
+        "fi": 145,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema s'aplica erròniament a $g'$: les dades només asseguren que $g'$ és contínua i no nul·la, però no que sigui de classe $\\mathcal{C}^1$ amb derivada $g''$ no nul·la. A més, encara que fos aplicable a $g'$, conclouria que $g'(I)$ és obert, no que ho sigui $g(I)$.",
+        "correccio": "Cal aplicar el teorema de l'aplicació oberta a $g$: com que $I$ és obert, $g\\in\\mathcal{C}^1(I)$ i $g'(x)\\neq 0$ per a tot $x\\in I$, se'n dedueix que $g(I)$ és obert.",
+        "pista": "Pren $g(x)=x$ a $I=(0,1)$: calcula els conjunts $g(I)$ i $g'(I)$ i digues quin dels dos és obert."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 arriba a la conclusió correcta, però invoca el teorema sobre la funció equivocada; substituint «aplicat a $g'$» per «aplicat a $g$», l'argument queda corregit.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el teorema de l'aplicació oberta aplicat a $g'$ implica que $g(I)$ és obert",
+            "defensa": "Es podria intentar interpretar «aplicat a $g'$» com una errata per «aplicat a $g$»: en aquest cas, com que $g\\in\\mathcal{C}^1(I)$, $I$ és obert i $g'(x)\\neq 0$ per a tot $x\\in I$, el teorema de l'aplicació oberta sí que dona que $g(I)$ és obert. Però, literalment, aplicar-lo a $g'$ exigiria que $g'$ fos de classe $\\mathcal{C}^1$ i que $(g')'=g''$ no s'anul·lés, hipòtesis que no es tenen; a més, aquesta aplicació conclouria que $g'(I)$ és obert, no pas que ho és $g(I)$. La defensa no aguanta tal com està escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema de l'aplicació oberta s'ha d'aplicar a $g$, no a $g'$. Les hipòtesis disponibles, $g\\in\\mathcal{C}^1(I)$ i $g'\\neq 0$, són precisament les que permeten aplicar-lo a $g$ i concloure que $g(I)$ és obert. No permeten aplicar-lo a $g'$, i fer-ho tampoc produiria la conclusió indicada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20316,
+              "input_tokens": 6135,
+              "output_tokens": 2436,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4367,
+              "input_tokens": 4453,
+              "output_tokens": 582,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el teorema de l'aplicació oberta aplicat a $g'$ implica que $g(I)$ és obert",
+                "defensa": "Es podria intentar interpretar «aplicat a $g'$» com una errata per «aplicat a $g$»: en aquest cas, com que $g\\in\\mathcal{C}^1(I)$, $I$ és obert i $g'(x)\\neq 0$ per a tot $x\\in I$, el teorema de l'aplicació oberta sí que dona que $g(I)$ és obert. Però, literalment, aplicar-lo a $g'$ exigiria que $g'$ fos de classe $\\mathcal{C}^1$ i que $(g')'=g''$ no s'anul·lés, hipòtesis que no es tenen; a més, aquesta aplicació conclouria que $g'(I)$ és obert, no pas que ho és $g(I)$. La defensa no aguanta tal com està escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de l'aplicació oberta s'ha d'aplicar a $g$, no a $g'$. Les hipòtesis disponibles, $g\\in\\mathcal{C}^1(I)$ i $g'\\neq 0$, són precisament les que permeten aplicar-lo a $g$ i concloure que $g(I)$ és obert. No permeten aplicar-lo a $g'$, i fer-ho tampoc produiria la conclusió indicada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La inversa és de classe C^1",
+      "pas": "inversa_c1",
+      "fragments": [
+        "Fixem $y_0\\in g(I)$ i posem $x_0=g^{-1}(y_0)$. Com que $g'(x_0)\\neq 0$, el teorema de la funció inversa proporciona entorns oberts $U\\ni x_0$ i $V\\ni y_0$ tals que $g|_U:U\\to V$ és bijectiva i la seva inversa local $h:V\\to U$ és de classe $\\mathcal{C}^1$, amb $h'(y)=\\frac{1}{g'(h(y))}$.",
+        "Per a cada $y\\in V$, tant $h(y)$ com $g^{-1}(y)$ són preimatges de $y$ per $g$; com que $g$ és injectiva a tot $I$, resulta $h(y)=g^{-1}(y)$. Així, la inversa local coincideix amb la restricció $g^{-1}|_V$.",
+        "Com que $y_0$ era arbitrari, $g^{-1}$ és derivable en tot $g(I)$ i satisfà $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$. La inversa és contínua localment perquè coincideix amb les inverses locals, i la fórmula anterior és contínua perquè $g'$ és contínua i no s'anul·la; per tant, $g^{-1}\\in\\mathcal{C}^1(g(I))$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica el signe constant de la derivada, la monotonia estricta i la injectivitat global, que la imatge és un interval obert, i aplica adequadament el teorema de la funció inversa per demostrar que la inversa global és de classe \\(\\mathcal{C}^1\\) i obtenir la fórmula de la seva derivada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10601,
+          "input_tokens": 3520,
+          "output_tokens": 1224,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2371,
+          "input_tokens": 4116,
+          "output_tokens": 196,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411121.0874443
+}

@@ -1,0 +1,174 @@
+{
+  "id": "fdfaac2883bb",
+  "exercici": "t4-23a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Aïllar una variable",
+      "pas": "aillar_z",
+      "fragments": [
+        "Sigui $p=(p_1,p_2,p_3)$ amb $F(p)=0$. Com que $F\\in\\mathcal{C}^1$ i $\\frac{\\partial F}{\\partial z}(p)\\neq 0$, el determinant $1\\times1$ corresponent a la variable dependent $z$ és no nul.",
+        "Pel teorema de la funció implícita, existeix un entorn $U$ de $(p_1,p_2)$ i una funció $Z\\in\\mathcal{C}^1(U)$ tal que $Z(p_1,p_2)=p_3$ i $F(x,y,Z(x,y))=0$ per a tot $(x,y)\\in U$. Per tant, $Z$ és diferenciable i permet expressar localment $z$ en termes de $x$ i $y$."
+      ],
+      "fragments_errats": [
+        "Sigui $p=(p_1,p_2,p_3)$ amb $F(p)=0$. Com que $F\\in\\mathcal{C}^1$ i $\\frac{\\partial F}{\\partial z}(p)\\neq 0$, el determinant $1\\times1$ corresponent a la variable dependent $z$ és no nul.",
+        "Pel teorema de la funció implícita, existeix un entorn $U$ de $(p_1,p_2)$ i una funció $Z\\in\\mathcal{C}^1(U)$ tal que $Z(p_1,p_2)=p_3$ i $F(x,y,Z(x,y))=0$ per a tot $(x,y)\\in U$. Per tant, $Z$ és diferenciable, amb $\\frac{\\partial Z}{\\partial x}(x,y)=\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$, i permet expressar localment $z$ en termes de $x$ i $y$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "amb $\\frac{\\partial Z}{\\partial x}(x,y)=\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$",
+        "inici": 211,
+        "fi": 291,
+        "tipus": "calcul",
+        "explicacio": "En derivar respecte de $x$ la identitat $F(x,y,Z(x,y))=0$, la regla de la cadena dona $F_x+F_z\\,Z_x=0$. Com que $F_z\\neq0$, se'n dedueix $Z_x=-F_x/F_z$, i el signe proposat és incorrecte; en particular, a $p$ el quocient no és zero perquè $F_x(p)\\neq0$.",
+        "correccio": "Hauria de dir $\\frac{\\partial Z}{\\partial x}(x,y)=-\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$, o bé ometre aquesta fórmula i limitar-se a afirmar que $Z$ és diferenciable.",
+        "pista": "Quina igualtat obtens en derivar respecte de $x$ els dos membres de $F(x,y,Z(x,y))=0$ i aïllar-hi $\\frac{\\partial Z}{\\partial x}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació del teorema de la funció implícita i la conclusió que $Z$ és de classe $\\mathcal{C}^1$ i expressa localment $z$ són correctes. Només és incorrecta la fórmula de la derivada parcial, perquè hi falta un signe menys.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\frac{\\partial Z}{\\partial x}(x,y)=\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$",
+            "defensa": "Derivant la identitat $F(x,y,Z(x,y))=0$ respecte de $x$, la regla de la cadena dona $F_x(x,y,Z(x,y))+F_z(x,y,Z(x,y))\\frac{\\partial Z}{\\partial x}(x,y)=0$. Com que localment $F_z\\neq 0$, resulta $\\frac{\\partial Z}{\\partial x}=-\\frac{F_x}{F_z}$. A més, sobre el conjunt de nivell zero també $F_x\\neq 0$ per hipòtesi, de manera que no es pot eliminar el signe menys en aquests punts. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el signe menys en la fórmula de la derivada de la funció implícita. La fórmula correcta és $\\frac{\\partial Z}{\\partial x}(x,y)=-\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13632,
+              "input_tokens": 5373,
+              "output_tokens": 1495,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3319,
+              "input_tokens": 3827,
+              "output_tokens": 443,
+              "cached_tokens": 3514
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\frac{\\partial Z}{\\partial x}(x,y)=\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$",
+                "defensa": "Derivant la identitat $F(x,y,Z(x,y))=0$ respecte de $x$, la regla de la cadena dona $F_x(x,y,Z(x,y))+F_z(x,y,Z(x,y))\\frac{\\partial Z}{\\partial x}(x,y)=0$. Com que localment $F_z\\neq 0$, resulta $\\frac{\\partial Z}{\\partial x}=-\\frac{F_x}{F_z}$. A més, sobre el conjunt de nivell zero també $F_x\\neq 0$ per hipòtesi, de manera que no es pot eliminar el signe menys en aquests punts. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el signe menys en la fórmula de la derivada de la funció implícita. La fórmula correcta és $\\frac{\\partial Z}{\\partial x}(x,y)=-\\frac{F_x(x,y,Z(x,y))}{F_z(x,y,Z(x,y))}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Les altres dues variables",
+      "pas": "altres_variables",
+      "fragments": [
+        "Considerem la reordenació $\\widetilde F(y,z,x)=F(x,y,z)$. Com que $\\widetilde F\\in\\mathcal{C}^1$ i la seva derivada respecte de la variable que volem aïllar compleix $\\frac{\\partial \\widetilde F}{\\partial x}(p_2,p_3,p_1)=\\frac{\\partial F}{\\partial x}(p)\\neq0$, el teorema de la funció implícita dona $X\\in\\mathcal{C}^1$ prop de $(p_2,p_3)$, amb $X(p_2,p_3)=p_1$ i $F(X(y,z),y,z)=0$.",
+        "Anàlogament, com que $\\frac{\\partial F}{\\partial y}(p)\\neq0$, aplicant el mateix teorema amb $y$ com a variable dependent obtenim $Y\\in\\mathcal{C}^1$ prop de $(p_1,p_3)$, amb $Y(p_1,p_3)=p_2$ i $F(x,Y(x,z),z)=0$. Així, les tres variables es poden expressar localment, mitjançant funcions diferenciables, en termes de les altres dues."
+      ],
+      "fragments_errats": [
+        "Considerem la reordenació $\\widetilde F(y,z,x)=F(x,y,z)$. Com que $\\widetilde F\\in\\mathcal{C}^1$ i la seva derivada respecte de la variable que volem aïllar compleix $\\frac{\\partial \\widetilde F}{\\partial x}(p_2,p_3,p_1)=\\frac{\\partial F}{\\partial x}(p)\\neq0$, el teorema de la funció implícita dona $X\\in\\mathcal{C}^1$ prop de $(p_2,p_3)$, amb $X(p_2,p_3)=p_1$ i $F(X(y,z),y,z)=0$.",
+        "Anàlogament, com que $\\frac{\\partial F}{\\partial y}(p)\\neq0$, aplicant el mateix teorema amb $y$ com a variable dependent obtenim $Y\\in\\mathcal{C}^1$ definida a tot $\\mathbb{R}^2$, amb $Y(p_1,p_3)=p_2$ i $F(x,Y(x,z),z)=0$. Així, les tres variables es poden expressar localment, mitjançant funcions diferenciables, en termes de les altres dues."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "obtenim $Y\\in\\mathcal{C}^1$ definida a tot $\\mathbb{R}^2$",
+        "inici": 122,
+        "fi": 179,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció implícita només proporciona $Y$ en un entorn de $(p_1,p_3)$, no pas a tot $\\mathbb{R}^2$. Per exemple, per a $F(x,y,z)=e^x+e^y+e^z-3$ totes tres derivades parcials són positives, però $y=\\log(3-e^x-e^z)$ només està definida quan $e^x+e^z<3$.",
+        "correccio": "Cal dir que s'obté $Y\\in\\mathcal{C}^1$ prop de $(p_1,p_3)$.",
+        "pista": "Per a $F(x,y,z)=e^x+e^y+e^z-3$, resol l'equació $F(x,y,z)=0$ respecte de $y$ i determina per a quins $(x,z)$ queda definida la fórmula obtinguda."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació del teorema per obtenir $X$ és correcta. Per a $Y$, també és correcta l'aplicació local i la conclusió final que les variables es poden expressar localment, però és incorrecte afirmar que $Y$ està definida a tot $\\mathbb{R}^2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "obtenim $Y\\in\\mathcal{C}^1$ definida a tot $\\mathbb{R}^2$",
+            "defensa": "El teorema de la funció implícita, aplicat en $p$, només proporciona una funció $Y$ en un entorn obert de $(p_1,p_3)$. Les hipòtesis concretes tampoc permeten estendre-la necessàriament a tot $\\mathbb{R}^2$: per exemple, $F(x,y,z)=e^y+x+z$ és de classe $\\mathcal{C}^1$ i, en tots els seus zeros, compleix $F_x=1\\neq0$, $F_y=e^y\\neq0$ i $F_z=1\\neq0$. Tanmateix, si $x+z\\geq0$, no existeix cap $y$ tal que $F(x,y,z)=0$, de manera que no pot existir una funció global $Y:\\mathbb{R}^2\\to\\mathbb{R}$ amb $F(x,Y(x,z),z)=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma una existència global que ni es dedueix del teorema de la funció implícita ni és certa sota les hipòtesis de l'enunciat. Cal dir que $Y\\in\\mathcal{C}^1$ està definida en un entorn de $(p_1,p_3)$, no pas a tot $\\mathbb{R}^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11635,
+              "input_tokens": 5371,
+              "output_tokens": 1339,
+              "cached_tokens": 5210
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5345,
+              "input_tokens": 4071,
+              "output_tokens": 674,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "obtenim $Y\\in\\mathcal{C}^1$ definida a tot $\\mathbb{R}^2$",
+                "defensa": "El teorema de la funció implícita, aplicat en $p$, només proporciona una funció $Y$ en un entorn obert de $(p_1,p_3)$. Les hipòtesis concretes tampoc permeten estendre-la necessàriament a tot $\\mathbb{R}^2$: per exemple, $F(x,y,z)=e^y+x+z$ és de classe $\\mathcal{C}^1$ i, en tots els seus zeros, compleix $F_x=1\\neq0$, $F_y=e^y\\neq0$ i $F_z=1\\neq0$. Tanmateix, si $x+z\\geq0$, no existeix cap $y$ tal que $F(x,y,z)=0$, de manera que no pot existir una funció global $Y:\\mathbb{R}^2\\to\\mathbb{R}$ amb $F(x,Y(x,z),z)=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma una existència global que ni es dedueix del teorema de la funció implícita ni és certa sota les hipòtesis de l'enunciat. Cal dir que $Y\\in\\mathcal{C}^1$ està definida en un entorn de $(p_1,p_3)$, no pas a tot $\\mathbb{R}^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Verifica en cada cas les hipòtesis del teorema de la funció implícita, obté funcions de classe \\(\\mathcal{C}^1\\) —i, per tant, diferenciables— en els entorns corresponents, i conclou correctament que cadascuna de les variables es pot expressar localment en termes de les altres dues.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3707,
+          "input_tokens": 3113,
+          "output_tokens": 506,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1639,
+          "input_tokens": 3376,
+          "output_tokens": 107,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411192.9675055
+}

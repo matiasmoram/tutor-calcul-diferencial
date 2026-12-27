@@ -1,0 +1,162 @@
+{
+  "id": "14c0e013e5de",
+  "exercici": "t5-15a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Pel teorema fonamental del càlcul, $\\frac{\\partial f}{\\partial x}(x,y)=-\\varphi(x)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)$. Com que aquestes parcials són contínues, $f$ és diferenciable i $\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))$.",
+        "El gradient s'anul·la si i només si $\\varphi(x)=\\varphi(y)=0$. Com que els únics zeros són $a$ i $b$, per tant els punts crítics són $(a,a)$, $(a,b)$, $(b,a)$ i $(b,b)$."
+      ]
+    },
+    {
+      "titol": "Signe de φ",
+      "pas": "signe_phi",
+      "fragments": [
+        "Com que $\\varphi(a)=0$ i $\\varphi'(a)<0$, la funció travessa l'eix decreixent: és positiva just a l'esquerra de $a$ i negativa just a la dreta. Anàlogament, $\\varphi'(b)>0$ implica que $\\varphi$ és negativa just a l'esquerra de $b$ i positiva just a la dreta.",
+        "Per continuïtat i pel teorema del valor intermedi, el signe no pot canviar dins de cap dels intervals $(-\\infty,a)$, $(a,b)$ i $(b,+\\infty)$, perquè això produiria un altre zero. Així, $\\varphi>0$ a $(-\\infty,a)$, $\\varphi<0$ a $(a,b)$ i $\\varphi>0$ a $(b,+\\infty)$.",
+        "Si $\\Phi$ és una primitiva de $\\varphi$, aleshores $\\Phi'=\\varphi$; per tant, $\\Phi$ creix abans de $a$, decreix entre $a$ i $b$ i torna a créixer després de $b$. Per tant, $a$ és un màxim local estricte de $\\Phi$ i $b$ és un mínim local estricte de $\\Phi$."
+      ],
+      "fragments_errats": [
+        "Com que $\\varphi(a)=0$ i $\\varphi'(a)<0$, la funció travessa l'eix decreixent: és positiva just a l'esquerra de $a$ i negativa just a la dreta. Anàlogament, $\\varphi'(b)>0$ implica que $\\varphi$ és negativa just a l'esquerra de $b$ i positiva just a la dreta.",
+        "Per continuïtat i pel teorema del valor intermedi, el signe no pot canviar dins de cap dels intervals $(-\\infty,a)$, $(a,b)$ i $(b,+\\infty)$, perquè això produiria un altre zero. Així, $\\varphi>0$ a $(-\\infty,a)$, $\\varphi<0$ a $(a,b)$ i $\\varphi>0$ a $(b,+\\infty)$.",
+        "Si $\\Phi$ és una primitiva de $\\varphi$, aleshores $\\Phi'=\\varphi$; per tant, $\\Phi$ creix abans de $a$, decreix entre $a$ i $b$ i torna a créixer després de $b$. Per tant, $a$ és un màxim absolut estricte de $\\Phi$ i $b$ és un mínim absolut estricte de $\\Phi$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$a$ és un màxim absolut estricte de $\\Phi$",
+        "inici": 173,
+        "fi": 215,
+        "tipus": "logica",
+        "explicacio": "La monotonia indicada només determina el comportament local als voltants de $a$ i $b$, no extrems absoluts. Per exemple, amb $a=0$, $b=1$ i $\\varphi(x)=x(x-1)$, es compleixen totes les hipòtesis, però per a $\\Phi(x)=x^3/3-x^2/2$ tenim $\\Phi(2)>\\Phi(0)$ i $\\Phi(-1)<\\Phi(1)$.",
+        "correccio": "Cal dir que $a$ és un màxim local estricte de $\\Phi$ i $b$ és un mínim local estricte de $\\Phi$.",
+        "pista": "Pren $a=0$, $b=1$ i $\\varphi(x)=x(x-1)$, calcula una primitiva i compara $\\Phi(0)$ amb $\\Phi(2)$ i $\\Phi(1)$ amb $\\Phi(-1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 determinen correctament el signe de $\\varphi$. Al fragment 3, la monotonia de $\\Phi$ també és correcta, però els extrems obtinguts són locals estrictes, no necessàriament absoluts.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, $a$ és un màxim absolut estricte de $\\Phi$ i $b$ és un mínim absolut estricte de $\\Phi$.",
+            "defensa": "La monotonia prova que $\\Phi(a)$ és més gran que els valors immediatament propers a $a$ i que $\\Phi(b)$ és més petit que els valors immediatament propers a $b$. Tanmateix, no permet comparar $\\Phi(a)$ amb els valors situats prou a la dreta de $b$, ni $\\Phi(b)$ amb els valors situats prou a l'esquerra d'$a$. Per exemple, si $\\varphi(x)=(x-a)(x-b)$ amb $a<b$, es compleixen tots els signes i les derivades indicats, però qualsevol primitiva és cúbica, no té màxim ni mínim absolut i és no fitada superiorment i inferiorment. La defensa de l'afirmació absoluta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Del patró de monotonia només se segueix que $a$ és un màxim local estricte i que $b$ és un mínim local estricte. Per concloure que són extrems absoluts caldrien comparacions globals addicionals, que no estan justificades i, en general, són falses."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10250,
+              "input_tokens": 5963,
+              "output_tokens": 1108,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10032,
+              "input_tokens": 4064,
+              "output_tokens": 744,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, $a$ és un màxim absolut estricte de $\\Phi$ i $b$ és un mínim absolut estricte de $\\Phi$.",
+                "defensa": "La monotonia prova que $\\Phi(a)$ és més gran que els valors immediatament propers a $a$ i que $\\Phi(b)$ és més petit que els valors immediatament propers a $b$. Tanmateix, no permet comparar $\\Phi(a)$ amb els valors situats prou a la dreta de $b$, ni $\\Phi(b)$ amb els valors situats prou a l'esquerra d'$a$. Per exemple, si $\\varphi(x)=(x-a)(x-b)$ amb $a<b$, es compleixen tots els signes i les derivades indicats, però qualsevol primitiva és cúbica, no té màxim ni mínim absolut i és no fitada superiorment i inferiorment. La defensa de l'afirmació absoluta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Del patró de monotonia només se segueix que $a$ és un màxim local estricte i que $b$ és un mínim local estricte. Per concloure que són extrems absoluts caldrien comparacions globals addicionals, que no estan justificades i, en general, són falses."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Caràcter dels punts crítics",
+      "pas": "classificar",
+      "fragments": [
+        "Com que $\\Phi'=\\varphi$, podem escriure $f(x,y)=\\Phi(y)-\\Phi(x)$. Això permet combinar el comportament local de $\\Phi$ en cadascuna de les dues coordenades.",
+        "Prop de $(a,b)$ tenim $\\Phi(y)\\geq\\Phi(b)$ i $\\Phi(x)\\leq\\Phi(a)$, amb igualtat simultània només quan $(x,y)=(a,b)$. Així, $f(x,y)>\\Phi(b)-\\Phi(a)=f(a,b)$ fora del punt, i $f(a,b)=\\int_a^b\\varphi(t)\\,dt<0$; per tant, $(a,b)$ és un mínim local estricte.",
+        "Prop de $(b,a)$ tenim $\\Phi(y)\\leq\\Phi(a)$ i $\\Phi(x)\\geq\\Phi(b)$, de manera que $f(x,y)<f(b,a)$ si $(x,y)\\neq(b,a)$. A més, $f(b,a)=-\\int_a^b\\varphi(t)\\,dt=\\int_a^b|\\varphi(t)|\\,dt>0$, i per tant $(b,a)$ és un màxim local estricte.",
+        "En canvi, $f(a,y)-f(a,a)=\\Phi(y)-\\Phi(a)<0$ per a $y\\neq a$ proper, mentre que $f(x,a)-f(a,a)=\\Phi(a)-\\Phi(x)>0$ per a $x\\neq a$ proper. Igualment, prop de $(b,b)$ es té $f(b,y)-f(b,b)>0$ i $f(x,b)-f(b,b)<0$; per tant, $(a,a)$ i $(b,b)$ són punts de sella."
+      ]
+    },
+    {
+      "titol": "Interpretar",
+      "pas": "interpretar",
+      "fragments": [
+        "El tram $[a,b]$ és precisament aquell on $\\varphi<0$, de manera que $\\int_a^b\\varphi(t)\\,dt<0$. Movent lleugerament els extrems, integrar d'esquerra a dreta dona localment l'àrea amb signe més negativa, mentre que invertir-los dona $\\int_b^a\\varphi(t)\\,dt=\\int_a^b|\\varphi(t)|\\,dt>0$, l'àrea més positiva.",
+        "Sobre la diagonal es compleix $f(x,x)=\\int_x^x\\varphi(t)\\,dt=0$, i prop de $(a,a)$ i $(b,b)$ hi ha valors tant positius com negatius. Per tant, la interpretació en termes d'àrees confirma el mínim local estricte a $(a,b)$, el màxim local estricte a $(b,a)$ i les selles als dos punts diagonals."
+      ],
+      "fragments_errats": [
+        "El tram $[a,b]$ és precisament aquell on $\\varphi<0$, de manera que $\\int_a^b\\varphi(t)\\,dt<0$. Movent lleugerament els extrems, integrar d'esquerra a dreta dona localment l'àrea amb signe més negativa, mentre que invertir-los dona $\\int_b^a\\varphi(t)\\,dt=\\int_a^b|\\varphi(t)|\\,dt>0$, l'àrea més positiva.",
+        "Sobre la diagonal es compleix $f(x,x)=\\int_x^x\\varphi(t)\\,dt=0$; com que $f$ hi és constant, tots els punts de la diagonal són punts crítics. A més, prop de $(a,a)$ i $(b,b)$ hi ha valors tant positius com negatius. Per tant, la interpretació en termes d'àrees confirma el mínim local estricte a $(a,b)$, el màxim local estricte a $(b,a)$ i les selles als dos punts diagonals."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 11,
+        "cita": "com que $f$ hi és constant, tots els punts de la diagonal són punts crítics",
+        "inici": 65,
+        "fi": 140,
+        "tipus": "logica",
+        "explicacio": "Que $f$ sigui constant sobre la recta $y=x$ només diu que s'hi anul·la la derivada en la direcció $(1,1)$, no tot el gradient. En un punt $(x,x)$ amb $x\\neq a,b$ tenim $\\nabla f(x,x)=(-\\varphi(x),\\varphi(x))\\neq(0,0)$.",
+        "correccio": "Sobre la diagonal $f$ val $0$, però els únics punts crítics que conté són $(a,a)$ i $(b,b)$, on $\\varphi$ s'anul·la.",
+        "pista": "Pren $a=0$, $b=1$ i $\\varphi(t)=t(t-1)$, i calcula $\\nabla f$ en el punt $(2,2)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que $f$ hi és constant, tots els punts de la diagonal són punts crítics",
+            "gravetat": "error",
+            "explicacio": "Que $f$ sigui constant sobre la recta $y=x$ només diu que s'hi anul·la la derivada en la direcció $(1,1)$, no tot el gradient. En un punt $(x,x)$ amb $x\\neq a,b$ tenim $\\nabla f(x,x)=(-\\varphi(x),\\varphi(x))\\neq(0,0)$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Identifica tots els punts crítics, determina correctament el signe de \\(\\varphi\\), classifica els quatre punts i n'ofereix una interpretació coherent en termes d'àrees.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10981,
+          "input_tokens": 3157,
+          "output_tokens": 1415,
+          "cached_tokens": 3154
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3617,
+          "input_tokens": 3975,
+          "output_tokens": 289,
+          "cached_tokens": 2880
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410066.8335264
+}

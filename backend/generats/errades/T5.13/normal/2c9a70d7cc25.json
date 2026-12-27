@@ -1,0 +1,195 @@
+{
+  "id": "2c9a70d7cc25",
+  "exercici": "T5.13",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $P(\\mathbf{x})\\neq 0$ un polinomi en les variables $\\mathbf{x}=(x_1,\\ldots,x_n)$ i sigui $r\\geq 0$ un enter. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, tots els monomis de $P$ són de grau $\\geq r+1$."
+      ],
+      "fragments_errats": [
+        "Sigui $P(\\mathbf{x})\\neq 0$ un polinomi en les variables $\\mathbf{x}=(x_1,\\ldots,x_n)$ i sigui $r\\geq 0$ un enter. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, algun monomi de $P$ és de grau $\\geq r+1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "algun monomi de $P$ és de grau $\\geq r+1$",
+        "inici": 228,
+        "fi": 269,
+        "tipus": "quantificador",
+        "explicacio": "Aquesta condició no és suficient, perquè els monomis de grau inferior poden impedir que el límit sigui zero. Per exemple, amb $n=1$, $r=0$ i $P(x)=1+x$, hi ha un monomi de grau $\\geq1$, però $\\lim_{x\\to0}P(x)=1\\neq0$.",
+        "correccio": "Els apunts afirmen que el límit és zero si, i només si, tots els monomis de $P$ són de grau $\\geq r+1$.",
+        "pista": "Què obtens amb $r=0$ i $P(x)=1+x$ en comprovar els graus dels monomis i calcular $\\lim_{x\\to0}P(x)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè canvia la condició necessària i suficient sobre tots els monomis per una condició merament existencial.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "algun monomi de $P$ és de grau $\\geq r+1$",
+            "defensa": "Es podria intentar defensar que l'existència d'un monomi de grau prou alt força el quocient a tendir a zero, però els altres monomis també contribueixen al límit. Per exemple, amb $P(x)=1+x^{r+1}$, hi ha un monomi de grau $r+1$, però $P(x)/|x|^r$ no tendeix a zero: si $r=0$, tendeix a $1$, i si $r>0$, el terme $1/|x|^r$ divergeix. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït el quantificador universal pel quantificador existencial. La condició correcta és que tots els monomis de $P$ siguin de grau $\\geq r+1$, no només algun. Amb la formulació escrita, l'enunciat és fals."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9640,
+              "input_tokens": 5597,
+              "output_tokens": 1052,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3816,
+              "input_tokens": 3117,
+              "output_tokens": 373,
+              "cached_tokens": 2927
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "algun monomi de $P$ és de grau $\\geq r+1$",
+                "defensa": "Es podria intentar defensar que l'existència d'un monomi de grau prou alt força el quocient a tendir a zero, però els altres monomis també contribueixen al límit. Per exemple, amb $P(x)=1+x^{r+1}$, hi ha un monomi de grau $r+1$, però $P(x)/|x|^r$ no tendeix a zero: si $r=0$, tendeix a $1$, i si $r>0$, el terme $1/|x|^r$ divergeix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït el quantificador universal pel quantificador existencial. La condició correcta és que tots els monomis de $P$ siguin de grau $\\geq r+1$, no només algun. Amb la formulació escrita, l'enunciat és fals."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $P(\\mathbf{x})=\\sum_{|\\alpha|\\geq r+1}a_\\alpha\\mathbf{x}^\\alpha$. Per a cada $\\alpha$, podem escriure $\\mathbf{x}^\\alpha=x_{i_1}\\cdots x_{i_{r+1}}\\mathbf{x}^\\beta$, on $|\\beta|\\geq0$, perquè el monomi $\\mathbf{x}^\\alpha$ té almenys $r+1$ factors.",
+        "Aleshores, $\\displaystyle\\left|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}\\right|\\leq\\sum_{|\\alpha|\\geq r+1}|a_\\alpha|\\frac{|x_{i_1}|}{\\|\\mathbf{x}\\|}\\cdots\\frac{|x_{i_r}|}{\\|\\mathbf{x}\\|}|x_{i_{r+1}}||\\mathbf{x}^\\beta|$. Els quocients $|x_{i_j}|/\\|\\mathbf{x}\\|$ estan fitats, $|x_{i_{r+1}}|\\to0$ i $|\\mathbf{x}^\\beta|$ està fitat prop de $\\mathbf{0}$; com que la suma és finita, queda establert que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$."
+      ]
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Per demostrar la implicació recíproca, procedim per inducció sobre $r$. Si $r=0$ i $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, la continuïtat de $P$ dona $P(\\mathbf{0})=0$; per tant, el terme constant és nul i queda establert que tots els monomis de $P$ tenen grau $\\geq1$."
+      ],
+      "fragments_errats": [
+        "Per demostrar la implicació recíproca, procedim per inducció sobre $r$. Si $r=0$ i $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, la continuïtat de $P$ dona $P(\\mathbf{0})=0$; per tant, el terme constant i tots els termes lineals són nuls i queda establert que tots els monomis de $P$ tenen grau $\\geq2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "el terme constant i tots els termes lineals són nuls",
+        "inici": 201,
+        "fi": 253,
+        "tipus": "conclusio",
+        "explicacio": "De $P(\\mathbf{0})=0$ només es dedueix que el terme constant és nul; no s'han considerat els possibles termes lineals. Per exemple, $P(x)=x$ satisfà $\\lim_{x\\to0}P(x)=0$, però té un terme lineal no nul.",
+        "correccio": "Els apunts conclouen que el terme constant és nul i, per tant, que tots els monomis de $P$ tenen grau $\\geq1$.",
+        "pista": "Què obtens en comprovar totes les afirmacions del fragment amb el polinomi $P(x)=x$ quan $x\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament per inducció és adequat, però el cas inicial conclou una afirmació falsa i més forta que la requerida.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$P(\\mathbf{0})=0$; per tant, el terme constant i tots els termes lineals són nuls i queda establert que tots els monomis de $P$ tenen grau $\\geq2$.",
+            "defensa": "La igualtat $P(\\mathbf{0})=0$ només implica que el terme constant és nul. No imposa cap condició sobre els termes lineals, perquè aquests també s'anul·len en $\\mathbf{0}$. Per exemple, $P(\\mathbf{x})=x_1$ compleix $\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, però té un monomi lineal. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "En el cas inicial $r=0$, només cal concloure que no hi ha monomis de grau zero, és a dir, que tots els monomis tenen grau $\\geq1$. La hipòtesi no permet afirmar que els termes lineals siguin nuls ni que tots els monomis tinguin grau $\\geq2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10931,
+              "input_tokens": 5597,
+              "output_tokens": 1270,
+              "cached_tokens": 5440
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3504,
+              "input_tokens": 3530,
+              "output_tokens": 388,
+              "cached_tokens": 2927
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$P(\\mathbf{0})=0$; per tant, el terme constant i tots els termes lineals són nuls i queda establert que tots els monomis de $P$ tenen grau $\\geq2$.",
+                "defensa": "La igualtat $P(\\mathbf{0})=0$ només implica que el terme constant és nul. No imposa cap condició sobre els termes lineals, perquè aquests també s'anul·len en $\\mathbf{0}$. Per exemple, $P(\\mathbf{x})=x_1$ compleix $\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, però té un monomi lineal. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "En el cas inicial $r=0$, només cal concloure que no hi ha monomis de grau zero, és a dir, que tots els monomis tenen grau $\\geq1$. La hipòtesi no permet afirmar que els termes lineals siguin nuls ni que tots els monomis tinguin grau $\\geq2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas inductiu",
+      "pas": "",
+      "fragments": [
+        "Suposem certa l'afirmació per a $r=m$ i que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}=0$. Com que $\\displaystyle\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=\\|\\mathbf{x}\\|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}$, també tenim $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=0$.",
+        "Per la hipòtesi d'inducció, tots els monomis de $P$ tenen grau $\\geq m+1$. Així, podem escriure $P=P_{m+1}+P_{\\geq m+2}$, on $P_{m+1}$ és la part homogènia de grau $m+1$ i $P_{\\geq m+2}$ conté els monomis de grau $\\geq m+2$; queda establerta aquesta reducció del pas inductiu."
+      ]
+    },
+    {
+      "titol": "Conclusió del pas",
+      "pas": "",
+      "fragments": [
+        "Suposem, per reducció a l'absurd, que $P_{m+1}\\not\\equiv0$. Aleshores existeix $\\mathbf{v}\\neq\\mathbf{0}$ tal que $P_{m+1}(\\mathbf{v})\\neq0$, i l'homogeneïtat dona $P_{m+1}(t\\mathbf{v})=t^{m+1}P_{m+1}(\\mathbf{v})$.",
+        "Prenent $t\\to0^+$, la hipòtesi implica $\\displaystyle\\lim_{t\\to0^+}\\frac{P(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=0$. Tanmateix, per la primera implicació ja demostrada, $\\displaystyle\\lim_{t\\to0^+}\\frac{P_{\\geq m+2}(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=0$, mentre que $\\displaystyle\\frac{P_{m+1}(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=\\frac{P_{m+1}(\\mathbf{v})}{\\|\\mathbf{v}\\|^{m+1}}\\neq0$.",
+        "Per tant, $\\displaystyle\\lim_{t\\to0^+}\\frac{P(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=\\frac{P_{m+1}(\\mathbf{v})}{\\|\\mathbf{v}\\|^{m+1}}\\neq0$, contradicció. Així, $P_{m+1}\\equiv0$ i queda establert que tots els monomis de $P$ tenen grau $\\geq m+2$, cosa que completa la inducció i la demostració."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és matemàticament equivalent al dels apunts, amb l'explicitació adequada que $r$ és un enter no negatiu. La demostració prova correctament les dues implicacions. En particular, el pas inductiu usa correctament $\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=\\|\\mathbf{x}\\|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}$, selecciona un vector $\\mathbf{v}\\neq\\mathbf{0}$ on la part homogènia no s'anul·la i pren el límit lateral $t\\to0^+$, tal com exigeix la nota de rigor dels apunts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11625,
+          "input_tokens": 2518,
+          "output_tokens": 1821,
+          "cached_tokens": 2515
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3071,
+          "input_tokens": 3627,
+          "output_tokens": 291,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798409965.0851717
+}

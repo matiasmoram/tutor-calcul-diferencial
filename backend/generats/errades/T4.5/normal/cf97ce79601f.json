@@ -1,0 +1,277 @@
+{
+  "id": "cf97ce79601f",
+  "exercici": "T4.5",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$, amb $r\\geq 1$, i sigui $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$. Aleshores existeix $U\\in\\mathcal{E}_a$, amb $U\\subseteq\\Omega$, tal que $f|_U$ és injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$.",
+        "A més, $V=f(U)$ és obert i la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$. Per a tot $y_0\\in V$ es compleix $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$, amb $r\\geq 1$, i sigui $a\\in\\Omega$ tal que $\\operatorname{rang} Jf(a)\\geq n-1$. Aleshores existeix $U\\in\\mathcal{E}_a$, amb $U\\subseteq\\Omega$, tal que $f|_U$ és injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$.",
+        "A més, $V=f(U)$ és obert i la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$. Per a tot $y_0\\in V$ es compleix $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "sigui $a\\in\\Omega$ tal que $\\operatorname{rang} Jf(a)\\geq n-1$.",
+        "inici": 138,
+        "fi": 201,
+        "tipus": "hipotesi",
+        "explicacio": "Prenem $n=2$, $\\Omega=\\mathbb{R}^2$, $f(x_1,x_2)=(x_1,x_2^2)$ i $a=(0,0)$: la funció és $\\mathcal{C}^{\\infty}$ i $Jf(a)$ té rang $1=n-1$. Tanmateix, qualsevol entorn de l'origen conté punts $(0,t)$ i $(0,-t)$ amb la mateixa imatge, de manera que $f$ no hi és injectiva.",
+        "correccio": "Els apunts exigeixen $\\det Jf(a)\\neq 0$, és a dir, que $Jf(a)$ tingui rang $n$.",
+        "pista": "Quin rang té $Jf(0,0)$ per a $f(x_1,x_2)=(x_1,x_2^2)$, i què obtens en comparar $f(0,t)$ amb $f(0,-t)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè substitueix la hipòtesi de no-singularitat $\\det Jf(a)\\neq 0$ per la condició insuficient $\\operatorname{rang}Jf(a)\\geq n-1$. Cal exigir $\\operatorname{rang}Jf(a)=n$; amb aquesta correcció, la resta de conclusions coincideix amb el teorema de la funció inversa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\operatorname{rang} Jf(a)\\geq n-1$",
+            "defensa": "Com que $Jf(a)$ és una matriu $n\\times n$, la hipòtesi només garanteix rang $n-1$ o $n$, mentre que cal rang $n$, equivalentment $\\det Jf(a)\\neq 0$. La possibilitat de rang $n-1$ no es pot descartar: per exemple, $f(x_1,\\ldots,x_n)=(x_1,\\ldots,x_{n-1},0)$ té rang $n-1$ en tot punt, no és injectiva en cap entorn obert i el seu determinant és sempre zero. Per a $n=1$, fins i tot una funció constant compleix rang $\\geq 0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha afeblit la hipòtesi essencial $\\det Jf(a)\\neq 0$ —equivalent a $\\operatorname{rang}Jf(a)=n$— a $\\operatorname{rang}Jf(a)\\geq n-1$. Amb aquesta nova hipòtesi, no es poden garantir ni la injectivitat local ni que $\\det Jf(z)\\neq 0$ en un entorn d'$a$; l'enunciat és fals."
+          },
+          {
+            "fragment": 2,
+            "cita": "A més, $V=f(U)$ és obert i la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$. Per a tot $y_0\\in V$ es compleix $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$.",
+            "defensa": "Si realment existís l'entorn $U$ afirmat al fragment 1, amb $f|_U$ injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$, aquestes conclusions serien correctes: el teorema de la funció inversa aplicat en cada punt de $U$ dona que $f(U)$ és obert i que la inversa és localment de classe $\\mathcal{C}^r$, amb la fórmula indicada per a la derivada. Tanmateix, sota la hipòtesi efectiva de rang $\\geq n-1$, aquest $U$ pot no existir. Per exemple, per a $f(x_1,\\ldots,x_n)=(x_1,\\ldots,x_{n-1},0)$, la imatge de qualsevol entorn queda continguda en un hiperplà i no és oberta, i no hi ha inversa. La defensa només aguanta condicionada a l'afirmació errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Les conclusions són les pròpies del teorema de la funció inversa i serien correctes sota la no-singularitat exigida. En l'enunciat present, però, hereten l'error del fragment 1: la hipòtesi de rang $\\geq n-1$ permet matrius singulars i no garanteix ni que $V$ sigui obert ni que existeixi la inversa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14182,
+              "input_tokens": 8331,
+              "output_tokens": 1682,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 20183,
+              "input_tokens": 5178,
+              "output_tokens": 2437,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció diferenciable, amb $r\\geq 1$",
+                "defensa": "Es podria interpretar que «amb $r\\geq 1$» vol dir que $f$ és de classe $\\mathcal{C}^r$, però això no és el que està escrit: $r$ no queda vinculat a la regularitat de $f$. Amb la mera diferenciabilitat, la defensa no aguanta. Per exemple, en dimensió 1, $f(0)=0$ i $f(x)=x+x^3\\sin(1/x^2)$ per a $x\\neq0$ és diferenciable i $f'(0)=1\\neq0$, però $f'(x)=1+3x^2\\sin(1/x^2)-2\\cos(1/x^2)$ per a $x\\neq0$ s'anul·la en punts arbitràriament pròxims a 0. Per tant, no existeix cap entorn de 0 on $f'(z)\\neq0$ per a tot $z$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi correcta és $f\\in\\mathcal{C}^r(\\Omega)$, no simplement que $f$ sigui diferenciable. La continuïtat de $Df$ és necessària per garantir que el determinant continuï sent no nul en algun entorn de $a$; sense aquesta regularitat, la conclusió del mateix fragment pot ser falsa. A més, l'expressió «amb $r\\geq1$» deixa $r$ sense cap relació amb $f$."
+              },
+              {
+                "fragment": 2,
+                "cita": "la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$",
+                "defensa": "Ni tan sols concedint les conclusions del fragment 1 es pot obtenir aquesta regularitat a partir de la mera diferenciabilitat. Per exemple, prop de 0, sigui $f(0)=0$ i $f(x)=x+\\frac12x^2\\sin(1/x)$ per a $x\\neq0$. Aleshores $f'(0)=1$ i $f'(x)=1+x\\sin(1/x)-\\frac12\\cos(1/x)$ per a $x\\neq0$. En un entorn prou petit de 0, $f'$ és estrictament positiva, de manera que $f$ és injectiva i la seva derivada no s'anul·la; però $f'$ no és contínua en 0. La derivada de la inversa és $1/f'(f^{-1}(y))$ i tampoc és contínua en 0, de manera que $f^{-1}$ no és $\\mathcal{C}^1$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió que $f^{-1}$ és de classe $\\mathcal{C}^r$ requereix la hipòtesi omesa $f\\in\\mathcal{C}^r(\\Omega)$. No se segueix de la mera diferenciabilitat, fins i tot si localment $f$ és injectiva i $Df$ és invertible a tots els punts. La fórmula de la derivada de la inversa no és el problema principal; és la regularitat $\\mathcal{C}^r$ afirmada sense hipòtesi suficient."
+              }
+            ],
+            "discrepancies": [
+              "l'error («una funció diferenciable, amb $r\\geq 1$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15019,
+              "input_tokens": 8442,
+              "output_tokens": 1710,
+              "cached_tokens": 8176
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8493,
+              "input_tokens": 5195,
+              "output_tokens": 1098,
+              "cached_tokens": 4883
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\operatorname{rang} Jf(a)\\geq n-1$",
+                "defensa": "Com que $Jf(a)$ és una matriu $n\\times n$, la hipòtesi només garanteix rang $n-1$ o $n$, mentre que cal rang $n$, equivalentment $\\det Jf(a)\\neq 0$. La possibilitat de rang $n-1$ no es pot descartar: per exemple, $f(x_1,\\ldots,x_n)=(x_1,\\ldots,x_{n-1},0)$ té rang $n-1$ en tot punt, no és injectiva en cap entorn obert i el seu determinant és sempre zero. Per a $n=1$, fins i tot una funció constant compleix rang $\\geq 0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha afeblit la hipòtesi essencial $\\det Jf(a)\\neq 0$ —equivalent a $\\operatorname{rang}Jf(a)=n$— a $\\operatorname{rang}Jf(a)\\geq n-1$. Amb aquesta nova hipòtesi, no es poden garantir ni la injectivitat local ni que $\\det Jf(z)\\neq 0$ en un entorn d'$a$; l'enunciat és fals."
+              },
+              {
+                "fragment": 2,
+                "cita": "A més, $V=f(U)$ és obert i la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$. Per a tot $y_0\\in V$ es compleix $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$.",
+                "defensa": "Si realment existís l'entorn $U$ afirmat al fragment 1, amb $f|_U$ injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$, aquestes conclusions serien correctes: el teorema de la funció inversa aplicat en cada punt de $U$ dona que $f(U)$ és obert i que la inversa és localment de classe $\\mathcal{C}^r$, amb la fórmula indicada per a la derivada. Tanmateix, sota la hipòtesi efectiva de rang $\\geq n-1$, aquest $U$ pot no existir. Per exemple, per a $f(x_1,\\ldots,x_n)=(x_1,\\ldots,x_{n-1},0)$, la imatge de qualsevol entorn queda continguda en un hiperplà i no és oberta, i no hi ha inversa. La defensa només aguanta condicionada a l'afirmació errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Les conclusions són les pròpies del teorema de la funció inversa i serien correctes sota la no-singularitat exigida. En l'enunciat present, però, hereten l'error del fragment 1: la hipòtesi de rang $\\geq n-1$ permet matrius singulars i no garanteix ni que $V$ sigui obert ni que existeixi la inversa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció de l'entorn",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, l'aplicació $x\\mapsto\\det Df(x)$ és contínua. Com que $\\det Df(a)\\neq 0$, existeix $\\delta_1>0$ tal que $B(a,\\delta_1)\\subseteq\\Omega$ i $\\det Df(z)\\neq 0$ per a tot $z\\in B(a,\\delta_1)$.",
+        "Posem $c=1/\\|(Df(a))^{-1}\\|>0$. Per l'apartat (iii) de la Proposició 4, existeix $\\delta_2>0$ tal que $B(a,\\delta_2)\\subseteq\\Omega$ i, per a tot $x,y\\in B(a,\\delta_2)$, $\\|f(x)-f(y)\\|\\geq \\frac{c}{2}\\|x-y\\|$.",
+        "Prenem $\\delta=\\min\\{\\delta_1,\\delta_2\\}$ i $U=B(a,\\delta)$. Aleshores $\\det Df(z)\\neq 0$ per a tot $z\\in U$ i, si $f(x)=f(y)$ amb $x,y\\in U$, la desigualtat anterior dona $0\\geq \\frac{c}{2}\\|x-y\\|$, de manera que $x=y$; això estableix l'apartat (i)."
+      ]
+    },
+    {
+      "titol": "Estudi de la imatge",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0\\in V=f(U)$ i sigui $x_0\\in U$ l'únic punt tal que $f(x_0)=y_0$. Escollim $\\eta>0$ de manera que $U_0=B(x_0,\\eta)$ i $\\overline{U_0}\\subseteq U$.",
+        "Com que $\\operatorname{Fr}(U_0)$ és compacta, $f(\\operatorname{Fr}(U_0))$ és compacte i no conté $y_0$, per la injectivitat de $f|_U$. Per tant, $\\sigma=\\min_{x\\in\\operatorname{Fr}(U_0)}\\|y_0-f(x)\\|>0$.",
+        "Fixem $y\\in B(y_0,\\sigma/2)$ i considerem $\\varphi(x)=\\|f(x)-y\\|$ sobre $\\overline{U_0}$. Pel teorema de Weierstrass, $\\varphi$ assoleix el mínim en algun $z\\in\\overline{U_0}$; com que $\\varphi(x_0)=\\|y_0-y\\|<\\sigma/2$ i, per a $x\\in\\operatorname{Fr}(U_0)$, $\\varphi(x)\\geq\\|f(x)-y_0\\|-\\|y_0-y\\|>\\sigma/2$, necessàriament $z\\in U_0$.",
+        "La funció $\\varphi^2(x)=\\sum_{k=1}^n(f_k(x)-y_k)^2$ té un mínim interior en $z$, i per això, per a cada $i$, $0=\\frac{\\partial(\\varphi^2)}{\\partial x_i}(z)=2\\sum_{k=1}^n(f_k(z)-y_k)\\frac{\\partial f_k}{\\partial x_i}(z)$. Així, $(f(z)-y)^T Jf(z)=0$ i, com que $Jf(z)$ és invertible, $f(z)=y$; per tant $B(y_0,\\sigma/2)\\subseteq V$, i això estableix l'apartat (ii)."
+      ]
+    },
+    {
+      "titol": "Anàlisi local",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0\\in V$, posem $x_0=f^{-1}(y_0)$ i definim $c_1=1/\\|(Df(x_0))^{-1}\\|>0$. Per a $y=f(x)\\in V$, si $E=f^{-1}(y)-f^{-1}(y_0)-(Df(x_0))^{-1}(y-y_0)$, aleshores $Df(x_0)E=Df(x_0)(x-x_0)-(f(x)-f(x_0))$.",
+        "Per a tot $u\\in\\mathbb{R}^n$, $\\|u\\|\\leq\\|(Df(x_0))^{-1}\\|\\,\\|Df(x_0)u\\|$, i, per tant, $c_1\\|E\\|\\leq\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$. D'altra banda, com que $f$ és diferenciable en $x_0$, donat $\\varepsilon>0$ existeix un entorn obert $U_3$ de $x_0$, amb $U_3\\subseteq U$, tal que per a tot $x\\in U_3$ es té $\\|f(x)-f(x_0)-Df(x_0)(x-x_0)\\|<\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|$.",
+        "La desigualtat obtinguda en la primera etapa dona $\\|y-y_0\\|=\\|f(x)-f(x_0)\\|\\geq\\frac{c}{2}\\|x-x_0\\|$. A més, aplicant l'argument de l'etapa anterior a l'obert $U_3$, podem prendre $V_3=f(U_3)$ com un entorn obert de $y_0$.",
+        "Per a $y\\in V_3$, combinant les desigualtats anteriors obtenim $\\|E\\|\\leq\\frac{1}{c_1}\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon\\|y-y_0\\|$. Això estableix que $f^{-1}$ és diferenciable en $y_0$ i que $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "fragments_errats": [
+        "Fixem $y_0\\in V$, posem $x_0=f^{-1}(y_0)$ i definim $c_1=1/\\|(Df(x_0))^{-1}\\|>0$. Per a $y=f(x)\\in V$, si $E=f^{-1}(y)-f^{-1}(y_0)-(Df(x_0))^{-1}(y-y_0)$, aleshores $Df(x_0)E=Df(x_0)(x-x_0)-(f(x)-f(x_0))$.",
+        "Per a tot $u\\in\\mathbb{R}^n$, $\\|u\\|\\leq\\|(Df(x_0))^{-1}\\|\\,\\|Df(x_0)u\\|$, i, per tant, $\\|E\\|\\leq c_1\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$. D'altra banda, com que $f$ és diferenciable en $x_0$, donat $\\varepsilon>0$ existeix un entorn obert $U_3$ de $x_0$, amb $U_3\\subseteq U$, tal que per a tot $x\\in U_3$ es té $\\|f(x)-f(x_0)-Df(x_0)(x-x_0)\\|<\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|$.",
+        "La desigualtat obtinguda en la primera etapa dona $\\|y-y_0\\|=\\|f(x)-f(x_0)\\|\\geq\\frac{c}{2}\\|x-x_0\\|$. A més, aplicant l'argument de l'etapa anterior a l'obert $U_3$, podem prendre $V_3=f(U_3)$ com un entorn obert de $y_0$.",
+        "Per a $y\\in V_3$, combinant les desigualtats anteriors obtenim $\\|E\\|\\leq c_1\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon c_1^2\\|y-y_0\\|$. Això estableix que $f^{-1}$ és diferenciable en $y_0$ i que $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 11,
+        "cita": "per tant, $\\|E\\|\\leq c_1\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$",
+        "inici": 78,
+        "fi": 135,
+        "tipus": "desigualtat",
+        "explicacio": "De $c_1\\|E\\|\\leq\\|Df(x_0)E\\|$ cal dividir per $c_1$, no multiplicar-hi. Per exemple, amb $f(x)=\\frac12x+x^2$ i $x_0=0$, tenim $c_1=\\frac12$, $E=-2x^2$ i $Df(0)E=-x^2$, de manera que la desigualtat introduïda exigiria $2x^2\\leq\\frac12x^2$ per a $x\\neq0$.",
+        "correccio": "Els apunts obtenen $\\|E\\|\\leq\\frac{1}{c_1}\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$ i, en combinar les estimacions, conclouen $\\|E\\|\\leq\\varepsilon\\|y-y_0\\|$.",
+        "pista": "Pren $f(x)=\\frac12x+x^2$ i $x_0=0$; calcula $c_1$, $E$ i $Df(0)E$ per a un $x\\neq0$ petit i compara els dos membres de la desigualtat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'esquema local i la conclusió són essencialment correctes, però hi ha una inversió de la constant $c_1$ en estimar $\\|E\\|$. Aquesta errada es propaga al càlcul final; corregida, la demostració dona la fita desitjada directament.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i, per tant, $\\|E\\|\\leq c_1\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$",
+            "defensa": "Aplicada a $u=E$, la desigualtat anterior dona $\\|E\\|\\leq\\|(Df(x_0))^{-1}\\|\\,\\|Df(x_0)E\\|$. Com que $c_1=1/\\|(Df(x_0))^{-1}\\|$, el factor correcte és $1/c_1$, no $c_1$. No hi ha cap dada que impliqui $\\|(Df(x_0))^{-1}\\|\\leq c_1$; això equivaldria a exigir $\\|(Df(x_0))^{-1}\\|\\leq1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit incorrectament la constant. La desigualtat correcta és $\\|E\\|\\leq\\frac{1}{c_1}\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$."
+          },
+          {
+            "fragment": 4,
+            "cita": "combinant les desigualtats anteriors obtenim $\\|E\\|\\leq c_1\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon c_1^2\\|y-y_0\\|$",
+            "defensa": "Aquesta cadena sí que resulta formalment de la desigualtat errònia del fragment 2 i de $\\|x-x_0\\|\\leq(2/c)\\|y-y_0\\|$. Per tant, el càlcul posterior és coherent amb aquell factor, però hereta l'error. Amb el factor correcte $1/c_1$, s'obté directament $\\|E\\|<\\varepsilon\\|y-y_0\\|$. La defensa aguanta només condicionada a l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La fita amb el factor $c_1^2$ prové de la substitució incorrecta del fragment 2. La conclusió de diferenciabilitat encara és recuperable: corregint el factor s'obté exactament la fita requerida; fins i tot una fita vàlida amb una constant fixa multiplicant $\\varepsilon$ seria suficient reparametritzant $\\varepsilon$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16499,
+              "input_tokens": 8338,
+              "output_tokens": 2025,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9431,
+              "input_tokens": 6543,
+              "output_tokens": 1132,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i, per tant, $\\|E\\|\\leq c_1\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$",
+                "defensa": "Aplicada a $u=E$, la desigualtat anterior dona $\\|E\\|\\leq\\|(Df(x_0))^{-1}\\|\\,\\|Df(x_0)E\\|$. Com que $c_1=1/\\|(Df(x_0))^{-1}\\|$, el factor correcte és $1/c_1$, no $c_1$. No hi ha cap dada que impliqui $\\|(Df(x_0))^{-1}\\|\\leq c_1$; això equivaldria a exigir $\\|(Df(x_0))^{-1}\\|\\leq1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit incorrectament la constant. La desigualtat correcta és $\\|E\\|\\leq\\frac{1}{c_1}\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$."
+              },
+              {
+                "fragment": 4,
+                "cita": "combinant les desigualtats anteriors obtenim $\\|E\\|\\leq c_1\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon c_1^2\\|y-y_0\\|$",
+                "defensa": "Aquesta cadena sí que resulta formalment de la desigualtat errònia del fragment 2 i de $\\|x-x_0\\|\\leq(2/c)\\|y-y_0\\|$. Per tant, el càlcul posterior és coherent amb aquell factor, però hereta l'error. Amb el factor correcte $1/c_1$, s'obté directament $\\|E\\|<\\varepsilon\\|y-y_0\\|$. La defensa aguanta només condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La fita amb el factor $c_1^2$ prové de la substitució incorrecta del fragment 2. La conclusió de diferenciabilitat encara és recuperable: corregint el factor s'obté exactament la fita requerida; fins i tot una fita vàlida amb una constant fixa multiplicant $\\varepsilon$ seria suficient reparametritzant $\\varepsilon$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Regularitat",
+      "pas": "",
+      "fragments": [
+        "Com que $f^{-1}$ és diferenciable, és contínua, i com que $Df$ és contínua, l'aplicació $y\\mapsto Df(f^{-1}(y))$ també és contínua. La inversió de matrius és contínua sobre $GL(n,\\mathbb{R})$, ja que $A^{-1}=\\operatorname{adj}(A)/\\det A$; per tant, $Df^{-1}(y)=\\big(Df(f^{-1}(y))\\big)^{-1}$ és contínua i $f^{-1}\\in\\mathcal{C}^1(V)$.",
+        "Suposem inductivament que $f^{-1}\\in\\mathcal{C}^k(V)$ per a algun $1\\leq k<r$. Com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^k$, i la inversió de matrius és suau sobre $GL(n,\\mathbb{R})$; així, $Df^{-1}=(Df\\circ f^{-1})^{-1}$ és de classe $\\mathcal{C}^k$ i, en conseqüència, $f^{-1}\\in\\mathcal{C}^{k+1}(V)$.",
+        "Iterant aquest argument fins a l'ordre $r$ —i a tots els ordres si $r=\\infty$— s'obté $f^{-1}\\in\\mathcal{C}^r(V)$, juntament amb la fórmula de la seva diferencial; això estableix l'apartat (iii) i completa la demostració."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració n’estableix correctament tots tres apartats. Les reformulacions i condensacions efectuades són matemàticament vàlides, i l’argument inductiu final justifica adequadament la regularitat de classe \\(\\mathcal{C}^r\\), inclòs el cas \\(r=\\infty\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 20111,
+          "input_tokens": 4471,
+          "output_tokens": 3216,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7277,
+          "input_tokens": 6411,
+          "output_tokens": 742,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411110.78719
+}

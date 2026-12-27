@@ -1,8 +1,8 @@
 """f must be a real function defined on the whole plane minus the origin.
 
 The formula itself says where it can fail: a denominator that is 0, an even root or a logarithm of a negative number.
-Each of these conditions is proved from its shape (`signs`), or refuted at exact points, or left open; a verdict on a
-function with an open condition is never shown as proved."""
+Each of these conditions is proved from its shape (`signs`), or decided over the whole plane (`plane`), or refuted at
+exact points, or left open. The points tried prove nothing: with an open condition no property passes."""
 
 import math
 from collections.abc import Callable, Iterator
@@ -13,13 +13,20 @@ import sympy as sp
 from core.counterexamples.domain.services.deciders.context import InvalidFunction, Undecided, X, Y, at, real_roots
 from core.counterexamples.domain.services.deciders.numeric import float_function, real, safe, value_at
 from core.counterexamples.domain.services.deciders.one_variable import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.plane import Point, never_zero_off_origin, nowhere_negative
 from core.counterexamples.domain.services.deciders.sampling import (
     HUG_POWERS,
     PROBE_DIRECTIONS,
     SWEEP_ANGLES,
     SWEEP_RADII,
 )
-from core.counterexamples.domain.services.deciders.signs import never_negative, positive_off_origin
+from core.counterexamples.domain.services.deciders.signs import (
+    common_zero,
+    never_negative,
+    positive_against_the_worst_case,
+    positive_off_origin,
+    value_range,
+)
 from core.counterexamples.domain.values.submission import exp_depth
 
 CONDITION_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
@@ -91,11 +98,23 @@ def _conditions(e: sp.Basic) -> Iterator[_Condition]:
         yield _Condition("not_negative", base)
         yield from _factors(base)
     elif isinstance(e, sp.tan):
-        yield _Condition("not_zero", sp.cos(_computed(e.args[0])))
+        yield from _inside_a_branch(_computed(e.args[0]))
     elif isinstance(e, (sp.asin, sp.acos)):
         yield _Condition("not_negative", 1 - _computed(e.args[0]) ** 2)
     elif e.args and not isinstance(e, (sp.Add, sp.Mul, *_TOTAL_FUNCTIONS)) and not e.is_number:
         raise _Unknown
+
+
+def _inside_a_branch(angle: sp.Expr) -> Iterator[_Condition]:
+    """tan is defined at the angle, wherever it goes."""
+    lo, hi = value_range(angle)
+    if (lo + sp.pi / 2).is_positive and (sp.pi / 2 - hi).is_positive:
+        return
+    if angle.is_polynomial(X, Y) and not angle.is_number:
+        raise InvalidFunction(f"$\\tan({sp.latex(angle)})$ no està definida a tot arreu fora de l'origen: $f$ {_HOLE}")
+    if angle.is_rational_function(X, Y) and nowhere_negative(sp.Rational(9, 4) - angle**2).holds:
+        return  # |angle| <= 3/2 < pi/2
+    yield _Condition("not_zero", sp.cos(angle))
 
 
 def _factors(e: sp.Basic) -> Iterator[_Condition]:
@@ -106,14 +125,27 @@ def _factors(e: sp.Basic) -> Iterator[_Condition]:
     elif isinstance(e, sp.Pow) and e.exp.is_number:
         if e.exp.is_positive:  # a negative power is never 0, and its base has its own condition
             yield from _factors(e.base)
-    elif isinstance(e, (sp.Abs, sp.sign)):
+    elif isinstance(e, (sp.Abs, sp.sign, sp.atan, sp.sinh, sp.tanh, sp.asin)):
         yield from _factors(e.args[0])
+    elif isinstance(e, sp.log):
+        yield from _factors(e.args[0] - 1)
     elif isinstance(e, sp.exp) or (e.is_number and e.is_nonzero):
         return
+    elif (exponent := _exponent_at_one(e)) is not None:
+        yield from _factors(exponent)
     elif isinstance(e, sp.Add) and not positive_off_origin(e) and (split := _split(e)) is not None:
         yield from (_Condition("not_zero", f) for f in split)
     else:
         yield _Condition("not_zero", e)  # type: ignore[arg-type]
+
+
+def _exponent_at_one(e: sp.Basic) -> sp.Expr | None:
+    """u for c exp(u) - c, which is 0 exactly where u is."""
+    if not isinstance(e, sp.Add) or len(e.args) != 2:
+        return None
+    constant, term = e.as_independent(X, Y, as_Add=True)
+    factor, power = term.as_independent(X, Y, as_Add=False)
+    return power.args[0] if isinstance(power, sp.exp) and (constant + factor).is_zero else None  # type: ignore
 
 
 def _split(e: sp.Expr) -> list[sp.Expr] | None:
@@ -134,6 +166,11 @@ def _holds(c: _Condition) -> bool:
     if c.kind == "not_negative":
         if never_negative(c.expr) or positive_off_origin(c.expr):
             return True
+        found = nowhere_negative(c.expr)
+        if found.holds:
+            return True
+        if found.where is not None:
+            raise InvalidFunction(f"$f$ no és real a {_shown(found.where)}: {_NOT_REAL}")
         negative = _signs(c.expr).get(False)
         if negative is not None:
             x, y = negative
@@ -142,6 +179,16 @@ def _holds(c: _Condition) -> bool:
     if positive_off_origin(c.expr) or positive_off_origin(-c.expr):
         return True
     shown = sp.latex(c.expr)
+    for found in (never_zero_off_origin(c.expr), common_zero(c.expr)):
+        if found.holds:
+            return True
+        if found.where is not None:
+            raise InvalidFunction(
+                f"${shown}$ apareix en un denominador (o en un logaritme) i s'anul·la fora de l'origen, a "
+                f"{_shown(found.where)}: $f$ {_HOLE}"
+            )
+    if positive_against_the_worst_case(c.expr) or positive_against_the_worst_case(-c.expr):
+        return True
     seen = _signs(c.expr)
     if len(seen) == 2:
         if _jumps(float_function(c.expr, (X, Y)), seen[True], seen[False]):
@@ -166,6 +213,12 @@ def _holds(c: _Condition) -> bool:
             "Fes-ne servir un que només pugui valer 0 a l'origen."
         )
     return False
+
+
+def _shown(point: Point) -> str:
+    if all(isinstance(v, sp.Rational) and v.q <= 100 for v in point):
+        return f"$({sp.latex(point[0])}, {sp.latex(point[1])})$"
+    return f"$(x,y)\\approx({float(point[0]):.4g}, {float(point[1]):.4g})$"
 
 
 def _touches_zero(e: sp.Expr) -> tuple[float, float] | None:

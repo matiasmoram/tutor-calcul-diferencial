@@ -534,6 +534,66 @@ CASES: list[Case] = [
     ("iterats_iguals", "sign(x-y)", "0", NONE, FALSE),
     ("iterats_iguals", "sign(x)*Abs(y)/(Abs(x)+Abs(y))", "0", NONE, FALSE),
     ("algun_iterat_no_existeix", "sign(x)*Abs(y)/(Abs(x)+Abs(y))", "0", NONE, PROVED),
+    ("continua", "x**3/(x**2-x*y+y**2)", "0", G("4*r"), PROVED),
+    ("discontinua", "(x*y+y**2)/(2*x**2-2*x*y+y**2)", "0", P(("t", "t")), PROVED),
+    ("rectes_mateix_limit", "x**2*(y-x**2)/(x**4+(y-x**2)**2)", "0", NONE, FALSE),
+    ("rectes_mateix_limit", "x**3*(y-x**2)/(x**6+(y-x**2)**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "sqrt(x**4+x**2*y**2+y**4)", "0", NONE, PROVED),
+    ("parcials_existeixen", "log(1+x**2-x*y+y**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**2+y**2+sin(x)**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**2+y**2+1-cos(x))", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**4+y**2+x**2*y)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**4+y**2-2*x**2*y)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(x**2+y**2-1)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(exp(x)+exp(y))", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(exp(x)-1)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(exp(x**2+y**2)-1)", "0", NONE, PROVED),
+    ("parcials_existeixen", "sqrt(x**2+y**2+x)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "log(x**2+y**2-x+1)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*sqrt(x+10**6)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(x**2+y**2)/(y**2-x**3-x+1000)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/((x**2+y**2)*(x**2*y**2-3*x*y+3))", "0", NONE, PROVED),
+    ("classe_c2", "x**2/(1+x**2*y**2-2*x*y)", "0", NONE, UNDEFINED),
+    ("classe_c2", "x*y/(1+x**2*y**2)", "0", NONE, PROVED),
+    ("classe_c2", "1/(5+sin(x)+cos(y))", "1/6", NONE, PROVED),
+    ("diferenciable", "x**2*y**2/(x**2+y**4)", "0", G("r"), PROVED),
+    ("diferenciable", "x*y**2/(x**2+y**4)", "0", G("r"), FALSE),
+    ("direccionals_existeixen", "x**2*y/(x**4+y**2)*exp(x)", "0", NONE, PROVED),
+    ("limit_no_existeix", "tan(x*y/(x**2+y**2))", "0", P(("t", "0"), ("t", "t")), PROVED),
+    ("limit_no_existeix", "log(2+x*y/(x**2+y**2))", "0", P(("t", "0"), ("t", "t")), PROVED),
+    ("limit_no_existeix", "asin(x*y/(x**2+y**2))", "0", P(("t", "t"), ("t", "0")), PROVED),
+    ("limit_no_existeix", "asin(2*x*y/(x**2+y**2))", "0", P(("t", "t"), ("t", "0")), PROVED),
+    ("limit_no_existeix", "asin(3*x*y/(x**2+y**2))", "0", P(("t", "t"), ("t", "0")), UNDEFINED),
+    ("limit_no_existeix", "sqrt(1+x*y/(x**2+y**2))", "0", P(("t", "t"), ("t", "0")), PROVED),
+    ("limit_no_existeix", "sqrt(1+3*x*y/(x**2+y**2))", "0", P(("t", "t"), ("t", "0")), UNDEFINED),
+    ("limit_no_existeix", "x/(Abs(x)+Abs(y))", "0", P(("t", "0"), ("0", "t")), PROVED),
+    ("limit_no_existeix", "x/(Abs(x)-2*Abs(y))", "0", P(("t", "0"), ("0", "t")), UNDEFINED),
+    ("limit_no_existeix", "x/(Abs(x)+y)", "0", P(("t", "0"), ("0", "t")), UNDEFINED),
+    ("limit_no_existeix", "x/(Abs(x)+y**2)", "0", P(("t", "0"), ("0", "t")), PROVED),
+    ("limit_no_existeix", "x**2/(x**2+Abs(y-x**2))", "0", P(("t", "t**2"), ("0", "t")), PROVED),
+    ("limit_no_existeix", "x**2/(Abs(x-1)+Abs(y))", "0", P(("t", "t**2"), ("0", "t")), UNDEFINED),
+    ("limit_no_existeix", "(x**2+y**2)/sin(x**2+y**2)", "0", P(("t", "t**2"), ("0", "t")), UNDEFINED),
+    ("limit_no_existeix", "x*y/sin(x**2+y**2+1)", "0", P(("t", "t**2"), ("0", "t")), UNDEFINED),
+    ("continua", "x*y/cbrt(x**2+y**2)", "0", G("r"), PROVED),
+    ("continua", "x/cbrt(x-y**3)", "0", G("r"), UNDEFINED),
+    ("continua", "x*y/(Abs(x)+Abs(y))", "0", G("r"), PROVED),
+    ("iterats_iguals", "x*y/(x**2+y**2+x**2*y**2)", "0", NONE, PROVED),
+    ("iterats_diferents", "x**2/(x**2+Abs(y))", "0", NONE, PROVED),
+    ("minim_condicionat", "x**2+y**2+x*y", "0", NONE, PROVED),
+    ("algun_iterat_no_existeix", "x*sign(y)/(1+x**2+y**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "1/sqrt(1+x**2)", "1", NONE, PROVED),
+    ("creuades_diferents", "x*y*(x**2-y**2)/(x**2+y**2)/(1+x**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**2+y**2+(x-5)**2*y**2*x**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y*((x-3)**2)**(-1/2)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(x**2-2*sqrt(2)*x*y+2*y**2)", "0", NONE, NOT_SHOWN),
+    ("parcials_existeixen", "x*y/(x**2+y**2-2*sqrt(2)*x-2*sqrt(3)*y+5)", "0", NONE, NOT_SHOWN),
+    ("parcials_existeixen", "y/(x-sqrt(2))**2", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/((x-exp(1))**2+(y-1)**2)", "0", NONE, NOT_SHOWN),
+    ("parcials_existeixen", "x*y/(x**2+sqrt(2)*y**2)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(x**2+y**2+x*y*atan(x)/3)", "0", NONE, PROVED),
+    ("parcials_existeixen", "x*y/(exp(x**2+y**2)-5)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(exp(x*y)-1)", "0", NONE, UNDEFINED),
+    ("parcials_existeixen", "x*y/(1-exp(-x**2-y**2))", "0", NONE, PROVED),
 ]
 
 
@@ -560,11 +620,66 @@ def test_known_answers(kind: PropertyKind, function: str, value: str, certificat
         assert v.status == "falla" and v.invalid_function, v.detail
 
 
-# f is a function off the origin only as far as the points tried say: the property may be exact, the verdict is not.
+# The challenges ask for a function on the whole plane: a pole, an edge or a hole counts wherever it is.
+FAR_FROM_THE_ORIGIN = [
+    "y/(x-2)**2",
+    "y/(x-7)**2",
+    "y/(x-1/3)**2",
+    "y/(x-sqrt(2))**2",
+    "y/(x-1000)**2",
+    "y/(x-100000)",
+    "y/(x**2-10000)**2",
+    "y/(x+y-50)**2",
+    "y/(x*y-37)**2",
+    "y/(x**2+y**2-400)**2",
+    "y/((x-2)**2+(y-3)**2)",
+    "y/((x-1/3)**2+(y-5/7)**2)",
+    "y/((x-100)**2+y**2)",
+    "x*sqrt(100-x)",
+    "x*sqrt(1000000-x**2-y**2)",
+    "x*log(50-y)-0",
+    "x*log((x-30)**2)",
+    "x*sqrt((x-5)**3)",
+    "y*tan(x/100)",
+    "y*asin(x/1000)",
+    "y/(exp(x)-5)**2",
+    "y/(x**3-2)**2",
+    "y/(x**4+x-40)**2",
+    "y*(x-2)**(-2)",
+    "y/Abs(x-2)",
+    "y/sqrt((x-2)**2)",
+    "y/(1-exp(-(x-3)**2))",
+    "(x-2)*y/(x-2)",
+    "y*exp(1/(x-2)**2)",
+    "y*sin(1/(x-9))",
+    "y*atan(1/(x-20))",
+    "y*sign(1/(x-3))",
+    "y/Max(0,x-90)",
+    "y/log(2+x**2)/(x-60)**2",
+]
+
+
+@pytest.mark.parametrize("function", FAR_FROM_THE_ORIGIN)
+def test_the_domain_is_the_whole_plane(function: str) -> None:
+    v = decide("parcials_existeixen", function, "0", NONE)
+    assert v.status == "falla" and v.invalid_function, v.detail
+
+
+@pytest.mark.parametrize("function", ["y/(cos(x)-2*cos(x/7))", "x/(2+sin(x)+cos(y))", "y/(exp(x)+exp(-x)-2+(y-90)**2)"])
+def test_a_domain_that_is_not_decided_certifies_nothing(function: str) -> None:
+    for kind in ("parcials_existeixen", "classe_c2"):
+        assert decide(kind, function, "0", NONE).status not in ("ok", "plausible")
+
+
 @pytest.mark.parametrize("function", ["x*y/(x**2+y**2+x*y*sin(x)/9)", "x*y/(x**2+y**2+x*y*cos(x+y)/3)"])
-def test_a_domain_that_is_only_sampled_is_never_a_proof(function: str) -> None:
-    v = decide("discontinua", function, "0", P(("t", "t")))
-    assert v.status == "plausible" and not v.invalid_function, v.detail
+def test_a_bounded_factor_in_the_denominator_does_not_stop_the_proof(function: str) -> None:
+    assert decide("discontinua", function, "0", P(("t", "t"))).status == "ok"
+
+
+# f is 0 on both axes, and both iterated limits are 1: they depend on the values near the axes, not on them.
+def test_iterated_limits_do_not_look_at_the_axes() -> None:
+    v = decide("iterats_iguals", "sign(Abs(x*y))", "0", NONE)
+    assert v.status == "ok" and "valen $1$" in v.detail
 
 
 def test_a_bound_checked_at_points_is_never_a_proof() -> None:

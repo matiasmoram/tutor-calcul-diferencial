@@ -7,6 +7,7 @@ from collections.abc import Iterable
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.one_variable import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.plane import Found, never_zero_off_origin
 from core.shared.math.sympy_checks import SYMBOLS
 
 X, Y = SYMBOLS["x"], SYMBOLS["y"]
@@ -94,6 +95,53 @@ def positive_off_origin(e: sp.Basic) -> bool:
     ):
         return True
     return _positive_quasi_homogeneous(e)
+
+
+def positive_against_the_worst_case(e: sp.Expr) -> bool:
+    """x^2 + y^2 + x y sin(x)/9 > 0 off the origin, because x^2 + y^2 - |x y|/9 is: every bounded factor (a sine, an
+    arctangent) is given the value of its range that makes its term smallest."""
+    below: list[sp.Expr] = []
+    for term in sp.Add.make_args(e):
+        bounded = [f for f in sp.Mul.make_args(term) if not f.is_algebraic_expr(X, Y)]
+        rest = sp.Mul(*(f for f in sp.Mul.make_args(term) if f not in bounded))
+        if not bounded:
+            below.append(term)
+            continue
+        lo, hi = value_range(sp.Mul(*bounded))
+        size = _largest((abs(lo), abs(hi)))
+        if never_negative(rest) and lo.is_finite:
+            below.append(_rational_below(lo) * rest)
+        elif size.is_finite:
+            below.append(_rational_below(-size) * sp.Abs(rest))
+        else:
+            return False
+    bound = sp.Add(*below)
+    return bound.subs({X: 1, Y: 1}).is_positive is True and never_zero_off_origin(bound).holds is True
+
+
+def _rational_below(v: sp.Expr) -> sp.Expr:
+    """`plane` reads rational coefficients: for -pi/2, a rational number a little smaller."""
+    return v if v.is_Rational else sp.Rational(sp.floor(1000 * v), 1000)
+
+
+def common_zero(e: sp.Expr) -> Found:
+    """For a sum of terms that are never negative, as |x - y| + sqrt(x^2 + y^4): it is 0 where all of them are."""
+    terms = sp.Add.make_args(e)
+    if len(terms) < 2 or not all(never_negative(t) for t in terms):
+        return Found(None)
+    cores = [_core(t) for t in terms]
+    found = never_zero_off_origin(sp.Add(*(c**2 for c in cores if c is not None)))
+    return found if found.holds or None not in cores else Found(None)
+
+
+def _core(e: sp.Basic) -> sp.Expr | None:
+    """A polynomial that is 0 exactly where e is; None when there is no clear one."""
+    if isinstance(e, sp.Abs) or (isinstance(e, sp.Pow) and e.exp.is_number and e.exp.is_positive):
+        return _core(e.args[0])
+    if isinstance(e, sp.Mul):
+        cores = [_core(a) for a in e.args]
+        return None if None in cores else sp.Mul(*(c for c in cores if c is not None))
+    return e if isinstance(e, sp.Expr) and e.is_polynomial(X, Y) else None
 
 
 def _zero_only_at(e: sp.Basic, var: sp.Symbol) -> bool:

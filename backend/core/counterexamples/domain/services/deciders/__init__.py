@@ -46,7 +46,7 @@ from core.counterexamples.domain.services.deciders.limits import (
 from core.counterexamples.domain.services.deciders.numeric import number
 from core.counterexamples.domain.values.properties import PropertyKind
 from core.counterexamples.domain.values.submission import PropertyCheck
-from core.counterexamples.domain.values.verdict import PropertyVerdict, VerdictStatus
+from core.counterexamples.domain.values.verdict import PASSING, PropertyVerdict, VerdictStatus
 
 __all__ = ["check_property", "undecided"]
 
@@ -84,8 +84,9 @@ _DECIDERS: Mapping[PropertyKind, Callable[[Ctx], tuple[VerdictStatus, str]]] = {
 
 
 _SIMPLER = "Prova d'escriure la mateixa funció d'una manera més simple."
-_DOMAIN_SAMPLED = (
-    "Que $f$ estigui definida a tot arreu fora de l'origen només s'ha comprovat en punts, no està demostrat."
+_DOMAIN_OPEN = (
+    "No s'ha pogut demostrar que $f$ estigui definida a tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$, i sense això no es pot "
+    "donar per bona cap propietat. Escriu els denominadors, les arrels i els logaritmes d'una manera més simple."
 )
 
 
@@ -102,8 +103,8 @@ def check_property(check: PropertyCheck) -> PropertyVerdict:
             raise InvalidFunction("$f(0,0)$ ha de ser un nombre real.")
         proved = check_defined(ctx.g, parse_as_typed(check.function))
         status, detail = _DECIDERS[check.kind](ctx)
-        if status == "ok" and not proved:
-            status, detail = "plausible", f"{detail} {_DOMAIN_SAMPLED}"
+        if status in PASSING and not proved:
+            status, detail = "indeterminat", _DOMAIN_OPEN
     except InvalidFunction as e:
         return PropertyVerdict(kind=check.kind, status="falla", detail=str(e), invalid_function=True)
     except BadFunction as e:

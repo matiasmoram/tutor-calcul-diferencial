@@ -8,8 +8,7 @@ from core.shared.domain.contract import catalan_alias
 from core.shared.domain.ids import TheoryItemId
 
 # "ok": decided exactly (one-variable limits, an equality sympy simplifies). "plausible": rests on sampling (a radial
-# bound checked on a grid, directional derivatives in a generic direction plus a few fixed ones, f defined off the
-# origin only at the points tried). "falla": the
+# bound checked on a grid, directional derivatives in a generic direction plus a few fixed ones). "falla": the
 # certificate or the function does not have the property. "indeterminat": sympy could not decide, or no certificate.
 VerdictStatus = Literal["ok", "plausible", "falla", "indeterminat"]
 PASSING: frozenset[VerdictStatus] = frozenset({"ok", "plausible"})

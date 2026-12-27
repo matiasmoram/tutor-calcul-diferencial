@@ -83,7 +83,8 @@ def _whole_argument(turn: TurnReading) -> Plan:
 
 
 def _concept(turn: TurnReading) -> Plan | None:
-    """A question is answered first; a mistake in the same message comes back when the student shows work."""
+    """A question is answered first; a mistake in the same message comes back when the student shows work. Most are not
+    about a notion: «vaig bé?» is answered with what they wrote, and «per on començo?» with what the step is for."""
     if turn.diagnosis.intent != "pregunta_conceptual" or turn.target is None:
         return None
     extra = _concept_items(turn, turn.target)
@@ -91,7 +92,7 @@ def _concept(turn: TurnReading) -> Plan | None:
         action="explicar_concepte",
         reason="Pregunta conceptual." + (f" Teoria: {', '.join(extra)}." if extra else ""),
         target_step=turn.target,
-        hint_level=turn.current,
+        hint_level=0 if turn.diagnosis.disorientation == "en_cami" else max(turn.current, 1),
         extra_theory=extra,
     )
 

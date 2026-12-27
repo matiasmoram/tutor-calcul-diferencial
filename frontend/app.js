@@ -1219,6 +1219,7 @@ async function viewProfessorSessio(id) {
             p.nivell_pista ? badge(`pista ${p.nivell_pista}`) : null,
             p.moviment ? badge(LABELS.moviment[p.moviment] || p.moviment) : null,
             t.trace.fallback ? badge("resposta de reserva", "bad") : null,
+            t.trace.tolerat != null ? badge("enviada amb objeccions lleus", "warn") : null,
             rebutjats > 0 ? badge(`${rebutjats} ${rebutjats > 1 ? "esborranys rebutjats" : "esborrany rebutjat"}`, "warn") : null),
           el("p", { text: p.motiu })));
     })));
@@ -1659,7 +1660,7 @@ function renderSummary() {
   return card;
 }
 
-function renderAttempt(a, i) {
+function renderAttempt(a, i, tolerat) {
   if (!a.missatge) {
     return el("div", { class: "attempt rejected" },
       el("div", { class: "section-title", text: `Esborrany ${i + 1}: error` }),
@@ -1667,7 +1668,7 @@ function renderAttempt(a, i) {
   }
   const ok = !a.determinista.length && a.llm && a.llm.veredicte === "ok";
   const node = el("div", { class: `attempt ${ok ? "ok" : "rejected"}` },
-    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : "rebutjat"}` }),
+    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : tolerat ? "enviat amb objeccions lleus" : "rebutjat"}` }),
     math(el("div", { class: "draft", text: a.missatge })));
   const problems = [...a.determinista.map((p) => `[regla] ${p}`)];
   if (a.llm && a.llm.veredicte !== "ok") {
@@ -1713,13 +1714,13 @@ function renderTrace(t, open) {
     el("div", { class: "section-title", text: "3. Contingut permès" }),
     el("pre", { class: "block", text: t.contingut_permes }),
     el("div", { class: "section-title", text: "4. Redacció i guardià" }),
-    ...t.intents.map(renderAttempt),
+    ...t.intents.map((a, i) => renderAttempt(a, i, t.tolerat === i)),
     t.fallback ? badge("Resposta de reserva", "warn") : null,
     el("div", { class: "calls", text:
       [...t.crides.map((c) => `${c.stage} ${(c.latency_ms / 1000).toFixed(1)} s, ${c.input_tokens} + ${c.output_tokens} tokens`),
         `Total ${(t.latencia_ms / 1000).toFixed(1)} s`].join("\n") }));
 
-  const rejected = t.intents.filter((a) => !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
+  const rejected = t.intents.filter((a, i) => i !== t.tolerat && !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
   const summary = el("summary", {},
     el("span", { class: "n", text: `Torn ${t.torn}` }),
     badge(LABELS.desorientacio[d.nivell_desorientacio], LABELS.desorientacioClass[d.nivell_desorientacio]),

@@ -26,6 +26,11 @@ class Viewer(BaseModel):
         """Whoever runs the tool pays for a generation, so entering an activity as a professor is not enough."""
         return self.operator or policy == "tothom"
 
+    @property
+    def has_daily_limits(self) -> bool:
+        """The daily limits are for students: not for a professor, nor for whoever runs the tool."""
+        return not self.sees_solutions
+
     def must_enter(self, policy: AccessPolicy) -> bool:
         return policy == "lti" and self.access is None and not self.operator
 

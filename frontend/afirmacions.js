@@ -260,16 +260,15 @@ async function cfCarregar({ nova = false, repren = false } = {}) {
     cfRender();
   } catch (err) {
     if (cfStale(req, hash)) return;
-    // 403/409: the server refuses to generate (not allowed, or one already being generated): its message, as is.
-    const refusal = err.status === 403 || err.status === 409;
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!CF.busy) cfCarregar({ nova, repren }); });
     // A quiz that does not open again must not close the page in this tab.
     const deNou = oberta && CF.disp[CF.dificultat] ? boto("Comença'n un altre", () => { if (!CF.busy) cfCarregar(); }) : null;
+    const preparats = nova && CF.disp[CF.dificultat] ? boto("Torna als que ja hi ha", () => { if (!CF.busy) cfCarregar({ repren: true }); }) : null;
     full.replaceChildren(el("div", { class: "empty", role: "alert" },
-      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el qüestionari.` }),
-      refusal ? null : el("p", { class: "muted", text: err.message }),
-      refusal ? null : torna, deNou));
+      el("p", { text: err.refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el qüestionari.` }),
+      err.refusal ? null : el("p", { class: "muted", text: err.message }),
+      err.refusal ? null : torna, deNou, preparats));
   } finally {
     atura();
     if (req === CF.req) cfBusy(false);

@@ -269,6 +269,7 @@ def test_a_whole_local_start_without_a_key_seeds_warns_and_logs_its_configuratio
 ) -> None:
     monkeypatch.delenv("RENDER")
     monkeypatch.delenv("OPENAI_API_KEY")
+    monkeypatch.setenv("TUTOR_GENERATIONS_PER_DAY", "5")
     lines: list[str] = []
     sink = logger.add(lambda message: lines.append(message.strip()), level="INFO", format="{level} {message}")
     try:
@@ -281,6 +282,7 @@ def test_a_whole_local_start_without_a_key_seeds_warns_and_logs_its_configuratio
     assert "WARNING OPENAI_API_KEY is not set (LLM_PROVIDER=openai)" in lines
     [config] = [line for line in lines if line.startswith("INFO config: ")]
     assert "provider=openai models=diagnosis=" in config and "production=off demo=off" in config
+    assert "generations_per_day=5 answers_per_day=off" in config
     assert f"database=sqlite:{startup_env.as_posix()}" in config and "secret" not in config
 
 

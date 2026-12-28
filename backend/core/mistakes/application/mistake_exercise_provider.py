@@ -15,6 +15,10 @@ from core.shared.domain.single_flight import SingleFlight
 type MistakeGenerations = SingleFlight[tuple[str, str, Difficulty, Layout], MistakeDocument]
 
 
+def _key(source: MistakeSource, difficulty: Difficulty, layout: Layout) -> tuple[str, str, Difficulty, Layout]:
+    return (source.kind, str(source.id), difficulty, layout)
+
+
 class ProvidedMistakeExercise(BaseModel):
     exercise: MistakeDocument
     generated_now: bool
@@ -52,10 +56,12 @@ class MistakeExerciseProvider:
     async def needs_generation(
         self, source: MistakeSource, difficulty: Difficulty, fresh: bool = False, layout: Layout = "sencer"
     ) -> bool:
-        """Whether `get_or_generate` will call the model (the API checks the provider key first)."""
+        """Whether `get_or_generate` will call the model (the API checks the provider key first): not when it opens a
+        stored document or waits for the generation another request started."""
         if not self._can_generate(layout):
             return False
-        return fresh or not await self.is_ready(source, difficulty, layout)
+        wanted = fresh or not await self.is_ready(source, difficulty, layout)
+        return wanted and not self._generations.in_flight(_key(source, difficulty, layout))
 
     async def get_or_generate(
         self,
@@ -75,8 +81,9 @@ class MistakeExerciseProvider:
             return ProvidedMistakeExercise(exercise=self._rng.choice(pool), generated_now=False)
         if not self._can_generate(layout):
             raise MistakeExerciseNotReadyException(source.id, difficulty)
-        key = (source.kind, str(source.id), difficulty, layout)
-        exercise = await self._generations.run(key, lambda: self._generate(source, difficulty, layout))
+        exercise = await self._generations.run(
+            _key(source, difficulty, layout), lambda: self._generate(source, difficulty, layout)
+        )
         return ProvidedMistakeExercise(exercise=exercise, generated_now=True)
 
     def _can_generate(self, layout: Layout) -> bool:

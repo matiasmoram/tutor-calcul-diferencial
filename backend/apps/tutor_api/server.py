@@ -26,6 +26,8 @@ from apps.tutor_api.endpoints import quizzes as quiz_endpoints
 from apps.tutor_api.endpoints import statistics as statistics_endpoints
 from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
 from apps.tutor_api.rate_limiter import RateLimiter
+from core.access.application.allowance_keeper import AllowanceKeeper
+from core.access.domain.exceptions import AllowanceSpentException, AnswersSpentException, GenerationsSpentException
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import PoolPropertyChecker, VerdictCache
 from core.counterexamples.infra.yaml_spec_source import YamlSpecSource
@@ -34,11 +36,12 @@ from core.course.infra.graph_files import GRAPH_FILE, NOTIONS_FILE, load_graph, 
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.application.pregenerated_importer import PregeneratedImporter as MistakesImporter
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
-from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
+from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository, SQLModelMistakeSessionRepository
 from core.proofs.infra.yaml_proof_source import YamlProofSource
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
-from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
+from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLModelQuizSessionRepository
+from core.shared.domain.clock import SystemClock
 from core.shared.domain.exceptions import DomainException
 from core.shared.domain.single_flight import SingleFlight
 from core.shared.llm.client import LLMClient, Stage
@@ -50,6 +53,7 @@ from core.shared.math.infra.sympy_pool import SympyCheckPool
 from core.shared.storage.schema_check import lacks
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.table_registry import register_all_tables
+from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
 from settings import BACKEND_DIR, ROOT_DIR, Config
 
 FRONTEND_DIR = ROOT_DIR / "frontend"
@@ -102,6 +106,7 @@ def _effective_config(cfg: Config, llm: LLMClient) -> str:
         f"provider={cfg.LLM_PROVIDER} models={models} database={_database_label(cfg.async_database_url)} "
         f"production={_on(cfg.PRODUCTION)} demo={_on(cfg.DEMO_MODE)} "
         f"professor_key={'set' if cfg.PROFESSOR_KEY else 'unset'} generation={cfg.GENERATION_POLICY} "
+        f"generations_per_day={cfg.GENERATIONS_PER_DAY or 'off'} answers_per_day={cfg.ANSWERS_PER_DAY or 'off'} "
         f"launch_url={cfg.launch_url or 'off'}"
     )
 
@@ -136,7 +141,8 @@ def _domain_error(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, DomainException)
     if exc.error_code >= 500:
         logger.warning("{} {} failed: {}", request.method, request.url.path, exc)
-    return JSONResponse({"detail": exc.message}, status_code=exc.error_code)
+    headers = {"Retry-After": str(exc.retry_after_s)} if isinstance(exc, AllowanceSpentException) else None
+    return JSONResponse({"detail": exc.message}, status_code=exc.error_code, headers=headers)
 
 
 def _validation_error(request: Request, exc: Exception) -> JSONResponse:
@@ -183,6 +189,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         logged = LoggedLLMClient(inner, SQLModelLLMCallRepository(sessions), log_prompts=cfg.LOG_PROMPTS)
         sympy = SympyCheckPool(max_workers=cfg.SYMPY_WORKERS, memory_limit_mb=cfg.SYMPY_WORKER_MEMORY_MB)
         verdicts = VerdictCache()
+        mistakes, quizzes = SQLModelMistakeSessionRepository(sessions), SQLModelQuizSessionRepository(sessions)
         # Spawns the workers and decides the authored examples in the background: /health answers meanwhile.
         warm_up = asyncio.create_task(_warm_sympy(sympy, verdicts, counterexamples, cfg.SYMPY_WARM_CACHE))
         app.state.tutor = AppState(
@@ -194,6 +201,22 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             llm=RetryingLLMClient(logged),
             limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE),
             global_limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE_GLOBAL),
+            generation_allowance=AllowanceKeeper(
+                cfg.GENERATIONS_PER_DAY,
+                [mistakes.generations_since, quizzes.generations_since],
+                GenerationsSpentException,
+                SystemClock(),
+            ),
+            answer_allowance=AllowanceKeeper(
+                cfg.ANSWERS_PER_DAY,
+                [
+                    SQLModelTutorSessionRepository(sessions).answers_since,
+                    mistakes.gradings_since,
+                    quizzes.gradings_since,
+                ],
+                AnswersSpentException,
+                SystemClock(),
+            ),
             sympy=sympy,
             counterexamples=counterexamples,
             verdict_cache=verdicts,

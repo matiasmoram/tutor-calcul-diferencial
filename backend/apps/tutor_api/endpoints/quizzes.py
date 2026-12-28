@@ -2,13 +2,16 @@
 
 import random
 from collections.abc import Iterable
+from contextlib import AbstractAsyncContextManager
 
 from fastapi import APIRouter, Depends
 
 from apps.tutor_api.dependencies import (
     AppState,
+    answer_use,
     domain_errors,
     ensure_api_key,
+    generation_use,
     get_config,
     get_course,
     get_llm,
@@ -103,6 +106,7 @@ def _get_grader(
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
     pool: SympyCheckPool = Depends(get_sympy_pool),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> AnswersGrader:
     return AnswersGrader(
         course,
@@ -112,6 +116,7 @@ def _get_grader(
         LLMClaimExtractor(llm),
         SympyCheckEvaluator(pool),
         SystemClock(),
+        use,
     )
 
 
@@ -132,6 +137,7 @@ async def start_quiz(
     body: NewQuizRequest,
     starter: QuizSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(generation_use),
     owner: SessionOwner | None = Depends(session_owner),
 ) -> QuizSessionResponse:
     request = QuizSessionStarterInput(
@@ -140,7 +146,10 @@ async def start_quiz(
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
             ensure_api_key(config)
-        started = await starter.start(request)
+            async with use:
+                started = await starter.start(request)
+        else:
+            started = await starter.start(request)
     return QuizSessionResponse.from_entity(started)
 
 

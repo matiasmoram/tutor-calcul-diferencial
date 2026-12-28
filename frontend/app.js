@@ -299,7 +299,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
+const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "mapa", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -472,7 +472,7 @@ async function viewTeoria() {
     el("header", { class: "page-head" },
       el("h1", { class: "title", text: "Teoria" }),
       el("div", { class: "tools" }, cerca,
-        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa" }),
+        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa del curs" }),
         el("a", { class: "btn small", href: data.problemes_pdf, target: "_blank", rel: "noopener", text: "Col·lecció de problemes (PDF)" }))),
     cap, ...temes);
 }
@@ -676,6 +676,7 @@ const PRACTICA = [
 const CONSULTA = [
   ["Visualitzador", "#/visual", "Gràfica, corbes de nivell i punts crítics d'una funció."],
   ["Teoria", "#/teoria", "Els resultats dels apunts, per temes."],
+  ["Mapa del curs", "#/teoria/mapa", "Tots els resultats en un dibuix: què es recolza en què."],
 ];
 
 async function continua() {

@@ -314,15 +314,32 @@ def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
 
 
 def sign_by_shape(e: sp.Expr) -> int | None:
-    """The sign of e, in positive variables, when its factors show it: t^2 (2 + sin(1/t)) is positive, and has no limit
-    over t^2."""
+    """The sign of e near 0, in positive variables, when its factors or its lowest power show it: t^2 (2 + sin(1/t)) + t^4 is
+    positive, and has no limit over t^2."""
     if isinstance(e, sp.Mul):
         factors = [sign_by_shape(a) for a in e.args]  # type: ignore[arg-type]
         return None if None in factors else math.prod(s for s in factors if s is not None)
     lowest, highest = value_range(e)
     if e.is_positive or lowest.is_extended_positive:
         return 1
-    return -1 if e.is_negative or highest.is_extended_negative else None
+    if e.is_negative or highest.is_extended_negative:
+        return -1
+    return _sign_of_lowest_power(e) if isinstance(e, sp.Add) and len(e.free_symbols) == 1 else None
+
+
+def _sign_of_lowest_power(e: sp.Add) -> int | None:
+    """For a sum of bounded functions times powers of t, when what multiplies the lowest power stays away from 0."""
+    (t,) = e.free_symbols
+    coefficients: dict[sp.Expr, sp.Expr] = {}
+    for term in e.args:
+        power = sp.Mul(*(f for f in sp.Mul.make_args(term) if f.as_base_exp()[0] == t))
+        q = power.as_base_exp()[1] if power != 1 else sp.Integer(0)
+        rest = term / power
+        if not q.is_Rational or not all(v.is_finite for v in value_range(rest)):
+            return None
+        coefficients[q] = coefficients.get(q, sp.Integer(0)) + rest
+    lowest, highest = value_range(min(coefficients.items())[1])
+    return 1 if _sign(lowest) == 1 else -1 if _sign(highest) == -1 else None
 
 
 def _sign_of_coefficient(c: sp.Expr) -> int | None:

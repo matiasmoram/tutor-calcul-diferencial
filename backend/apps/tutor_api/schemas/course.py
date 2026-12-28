@@ -8,7 +8,7 @@ from core.course.domain.entities.exercise import Exercise
 from core.course.domain.entities.problem_sheet import Problem, ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.entities.topic import Topic
-from core.course.domain.services.course_map import Neighbour, Neighbourhood
+from core.course.domain.services.course_map import CourseMap, Neighbour, Neighbourhood
 
 # The course PDFs, served under /pdf: citations open them at the cited page.
 THEORY_PDF = "Teoria/Càlcul_Diferencial_FME_Tema{topic}.pdf"
@@ -199,6 +199,19 @@ class TopicIndexResponse(BaseModel):
 class TheoryIndexResponse(BaseModel):
     temes: list[TopicIndexResponse]
     problemes_pdf: str
+
+
+class CourseMapResponse(BaseModel):
+    """What each item of the notes needs (`{item: [items]}`); a pair is only in the first of the three that says it."""
+
+    cita: dict[str, list[str]]
+    usa: dict[str, list[str]]
+    proposada: dict[str, list[str]]
+
+    @classmethod
+    def from_entity(cls, course_map: CourseMap) -> "CourseMapResponse":
+        links = course_map.links()
+        return cls(cita=links["cita"], usa=links["usa"], proposada=links["proposada"])
 
 
 class NeighbourResponse(BaseModel):

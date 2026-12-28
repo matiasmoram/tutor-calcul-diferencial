@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends
 from apps.tutor_api.dependencies import get_course, get_course_map
 from apps.tutor_api.schemas.course import (
     PROBLEMS_PDF,
+    CourseMapResponse,
     NeighbourhoodResponse,
     SheetResponse,
     SheetSummaryResponse,
@@ -41,6 +42,12 @@ async def theory_index(course: Course = Depends(get_course)) -> TheoryIndexRespo
 @router.get("/api/teoria/{item_id}")
 async def get_theory_item(item_id: str, course: Course = Depends(get_course)) -> TheoryItemResponse:
     return TheoryItemResponse.from_entity(course.theory_item(item_id))
+
+
+@router.get("/api/mapa")
+async def whole_map(course_map: CourseMap = Depends(get_course_map)) -> CourseMapResponse:
+    """What rests on what in the notes. Exercises are not in it: what they need is asked for one by one."""
+    return CourseMapResponse.from_entity(course_map)
 
 
 @router.get("/api/mapa/{node}")

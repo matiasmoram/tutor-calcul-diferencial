@@ -17,7 +17,7 @@ The UI says it is numerical: «El càlcul és numèric: orienta, no demostra.»
 | `frontend/visual.js` | `mountVisual`, `visualForExercise`, `viewVisual`, `visualLink`. |
 | `frontend/estudi.js` | `muntaEstudi`: the study dock, with the plot and the notes beside the work, and what a citation opens. |
 | `frontend/visual.css` | Layout and look, with the tokens of `style.css`. |
-| `scripts/frontend/*.test.mjs` | Node tests of `visual-core.js` and `visual-latex.js`: `node --test scripts/frontend/visual-core.test.mjs scripts/frontend/visual-latex.test.mjs`. |
+| `scripts/frontend/visual-*.test.mjs` | Node tests of `visual-core.js` and `visual-latex.js`: `node --test scripts/frontend/visual-core.test.mjs scripts/frontend/visual-latex.test.mjs`. |
 
 ## What the student sees
 

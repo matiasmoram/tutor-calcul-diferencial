@@ -56,7 +56,8 @@ def slopes_to_try(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
     special, complete = _special_slopes(on_line)
     if not special:
         return [], complete
-    return [*special, special[0] - 1, *starmap(_between, pairwise(special)), special[-1] + 1], complete
+    # The sectors first: their limits are easier for sympy, and one of them is often enough to refute the property.
+    return [special[0] - 1, *starmap(_between, pairwise(special)), special[-1] + 1, *special], complete
 
 
 def _between(low: sp.Expr, high: sp.Expr) -> sp.Expr:

@@ -358,7 +358,7 @@ SMALL_FALSE: list[Refuted] = [
         "(x-2*y)**2*(1+20*Abs(x)+20*Abs(y))/(10**5*(x**2+y**2))",
         "0",
         bound("r**(1/10)"),
-        r"Pel camí $(t, 0)$ tendeix a $\frac{1}{100000} \ne 0",
+        r"\ne 0$: la fita no pot ser certa",
     ),
     (
         "continua",

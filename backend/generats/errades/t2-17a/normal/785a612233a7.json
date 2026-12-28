@@ -1,0 +1,221 @@
+{
+  "id": "785a612233a7",
+  "exercici": "t2-17a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la hipòtesi",
+      "pas": "hipotesi",
+      "fragments": [
+        "Com que $E$ té punts interiors, existeix un punt $p\\in E$ que és interior a $E$. Per la definició de punt interior, existeix $r>0$ tal que $B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}\\subseteq E$.",
+        "Per tant, hi ha una bola oberta de radi $r>0$ centrada en $p$ i continguda en $E$."
+      ],
+      "fragments_errats": [
+        "Com que $E$ té punts interiors, existeix un punt $p\\in E$ que és interior a $E$. Per la definició de punt interior, existeix $r>0$ tal que $B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}\\subseteq E$.",
+        "Per tant, hi ha una bola oberta de radi $r>0$ centrada en $p$ i continguda en $E$; com que està continguda en el subespai $E$, aquesta bola també és un subespai vectorial."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "com que està continguda en el subespai $E$, aquesta bola també és un subespai vectorial",
+        "inici": 83,
+        "fi": 170,
+        "tipus": "logica",
+        "explicacio": "Ser subconjunt d'un subespai vectorial no implica heretar-ne l'estructura de subespai. Per exemple, amb $E=\\mathbb{R}^m$, $p=0$ i $r=1$, un vector $x$ de norma $1/2$ pertany a $B(0,1)$, però $3x$ no hi pertany.",
+        "correccio": "Cal dir només que hi ha una bola oberta de radi $r>0$ centrada en $p$ i continguda en $E$; no se'n pot deduir que la bola sigui un subespai vectorial.",
+        "pista": "En el cas $E=\\mathbb{R}^m$, $p=0$ i $r=1$, què obtens en multiplicar per $3$ un vector de norma $1/2$ de la bola?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 escriu correctament la hipòtesi mitjançant la definició de punt interior. Al fragment 2, l'existència de la bola continguda en $E$ és correcta, però és fals que aquesta bola sigui un subespai vectorial.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que està continguda en el subespai $E$, aquesta bola també és un subespai vectorial.",
+            "defensa": "Que $B(p,r)\\subseteq E$ només diu que la bola és un subconjunt d'un subespai, no que hereti la seva estructura. De fet, si $p\\neq 0$, aleshores $p\\in B(p,r)$ però, per a un escalar $\\lambda$ prou gran, $\\lambda p\\notin B(p,r)$. Si $p=0$ i $m\\geq 1$, es pot triar $v\\neq 0$ amb $\\|v\\|<r$ i després un $\\lambda$ tal que $\\|\\lambda v\\|\\geq r$; així, $v\\in B(0,r)$ però $\\lambda v\\notin B(0,r)$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Un subconjunt d'un subespai vectorial no és necessàriament un subespai. En particular, una bola oberta de radi finit en $\\mathbb{R}^m$ no és tancada per multiplicació per escalars i, si no està centrada a l'origen, pot ni tan sols contenir el vector zero."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29348,
+              "input_tokens": 4212,
+              "output_tokens": 3212,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4590,
+              "input_tokens": 2696,
+              "output_tokens": 612,
+              "cached_tokens": 2502
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}=E$",
+                "defensa": "De la definició de punt interior només es dedueix que existeix $r>0$ tal que $B(p,r)\\subseteq E$. No es pot defensar la igualtat: una bola oberta de radi finit no és un subespai vectorial, ja que no és tancada per multiplicació per escalars. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït erròniament la inclusió $B(p,r)\\subseteq E$ per la igualtat $B(p,r)=E$. La definició de punt interior no afirma que la bola coincideixi amb el conjunt."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, hi ha una bola oberta de radi $r>0$ centrada en $p$ que coincideix amb $E$.",
+                "defensa": "Aquesta afirmació és una reformulació directa de la igualtat $B(p,r)=E$ escrita al fragment anterior. Així, seria coherent si aquella igualtat fos certa, però hereta l'error anterior; amb la hipòtesi real només es pot afirmar que la bola està continguda en $E$. La defensa no aguanta respecte de les dades correctes.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que la bola coincideix amb $E$ hereta la igualtat incorrecta del fragment 1. La conclusió justificada és únicament que existeix una bola oberta centrada en $p$ i continguda en $E$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («tal que $B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}=E$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22175,
+              "input_tokens": 4340,
+              "output_tokens": 2361,
+              "cached_tokens": 4052
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6073,
+              "input_tokens": 2722,
+              "output_tokens": 726,
+              "cached_tokens": 2502
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que està continguda en el subespai $E$, aquesta bola també és un subespai vectorial.",
+                "defensa": "Que $B(p,r)\\subseteq E$ només diu que la bola és un subconjunt d'un subespai, no que hereti la seva estructura. De fet, si $p\\neq 0$, aleshores $p\\in B(p,r)$ però, per a un escalar $\\lambda$ prou gran, $\\lambda p\\notin B(p,r)$. Si $p=0$ i $m\\geq 1$, es pot triar $v\\neq 0$ amb $\\|v\\|<r$ i després un $\\lambda$ tal que $\\|\\lambda v\\|\\geq r$; així, $v\\in B(0,r)$ però $\\lambda v\\notin B(0,r)$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Un subconjunt d'un subespai vectorial no és necessàriament un subespai. En particular, una bola oberta de radi finit en $\\mathbb{R}^m$ no és tancada per multiplicació per escalars i, si no està centrada a l'origen, pot ni tan sols contenir el vector zero."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Traslladar la bola a l'origen",
+      "pas": "traslladar",
+      "fragments": [
+        "Prenem qualsevol $x\\in B(0,r)$; aleshores $\\|x\\|<r$. Com que $\\|(p+x)-p\\|=\\|x\\|<r$, obtenim $p+x\\in B(p,r)\\subseteq E$.",
+        "Així, per a tot $x\\in B(0,r)$, el punt traslladat $p+x$ pertany a $E$."
+      ],
+      "fragments_errats": [
+        "Prenem qualsevol $x\\in B(0,r)$; aleshores $\\|x\\|<r$. Com que $\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|=\\|x\\|<r$, obtenim $p+x\\in B(p,r)\\subseteq E$.",
+        "Així, per a tot $x\\in B(0,r)$, el punt traslladat $p+x$ pertany a $E$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Com que $\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|=\\|x\\|<r$",
+        "inici": 53,
+        "fi": 96,
+        "tipus": "calcul",
+        "explicacio": "La norma d'una diferència no és, en general, la diferència de les normes. Per exemple, amb $m=1$, $p=1$ i $x=-1/2$, tenim $\\|(p+x)-p\\|=1/2$, però $\\|p+x\\|-\\|p\\|=-1/2$.",
+        "correccio": "Cal simplificar primer el vector: $(p+x)-p=x$ i, per tant, $\\|(p+x)-p\\|=\\|x\\|<r$.",
+        "pista": "Calcula separadament $\\|(p+x)-p\\|$ i $\\|p+x\\|-\\|p\\|$ prenent $p=1$ i $x=-1/2$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea de traslladar la bola és correcta i la conclusió del fragment és certa, però el fragment 1 conté una igualtat falsa. N'hi ha prou de simplificar $(p+x)-p=x$. El fragment 2 resumeix correctament la conclusió resultant.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|=\\|x\\|<r$",
+            "defensa": "Es pot simplificar directament $(p+x)-p=x$ i, per tant, $\\|(p+x)-p\\|=\\|x\\|<r$. Tanmateix, la igualtat intermèdia $\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|$ no és certa en general; la desigualtat triangular inversa només dona $\\|p+x\\|-\\|p\\|\\leq \\|x\\|$. Per exemple, en $\\mathbb{R}$, amb $p=1$ i $x=-1$, el membre esquerre és $1$ i l'expressió intermèdia és $-1$. La defensa de la cadena escrita no aguanta, tot i que la conclusió es pot obtenir immediatament simplificant el vector.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'hi afirma una igualtat falsa entre normes. El pas correcte és $\\|(p+x)-p\\|=\\|x\\|<r$, sense introduir $\\|p+x\\|-\\|p\\|$. Amb aquesta correcció sí que se segueix que $p+x\\in B(p,r)\\subseteq E$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17559,
+              "input_tokens": 4213,
+              "output_tokens": 2128,
+              "cached_tokens": 4052
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6338,
+              "input_tokens": 2806,
+              "output_tokens": 745,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|=\\|x\\|<r$",
+                "defensa": "Es pot simplificar directament $(p+x)-p=x$ i, per tant, $\\|(p+x)-p\\|=\\|x\\|<r$. Tanmateix, la igualtat intermèdia $\\|(p+x)-p\\|=\\|p+x\\|-\\|p\\|$ no és certa en general; la desigualtat triangular inversa només dona $\\|p+x\\|-\\|p\\|\\leq \\|x\\|$. Per exemple, en $\\mathbb{R}$, amb $p=1$ i $x=-1$, el membre esquerre és $1$ i l'expressió intermèdia és $-1$. La defensa de la cadena escrita no aguanta, tot i que la conclusió es pot obtenir immediatament simplificant el vector.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'hi afirma una igualtat falsa entre normes. El pas correcte és $\\|(p+x)-p\\|=\\|x\\|<r$, sense introduir $\\|p+x\\|-\\|p\\|$. Amb aquesta correcció sí que se segueix que $p+x\\in B(p,r)\\subseteq E$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Usar l'estructura de subespai",
+      "pas": "subespai",
+      "fragments": [
+        "Tenim $p\\in E$ i $p+x\\in E$, i, com que $E$ és un subespai vectorial, és tancat per diferències. Per tant, $x=(p+x)-p\\in E$.",
+        "Com que això és cert per a qualsevol $x\\in B(0,r)$, concloem que $B(0,r)\\subseteq E$, amb el mateix radi $r>0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Aplica adequadament la definició de punt interior, trasllada la bola conservant-ne el radi i usa que el subespai és tancat per diferències per demostrar que $B(0,r)\\subseteq E$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2693,
+          "input_tokens": 2112,
+          "output_tokens": 335,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1201,
+          "input_tokens": 2202,
+          "output_tokens": 81,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412077.7080863
+}

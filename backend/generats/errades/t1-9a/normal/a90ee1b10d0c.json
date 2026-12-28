@@ -1,0 +1,182 @@
+{
+  "id": "a90ee1b10d0c",
+  "exercici": "t1-9a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Construir les successions",
+      "pas": "directa_construir",
+      "fragments": [
+        "Suposem que $x\\in \\operatorname{Fr}(A)$. Per la definició de punt frontera, per a cada $n\\geq 1$ tenim $B_{1/n}(x)\\cap A\\neq\\varnothing$ i $B_{1/n}(x)\\cap A^c\\neq\\varnothing$.",
+        "Triem $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$. Per tant, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<1/n$, $d(y_n,x)<1/n$ per a tot $n\\geq 1$."
+      ]
+    },
+    {
+      "titol": "Comprovar la convergència",
+      "pas": "directa_convergencia",
+      "fragments": [
+        "Sigui $\\varepsilon>0$ i triem $n_0\\in\\mathbb{N}$ tal que $n_0>1/\\varepsilon$. Si $n\\geq n_0$, aleshores $d(x_n,x)<1/n\\leq 1/n_0<\\varepsilon$ i, de la mateixa manera, $d(y_n,x)<1/n\\leq 1/n_0<\\varepsilon$.",
+        "Així, per la definició de convergència, $x_n\\to x$ i $y_n\\to x$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\varepsilon>0$ i triem $n_0\\in\\mathbb{N}$ tal que $n_0>\\varepsilon$. Si $n\\geq n_0$, aleshores $d(x_n,x)<1/n\\leq 1/n_0<\\varepsilon$ i, de la mateixa manera, $d(y_n,x)<1/n\\leq 1/n_0<\\varepsilon$.",
+        "Així, per la definició de convergència, $x_n\\to x$ i $y_n\\to x$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "triem $n_0\\in\\mathbb{N}$ tal que $n_0>\\varepsilon$. Si $n\\geq n_0$, aleshores $d(x_n,x)<1/n\\leq 1/n_0<\\varepsilon$",
+        "inici": 24,
+        "fi": 138,
+        "tipus": "desigualtat",
+        "explicacio": "De $n_0>\\varepsilon$ no se segueix que $1/n_0<\\varepsilon$, que és la desigualtat necessària per controlar les distàncies. Per exemple, si $\\varepsilon=1/2$ i $n_0=1$, es compleix $n_0>\\varepsilon$ però $1/n_0=1>\\varepsilon$.",
+        "correccio": "Cal triar $n_0\\in\\mathbb{N}$ tal que $n_0>1/\\varepsilon$; aleshores $1/n_0<\\varepsilon$ i la cadena de desigualtats és correcta.",
+        "pista": "Si $\\varepsilon=1/2$ i $n_0=1$, compara $n_0$ amb $\\varepsilon$ i després $1/n_0$ amb $\\varepsilon$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió del fragment 2 és certa, però la comprovació anterior conté una tria incorrecta de l'índex. Substituint $n_0>\\varepsilon$ per $n_0>1/\\varepsilon$, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "triem $n_0\\in\\mathbb{N}$ tal que $n_0>\\varepsilon$",
+            "defensa": "Cal comprovar si aquesta condició garanteix $1/n_0<\\varepsilon$. No ho fa: per exemple, si $\\varepsilon=0{,}1$, es pot triar $n_0=1$, que compleix $n_0>\\varepsilon$, però $1/n_0=1\\not<0{,}1$. La defensa no aguanta. Cal triar $n_0>1/\\varepsilon$ (o, equivalentment, prou gran perquè $1/n_0<\\varepsilon$).",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La tria indicada de $n_0$ no justifica la desigualtat posterior $1/n_0<\\varepsilon$. Per demostrar la convergència cal escollir $n_0\\in\\mathbb{N}$ amb $n_0>1/\\varepsilon$; aleshores, per a tot $n\\geq n_0$, sí que es té $d(x_n,x)<1/n\\leq 1/n_0<\\varepsilon$, i anàlogament per a $y_n$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16631,
+              "input_tokens": 5188,
+              "output_tokens": 1946,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7458,
+              "input_tokens": 3462,
+              "output_tokens": 836,
+              "cached_tokens": 3089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "triem $n_0\\in\\mathbb{N}$ tal que $n_0>\\varepsilon$",
+                "defensa": "Cal comprovar si aquesta condició garanteix $1/n_0<\\varepsilon$. No ho fa: per exemple, si $\\varepsilon=0{,}1$, es pot triar $n_0=1$, que compleix $n_0>\\varepsilon$, però $1/n_0=1\\not<0{,}1$. La defensa no aguanta. Cal triar $n_0>1/\\varepsilon$ (o, equivalentment, prou gran perquè $1/n_0<\\varepsilon$).",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La tria indicada de $n_0$ no justifica la desigualtat posterior $1/n_0<\\varepsilon$. Per demostrar la convergència cal escollir $n_0\\in\\mathbb{N}$ amb $n_0>1/\\varepsilon$; aleshores, per a tot $n\\geq n_0$, sí que es té $d(x_n,x)<1/n\\leq 1/n_0<\\varepsilon$, i anàlogament per a $y_n$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Implicació recíproca",
+      "pas": "reciproca",
+      "fragments": [
+        "Recíprocament, suposem que $x_n\\to x$ i $y_n\\to x$, amb $x_n\\in A$ i $y_n\\notin A$ per a tot $n$. Fixem un radi arbitrari $r>0$.",
+        "Per la convergència de $(x_n)$, existeix un índex $n$ tal que $d(x_n,x)<r$, de manera que $x_n\\in B_r(x)\\cap A$; igualment, existeix un índex $m$ tal que $d(y_m,x)<r$, i per tant $y_m\\in B_r(x)\\cap A^c$. Com que això val per a tot $r>0$, les dues interseccions són sempre no buides i, per tant, $x\\in\\operatorname{Fr}(A)$."
+      ],
+      "fragments_errats": [
+        "Recíprocament, suposem que $x_n\\to x$ i $y_n\\to x$, amb $x_n\\in A$ i $y_n\\notin A$ per a tot $n$. Fixem un radi arbitrari $r>0$.",
+        "Per la convergència de $(x_n)$, existeix un índex $n$ tal que $d(x_n,x)<r$, de manera que $x_n\\in B_r(x)\\cap A$; igualment, existeix un índex $m$ tal que $d(y_m,x)<r$, i per tant $y_m\\in B_r(x)\\cap A^c$. Com que les dues successions convergeixen a $x$, aquest és punt d'acumulació tant d'$A$ com d'$A^c$ i, per tant, $x\\in\\operatorname{Fr}(A)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "aquest és punt d'acumulació tant d'$A$ com d'$A^c$",
+        "inici": 253,
+        "fi": 303,
+        "tipus": "logica",
+        "explicacio": "La convergència d'una successió de punts d'$A$ cap a $x$ no implica que $x$ sigui punt d'acumulació d'$A$, perquè cal que les boles continguin punts d'$A$ diferents de $x$. Per exemple, si $A=\\{0\\}$, $x=0$, $x_n=0$ i $y_n=1/n$, es compleixen totes les hipòtesis, però $0$ no és punt d'acumulació d'$A$.",
+        "correccio": "Cal dir que, per a tot $r>0$, $B_r(x)\\cap A$ i $B_r(x)\\cap A^c$ són no buides i concloure directament, per la definició de frontera, que $x\\in\\operatorname{Fr}(A)$.",
+        "pista": "Pren $A=\\{0\\}$, $x_n=0$ i $y_n=1/n$: quins punts conté $B_r(0)\\cap(A\\setminus\\{0\\})$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La implicació recíproca demostra correctament que qualsevol bola centrada en $x$ talla $A$ i $A^c$, i per tant estableix la conclusió. Només és incorrecta l'afirmació intermèdia, innecessària, que $x$ és punt d'acumulació de tots dos conjunts.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que les dues successions convergeixen a $x$, aquest és punt d'acumulació tant d'$A$ com d'$A^c$ i, per tant, $x\\in\\operatorname{Fr}(A)$.",
+            "defensa": "La convergència, juntament amb $x_n\\in A$ i $y_n\\in A^c$, garanteix que tota bola centrada en $x$ talla tant $A$ com $A^c$, però no garanteix que aquests punts siguin diferents de $x$, com exigeix la definició de punt d'acumulació. Per exemple, si $A=\\{0\\}$, $x=0$, $x_n=0$ i $y_n=1/n$, es compleixen totes les hipòtesis i $x\\in\\operatorname{Fr}(A)$, però $x$ no és punt d'acumulació d'$A$. La defensa de l'afirmació sobre els punts d'acumulació no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que l'existència d'una successió de punts d'$A$ convergent a $x$ impliqui que $x$ sigui punt d'acumulació d'$A$, perquè la successió pot tenir termes iguals a $x$; anàlogament per a $A^c$. Tanmateix, la conclusió $x\\in\\operatorname{Fr}(A)$ sí que queda demostrada directament pel que s'ha establert abans: per a l'$r>0$ arbitrari, $B_r(x)$ talla $A$ i $A^c$. Cal suprimir l'afirmació sobre l'acumulació i invocar directament la definició de frontera."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10135,
+              "input_tokens": 5189,
+              "output_tokens": 1230,
+              "cached_tokens": 5023
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6337,
+              "input_tokens": 3664,
+              "output_tokens": 673,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que les dues successions convergeixen a $x$, aquest és punt d'acumulació tant d'$A$ com d'$A^c$ i, per tant, $x\\in\\operatorname{Fr}(A)$.",
+                "defensa": "La convergència, juntament amb $x_n\\in A$ i $y_n\\in A^c$, garanteix que tota bola centrada en $x$ talla tant $A$ com $A^c$, però no garanteix que aquests punts siguin diferents de $x$, com exigeix la definició de punt d'acumulació. Per exemple, si $A=\\{0\\}$, $x=0$, $x_n=0$ i $y_n=1/n$, es compleixen totes les hipòtesis i $x\\in\\operatorname{Fr}(A)$, però $x$ no és punt d'acumulació d'$A$. La defensa de l'afirmació sobre els punts d'acumulació no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que l'existència d'una successió de punts d'$A$ convergent a $x$ impliqui que $x$ sigui punt d'acumulació d'$A$, perquè la successió pot tenir termes iguals a $x$; anàlogament per a $A^c$. Tanmateix, la conclusió $x\\in\\operatorname{Fr}(A)$ sí que queda demostrada directament pel que s'ha establert abans: per a l'$r>0$ arbitrari, $B_r(x)$ talla $A$ i $A^c$. Cal suprimir l'afirmació sobre l'acumulació i invocar directament la definició de frontera."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La demostració és correcta i completa. Prova les dues implicacions: construeix successions en $A$ i $A^c$ mitjançant boles de radi $1/n$, en justifica rigorosament la convergència a $x$ i, recíprocament, verifica la condició de frontera per a tot radi $r>0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4625,
+          "input_tokens": 2704,
+          "output_tokens": 651,
+          "cached_tokens": 2701
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1517,
+          "input_tokens": 2962,
+          "output_tokens": 98,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412539.9233575
+}

@@ -1,0 +1,192 @@
+{
+  "id": "23b6dda896d6",
+  "exercici": "T1.21",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric.",
+        "i) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és de Cauchy. ii) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és fitada. iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy i té una subsuccessió convergent, aleshores és convergent."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric.",
+        "i) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és de Cauchy. ii) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és fitada. iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és fitada i té una subsuccessió convergent, aleshores és convergent."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és fitada i té una subsuccessió convergent, aleshores és convergent",
+        "inici": 171,
+        "fi": 238,
+        "tipus": "hipotesi",
+        "explicacio": "En \\(\\mathbb{R}\\), la successió \\(x_n=(-1)^n\\) és fitada i la subsuccessió \\(x_{2k}=1\\) convergeix. Tanmateix, \\((x_n)_n\\) no convergeix, perquè les subsuccessions parella i senar tenen límits diferents.",
+        "correccio": "Els apunts exigeixen que \\((x_n)_{n\\in\\mathbb{N}}\\) sigui de Cauchy i tingui una subsuccessió convergent; amb aquestes hipòtesis, la successió és convergent.",
+        "pista": "Quin comportament tenen la successió \\(x_n=(-1)^n\\) i la seva subsuccessió d'índexs parells?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els apartats i) i ii) són correctes. L'apartat iii) és fals perquè exigeix només que la successió sigui fitada, quan cal que sigui de Cauchy.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és fitada i té una subsuccessió convergent, aleshores és convergent.",
+            "defensa": "Es podria intentar defensar la conclusió argumentant que la successió roman dins una regió fitada i que una part seva convergeix, però aquestes dades no controlen la resta de termes. Per exemple, en $\\mathbb{R}$, la successió $x_n=(-1)^n$ és fitada i té les subsuccessions constants $x_{2k}=1$ i $x_{2k+1}=-1$, que són convergents, però la successió completa no convergeix. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi que la successió és de Cauchy per la hipòtesi més feble que és fitada. L'enunciat resultant és fals: una successió fitada pot tenir una subsuccessió convergent sense convergir ella mateixa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 4924,
+              "input_tokens": 4199,
+              "output_tokens": 533,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3493,
+              "input_tokens": 2211,
+              "output_tokens": 441,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és fitada i té una subsuccessió convergent, aleshores és convergent.",
+                "defensa": "Es podria intentar defensar la conclusió argumentant que la successió roman dins una regió fitada i que una part seva convergeix, però aquestes dades no controlen la resta de termes. Per exemple, en $\\mathbb{R}$, la successió $x_n=(-1)^n$ és fitada i té les subsuccessions constants $x_{2k}=1$ i $x_{2k+1}=-1$, que són convergents, però la successió completa no convergeix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi que la successió és de Cauchy per la hipòtesi més feble que és fitada. L'enunciat resultant és fals: una successió fitada pot tenir una subsuccessió convergent sense convergir ella mateixa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera afirmació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\lim_{n\\to\\infty}x_n=x$. Donat $\\varepsilon>0$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x)<\\frac{\\varepsilon}{2}$ per a tot $n\\geq n_0$.",
+        "Si $p,q\\geq n_0$, per la desigualtat triangular, $d(x_p,x_q)\\leq d(x_p,x)+d(x,x_q)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Això estableix que $(x_n)_n$ és de Cauchy."
+      ]
+    },
+    {
+      "titol": "Segona afirmació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $(x_n)_n$ convergeix a $x$. Prenent $\\varepsilon=1$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x)<1$ per a tot $n\\geq n_0$.",
+        "Definim $R=\\max\\{d(x_1,x),d(x_2,x),\\ldots,d(x_{n_0-1},x),1\\}$, on, si $n_0=1$, prenem simplement $R=1$. Aleshores $d(x_n,x)\\leq R$ per a tot $n\\in\\mathbb{N}$, i això estableix que $(x_n)_n$ és fitada."
+      ]
+    },
+    {
+      "titol": "Tercera afirmació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $(x_n)_n$ és de Cauchy i que una subsuccessió $(x_{n_k})_k$ convergeix a $x$. Donat $\\varepsilon>0$, existeix $n_1\\in\\mathbb{N}$ tal que $d(x_p,x_q)<\\frac{\\varepsilon}{2}$ per a tots $p,q\\geq n_1$.",
+        "Com que $x_{n_k}\\to x$, existeix $k_0\\in\\mathbb{N}$ tal que $d(x_{n_k},x)<\\frac{\\varepsilon}{2}$ per a tot $k\\geq k_0$. Escollim $k\\geq k_0$ prou gran perquè $n_k\\geq n_1$.",
+        "Per a tot $n\\geq n_1$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Això estableix que $x_n\\to x$ i, per tant, que $(x_n)_n$ és convergent."
+      ],
+      "fragments_errats": [
+        "Suposem que $(x_n)_n$ és de Cauchy i que una subsuccessió $(x_{n_k})_k$ convergeix a $x$. Donat $\\varepsilon>0$, existeix $n_1\\in\\mathbb{N}$ tal que $d(x_p,x_q)<\\frac{\\varepsilon}{2}$ per a tots $p,q\\geq n_1$.",
+        "Com que $x_{n_k}\\to x$, existeix $k_0\\in\\mathbb{N}$ tal que $d(x_{n_k},x)<\\frac{\\varepsilon}{2}$ per a tot $k\\geq k_0$. Escollim $k\\geq k_0$ prou gran perquè $n_k\\geq n_1$.",
+        "Per a tot $n\\geq k_0$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Això estableix que $x_n\\to x$ i, per tant, que $(x_n)_n$ és convergent."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "Per a tot $n\\geq k_0$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$",
+        "inici": 0,
+        "fi": 152,
+        "tipus": "pas_injustificat",
+        "explicacio": "El llindar $k_0$ controla l'índex de la subsuccessió, però no assegura que l'índex $n$ pertanyi a la cua de Cauchy, que comença a $n_1$. Per exemple, a $\\mathbb{R}$, si $x_1=100$ i $x_n=0$ per a $n\\geq2$, amb $x_{n_k}=x_{k+1}$ i $\\varepsilon=1$, podem prendre $k_0=1$ i $n_1=2$, però per a $n=1$ l'estimació indicada és falsa.",
+        "correccio": "Cal aplicar l'estimació per a tot $n\\geq n_1$, ja que tant $n$ com l'índex escollit $n_k$ han de ser almenys $n_1$ per usar la propietat de Cauchy.",
+        "pista": "En l'exemple $x_1=100$, $x_n=0$ per a $n\\geq2$ i $x_{n_k}=x_{k+1}$, quins llindars pots prendre per a $\\varepsilon=1$ i què obtens en provar $n=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració segueix l'estratègia correcta, però confon el llindar $k_0$ dels índexs de la subsuccessió amb el llindar $n_1$ dels índexs de la successió. Amb la correcció del llindar, la conclusió queda demostrada.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per a tot $n\\geq k_0$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$.",
+            "defensa": "S'ha escollit $k\\geq k_0$ de manera que $n_k\\geq n_1$, així que la propietat de Cauchy permet estimar $d(x_n,x_{n_k})<\\frac{\\varepsilon}{2}$ sempre que també $n\\geq n_1$. Tanmateix, de $n\\geq k_0$ no se segueix $n\\geq n_1$, perquè $k_0$ és un índex de la subsuccessió i no s'ha imposat cap relació entre $k_0$ i $n_1$. Es podria reparar prenent $n\\geq n_1$, o triant explícitament $k_0\\geq n_1$. Tal com està escrit, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'estimació de Cauchy aplicada a $d(x_n,x_{n_k})$ exigeix que tant $n$ com $n_k$ siguin almenys $n_1$. El segon requisit està garantit, però el primer no: només se suposa $n\\geq k_0$. Per tant, la desigualtat estricta i l'afirmació que val per a tot $n\\geq k_0$ no estan justificades. Caldria concloure-la per a tot $n\\geq n_1$ mantenint fix el $k$ escollit, o bé substituir el llindar per $N=\\max\\{n_1,k_0\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16711,
+              "input_tokens": 4205,
+              "output_tokens": 2095,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8455,
+              "input_tokens": 2796,
+              "output_tokens": 1031,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per a tot $n\\geq k_0$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$.",
+                "defensa": "S'ha escollit $k\\geq k_0$ de manera que $n_k\\geq n_1$, així que la propietat de Cauchy permet estimar $d(x_n,x_{n_k})<\\frac{\\varepsilon}{2}$ sempre que també $n\\geq n_1$. Tanmateix, de $n\\geq k_0$ no se segueix $n\\geq n_1$, perquè $k_0$ és un índex de la subsuccessió i no s'ha imposat cap relació entre $k_0$ i $n_1$. Es podria reparar prenent $n\\geq n_1$, o triant explícitament $k_0\\geq n_1$. Tal com està escrit, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'estimació de Cauchy aplicada a $d(x_n,x_{n_k})$ exigeix que tant $n$ com $n_k$ siguin almenys $n_1$. El segon requisit està garantit, però el primer no: només se suposa $n\\geq k_0$. Per tant, la desigualtat estricta i l'afirmació que val per a tot $n\\geq k_0$ no estan justificades. Caldria concloure-la per a tot $n\\geq n_1$ mantenint fix el $k$ escollit, o bé substituir el llindar per $N=\\max\\{n_1,k_0\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i les tres parts estan demostrades correctament. En particular, a iii) s’escull un terme fix de la subsuccessió amb índex prou gran, que permet aplicar simultàniament la propietat de Cauchy i la convergència de la subsuccessió.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8317,
+          "input_tokens": 1608,
+          "output_tokens": 1214,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1787,
+          "input_tokens": 2232,
+          "output_tokens": 127,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412267.0491178
+}

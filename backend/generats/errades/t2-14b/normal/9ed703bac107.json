@@ -1,0 +1,193 @@
+{
+  "id": "9ed703bac107",
+  "exercici": "t2-14b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $B$ com a antiimatge",
+      "pas": "antiimatge",
+      "fragments": [
+        "Definim $f:\\mathbb{R}^2\\to\\mathbb{R}$ per $f(x,y)=2x^2+3y^2$. Com que és una funció polinòmica, és contínua a tot $\\mathbb{R}^2$.",
+        "La condició que defineix $B$ equival a exigir que $f(x,y)\\in\\mathbb{N}$. Per tant, $B=f^{-1}(\\mathbb{N})$."
+      ],
+      "fragments_errats": [
+        "Definim $f:\\mathbb{R}^2\\to\\mathbb{R}$ per $f(x,y)=2x^2+3y^2$. Com que és una funció polinòmica, és contínua a tot $\\mathbb{R}^2$.",
+        "La condició que defineix $B$ equival a exigir que $f(x,y)\\geq 1$. Per tant, $B=f^{-1}([1,\\infty))$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "La condició que defineix $B$ equival a exigir que $f(x,y)\\geq 1$.",
+        "inici": 0,
+        "fi": 65,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat $f(x,y)\\geq 1$ no implica que $f(x,y)$ sigui un nombre natural. Per exemple, en el punt $(\\sqrt{3}/2,0)$ es té $f(x,y)=3/2\\geq 1$, però $3/2\\notin\\mathbb{N}$, de manera que l'antiimatge proposada és més gran que $B$.",
+        "correccio": "La condició equival a exigir que $f(x,y)\\in\\mathbb{N}$ i, per tant, $B=f^{-1}(\\mathbb{N})$.",
+        "pista": "Calcula $f(\\sqrt{3}/2,0)$ i compara si el valor obtingut compleix tant la desigualtat com la pertinença a $\\mathbb{N}$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La definició i la continuïtat de $f$ són correctes, però la identificació de l'antiimatge és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La condició que defineix $B$ equival a exigir que $f(x,y)\\geq 1$. Per tant, $B=f^{-1}([1,\\infty))$.",
+            "defensa": "La condició original és $f(x,y)\\in\\mathbb{N}$, no simplement $f(x,y)\\geq1$. Per exemple, per $(x,y)=(\\sqrt{3}/2,0)$ tenim $f(x,y)=3/2\\geq1$, però $3/2\\notin\\mathbb{N}$; per tant, aquest punt pertany a $f^{-1}([1,\\infty))$ però no a $B$. A més, si $0\\in\\mathbb{N}$, l'origen pertany a $B$ però no a aquesta antiimatge. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la condició discreta $f(x,y)\\in\\mathbb{N}$ per la desigualtat $f(x,y)\\geq1$. L'expressió correcta és $B=f^{-1}(\\mathbb{N})$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15196,
+              "input_tokens": 4782,
+              "output_tokens": 1812,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4758,
+              "input_tokens": 3230,
+              "output_tokens": 582,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La condició que defineix $B$ equival a exigir que $f(x,y)\\geq 1$. Per tant, $B=f^{-1}([1,\\infty))$.",
+                "defensa": "La condició original és $f(x,y)\\in\\mathbb{N}$, no simplement $f(x,y)\\geq1$. Per exemple, per $(x,y)=(\\sqrt{3}/2,0)$ tenim $f(x,y)=3/2\\geq1$, però $3/2\\notin\\mathbb{N}$; per tant, aquest punt pertany a $f^{-1}([1,\\infty))$ però no a $B$. A més, si $0\\in\\mathbb{N}$, l'origen pertany a $B$ però no a aquesta antiimatge. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la condició discreta $f(x,y)\\in\\mathbb{N}$ per la desigualtat $f(x,y)\\geq1$. L'expressió correcta és $B=f^{-1}(\\mathbb{N})$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "$\\mathbb{N}$ dins de $\\mathbb{R}$",
+      "pas": "n_tancat",
+      "fragments": [
+        "Si prenem $\\mathbb{N}=\\{1,2,3,\\ldots\\}$, el seu complementari és $\\mathbb{R}\\setminus\\mathbb{N}=(-\\infty,1)\\cup\\bigcup_{n\\geq 1}(n,n+1)$.",
+        "Tots aquests intervals són oberts i una unió arbitrària d'oberts és oberta, de manera que $\\mathbb{R}\\setminus\\mathbb{N}$ és obert. Per tant, $\\mathbb{N}$ és tancat a $\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Antiimatge d'un tancat",
+      "pas": "concloure",
+      "fragments": [
+        "Per la caracterització topològica de la continuïtat, l'antiimatge d'un conjunt tancat per una funció contínua definida a tot l'espai és tancada. Com que $f$ és contínua i $\\mathbb{N}$ és tancat, $B=f^{-1}(\\mathbb{N})$ és tancat a $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Per la caracterització topològica de la continuïtat, l'antiimatge d'un conjunt tancat per una funció contínua definida a tot l'espai és tancada. Com que $f$ és contínua i $\\mathbb{N}$ és tancat, $B=f^{-1}(\\mathbb{N})$ és compacte a $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$B=f^{-1}(\\mathbb{N})$ és compacte a $\\mathbb{R}^2$",
+        "inici": 195,
+        "fi": 246,
+        "tipus": "conclusio",
+        "explicacio": "L'antiimatge d'un tancat per una funció contínua és tancada, però això no implica que sigui compacta. De fet, per a cada $n\\in\\mathbb{N}$, el punt $(\\sqrt{n/2},0)$ pertany a $B$, de manera que $B$ no és fitat i, per Heine–Borel, no és compacte.",
+        "correccio": "Ha de dir que $B=f^{-1}(\\mathbb{N})$ és tancat a $\\mathbb{R}^2$.",
+        "pista": "Calcula $f(\\sqrt{n/2},0)$ per a $n\\in\\mathbb{N}$ i estudia la norma d'aquests punts quan $n$ creix."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament invoca correctament la propietat de les antiimatges de tancats, però la conclusió escrita és errònia. Cal concloure que $B$ és tancat a $\\mathbb{R}^2$, no compacte.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f$ és contínua i $\\mathbb{N}$ és tancat, $B=f^{-1}(\\mathbb{N})$ és compacte a $\\mathbb{R}^2$.",
+            "defensa": "La continuïtat de $f$ i el fet que $\\mathbb{N}$ sigui tancat permeten concloure que $B=f^{-1}(\\mathbb{N})$ és tancat, però no que sigui compacte. A més, en aquest cas concret $B$ no és fitat: per a cada $n\\in\\mathbb{N}$, el punt $(\\sqrt{n/2},0)$ pertany a $B$ perquè $f(\\sqrt{n/2},0)=n$, i les seves normes tendeixen a infinit. Com que tot compacte de $\\mathbb{R}^2$ és fitat, $B$ no és compacte. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la conclusió «tancat» per «compacte». L'antiimatge d'un tancat per una funció contínua és tancada, però no necessàriament compacta; de fet, aquest conjunt $B$ és no fitat i, per tant, no és compacte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9920,
+              "input_tokens": 4777,
+              "output_tokens": 1188,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (144 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7033,
+              "input_tokens": 4840,
+              "output_tokens": 782,
+              "cached_tokens": 4617
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3672,
+              "input_tokens": 3465,
+              "output_tokens": 469,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f$ és contínua i $\\mathbb{N}$ és tancat, $B=f^{-1}(\\mathbb{N})$ és compacte a $\\mathbb{R}^2$.",
+                "defensa": "La continuïtat de $f$ i el fet que $\\mathbb{N}$ sigui tancat permeten concloure que $B=f^{-1}(\\mathbb{N})$ és tancat, però no que sigui compacte. A més, en aquest cas concret $B$ no és fitat: per a cada $n\\in\\mathbb{N}$, el punt $(\\sqrt{n/2},0)$ pertany a $B$ perquè $f(\\sqrt{n/2},0)=n$, i les seves normes tendeixen a infinit. Com que tot compacte de $\\mathbb{R}^2$ és fitat, $B$ no és compacte. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la conclusió «tancat» per «compacte». L'antiimatge d'un tancat per una funció contínua és tancada, però no necessàriament compacta; de fet, aquest conjunt $B$ és no fitat i, per tant, no és compacte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica $B$ com l'antiimatge de $\\mathbb{N}$ per una funció polinòmica contínua, justifica que $\\mathbb{N}$ és tancat mitjançant l'obertura del seu complementari i aplica correctament que l'antiimatge d'un tancat per una funció contínua és tancada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2862,
+          "input_tokens": 2645,
+          "output_tokens": 376,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1369,
+          "input_tokens": 2761,
+          "output_tokens": 107,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412026.4065313
+}

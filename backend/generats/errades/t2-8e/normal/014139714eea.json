@@ -1,0 +1,190 @@
+{
+  "id": "014139714eea",
+  "exercici": "t2-8e",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "No continuïtat a tot el pla",
+      "pas": "no_continua",
+      "fragments": [
+        "Considerem el camí $x=y^3$, amb $y\\neq 0$. Aleshores $g(y^3,y)=\\frac{y^3y^2}{y^6+y^6}=\\frac{1}{2y}$, que no tendeix a $0=g(0,0)$ quan $y\\to0$.",
+        "Per la definició de continuïtat, $g$ no és contínua a l'origen i, per tant, no és contínua a $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Considerem el camí $x=y^3$, amb $y\\neq 0$. Aleshores $g(y^3,y)=\\frac{y^3y^2}{y^6+y^6}=\\frac{1}{2y}$, que no tendeix a $0=g(0,0)$ quan $y\\to0$.",
+        "Per la definició de continuïtat, $g$ no és contínua a l'origen i, per tant, no és contínua en cap punt de $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "no és contínua en cap punt de $\\mathbb{R}^2$",
+        "inici": 76,
+        "fi": 120,
+        "tipus": "conclusio",
+        "explicacio": "La manca de continuïtat a l'origen només implica que $g$ no és contínua en tot el seu domini, però no que sigui discontínua a cada punt. Per exemple, en un entorn de $(1,0)$ el denominador $x^2+y^6$ no s'anul·la, de manera que $g$ hi és contínua com a quocient de polinomis.",
+        "correccio": "Hauria de dir: «$g$ no és contínua a l'origen i, per tant, no és contínua a $\\mathbb{R}^2$».",
+        "pista": "Què passa amb la continuïtat de $g$ al punt $(1,0)$ si examines el denominador en un entorn d'aquest punt?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul al llarg del camí $x=y^3$ és correcte i demostra la discontinuïtat a l'origen. L'únic error és concloure que això comporta discontinuïtat en tots els punts, en lloc de concloure que la funció no és contínua en tot $\\mathbb{R}^2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i, per tant, no és contínua en cap punt de $\\mathbb{R}^2$.",
+            "defensa": "De la no continuïtat a l'origen només es dedueix que $g$ no és contínua com a funció en tot $\\mathbb{R}^2$, no pas que sigui discontínua a tots els punts. De fet, si $(x,y)\\neq(0,0)$, aleshores $x^2+y^6>0$ i $g(x,y)=\\frac{xy^2}{x^2+y^6}$ és un quocient de polinomis amb denominador no nul, de manera que és contínua en aquest punt. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat erròniament el quantificador: que $g$ falli en un punt implica que no és contínua a tot el pla, però no que no sigui contínua en cap punt. En realitat, $g$ és contínua a tots els punts de $\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6439,
+              "input_tokens": 5966,
+              "output_tokens": 776,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5429,
+              "input_tokens": 4025,
+              "output_tokens": 604,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i, per tant, no és contínua en cap punt de $\\mathbb{R}^2$.",
+                "defensa": "De la no continuïtat a l'origen només es dedueix que $g$ no és contínua com a funció en tot $\\mathbb{R}^2$, no pas que sigui discontínua a tots els punts. De fet, si $(x,y)\\neq(0,0)$, aleshores $x^2+y^6>0$ i $g(x,y)=\\frac{xy^2}{x^2+y^6}$ és un quocient de polinomis amb denominador no nul, de manera que és contínua en aquest punt. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat erròniament el quantificador: que $g$ falli en un punt implica que no és contínua a tot el pla, però no que no sigui contínua en cap punt. En realitat, $g$ és contínua a tots els punts de $\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Entendre la regió",
+      "pas": "regio",
+      "fragments": [
+        "Si $r>0$, com que $x=r\\cos\\varphi$ i $r=\\|(x,y)\\|$, la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta\\|(x,y)\\|$. Per a $r=0$ s'obté el punt $(0,0)$, de manera que $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\|(x,y)\\|\\}$.",
+        "A més, els punts $(t,0)$ amb $t\\neq0$ pertanyen a $D_\\delta$, ja que $|t|>\\delta|t|$ perquè $0<\\delta<1$, i poden aproximar-se a l'origen. Així, $(0,0)$ és un punt d'acumulació de $D_\\delta$."
+      ],
+      "fragments_errats": [
+        "Si $r>0$, com que $x=r\\cos\\varphi$ i $r=\\|(x,y)\\|$, la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta|y|$. Per a $r=0$ s'obté el punt $(0,0)$, de manera que $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta|y|\\}$.",
+        "A més, els punts $(t,0)$ amb $t\\neq0$ pertanyen a $D_\\delta$, ja que $|t|>0$ perquè $t\\neq0$, i poden aproximar-se a l'origen. Així, $(0,0)$ és un punt d'acumulació de $D_\\delta$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta|y|$",
+        "inici": 52,
+        "fi": 112,
+        "tipus": "logica",
+        "explicacio": "La condició polar implica $|x|>\\delta|y|$, però el recíproc no és cert. Per exemple, amb $\\delta=1/2$ i $(x,y)=(11/20,1)$ es té $|x|>\\delta|y|$, però $\\delta\\|(x,y)\\|=\\sqrt{521}/40>11/20$, de manera que el punt no pertany a $D_\\delta$.",
+        "correccio": "Cal mantenir l'equivalència $|\\cos\\varphi|>\\delta\\iff |x|>\\delta\\|(x,y)\\|$ i, per tant, $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\|(x,y)\\|\\}$.",
+        "pista": "Amb $\\delta=1/2$ i $(x,y)=(11/20,1)$, quins valors prenen $|x|$, $\\delta|y|$ i $\\delta\\|(x,y)\\|$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 descriu incorrectament la regió $D_\\delta$. El fragment 2, en canvi, és correcte: els punts $(t,0)$ amb $t\\ne0$ pertanyen realment a la regió original i, prenent $t\\to0$, demostren que l'origen n'és un punt d'acumulació.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta|y|$. Per a $r=0$ s'obté el punt $(0,0)$, de manera que $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta|y|\\}$.",
+            "defensa": "Com que $x=r\\cos\\varphi$ i, per a $r>0$, $r=\\sqrt{x^2+y^2}$, la condició original equival a $|x|/r>\\delta$, és a dir, $|x|>\\delta\\sqrt{x^2+y^2}$. No equival a $|x|>\\delta|y|$. De fet, eliminant l'arrel, la condició correcta també es pot escriure com $|x|>\\frac{\\delta}{\\sqrt{1-\\delta^2}}|y|$. Com que aquest coeficient és estrictament més gran que $\\delta$, la regió escrita conté punts que no pertanyen a $D_\\delta$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament el radi $r=\\sqrt{x^2+y^2}$ per $|y|$. La descripció cartesiana correcta és $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\sqrt{x^2+y^2}\\}$, no pas la regió indicada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19563,
+              "input_tokens": 5964,
+              "output_tokens": 2379,
+              "cached_tokens": 5806
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6702,
+              "input_tokens": 4202,
+              "output_tokens": 867,
+              "cached_tokens": 3816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta|y|$. Per a $r=0$ s'obté el punt $(0,0)$, de manera que $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta|y|\\}$.",
+                "defensa": "Com que $x=r\\cos\\varphi$ i, per a $r>0$, $r=\\sqrt{x^2+y^2}$, la condició original equival a $|x|/r>\\delta$, és a dir, $|x|>\\delta\\sqrt{x^2+y^2}$. No equival a $|x|>\\delta|y|$. De fet, eliminant l'arrel, la condició correcta també es pot escriure com $|x|>\\frac{\\delta}{\\sqrt{1-\\delta^2}}|y|$. Com que aquest coeficient és estrictament més gran que $\\delta$, la regió escrita conté punts que no pertanyen a $D_\\delta$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament el radi $r=\\sqrt{x^2+y^2}$ per $|y|$. La descripció cartesiana correcta és $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\sqrt{x^2+y^2}\\}$, no pas la regió indicada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar g dins la regió",
+      "pas": "fita",
+      "fragments": [
+        "Prenem $(x,y)\\in D_\\delta\\setminus\\{(0,0)\\}$ i posem $r=\\|(x,y)\\|$. Com que $|x|>\\delta r$ i $y^2\\leq r^2$, tenim $|g(x,y)|=\\frac{|x|y^2}{x^2+y^6}\\leq\\frac{|x|y^2}{x^2}=\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac{r}{\\delta}$.",
+        "Per tant, dins de $D_\\delta$ es compleix $|g(x,y)|<\\frac{\\|(x,y)\\|}{\\delta}$, i aquesta fita tendeix a $0$ quan $(x,y)\\to(0,0)$."
+      ]
+    },
+    {
+      "titol": "Concloure la continuïtat a la regió",
+      "pas": "concloure",
+      "fragments": [
+        "Donat $\\varepsilon>0$, si $(x,y)\\in D_\\delta$ i $0<\\|(x,y)\\|<\\varepsilon\\delta$, la fita anterior dona $|g(x,y)-g(0,0)|=|g(x,y)|<\\frac{\\|(x,y)\\|}{\\delta}<\\varepsilon$. Per tant, $\\lim_{(x,y)\\to(0,0),\\,(x,y)\\in D_\\delta}g(x,y)=0=g(0,0)$ i la restricció $g|_{D_\\delta}$ és contínua a l'origen.",
+        "En qualsevol altre punt de $D_\\delta$, el denominador $x^2+y^6$ és no nul, i $g$ és un quocient de polinomis continus; per tant, també ho és la seva restricció. Així, l'afirmació és certa: $g$ no és contínua a $\\mathbb{R}^2$, però $g|_{D_\\delta}$ és contínua a tota la regió $D_\\delta$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Demostra la no-continuïtat de g a l'origen mitjançant el camí x=y^3, descriu correctament la regió D_δ, prova que l'origen n'és un punt d'acumulació, obté una fita adequada per a g dins la regió i justifica la continuïtat de la restricció tant a l'origen com a la resta de punts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7559,
+          "input_tokens": 3430,
+          "output_tokens": 1064,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2046,
+          "input_tokens": 3953,
+          "output_tokens": 118,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412164.9382777
+}

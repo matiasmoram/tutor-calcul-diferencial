@@ -166,5 +166,5 @@ async def test_a_part_grading_sees_the_view_and_only_the_part_s_error() -> None:
     await LLMAnnotationGrader(llm).grade(problem_source(), view, located)
     request = llm.requests[Stage.MISTAKES_GRADING][0]
     assert f"[4] {PARTS[1][1][1]}" in request.user and "[6] Per tant el límit és $1$." in request.user
-    assert "[e2] fragment 6" in request.user and "[e1]" not in request.user
+    assert "[e2] paràgraf 6" in request.user and "[e1]" not in request.user
     assert request.schema is not None and '"enum": ["e2", "cap"]' in json.dumps(request.schema)

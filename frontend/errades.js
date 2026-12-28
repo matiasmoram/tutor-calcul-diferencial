@@ -174,7 +174,7 @@ function textFrag(n) {
   return a.fragments[n - a.primer_fragment];
 }
 
-const erFeina = () => `errades:${(E.item || E.ex).id}`;
+const erFeina = () => `errades:${(E.item || E.ex).id}:per_parts`;
 
 function triaDocuments(disp) {
   // What is ready, and the difficulty: the one this tab was on, if there is any.

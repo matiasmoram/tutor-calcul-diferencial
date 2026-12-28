@@ -185,7 +185,10 @@ def part_verification_schema(n_fragments: int) -> JsonObject:
 
 
 # The page numbers the text as paragraphs; «fragment» is a word of the prompts.
-_FOR_STUDENT: JsonObject = {"type": "string", "description": "Anomena els fragments «paràgraf 1», mai «fragment»."}
+_FOR_STUDENT: JsonObject = {
+    "type": "string",
+    "description": "Anomena els fragments «paràgraf 1», mai «fragment», i no hi escriguis cap codi (a1, e2).",
+}
 
 
 def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObject:

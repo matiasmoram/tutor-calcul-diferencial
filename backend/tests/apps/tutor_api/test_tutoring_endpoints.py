@@ -85,6 +85,23 @@ def test_the_theory_of_the_steps_is_named_only_once_the_exercise_is_closed() -> 
     assert open_.teoria == [] and closed.teoria == list(dict.fromkeys(theory)) and theory
 
 
+def test_a_closed_exercise_says_what_its_solution_rests_on_also_after_a_reload(
+    api: TestClient, scripted_llm: ScriptedLLMClient
+) -> None:
+    url = f"/api/sessions/{_start(api)}"
+    assert api.get(url).json()["sessio"]["progres"]["teoria"] == []
+    solved = diagnosis_json(
+        steps=dict.fromkeys(authored_course().exercise("t2-4c").step_ids, "completat"),
+        resultat_proposat="correcte",
+        resultat_justificat=True,
+    )
+    scripted_llm.then(Stage.DIAGNOSIS, solved).then(Stage.REPLY, {"text": "Molt bé, ja ho tens!"}).then(Stage.GUARD, OK)
+    progress = api.post(f"{url}/missatges", json={"text": "ho acoto per |x| i dona 0"}).json()["progres"]
+    assert progress["tancat"] and progress["teoria"]
+    assert api.get(url).json()["sessio"]["progres"] == progress
+    assert api.get(f"/api/sessions/{_start(api)}").json()["sessio"]["progres"]["teoria"] == []
+
+
 def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:
     sid = _start(api)
     sessions = SQLModelTutorSessionRepository(api.app.state.tutor.sessions)

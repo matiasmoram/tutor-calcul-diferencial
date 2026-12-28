@@ -527,6 +527,7 @@ function menu(open) {
 $("#menu-btn").addEventListener("click", () => menu(!$("#nav").classList.contains("open")));
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !$("#nav").classList.contains("open")) return;
+  e.preventDefault();  // it closes the menu and nothing else
   menu(false);
   $("#menu-btn").focus();
 });

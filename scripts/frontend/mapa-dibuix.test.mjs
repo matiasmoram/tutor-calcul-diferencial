@@ -69,6 +69,12 @@ test("names never overlap nor leave the drawing, and the first one always has it
   }
 });
 
+test("a name wider than the drawing is cut", () => {
+  const p = { ...pla(300), ample: 300, vora: 0 };
+  const [nom] = etiquetesMapa(p.marques.filter((m) => m.marca), () => "Derivades direccionals i jacobiana", (t) => t.length * 10, p);
+  assert.ok(nom.text.length <= 30 && nom.text.endsWith("…") && nom.text.startsWith("Derivades direccionals"));
+});
+
 test("a click takes the nearest mark within reach, never a tick", () => {
   const { marques } = pla(1000);
   const b = marques.find((m) => m.id === "B"), tic = marques.find((m) => m.id === "x");

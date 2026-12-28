@@ -26,18 +26,26 @@ function nomResultat(it) {
 const EXPONENTS = { r: "ʳ", n: "ⁿ", m: "ᵐ", p: "ᵖ", 1: "¹", 2: "²", 3: "³" };
 const nomMapa = (it) => (it.nom || nomResultat(it)).replace(/\^([rnmp123])(?!\w)/g, (_, e) => EXPONENTS[e]);
 
-$("#view-mapa").addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !e.target.closest(".mapa-cerca") && location.hash !== "#/teoria/mapa") location.hash = "#/teoria/mapa";
+document.addEventListener("keydown", (e) => {
+  // On the document: after opening an address the focus is nowhere yet.
+  if (e.key === "Escape" && !e.defaultPrevented && !e.target.closest(".mapa-cerca") && location.hash.startsWith("#/teoria/mapa/")) location.hash = "#/teoria/mapa";
 });
 
-let mapa = null;  // the page once built: { byId, dibuix, cerca, notes }
+let mapa = null;  // the page once built: { byId, graf, dibuix, cerca, notes }
+let muntant = null;  // its building, shared by the addresses visited meanwhile
 
 async function viewMapa(id) {
   show("mapa");
   crumbs([["Inici", "#/"], ["Teoria", "#/teoria"], ["Mapa", null]]);
   const req = routeReq;
   if (!mapa) $("#view-mapa").replaceChildren(el("div", { class: "mapa-full" }, carregant()));
-  const [veins] = await Promise.all([id ? api(`/api/mapa/${encodeURIComponent(id)}`) : null, mapa ? null : muntaMapa()]);
+  else if (id) {
+    // What the drawing already knows, at once; the words come after.
+    if (mapa.byId[id]) mapa.dibuix.mostra(mapa.dibuix.veins(id));
+    mapa.notes.replaceChildren(carregant());
+  }
+  muntant ??= muntaMapa().catch((err) => { muntant = null; throw err; });
+  const [veins] = await Promise.all([id ? api(`/api/mapa/${encodeURIComponent(id)}`) : null, muntant]);
   const exercici = id && EXERCICI.test(id) ? nomExercici(id) : null;
   const enunciat = exercici ? await enunciatMapa(id, exercici) : [];
   if (req !== routeReq) return;
@@ -66,7 +74,7 @@ async function muntaMapa() {
     href: (id) => `#/teoria/mapa/${id}`,
   });
   const cerca = cercaMapa(items, llistes);
-  const notes = el("aside", { class: "mapa-notes", "aria-label": "El que has triat" });
+  const notes = el("aside", { class: "mapa-notes", "aria-label": "Notes del mapa" });
   mapa = { byId, graf, dibuix, cerca, notes };
   $("#view-mapa").replaceChildren(
     el("div", { class: "mapa-full" },
@@ -166,12 +174,13 @@ function cercaMapa(items, llistes) {
   ];
   camp.addEventListener("input", () => {
     const paraules = plana(camp.value).split(/\s+/).filter(Boolean);
-    const bons = paraules.length ? tot.filter((x) => paraules.every((p) => x.clau.includes(p))).slice(0, 8) : [];
+    const tots = paraules.length ? tot.filter((x) => paraules.every((p) => x.clau.includes(p))) : [];
+    const bons = tots.slice(0, 8);
     trobats.replaceChildren(...bons.map((x) => el("li", {},
       el("a", { href: `#/teoria/mapa/${x.id}` }, el("span", { class: "mapa-etiqueta", text: x.etiqueta }), x.nom ? math(el("span", { text: x.nom })) : null))));
     trobats.classList.toggle("hidden", !bons.length);
-    cap.textContent = !paraules.length ? "" : bons.length ? `${bons.length} ${bons.length === 1 ? "coincidència" : "coincidències"}` : "Cap resultat ni exercici amb aquest nom.";
-    cap.classList.toggle("sr-only", bons.length > 0);
+    cap.textContent = !paraules.length ? "" : bons.length ? `${tots.length > bons.length ? `${bons.length} de ` : ""}${tots.length} ${tots.length === 1 ? "coincidència" : "coincidències"}` : "Cap resultat ni exercici amb aquest nom.";
+    cap.classList.toggle("sr-only", bons.length > 0 && bons.length === tots.length);
   });
   camp.addEventListener("keydown", (e) => {
     if (e.key === "Enter") trobats.querySelector("a")?.click();

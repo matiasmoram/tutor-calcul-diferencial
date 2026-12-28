@@ -83,11 +83,17 @@ function camiMapa(a, b, pas) {
 
 function etiquetesMapa(marques, nom, mida, { ample, pas, vora }) {
   // marques, the ones to name with the most important first; the name goes under its mark, one row lower if there is no room,
-  // and is left out if there is none there either. mida(text, id) is its width.
+  // and is left out if there is none there either. mida(text, id) is its width; one wider than the drawing is cut.
+  const cap = (text, id) => {
+    if (mida(text, id) <= ample - vora) return text;
+    let curt = text;
+    while (curt && mida(`${curt}…`, id) > ample - vora) curt = curt.slice(0, -1).trimEnd();
+    return `${curt}…`;
+  };
   const caixes = [], out = [];
   const files = pas > 80 ? [0, 16] : [0];
   for (const m of marques) {
-    const text = nom(m.id), w = mida(text, m.id);
+    const text = cap(nom(m.id), m.id), w = mida(text, m.id);
     const x = Math.max(vora, Math.min(ample - w, m.x - w / 2));
     for (const baixa of files) {
       const y = m.y + Math.max(m.r, 4) + 14 + baixa;
@@ -233,7 +239,7 @@ function muntaDibuix({ temes, graf, etiqueta, nom, href }) {
   svg.addEventListener("pointerleave", () => mira(null));
   svg.addEventListener("click", (e) => {
     // The marks are small: a click beside one, or a finger, takes the nearest.
-    if (e.target.closest("a") && e.detail === 0) return;  // Enter
+    if (e.target.closest("a") && (e.detail === 0 || e.ctrlKey || e.metaKey || e.shiftKey)) return;  // Enter, or another tab
     e.preventDefault();
     const m = sota(e, 24);
     if (m) location.hash = href(m.id);
@@ -244,11 +250,12 @@ function muntaDibuix({ temes, graf, etiqueta, nom, href }) {
     e.preventDefault();
     enllac[marcaVeina(pla.marques, id, e.key).id].focus();
   });
-  svg.addEventListener("focusin", (e) => {
+  // On the box, not on the drawing: with these listeners Chrome makes an <svg> one more stop of the Tab key.
+  node.addEventListener("focusin", (e) => {
     const a = e.target.closest("a");
     if (a?.matches(":focus-visible")) mira(a.dataset.id);
   });
-  svg.addEventListener("focusout", () => mira(null));
+  node.addEventListener("focusout", () => mira(null));
 
   new ResizeObserver(() => { if (svg.clientWidth !== pla?.ample) disposa(); }).observe(svg);
   document.fonts.addEventListener("loadingdone", pinta);  // the names are measured

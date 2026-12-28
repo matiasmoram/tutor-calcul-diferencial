@@ -9,7 +9,6 @@ from pydantic import BaseModel
 from core.course.domain.entities.course import Course
 from core.course.domain.entities.knowledge_graph import KnowledgeGraph
 from core.course.domain.values.edge import Edge, Layer
-from core.shared.domain.ids import TheoryItemId
 
 _SUREST_FIRST: tuple[Layer, ...] = ("cita", "usa", "proposada")
 
@@ -36,12 +35,12 @@ class CourseMap:
         self._meaning = self._notes.only(parts=["enunciat"])
         self._exercises = KnowledgeGraph(edges=statements)
 
-    def links(self) -> dict[Layer, dict[TheoryItemId, list[TheoryItemId]]]:
+    def links(self) -> dict[Layer, dict[str, list[str]]]:
         """What each item of the notes needs, for the drawing of the whole course: every pair once, in its surest layer."""
-        out: dict[Layer, dict[TheoryItemId, list[TheoryItemId]]] = {}
+        out: dict[Layer, dict[str, list[str]]] = {}
         seen: set[tuple[str, str]] = set()
         for layer in _SUREST_FIRST:
-            items = out[layer] = {}
+            items = out.setdefault(layer, {})
             for e in self._notes.only(layers=[layer]).edges:
                 if (e.source, e.target) not in seen:
                     seen.add((e.source, e.target))

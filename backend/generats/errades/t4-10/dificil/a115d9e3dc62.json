@@ -1,0 +1,249 @@
+{
+  "id": "a115d9e3dc62",
+  "exercici": "t4-10",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Imatge de les vores",
+      "pas": "imatge_vores",
+      "fragments": [
+        "Escrivim $(x,y)=G(u,v)$. En el costat $u=0$, amb $0<v<2$, tenim $(x,y)=(v,v)$, de manera que la seva imatge és el segment de la recta $y=x$ amb $0<x<2$.",
+        "En el costat $v=0$, amb $0<u<2$, resulta $(x,y)=(u,-u^2)$, que és l'arc de la paràbola $y=-x^2$ amb $0<x<2$.",
+        "Finalment, si $u+v=2$, aleshores $v=2-u$ i $(x,y)=(2,2-u-u^2)$; com que $0<u<2$, es té $-4<y<2$. Per tant, aquest costat es transforma en el segment de la recta $x=2$ entre $(2,-4)$ i $(2,2)$, i la regió candidata queda limitada per $y=x$, $y=-x^2$ i $x=2$."
+      ],
+      "fragments_errats": [
+        "Escrivim $(x,y)=G(u,v)$. En el costat $u=0$, amb $0<v<2$, tenim $(x,y)=(v,v)$, de manera que la seva imatge és el segment de la recta $y=x$ amb $0<x<2$.",
+        "En el costat $v=0$, amb $0<u<2$, resulta $(x,y)=(u,-u^2)$, que és l'arc de la paràbola $y=-x^2$ amb $0<x<2$.",
+        "Finalment, si $u+v=2$, aleshores $v=2-u$ i $(x,y)=(2,2-u-u^2)$; com que $0<u<2$, es té $-4<y<2$. Per tant, aquest costat es transforma en el segment de la recta $x=2$ entre $(2,-4)$ i $(2,2)$. Com que les tres vores només es tallen als extrems, pel teorema de la funció inversa, $G(T)$ és exactament la regió limitada per $y=x$, $y=-x^2$ i $x=2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "pel teorema de la funció inversa, $G(T)$ és exactament la regió limitada",
+        "inici": 245,
+        "fi": 317,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només dona invertibilitat local prop de cada punt on la jacobiana és invertible; la disposició de les imatges de les vores no prova la injectivitat global ni identifica per si sola tota la imatge. En aquest exercici cal resoldre $G(u,v)=(x,y)$ i comprovar l'existència i la unicitat de l'antiimatge abans d'afirmar que la regió candidata és exactament $G(T)$.",
+        "correccio": "Les tres corbes només delimiten una regió candidata; cal demostrar posteriorment que cada punt d'aquesta regió té una única antiimatge a $T$.",
+        "pista": "Quina informació sobre els punts interiors de $T$ dona el càlcul fet sobre els tres costats?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les imatges dels tres costats són correctes. La descripció final de $G(T)$ també coincideix amb el resultat correcte, però la justificació mitjançant el teorema de la funció inversa és insuficient perquè aquest teorema només proporciona invertibilitat local; falta un argument global, com ara invertir explícitament $G$ i traduir les desigualtats que defineixen $T$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que les tres vores només es tallen als extrems, pel teorema de la funció inversa, $G(T)$ és exactament la regió limitada per $y=x$, $y=-x^2$ i $x=2$.",
+            "defensa": "En aquest cas concret, $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$ i $\\det JG(u,v)=1+2u>0$ a $T$, de manera que el teorema de la funció inversa sí que permet afirmar localment que $G$ és invertible i que $G(T)$ és obert. A més, la regió indicada és efectivament la imatge correcta. Tanmateix, el teorema és local i, per si sol, no permet deduir que la imatge global sigui exactament l'interior delimitat per les imatges de les vores. El fet que aquestes corbes només es tallin als extrems tampoc estableix la injectivitat de $G$ a l'interior ni exclou altres comportaments globals. Cal resoldre $G(u,v)=(x,y)$ i traduir les condicions de $T$, o bé aportar un argument global addicional. La defensa no aguanta com a justificació del pas escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica el teorema de la funció inversa sense haver-ne comprovat explícitament la hipòtesi $\\det JG\\neq0$ i, sobretot, se n'extreu una conclusió global que el teorema no dona. Conèixer les imatges de les tres vores i les seves interseccions no basta, amb l'argument presentat, per concloure que $G(T)$ sigui exactament la regió delimitada per elles."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16575,
+              "input_tokens": 5858,
+              "output_tokens": 1618,
+              "cached_tokens": 5686
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8025,
+              "input_tokens": 3792,
+              "output_tokens": 879,
+              "cached_tokens": 3460
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "i, pel teorema de Jordan, la imatge de $T$ és exactament la regió limitada per $y=x$, $y=-x^2$ i $x=2$.",
+                "defensa": "Les tres corbes calculades formen efectivament una corba de Jordan: els arcs només es tallen als extrems $(0,0)$, $(2,2)$ i $(2,-4)$, i delimiten la regió $0<x<2$, $-x^2<y<x$. Tanmateix, el teorema de Jordan només afirma que aquesta corba simple tancada separa el pla en una regió interior i una d'exterior. No afirma que la imatge per una aplicació contínua de l'interior del triangle coincideixi amb la regió interior delimitada per la imatge de la frontera. Per deduir-ho cal justificar, per exemple, que $G$ és injectiva i oberta, o resoldre explícitament l'equació $G(u,v)=(x,y)$. Aquesta justificació no apareix. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de Jordan per obtenir una conclusió que aquest teorema no proporciona. Conèixer la imatge dels tres costats no basta, en general, per determinar la imatge de tot l'interior: l'aplicació podria plegar l'interior, cobrir només una part de la regió o enviar-ne punts fora. Encara que la conclusió és certa per a aquesta $G$, cal una argumentació addicional d'injectivitat i obertura, o bé caracteritzar directament les antiimatges."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2719,
+              "input_tokens": 1361,
+              "output_tokens": 193,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol identificar la imatge de tot el triangle a partir de la imatge de la seva frontera. És molt típic que un alumne invoqui el teorema de Jordan sense haver justificat que $G$ és injectiva o que no plega ni recobreix la regió, tot i que Jordan només garanteix que la corba tancada separa el pla.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («pel teorema de Jordan, la imatge de $T$ és exactament la regió limitada») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25096,
+              "input_tokens": 5975,
+              "output_tokens": 2841,
+              "cached_tokens": 5686
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8916,
+              "input_tokens": 3805,
+              "output_tokens": 1020,
+              "cached_tokens": 3460
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que les tres vores només es tallen als extrems, pel teorema de la funció inversa, $G(T)$ és exactament la regió limitada per $y=x$, $y=-x^2$ i $x=2$.",
+                "defensa": "En aquest cas concret, $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$ i $\\det JG(u,v)=1+2u>0$ a $T$, de manera que el teorema de la funció inversa sí que permet afirmar localment que $G$ és invertible i que $G(T)$ és obert. A més, la regió indicada és efectivament la imatge correcta. Tanmateix, el teorema és local i, per si sol, no permet deduir que la imatge global sigui exactament l'interior delimitat per les imatges de les vores. El fet que aquestes corbes només es tallin als extrems tampoc estableix la injectivitat de $G$ a l'interior ni exclou altres comportaments globals. Cal resoldre $G(u,v)=(x,y)$ i traduir les condicions de $T$, o bé aportar un argument global addicional. La defensa no aguanta com a justificació del pas escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de la funció inversa sense haver-ne comprovat explícitament la hipòtesi $\\det JG\\neq0$ i, sobretot, se n'extreu una conclusió global que el teorema no dona. Conèixer les imatges de les tres vores i les seves interseccions no basta, amb l'argument presentat, per concloure que $G(T)$ sigui exactament la regió delimitada per elles."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2863,
+              "input_tokens": 1375,
+              "output_tokens": 215,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que la imatge de les vores determina també tota la imatge de l'interior, i no només una regió candidata. És força plausible que un alumne invoqui indegudament el teorema de la funció inversa per convertir informació local o sobre les vores en una conclusió global sobre $G(T)$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Resoldre G(u,v)=(x,y)",
+      "pas": "invertir",
+      "fragments": [
+        "Per resoldre $G(u,v)=(x,y)$, de $x=u+v$ obtenim $v=x-u$. Substituint-ho en $y=v-u^2$, queda $y=x-u-u^2$, és a dir, $u^2+u=x-y$.",
+        "Com que a $T$ tenim $u>0$, cal $x-y>0$, i l'única arrel positiva és $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$. A més, $v>0$ equival a $u<x$ i, com que $t\\mapsto t^2+t$ és estrictament creixent per a $t>0$, això equival a $x-y<x^2+x$, és a dir, $y>-x^2$.",
+        "La condició restant és $u+v=x<2$, mentre que $x=u+v>0$ i $u>0$ equival a $y<x$. Recíprocament, si $0<x<2$ i $-x^2<y<x$, l'arrel anterior satisfà $0<u<x$, de manera que $v=x-u>0$ i $u+v=x<2$.",
+        "Aquesta arrel positiva és única i després $v=x-u$ també queda determinat de manera única. Per tant, $G:T\\to S$ és bijectiva i $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$."
+      ],
+      "fragments_errats": [
+        "Per resoldre $G(u,v)=(x,y)$, de $x=u+v$ obtenim $v=x-u$. Substituint-ho en $y=v-u^2$, queda $y=x-u-u^2$, és a dir, $u^2+u=x-y$.",
+        "Com que a $T$ tenim $u>0$, cal $x-y>0$, i l'única arrel positiva és $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$. A més, $v>0$ equival a $u<x$ i, com que $t\\mapsto t^2+t$ és estrictament creixent per a $t>0$, això equival a $x-y<x^2+x$, és a dir, $y>-x^2$.",
+        "La condició restant és $u+v=x<2$, mentre que $u>0$ equival a $y<x$. No cal afegir cap condició sobre el signe de $x$, perquè de $-x^2<y<x$ ja es dedueix $x>0$. Recíprocament, si $x<2$ i $-x^2<y<x$, l'arrel anterior satisfà $0<u<x$, de manera que $v=x-u>0$ i $u+v=x<2$.",
+        "Aquesta arrel positiva és única i després $v=x-u$ també queda determinat de manera única. Per tant, $G:T\\to S$ és bijectiva i $S=G(T)=\\{(x,y)\\in\\mathbb{R}^2\\mid x<2,\\ -x^2<y<x\\}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "de $-x^2<y<x$ ja es dedueix $x>0$",
+        "inici": 125,
+        "fi": 158,
+        "tipus": "desigualtat",
+        "explicacio": "De $-x^2<y<x$ només surt $x^2+x>0$, és a dir, $x>0$ o bé $x<-1$. Per exemple, $(-2,-3)$ compleix $-4<-3<-2$ i $x<2$, però no és de $G(T)$: l'arrel positiva de $u^2+u=1$ és $u=\\frac{-1+\\sqrt5}{2}$ i dona $v=-2-u<0$.",
+        "correccio": "Cal mantenir la condició $x>0$, que ve de $x=u+v$ amb $u,v>0$: $S=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$.",
+        "pista": "Dibuixa les corbes $y=x$ i $y=-x^2$ en tot el pla i marca on la segona queda per sota de la primera."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "de $-x^2<y<x$ ja es dedueix $x>0$",
+            "gravetat": "error",
+            "explicacio": "De $-x^2<y<x$ només surt $x^2+x>0$, és a dir, $x>0$ o bé $x<-1$. Per exemple, $(-2,-3)$ compleix $-4<-3<-2$ i $x<2$, però no és de $G(T)$: l'arrel positiva de $u^2+u=1$ és $u=\\frac{-1+\\sqrt5}{2}$ i dona $v=-2-u<0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobiana",
+      "pas": "jacobiana",
+      "fragments": [
+        "La matriu jacobiana de $G$ és $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$. El seu determinant val $\\det JG(u,v)=1+2u$.",
+        "Com que tots els punts de $T$ compleixen $u>0$, tenim $1+2u>0$. Per tant, la diferencial de $G$ és invertible en tot punt de $T$."
+      ]
+    },
+    {
+      "titol": "Concloure que és un difeomorfisme",
+      "pas": "concloure",
+      "fragments": [
+        "El conjunt $T=\\{(u,v)\\in\\mathbb{R}^2\\mid u>0,\\ v>0,\\ u+v<2\\}$ és obert, i $G$ és polinòmica, de manera que $G\\in\\mathcal{C}^\\infty(T)$. A més, ja hem comprovat que és injectiva i que $\\det JG(u,v)\\neq0$ a tot $T$.",
+        "Pel teorema de la funció inversa aplicat a cada punt, $S=G(T)$ és obert i la inversa és de classe $\\mathcal{C}^\\infty$. També es veu directament perquè $G^{-1}(x,y)=\\left(\\frac{-1+\\sqrt{1+4(x-y)}}{2},\\ x-\\frac{-1+\\sqrt{1+4(x-y)}}{2}\\right)$ i a $S$ es compleix $1+4(x-y)>1$.",
+        "Així, $G:T\\to S$ és una bijecció de classe $\\mathcal{C}^\\infty$ amb inversa de classe $\\mathcal{C}^\\infty$. Per tant, $G:T\\to S$ és un difeomorfisme, és a dir, un canvi de variables regular."
+      ],
+      "fragments_errats": [
+        "El conjunt $T=\\{(u,v)\\in\\mathbb{R}^2\\mid u>0,\\ v>0,\\ u+v<2\\}$ és obert, i $G$ és polinòmica, de manera que $G\\in\\mathcal{C}^\\infty(T)$. A més, ja hem comprovat que és injectiva i que $\\det JG(u,v)\\neq0$ a tot $T$.",
+        "Com que les desigualtats que defineixen $S=G(T)$ són estrictes, $S$ és obert. Com que $G:T\\to S$ és bijectiva i de classe $\\mathcal{C}^\\infty$, la seva inversa també és de classe $\\mathcal{C}^\\infty$. Explícitament, $G^{-1}(x,y)=\\left(\\frac{-1+\\sqrt{1+4(x-y)}}{2},\\ x-\\frac{-1+\\sqrt{1+4(x-y)}}{2}\\right)$, que està ben definida perquè a $S$ es compleix $1+4(x-y)>1$.",
+        "Així, $G:T\\to S$ és una bijecció de classe $\\mathcal{C}^\\infty$ amb inversa de classe $\\mathcal{C}^\\infty$. Per tant, $G:T\\to S$ és un difeomorfisme, és a dir, un canvi de variables regular."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 11,
+        "cita": "Com que $G:T\\to S$ és bijectiva i de classe $\\mathcal{C}^\\infty$, la seva inversa també és de classe $\\mathcal{C}^\\infty$",
+        "inici": 78,
+        "fi": 199,
+        "tipus": "logica",
+        "explicacio": "Una bijecció de classe $\\mathcal{C}^\\infty$ pot tenir una inversa que no sigui ni derivable: $t\\mapsto t^3$ és bijectiva i de classe $\\mathcal{C}^\\infty$ a $\\mathbb{R}$, però la seva inversa $s\\mapsto\\sqrt[3]{s}$ no és derivable en $0$. Aquí la conclusió és certa, però per una altra raó: $\\det JG(u,v)=1+2u\\neq0$ a tot $T$.",
+        "correccio": "Com que $\\det JG(u,v)\\neq0$ a tot $T$, el teorema de la funció inversa aplicat a cada punt dona que la inversa és de classe $\\mathcal{C}^\\infty$; també es pot deduir de la fórmula explícita, perquè $1+4(x-y)>0$ a $S$.",
+        "pista": "Quines propietats de $G$ s'han recollit al començament, i quines es fan servir després per obtenir la regularitat de $G^{-1}$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $G:T\\to S$ és bijectiva i de classe $\\mathcal{C}^\\infty$, la seva inversa també és de classe $\\mathcal{C}^\\infty$",
+            "gravetat": "error",
+            "explicacio": "Una bijecció de classe $\\mathcal{C}^\\infty$ pot tenir una inversa que no sigui ni derivable: $t\\mapsto t^3$ és bijectiva i de classe $\\mathcal{C}^\\infty$ a $\\mathbb{R}$, però la seva inversa $s\\mapsto\\sqrt[3]{s}$ no és derivable en $0$. Aquí la conclusió és certa, però per una altra raó: $\\det JG(u,v)=1+2u\\neq0$ a tot $T$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Determina adequadament la imatge de les vores, caracteritza exactament el recinte S, prova la bijectivitat mitjançant la inversa explícita, calcula correctament la jacobiana i justifica que la inversa és de classe C∞. La conclusió que G és un difeomorfisme està plenament justificada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7690,
+          "input_tokens": 3074,
+          "output_tokens": 1222,
+          "cached_tokens": 3071
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4138,
+          "input_tokens": 3845,
+          "output_tokens": 362,
+          "cached_tokens": 2799
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429866.991651
+}

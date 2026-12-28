@@ -1,0 +1,377 @@
+{
+  "id": "e62559881268",
+  "exercici": "t4-25",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Forma y=g(x)",
+      "pas": "y_de_x",
+      "fragments": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$, de manera que $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq 0$.",
+        "Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que $F(x,g(x))=0$. Per tant, prop de l'origen la corba es pot escriure exactament de la forma $y=g(x)$."
+      ],
+      "fragments_errats": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$, de manera que $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq 0$.",
+        "Pel teorema de la funció implícita, aplicat als punts $(x,0)$ amb $x$ prou proper a $0$, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que $F(x,g(x))=0$. Per tant, prop de l'origen la corba es pot escriure exactament de la forma $y=g(x)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "aplicat als punts $(x,0)$ amb $x$ prou proper a $0$",
+        "inici": 36,
+        "fi": 87,
+        "tipus": "hipotesi",
+        "explicacio": "Per aplicar el teorema en un punt base cal que aquest pertanyi al conjunt de nivell, però $F(a,0)=a^2\\neq0$ quan $a\\neq0$. Per tant, el teorema no es pot aplicar als punts $(a,0)$ propers a l'origen, sinó únicament a $(0,0)$ entre aquests punts.",
+        "correccio": "Cal dir: «Pel teorema de la funció implícita, aplicat al punt $(0,0)$, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$».",
+        "pista": "Quines condicions demana el teorema de la funció implícita, i en quins punts s'han comprovat aquí?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la derivada parcial i la conclusió final són correctes. Només cal corregir el punt d'aplicació del teorema: s'aplica a $(0,0)$ i proporciona la gràfica per als valors de $x$ d'un entorn de $0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel teorema de la funció implícita, aplicat als punts $(x,0)$ amb $x$ prou proper a $0$",
+            "defensa": "Es podria intentar interpretar que $x$ designa la variable de l'entorn obtingut en aplicar el teorema a $(0,0)$. Tanmateix, literalment s'afirma que el teorema s'aplica als punts $(x,0)$. Per a $x\\neq0$, $F(x,0)=x^2\\neq0$, de manera que aquests punts no satisfan la hipòtesi $F(x,0)=0$ per estudiar el nivell zero. La defensa no aguanta tal com està escrit; el teorema s'ha d'aplicar únicament al punt $(0,0)$, i això sí que produeix una funció definida per a $x$ en un entorn de $0$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El punt base correcte per aplicar el teorema és $(0,0)$, no tots els punts $(x,0)$ propers. En aquests darrers, excepte quan $x=0$, falta la hipòtesi $F(x,0)=0$. La conclusió sobre l'existència de $g$ és correcta perquè el fragment 1 ja comprova totes les hipòtesis al punt $(0,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 37787,
+              "input_tokens": 5004,
+              "output_tokens": 4167,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9328,
+              "input_tokens": 3194,
+              "output_tokens": 1059,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Restringim $F$ al semiplà $\\{(x,y):x\\geq 0\\}$. Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$",
+                "defensa": "Les dades del fragment 1 permeten aplicar directament el teorema a la funció original $F:\\mathbb{R}^2\\to\\mathbb{R}$, ja que el domini és obert, $F(0,0)=0$ i $F_y(0,0)\\neq0$. Això demostraria exactament l'existència de $g$ en un entorn bilateral de $0$. Tanmateix, el text diu que abans es restringeix $F$ al semiplà tancat $x\\geq0$ i tot seguit aplica el teorema a aquesta restricció. Aquest domini no és obert i, a més, no conté cap entorn de $0$ en la variable $x$. Per tant, la defensa no aguanta per a l'aplicació tal com està escrita; només es pot salvar eliminant la restricció i aplicant el teorema a la $F$ original.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció implícita citat exigeix que la funció estigui definida en un obert que contingui el punt. El semiplà $\\{x\\geq0\\}$ no és obert i l'origen és a la seva frontera. Una anàlisi limitada a $x\\geq0$ tampoc no justificaria una funció definida en un entorn de $0$ de $\\mathbb{R}$ ni la descripció de tota la corba prop de l'origen. Cal no fer aquesta restricció i aplicar directament el teorema a $F$ sobre $\\mathbb{R}^2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2729,
+              "input_tokens": 1292,
+              "output_tokens": 229,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar directament el teorema de la funció implícita en un entorn obert de l'origen. Restringir abans al semiplà $x\\geq 0$ és innecessari, no ve motivat pel fil de la resolució i impedeix parlar d'un entorn obert de $0$, de manera que és molt poc probable que un alumne ho introdueixi aquí espontàniament.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Restringim $F$ al semiplà $\\{(x,y):x\\geq 0\\}$. Pel teorema de la funció implícita, existeix una funció») és artificial: El pas havia d'aplicar directament el teorema de la funció implícita en un entorn obert de l'origen. Restringir abans al semiplà $x\\geq 0$ és innecessari, no ve motivat pel fil de la resolució i impedeix parlar d'un entorn obert de $0$, de manera que és molt poc probable que un alumne ho introdueixi aquí espontàniament. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16104,
+              "input_tokens": 5226,
+              "output_tokens": 1687,
+              "cached_tokens": 4839
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8291,
+              "input_tokens": 3188,
+              "output_tokens": 918,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de la funció implícita, aplicat als punts $(x,0)$ amb $x$ prou proper a $0$",
+                "defensa": "Es podria intentar interpretar que $x$ designa la variable de l'entorn obtingut en aplicar el teorema a $(0,0)$. Tanmateix, literalment s'afirma que el teorema s'aplica als punts $(x,0)$. Per a $x\\neq0$, $F(x,0)=x^2\\neq0$, de manera que aquests punts no satisfan la hipòtesi $F(x,0)=0$ per estudiar el nivell zero. La defensa no aguanta tal com està escrit; el teorema s'ha d'aplicar únicament al punt $(0,0)$, i això sí que produeix una funció definida per a $x$ en un entorn de $0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El punt base correcte per aplicar el teorema és $(0,0)$, no tots els punts $(x,0)$ propers. En aquests darrers, excepte quan $x=0$, falta la hipòtesi $F(x,0)=0$. La conclusió sobre l'existència de $g$ és correcta perquè el fragment 1 ja comprova totes les hipòtesis al punt $(0,0)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3246,
+              "input_tokens": 1264,
+              "output_tokens": 305,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar el teorema només al punt $(0,0)$, on s'han comprovat les hipòtesis. Un alumne podria confondre «per a $x$ prop de $0$» amb aplicar-lo a tots els punts $(x,0)$, però és una formulació una mica forçada, ja que aquests punts ni tan sols satisfan en general $F(x,0)=0$.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («aplicat als punts $(x,0)$ amb $x$ prou proper a $0$») és artificial: El pas havia d'aplicar el teorema només al punt $(0,0)$, on s'han comprovat les hipòtesis. Un alumne podria confondre «per a $x$ prop de $0$» amb aplicar-lo a tots els punts $(x,0)$, però és una formulació una mica forçada, ja que aquests punts ni tan sols satisfan en general $F(x,0)=0$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23211,
+              "input_tokens": 5198,
+              "output_tokens": 2704,
+              "cached_tokens": 4839
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 2861,
+              "input_tokens": 3183,
+              "output_tokens": 282,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2770,
+              "input_tokens": 1265,
+              "output_tokens": 207,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas comprovava les hipòtesis de regularitat del teorema de la funció implícita. És molt típic que un alumne confongui l'existència de derivades parcials amb ser de classe \\(\\mathcal{C}^1\\), que és la regularitat que cal justificar.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 1 («derivades parcials en un entorn de $(0,0)$, regularitat suficient per aplicar el teorema») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El teorema no decideix x=h(y)",
+      "pas": "x_de_y_tfi",
+      "fragments": [
+        "Per aïllar $x$ mitjançant el teorema de la funció implícita, calculem $\\frac{\\partial F}{\\partial x}(x,y)=2x-y\\sin(xy)$. En particular, $\\frac{\\partial F}{\\partial x}(0,0)=0$.",
+        "Així, no es compleix la hipòtesi suficient del teorema per obtenir $x=h(y)$; això no prova que aquesta funció no existeixi, de manera que cal estudiar directament la corba."
+      ],
+      "fragments_errats": [
+        "Per aïllar $x$ mitjançant el teorema de la funció implícita, calculem $\\frac{\\partial F}{\\partial x}(x,y)=2x-y\\sin(xy)$. En particular, $\\frac{\\partial F}{\\partial x}(0,0)=0$.",
+        "Així, no es compleix la hipòtesi suficient del teorema per obtenir $x=h(y)$; però la continuïtat de $F$ garanteix que cada $y$ prou proper a $0$ correspon almenys a un punt de la corba, i només cal comprovar la unicitat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la continuïtat de $F$ garanteix que cada $y$ prou proper a $0$ correspon almenys a un punt de la corba",
+        "inici": 82,
+        "fi": 184,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat de $F$ i la igualtat $F(0,0)=0$ no asseguren que la projecció del conjunt de zeros sobre l'eix $y$ contingui un entorn de $0$. De fet, per a $0<y<\\sqrt2$, la desigualtat $y\\leq x^2(y^2/2-1)\\leq0$ mostra que no existeix cap $x$ amb $F(x,y)=0$.",
+        "correccio": "Cal dir que l'anul·lació de $\\frac{\\partial F}{\\partial x}(0,0)$ només impedeix aplicar el teorema de la funció implícita: no prova ni l'existència ni la inexistència de $h$, i cal estudiar directament la corba.",
+        "pista": "Fixa un valor petit de $y$ i mira $F(x,y)$ com a funció de $x$: què caldria saber-ne per assegurar que s'anul·la?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de $\\frac{\\partial F}{\\partial x}$ i la conclusió que el teorema de la funció implícita no permet obtenir directament $x=h(y)$ són correctes. Tanmateix, el fragment atribueix erròniament a la continuïtat una existència que no es dona i que, de fet, és falsa per als $y>0$ prou petits.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "però la continuïtat de $F$ garanteix que cada $y$ prou proper a $0$ correspon almenys a un punt de la corba, i només cal comprovar la unicitat.",
+            "defensa": "La continuïtat de $F$ per si sola no garanteix l'existència d'un zero en $x$ per a cada $y$ proper a $0$. A més, en aquest cas concret, si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$. Per a $0<y<\\sqrt{2}$, el membre dret és no positiu, cosa incompatible amb $y>0$. Per tant, hi ha valors de $y$ arbitràriament propers a $0$ que no corresponen a cap punt de la corba. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'afirmació d'existència és falsa: per a tot $y\\in(0,\\sqrt{2})$ no existeix cap $x$ tal que $F(x,y)=0$. En conseqüència, tampoc és cert que només calgui comprovar la unicitat; abans caldria tenir existència per a tots els $y$ d'un entorn obert de $0$, i aquesta falla."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19568,
+              "input_tokens": 5009,
+              "output_tokens": 2313,
+              "cached_tokens": 4839
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5388,
+              "input_tokens": 3314,
+              "output_tokens": 589,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "però la continuïtat de $F$ garanteix que cada $y$ prou proper a $0$ correspon almenys a un punt de la corba, i només cal comprovar la unicitat.",
+                "defensa": "La continuïtat de $F$ per si sola no garanteix l'existència d'un zero en $x$ per a cada $y$ proper a $0$. A més, en aquest cas concret, si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$. Per a $0<y<\\sqrt{2}$, el membre dret és no positiu, cosa incompatible amb $y>0$. Per tant, hi ha valors de $y$ arbitràriament propers a $0$ que no corresponen a cap punt de la corba. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'afirmació d'existència és falsa: per a tot $y\\in(0,\\sqrt{2})$ no existeix cap $x$ tal que $F(x,y)=0$. En conseqüència, tampoc és cert que només calgui comprovar la unicitat; abans caldria tenir existència per a tots els $y$ d'un entorn obert de $0$, i aquesta falla."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3708,
+              "input_tokens": 1337,
+              "output_tokens": 309,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'estudiar directament l'existència i la unicitat de solucions en $x$ per a cada $y$. És força plausible que un alumne invoqui erròniament la continuïtat per donar l'existència per garantida, confonent-la amb una aplicació del teorema del valor intermedi sense comprovar cap canvi de signe.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudi directe",
+      "pas": "x_de_y_directe",
+      "fragments": [
+        "Si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2$. Com que $1-\\cos u\\leq \\frac{u^2}{2}$ per a tot $u\\in\\mathbb{R}$, obtenim $y\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$.",
+        "Quan $|y|<\\sqrt{2}$, es té $\\frac{y^2}{2}-1<0$ i, per tant, la desigualtat anterior implica $y\\leq 0$. Així, per a qualsevol $y$ amb $0<y<\\sqrt{2}$ no existeix cap $x$ tal que $(x,y)$ pertanyi a la corba.",
+        "A més, derivant implícitament $F(x,g(x))=0$ s'obté $g'(0)=0$ i, en derivar una segona vegada, $g''(0)=-2$. Per continuïtat, $g''<0$ prop de $0$, de manera que per a cada $y<0$ prou petit hi ha dos punts de la corba, un amb $x<0$ i l'altre amb $x>0$; també són simètrics perquè $F(-x,y)=F(x,y)$.",
+        "Una funció $h$ definida en un entorn de $y=0$ hauria d'estar definida també per a valors positius de $y$, però la corba no conté cap punt amb aquestes ordenades prou petites. Per tant, la corba no es pot escriure de la forma $x=h(y)$ en cap entorn de l'origen."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2$. Com que $1-\\cos u\\leq \\frac{u^2}{2}-\\frac{u^4}{24}$ per a tot $u\\in\\mathbb{R}$, obtenim $y\\leq \\frac{x^2y^2}{2}-\\frac{x^4y^4}{24}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)-\\frac{x^4y^4}{24}$.",
+        "Quan $|y|<\\sqrt{2}$, es té $\\frac{y^2}{2}-1<0$ i, per tant, la desigualtat anterior implica $y\\leq 0$. Així, per a qualsevol $y$ amb $0<y<\\sqrt{2}$ no existeix cap $x$ tal que $(x,y)$ pertanyi a la corba.",
+        "A més, derivant implícitament $F(x,g(x))=0$ s'obté $g'(0)=0$ i, en derivar una segona vegada, $g''(0)=-2$. Per continuïtat, $g''<0$ prop de $0$, de manera que per a cada $y<0$ prou petit hi ha dos punts de la corba, un amb $x<0$ i l'altre amb $x>0$; també són simètrics perquè $F(-x,y)=F(x,y)$.",
+        "Una funció $h$ definida en un entorn de $y=0$ hauria d'estar definida també per a valors positius de $y$, però la corba no conté cap punt amb aquestes ordenades prou petites. Per tant, la corba no es pot escriure de la forma $x=h(y)$ en cap entorn de l'origen."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "$1-\\cos u\\leq \\frac{u^2}{2}-\\frac{u^4}{24}$ per a tot $u\\in\\mathbb{R}$",
+        "inici": 69,
+        "fi": 139,
+        "tipus": "desigualtat",
+        "explicacio": "S'ha tractat el polinomi de Taylor de grau quatre com una cota superior, però el terme de resta té el signe contrari prop de zero. Per exemple, amb $u=1$, el membre esquerre és $1-\\cos 1\\approx0{,}459698$, mentre que el dret és $11/24\\approx0{,}458333$, de manera que la desigualtat afirmada és falsa.",
+        "correccio": "Cal usar la fita vàlida $1-\\cos u\\leq \\frac{u^2}{2}$, que dona $y\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$.",
+        "pista": "D'on surt cada desigualtat que s'utilitza? Estudia el signe de la diferència entre els seus dos membres."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La solució arriba a la conclusió correcta i els fragments 3 i 4 són matemàticament coherents, però l'estimació trigonomètrica del fragment 1 és falsa. Cal suprimir el terme $-u^4/24$ i emprar la fita global $1-\\cos u\\leq u^2/2$; amb aquesta correcció, l'argument queda justificat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $1-\\cos u\\leq \\frac{u^2}{2}-\\frac{u^4}{24}$ per a tot $u\\in\\mathbb{R}$",
+            "defensa": "Es pot comprovar la fita amb un valor concret. Per a $u=1$, el membre esquerre és $1-\\cos 1\\approx0{,}459698$, mentre que el membre dret és $\\frac12-\\frac1{24}=\\frac{11}{24}\\approx0{,}458333$. Per tant, la desigualtat falla fins i tot per a un valor petit de $u$. De fet, el terme següent del desenvolupament de Taylor és positiu. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat invocada és falsa i, per tant, no permet deduir la fita posterior per a $y$. La fita correcta que serveix per resoldre l'exercici és $1-\\cos u\\leq \\frac{u^2}{2}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "la desigualtat anterior implica $y\\leq 0$",
+            "defensa": "Si s'acceptés la desigualtat obtinguda al fragment 1, el pas algebraic seria correcte: quan $|y|<\\sqrt2$, tant $x^2\\left(\\frac{y^2}{2}-1\\right)$ com $-\\frac{x^4y^4}{24}$ són no positius. Així, aquella desigualtat implicaria $y\\leq0$. La defensa aguanta només condicionalment, perquè la fita de partida és falsa. La conclusió és, tanmateix, certa i es pot demostrar amb $1-\\cos u\\leq u^2/2$.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La deducció hereta la desigualtat falsa del fragment 1. Amb la fita correcta s'obté directament $y\\leq x^2\\left(\\frac{y^2}{2}-1\\right)\\leq0$, de manera que la conclusió es pot reparar sense canviar-la."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25956,
+              "input_tokens": 5008,
+              "output_tokens": 3011,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 20964,
+              "input_tokens": 3727,
+              "output_tokens": 2385,
+              "cached_tokens": 2909
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $1-\\cos u\\leq \\frac{u^2}{2}-\\frac{u^4}{24}$ per a tot $u\\in\\mathbb{R}$",
+                "defensa": "Es pot comprovar la fita amb un valor concret. Per a $u=1$, el membre esquerre és $1-\\cos 1\\approx0{,}459698$, mentre que el membre dret és $\\frac12-\\frac1{24}=\\frac{11}{24}\\approx0{,}458333$. Per tant, la desigualtat falla fins i tot per a un valor petit de $u$. De fet, el terme següent del desenvolupament de Taylor és positiu. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat invocada és falsa i, per tant, no permet deduir la fita posterior per a $y$. La fita correcta que serveix per resoldre l'exercici és $1-\\cos u\\leq \\frac{u^2}{2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "la desigualtat anterior implica $y\\leq 0$",
+                "defensa": "Si s'acceptés la desigualtat obtinguda al fragment 1, el pas algebraic seria correcte: quan $|y|<\\sqrt2$, tant $x^2\\left(\\frac{y^2}{2}-1\\right)$ com $-\\frac{x^4y^4}{24}$ són no positius. Així, aquella desigualtat implicaria $y\\leq0$. La defensa aguanta només condicionalment, perquè la fita de partida és falsa. La conclusió és, tanmateix, certa i es pot demostrar amb $1-\\cos u\\leq u^2/2$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La deducció hereta la desigualtat falsa del fragment 1. Amb la fita correcta s'obté directament $y\\leq x^2\\left(\\frac{y^2}{2}-1\\right)\\leq0$, de manera que la conclusió es pot reparar sense canviar-la."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4210,
+              "input_tokens": 2027,
+              "output_tokens": 309,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas buscava una cota superior de $1-\\cos u$ que permetés deduir $y\\leq 0$, i és força natural que un alumne tracti erròniament el polinomi de Taylor truncat com una cota global. La desigualtat afegida és pertinent per al raonament, encara que l'ús del truncament amb aquest sentit i per a tot $u$ sigui incorrecte.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i rigorosa. Aplica adequadament el teorema de la funció implícita per obtenir $y=g(x)$, assenyala correctament que l'anul·lació de $\\frac{\\partial F}{\\partial x}(0,0)$ no permet concloure directament la inexistència de $x=h(y)$, i ho demostra després mitjançant la desigualtat $1-\\cos u\\leq u^2/2$. L'argument addicional sobre els dos punts per a ordenades negatives petites també és correcte.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8979,
+          "input_tokens": 2521,
+          "output_tokens": 1263,
+          "cached_tokens": 2518
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4157,
+          "input_tokens": 3005,
+          "output_tokens": 380,
+          "cached_tokens": 2233
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798430076.981925
+}

@@ -1,0 +1,150 @@
+{
+  "id": "c75e93eb12e4",
+  "exercici": "t4-17a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,t)=(x-2y-z,\\,x+yt)$, de manera que el sistema equival a $\\Phi(x,y,z,t)=(0,0)$.",
+        "Respectant l'ordre de les coordenades $(x,y,z,t)$, tenim $\\Phi(1,1,-1,-1)=(1-2+1,\\,1-1)=(0,0)$. Per tant, $(1,1,-1,-1)$ és una solució del sistema."
+      ]
+    },
+    {
+      "titol": "Menor respecte de $(z,t)$",
+      "pas": "menor",
+      "fragments": [
+        "Com que volem expressar $(z,t)$ en funció de $(x,y)$, calculem la matriu de derivades respecte de $(z,t)$: $\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&y\\end{pmatrix}$.",
+        "El seu determinant és $-y$ i, en el punt donat, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=-1\\neq0$. Així, el menor corresponent a les variables $(z,t)$ és no nul en aquest punt."
+      ],
+      "fragments_errats": [
+        "Per poder expressar $(z,t)$ en funció de $(x,y)$ n'hi ha prou que algun menor d'ordre $2$ de $D\\Phi$ sigui no nul en el punt. Calculem, per exemple, la matriu de derivades respecte de $(z,t)$: $\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&y\\end{pmatrix}$.",
+        "El seu determinant és $-y$ i, en el punt donat, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=-1\\neq0$. Així, el menor corresponent a les variables $(z,t)$ és no nul en aquest punt."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "n'hi ha prou que algun menor d'ordre $2$ de $D\\Phi$ sigui no nul en el punt",
+        "inici": 49,
+        "fi": 124,
+        "tipus": "hipotesi",
+        "explicacio": "El teorema de la funció implícita demana que sigui no nul precisament el menor de les variables que es volen aïllar. Per exemple, el punt $(0,0,0,0)$ també és solució del sistema, i allà el menor de les columnes de $(x,z)$ val $\\begin{vmatrix}1&-1\\\\1&0\\end{vmatrix}=1\\neq0$. Tanmateix, $(z,t)$ no queda en funció de $(x,y)$: per a $(x,y)=(0,0)$ són solucions tots els punts $(0,0,0,t)$ amb $t\\in\\mathbb{R}$.",
+        "correccio": "Cal que sigui no nul el menor corresponent a les variables $(z,t)$; per això es calcula $\\frac{\\partial\\Phi}{\\partial(z,t)}$, i no un menor qualsevol.",
+        "pista": "Quin menor apareix en les hipòtesis del teorema de la funció implícita, i com es relaciona amb les variables que es volen aïllar?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "n'hi ha prou que algun menor d'ordre $2$ de $D\\Phi$ sigui no nul en el punt",
+            "gravetat": "error",
+            "explicacio": "El teorema de la funció implícita demana que sigui no nul precisament el menor de les variables que es volen aïllar. Per exemple, el punt $(0,0,0,0)$ també és solució del sistema, i allà el menor de les columnes de $(x,z)$ val $\\begin{vmatrix}1&-1\\\\1&0\\end{vmatrix}=1\\neq0$. Tanmateix, $(z,t)$ no queda en funció de $(x,y)$: per a $(x,y)=(0,0)$ són solucions tots els punts $(0,0,0,t)$ amb $t\\in\\mathbb{R}$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Les components de $\\Phi$ són polinomials, de manera que $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. Com que $\\Phi(1,1,-1,-1)=(0,0)$ i el determinant respecte de $(z,t)$ no és nul, es compleixen totes les hipòtesis del teorema de la funció implícita.",
+        "Per tant, existeix un entorn $\\Omega$ de $(1,1)$ i existeixen funcions $g_1,g_2\\in\\mathcal{C}^{\\infty}(\\Omega)$ tals que $g_1(1,1)=-1$, $g_2(1,1)=-1$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$. Així, prop del punt donat, el sistema defineix de manera única les funcions diferenciables $z=g_1(x,y)$ i $t=g_2(x,y)$."
+      ],
+      "fragments_errats": [
+        "Les components de $\\Phi$ són polinomials, de manera que $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. Com que $\\Phi(1,1,-1,-1)=(0,0)$ i el determinant respecte de $(z,t)$ no és nul, es compleixen totes les hipòtesis del teorema de la funció implícita.",
+        "Per tant, per a tot entorn $\\Omega$ de $(1,1)$ existeixen funcions $g_1,g_2\\in\\mathcal{C}^{\\infty}(\\Omega)$ tals que $g_1(1,1)=-1$, $g_2(1,1)=-1$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$. Així, prop del punt donat, el sistema defineix de manera única les funcions diferenciables $z=g_1(x,y)$ i $t=g_2(x,y)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "per a tot entorn $\\Omega$ de $(1,1)$ existeixen funcions",
+        "inici": 10,
+        "fi": 66,
+        "tipus": "logica",
+        "explicacio": "El teorema només assegura l'existència de les funcions en algun entorn prou petit, no en qualsevol entorn de $(1,1)$. Per exemple, si $\\Omega=\\mathbb{R}^2$, en el punt $(x,y)=(1,0)$ la segona equació queda $1+0\\,g_2(1,0)=0$, que és impossible.",
+        "correccio": "Hauria de dir que existeix un entorn $\\Omega$ de $(1,1)$ en el qual existeixen aquestes funcions.",
+        "pista": "Per a quins valors de $(x,y)$ es pot aïllar $t$ de la segona equació?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 comprova correctament totes les hipòtesis del teorema de la funció implícita. En el fragment 2 hi ha un canvi incorrecte del quantificador sobre l'entorn: l'existència és local en algun entorn prou petit, no en tots els entorns de $(1,1)$. Un cop corregit això, la conclusió local d'existència, regularitat i unicitat és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per a tot entorn $\\Omega$ de $(1,1)$ existeixen funcions $g_1,g_2\\in\\mathcal{C}^{\\infty}(\\Omega)$ tals que $g_1(1,1)=-1$, $g_2(1,1)=-1$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$.",
+            "defensa": "Es podria intentar defensar l'afirmació observant que les equacions permeten obtenir explícitament $z=x-2y$ i $t=-x/y$. Aquestes fórmules són suaus en qualsevol entorn de $(1,1)$ contingut en $\\{y\\neq0\\}$. Tanmateix, l'afirmació quantifica sobre tot entorn de $(1,1)$, inclosos entorns que contenen punts amb $y=0$. Per exemple, si $\\Omega=\\mathbb{R}^2$, al punt $(1,0)$ la segona equació seria $1+0\\,g_2(1,0)=0$, cosa impossible. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema de la funció implícita només garanteix que existeix algun entorn obert $\\Omega$ de $(1,1)$ on estan definides les funcions implícites, no que existeixin sobre qualsevol entorn prescrit. Cal substituir \"per a tot entorn\" per \"existeix un entorn\". La conclusió local posterior, formulada com \"prop del punt donat\", sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11965,
+              "input_tokens": 7115,
+              "output_tokens": 1213,
+              "cached_tokens": 6936
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9323,
+              "input_tokens": 5785,
+              "output_tokens": 806,
+              "cached_tokens": 5179
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, per a tot entorn $\\Omega$ de $(1,1)$ existeixen funcions $g_1,g_2\\in\\mathcal{C}^{\\infty}(\\Omega)$ tals que $g_1(1,1)=-1$, $g_2(1,1)=-1$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$.",
+                "defensa": "Es podria intentar defensar l'afirmació observant que les equacions permeten obtenir explícitament $z=x-2y$ i $t=-x/y$. Aquestes fórmules són suaus en qualsevol entorn de $(1,1)$ contingut en $\\{y\\neq0\\}$. Tanmateix, l'afirmació quantifica sobre tot entorn de $(1,1)$, inclosos entorns que contenen punts amb $y=0$. Per exemple, si $\\Omega=\\mathbb{R}^2$, al punt $(1,0)$ la segona equació seria $1+0\\,g_2(1,0)=0$, cosa impossible. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció implícita només garanteix que existeix algun entorn obert $\\Omega$ de $(1,1)$ on estan definides les funcions implícites, no que existeixin sobre qualsevol entorn prescrit. Cal substituir \"per a tot entorn\" per \"existeix un entorn\". La conclusió local posterior, formulada com \"prop del punt donat\", sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova que el punt pertany al conjunt de solucions, calcula el menor jacobià adequat respecte de les variables (z,t), verifica que el determinant és no nul, justifica la regularitat de \\Phi i aplica correctament el teorema de la funció implícita, incloent-hi la regularitat, els valors inicials i la unicitat local de g_1 i g_2.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4714,
+          "input_tokens": 4790,
+          "output_tokens": 560,
+          "cached_tokens": 4787
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1697,
+          "input_tokens": 5087,
+          "output_tokens": 116,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428338.583829
+}

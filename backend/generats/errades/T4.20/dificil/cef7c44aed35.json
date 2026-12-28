@@ -1,0 +1,212 @@
+{
+  "id": "cef7c44aed35",
+  "exercici": "T4.20",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció de classe $\\mathcal{C}^r$ i sigui $b\\in G$ tal que $\\operatorname{rang}(D\\Phi(b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció de classe $\\mathcal{C}^r$ i sigui $b\\in G$ tal que $\\operatorname{rang}(D\\Phi(b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(G)\\subset V$, i un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in G$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per a tot $y\\in G$",
+        "inici": 161,
+        "fi": 179,
+        "tipus": "quantificador",
+        "explicacio": "El teorema només dona la igualtat en un entorn de $b$. Per exemple, amb $n=m=1$, $G=\\mathbb{R}$, $b=1$ i $\\Phi(y)=(0,y^2)$, tenim $\\operatorname{rang}(D\\Phi(1))=1$, però $\\Phi(1)=\\Phi(-1)=(0,1)$. Si la igualtat valgués a tot $G$, $h(0,1)$ hauria de ser alhora $(0,1)$ i $(0,-1)$, cosa impossible.",
+        "correccio": "Els apunts afirmen que existeix un obert $U'\\subset G$, amb $b\\in U'$, tal que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$.",
+        "pista": "La hipòtesi sobre el rang es demana només en el punt $b$: en quins punts es pot esperar que valgui la conclusió?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a tot $y\\in G$",
+            "gravetat": "error",
+            "explicacio": "El teorema només dona la igualtat en un entorn de $b$. Per exemple, amb $n=m=1$, $G=\\mathbb{R}$, $b=1$ i $\\Phi(y)=(0,y^2)$, tenim $\\operatorname{rang}(D\\Phi(1))=1$, però $\\Phi(1)=\\Phi(-1)=(0,1)$. Si la igualtat valgués a tot $G$, $h(0,1)$ hauria de ser alhora $(0,1)$ i $(0,-1)$, cosa impossible."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Com que $\\operatorname{rang}(D\\Phi(b))=m$, hi ha un menor d'ordre $m$ de $D\\Phi(b)$ amb determinant no nul. Després de permutar, si cal, les coordenades de $\\mathbb{R}^{n+m}$, podem escriure $\\Phi=(\\Phi_1,\\Phi_2)$, on $\\Phi_1:G\\to\\mathbb{R}^n$ i $\\Phi_2:G\\to\\mathbb{R}^m$, de manera que $\\det(D\\Phi_2(b))\\neq0$.",
+        "Aquesta reducció no restringeix el resultat: si $p$ és la permutació i $\\widetilde h\\circ p\\circ\\Phi(y)=(0,y)$, aleshores $h=\\widetilde h\\circ p$ compleix $h\\circ\\Phi(y)=(0,y)$. Així, hem establert que podem suposar $\\det(D\\Phi_2(b))\\neq0$."
+      ]
+    },
+    {
+      "titol": "Construcció",
+      "pas": "",
+      "fragments": [
+        "Considerem la funció $f:\\mathbb{R}^n\\times G\\to\\mathbb{R}^{n+m}$ definida per $f(x,y)=(x+\\Phi_1(y),\\Phi_2(y))$. Aquesta funció és de classe $\\mathcal{C}^r$ i satisfà $f(0,b)=\\Phi(b)$.",
+        "La seva matriu derivada és $Df(x,y)=\\begin{pmatrix}I_n&D\\Phi_1(y)\\\\0&D\\Phi_2(y)\\end{pmatrix}$ i, per tant, $\\det Df(0,b)=\\det(D\\Phi_2(b))\\neq0$. Així, hem establert que $f$ compleix les hipòtesis del teorema de la funció inversa en $(0,b)$."
+      ]
+    },
+    {
+      "titol": "Pas local",
+      "pas": "",
+      "fragments": [
+        "Pel teorema de la funció inversa, existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $(0,b)\\in U\\subset\\mathbb{R}^n\\times G$ i $\\Phi(b)=f(0,b)\\in V$, tals que $f:U\\to V$ és un $\\mathcal{C}^r$-difeomorfisme. Definim $h=f^{-1}:V\\to U$.",
+        "Prenem $U'=\\{y\\in\\mathbb{R}^m:(0,y)\\in U\\}$. Si $i:\\mathbb{R}^m\\to\\mathbb{R}^{n+m}$ és $i(y)=(0,y)$, aleshores $U'=i^{-1}(U)$ és obert; a més, $b\\in U'$ i, com que $U\\subset\\mathbb{R}^n\\times G$, tenim $U'\\subset G$.",
+        "Així, hem establert l'existència del $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i de l'obert $U'\\subset G$ que conté $b$."
+      ],
+      "fragments_errats": [
+        "Pel teorema de la funció inversa, existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $(0,b)\\in U\\subset\\mathbb{R}^n\\times G$ i $\\Phi(b)=f(0,b)\\in V$, tals que $f:U\\to V$ és un $\\mathcal{C}^r$-difeomorfisme. Definim $h=f^{-1}:V\\to U$.",
+        "Prenem $U'=\\{y\\in G:(\\Phi_1(y),y)\\in U\\}$. Si $i:G\\to\\mathbb{R}^{n+m}$ és $i(y)=(\\Phi_1(y),y)$, aleshores $U'=i^{-1}(U)$ és obert; a més, $b\\in U'$ i, com que $U\\subset\\mathbb{R}^n\\times G$, tenim $U'\\subset G$.",
+        "Així, hem establert l'existència del $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i de l'obert $U'\\subset G$ que conté $b$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "Prenem $U'=\\{y\\in G:(\\Phi_1(y),y)\\in U\\}$.",
+        "inici": 0,
+        "fi": 42,
+        "tipus": "definicio",
+        "explicacio": "Aquesta definició no permet deduir que $b\\in U'$, perquè només sabem que $(0,b)\\in U$, no que $(\\Phi_1(b),b)\\in U$. Per exemple, si $G=\\mathbb{R}$, $b=0$, $\\Phi(y)=(1,y)$ i $U=(-1/2,1/2)^2$, aleshores la definició proposada dona $U'=\\varnothing$, tot i que $(0,0)\\in U$.",
+        "correccio": "Els apunts defineixen $U'=\\{y\\in\\mathbb{R}^m:(0,y)\\in U\\}$ i fan servir la inclusió $i(y)=(0,y)$; així, $(0,b)\\in U$ implica $b\\in U'$.",
+        "pista": "Quina propietat de $U$ es fa servir per afirmar que $b\\in U'$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El pas local aplica correctament el teorema de la funció inversa, però defineix incorrectament $U'$. Cal substituir $(\\Phi_1(y),y)\\in U$ per $(0,y)\\in U$; així $U'$ és obert, conté $b$ i permetrà calcular $h(\\Phi(y))=(0,y)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Prenem $U'=\\{y\\in G:(\\Phi_1(y),y)\\in U\\}$.",
+            "defensa": "La preimatge $i^{-1}(U)$ és efectivament oberta perquè $i(y)=(\\Phi_1(y),y)$ és contínua i $U$ és obert. Tanmateix, per demostrar que $b\\in U'$ caldria saber que $(\\Phi_1(b),b)\\in U$, mentre que el teorema de la funció inversa només ha proporcionat $(0,b)\\in U$. No hi ha cap motiu perquè $(\\Phi_1(b),b)$ pertanyi a $U$; fins i tot es pot restringir $U$ al voltant de $(0,b)$ de manera que aquest punt en quedi fora si $\\Phi_1(b)\\neq0$. La definició adequada és $U'=\\{y\\in G:(0,y)\\in U\\}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'obert $U'$ s'ha definit amb $(\\Phi_1(y),y)$ en lloc de $(0,y)$. En particular, l'afirmació posterior $b\\in U'$ no se segueix de $(0,b)\\in U$ i pot ser falsa. A més, aquesta definició no proporciona la relació necessària $f(0,y)=\\Phi(y)$ amb $(0,y)\\in U$ per poder obtenir després $h(\\Phi(y))=(0,y)$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, hem establert l'existència del $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i de l'obert $U'\\subset G$ que conté $b$.",
+            "defensa": "L'existència del difeomorfisme $h$ sí que ha quedat demostrada al fragment 1, i l'obertura de l'$U'$ definit al fragment 2 també és correcta. Però que aquest $U'$ contingui $b$ depèn de l'afirmació falsa que $(\\Phi_1(b),b)\\in U$. Per tant, la conclusió sobre $b$ no queda establerta. La defensa no aguanta en aquest punt.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió que l'obert construït conté $b$ hereta l'error de la definició d'$U'$ del fragment 2. Només estaria justificada amb $U'=\\{y\\in G:(0,y)\\in U\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17834,
+              "input_tokens": 5028,
+              "output_tokens": 1976,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7561,
+              "input_tokens": 3463,
+              "output_tokens": 922,
+              "cached_tokens": 2527
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Prenem $U'=\\{y\\in G:(\\Phi_1(y),y)\\in U\\}$.",
+                "defensa": "La preimatge $i^{-1}(U)$ és efectivament oberta perquè $i(y)=(\\Phi_1(y),y)$ és contínua i $U$ és obert. Tanmateix, per demostrar que $b\\in U'$ caldria saber que $(\\Phi_1(b),b)\\in U$, mentre que el teorema de la funció inversa només ha proporcionat $(0,b)\\in U$. No hi ha cap motiu perquè $(\\Phi_1(b),b)$ pertanyi a $U$; fins i tot es pot restringir $U$ al voltant de $(0,b)$ de manera que aquest punt en quedi fora si $\\Phi_1(b)\\neq0$. La definició adequada és $U'=\\{y\\in G:(0,y)\\in U\\}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'obert $U'$ s'ha definit amb $(\\Phi_1(y),y)$ en lloc de $(0,y)$. En particular, l'afirmació posterior $b\\in U'$ no se segueix de $(0,b)\\in U$ i pot ser falsa. A més, aquesta definició no proporciona la relació necessària $f(0,y)=\\Phi(y)$ amb $(0,y)\\in U$ per poder obtenir després $h(\\Phi(y))=(0,y)$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, hem establert l'existència del $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i de l'obert $U'\\subset G$ que conté $b$.",
+                "defensa": "L'existència del difeomorfisme $h$ sí que ha quedat demostrada al fragment 1, i l'obertura de l'$U'$ definit al fragment 2 també és correcta. Però que aquest $U'$ contingui $b$ depèn de l'afirmació falsa que $(\\Phi_1(b),b)\\in U$. Per tant, la conclusió sobre $b$ no queda establerta. La defensa no aguanta en aquest punt.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que l'obert construït conté $b$ hereta l'error de la definició d'$U'$ del fragment 2. Només estaria justificada amb $U'=\\{y\\in G:(0,y)\\in U\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Verificació",
+      "pas": "",
+      "fragments": [
+        "Si $y\\in U'$, aleshores $(0,y)\\in U$ i $f(0,y)=(\\Phi_1(y),\\Phi_2(y))=\\Phi(y)\\in V$. Per tant, $(h\\circ\\Phi)(y)$ està ben definit.",
+        "Com que $h=f^{-1}$, obtenim $(h\\circ\\Phi)(y)=f^{-1}(f(0,y))=(0,y)$. Així, hem establert que $h\\circ\\Phi:U'\\to U$ és l'aplicació $y\\mapsto(0,y)$, tal com calia demostrar."
+      ],
+      "fragments_errats": [
+        "Com que $\\Phi$ és contínua, $\\Phi(b)\\in V$ i $V$ és obert, tenim $\\Phi(y)\\in V$ per a tot $y\\in U'$. Per tant, $(h\\circ\\Phi)(y)$ està ben definit.",
+        "Com que $h=f^{-1}$, obtenim $(h\\circ\\Phi)(y)=f^{-1}(f(0,y))=(0,y)$. Així, hem establert que $h\\circ\\Phi:U'\\to U$ és l'aplicació $y\\mapsto(0,y)$, tal com calia demostrar."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "Com que $\\Phi$ és contínua, $\\Phi(b)\\in V$ i $V$ és obert, tenim $\\Phi(y)\\in V$ per a tot $y\\in U'$",
+        "inici": 0,
+        "fi": 99,
+        "tipus": "pas_injustificat",
+        "explicacio": "La continuïtat només dona algun entorn de $b$ on $\\Phi(y)\\in V$, i aquest entorn pot ser més petit que $U'$, que ja està fixat. Per exemple, si $\\Phi(y)=(0,y)$, $b=0$ i $V=(-1,1)^2$, l'interval $(-2,2)$ és un entorn de $b$, però $\\Phi(3/2)=(0,3/2)\\notin V$. La inclusió $\\Phi(U')\\subset V$ és certa per la manera com s'ha definit $U'$, no per la continuïtat.",
+        "correccio": "Si $y\\in U'$, la definició de $U'$ dona $(0,y)\\in U$ i, per tant, $\\Phi(y)=(\\Phi_1(y),\\Phi_2(y))=f(0,y)\\in f(U)=V$.",
+        "pista": "Quin conjunt és $U'$, i què garanteix exactament la continuïtat de $\\Phi$ en $b$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\Phi$ és contínua, $\\Phi(b)\\in V$ i $V$ és obert, tenim $\\Phi(y)\\in V$ per a tot $y\\in U'$",
+            "gravetat": "error",
+            "explicacio": "La continuïtat només dona algun entorn de $b$ on $\\Phi(y)\\in V$, i aquest entorn pot ser més petit que $U'$, que ja està fixat. Per exemple, si $\\Phi(y)=(0,y)$, $b=0$ i $V=(-1,1)^2$, l'interval $(-2,2)$ és un entorn de $b$, però $\\Phi(3/2)=(0,3/2)\\notin V$. La inclusió $\\Phi(U')\\subset V$ és certa per la manera com s'ha definit $U'$, no per la continuïtat."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. La selecció del menor no nul, la possible permutació de coordenades, l'aplicació del teorema de la funció inversa, la construcció de l'obert U' i la verificació final de la identitat estan justificades adequadament.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 16619,
+          "input_tokens": 2112,
+          "output_tokens": 2241,
+          "cached_tokens": 2109
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3813,
+          "input_tokens": 3066,
+          "output_tokens": 332,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428083.929673
+}

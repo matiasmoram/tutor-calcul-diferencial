@@ -1,0 +1,199 @@
+{
+  "id": "3469e771fd58",
+  "exercici": "T4.13",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^m$, $(x,y)\\mapsto\\Phi(x,y)$, una funció de classe $\\mathcal{C}^r(G)$, amb $r\\geq 1$, i sigui $(a,b)\\in G$ tal que $\\Phi(a,b)=0$ i $\\det\\big(\\partial\\Phi_i/\\partial y_j(a,b)\\big)_{i,j=1,\\ldots,m}\\neq 0$.",
+        "Aleshores existeixen oberts $U$ i $\\Omega$, amb $a\\in\\Omega\\subseteq\\mathbb{R}^n$ i $(a,b)\\in U\\subseteq G$, i una funció $\\varphi:\\Omega\\to\\mathbb{R}^m$ tals que: (i) $\\det\\big(\\partial\\Phi_i/\\partial y_j(z)\\big)_{i,j=1,\\ldots,m}\\neq 0$ per a tot $z\\in U$; (ii) $\\varphi\\in\\mathcal{C}^r(\\Omega)$ i $\\varphi(a)=b$; (iii) $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$.",
+        "En particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^m$, $(x,y)\\mapsto\\Phi(x,y)$, una funció de classe $\\mathcal{C}^r(G)$, amb $r\\geq 1$, i sigui $(a,b)\\in G$ tal que $\\Phi(a,b)=0$ i $\\det\\big(\\partial\\Phi_i/\\partial y_j(a,b)\\big)_{i,j=1,\\ldots,m}\\neq 0$.",
+        "Aleshores existeixen oberts $U$ i $\\Omega$, amb $a\\in\\Omega\\subseteq\\mathbb{R}^n$ i $(a,b)\\in U\\subseteq G$, i una funció $\\varphi:\\Omega\\to\\mathbb{R}^m$ tals que: (i) $\\det\\big(\\partial\\Phi_i/\\partial y_j(z)\\big)_{i,j=1,\\ldots,m}\\neq 0$ per a tot $z\\in U$; (ii) $\\varphi\\in\\mathcal{C}^r(\\Omega)$ i $\\varphi(a)=b$; (iii) $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$.",
+        "En particular, per a tot $(x,y)\\in G$ amb $x\\in\\Omega$, $\\Phi(x,y)=0$ si i només si $y=\\varphi(x)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\Phi(x,y)=0$ si i només si $y=\\varphi(x)$",
+        "inici": 56,
+        "fi": 98,
+        "tipus": "implicacio",
+        "explicacio": "El teorema només identifica els zeros de $\\Phi$ situats dins l'entorn local $U$, no tots els zeros de $G$ amb primera coordenada a $\\Omega$. Per exemple, amb $G=\\mathbb{R}^2$, $\\Phi(x,y)=y(y-1)$ i $(a,b)=(0,0)$, es té $\\partial\\Phi/\\partial y(0,0)=-1$ i localment $\\varphi(x)=0$, però $\\Phi(x,1)=0$ sense que $1=\\varphi(x)$.",
+        "correccio": "Els apunts afirmen la igualtat dels conjunts de zeros només dins $U$ i, en particular, que $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$.",
+        "pista": "Dins de quin conjunt es comparen, a l'apartat (iii), els zeros de $\\Phi$ i la gràfica de $\\varphi$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 reprodueixen correctament les hipòtesis i les conclusions locals del teorema. El fragment 3 converteix incorrectament aquesta caracterització local en una afirmació global sobre tot $G$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "En particular, per a tot $(x,y)\\in G$ amb $x\\in\\Omega$, $\\Phi(x,y)=0$ si i només si $y=\\varphi(x)$.",
+            "defensa": "L'apartat (iii) només caracteritza els zeros de $\\Phi$ que pertanyen a l'entorn $U$: si $(x,y)\\in U$, aleshores $\\Phi(x,y)=0$ si i només si $x\\in\\Omega$ i $y=\\varphi(x)$. No permet controlar altres zeros de $\\Phi$ situats a $G\\setminus U$. Per exemple, amb $n=m=1$, $G=\\mathbb{R}^2$, $\\Phi(x,y)=y(y-1)$ i $(a,b)=(0,0)$, es compleixen les hipòtesis perquè $\\partial\\Phi/\\partial y(0,0)=-1\\neq0$. La funció implícita local és $\\varphi(x)=0$, però $(x,1)\\in G$ i $\\Phi(x,1)=0$ per a qualsevol $x\\in\\Omega$, tot i que $1\\neq\\varphi(x)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït indegudament la condició local $(x,y)\\in U$ per la condició global $(x,y)\\in G$. El teorema només garanteix que, dins d'$U$, el conjunt de zeros és la gràfica de $\\varphi$; poden existir altres zeros amb la mateixa coordenada $x$ fora d'$U$. La conclusió correcta és, en particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$, o bé l'equivalència indicada restringida als punts $(x,y)\\in U$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10451,
+              "input_tokens": 6691,
+              "output_tokens": 1229,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7505,
+              "input_tokens": 4116,
+              "output_tokens": 743,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "En particular, per a tot $(x,y)\\in G$ amb $x\\in\\Omega$, $\\Phi(x,y)=0$ si i només si $y=\\varphi(x)$.",
+                "defensa": "L'apartat (iii) només caracteritza els zeros de $\\Phi$ que pertanyen a l'entorn $U$: si $(x,y)\\in U$, aleshores $\\Phi(x,y)=0$ si i només si $x\\in\\Omega$ i $y=\\varphi(x)$. No permet controlar altres zeros de $\\Phi$ situats a $G\\setminus U$. Per exemple, amb $n=m=1$, $G=\\mathbb{R}^2$, $\\Phi(x,y)=y(y-1)$ i $(a,b)=(0,0)$, es compleixen les hipòtesis perquè $\\partial\\Phi/\\partial y(0,0)=-1\\neq0$. La funció implícita local és $\\varphi(x)=0$, però $(x,1)\\in G$ i $\\Phi(x,1)=0$ per a qualsevol $x\\in\\Omega$, tot i que $1\\neq\\varphi(x)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït indegudament la condició local $(x,y)\\in U$ per la condició global $(x,y)\\in G$. El teorema només garanteix que, dins d'$U$, el conjunt de zeros és la gràfica de $\\varphi$; poden existir altres zeros amb la mateixa coordenada $x$ fora d'$U$. La conclusió correcta és, en particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$, o bé l'equivalència indicada restringida als punts $(x,y)\\in U$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció local",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:G\\to\\mathbb{R}^{n+m}$ definida per $f(x,y)=(x,\\Phi(x,y))$. Tenim $f\\in\\mathcal{C}^r(G)$, $f(a,b)=(a,0)$ i $Jf(a,b)=\\begin{pmatrix}I_n&0\\\\ D_x\\Phi(a,b)&D_y\\Phi(a,b)\\end{pmatrix}$.",
+        "Com que aquesta matriu és triangular per blocs, $\\det Jf(a,b)=\\det D_y\\Phi(a,b)=\\det\\big(\\partial\\Phi_i/\\partial y_j(a,b)\\big)_{i,j=1,\\ldots,m}\\neq 0$. Pel teorema de la funció inversa, existeix un obert $U\\subseteq G$ que conté $(a,b)$ tal que $f|_U$ és injectiva, $V=f(U)$ és obert i $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r$.",
+        "Podem prendre $U$ de manera que $\\det Jf(z)\\neq 0$ per a tot $z\\in U$; com que $\\det Jf(z)=\\det\\big(\\partial\\Phi_i/\\partial y_j(z)\\big)_{i,j=1,\\ldots,m}$, aquest darrer determinant tampoc no s'anul·la a $U$. Així, hem establert l'apartat (i) i l'existència del difeomorfisme local $f|_U:U\\to V$."
+      ]
+    },
+    {
+      "titol": "Definició dels objectes",
+      "pas": "",
+      "fragments": [
+        "Com que les primeres $n$ components de $f$ són les coordenades $x$, la inversa té la forma $f^{-1}(u,v)=(u,h(u,v))$, on $h:V\\to\\mathbb{R}^m$ és de classe $\\mathcal{C}^r$. Definim $\\Omega=\\{x\\in\\mathbb{R}^n\\mid(x,0)\\in V\\}$ i $\\varphi:\\Omega\\to\\mathbb{R}^m$ per $\\varphi(u)=h(u,0)$.",
+        "El conjunt $\\Omega$ és obert: si $x_0\\in\\Omega$, existeix $\\varepsilon>0$ tal que $B((x_0,0),\\varepsilon)\\subseteq V$, i $x\\in B(x_0,\\varepsilon)$ implica $\\|(x,0)-(x_0,0)\\|=\\|x-x_0\\|<\\varepsilon$, de manera que $x\\in\\Omega$. A més, $\\varphi$ és de classe $\\mathcal{C}^r$ perquè és la composició de $u\\mapsto(u,0)$ amb la darrera component $h$ de $f^{-1}$.",
+        "De les identitats $f^{-1}(f(x,y))=(x,y)$ i $f(f^{-1}(u,v))=(u,v)$ s'obtenen, respectivament, les igualtats de l'Observació 14 del Tema 4: $y=h(x,\\Phi(x,y))$ i $\\Phi(u,h(u,v))=v$. Com que $f(a,b)=(a,0)\\in V$, tenim $a\\in\\Omega$ i $b=h(a,\\Phi(a,b))=h(a,0)=\\varphi(a)$.",
+        "Per tant, $a\\in\\Omega$, $\\varphi\\in\\mathcal{C}^r(\\Omega)$ i $\\varphi(a)=b$; així, hem establert l'apartat (ii)."
+      ]
+    },
+    {
+      "titol": "Primera comparació",
+      "pas": "",
+      "fragments": [
+        "Sigui $(x,y)\\in U$ tal que $\\Phi(x,y)=0$. Aleshores $f(x,y)=(x,0)\\in V$, de manera que $x\\in\\Omega$ per la definició d'aquest conjunt.",
+        "Per la primera igualtat de l'Observació 14 del Tema 4, $y=h(x,\\Phi(x,y))=h(x,0)=\\varphi(x)$, i per tant $(x,y)=(x,\\varphi(x))$. Així, hem establert la inclusió $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}\\subseteq\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$."
+      ],
+      "fragments_errats": [
+        "Sigui $(x,y)\\in U$ tal que $\\Phi(x,y)=0$. Com que $\\Omega$ és la projecció de $U$ sobre les primeres $n$ coordenades, tenim $x\\in\\Omega$; a més, $f(x,y)=(x,0)\\in V$.",
+        "Per la primera igualtat de l'Observació 14 del Tema 4, $y=h(x,\\Phi(x,y))=h(x,0)=\\varphi(x)$, i per tant $(x,y)=(x,\\varphi(x))$. Així, hem establert la inclusió $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}\\subseteq\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 11,
+        "cita": "$\\Omega$ és la projecció de $U$ sobre les primeres $n$ coordenades",
+        "inici": 50,
+        "fi": 116,
+        "tipus": "definicio",
+        "explicacio": "El conjunt $\\Omega$ es defineix amb $V$: $\\Omega=\\{x\\in\\mathbb{R}^n\\mid(x,0)\\in V\\}$, i pot ser més petit que la projecció de $U$. Per exemple, si $n=m=1$, $\\Phi(x,y)=y-x$, $(a,b)=(0,0)$ i $U=(-2,2)\\times(-1,1)$, aleshores $f(x,y)=(x,y-x)$ i $(x,0)\\in V=f(U)$ equival a $(x,x)\\in U$, de manera que $\\Omega=(-1,1)$, mentre que la projecció de $U$ és $(-2,2)$.",
+        "correccio": "De $(x,y)\\in U$ i $\\Phi(x,y)=0$ es dedueix $f(x,y)=(x,0)\\in V$, i aleshores $x\\in\\Omega$ per la definició d'aquest conjunt.",
+        "pista": "Recupera la definició de $\\Omega$ i comprova amb ella que $x\\in\\Omega$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\Omega$ és la projecció de $U$ sobre les primeres $n$ coordenades",
+            "gravetat": "error",
+            "explicacio": "El conjunt $\\Omega$ es defineix amb $V$: $\\Omega=\\{x\\in\\mathbb{R}^n\\mid(x,0)\\in V\\}$, i pot ser més petit que la projecció de $U$. Per exemple, si $n=m=1$, $\\Phi(x,y)=y-x$, $(a,b)=(0,0)$ i $U=(-2,2)\\times(-1,1)$, aleshores $f(x,y)=(x,y-x)$ i $(x,0)\\in V=f(U)$ equival a $(x,x)\\in U$, de manera que $\\Omega=(-1,1)$, mentre que la projecció de $U$ és $(-2,2)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparació recíproca",
+      "pas": "",
+      "fragments": [
+        "Sigui $u\\in\\Omega$. Aleshores $(u,0)\\in V$ i, com que $f^{-1}(u,0)=(u,h(u,0))=(u,\\varphi(u))$, resulta que $(u,\\varphi(u))\\in U$.",
+        "Per la segona igualtat de l'Observació 14 del Tema 4, $\\Phi(u,\\varphi(u))=\\Phi(u,h(u,0))=0$; per tant, s'obté la inclusió recíproca. Així, hem establert l'apartat (iii), és a dir, $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$ i, en particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $u\\in\\Omega$. Aleshores $(u,0)\\in V$ i, com que $f^{-1}(u,0)=(u,h(u,0))=(u,\\varphi(u))$, resulta que $(u,\\varphi(u))\\in U$.",
+        "Per la inclusió ja demostrada, tots els zeros de $\\Phi$ en $U$ són de la forma $(x,\\varphi(x))$ amb $x\\in\\Omega$; com que $(u,\\varphi(u))$ té aquesta forma, $\\Phi(u,\\varphi(u))=0$ i s'obté la inclusió recíproca. Així, hem establert l'apartat (iii), és a dir, $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$ i, en particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 14,
+        "cita": "com que $(u,\\varphi(u))$ té aquesta forma, $\\Phi(u,\\varphi(u))=0$",
+        "inici": 114,
+        "fi": 179,
+        "tipus": "implicacio",
+        "explicacio": "Que tots els zeros siguin punts de la gràfica no implica que tots els punts de la gràfica siguin zeros: això és justament la inclusió que falta demostrar. Per exemple, l'únic zero de $x^2+y^2$ és $(0,0)$, que és de la forma $(x,\\varphi(x))$ amb $\\varphi=0$, però $(1,\\varphi(1))=(1,0)$ no n'és cap zero.",
+        "correccio": "Cal usar la segona igualtat de l'Observació 14 del Tema 4, $\\Phi(u,h(u,v))=v$: amb $v=0$ dona $\\Phi(u,\\varphi(u))=\\Phi(u,h(u,0))=0$.",
+        "pista": "Quina inclusió s'ha demostrat ja, i quina es vol demostrar ara?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que $(u,\\varphi(u))$ té aquesta forma, $\\Phi(u,\\varphi(u))=0$",
+            "gravetat": "error",
+            "explicacio": "Que tots els zeros siguin punts de la gràfica no implica que tots els punts de la gràfica siguin zeros: això és justament la inclusió que falta demostrar. Per exemple, l'únic zero de $x^2+y^2$ és $(0,0)$, que és de la forma $(x,\\varphi(x))$ amb $\\varphi=0$, però $(1,\\varphi(1))=(1,0)$ no n'és cap zero."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. Es verifiquen totes les hipòtesis, es construeixen adequadament els oberts U i Ω i la funció φ, i es demostren els apartats (i), (ii) i (iii), inclosa la conclusió particular.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 16420,
+          "input_tokens": 3268,
+          "output_tokens": 2419,
+          "cached_tokens": 3265
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2692,
+          "input_tokens": 4743,
+          "output_tokens": 193,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428122.4359057
+}

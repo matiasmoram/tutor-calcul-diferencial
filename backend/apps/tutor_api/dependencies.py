@@ -26,6 +26,7 @@ from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
 from core.course.domain.entities.notion import Notion
 from core.course.domain.services.course_map import CourseMap
+from core.course.domain.services.sheet_mistakes import SheetMistakes
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
 from core.proofs.domain.entities.proof import ProofCatalog
 from core.quizzes.application.quiz_provider import QuizGenerations
@@ -47,6 +48,7 @@ class AppState:
     course: Course
     course_map: CourseMap  # the knowledge graph, as a student may see it
     notions: list[Notion]  # how the course calls its notions and its results
+    sheet_mistakes: SheetMistakes  # what the common mistakes of the exercises break
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model

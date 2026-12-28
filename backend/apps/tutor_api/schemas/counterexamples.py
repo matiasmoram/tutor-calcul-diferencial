@@ -1,9 +1,12 @@
+from collections.abc import Iterable
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from apps.tutor_api.schemas.connections import NextStepResponse
 from apps.tutor_api.schemas.course import TheoryItemResponse
 from apps.tutor_api.schemas.student_text import StudentText
+from core.connections.domain.values.next_step import NextStep
 from core.counterexamples.domain.entities.spec import Spec, SpecCatalog
 from core.counterexamples.domain.values.properties import PROPERTIES, CertificateKind, PropertyKind
 from core.counterexamples.domain.values.submission import MAX_PATHS, Certificate, Direction, Path, Submission
@@ -141,12 +144,14 @@ class SubmissionResponse(BaseModel):
     rigoros: bool  # every property decided exactly
     veredictes: list[PropertyVerdict]
     exemple: ExampleResponse | None
+    passos: list[NextStepResponse]  # once passed
 
     @classmethod
-    def from_entity(cls, result: SubmissionResult, course: Course) -> "SubmissionResponse":
+    def from_entity(cls, result: SubmissionResult, course: Course, steps: Iterable[NextStep]) -> "SubmissionResponse":
         return cls(
             superat=result.passed,
             rigoros=result.rigorous,
             veredictes=result.verdicts,
             exemple=ExampleResponse.from_entity(result.example, course) if result.example else None,
+            passos=[NextStepResponse.from_entity(s) for s in steps],
         )

@@ -2,6 +2,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, SerializerFunctionWrapHandler, field_validator, model_serializer
 
+from apps.tutor_api.schemas.connections import NextStepResponse
 from apps.tutor_api.schemas.course import (
     THEORY_PDF,
     ExerciseResponse,
@@ -12,12 +13,14 @@ from apps.tutor_api.schemas.course import (
     pdf_url,
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
+from core.connections.domain.services.connections import Connections
+from core.connections.domain.values.next_step import NextStep
 from core.course.domain.entities.course import Course
 from core.mistakes.application.annotations_grader import AnnotationsGrading
 from core.mistakes.application.availability_lister import TopicTheoryResults
 from core.mistakes.application.mistake_session_resumer import ResumedMistakeSession, ReviewedPart
 from core.mistakes.application.mistake_session_starter import StartedMistakeSession
-from core.mistakes.application.part_annotations_grader import PartGradingOutcome
+from core.mistakes.application.part_annotations_grader import DocumentReview, PartGradingOutcome
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise
 from core.mistakes.domain.entities.mistake_grading import AnnotationResult, MistakeGrading, PartScore
@@ -32,6 +35,7 @@ from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.shared.domain.contract import omit_none
+from core.shared.domain.ids import ExerciseId
 from core.shared.domain.model_usage import ModelUsage
 
 
@@ -223,6 +227,7 @@ class PartedGradingResponse(BaseModel):
     parts: list[PartScoreResponse]
     resolucio: list[PartTextResponse]
     original: TheoryItemResponse | None = Field(default=None, exclude_if=omit_none)
+    passos: list[NextStepResponse]
 
 
 class PartGradingResponse(BaseModel):
@@ -239,14 +244,15 @@ class PartGradingResponse(BaseModel):
     crida: ModelUsage | None
     part: int
     correcte: list[str]
+    teoria: list[str]  # what the sheet says its step rests on
     seguent: PartToReviewResponse | None
     final: PartedGradingResponse | None
 
     @classmethod
-    def from_entity(cls, outcome: PartGradingOutcome) -> "PartGradingResponse":
+    def from_entity(cls, outcome: PartGradingOutcome, connections: Connections) -> "PartGradingResponse":
         g = outcome.graded.grading
         final = None
-        if outcome.final is not None:
+        if outcome.final is not None and outcome.review is not None:
             final = PartedGradingResponse(
                 nota=outcome.final.score,
                 trobats=outcome.final.found,
@@ -255,6 +261,7 @@ class PartGradingResponse(BaseModel):
                 parts=[PartScoreResponse.from_entity(p) for p in outcome.final.parts],
                 resolucio=[PartTextResponse.from_entity(p) for p in outcome.resolution or []],
                 original=TheoryItemResponse.from_entity(outcome.original) if outcome.original else None,
+                passos=[NextStepResponse.from_entity(s) for s in _next_steps(outcome.review, connections)],
             )
         return cls(
             nota=g.score,
@@ -267,9 +274,18 @@ class PartGradingResponse(BaseModel):
             crida=g.call,
             part=outcome.graded.part,
             correcte=outcome.correct,
+            teoria=[*outcome.theory],
             seguent=PartToReviewResponse.from_entity(outcome.next) if outcome.next else None,
             final=final,
         )
+
+
+def _next_steps(review: DocumentReview, connections: Connections) -> list[NextStep]:
+    if isinstance(review.source_id, ExerciseId):
+        return connections.after_exercise_document(review.source_id, review.missed_theory)
+    return connections.after_result_document(
+        review.source_id, missed_statement=review.missed_statement, missed_proof=review.missed_steps
+    )
 
 
 class ReviewedPartResponse(BaseModel):
@@ -277,8 +293,8 @@ class ReviewedPartResponse(BaseModel):
     resultat: PartGradingResponse
 
     @classmethod
-    def from_entity(cls, p: ReviewedPart) -> "ReviewedPartResponse":
-        return cls(anotacions=p.annotations, resultat=PartGradingResponse.from_entity(p.outcome))
+    def from_entity(cls, p: ReviewedPart, connections: Connections) -> "ReviewedPartResponse":
+        return cls(anotacions=p.annotations, resultat=PartGradingResponse.from_entity(p.outcome, connections))
 
 
 class ResumedMistakeSessionResponse(BaseModel):
@@ -294,14 +310,14 @@ class ResumedMistakeSessionResponse(BaseModel):
     pistes: dict[int, str]  # Pas a pas
 
     @classmethod
-    def from_entity(cls, resumed: ResumedMistakeSession) -> "ResumedMistakeSessionResponse":
+    def from_entity(cls, resumed: ResumedMistakeSession, connections: Connections) -> "ResumedMistakeSessionResponse":
         whole = resumed.reviewed
         return cls(
             session_id=resumed.session.id,
             solucio=_public(resumed.document),
             anotacions=whole.annotations if whole else [],
             resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
-            parts=[ReviewedPartResponse.from_entity(p) for p in resumed.reviewed_parts],
+            parts=[ReviewedPartResponse.from_entity(p, connections) for p in resumed.reviewed_parts],
             pistes=resumed.hints,
         )
 

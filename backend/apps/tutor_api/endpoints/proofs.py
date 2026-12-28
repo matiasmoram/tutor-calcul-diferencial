@@ -3,6 +3,7 @@ belong. No model is called and nothing is stored: the marking is a rule over wha
 
 from fastapi import APIRouter, Depends
 
+from apps.tutor_api.connections import get_connection_finder
 from apps.tutor_api.dependencies import get_course, get_proofs, rate_limited
 from apps.tutor_api.schemas.proofs import (
     AnswerRequest,
@@ -12,6 +13,7 @@ from apps.tutor_api.schemas.proofs import (
     ProofResponse,
     ProofSummaryResponse,
 )
+from core.connections.application.connection_finder import ConnectionFinder
 from core.course.domain.entities.course import Course
 from core.proofs.application.answer_checker import AnswerChecker, AnswerCheckerInput
 from core.proofs.application.order_checker import OrderChecker, OrderCheckerInput
@@ -45,12 +47,16 @@ async def get_proof(
 
 @router.post("/api/ordena/{proof_id}/comprova", dependencies=[Depends(rate_limited)])
 async def check_order(
-    proof_id: str, body: OrderRequest, checker: OrderChecker = Depends(_get_order_checker)
+    proof_id: str,
+    body: OrderRequest,
+    checker: OrderChecker = Depends(_get_order_checker),
+    finder: ConnectionFinder = Depends(get_connection_finder),
 ) -> CheckedOrderResponse:
     """Marks the lines sent, finished or not. Sent one at a time, they tell which ones are wrong: a few requests are
     enough, and that is fine, because nothing is graded or kept. The rate limit only bounds the load on the server."""
     checked = await checker.check(OrderCheckerInput(proof_id=proof_id_of(proof_id), order=body.ordre))
-    return CheckedOrderResponse.from_entity(checked)
+    steps = (await finder.now()).after_proof(proof_id) if checked.mark.outcome == "completa" else []
+    return CheckedOrderResponse.from_entity(checked, steps)
 
 
 @router.post("/api/ordena/{proof_id}/preguntes/{number}", dependencies=[Depends(rate_limited)])

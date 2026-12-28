@@ -1,11 +1,11 @@
 """ "Cert o fals": quizzes on a topic or a result of the notes, with hints and a graded justification."""
 
 import random
-from collections.abc import Iterable
 from contextlib import AbstractAsyncContextManager
 
 from fastapi import APIRouter, Depends
 
+from apps.tutor_api.connections import get_connection_finder
 from apps.tutor_api.dependencies import (
     AppState,
     answer_use,
@@ -31,8 +31,8 @@ from apps.tutor_api.schemas.quizzes import (
     QuizSourcesResponse,
     ResumedQuizSessionResponse,
 )
+from core.connections.application.connection_finder import ConnectionFinder
 from core.course.domain.entities.course import Course
-from core.course.domain.entities.theory_item import TheoryItem
 from core.quizzes.application.answers_grader import AnswersGrader, AnswersGraderInput
 from core.quizzes.application.hint_revealer import HintRevealer
 from core.quizzes.application.quiz_generator import QuizGenerator
@@ -158,11 +158,12 @@ async def resume_quiz(
     session_id: str,
     course: Course = Depends(get_course),
     resumer: QuizSessionResumer = Depends(_get_resumer),
+    finder: ConnectionFinder = Depends(get_connection_finder),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> ResumedQuizSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
     resumed = await resumer.resume(_session_id(session_id), requester)
-    return ResumedQuizSessionResponse.from_entity(resumed, _cited(course, resumed.quiz.cited_theory()))
+    return ResumedQuizSessionResponse.from_entity(resumed, course, await finder.now())
 
 
 @router.post("/api/afirmacions/sessions/{session_id}/pista/{statement_id}")
@@ -183,6 +184,7 @@ async def grade_answers(
     body: AnswersRequest,
     course: Course = Depends(get_course),
     grader: AnswersGrader = Depends(_get_grader),
+    finder: ConnectionFinder = Depends(get_connection_finder),
     config: Config = Depends(get_config),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> QuizGradingResponse:
@@ -191,12 +193,8 @@ async def grade_answers(
         ensure_api_key(config)
     with domain_errors("La correcció"):
         grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
-        quiz_items = await grader.cited_theory(sid, requester)
-    return QuizGradingResponse.from_entity(grading, _cited(course, quiz_items))
-
-
-def _cited(course: Course, items: Iterable[str]) -> list[TheoryItem]:
-    return [course.theory[i] for i in items if i in course.theory]
+        quiz = await grader.quiz_of(sid, requester)
+    return QuizGradingResponse.from_entity(grading, quiz, course, await finder.now())
 
 
 def _session_id(raw: str) -> SessionId:

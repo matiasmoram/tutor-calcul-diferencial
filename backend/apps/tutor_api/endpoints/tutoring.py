@@ -4,6 +4,7 @@ from contextlib import AbstractAsyncContextManager
 
 from fastapi import APIRouter, Depends
 
+from apps.tutor_api.connections import get_exercise_closer
 from apps.tutor_api.dependencies import (
     answer_use,
     ensure_api_key,
@@ -27,7 +28,9 @@ from apps.tutor_api.schemas.tutoring import (
     TranscriptionResponse,
     TurnResponse,
 )
+from core.connections.application.exercise_closer import Closing, ExerciseCloser
 from core.course.domain.entities.course import Course
+from core.course.domain.entities.exercise import Exercise
 from core.course.domain.exceptions import ExerciseNotFoundException
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ExerciseId, SessionId
@@ -41,6 +44,7 @@ from core.tutoring.application.session_starter import SessionStarter
 from core.tutoring.application.turn_handler import TurnHandler, TurnHandlerInput
 from core.tutoring.domain.exceptions import TutorSessionNotFoundException
 from core.tutoring.domain.values.photo import Photo
+from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.domain.values.session_summary import SessionSummary
 from core.tutoring.infra.llm_diagnoser import LLMDiagnoser
 from core.tutoring.infra.llm_reply_judge import LLMReplyJudge
@@ -106,11 +110,13 @@ async def start_session(
 async def resume_session(
     session_id: str,
     resumer: SessionResumer = Depends(_get_resumer),
+    closer: ExerciseCloser = Depends(get_exercise_closer),
     professor: bool = Depends(is_professor),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> ResumedSessionResponse:
     resumed = await resumer.resume(_session_id(session_id), requester)
-    return ResumedSessionResponse.from_entity(resumed, professor)
+    closing = await _closing(closer, resumed.opened.exercise, resumed.opened.session.state)
+    return ResumedSessionResponse.from_entity(resumed, professor, closing)
 
 
 @router.post("/api/sessions/{session_id}/missatges", dependencies=[Depends(model_rate_limited)])
@@ -118,6 +124,7 @@ async def send_message(
     session_id: str,
     body: MessageRequest,
     handler: TurnHandler = Depends(_get_turn_handler),
+    closer: ExerciseCloser = Depends(get_exercise_closer),
     config: Config = Depends(get_config),
     use: AbstractAsyncContextManager[None] = Depends(answer_use),
     professor: bool = Depends(is_professor),
@@ -129,7 +136,8 @@ async def send_message(
         result = await handler.handle(
             TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen, requester=requester)
         )
-    return TurnResponse.from_entity(result, professor)
+    closing = await _closing(closer, result.exercise, result.trace.state)
+    return TurnResponse.from_entity(result, professor, closing)
 
 
 @router.post("/api/sessions/{session_id}/transcripcio", dependencies=[Depends(model_rate_limited)])
@@ -162,6 +170,10 @@ async def professor_session(
 ) -> list[ProfessorTurnResponse]:
     transcript = await browser.transcript(_session_id(session_id), scope)
     return [ProfessorTurnResponse.from_entity(t, transcript.exercise_id) for t in transcript.turns]
+
+
+async def _closing(closer: ExerciseCloser, exercise: Exercise, state: SessionState) -> Closing | None:
+    return await closer.close(exercise, state.mistakes_seen) if state.closed else None
 
 
 def _session_id(raw: str) -> SessionId:

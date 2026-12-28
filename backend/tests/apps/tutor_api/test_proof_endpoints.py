@@ -47,12 +47,19 @@ def test_a_proof_shows_every_line_and_nothing_about_them(api: TestClient) -> Non
 def test_a_complete_proof_brings_the_questions_without_their_answers(api: TestClient) -> None:
     body = api.post(f"{URL}/comprova", json={"ordre": RIGHT}).json()
     assert (body["resultat"], body["posicio"], body["avis"]) == ("completa", None, "")
+    assert body["passos"][0] | {"titol": ""} == {
+        "activitat": "errades",
+        "id": "T6.13",
+        "motiu": "mateix_resultat",
+        "resultat": "T6.13",
+        "titol": "",
+    }
     assert len(body["preguntes"]) == 2 and all(set(q) == {"text", "opcions"} for q in body["preguntes"])
 
 
 def test_the_first_line_that_fails_is_explained(api: TestClient) -> None:
     gap = api.post(f"{URL}/comprova", json={"ordre": _keys(PROOF, "v", "extrem")}).json()
-    assert (gap["resultat"], gap["posicio"], gap["preguntes"]) == ("salt", 1, [])
+    assert (gap["resultat"], gap["posicio"], gap["preguntes"], gap["passos"]) == ("salt", 1, [], [])
     assert gap["avis"] == "Aquesta línia fa servir això, que encara no tens: la corba $\\alpha$. D'on surt?"
     wrong = api.post(f"{URL}/comprova", json={"ordre": _keys(PROOF, "lliure")}).json()
     assert (wrong["resultat"], wrong["posicio"]) == ("falsa", 0) and wrong["avis"].endswith("?")

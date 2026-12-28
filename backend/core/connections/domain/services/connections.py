@@ -99,7 +99,7 @@ class Connections:
         """What is ready about it, in that order."""
         about = self.about(item)
         for activity in order:
-            if activity == "errades" and about.document or activity == "afirmacions" and about.quiz:
+            if (activity == "errades" and about.document) or (activity == "afirmacions" and about.quiz):
                 yield NextStep(activity=activity, id=item, reason=reason, item=item)
             for piece in {"ordena": about.proofs, "contraexemples": about.challenges}.get(activity, []):
                 yield NextStep(activity=activity, id=piece.id, reason=reason, item=item, title=piece.title)

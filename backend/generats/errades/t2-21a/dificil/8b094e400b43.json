@@ -1,0 +1,220 @@
+{
+  "id": "8b094e400b43",
+  "exercici": "t2-21a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "L'adherència d'$A$ és compacta",
+      "pas": "clausura_compacta",
+      "fragments": [
+        "Com que $A$ és fitat, existeixen $x\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B(x,L)\\subseteq\\overline B(x,L)$. Com que la bola tancada és un conjunt tancat que conté $A$, obtenim $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$, de manera que $\\overline A$ és fitat.",
+        "A més, l'adherència $\\overline A$ és tancada. Per tant, pel teorema de Heine-Borel, $\\overline A$ és compacta."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és fitat, existeixen $x\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B(x,L)\\subseteq\\overline B(x,L)$. Com que la bola oberta conté $A$, obtenim $\\overline A\\subseteq B(x,L)\\subseteq B(x,L+1)$, de manera que $\\overline A$ és fitat.",
+        "A més, l'adherència $\\overline A$ és tancada. Per tant, pel teorema de Heine-Borel, $\\overline A$ és compacta."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Com que la bola oberta conté $A$, obtenim $\\overline A\\subseteq B(x,L)\\subseteq B(x,L+1)$",
+        "inici": 115,
+        "fi": 204,
+        "tipus": "logica",
+        "explicacio": "El fet que un conjunt estigui contingut en un obert no implica que la seva adherència continuï continguda en aquest mateix obert. Per exemple, si $A=(-1,1)$, aleshores $A\\subseteq B(0,1)$, però $\\overline A=[-1,1]$ conté els punts $-1$ i $1$, que no pertanyen a $B(0,1)$.",
+        "correccio": "Cal usar que la bola tancada $\\overline B(x,L)$ és tancada i conté $A$; així, $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$.",
+        "pista": "Quina propietat ha de tenir un conjunt que conté $A$ per poder assegurar que també conté $\\overline A$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea global és correcta i el fragment 2 aplica adequadament Heine-Borel un cop establert que $\\overline A$ és tancat i fitat. Només cal corregir la inclusió falsa del fragment 1 emprant la bola tancada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que la bola oberta conté $A$, obtenim $\\overline A\\subseteq B(x,L)\\subseteq B(x,L+1)$",
+            "defensa": "De $A\\subseteq B(x,L)$ només es dedueix $\\overline A\\subseteq\\overline{B(x,L)}=\\overline B(x,L)$, no necessàriament $\\overline A\\subseteq B(x,L)$. Per exemple, si $A=B(x,L)$, la seva adherència conté els punts de la frontera, que no pertanyen a la bola oberta. La defensa de la inclusió escrita no aguanta, tot i que la fitació sí que es pot provar perquè $A\\subseteq\\overline B(x,L)$ i aquesta bola tancada és tancada, de manera que $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió $\\overline A\\subseteq B(x,L)$ és falsa en general. Cal substituir-la per $\\overline A\\subseteq\\overline B(x,L)$. Amb aquesta correcció, la conclusió que $\\overline A$ és fitat queda justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21408,
+              "input_tokens": 4878,
+              "output_tokens": 2181,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6964,
+              "input_tokens": 3331,
+              "output_tokens": 670,
+              "cached_tokens": 3102
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que la bola oberta conté $A$, obtenim $\\overline A\\subseteq B(x,L)\\subseteq B(x,L+1)$",
+                "defensa": "De $A\\subseteq B(x,L)$ només es dedueix $\\overline A\\subseteq\\overline{B(x,L)}=\\overline B(x,L)$, no necessàriament $\\overline A\\subseteq B(x,L)$. Per exemple, si $A=B(x,L)$, la seva adherència conté els punts de la frontera, que no pertanyen a la bola oberta. La defensa de la inclusió escrita no aguanta, tot i que la fitació sí que es pot provar perquè $A\\subseteq\\overline B(x,L)$ i aquesta bola tancada és tancada, de manera que $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió $\\overline A\\subseteq B(x,L)$ és falsa en general. Cal substituir-la per $\\overline A\\subseteq\\overline B(x,L)$. Amb aquesta correcció, la conclusió que $\\overline A$ és fitat queda justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2266,
+              "input_tokens": 1187,
+              "output_tokens": 186,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol demostrar que \\(\\overline A\\) és fitat traslladant a l'adherència la inclusió d'\\(A\\) en una bola. És molt típic que un alumne dedueixi erròniament \\(\\overline A\\subseteq B(x,L)\\) sense adonar-se que el conjunt contenidor ha de ser tancat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14753,
+              "input_tokens": 4878,
+              "output_tokens": 1274,
+              "cached_tokens": 4701
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5983,
+              "input_tokens": 3363,
+              "output_tokens": 565,
+              "cached_tokens": 3102
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $A\\subseteq\\overline A$, també $A$ és compacta.",
+                "defensa": "Es podria concloure que $A$ és compacta si, a més de ser subconjunt del compacte $\\overline A$, fos tancada. Però no s'ha establert que $A$ sigui tancada, i un subconjunt arbitrari d'un compacte no té per què ser compacte; per exemple, $A=(0,1)\\subseteq\\mathbb R$ és fitat i $\\overline A=[0,1]$ és compacte, però $A$ no és compacte. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió en un conjunt compacte no implica compacitat. Només els subconjunts tancats d'un compacte són necessàriament compactes. Les hipòtesis permeten que $A$ no sigui tancat, de manera que aquesta conclusió és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2953,
+              "input_tokens": 1206,
+              "output_tokens": 216,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia conclòs exactament allò que es demanava, que \\(\\overline A\\) és compacta. Afirmar després que \\(A\\) també és compacta és un afegit innecessari, tot i que confondre l'herència de la compacitat amb la inclusió és una errada possible.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («com que $A\\subseteq\\overline A$, també $A$ és compacta») és artificial: El pas ja havia conclòs exactament allò que es demanava, que \\(\\overline A\\) és compacta. Afirmar després que \\(A\\) també és compacta és un afegit innecessari, tot i que confondre l'herència de la compacitat amb la inclusió és una errada possible. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18751,
+              "input_tokens": 4872,
+              "output_tokens": 1673,
+              "cached_tokens": 4701
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4969,
+              "input_tokens": 3363,
+              "output_tokens": 476,
+              "cached_tokens": 3360
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $A\\subseteq\\overline A$, també $A$ és compacta.",
+                "defensa": "S'ha demostrat correctament que $\\overline A$ és compacta, però un subconjunt arbitrari d'un compacte no ha de ser compacte; només ho és necessàriament si és tancat en el compacte. Per exemple, si $A=(0,1)\\subseteq\\mathbb{R}$, aleshores $A$ és fitat i $\\overline A=[0,1]$ és compacte, però $A$ no és compacte. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió $A\\subseteq\\overline A$ no permet concloure que $A$ sigui compacte. No s'ha suposat ni demostrat que $A$ sigui tancat, i l'afirmació és falsa per a conjunts fitats no tancats."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3548,
+              "input_tokens": 1206,
+              "output_tokens": 286,
+              "cached_tokens": 1203
+            },
+            "judici": {
+              "motiu": "El pas volia concloure que \\(\\overline A\\) és compacta, i aquesta conclusió ja estava completa. Encara que confondre «subconjunt d'un compacte» amb «subconjunt tancat d'un compacte» és habitual, deduir aquí la compacitat d'\\(A\\) és un afegit innecessari que no segueix el fil de l'objectiu.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («com que $A\\subseteq\\overline A$, també $A$ és compacta») és artificial: El pas volia concloure que \\(\\overline A\\) és compacta, i aquesta conclusió ja estava completa. Encara que confondre «subconjunt d'un compacte» amb «subconjunt tancat d'un compacte» és habitual, deduir aquí la compacitat d'\\(A\\) és un afegit innecessari que no segueix el fil de l'objectiu. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La imatge és tancada",
+      "pas": "imatge",
+      "fragments": [
+        "Com que $F$ és contínua i $\\overline A$ és compacta, la imatge contínua d'un compacte també és compacta; per tant, $F(\\overline A)$ és compacta.",
+        "Tot subconjunt compacte de $\\mathbb{R}^n$ és tancat. Així, $F(\\overline A)$ és un conjunt tancat."
+      ]
+    },
+    {
+      "titol": "Concloure la inclusió",
+      "pas": "concloure",
+      "fragments": [
+        "De $A\\subseteq\\overline A$ es dedueix directament que $F(A)\\subseteq F(\\overline A)$. Prenent adherències, resulta $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$.",
+        "Com que $F(\\overline A)$ és tancat, es compleix $\\overline{F(\\overline A)}=F(\\overline A)$. Per tant, $\\overline{F(A)}\\subseteq F(\\overline A)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica que \\(\\overline A\\) és tancada i fitada, n'obté la compacitat per Heine-Borel, dedueix que \\(F(\\overline A)\\) és compacta i tancada, i conclou la inclusió mitjançant la monotonia de l'adherència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3441,
+          "input_tokens": 2714,
+          "output_tokens": 406,
+          "cached_tokens": 2711
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1960,
+          "input_tokens": 2854,
+          "output_tokens": 101,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433523.28816
+}

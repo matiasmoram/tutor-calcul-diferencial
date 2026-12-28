@@ -1,0 +1,105 @@
+{
+  "id": "d17b0f14eb34",
+  "exercici": "T2.31",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció contractiva, és a dir, existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$ per a tots $x,y\\in M$.",
+        "Aleshores $f$ té un únic punt fix $x^*\\in M$. A més, per a qualsevol $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a $x^*$."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció contractiva, és a dir, per a tots $x,y\\in M$ existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$.",
+        "Aleshores $f$ té un únic punt fix $x^*\\in M$. A més, per a qualsevol $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a $x^*$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "per a tots $x,y\\in M$ existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$",
+        "inici": 91,
+        "fi": 179,
+        "tipus": "quantificador",
+        "explicacio": "Amb aquest ordre, la constant pot canviar amb cada parella de punts i acostar-se a $1$ tant com es vulgui. Per exemple, en $M=[1,+\\infty)$, que és complet, la funció $f(x)=x+\\frac1x$ compleix $|f(x)-f(y)|=\\left(1-\\frac{1}{xy}\\right)|x-y|$. Per a cada parella $x\\neq y$ serveix $k=1-\\frac{1}{xy}\\in(0,1)$, i si $x=y$ serveix qualsevol $k$; però $f$ no té cap punt fix, perquè $f(x)>x$ per a tot $x$.",
+        "correccio": "Els apunts exigeixen una única constant $0<k<1$, la mateixa per a totes les parelles: existeix $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$ per a tots $x,y\\in M$.",
+        "pista": "Quan s'aplica la desigualtat repetidament al llarg de la successió $(x_n)_n$, quina constant apareix a cada pas?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a tots $x,y\\in M$ existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$",
+            "gravetat": "error",
+            "explicacio": "Amb aquest ordre, la constant pot canviar amb cada parella de punts i acostar-se a $1$ tant com es vulgui. Per exemple, en $M=[1,+\\infty)$, que és complet, la funció $f(x)=x+\\frac1x$ compleix $|f(x)-f(y)|=\\left(1-\\frac{1}{xy}\\right)|x-y|$. Per a cada parella $x\\neq y$ serveix $k=1-\\frac{1}{xy}\\in(0,1)$, i si $x=y$ serveix qualsevol $k$; però $f$ no té cap punt fix, perquè $f(x)>x$ per a tot $x$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció de la successió",
+      "pas": "",
+      "fragments": [
+        "Fixem $x_0\\in M$ i definim $x_{n+1}=f(x_n)$ per a tot $n\\geq 0$. Per la propietat contractiva, $d(x_{n+1},x_n)\\leq k\\,d(x_n,x_{n-1})$ per a tot $n\\geq 1$ i, iterant aquesta desigualtat, obtenim $d(x_{n+1},x_n)\\leq k^n d(x_1,x_0)$.",
+        "Si $m>n$, la desigualtat triangular dona $d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)\\leq d(x_1,x_0)\\sum_{i=n}^{m-1}k^i\\leq\\displaystyle\\frac{k^n}{1-k}d(x_1,x_0)$. Com que $k^n\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$; així, queda establert que $(x_n)_n$ és una successió de Cauchy."
+      ]
+    },
+    {
+      "titol": "Aplicació de la completesa",
+      "pas": "",
+      "fragments": [
+        "Com que $(M,d)$ és complet i $(x_n)_n$ és de Cauchy, existeix un punt $x^*\\in M$ tal que $x_n\\to x^*$. Així, queda establerta l'existència d'un límit $x^*$ per a la successió iterativa associada a qualsevol punt inicial $x_0\\in M$."
+      ]
+    },
+    {
+      "titol": "Identificació del límit",
+      "pas": "",
+      "fragments": [
+        "La condició contractiva implica que $f$ és contínua, ja que $d(f(x),f(y))\\leq k\\,d(x,y)$. En particular, com que $x_n\\to x^*$, tenim $d(f(x_n),f(x^*))\\leq k\\,d(x_n,x^*)\\to 0$ i, per tant, $f(x_n)\\to f(x^*)$.",
+        "D'altra banda, $f(x_n)=x_{n+1}$ i la successió desplaçada $(x_{n+1})_n$ també convergeix cap a $x^*$. Per la unicitat del límit, $f(x^*)=x^*$; així, queda establert que $x^*$ és un punt fix de $f$."
+      ]
+    },
+    {
+      "titol": "Conclusió d'unicitat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $x^*,y^*\\in M$ són punts fixos de $f$. Aleshores $d(x^*,y^*)=d(f(x^*),f(y^*))\\leq k\\,d(x^*,y^*)$, d'on $(1-k)d(x^*,y^*)\\leq 0$.",
+        "Com que $1-k>0$ i $d(x^*,y^*)\\geq 0$, necessàriament $d(x^*,y^*)=0$ i, per tant, $x^*=y^*$. Així, queda establerta la unicitat del punt fix i que tota successió iterativa convergeix cap a aquest únic punt $x^*$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. Es prova que, per a qualsevol punt inicial, la successió iterativa és de Cauchy i convergeix en l'espai complet; després s'estableix que el límit és un punt fix i que aquest és únic.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9969,
+          "input_tokens": 1860,
+          "output_tokens": 1378,
+          "cached_tokens": 1857
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3056,
+          "input_tokens": 2633,
+          "output_tokens": 206,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433377.2034333
+}

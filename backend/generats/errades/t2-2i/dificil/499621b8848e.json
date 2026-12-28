@@ -1,0 +1,230 @@
+{
+  "id": "499621b8848e",
+  "exercici": "t2-2i",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Equació fora de la paràbola",
+      "pas": "equacio",
+      "fragments": [
+        "Per la definició de conjunt de nivell, busquem els punts que compleixen $f(x,y)=k$. Si $x\\neq -y^2$, el denominador no s'anul·la i podem escriure $\\frac{x}{x+y^2}=k\\iff x=k(x+y^2)\\iff x(1-k)=ky^2$.",
+        "Per tant, fora de la paràbola $x=-y^2$, l'equació dels punts de nivell és $x(1-k)=ky^2$."
+      ],
+      "fragments_errats": [
+        "Per la definició de conjunt de nivell, busquem els punts que compleixen $f(x,y)=k$. Si $x\\neq -y^2$, el denominador no s'anul·la i podem escriure $\\frac{x}{x+y^2}=k\\iff x=k(x+y^2)\\iff x(1-k)=ky^2$.",
+        "Com que els dos membres són continus, estenem l'equivalència a $x=-y^2$: els punts de nivell també compleixen $x(1-k)=ky^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Com que els dos membres són continus, estenem l'equivalència a $x=-y^2$",
+        "inici": 0,
+        "fi": 71,
+        "tipus": "logica",
+        "explicacio": "La continuïtat dels dos membres de l'equació algebraica no permet estendre a la paràbola una equivalència obtinguda emprant la fórmula del quocient, que allí no defineix $f$. Per exemple, amb $k=0$, el punt $(-1,1)$ pertany a $C_0(f)$ per definició, però no compleix l'equació resultant $x=0$.",
+        "correccio": "Fora de la paràbola $x=-y^2$, l'equació dels punts de nivell és $x(1-k)=ky^2$; sobre la paràbola cal emprar separadament la segona línia de la definició de $f$.",
+        "pista": "D'on ha sortit l'equació $x(1-k)=ky^2$, i quina línia de la definició de $f$ s'aplica als punts de la paràbola?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 obté correctament l'equació sota la condició $x\\neq-y^2$. El fragment 2 elimina injustificadament aquesta condició mitjançant un argument de continuïtat i ignora la definició específica de la funció sobre la paràbola.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que els dos membres són continus, estenem l'equivalència a $x=-y^2$: els punts de nivell també compleixen $x(1-k)=ky^2$.",
+            "defensa": "Les expressions $x(1-k)$ i $ky^2$ són contínues, però l'equació entre elles no és una identitat vàlida en tots els punts amb $x\\neq-y^2$, sinó una condició que caracteritza certs punts de nivell en aquesta regió. Per tant, la continuïtat no permet estendre l'equivalència al conjunt exclòs. Concretament, per a $k=0$, qualsevol punt de la paràbola té nivell zero per definició; però, per exemple, $(-1,1)$ no compleix $x(1-k)=ky^2$, ja que $-1\\neq0$. A més, l'origen compleix l'equació algebraica per a qualsevol $k$, tot i que $f(0,0)=0$ i no pertany als nivells $k\\neq0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat de les expressions resultants després de multiplicar pel denominador no permet eliminar la restricció $x\\neq-y^2$. Sobre la paràbola, el quocient original no és aplicable i cal usar la segona branca de la definició, segons la qual $f=0$. En conseqüència, l'equació $x(1-k)=ky^2$ no caracteritza ni tan sols és una condició necessària per a tots els punts de nivell situats a la paràbola."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10922,
+              "input_tokens": 4574,
+              "output_tokens": 1193,
+              "cached_tokens": 4402
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5177,
+              "input_tokens": 2671,
+              "output_tokens": 573,
+              "cached_tokens": 2476
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, en tot el pla, l'equació dels punts de nivell és $x(1-k)=ky^2$.",
+                "defensa": "L'equació s'ha deduït sota la hipòtesi $x\\neq -y^2$, de manera que cal comprovar separadament els punts de la paràbola. En aquesta paràbola, $f=0$ per definició. Si $k\\neq0$, l'equació algebraica inclou indegudament l'origen, ja que aquest la satisfà però $f(0,0)=0\\neq k$. Si $k=0$, l'equació es redueix a $x=0$ i no inclou els punts no nuls de la paràbola $x=-y^2$, malgrat que també tenen nivell zero. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No es pot estendre a tot el pla una equivalència obtinguda només fora de la paràbola $x=-y^2$. Sobre aquesta paràbola regeix la segona branca de la definició: tots els seus punts tenen valor zero. Així, per a $k\\neq0$ cal excloure l'origen de les solucions de l'equació, mentre que per a $k=0$ cal afegir tota la paràbola."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4208,
+              "input_tokens": 1111,
+              "output_tokens": 165,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas generalitza l'equació obtinguda sota la condició $x\\neq -y^2$ i oblida mantenir aquesta restricció de domini. És un error molt típic després d'eliminar un denominador, tot i que aquí contradiu directament la condició escrita just abans.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («en tot el pla, l'equació dels punts de nivell és $x(1-k)=ky^2$») es veu sense entendre el pas: El pas generalitza l'equació obtinguda sota la condició $x\\neq -y^2$ i oblida mantenir aquesta restricció de domini. És un error molt típic després d'eliminar un denominador, tot i que aquí contradiu directament la condició escrita just abans. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16230,
+              "input_tokens": 4577,
+              "output_tokens": 1825,
+              "cached_tokens": 4402
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7070,
+              "input_tokens": 2685,
+              "output_tokens": 832,
+              "cached_tokens": 2476
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que els dos membres són continus, estenem l'equivalència a $x=-y^2$: els punts de nivell també compleixen $x(1-k)=ky^2$.",
+                "defensa": "Les expressions $x(1-k)$ i $ky^2$ són contínues, però l'equació entre elles no és una identitat vàlida en tots els punts amb $x\\neq-y^2$, sinó una condició que caracteritza certs punts de nivell en aquesta regió. Per tant, la continuïtat no permet estendre l'equivalència al conjunt exclòs. Concretament, per a $k=0$, qualsevol punt de la paràbola té nivell zero per definició; però, per exemple, $(-1,1)$ no compleix $x(1-k)=ky^2$, ja que $-1\\neq0$. A més, l'origen compleix l'equació algebraica per a qualsevol $k$, tot i que $f(0,0)=0$ i no pertany als nivells $k\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat de les expressions resultants després de multiplicar pel denominador no permet eliminar la restricció $x\\neq-y^2$. Sobre la paràbola, el quocient original no és aplicable i cal usar la segona branca de la definició, segons la qual $f=0$. En conseqüència, l'equació $x(1-k)=ky^2$ no caracteritza ni tan sols és una condició necessària per a tots els punts de nivell situats a la paràbola."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5920,
+              "input_tokens": 1125,
+              "output_tokens": 476,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol eliminar la restricció de domini després d'haver tret denominadors, una confusió habitual entre prolongar una identitat per continuïtat i conservar l'equivalència amb l'equació original. Un alumne podria justificar així la inclusió dels punts exclosos, tot i que és una justificació una mica elaborada respecte del més típic, que és simplement oblidar la restricció.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10864,
+              "input_tokens": 4570,
+              "output_tokens": 1119,
+              "cached_tokens": 4402
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8762,
+              "input_tokens": 2666,
+              "output_tokens": 886,
+              "cached_tokens": 2476
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, l'equació dels punts de nivell és $x(1-k)=ky^2$.",
+                "defensa": "El títol i el fragment anterior situen el càlcul fora de la paràbola, és a dir, sota la condició $x\\neq -y^2$. Amb aquesta condició implícita, l'equació és exactament equivalent a $f(x,y)=k$ en la branca definida pel quocient. La defensa aguanta si es manté aquesta restricció implícita, però la frase, presa literalment, sembla descriure tots els punts de nivell.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "Caldria dir que aquesta és l'equació dels punts de nivell fora de la paràbola i conservar explícitament la condició $x\\neq -y^2$. Sense aquesta precisió, l'equació no caracteritza globalment $C_k$: per exemple, quan $k=0$, els punts de $x=-y^2$ també són de nivell zero per definició, encara que en general no satisfan $x=0$; i, quan $k\\neq0$, l'equació algebraica admet l'origen, però allí $f(0,0)=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5099,
+              "input_tokens": 1101,
+              "output_tokens": 328,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas trasllada l'equació obtinguda en multiplicar pel denominador a la descripció del conjunt de nivell, però oblida mantenir la restricció $x\\neq -y^2$. És un error molt típic: l'equació resultant incorpora $(0,0)$, on la funció no està definida.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («l'equació dels punts de nivell és $x(1-k)=ky^2$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre.",
+              "l'error («l'equació dels punts de nivell és $x(1-k)=ky^2$») es veu sense entendre el pas: El pas trasllada l'equació obtinguda en multiplicar pel denominador a la descripció del conjunt de nivell, però oblida mantenir la restricció $x\\neq -y^2$. És un error molt típic: l'equació resultant incorpora $(0,0)$, on la funció no està definida. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas $k=1$",
+      "pas": "k_u",
+      "fragments": [
+        "Si $k=1$, l'equació anterior queda $0=y^2$, de manera que $y=0$. A més, la condició $x\\neq-y^2$ exigeix que $x\\neq0$.",
+        "En efecte, per a aquests punts $f(x,0)=\\frac{x}{x}=1$, mentre que sobre $x=-y^2$ la funció val $0$. Per tant, $C_1(f)=\\{(x,0)\\mid x\\neq0\\}$, que és l'eix $x$ sense l'origen."
+      ]
+    },
+    {
+      "titol": "Cas $k=0$",
+      "pas": "k_zero",
+      "fragments": [
+        "Si $k=0$ i som fora de la paràbola, l'equació de nivell dona $x=0$; la condició $x\\neq-y^2$ implica aleshores $y\\neq0$. Així obtenim l'eix $y$ sense l'origen.",
+        "D'altra banda, en tots els punts de la paràbola $x=-y^2$ tenim $f(x,y)=0$ per definició, inclòs l'origen. Per tant, $C_0(f)=\\{x=0\\}\\cup\\{x=-y^2\\}$."
+      ]
+    },
+    {
+      "titol": "Cas $k\\neq 0,1$",
+      "pas": "k_general",
+      "fragments": [
+        "Si $k\\neq0,1$, podem dividir per $1-k$ i obtenim $x=\\frac{k}{1-k}y^2$. Aquesta és una paràbola de vèrtex l'origen i d'eix l'eix $x$.",
+        "Posant $c=\\frac{k}{1-k}$, tenim $c\\neq-1$, ja que l'equació $\\frac{k}{1-k}=-1$ conduiria a $0=-1$. Per això, la paràbola $x=cy^2$ i la paràbola $x=-y^2$ només es tallen a l'origen, però aquest punt no pertany a $C_k(f)$ perquè $f(0,0)=0\\neq k$.",
+        "Si $0<k<1$, aleshores $c>0$ i la paràbola s'obre cap a $x>0$; si $k<0$, tenim $-1<c<0$, i si $k>1$, tenim $c<-1$, de manera que en aquests dos darrers casos s'obre cap a $x<0$. Per tant, per a $k\\neq0,1$, $C_k(f)=\\left\\{x=\\frac{k}{1-k}y^2\\right\\}\\setminus\\{(0,0)\\}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Distingeix adequadament els casos $k=0$, $k=1$ i $k\\neq0,1$, té en compte la definició especial de la funció sobre la paràbola $x=-y^2$, exclou correctament l'origen dels conjunts de nivell no nuls i descriu bé l'orientació de les paràboles.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5530,
+          "input_tokens": 2087,
+          "output_tokens": 767,
+          "cached_tokens": 2084
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1836,
+          "input_tokens": 2556,
+          "output_tokens": 110,
+          "cached_tokens": 1809
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433581.0195823
+}

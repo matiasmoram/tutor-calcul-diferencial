@@ -1,0 +1,120 @@
+{
+  "id": "e5d0718783bc",
+  "exercici": "t2-6",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Restricció a les rectes per l'origen",
+      "pas": "rectes",
+      "fragments": [
+        "A la recta vertical $x=0$, la condició que defineix $A$ seria $0<y<0$, que és impossible; per tant, $f(0,y)=1$ per a tot $y$. Igualment, sobre la recta $y=0$ no es compleix $0<y$, de manera que $f(x,0)=1$ per a tot $x$.",
+        "Considerem ara una recta $y=mx$ amb $m>0$. Perquè $(x,mx)\\in A$ cal que $mx>0$ i $mx<x^2$, és a dir, $x>0$ i $x>m$; per tant, això només pot passar si $|x|>|m|$.",
+        "Si $m<0$, les mateixes desigualtats exigeixen $x<0$ i, en dividir $mx<x^2$ per $x<0$, s'obté $m>x$, és a dir, $x<m$; novament, cal $|x|>|m|$. Així, per a qualsevol $m\\neq0$, si $0<|x|<|m|$ tenim $f(x,mx)=1$, i per tant $\\lim_{x\\to0}f(x,mx)=1$; juntament amb els casos $x=0$ i $y=0$, el límit sobre qualsevol recta per l'origen val $1$."
+      ],
+      "fragments_errats": [
+        "A la recta vertical $x=0$, la condició que defineix $A$ seria $0<y<0$, que és impossible; per tant, $f(0,y)=1$ per a tot $y$. Igualment, sobre la recta $y=0$ no es compleix $0<y$, de manera que $f(x,0)=1$ per a tot $x$.",
+        "Considerem ara una recta $y=mx$ amb $m>0$. Perquè $(x,mx)\\in A$ cal que $mx>0$ i $mx<x^2$, és a dir, $x>0$ i $x>m$; per tant, això només pot passar si $|x|>|m|$.",
+        "Si $m<0$, les mateixes desigualtats exigeixen $x<0$ i, en dividir $mx<x^2$ per $x<0$, s'obté $m>x$, és a dir, $x<m$; novament, cal $|x|>|m|$. Així, existeix $\\delta>0$ tal que, si $0<|x|<\\delta$, tenim $f(x,mx)=1$ per a tot $m\\neq0$, i per tant $\\lim_{x\\to0}f(x,mx)=1$; juntament amb els casos $x=0$ i $y=0$, el límit sobre qualsevol recta per l'origen val $1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "existeix $\\delta>0$ tal que, si $0<|x|<\\delta$, tenim $f(x,mx)=1$ per a tot $m\\neq0$",
+        "inici": 148,
+        "fi": 232,
+        "tipus": "logica",
+        "explicacio": "El radi depèn de la recta: per a cada $m\\neq0$ serveix $\\delta=|m|$, però no n'hi ha cap que serveixi per a totes alhora. En efecte, donat $\\delta>0$, prenem $m=\\delta/4$ i $x=\\delta/2$: aleshores $0<mx=\\delta^2/8<\\delta^2/4=x^2$, de manera que $(x,mx)\\in A$ i $f(x,mx)=0$, tot i que $0<|x|<\\delta$.",
+        "correccio": "Per a cada $m\\neq0$, si $0<|x|<|m|$ tenim $f(x,mx)=1$; el radi $|m|$ canvia amb la recta, i això és suficient per calcular el límit sobre cadascuna.",
+        "pista": "Per a una recta $y=mx$ donada, per a quins valors de $x$ s'ha provat que $f(x,mx)=1$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "existeix $\\delta>0$ tal que, si $0<|x|<\\delta$, tenim $f(x,mx)=1$ per a tot $m\\neq0$",
+            "gravetat": "error",
+            "explicacio": "El radi depèn de la recta: per a cada $m\\neq0$ serveix $\\delta=|m|$, però no n'hi ha cap que serveixi per a totes alhora. En efecte, donat $\\delta>0$, prenem $m=\\delta/4$ i $x=\\delta/2$: aleshores $0<mx=\\delta^2/8<\\delta^2/4=x^2$, de manera que $(x,mx)\\in A$ i $f(x,mx)=0$, tot i que $0<|x|<\\delta$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Un camí per dins d'A",
+      "pas": "cami_dins_A",
+      "fragments": [
+        "Considerem el camí parabòlic $y=\\frac{x^2}{2}$. Si $x\\neq0$, es compleix $0<\\frac{x^2}{2}<x^2$, de manera que $\\left(x,\\frac{x^2}{2}\\right)\\in A$ i $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "La restricció de $f$ a aquest camí és, doncs, constant i igual a zero per a $x\\neq0$. Per tant, $\\lim_{x\\to0}f\\left(x,\\frac{x^2}{2}\\right)=0$."
+      ]
+    },
+    {
+      "titol": "Concloure la no existència",
+      "pas": "concloure",
+      "fragments": [
+        "Si existís $\\lim_{(x,y)\\to(0,0)}f(x,y)=L$, per la Proposició 10 del Tema 2 sobre el límit per camins, totes les restriccions a camins continus que arriben a l'origen haurien de tenir límit $L$. Sobre $y=0$ hem obtingut $L=1$, mentre que sobre $y=\\frac{x^2}{2}$ hem obtingut $L=0$.",
+        "Com que $0\\neq1$, això contradiu la unicitat del límit establerta per la Proposició 8 del Tema 2. Per tant, $\\lim_{(x,y)\\to(0,0)}f(x,y)$ no existeix."
+      ],
+      "fragments_errats": [
+        "Per la Proposició 10 del Tema 2 sobre el límit per camins, si $f$ té el mateix límit $L$ sobre totes les corbes $y=g(x)$, amb $g$ contínua i $g(0)=0$, aleshores existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i val $L$. Sobre $y=0$ hem obtingut $L=1$, mentre que sobre $y=\\frac{x^2}{2}$ hem obtingut $L=0$.",
+        "Com que $0\\neq1$, la hipòtesi de la proposició no es compleix. Per tant, $\\lim_{(x,y)\\to(0,0)}f(x,y)$ no existeix."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "si $f$ té el mateix límit $L$ sobre totes les corbes $y=g(x)$, amb $g$ contínua i $g(0)=0$, aleshores existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i val $L$",
+        "inici": 59,
+        "fi": 208,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La proposició diu la implicació contrària: si el límit existeix i val $L$, totes aquestes restriccions tenen límit $L$. La que s'escriu aquí és falsa: si $h(0,y)=1$ per a $y\\neq0$ i $h$ val $0$ a la resta de punts, $h$ té límit $0$ sobre totes les corbes $y=g(x)$, però no té límit a l'origen, perquè sobre $x=0$ val $1$. A més, que falli la hipòtesi d'una implicació no permet negar-ne la conclusió.",
+        "correccio": "Si existís $\\lim_{(x,y)\\to(0,0)}f(x,y)=L$, per la Proposició 10 totes les restriccions a camins continus que arriben a l'origen tindrien límit $L$. Com que sobre $y=0$ el límit és $1$ i sobre $y=\\frac{x^2}{2}$ és $0$, el límit no existeix.",
+        "pista": "Escriu la Proposició 10 en la forma «si..., aleshores...» i digues com es fa servir per provar que un límit no existeix."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "si $f$ té el mateix límit $L$ sobre totes les corbes $y=g(x)$, amb $g$ contínua i $g(0)=0$, aleshores existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i val $L$",
+            "gravetat": "error",
+            "explicacio": "La proposició diu la implicació contrària: si el límit existeix i val $L$, totes aquestes restriccions tenen límit $L$. La que s'escriu aquí és falsa: si $h(0,y)=1$ per a $y\\neq0$ i $h$ val $0$ a la resta de punts, $h$ té límit $0$ sobre totes les corbes $y=g(x)$, però no té límit a l'origen, perquè sobre $x=0$ val $1$. A més, que falli la hipòtesi d'una implicació no permet negar-ne la conclusió."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. S'estudien totes les rectes per l'origen, inclosa la vertical, es troba un camí parabòlic amb límit diferent i s'aplica correctament el criteri de límit per camins per concloure que el límit doble no existeix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5998,
+          "input_tokens": 2770,
+          "output_tokens": 818,
+          "cached_tokens": 2767
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3393,
+          "input_tokens": 3184,
+          "output_tokens": 270,
+          "cached_tokens": 2486
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433627.0745575
+}

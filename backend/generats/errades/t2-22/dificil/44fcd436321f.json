@@ -1,0 +1,219 @@
+{
+  "id": "44fcd436321f",
+  "exercici": "t2-22",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Resultat teòric",
+      "pas": "teorema",
+      "fragments": [
+        "Pel Teorema 17 del Tema 2, una funció $f:\\mathbb{R}^2\\to\\mathbb{R}$ és contínua si i només si, per a tot tancat $E\\subseteq\\mathbb{R}$, existeix un tancat $D\\subseteq\\mathbb{R}^2$ tal que $f^{-1}(E)=D\\cap\\mathbb{R}^2=D$.",
+        "Per tant, n'hi ha prou de trobar un tancat $A\\subseteq\\mathbb{R}$ tal que $f^{-1}(A)$ no sigui tancat a $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Triar el tancat",
+      "pas": "triar_A",
+      "fragments": [
+        "Prenem $A=\\{0\\}$, que és tancat a $\\mathbb{R}$. Si $y=0$, tenim $f(x,0)=1+x^2\\geq 1$, de manera que aquest valor no pertany a $A$.",
+        "En canvi, si $y\\neq0$, aleshores $f(x,y)=0\\in A$. Per tant, $f^{-1}(A)=f^{-1}(\\{0\\})=\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$."
+      ]
+    },
+    {
+      "titol": "Demostrar que l'antiimatge no és tancada",
+      "pas": "no_tancat",
+      "fragments": [
+        "Considerem la successió $p_n=(0,\\frac{1}{n})$. Com que $\\frac{1}{n}\\neq0$, tenim $p_n\\in f^{-1}(\\{0\\})$ per a tot $n$, i $p_n\\to(0,0)$.",
+        "Tanmateix, $f(0,0)=1\\neq0$, de manera que $(0,0)\\notin f^{-1}(\\{0\\})$. Per la Proposició 19 del Tema 1, l'antiimatge $f^{-1}(\\{0\\})$ no és tancada i, aplicant el Teorema 17 del Tema 2, per tant, $f$ no és contínua."
+      ],
+      "fragments_errats": [
+        "Considerem la successió $p_n=(0,\\frac{1}{n})$. Com que $\\frac{1}{n}\\neq0$, tenim $p_n\\in f^{-1}(\\{0\\})$ per a tot $n$, i $p_n\\to(0,0)$.",
+        "Tanmateix, $f(0,0)=1\\neq0$, de manera que $(0,0)\\notin f^{-1}(\\{0\\})$. Per la Proposició 19 del Tema 1, l'antiimatge $f^{-1}(\\{0\\})$ no és tancada i, aplicant el Teorema 17 del Tema 2, per tant, $f$ només és discontínua a $(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$f$ només és discontínua a $(0,0)$",
+        "inici": 195,
+        "fi": 229,
+        "tipus": "conclusio",
+        "explicacio": "L'argument amb l'antiimatge només permet concloure que $f$ no és contínua globalment, però no determina tots els punts de discontinuïtat. De fet, per a $q_n=(1,\\frac{1}{n})$ tenim $q_n\\to(1,0)$ i $f(q_n)=0$, mentre que $f(1,0)=2$, de manera que també és discontínua a $(1,0)$.",
+        "correccio": "Cal dir: «per tant, $f$ no és contínua».",
+        "pista": "Què permet deduir el Teorema 17 quan l'antiimatge d'un tancat no és tancada, i què diu sobre cada punt concret?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La successió triada demostra correctament que $f^{-1}(\\{0\\})$ no és tancada. L'únic error és la conclusió final, que localitza indegudament la discontinuïtat només a l'origen; la conclusió pertinent era simplement que $f$ no és contínua.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f$ només és discontínua a $(0,0)$",
+            "defensa": "Es pot comprovar la conclusió en un punt arbitrari $(a,0)$ de l'eix: la successió $q_n=(a,\\frac{1}{n})$ convergeix a $(a,0)$ i satisfà $f(q_n)=0$, mentre que $f(a,0)=1+a^2\\neq0$. Per tant, $f$ és discontínua en tot punt $(a,0)$, no només a l'origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La Proposició 19 demostra correctament que l'antiimatge no és tancada, i el Teorema 17 permet concloure que $f$ no és contínua globalment, però no que l'únic punt de discontinuïtat sigui $(0,0)$. De fet, $f$ és discontínua en tots els punts de l'eix $y=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7262,
+              "input_tokens": 5050,
+              "output_tokens": 775,
+              "cached_tokens": 4876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6441,
+              "input_tokens": 3734,
+              "output_tokens": 688,
+              "cached_tokens": 3188
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$f$ només és discontínua a $(0,0)$",
+                "defensa": "Es pot comprovar la conclusió en un punt arbitrari $(a,0)$ de l'eix: la successió $q_n=(a,\\frac{1}{n})$ convergeix a $(a,0)$ i satisfà $f(q_n)=0$, mentre que $f(a,0)=1+a^2\\neq0$. Per tant, $f$ és discontínua en tot punt $(a,0)$, no només a l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La Proposició 19 demostra correctament que l'antiimatge no és tancada, i el Teorema 17 permet concloure que $f$ no és contínua globalment, però no que l'únic punt de discontinuïtat sigui $(0,0)$. De fet, $f$ és discontínua en tots els punts de l'eix $y=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3264,
+              "input_tokens": 1499,
+              "output_tokens": 293,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas usa una successió que convergeix a $(0,0)$ per provar que una antiimatge no és tancada i concloure que $f$ no és contínua. És força habitual que un alumne confongui el punt límit escollit com a testimoni amb l'únic punt de discontinuïtat, tot i que l'argument no justifica el mot «només».",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32005,
+              "input_tokens": 5050,
+              "output_tokens": 3448,
+              "cached_tokens": 4876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4734,
+              "input_tokens": 3729,
+              "output_tokens": 529,
+              "cached_tokens": 3188
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aplicant el Teorema 17 del Tema 2, per tant, $f$ no és contínua en cap punt.",
+                "defensa": "El Teorema 17 permet concloure que $f$ no és contínua en el seu domini, és a dir, que no és contínua en tots els punts. Això no equival a dir que no és contínua en cap punt. De fet, si $y_0\\neq0$, en una bola de radi menor que $|y_0|$ al voltant de $(x_0,y_0)$ es manté $y\\neq0$ i $f$ és constant igual a $0$; per tant, $f$ és contínua en $(x_0,y_0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és massa forta i falsa. De l'existència d'un tancat amb antiimatge no tancada només se segueix que $f$ no és contínua globalment. En realitat, $f$ és contínua en tots els punts $(x_0,y_0)$ amb $y_0\\neq0$ i discontínua en els punts de l'eix $y=0$. Cal substituir «$f$ no és contínua en cap punt» per «$f$ no és contínua»."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2742,
+              "input_tokens": 1490,
+              "output_tokens": 181,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el criteri de les antiimatges de tancats per concloure que la funció no és contínua globalment. És força habitual que un alumne confongui «no és contínua» amb «no és contínua en cap punt» i faci aquesta generalització injustificada.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28241,
+              "input_tokens": 5054,
+              "output_tokens": 2876,
+              "cached_tokens": 4876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8383,
+              "input_tokens": 3725,
+              "output_tokens": 812,
+              "cached_tokens": 3188
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la Proposició 19 del Tema 1, l'antiimatge $f^{-1}(\\{0\\})$ no és compacta i, aplicant el Teorema 17 del Tema 2, per tant, $f$ no és contínua.",
+                "defensa": "La successió $p_n\\in f^{-1}(\\{0\\})$ convergeix a $(0,0)\\notin f^{-1}(\\{0\\})$. La Proposició 19(iii) permet concloure directament que $f^{-1}(\\{0\\})$ no és tancat, no que no és compacte. De fet, el conjunt també és no compacte, però aquesta no és la propietat proporcionada per la proposició ni la que permet aplicar el Teorema 17. Tal com està escrita, la defensa no aguanta: la no-compacitat d'una antiimatge d'un tancat no implica la discontinuïtat.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament «no és tancada» per «no és compacta». El Teorema 17 caracteritza la continuïtat mitjançant antiimatges tancades de tancats, no mitjançant antiimatges compactes. Cal escriure que, per la Proposició 19(iii), $f^{-1}(\\{0\\})$ no és tancat; aleshores sí que el Teorema 17 implica que $f$ no és contínua."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4962,
+              "input_tokens": 1520,
+              "output_tokens": 382,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure que l'antiimatge no és tancada a partir d'una successió convergent amb límit fora del conjunt, i així aplicar el criteri d'antiimatges de tancats. Un alumne pot confondre tancament i compacitat, però és una mica forçat perquè el teorema citat s'ha formulat explícitament en termes de conjunts tancats.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («l'antiimatge $f^{-1}(\\{0\\})$ no és compacta i, aplicant el Teorema 17 del Tema 2, per tant, $f$ no és contínua») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («l'antiimatge $f^{-1}(\\{0\\})$ no és compacta i, aplicant el Teorema 17 del Tema 2, per tant, $f$ no és contínua») és artificial: El pas havia de concloure que l'antiimatge no és tancada a partir d'una successió convergent amb límit fora del conjunt, i així aplicar el criteri d'antiimatges de tancats. Un alumne pot confondre tancament i compacitat, però és una mica forçat perquè el teorema citat s'ha formulat explícitament en termes de conjunts tancats. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: enuncia adequadament la caracterització de la continuïtat mitjançant antiimatges de tancats, tria el tancat $A=\\{0\\}$, calcula correctament la seva antiimatge i demostra explícitament que no és tancada mitjançant una successió convergent a un punt exterior. La conclusió que $f$ no és contínua està plenament justificada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3319,
+          "input_tokens": 2800,
+          "output_tokens": 482,
+          "cached_tokens": 2797
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2406,
+          "input_tokens": 3029,
+          "output_tokens": 118,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433557.7815568
+}

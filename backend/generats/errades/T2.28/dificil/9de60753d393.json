@@ -1,0 +1,454 @@
+{
+  "id": "9de60753d393",
+  "exercici": "T2.28",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:(\\Omega,d)\\longrightarrow(\\Omega',d')$. Si $f$ és Lipschitz, aleshores és uniformement contínua; i, si és uniformement contínua, aleshores és contínua.",
+        "Per tant, Lipschitz $\\Rightarrow$ uniformement contínua $\\Rightarrow$ contínua. Els dos recíprocs són falsos."
+      ],
+      "fragments_errats": [
+        "Sigui $f:(\\Omega,d)\\longrightarrow(\\Omega',d')$. Si $f$ és Lipschitz, aleshores és uniformement contínua; i, si és uniformement contínua, aleshores és contínua.",
+        "Per tant, Lipschitz $\\Rightarrow$ uniformement contínua $\\Rightarrow$ contínua. Els dos recíprocs són certs quan $\\Omega$ és compacte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Els dos recíprocs són certs quan $\\Omega$ és compacte.",
+        "inici": 80,
+        "fi": 134,
+        "tipus": "conclusio",
+        "explicacio": "La funció $f(x)=\\sqrt{x}$ té domini compacte $[0,1]$ i és uniformement contínua, ja que $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$. Tanmateix, no és Lipschitz perquè $|f(t)-f(0)|/|t-0|=1/\\sqrt{t}$ no és fitat quan $t\\to0^+$.",
+        "correccio": "Els apunts afirmen que els dos recíprocs són falsos; la compacitat del domini permet recuperar el recíproc contínua $\\Rightarrow$ uniformement contínua, però no el recíproc uniformement contínua $\\Rightarrow$ Lipschitz.",
+        "pista": "Què demana la condició de Lipschitz als quocients $\\frac{d'(f(x),f(y))}{d(x,y)}$, i què garanteix la compacitat del domini?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 i la cadena d'implicacions del fragment 2 són correctes. És falsa l'afirmació que la compacitat de $\\Omega$ fa certs tots dos recíprocs.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Els dos recíprocs són certs quan $\\Omega$ és compacte.",
+            "defensa": "Si $\\Omega$ és compacte, el recíproc «contínua $\\Rightarrow$ uniformement contínua» sí que és cert. En canvi, el recíproc «uniformement contínua $\\Rightarrow$ Lipschitz» continua essent fals: $f:[0,1]\\to\\mathbb{R}$, $f(x)=\\sqrt{x}$, és uniformement contínua perquè és contínua sobre un compacte, però no és Lipschitz, ja que per a $x>0$ i $y=0$ el quocient $\\frac{|\\sqrt{x}-\\sqrt{0}|}{|x-0|}=\\frac{1}{\\sqrt{x}}$ no és fitat quan $x\\to0^+$. La defensa no aguanta per al segon recíproc.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La compacitat del domini permet deduir que tota funció contínua és uniformement contínua, però no que tota funció uniformement contínua sigui Lipschitz. Per tant, només un dels dos recíprocs és cert sota aquesta hipòtesi."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10273,
+              "input_tokens": 4264,
+              "output_tokens": 1021,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4288,
+              "input_tokens": 2062,
+              "output_tokens": 471,
+              "cached_tokens": 1891
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Els dos recíprocs són certs quan $\\Omega$ és compacte.",
+                "defensa": "Si $\\Omega$ és compacte, el recíproc «contínua $\\Rightarrow$ uniformement contínua» sí que és cert. En canvi, el recíproc «uniformement contínua $\\Rightarrow$ Lipschitz» continua essent fals: $f:[0,1]\\to\\mathbb{R}$, $f(x)=\\sqrt{x}$, és uniformement contínua perquè és contínua sobre un compacte, però no és Lipschitz, ja que per a $x>0$ i $y=0$ el quocient $\\frac{|\\sqrt{x}-\\sqrt{0}|}{|x-0|}=\\frac{1}{\\sqrt{x}}$ no és fitat quan $x\\to0^+$. La defensa no aguanta per al segon recíproc.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La compacitat del domini permet deduir que tota funció contínua és uniformement contínua, però no que tota funció uniformement contínua sigui Lipschitz. Per tant, només un dels dos recíprocs és cert sota aquesta hipòtesi."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2925,
+              "input_tokens": 1046,
+              "output_tokens": 239,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas valora els recíprocs sota la hipòtesi addicional de compacitat; és natural que un alumne generalitzi erròniament el teorema de Heine–Cantor i cregui que, en un compacte, la continuïtat uniforme també implica ser Lipschitz. La confusió és molt versemblant, tot i que només el recíproc contínua \\(\\Rightarrow\\) uniformement contínua esdevé cert.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17974,
+              "input_tokens": 4261,
+              "output_tokens": 1939,
+              "cached_tokens": 4100
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6256,
+              "input_tokens": 2060,
+              "output_tokens": 600,
+              "cached_tokens": 1891
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Quan $\\Omega$ és compacte, les tres propietats són equivalents.",
+                "defensa": "En un domini compacte, tota funció contínua és uniformement contínua, de manera que continuïtat i continuïtat uniforme sí que són equivalents. Tanmateix, la compacitat no permet deduir que tota funció contínua sigui Lipschitz: $f(x)=\\sqrt{x}$ és contínua i uniformement contínua a $[0,1]$, però no és Lipschitz, ja que per a $x>0$ i $y=0$ el quocient $|f(x)-f(0)|/|x-0|=1/\\sqrt{x}$ no és fitat quan $x\\to0^+$. Per tant, la defensa de l'equivalència de les tres propietats no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Si $\\Omega$ és compacte, només es pot concloure que continuïtat i continuïtat uniforme són equivalents. La propietat de Lipschitz continua sent estrictament més forta; $f(x)=\\sqrt{x}$ sobre $[0,1]$ n'és un contraexemple."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2833,
+              "input_tokens": 1042,
+              "output_tokens": 186,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas resumeix les implicacions i considera si, sota la hipòtesi addicional de compacitat, es poden invertir. És molt típic aplicar massa àmpliament el teorema de Heine-Cantor: en un domini compacte, continuïtat implica continuïtat uniforme, però no necessàriament que la funció sigui Lipschitz.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9223,
+              "input_tokens": 4262,
+              "output_tokens": 936,
+              "cached_tokens": 4100
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5060,
+              "input_tokens": 2058,
+              "output_tokens": 553,
+              "cached_tokens": 1891
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El recíproc de la implicació composta és cert.",
+                "defensa": "La implicació composta és \\(\\text{Lipschitz}\\Rightarrow\\text{contínua}\\), de manera que el seu recíproc seria \\(\\text{contínua}\\Rightarrow\\text{Lipschitz}\\). Es pot intentar defensar-lo, però \\(f(x)=\\sqrt{x}\\) en \\([0,1]\\) és contínua i no és Lipschitz: si ho fos amb constant \\(C>0\\), prenent \\(y=0\\) caldria \\(\\sqrt{x}\\le Cx\\), és a dir, \\(1/\\sqrt{x}\\le C\\), per a tot \\(x>0\\), cosa impossible quan \\(x\\to0^+\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El recíproc de la implicació composta és fals: una funció contínua no ha de ser Lipschitz. De fet, també són falsos els recíprocs de cadascuna de les dues implicacions per separat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3077,
+              "input_tokens": 1038,
+              "output_tokens": 261,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas resumeix la jerarquia entre Lipschitz, continuïtat uniforme i continuïtat, i valora els recíprocs. És força habitual que un alumne confongui la direcció de les implicacions i afirmi erròniament que tota funció contínua és Lipschitz, tot i que la formulació amb la implicació composta és menys típica.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és Lipschitz. Aleshores existeix $C>0$ tal que $d'(f(x),f(y))\\leq C\\,d(x,y)$ per a tot $x,y\\in\\Omega$.",
+        "Donat $\\epsilon>0$, prenem $\\delta=\\epsilon/C$. Si $d(x,y)<\\delta$, aleshores $d'(f(x),f(y))\\leq C\\,d(x,y)<C\\delta=\\epsilon$; així, hem establert que $f$ és uniformement contínua."
+      ]
+    },
+    {
+      "titol": "Segona implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és uniformement contínua i fixem $x_0\\in\\Omega$. Per a cada $\\epsilon>0$, existeix $\\delta>0$ tal que, si $d(x,x_0)<\\delta$, llavors $d'(f(x),f(x_0))<\\epsilon$.",
+        "Aquesta és precisament la continuïtat de $f$ en $x_0$; com que $x_0$ és arbitrari, hem establert que $f$ és contínua a $\\Omega$."
+      ]
+    },
+    {
+      "titol": "Primer contraexemple",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:(0,1]\\longrightarrow\\mathbb{R}$ definida per $f(x)=1/x$. Aquesta funció és contínua perquè és el quocient de funcions contínues i el denominador no s'anul·la en $(0,1]$.",
+        "Fixem $\\epsilon=1$. Donat $\\delta>0$, posem $r=\\min\\{\\delta,1/2\\}$, $x=r/2$ i $y=r/3$; aleshores $x,y\\in(0,1]$, $|x-y|=r/6<\\delta$ i $|f(x)-f(y)|=1/r\\geq2>1$.",
+        "Per tant, $f$ no és uniformement contínua, i així hem establert que una funció contínua no ha de ser uniformement contínua."
+      ],
+      "fragments_errats": [
+        "Considerem $f:(0,1]\\longrightarrow\\mathbb{R}$ definida per $f(x)=1/x$. Aquesta funció és contínua perquè és el quocient de funcions contínues i el denominador no s'anul·la en $(0,1]$.",
+        "Donat $\\delta>0$, posem $r=\\min\\{\\delta,1/2\\}$, $x=r/2$ i $y=r/3$; aleshores $x,y\\in(0,1]$, $|x-y|=r/6<\\delta$ i $|f(x)-f(y)|=1/r$. Prenent $\\epsilon=1/r$, tenim $|f(x)-f(y)|\\geq\\epsilon$.",
+        "Per tant, $f$ no és uniformement contínua, i així hem establert que una funció contínua no ha de ser uniformement contínua."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "Prenent $\\epsilon=1/r$, tenim $|f(x)-f(y)|\\geq\\epsilon$",
+        "inici": 132,
+        "fi": 187,
+        "tipus": "quantificador",
+        "explicacio": "La negació de la continuïtat uniforme exigeix un mateix $\\epsilon>0$, fixat abans de considerar $\\delta$, i aquí $\\epsilon=1/r$ depèn de $\\delta$. Amb aquest ordre, tampoc no seria uniformement contínua la identitat a $\\mathbb{R}$: donat $\\delta>0$, els punts $x=0$ i $y=\\delta/2$ compleixen $|x-y|<\\delta$ i $|x-y|\\geq\\epsilon$ si es pren $\\epsilon=\\delta/2$.",
+        "correccio": "Els apunts fixen primer $\\epsilon=1$; després, donat $\\delta>0$, amb $x=r/2$ i $y=r/3$ obtenen $|x-y|<\\delta$ i $|f(x)-f(y)|=1/r\\geq2>1$.",
+        "pista": "Escriu amb quantificadors que $f$ no és uniformement contínua i mira de què pot dependre cada valor."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Prenent $\\epsilon=1/r$, tenim $|f(x)-f(y)|\\geq\\epsilon$",
+            "gravetat": "error",
+            "explicacio": "La negació de la continuïtat uniforme exigeix un mateix $\\epsilon>0$, fixat abans de considerar $\\delta$, i aquí $\\epsilon=1/r$ depèn de $\\delta$. Amb aquest ordre, tampoc no seria uniformement contínua la identitat a $\\mathbb{R}$: donat $\\delta>0$, els punts $x=0$ i $y=\\delta/2$ compleixen $|x-y|<\\delta$ i $|x-y|\\geq\\epsilon$ si es pren $\\epsilon=\\delta/2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Segon contraexemple",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:[0,1]\\longrightarrow\\mathbb{R}$ definida per $f(x)=\\sqrt{x}$. Per a $x,y\\in[0,1]$ es compleix $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$; per tant, donat $\\epsilon>0$, prenent $\\delta=\\epsilon^2$ obtenim que $|x-y|<\\delta$ implica $|f(x)-f(y)|<\\epsilon$. Així, $f$ és uniformement contínua.",
+        "Suposem, per contradicció, que existeix $C>0$ tal que $|\\sqrt{x}-\\sqrt{y}|\\leq C|x-y|$ per a tot $x,y\\in[0,1]$. Si $0<x<y\\leq1$, el teorema del valor mitjà dona un $\\xi\\in(x,y)$ tal que $|\\sqrt{x}-\\sqrt{y}|=\\displaystyle\\frac{1}{2\\sqrt{\\xi}}|x-y|$, de manera que caldria tenir $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}\\leq C$.",
+        "Triant $0<x<y<\\min\\{1,1/(4C^2)\\}$, tenim $\\xi<1/(4C^2)$ i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, contradicció. Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz."
+      ],
+      "fragments_errats": [
+        "Considerem $f:[0,1]\\longrightarrow\\mathbb{R}$ definida per $f(x)=\\sqrt{x}$. Per a $x,y\\in[0,1]$ es compleix $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$; per tant, donat $\\epsilon>0$, prenent $\\delta=\\epsilon^2$ obtenim que $|x-y|<\\delta$ implica $|f(x)-f(y)|<\\epsilon$. Així, $f$ és uniformement contínua.",
+        "Suposem, per contradicció, que existeix $C>0$ tal que $|\\sqrt{x}-\\sqrt{y}|\\leq C|x-y|$ per a tot $x,y\\in[0,1]$. Si $0<x<y\\leq1$, el teorema del valor mitjà dona un $\\xi\\in(x,y)$ tal que $|\\sqrt{x}-\\sqrt{y}|=\\displaystyle\\frac{1}{2\\sqrt{\\xi}}|x-y|$, de manera que caldria tenir $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}\\leq C$.",
+        "Triant $0<x<\\min\\{y,1/(4C^2)\\}$, tenim $\\xi<1/(4C^2)$ i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, contradicció. Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 12,
+        "cita": "Triant $0<x<\\min\\{y,1/(4C^2)\\}$, tenim $\\xi<1/(4C^2)$",
+        "inici": 0,
+        "fi": 53,
+        "tipus": "pas_injustificat",
+        "explicacio": "La condició imposada només fa petit $x$, però no $y$; com que $\\xi\\in(x,y)$, no permet deduir que $\\xi<1/(4C^2)$. Per exemple, amb $C=1$, $x=1/16$ i $y=1$, l'equació del valor mitjà determina $\\xi=25/64>1/4$.",
+        "correccio": "Cal triar $0<x<y<\\min\\{1,1/(4C^2)\\}$; així, $\\xi<y<1/(4C^2)$ i s'obté la contradicció.",
+        "pista": "El punt $\\xi$ pertany a l'interval $(x,y)$: quina fita superior de $\\xi$ se'n pot treure?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La uniformitat contínua queda demostrada correctament i l'estratègia per negar que la funció sigui Lipschitz és adequada. L'únic error és que, al darrer fragment, es fa petit $x$ quan caldria fer petit $y$ per controlar el punt intermedi $\\xi$; això deixa sense justificar la contradicció final.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Triant $0<x<\\min\\{y,1/(4C^2)\\}$, tenim $\\xi<1/(4C^2)$",
+            "defensa": "Del teorema del valor mitjà només se sap que $x<\\xi<y$. La tria escrita garanteix que $x<1/(4C^2)$, però no que $y<1/(4C^2)$; per tant, tampoc garanteix que $\\xi<1/(4C^2)$. Per exemple, es podria haver fixat un $y$ més gran que aquest llindar. La defensa no aguanta. Per fer correcte el pas, cal triar $0<x<y<\\min\\{1,1/(4C^2)\\}$, o bé aplicar directament la desigualtat de Lipschitz als punts $x=0$ i $y>0$ prou petit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'infereix incorrectament una cota superior per a $\\xi$ a partir d'una cota superior per a $x$. Com que $\\xi\\in(x,y)$, la cota $\\xi<1/(4C^2)$ s'obtindria controlant $y$, no pas $x$."
+          },
+          {
+            "fragment": 3,
+            "cita": "i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, contradicció. Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz.",
+            "defensa": "Si s'hagués justificat que $\\xi<1/(4C^2)$, aleshores sí que se seguiria $2\\sqrt{\\xi}<1/C$ i, per tant, $1/(2\\sqrt{\\xi})>C$, en contradicció amb el fragment anterior. La conclusió global també seria correcta. Tanmateix, amb la tria escrita no s'ha establert aquesta cota sobre $\\xi$, de manera que la contradicció i la conclusió depenen del pas erroni anterior. La defensa no aguanta amb el text tal com està escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La contradicció i la conclusió final hereten la manca de justificació de la cota $\\xi<1/(4C^2)$. L'exemple és efectivament uniformement continu i no Lipschitz, però aquesta demostració no ho completa tal com està redactada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 30838,
+              "input_tokens": 4270,
+              "output_tokens": 3121,
+              "cached_tokens": 4103
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7696,
+              "input_tokens": 2840,
+              "output_tokens": 921,
+              "cached_tokens": 1894
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Triant $0<x<\\min\\{y,1/(4C^2)\\}$, tenim $\\xi<1/(4C^2)$",
+                "defensa": "Del teorema del valor mitjà només se sap que $x<\\xi<y$. La tria escrita garanteix que $x<1/(4C^2)$, però no que $y<1/(4C^2)$; per tant, tampoc garanteix que $\\xi<1/(4C^2)$. Per exemple, es podria haver fixat un $y$ més gran que aquest llindar. La defensa no aguanta. Per fer correcte el pas, cal triar $0<x<y<\\min\\{1,1/(4C^2)\\}$, o bé aplicar directament la desigualtat de Lipschitz als punts $x=0$ i $y>0$ prou petit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'infereix incorrectament una cota superior per a $\\xi$ a partir d'una cota superior per a $x$. Com que $\\xi\\in(x,y)$, la cota $\\xi<1/(4C^2)$ s'obtindria controlant $y$, no pas $x$."
+              },
+              {
+                "fragment": 3,
+                "cita": "i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, contradicció. Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz.",
+                "defensa": "Si s'hagués justificat que $\\xi<1/(4C^2)$, aleshores sí que se seguiria $2\\sqrt{\\xi}<1/C$ i, per tant, $1/(2\\sqrt{\\xi})>C$, en contradicció amb el fragment anterior. La conclusió global també seria correcta. Tanmateix, amb la tria escrita no s'ha establert aquesta cota sobre $\\xi$, de manera que la contradicció i la conclusió depenen del pas erroni anterior. La defensa no aguanta amb el text tal com està escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La contradicció i la conclusió final hereten la manca de justificació de la cota $\\xi<1/(4C^2)$. L'exemple és efectivament uniformement continu i no Lipschitz, però aquesta demostració no ho completa tal com està redactada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3857,
+              "input_tokens": 2097,
+              "output_tokens": 339,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de fer petit tot l'interval $(x,y)$ per garantir que el punt intermedi $\\xi$ també fos menor que $1/(4C^2)$. És molt típic que un alumne controli només $x$ i oblidi que $\\xi\\in(x,y)$ pot ser més gran si no imposa també una cota a $y$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 27460,
+              "input_tokens": 4267,
+              "output_tokens": 2828,
+              "cached_tokens": 4103
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 14195,
+              "input_tokens": 2838,
+              "output_tokens": 1587,
+              "cached_tokens": 1894
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Triant $0<x<y<\\min\\{1,1/(2C)\\}$, tenim $\\xi<1/(2C)$ i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, contradicció.",
+                "defensa": "De $\\xi<1/(2C)$ només es dedueix $1/(2\\sqrt{\\xi})>\\sqrt{C/2}$, que no és necessàriament més gran que $C$. Per exemple, si $C=1$, es poden prendre $x=0.4$ i $y=0.49$, que satisfan $0<x<y<1/2$; el quocient del valor mitjà és $1/(\\sqrt{x}+\\sqrt{y})\\approx0.751<1$. Per garantir la desigualtat desitjada caldria imposar $\\xi<1/(4C^2)$, cosa que es pot aconseguir triant, per exemple, $0<x<y<\\min\\{1,1/(4C^2)\\}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cota escollida per a $x$ i $y$ no permet deduir que $1/(2\\sqrt{\\xi})>C$. Per tant, la contradicció no queda establerta amb el raonament escrit."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz.",
+                "defensa": "La conclusió és matemàticament certa i seguiria de la contradicció anterior si aquesta hagués estat demostrada. Tanmateix, com que la desigualtat que havia de produir la contradicció no se segueix de la cota triada, el text encara no ha justificat que aquesta funció no sigui Lipschitz. La defensa només aguanta condicionada al pas erroni anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta la contradicció no justificada del pas anterior. Es pot reparar substituint la cota $1/(2C)$ per $1/(4C^2)$, o prenent directament $x=0$ i un $y>0$ prou petit."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2645,
+              "input_tokens": 2093,
+              "output_tokens": 213,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de resoldre la desigualtat \\(\\frac{1}{2\\sqrt{\\xi}}>C\\) per triar \\(x,y\\) prou petits. És molt típic oblidar elevar al quadrat i escriure \\(\\xi<1/(2C)\\) en lloc de \\(\\xi<1/(4C^2)\\).",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («tenim $\\xi<1/(2C)$ i, per tant, $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$») es veu sense entendre el pas: El pas havia de resoldre la desigualtat \\(\\frac{1}{2\\sqrt{\\xi}}>C\\) per triar \\(x,y\\) prou petits. És molt típic oblidar elevar al quadrat i escriure \\(\\xi<1/(2C)\\) en lloc de \\(\\xi<1/(4C^2)\\). Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 28447,
+              "input_tokens": 4268,
+              "output_tokens": 2932,
+              "cached_tokens": 4103
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10656,
+              "input_tokens": 2850,
+              "output_tokens": 1248,
+              "cached_tokens": 1894
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Suposem, per contradicció, que per a tot $x,y\\in[0,1]$ existeix $C>0$ tal que $|\\sqrt{x}-\\sqrt{y}|\\leq C|x-y|$.",
+                "defensa": "Es podria intentar entendre que $C$ és una constant comuna a tots els punts, però l'ordre escrit dels quantificadors és $\\forall x\\,\\forall y\\,\\exists C$, de manera que $C$ pot dependre de $x$ i $y$. De fet, aquesta afirmació és certa: si $x\\neq y$, es pot prendre $C=|\\sqrt{x}-\\sqrt{y}|/|x-y|$, i si $x=y$, qualsevol $C>0$ serveix. Per negar que $f$ sigui Lipschitz cal suposar $\\exists C>0\\,\\forall x,y\\in[0,1]$ amb la desigualtat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat els quantificadors de la definició de funció Lipschitz. La hipòtesi escrita no afirma que hi hagi una única constant $C$ vàlida simultàniament per a tots els parells i, per tant, no és la hipòtesi que cal contradir. A més, des d'aquesta hipòtesi no es pot tractar després $C$ com una constant universal."
+              },
+              {
+                "fragment": 3,
+                "cita": "contradicció.",
+                "defensa": "Per a cada constant fixa $C>0$, es poden triar realment $0<x<y<\\min\\{1,1/(4C^2)\\}$. El punt $\\xi\\in(x,y)$ donat pel teorema del valor mitjà satisfà llavors $\\xi<1/(4C^2)$ i, per tant, $1/(2\\sqrt{\\xi})>C$. Això demostra correctament que cap constant única funciona per a tots els parells. Tanmateix, no contradiu la hipòtesi escrita al fragment 2, perquè aquella permet triar una constant diferent per a cada parell $x,y$. La defensa de l'existència d'una contradicció amb la hipòtesi escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La contradicció anunciada només existiria si s'hagués suposat correctament que hi ha una mateixa constant $C$ per a tots els parells. És una conseqüència de l'error de quantificadors del fragment 2. No obstant això, l'argument del fragment 3, considerat directament, sí que prova la negació de la condició de Lipschitz i justifica la conclusió final."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3909,
+              "input_tokens": 2096,
+              "output_tokens": 284,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de formular la hipòtesi que $f$ és Lipschitz, és a dir, fixar una única constant $C$ vàlida per a tots els parells $x,y$. Intercanviar l'ordre dels quantificadors és un error molt típic, especialment perquè després l'alumne continua l'argument tractant $C$ com si fos global.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («per a tot $x,y\\in[0,1]$ existeix $C>0$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és completa i correcta. Les dues implicacions es proven adequadament, i els contraexemples demostren la falsedat dels dos recíprocs.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11367,
+          "input_tokens": 1479,
+          "output_tokens": 1398,
+          "cached_tokens": 1476
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4872,
+          "input_tokens": 2305,
+          "output_tokens": 313,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433349.4290586
+}

@@ -22,7 +22,7 @@ from core.mistakes.infra.llm_resolution_verifier import LLMResolutionVerifier
 from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
 from core.shared.domain.clock import Clock
 from core.shared.domain.model_usage import ModelUsage
-from core.shared.llm.client import JsonObject, LLMClient
+from core.shared.llm.client import JsonObject, LLMClient, Stage
 from tests.fixtures.course import authored_course
 
 COURSE = authored_course()
@@ -68,6 +68,14 @@ def terr(fragment: int, cita: str, tipus: str = "hipotesi") -> JsonObject:
 
 def finding(fragment: int, cita: str, gravetat: str = "error", explicacio: str = "") -> JsonObject:
     return {"fragment": fragment, "cita": cita, "gravetat": gravetat, "explicacio": explicacio}
+
+
+def verified_script() -> dict[Stage, list[JsonObject | Exception]]:
+    """One generation that passes validation and verification at the first attempt."""
+    return {
+        Stage.MISTAKES_GENERATION: [gen([err(2, "$x^4 \\ge x^4+y^2$")])],
+        Stage.MISTAKES_VERIFICATION: [{"problemes": [finding(2, "x")], "valoracio": "ok"}],
+    }
 
 
 def draft(data: JsonObject) -> GenerationDraft:

@@ -17,6 +17,9 @@ code, not a legal opinion, and ends with what is not decided.
 | Annotations, answers, justifications and their grading | `mistake_*`, `quiz_*` | The service itself, and its review |
 | Every call to a model: stage, model, tokens, time, the raw answer | `llm_calls` | Cost, failures and audit. The prompts only with `TUTOR_LOG_PROMPTS=1` |
 
+The daily limits per student ([access.md](access.md#how-much-a-student-may-use-in-a-day)) store nothing more: they count
+these rows, and no address is kept to tell anonymous visitors apart.
+
 Names and emails are never read from a launch, so they are not in the database, the logs or the exports. The students'
 own text is kept as written, and can say anything.
 

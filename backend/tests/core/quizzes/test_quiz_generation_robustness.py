@@ -8,12 +8,13 @@ import pytest
 
 from core.quizzes.application.quiz_generator import QuizGenerator
 from core.quizzes.application.quiz_provider import QuizProvider
+from core.quizzes.application.quiz_session_starter import QuizSessionStarterInput
 from core.quizzes.domain.exceptions import QuizGenerationTimeoutException, QuizNotReadyException
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.quizzes.infra.llm_blind_solver import LLMBlindSolver
 from core.quizzes.infra.llm_quiz_auditor import LLMQuizAuditor
 from core.quizzes.infra.llm_quiz_writer import LLMQuizWriter
-from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
+from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLModelQuizSessionRepository
 from core.quizzes.infra.sympy_check_evaluator import SympyCheckEvaluator
 from core.shared.llm.client import (
     JsonObject,
@@ -22,10 +23,13 @@ from core.shared.llm.client import (
     Stage,
     TruncatedOutputError,
 )
+from core.shared.llm.infra.logged_client import LoggedLLMClient
+from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.storage.session_provider import SQLModelSessionProvider
-from tests.core.quizzes.builders import QUIZ_ID, FixedClock, generator, item, ok_audit, ok_solver, quiz, source
+from tests.core.quizzes.builders import QUIZ_ID, FixedClock, generator, item, ok_audit, ok_solver, quiz, source, starter
 from tests.fakes.llm import ScriptedLLMClient, SlowLLM
 from tests.fakes.single_flight import FullFlight
+from tests.owners import ANNA, BERNAT
 
 
 def batch(*statements: tuple[str, str]) -> JsonObject:
@@ -144,6 +148,30 @@ async def test_concurrent_requests_share_one_generation(session_provider: SQLMod
     assert llm.calls(Stage.QUIZ_GENERATION) == 1
     assert len(await repo.of_source(source().id, "facil")) == 1
     assert not generations.in_flight((source().id, "facil"))
+
+
+async def test_waiting_for_a_running_generation_is_not_one_more(session_provider: SQLModelSessionProvider) -> None:
+    running = FullFlight(callers=2)
+    llm = ScriptedLLMClient(surplus_script())
+    provider = QuizProvider(SQLModelQuizRepository(session_provider), generator(llm), Random(0), generations=running)
+    first = asyncio.create_task(provider.get_or_generate(source(), "facil", fresh=True))
+    await asyncio.sleep(0)  # a fresh one asks the database nothing first
+    assert running.in_flight((source().id, "facil"))
+    assert not await provider.needs_generation(source(), "facil", fresh=True)
+    await asyncio.wait_for(asyncio.gather(first, provider.get_or_generate(source(), "facil", fresh=True)), 30)
+    assert await provider.needs_generation(source(), "facil", fresh=True)
+
+
+async def test_a_generation_counts_for_the_student_who_started_it(session_provider: SQLModelSessionProvider) -> None:
+    llm = LoggedLLMClient(ScriptedLLMClient(surplus_script()), SQLModelLLMCallRepository(session_provider))
+    sessions, now = SQLModelQuizSessionRepository(session_provider), FixedClock().now()
+    for owner in (ANNA, BERNAT, None):  # Anna generates it and the others open it
+        await starter(session_provider, llm).start(
+            QuizSessionStarterInput(source_id="tema-2", difficulty="facil", owner=owner)
+        )
+    counted = [ANNA.participant_id, BERNAT.participant_id, None]
+    assert [await sessions.generations_since(who, now) for who in counted] == [1, 0, 0]
+    assert await sessions.generations_since(ANNA.participant_id, now + 1) == 0
 
 
 async def test_without_generation_rights_new_picks_another_stored_quiz(

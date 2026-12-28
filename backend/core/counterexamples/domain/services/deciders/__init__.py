@@ -41,7 +41,6 @@ from core.counterexamples.domain.services.deciders.limits import (
     iterated_missing,
     limit_refuted,
     lines_agree,
-    lines_at_value,
 )
 from core.counterexamples.domain.services.deciders.numeric import number
 from core.counterexamples.domain.values.properties import PropertyKind
@@ -51,8 +50,8 @@ from core.counterexamples.domain.values.verdict import PASSING, PropertyVerdict,
 __all__ = ["check_property", "undecided"]
 
 _DECIDERS: Mapping[PropertyKind, Callable[[Ctx], tuple[VerdictStatus, str]]] = {
-    "rectes_mateix_limit": lines_agree,
-    "rectes_limit_f0": lines_at_value,
+    "rectes_mateix_limit": lambda ctx: lines_agree(ctx, at_value=False),
+    "rectes_limit_f0": lambda ctx: lines_agree(ctx, at_value=True),
     "iterats_iguals": lambda ctx: iterated(ctx, equal=True),
     "iterats_diferents": lambda ctx: iterated(ctx, equal=False),
     "algun_iterat_no_existeix": iterated_missing,

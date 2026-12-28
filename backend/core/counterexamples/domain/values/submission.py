@@ -87,12 +87,12 @@ class PropertyCheck(BaseModel):
 
 # exp(exp(exp(1/r^2))) cannot be evaluated near the origin in any reasonable time.
 MAX_EXP_DEPTH = 2
-_GROWING = (sp.exp, sp.sinh, sp.cosh)
+GROWING = (sp.exp, sp.sinh, sp.cosh)
 
 
 def exp_depth(e: sp.Basic) -> int:
     inner = max((exp_depth(a) for a in e.args), default=0)
-    grows = isinstance(e, _GROWING) or (isinstance(e, sp.Pow) and not e.exp.is_number)
+    grows = isinstance(e, GROWING) or (isinstance(e, sp.Pow) and not e.exp.is_number)
     return inner + 1 if grows else inner
 
 

@@ -66,8 +66,9 @@ def _directions(ctx: Ctx) -> tuple[list[tuple[sp.Expr, sp.Expr]], bool, Limit]:
 
 def directionals_exist(ctx: Ctx) -> tuple[VerdictStatus, str]:
     directions, complete, generic = _directions(ctx)
+    found: dict[tuple[sp.Expr, sp.Expr], Limit] = {}
     for u, w in directions:
-        lim = ctx.directional(u, w)
+        lim = found[u, w] = ctx.directional(u, w)
         if lim.exists is False:
             ctx.log(f"D_{{({sp.latex(u)},{sp.latex(w)})}} f(0,0) = {describe(lim)}")
             return "falla", f"La derivada direccional en la direcció $({sp.latex(u)},{sp.latex(w)})$ no existeix."
@@ -76,7 +77,7 @@ def directionals_exist(ctx: Ctx) -> tuple[VerdictStatus, str]:
                 f"El verificador no ha pogut calcular la derivada en la direcció $({sp.latex(u)},{sp.latex(w)})$."
             )
     for u, w in DIRECTIONS:
-        ctx.log(f"D_{{({u},{w})}} f(0,0) = {describe(ctx.directional(sp.Integer(u), sp.Integer(w)))}")
+        ctx.log(f"D_{{({u},{w})}} f(0,0) = {describe(found[sp.Integer(u), sp.Integer(w)])}")
     # The fixed directions decide a failure; a symbolic (a, b) is only evidence, and sympy can fail on it where
     # every concrete direction works (sign(x^3+y^3)*Abs(x^3+y^3)^(1/3)).
     if not complete:
@@ -118,7 +119,10 @@ def directionals_linear(ctx: Ctx) -> tuple[VerdictStatus, str]:
         if lim.exists is None or lim.value is None:
             raise Undecided(f"El verificador no ha pogut calcular la derivada en la direcció ${v}$.")
         linear = sp.simplify(u * a + w * b)
-        if compare(lim.value, linear) is False:
+        same = compare(lim.value, linear)
+        if same is None:
+            raise Undecided(f"El verificador no pot comparar $D_v f(0,0)$ amb $\\nabla f(0,0)\\cdot v$ per a $v={v}$.")
+        if not same:
             ctx.log(f"D_{{{v}}} f(0,0) = {tex(lim.value)} \\ne \\nabla f(0,0)\\cdot v = {tex(linear)}")
             return "falla", (
                 f"$D_v f(0,0) = {tex(lim.value)}$ però $\\nabla f(0,0)\\cdot v = {tex(linear)}$ per a $v={v}$: "

@@ -164,11 +164,37 @@ MANY_PARTS_FALSE: list[Case] = [
     ("continua", f"exp(-(y-x-x**2)**2/(x**2+y**2)**20)*cos({_LINES})", "0", bound("r")),
 ]
 
+# Second derivatives of even functions of the distance, and what looks like them and is not.
+C2_TRUE: list[Case] = [
+    ("classe_c2", "cos(sqrt(x**2+y**2))", "1", {}),
+    ("classe_c2", "sin(x**2+y**2)/(x**2+y**2)", "1", {}),
+    ("classe_c2", "sin(sqrt(x**2+y**2))/sqrt(x**2+y**2)", "1", {}),
+    ("classe_c2", "(x**2+y**2)**(5/2)", "0", {}),
+    ("classe_c2", "(x**2+y**2)**(3/2)", "0", {}),
+    ("classe_c2", "sin(x**2+y**2)**2*y/(x**2+y**2)**2", "0", {}),
+    ("classe_c2", "cosh(sqrt(x**2+y**2))*exp(x)", "1", {}),
+    ("classe_c2", "(x**4)**(3/4)*cos(y)", "0", {}),
+    ("hessiana_semidefinida", "-cos(sqrt(x**2+y**2))", "-1", {}),
+]
+C2_FALSE: list[Case] = [
+    ("classe_c2", "sin(sqrt(x**2+y**2))", "0", {}),
+    ("classe_c2", "cos(sqrt(Abs(x)))", "1", {}),
+    ("classe_c2", "sin(x**2+y**2)/(x**2+y**2)", "0", {}),
+    ("classe_c2", "(x**2+y**2)**(1/2)*x", "0", {}),
+    ("classe_c2", "Abs(x)*(x**2+y**2)", "0", {}),
+    ("classe_c2", "sin(sqrt(x**2+y**2))**2/sqrt(x**2+y**2)", "0", {}),
+    ("classe_c2", "(x**4+y**2)**(3/4)", "0", {}),
+    ("classe_c2", "cos((x**2+y**2)**(1/4))", "1", {}),
+    ("hessiana_semidefinida", "cos(sqrt(x**2+y**2))", "1", {}),
+]
+
+# A logarithm of a number with thousands of digits, at each of the scales where a slow limit is confirmed: 25 s.
 # The sign of an oscillating factor that never reaches 0 needs no limit.
 OSCILLATING_TRUE: list[Case] = [
     ("minim_condicionat", "(x**2+y**2)*(2+sin(1/(x**2+y**2)))", "0", {}),
     ("minim_condicionat", "x**2*(2+cos(1/(x**2+y**2)))", "0", {}),
     ("minim_condicionat", "x**4*(3+sin(1/(x**2+y**2)))", "0", {}),
+    ("continua", "1/(1+Abs(log(x**2+y**2)))", "0", bound("-1/log(r)")),
     ("no_extrem_condicionat", "x**3*(3+sin(1/(x**2+y**2)))", "0", {}),
 ]
 OSCILLATING_FALSE: list[Case] = [
@@ -183,6 +209,7 @@ HOLDS = [
     *NEAR_0_TRUE,
     *AXIS_TRUE,
     *ZERO_BASE_TRUE,
+    *C2_TRUE,
     *OSCILLATING_TRUE,
 ]
 DOES_NOT_HOLD = [
@@ -194,6 +221,7 @@ DOES_NOT_HOLD = [
     *SECTOR_FALSE,
     *SMALL_FALSE,
     *MANY_PARTS_FALSE,
+    *C2_FALSE,
     *OSCILLATING_FALSE,
 ]
 

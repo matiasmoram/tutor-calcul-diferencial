@@ -36,7 +36,12 @@ from core.counterexamples.domain.services.deciders.numeric import (
 from core.counterexamples.domain.services.deciders.one_variable import compare, limit
 from core.counterexamples.domain.services.deciders.paths import readable_paths
 from core.counterexamples.domain.services.deciders.ridges import ridges, zero_curves
-from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS, HUG_POWERS, SWEEP_ANGLES, SWEEP_RADII
+from core.counterexamples.domain.services.deciders.sampling import (
+    DIRECTIONS,
+    SWEEP_ANGLES,
+    SWEEP_RADII,
+    angles_beside_the_axes,
+)
 from core.counterexamples.domain.services.deciders.wording import decimal, shown_point
 from core.counterexamples.domain.values.submission import exp_depth
 from core.counterexamples.domain.values.verdict import VerdictStatus
@@ -81,7 +86,7 @@ def bound(ctx: Ctx, expr: sp.Expr, target: sp.Expr, what: str) -> tuple[VerdictS
         # The angles of the grid, plus angles that hug the axes as r shrinks (curves like y = x^2, y^2 = x^3).
         for theta in (
             *_ANGLES,
-            *(b + s * r**p for b in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2) for s in (1, -1) for p in HUG_POWERS),
+            *angles_beside_the_axes(r),
         )
     ]
     # A fine angular sweep at a few radii: a feature narrow in angle (a spike along a line) is only seen this way.

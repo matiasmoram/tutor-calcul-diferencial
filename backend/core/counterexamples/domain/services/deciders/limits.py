@@ -1,5 +1,7 @@
 """The limit properties: along paths, along every line through the origin, the iterated limits."""
 
+from itertools import chain
+
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import (
@@ -59,16 +61,6 @@ def limit_refuted(ctx: Ctx, against_value: bool) -> tuple[VerdictStatus, str]:
     return "indeterminat", "Els dos camins tenen el mateix límit: no proven que el límit no existeixi."
 
 
-def lines_at_value(ctx: Ctx) -> tuple[VerdictStatus, str]:
-    status, detail = lines_agree(ctx)
-    if status not in ("ok", "plausible"):
-        return status, detail
-    common = limit(at(ctx.g, 0, H), H)
-    if common.value is not None and compare(common.value, ctx.c) is False:
-        return "falla", f"El límit per les rectes és ${tex(common.value)}$, però $f(0,0) = {tex(ctx.c)}$."
-    return status, detail
-
-
 class _LineWithoutLimit(Exception):
     pass
 
@@ -90,14 +82,24 @@ def _different(first: sp.Expr, label: str, value: sp.Expr) -> tuple[VerdictStatu
     return "falla", f"Per $x=0$ el límit és ${tex(first)}$ i per ${label}$ és ${tex(value)}$."
 
 
-def lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
+def lines_agree(ctx: Ctx, at_value: bool) -> tuple[VerdictStatus, str]:
+    """The same limit along every line through the origin; with `at_value`, that limit is f(0,0)."""
     try:
-        return _lines_agree(ctx)
+        status, detail, common = _lines_agree(ctx)
     except _LineWithoutLimit as e:
         return "falla", str(e)
+    if status != "ok" or not at_value:
+        return status, detail
+    same = compare(common, ctx.c)
+    if same is None:
+        raise Undecided("El verificador no pot comparar el límit per les rectes amb $f(0,0)$.")
+    if not same:
+        return "falla", f"El límit per les rectes és ${tex(common)}$, però $f(0,0) = {tex(ctx.c)}$."
+    return status, detail
 
 
-def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
+def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str, sp.Expr]:
+    """The limit along x = 0 comes with the verdict."""
     vertical = limit(at(ctx.g, 0, H), H)
     ctx.log(f"\\text{{Recta }} x=0: {describe(vertical)}")
     first = _value(vertical, "x=0")
@@ -107,23 +109,22 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     known = complete and generic.exists is True
     # Every fixed line has to have its limit before any two are compared.
     fixed = [(_line_label(m), _along(ctx, m, _line_label(m))) for m in (SLOPES[:3] if known else SLOPES)]
-    for label, value in fixed:
-        if compare(value, first) is False:
-            return _different(first, label, value)
-    for m in dict.fromkeys([*slopes, *path_slopes(ctx)]):
-        label = f"y={sp.latex(m)}\\,x"
-        value = _along(ctx, m, label)
-        if compare(value, first) is False:
-            return _different(first, label, value)
+    special = ((f"y={sp.latex(m)}\\,x", m) for m in dict.fromkeys([*slopes, *path_slopes(ctx)]))
+    comparable = True
+    for label, value in chain(fixed, ((label, _along(ctx, m, label)) for label, m in special)):
+        same = compare(value, first)
+        if same is False:
+            return *_different(first, label, value), first
+        comparable = comparable and same is True
     shown = Limit(generic.exists, generic.value.subs(M, sp.Symbol("m"))) if generic.value is not None else generic
     ctx.log(f"\\text{{Recta }} y=mx: {describe(shown)}")
     if generic.exists is True and generic.value is not None:
         same = compare(generic.value, first)
         if same is False:
-            return "falla", f"Per la recta $y=mx$ el límit és ${tex(generic.value)}$: depèn de $m$."
+            return "falla", f"Per la recta $y=mx$ el límit és ${tex(generic.value)}$: depèn de $m$.", first
         # "ok" only when every slope where sympy's generic answer could change has been tried.
-        if same is True and complete:
-            return "ok", f"Per totes les rectes el límit és ${tex(first)}$."
+        if same is True and complete and comparable:
+            return "ok", f"Per totes les rectes el límit és ${tex(first)}$.", first
     if not complete:
         raise Undecided(_INCOMPLETE_LINES.format(value=tex(first)))
     raise Undecided(

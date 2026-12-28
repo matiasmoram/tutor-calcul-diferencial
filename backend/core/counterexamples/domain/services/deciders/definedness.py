@@ -16,10 +16,10 @@ from core.counterexamples.domain.services.deciders.numeric import float_function
 from core.counterexamples.domain.services.deciders.plane import Point, never_zero_off_origin, nowhere_negative
 from core.counterexamples.domain.services.deciders.real import must_not_be_negative
 from core.counterexamples.domain.services.deciders.sampling import (
-    HUG_POWERS,
     PROBE_DIRECTIONS,
     SWEEP_ANGLES,
     SWEEP_RADII,
+    angles_beside_the_axes,
 )
 from core.counterexamples.domain.services.deciders.signs import (
     common_zero,
@@ -299,11 +299,7 @@ def _signs(e: sp.Expr) -> dict[bool, tuple[float, float]]:
         return {}
     seen: dict[bool, tuple[float, float]] = {}
     for r in CONDITION_RADII:
-        thetas = (
-            *SWEEP_ANGLES,
-            *(b + s * r**p for b in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2) for s in (1, -1) for p in HUG_POWERS),
-        )
-        for theta in thetas:
+        for theta in (*SWEEP_ANGLES, *angles_beside_the_axes(r)):
             x, y = r * math.cos(theta), r * math.sin(theta)
             v = real(safe(e_num, x, y))
             if v is None or not math.isfinite(v) or v == 0 or (v > 0) in seen:

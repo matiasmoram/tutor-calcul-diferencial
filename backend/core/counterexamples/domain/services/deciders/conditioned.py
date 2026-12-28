@@ -21,6 +21,7 @@ from core.counterexamples.domain.services.deciders.context import (
 )
 from core.counterexamples.domain.services.deciders.one_variable import compare, limit, sign_by_shape, sign_near_zero
 from core.counterexamples.domain.services.deciders.paths import paths
+from core.counterexamples.domain.services.deciders.signs import never_negative
 from core.counterexamples.domain.values.properties import VARIETY
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
@@ -41,8 +42,13 @@ def _smooth_form(e: sp.Expr) -> sp.Expr | None:
         return e
     if isinstance(e, (sp.Abs, sp.sign, sp.Max, sp.Min)):
         return _away_from_the_corner(e)
-    if (without := _without_corners(e)) is not None:
-        return without
+    for form_of in (_without_corners, _composed, _even_power, _even_series):
+        if (form := form_of(e)) is not None:
+            return form
+    return None
+
+
+def _composed(e: sp.Expr) -> sp.Expr | None:
     args = [form for a in e.args if (form := _smooth_form(a)) is not None]  # type: ignore[arg-type]
     if len(args) < len(e.args) or not _keeps_smooth(e):
         return None
@@ -55,7 +61,7 @@ def _keeps_smooth(e: sp.Expr) -> bool:
     """The last operation of e is smooth at the value that its arguments have at the origin."""
     if isinstance(e, (sp.Add, sp.Mul, *_ENTIRE)):
         return True
-    inside = _at_origin(e.args[0])  # type: ignore[arg-type]
+    inside = at(e.args[0], 0, 0)  # type: ignore[arg-type]
     if isinstance(e, sp.log):
         return _sign(inside) == 1
     if isinstance(e, sp.tan):
@@ -69,15 +75,42 @@ def _keeps_smooth(e: sp.Expr) -> bool:
     return _sign(inside) == 1
 
 
-def _at_origin(e: sp.Expr) -> sp.Expr:
-    return at(e, 0, 0)
+def _even_power(e: sp.Expr) -> sp.Expr | None:
+    """u^q, u >= 0 and q > 1, as (x^2 + y^2)^(3/2), where u is 0 at the origin. |grad u|^2 <= C u for a u >= 0 with continuous
+    second derivatives, so those of u^q are of the size of u^(q-1): continuous, and 0 at the origin."""
+    if not isinstance(e, sp.Pow) or not e.exp.is_number or not (e.exp - 1).is_positive or not never_negative(e.base):
+        return None
+    return _ZERO if _zero_square(sp.sqrt(e.base)) is not None else None
+
+
+def _even_series(e: sp.Expr) -> sp.Expr | None:
+    """cos(w), and products with sin(w)/w: power series in w^2, smooth wherever w^2 is, as for w = sqrt(x^2 + y^2). w^2 >= 0
+    is 0 at the origin with its gradient, so there the terms from w^4 on add nothing."""
+    if isinstance(e, (sp.cos, sp.cosh)):
+        square = _zero_square(e.args[0])  # type: ignore[arg-type]
+        return None if square is None else 1 + (square if isinstance(e, sp.cosh) else -square) / 2
+    for factor in sp.Mul.make_args(e):
+        sine, power = factor.as_base_exp()
+        if not isinstance(sine, (sp.sin, sp.sinh)) or not (power.is_Integer and power.is_positive):
+            continue
+        w: sp.Expr = sine.args[0]  # type: ignore[assignment]
+        square, rest = _zero_square(w), _smooth_form(e / factor * w**power)
+        if square is not None and rest is not None:
+            return rest * (1 + (square if isinstance(sine, sp.sinh) else -square) / 6) ** power
+    return None
+
+
+def _zero_square(w: sp.Expr) -> sp.Expr | None:
+    """The smooth form of w^2 when it has one, and it is 0 at the origin."""
+    square = _smooth_form(w**2)  # type: ignore[arg-type]
+    return square if square is not None and at(square, 0, 0).is_zero else None
 
 
 def _away_from_the_corner(e: sp.Expr) -> sp.Expr | None:
     """|u|, sign(u), max(u, v) or min(u, v) where u(0,0) != 0, or u(0,0) != v(0,0): near the origin it is u, -u, 1..."""
     if isinstance(e, (sp.Abs, sp.sign)):
         u = _smooth_form(e.args[0])  # type: ignore[arg-type]
-        side = None if u is None else _sign(_at_origin(u))
+        side = None if u is None else _sign(at(u, 0, 0))
         if u is None or side is None:
             return None
         return sp.Integer(side) if isinstance(e, sp.sign) else side * u
@@ -86,7 +119,7 @@ def _away_from_the_corner(e: sp.Expr) -> sp.Expr | None:
     first, second = (_smooth_form(a) for a in e.args)  # type: ignore[arg-type]
     if first is None or second is None:
         return None
-    side = _sign(_at_origin(first - second))
+    side = _sign(at(first - second, 0, 0))
     if side is None:
         return None
     return first if (side == 1) == isinstance(e, sp.Max) else second
@@ -102,7 +135,7 @@ def _without_corners(e: sp.Expr) -> sp.Expr | None:
     for corner in dict.fromkeys(b for b, _ in powers if isinstance(b, (sp.Abs, sp.sign, sp.Max, sp.Min))):
         u = _which_corner(corner)
         smooth_u = None if u is None else _smooth_form(u)
-        if u is None or smooth_u is None or not _at_origin(smooth_u).is_zero:
+        if u is None or smooth_u is None or not at(smooth_u, 0, 0).is_zero:
             continue
         alike = (corner,) if isinstance(corner, (sp.Max, sp.Min)) else (sp.Abs(u), sp.sign(u), u)
         used = {b: p for b, p in powers if b in alike}
@@ -155,7 +188,7 @@ def _required_form(ctx: Ctx) -> sp.Expr:
             "No es pot garantir que $f$ sigui $\\mathcal{C}^2$ a prop de l'origen. Fes-la amb polinomis, $\\exp$, "
             "$\\sin$, $\\cos$, $\\log$ o quocients amb el denominador no nul a l'origen."
         )
-    value = sp.simplify(_at_origin(form))
+    value = sp.simplify(at(form, 0, 0))
     same = compare(value, ctx.c)
     if same is None:
         raise Undecided("El verificador no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
@@ -167,7 +200,7 @@ def _required_form(ctx: Ctx) -> sp.Expr:
 
 
 def _partial(form: sp.Expr, *variables: sp.Symbol) -> sp.Expr:
-    value = sp.simplify(_at_origin(sp.diff(form, *variables)))  # type: ignore[arg-type]
+    value = sp.simplify(at(sp.diff(form, *variables), 0, 0))  # type: ignore[arg-type]
     if not value.is_real:
         raise Undecided("El verificador no ha pogut calcular les derivades a l'origen.")
     return value

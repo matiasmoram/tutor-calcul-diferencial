@@ -168,6 +168,14 @@ def _is_zero(value: sp.Expr) -> bool:
     return zero
 
 
+def _sign_of_number(value: sp.Expr) -> int:
+    if _is_zero(value):
+        return 0
+    if (sign := _sign(sp.N(value, 30))) is None:
+        raise Undecided(f"El verificador no pot decidir el signe de ${tex(value)}$.")
+    return sign
+
+
 def _sign(value: sp.Expr) -> int | None:
     """1 or -1; None if it is 0 or sympy cannot tell."""
     return 1 if value.is_positive else -1 if value.is_negative else None
@@ -260,7 +268,7 @@ def _hessian_of_lagrangian(ctx: Ctx) -> tuple[sp.Expr, sp.Expr, sp.Expr]:
 def f_hessian_positive_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
     fxx, _, _ = _hessian(ctx)
     return (
-        "ok" if not _is_zero(fxx) and _sign(sp.N(fxx, 30)) == 1 else "falla",
+        "ok" if _sign_of_number(fxx) == 1 else "falla",
         f"$T_M(0,0)=\\langle(1,0)\\rangle$ i $q_{{Hf(0,0)}}(1,0) = {tex(fxx)}$.",
     )
 
@@ -270,7 +278,7 @@ def f_hessian_semidefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
     a, b, d = _hessian(ctx)
     det = sp.simplify(a * d - b**2)
     for name, value in (("f_{xx}(0,0)", a), ("f_{yy}(0,0)", d), ("\\det Hf(0,0)", det)):
-        if not _is_zero(value) and _sign(sp.N(value, 30)) != 1:
+        if _sign_of_number(value) == -1:
             return "falla", f"${name} = {tex(value)} < 0$: $q_{{Hf(0,0)}}$ pren valors negatius."
     return "ok", (
         f"$f_{{xx}}(0,0) = {tex(a)}$, $f_{{yy}}(0,0) = {tex(d)}$ i $\\det Hf(0,0) = {tex(det)}$ són $\\ge0$: "
@@ -286,11 +294,9 @@ def lagrangian_null_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
 def lagrangian_indefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
     a, b, d = _hessian_of_lagrangian(ctx)
     det = sp.simplify(a * d - b**2)
-    if det.is_negative:
+    if _sign_of_number(det) == -1:
         return "ok", f"$\\det HF(0,0) = {tex(det)} < 0$: $q_{{HF(0,0)}}$ és indefinida."
-    if det.is_nonnegative:
-        return "falla", f"$\\det HF(0,0) = {tex(det)} \\ge 0$: $q_{{HF(0,0)}}$ no és indefinida."
-    raise Undecided("El verificador no pot decidir el signe de $\\det HF(0,0)$.")
+    return "falla", f"$\\det HF(0,0) = {tex(det)} \\ge 0$: $q_{{HF(0,0)}}$ no és indefinida."
 
 
 def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:

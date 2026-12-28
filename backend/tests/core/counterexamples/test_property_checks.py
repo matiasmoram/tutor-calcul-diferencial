@@ -312,3 +312,30 @@ def test_a_positive_denominator_is_not_a_hole() -> None:
 )
 def test_a_denominator_that_jumps_over_zero_is_not_called_a_hole(function: str, expected: str) -> None:
     assert verdict("parcials_existeixen", function)[0] == expected
+
+
+_ONE = "tan(4*atan(1/5)-atan(1/239))"  # by Machin's formula; sympy cannot tell
+_ACROSS = {"camins": [{"x": "0", "y": "t"}]}
+
+
+@pytest.mark.parametrize(
+    ("kind", "function", "value", "certificate"),
+    [
+        ("discontinua", f"{_ONE}*cos(x*y)", "1", DIAGONAL),
+        (
+            "limit_no_existeix",
+            f"({_ONE}*x**2+y**2)/(x**2+y**2)",
+            "0",
+            {"camins": [{"x": "t", "y": "0"}, {"x": "0", "y": "t"}]},
+        ),
+        ("no_diferenciable", f"{_ONE}*cos(x*y)", "1", DIAGONAL),
+        ("parcial_discontinua", f"({_ONE}*y**2+x**2)*x/(x**2+y**2)", "0", {"parcial": "x", **_ACROSS}),
+        ("continua", "x", "0", {"fita": f"{_ONE}-1+r"}),
+        ("discontinua", "x", "0", {"camins": [{"x": f"{_ONE}-1+t", "y": "0"}]}),
+    ],
+)
+def test_two_numbers_that_cannot_be_compared_are_not_said_to_be_equal(
+    kind: PropertyKind, function: str, value: str, certificate: dict[str, object]
+) -> None:
+    status, detail = verdict(kind, function, value, **certificate)
+    assert status == "indeterminat" and "compar" in detail, detail

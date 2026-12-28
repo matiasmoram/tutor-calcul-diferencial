@@ -53,7 +53,12 @@ def _component(text: str, i: int) -> sp.Expr:
                     "petit. Escriu el camí d'una manera més simple."
                 )
     lim = limit(component, T, "+")
-    if lim.exists is not True or lim.value is None or compare(lim.value, sp.Integer(0)) is not True:
+    tends_to_zero = False if lim.exists is False else None if lim.value is None else compare(lim.value, sp.Integer(0))
+    if tends_to_zero is None:
+        raise BadCertificate(
+            f"No s'ha pogut calcular el límit del camí {i} quan $t\\to0^+$, o comparar-lo amb l'origen."
+        )
+    if not tends_to_zero:
         raise BadCertificate(f"El camí {i} no tendeix a l'origen quan $t\\to0^+$.")
     return component
 

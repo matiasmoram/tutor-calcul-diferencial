@@ -63,9 +63,10 @@ def bound(ctx: Ctx, expr: sp.Expr, target: sp.Expr, what: str) -> tuple[VerdictS
     G = parse_expression(ctx.cert.bound, {"r"}, "La fita")
     ctx.log(f"G(r) = {sp.latex(G)}")
     lim = limit(G, R, "+")
-    if lim.exists is None:
-        raise Undecided("El verificador no pot calcular el límit de $G(r)$ quan $r\\to0^+$.")
-    if lim.exists is False or lim.value is None or compare(lim.value, sp.Integer(0)) is not True:
+    tends_to_zero = False if lim.exists is False else None if lim.value is None else compare(lim.value, sp.Integer(0))
+    if tends_to_zero is None:
+        raise Undecided("El verificador no pot calcular el límit de $G(r)$ quan $r\\to0^+$, o comparar-lo amb 0.")
+    if not tends_to_zero:
         return (
             "indeterminat",
             f"$G(r)$ no tendeix a 0 quan $r\\to0^+$ (tendeix a ${describe(lim)}$): no és una fita útil.",

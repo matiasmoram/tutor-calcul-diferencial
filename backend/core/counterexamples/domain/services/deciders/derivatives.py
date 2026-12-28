@@ -227,18 +227,20 @@ def not_differentiable(ctx: Ctx) -> tuple[VerdictStatus, str]:
     unknown = False
     for i, px, py in paths(ctx):
         lim = ctx.along(ctx.g, px, py, i)
-        if lim.exists is False or (lim.exists and lim.value is not None and compare(lim.value, ctx.c) is False):
+        same = None if lim.value is None else compare(lim.value, ctx.c)
+        if lim.exists is False or same is False:
             return "ok", f"$f$ no és contínua a l'origen (camí {i}), i per tant no és diferenciable."
         if gradient is not None:
             rest = ctx.along(_remainder(ctx, *gradient), px, py, i, what="\\text{residu}")
             if rest.exists is False:
                 return "ok", f"Pel camí {i} el residu de la diferencial no té límit."
-            if rest.exists and rest.value is not None and compare(rest.value, sp.Integer(0)) is False:
+            is_zero = None if rest.value is None else compare(rest.value, sp.Integer(0))
+            if is_zero is False:
                 return "ok", f"Pel camí {i} el residu de la diferencial tendeix a ${tex(rest.value)} \\ne 0$."
-            unknown = unknown or rest.exists is None
-        unknown = unknown or lim.exists is None
+            unknown = unknown or is_zero is None
+        unknown = unknown or same is None or gradient is None
     if unknown:
-        raise Undecided("El verificador no ha pogut calcular algun límit pels camins donats.")
+        raise Undecided("El verificador no ha pogut calcular, o comparar, algun límit pels camins donats.")
     return "indeterminat", (
         "Pels camins donats $f\\to f(0,0)$ i el residu tendeix a 0: no proven la no-diferenciabilitat."
     )
@@ -262,14 +264,15 @@ def partial_discontinuous(ctx: Ctx) -> tuple[VerdictStatus, str]:
         lim = ctx.along(slope, px, py, i, what=f"\\partial_{var} f")
         if lim.exists is False:
             return "ok", f"Pel camí {i}, $\\partial_{var} f$ no té límit a l'origen."
-        if lim.value is not None and compare(lim.value, at_origin.value) is False:
+        same = None if lim.value is None else compare(lim.value, at_origin.value)
+        if same is False:
             return "ok", (
                 f"Pel camí {i}, $\\partial_{var} f \\to {tex(lim.value)} \\ne \\partial_{var} f(0,0) = "
                 f"{tex(at_origin.value)}$."
             )
-        unknown = unknown or lim.exists is None
+        unknown = unknown or same is None
     if unknown:
-        raise Undecided("El verificador no ha pogut calcular el límit pel camí.")
+        raise Undecided("El verificador no ha pogut calcular, o comparar, el límit pel camí.")
     return (
         "indeterminat",
         f"Pels camins donats $\\partial_{var} f$ tendeix a $\\partial_{var} f(0,0)$: prova un altre camí.",

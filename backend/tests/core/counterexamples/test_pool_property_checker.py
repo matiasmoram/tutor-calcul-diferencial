@@ -3,9 +3,10 @@ from concurrent.futures.process import BrokenProcessPool
 import pytest
 
 from core.counterexamples.application.submission_grader import SubmissionGrader, SubmissionGraderInput
+from core.counterexamples.domain.services import deciders
 from core.counterexamples.domain.values.spec_id import SpecId
 from core.counterexamples.domain.values.submission import Certificate, Path, PropertyCheck
-from core.counterexamples.domain.values.verdict import PropertyVerdict
+from core.counterexamples.domain.values.verdict import PropertyVerdict, VerdictStatus
 from core.counterexamples.infra.pool_property_checker import NOT_NOW, TOO_SLOW, PoolPropertyChecker, VerdictCache
 from core.shared.math.infra.sympy_pool import SympyCheckPool
 from tests.fixtures.counterexamples import authored_challenges
@@ -44,6 +45,22 @@ async def test_a_decided_check_is_answered_from_the_cache() -> None:
 
     again = await PoolPropertyChecker(closed_pool(), cache=cache).check([PARTIALS, DISCONTINUOUS])
     assert again == [first[1], first[0]]
+
+
+async def test_a_verdict_after_a_failure_is_not_kept(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The failure may be of the moment: no memory left for sympy."""
+
+    def fails(_: object) -> VerdictStatus:
+        raise MemoryError
+
+    cache, pool = VerdictCache(), SympyCheckPool(in_process=True)
+    with monkeypatch.context() as failing:
+        failing.setitem(deciders._DECIDERS, PARTIALS.kind, fails)  # pyright: ignore[reportPrivateUsage]
+        [failed] = await PoolPropertyChecker(pool, cache=cache).check([PARTIALS])
+    assert failed.status == "indeterminat" and failed.failed and len(cache) == 0
+    assert "failed" not in failed.model_dump()
+    [again] = await PoolPropertyChecker(pool, cache=cache).check([PARTIALS])
+    assert again.status == "ok"
 
 
 async def test_only_the_misses_go_to_the_pool() -> None:

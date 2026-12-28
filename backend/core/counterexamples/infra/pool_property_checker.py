@@ -49,7 +49,7 @@ class VerdictCache:
 class PoolPropertyChecker(PropertyChecker):
     """Each property in its own worker under the pool's deadline: one that hangs comes back 'indeterminat' and the
     others still get their verdict. Decided verdicts are cached; a property the pool gave up on (deadline, interrupted
-    worker) is not, since another try may decide it."""
+    worker), or whose check failed, is not, since another try may decide it."""
 
     def __init__(self, pool: SympyCheckPool, cache: VerdictCache, timeout_s: float | None = None) -> None:
         self._pool = pool
@@ -75,7 +75,7 @@ class PoolPropertyChecker(PropertyChecker):
             decided = [gave_up(c, UNAVAILABLE_DETAIL) for c in todo]
         for i, verdict in zip(missing, decided, strict=True):
             verdicts[i] = verdict
-            if id(verdict) not in given_up:
+            if id(verdict) not in given_up and not verdict.failed:
                 self._cache.put(keys[i], verdict)
         return [v for v in verdicts if v is not None]
 

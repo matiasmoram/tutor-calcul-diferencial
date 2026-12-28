@@ -41,13 +41,19 @@ def limit_refuted(ctx: Ctx, against_value: bool) -> tuple[VerdictStatus, str]:
         if lim.exists is None or lim.value is None:
             unknown = True
             continue
-        if against_value and compare(lim.value, ctx.c) is False:
-            return "ok", f"Pel camí {i} el límit és ${tex(lim.value)} \\ne f(0,0) = {tex(ctx.c)}$."
         found.append((i, lim.value))
-    if len(found) == 2 and compare(found[0][1], found[1][1]) is False:
-        return "ok", f"Els dos camins donen límits diferents: ${tex(found[0][1])}$ i ${tex(found[1][1])}$."
+        if against_value:
+            same = compare(lim.value, ctx.c)
+            if same is False:
+                return "ok", f"Pel camí {i} el límit és ${tex(lim.value)} \\ne f(0,0) = {tex(ctx.c)}$."
+            unknown = unknown or same is None
+    if len(found) == 2 and not against_value:
+        same = compare(found[0][1], found[1][1])
+        if same is False:
+            return "ok", f"Els dos camins donen límits diferents: ${tex(found[0][1])}$ i ${tex(found[1][1])}$."
+        unknown = same is None
     if unknown:
-        raise Undecided("El verificador no ha pogut calcular el límit per algun camí.")
+        raise Undecided("El verificador no ha pogut calcular, o comparar, el límit per algun camí.")
     if against_value:
         return (
             "indeterminat",

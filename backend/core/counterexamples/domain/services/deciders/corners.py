@@ -57,7 +57,7 @@ def check_every_small_value(
     a jump is crossed: Undecided unless there are none of them near 0."""
     for e in g.atoms(*kinds):
         for side in (1, -1):
-            limits = (limit(u.subs(outer_var, side * SMALL), inner_var) for u in _crossings(e))
+            limits = (limit(u.subs(outer_var, side * SMALL), inner_var, s) for u in _crossings(e) for s in "+-")
             if not all(_same_near_zero(u, isinstance(e, sp.floor)) for u in limits):
                 raise Undecided(
                     f"El verificador no pot decidir on fa salts o angles ${sp.latex(e)}$ a prop dels eixos, i no pot fer "

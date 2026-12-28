@@ -111,9 +111,9 @@ def check_property(check: PropertyCheck) -> PropertyVerdict:
     except (BadCertificate, Undecided) as e:
         status, detail = "indeterminat", str(e)
     except Exception as e:  # a sympy bug must not take the request down
-        status, detail = (
-            "indeterminat",
-            f"El verificador ha fallat amb aquesta fórmula ({type(e).__name__}). {_SIMPLER}",
+        detail = f"El verificador ha fallat amb aquesta fórmula ({type(e).__name__}). {_SIMPLER}"
+        return PropertyVerdict(
+            kind=check.kind, status="indeterminat", detail=detail, computations=ctx.lines, failed=True
         )
     return PropertyVerdict(kind=check.kind, status=status, detail=detail, computations=ctx.lines)
 

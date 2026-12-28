@@ -544,6 +544,12 @@ def test_a_limit_that_does_not_exist_has_no_value() -> None:
         assert found.exists is not True and found.value is None, e
 
 
+def test_an_infinite_limit_has_a_sign_only_when_both_sides_agree() -> None:
+    assert limit(sp.Abs(T) / T**2, T).towards == sp.oo
+    assert limit(sp.sign(T) / T**2, T).towards is None
+    assert limit(sp.floor(T) / T, T).towards is None  # 0 on one side, oo on the other
+
+
 def test_the_limit_of_an_exponential_is_read_from_its_exponent() -> None:
     m = sp.Dummy("m", real=True)
     assert limit(sp.exp(-((m * T - T**2) ** 2) / T**8), T).value == 0

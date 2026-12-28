@@ -30,6 +30,8 @@ class PropertyVerdict(BaseModel):
     computations: list[str] = Field(
         default_factory=list, validation_alias=catalan_alias("calculs", "computations"), serialization_alias="calculs"
     )
+    # Undecided because the check failed (a sympy bug, no memory left), not because of f. Not part of the answer.
+    failed: bool = Field(default=False, exclude=True)
 
 
 class RevealedExample(BaseModel):

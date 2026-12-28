@@ -693,6 +693,7 @@ def decide(kind: PropertyKind, function: str, value: str, certificate: Cert) -> 
 @pytest.mark.parametrize(("kind", "function", "value", "certificate", "truth"), CASES)
 def test_known_answers(kind: PropertyKind, function: str, value: str, certificate: Cert, truth: str) -> None:
     v = decide(kind, function, value, certificate)
+    assert not v.failed, v.detail
     if truth == PROVED:
         assert v.status in ("ok", "plausible"), v.detail
     elif truth == FALSE:

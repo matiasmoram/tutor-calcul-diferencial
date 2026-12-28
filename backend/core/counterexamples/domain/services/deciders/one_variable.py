@@ -64,9 +64,11 @@ def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
 
 def joined(sides: list[Limit]) -> Limit:
     """The limit on both sides from the limit on each one."""
-    if len(sides) == 1 or any(s.exists is False for s in sides):
-        return next((s for s in sides if s.exists is False), sides[0])
+    if len(sides) == 1:
+        return sides[0]
     right, left = sides
+    if right.exists is False or left.exists is False:
+        return Limit(False, towards=right.towards if right.towards == left.towards else None)
     if right.value is None or left.value is None:
         return Limit(None)
     same = compare(right.value, left.value)

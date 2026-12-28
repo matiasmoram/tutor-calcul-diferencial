@@ -1,0 +1,100 @@
+{
+  "id": "072b13f3bea5",
+  "exercici": "t4-9a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Regularitat i jacobiana",
+      "pas": "jacobiana",
+      "fragments": [
+        "Les components de $F(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$ són productes de funcions de classe $\\mathcal{C}^\\infty$, de manera que $F\\in\\mathcal{C}^\\infty((0,\\infty)\\times\\mathbb{R})$. La seva matriu jacobiana és $JF(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "El determinant val $\\det JF(r,\\varphi)=r\\cos^2\\varphi+r\\sin^2\\varphi=r$. Com que $r>0$ en tot el domini, per tant, $\\det JF(r,\\varphi)>0$ a $(0,\\infty)\\times\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Difeomorfisme local",
+      "pas": "difeo_local",
+      "fragments": [
+        "Fixem un punt qualsevol $p=(r,\\varphi)$ del domini. Pel pas anterior, $F$ és de classe $\\mathcal{C}^\\infty$ i $\\det JF(p)=r\\neq 0$, de manera que podem aplicar el teorema de la funció inversa.",
+        "Aquest teorema proporciona un entorn obert $U_p$ de $p$ tal que $F|_{U_p}:U_p\\to F(U_p)$ és bijectiva, $F(U_p)$ és obert i la inversa és de classe $\\mathcal{C}^\\infty$. Així, $F$ és un difeomorfisme local de classe $\\mathcal{C}^\\infty$ en tot punt de $(0,\\infty)\\times\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Quan dos punts tenen la mateixa imatge",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $F(r,\\varphi)=F(r',\\varphi')$. Prenent normes euclidianes obtenim $r=\\|F(r,\\varphi)\\|=\\|F(r',\\varphi')\\|=r'$, ja que $r,r'>0$.",
+        "Un cop sabem que $r=r'$, la igualtat de les imatges implica $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$, equivalent a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$. Per tant, $F(r,\\varphi+2\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini."
+      ],
+      "fragments_errats": [
+        "Suposem que $F(r,\\varphi)=F(r',\\varphi')$. Igualant les primeres components obtenim $r\\cos\\varphi=r'\\cos\\varphi'$ i, simplificant el cosinus, $r=r'$.",
+        "Un cop sabem que $r=r'$, la igualtat de les imatges implica $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$, equivalent a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$. Per tant, $F(r,\\varphi+2\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "simplificant el cosinus, $r=r'$",
+        "inici": 117,
+        "fi": 148,
+        "tipus": "logica",
+        "explicacio": "Els factors $\\cos\\varphi$ i $\\cos\\varphi'$ poden ser diferents (o nuls) i no es poden simplificar. Per exemple, amb $(r,\\varphi)=(1,0)$ i $(r',\\varphi')=(2,\\frac{\\pi}{3})$ es té $r\\cos\\varphi=1=r'\\cos\\varphi'$, però $r\\neq r'$. La igualtat $r=r'$ és certa, però cal fer servir les dues components.",
+        "correccio": "Cal prendre normes euclidianes: $r=\\|F(r,\\varphi)\\|=\\|F(r',\\varphi')\\|=r'$, ja que $r,r'>0$.",
+        "pista": "Dibuixa dos punts del pla amb la mateixa primera coordenada i compara'n els radis i els angles. Quina informació de la hipòtesi fa servir el pas en cada moment?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "simplificant el cosinus, $r=r'$",
+            "gravetat": "error",
+            "explicacio": "Els factors $\\cos\\varphi$ i $\\cos\\varphi'$ poden ser diferents (o nuls) i no es poden simplificar. Per exemple, amb $(r,\\varphi)=(1,0)$ i $(r',\\varphi')=(2,\\frac{\\pi}{3})$ es té $r\\cos\\varphi=1=r'\\cos\\varphi'$, però $r\\neq r'$. La igualtat $r=r'$ és certa, però cal fer servir les dues components."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Oberts màxims",
+      "pas": "oberts_maxims",
+      "fragments": [
+        "Per a cada $\\alpha\\in\\mathbb{R}$, considerem l'obert $U_\\alpha=(0,\\infty)\\times(\\alpha,\\alpha+2\\pi)$. Si dos punts de $U_\\alpha$ tenen la mateixa imatge, els seus radis coincideixen i els angles difereixen en un múltiple de $2\\pi$; com que la diferència dels angles té valor absolut menor que $2\\pi$, aquest múltiple només pot ser zero i, per tant, $F|_{U_\\alpha}$ és injectiva.",
+        "A més, tot punt no nul que no pertany a la semirecta d'angle $\\alpha$ té un únic argument dins de $(\\alpha,\\alpha+2\\pi)$. Així, $F(U_\\alpha)=\\mathbb{R}^2\\setminus\\{(t\\cos\\alpha,t\\sin\\alpha)\\mid t\\geq 0\\}$ i, com que $F$ és $\\mathcal{C}^\\infty$, injectiva i té determinant jacobià no nul, $F|_{U_\\alpha}$ és un difeomorfisme de classe $\\mathcal{C}^\\infty$ sobre aquesta imatge.",
+        "Comprovem la maximalitat prenent un obert $W$ del domini tal que $W\\supsetneq U_\\alpha$ i un punt $(r_0,\\varphi_0)\\in W\\setminus U_\\alpha$. Si $\\varphi_0\\not\\equiv\\alpha\\pmod{2\\pi}$, existeix un únic $\\varphi_1\\in(\\alpha,\\alpha+2\\pi)$ congruent amb $\\varphi_0$ mòdul $2\\pi$; aleshores $\\varphi_1\\neq\\varphi_0$ i els dos punts $(r_0,\\varphi_0),(r_0,\\varphi_1)\\in W$ tenen la mateixa imatge.",
+        "Si $\\varphi_0=\\alpha+2k\\pi$, l'obertura de $W$ permet triar $0<\\varepsilon<2\\pi$ prou petit perquè $(r_0,\\varphi_0\\pm\\varepsilon)\\in W$; prenem el signe menys si $k\\leq0$ i el signe més si $k\\geq1$, obtenint un punt de $W\\setminus U_\\alpha$ amb angle no congruent amb $\\alpha$, i tornem al cas anterior. Per tant, qualsevol obert que contingui estrictament $U_\\alpha$ fa que $F$ deixi de ser injectiva, de manera que els $U_\\alpha$ són oberts màxims amb la propietat demanada."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Calcula adequadament la jacobiana i el determinant, aplica el teorema de la funció inversa amb totes les hipòtesis, caracteritza la manca d'injectivitat global, identifica els oberts U_α i les seves imatges, i en demostra correctament la maximalitat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 12764,
+          "input_tokens": 5001,
+          "output_tokens": 1757,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3091,
+          "input_tokens": 5924,
+          "output_tokens": 293,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447417.8117847
+}

@@ -190,6 +190,19 @@ class ResolutionReport(VerificationReport):
     )
 
 
+class MistakeJudgement(BaseModel):
+    """Whether a planted error, already known to be one, is worth looking for."""
+
+    model_config = ConfigDict(serialize_by_alias=True)
+
+    reason: str = Field(default="", validation_alias=catalan_alias("motiu", "reason"), serialization_alias="motiu")
+    # 1 (nobody would write it) to 5 (the typical error of this step).
+    plausibility: int = Field(
+        validation_alias=catalan_alias("versemblanca", "plausibility"), serialization_alias="versemblanca"
+    )
+    evident: bool  # seen without understanding the step
+
+
 class PartReport(VerificationReport):
     """The blind check of one corrupted part (stage C)."""
 

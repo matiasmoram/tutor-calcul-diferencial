@@ -1,0 +1,250 @@
+{
+  "id": "70c72f1756c6",
+  "exercici": "t3-4",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Quocient incremental per a f",
+      "pas": "plantejar_f",
+      "fragments": [
+        "Per a una direcció $u=(u_1,u_2)\\neq(0,0)$, la definició de derivada direccional dona $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu)-f(0,0)}{t}$. Com que $f(0,0)=1$ i, per a $t\\neq0$, $f(tu)=\\frac{2t^2u_1u_2}{t^2(u_1^2+u_2^2)}=\\frac{2u_1u_2}{u_1^2+u_2^2}$, cal tenir en compte el terme constant de l'origen.",
+        "Així, $\\frac{f(tu)-f(0,0)}{t}=\\frac{1}{t}\\left(\\frac{2u_1u_2}{u_1^2+u_2^2}-1\\right)=-\\frac{1}{t}\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$. Per tant, aquest és el quocient incremental que cal estudiar quan $t\\to0$."
+      ]
+    },
+    {
+      "titol": "Decidir les direccions per a f",
+      "pas": "direccions_f",
+      "fragments": [
+        "Si $u_1=u_2$, el numerador $(u_1-u_2)^2$ és zero i el quocient incremental val $0$ per a tot $t\\neq0$. En conseqüència, en aquestes direccions existeix la derivada i val $D_uf(0,0)=0$.",
+        "Si $u_1\\neq u_2$, la constant $\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$ és estrictament positiva, de manera que $-\\frac{1}{t}\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$ tendeix a $-\\infty$ quan $t\\to0^+$ i a $+\\infty$ quan $t\\to0^-$. Per tant, el límit bilateral no existeix.",
+        "Com que $u\\neq0$, la condició $u_1=u_2$ equival a $u=(a,a)$ amb $a\\neq0$, que inclou els dos sentits de la bisectriu $y=x$. Així, $f$ només té derivada direccional en aquestes direccions, on val $0$; en particular, les derivades parcials no existeixen."
+      ],
+      "fragments_errats": [
+        "Si $u_1=u_2$, el numerador $(u_1-u_2)^2$ és zero i el quocient incremental val $0$ per a tot $t\\neq0$. En conseqüència, en aquestes direccions existeix la derivada i val $D_uf(0,0)=0$.",
+        "Si $u_1\\neq u_2$, la constant $\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$ és estrictament positiva, de manera que $-\\frac{1}{t}\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$ tendeix a $-\\infty$ quan $t\\to0$. Per tant, no hi ha límit finit i la derivada direccional no existeix.",
+        "Com que $u\\neq0$, la condició $u_1=u_2$ equival a $u=(a,a)$ amb $a\\neq0$, que inclou els dos sentits de la bisectriu $y=x$. Així, $f$ només té derivada direccional en aquestes direccions, on val $0$; en particular, les derivades parcials no existeixen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "tendeix a $-\\infty$ quan $t\\to0$",
+        "inici": 150,
+        "fi": 182,
+        "tipus": "calcul",
+        "explicacio": "El límit és bilateral i el signe del quocient depèn del signe de $t$: només tendeix a $-\\infty$ quan $t\\to0^+$, mentre que quan $t\\to0^-$ tendeix a $+\\infty$. Per exemple, per a $u=(1,0)$ el quocient és $-\\frac1t$, que val $-1000$ si $t=0.001$ i $1000$ si $t=-0.001$. La derivada direccional no existeix, però no perquè el límit sigui $-\\infty$.",
+        "correccio": "El quocient tendeix a $-\\infty$ quan $t\\to0^+$ i a $+\\infty$ quan $t\\to0^-$; per tant, el límit bilateral no existeix, ni finit ni infinit.",
+        "pista": "Quins valors de $t$ intervenen en el límit que defineix la derivada direccional, i com afecten el quocient incremental?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "tendeix a $-\\infty$ quan $t\\to0$",
+            "gravetat": "error",
+            "explicacio": "El límit és bilateral i el signe del quocient depèn del signe de $t$: només tendeix a $-\\infty$ quan $t\\to0^+$, mentre que quan $t\\to0^-$ tendeix a $+\\infty$. Per exemple, per a $u=(1,0)$ el quocient és $-\\frac1t$, que val $-1000$ si $t=0.001$ i $1000$ si $t=-0.001$. La derivada direccional no existeix, però no perquè el límit sigui $-\\infty$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades direccionals de g",
+      "pas": "direccions_g",
+      "fragments": [
+        "Per a qualsevol direcció $u=(u_1,u_2)\\neq(0,0)$, com que $g(0,0)=0$, tenim $\\frac{g(tu)-g(0,0)}{t}=\\frac{1}{t}\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{u_1^3}{u_1^2+u_2^2}$ per a $t\\neq0$. Aquesta expressió és independent de $t$.",
+        "Per tant, el límit existeix en totes les direccions i $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$; si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i queda $D_ug(0,0)=u_1^3$."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol direcció $u=(u_1,u_2)\\neq(0,0)$, com que $g(0,0)=0$, tenim $\\frac{g(tu)-g(0,0)}{t}=\\frac{1}{t}\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{u_1^3}{u_1^2+u_2^2}$ per a $t\\neq0$. Aquesta expressió és independent de $t$.",
+        "Per tant, el límit existeix en totes les direccions i $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$, fet que implica que $g$ és diferenciable a l'origen; si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i queda $D_ug(0,0)=u_1^3$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "implica que $g$ és diferenciable a l'origen",
+        "inici": 101,
+        "fi": 144,
+        "tipus": "conclusio",
+        "explicacio": "L'existència de totes les derivades direccionals no implica la diferenciabilitat. Si $g$ fos diferenciable, l'aplicació $u\\mapsto D_ug(0,0)$ seria lineal, però val $1$ en $(1,0)$, $0$ en $(0,1)$ i $1/2$ en $(1,1)$, de manera que no és additiva.",
+        "correccio": "Cal concloure només que el límit existeix en totes les direccions i que $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$, sense afirmar que $g$ sigui diferenciable a l'origen.",
+        "pista": "Estudia com depèn de $u$ la fórmula obtinguda per a $D_ug(0,0)$. Quines propietats té aquesta aplicació?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del quocient incremental i la conclusió que totes les derivades direccionals existeixen, amb el valor indicat, són correctes. L'únic error és concloure que això implica la diferenciabilitat de $g$ a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "fet que implica que $g$ és diferenciable a l'origen",
+            "defensa": "Es pot comprovar directament si, en aquest cas concret, l'existència de totes les derivades direccionals va acompanyada de diferenciabilitat. Les derivades segons $(1,0)$ i $(0,1)$ donarien com a única candidata a diferencial l'aplicació lineal $L(x,y)=x$. Però, sobre la recta $(x,y)=(t,t)$, tenim $g(t,t)=t/2$, de manera que $g(t,t)-L(t,t)=-t/2$ i $|g(t,t)-L(t,t)|/\\|(t,t)\\|=1/(2\\sqrt{2})$, que no tendeix a zero. Per tant, la defensa no aguanta: $g$ no és diferenciable a l'origen.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de totes les derivades direccionals no implica, en general, la diferenciabilitat, i tampoc ho fa per a aquesta funció concreta. A més, l'aplicació direccional $u\\mapsto D_ug(0,0)=u_1^3/(u_1^2+u_2^2)$ no és lineal, com hauria de ser si $g$ fos diferenciable."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11450,
+              "input_tokens": 4811,
+              "output_tokens": 1247,
+              "cached_tokens": 4638
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5226,
+              "input_tokens": 3501,
+              "output_tokens": 622,
+              "cached_tokens": 2631
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "fet que implica que $g$ és diferenciable a l'origen",
+                "defensa": "Es pot comprovar directament si, en aquest cas concret, l'existència de totes les derivades direccionals va acompanyada de diferenciabilitat. Les derivades segons $(1,0)$ i $(0,1)$ donarien com a única candidata a diferencial l'aplicació lineal $L(x,y)=x$. Però, sobre la recta $(x,y)=(t,t)$, tenim $g(t,t)=t/2$, de manera que $g(t,t)-L(t,t)=-t/2$ i $|g(t,t)-L(t,t)|/\\|(t,t)\\|=1/(2\\sqrt{2})$, que no tendeix a zero. Per tant, la defensa no aguanta: $g$ no és diferenciable a l'origen.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de totes les derivades direccionals no implica, en general, la diferenciabilitat, i tampoc ho fa per a aquesta funció concreta. A més, l'aplicació direccional $u\\mapsto D_ug(0,0)=u_1^3/(u_1^2+u_2^2)$ no és lineal, com hauria de ser si $g$ fos diferenciable."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1915,
+              "input_tokens": 1872,
+              "output_tokens": 141,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas conclou l’existència de totes les derivades direccionals i intenta deduir-ne la diferenciabilitat. És una confusió conceptual molt típica, perquè molts alumnes creuen erròniament que tenir derivades direccionals en totes les direccions és suficient per ser diferenciable.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9927,
+              "input_tokens": 4805,
+              "output_tokens": 1134,
+              "cached_tokens": 4638
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3656,
+              "input_tokens": 3527,
+              "output_tokens": 446,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $u_1^2\\leq u_1^2+u_2^2$, també $|D_ug(0,0)|\\leq1$",
+                "defensa": "De la desigualtat indicada només es dedueix $\\frac{|u_1|^3}{u_1^2+u_2^2}\\leq |u_1|$, no pas que el quocient sigui menor o igual que $1$. Per exemple, per a $u=(2,0)$, s'obté $D_ug(0,0)=\\frac{8}{4}=2$. La defensa no aguanta si les direccions poden ser vectors no unitaris, com s'ha establert.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cota $|D_ug(0,0)|\\leq1$ és falsa per a direccions arbitràries no nul·les. Només és certa si $u$ és unitari, o més generalment si $\\|u\\|\\leq1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5190,
+              "input_tokens": 1924,
+              "output_tokens": 482,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure l’existència del límit i, després, simplificar la fórmula per a vectors unitaris; la fita global no era necessària. Un alumne podria confondre direccions arbitràries amb direccions unitàries, però és força forçat que ho faci just abans d’imposar explícitament que $u$ sigui unitari.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («com que $u_1^2\\leq u_1^2+u_2^2$, també $|D_ug(0,0)|\\leq1$») és artificial: El pas havia de concloure l’existència del límit i, després, simplificar la fórmula per a vectors unitaris; la fita global no era necessària. Un alumne podria confondre direccions arbitràries amb direccions unitàries, però és força forçat que ho faci just abans d’imposar explícitament que $u$ sigui unitari. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24172,
+              "input_tokens": 4809,
+              "output_tokens": 2816,
+              "cached_tokens": 4638
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4518,
+              "input_tokens": 3514,
+              "output_tokens": 550,
+              "cached_tokens": 2631
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}\\le u_1$ atès que $u_1^2+u_2^2\\ge u_1^2$",
+                "defensa": "Si $u_1>0$, dividint $u_1^3$ per un denominador almenys tan gran com $u_1^2$ s'obté efectivament $\\frac{u_1^3}{u_1^2+u_2^2}\\le u_1$. Si $u_1=0$, també hi ha igualtat. Però si $u_1<0$, el numerador és negatiu i la comparació s'inverteix: per exemple, amb $u=(-1,1)$, la derivada val $-\\frac12$, i és fals que $-\\frac12\\le-1$. Per tant, la defensa no aguanta per a totes les direccions.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat només és certa quan $u_1\\ge0$. Quan $u_1<0$, de $u_1^2+u_2^2\\ge u_1^2$ se segueix $\\frac{u_1^3}{u_1^2+u_2^2}\\ge u_1$, perquè el numerador és negatiu. Una afirmació vàlida per a tot $u$ seria $\\left|D_ug(0,0)\\right|\\le |u_1|$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3253,
+              "input_tokens": 1908,
+              "output_tokens": 268,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia calculat exactament la derivada direccional i només havia de particularitzar-la a direccions unitàries; la desigualtat afegida no és necessària per a cap conclusió posterior. Un alumne podria intentar obtenir una cota, però aquí resulta força forçat i, a més, ignora que si $u_1<0$ la desigualtat canvia de sentit.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («i $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}\\le u_1$») és artificial: El pas ja havia calculat exactament la derivada direccional i només havia de particularitzar-la a direccions unitàries; la desigualtat afegida no és necessària per a cap conclusió posterior. Un alumne podria intentar obtenir una cota, però aquí resulta força forçat i, a més, ignora que si $u_1<0$ la desigualtat canvia de sentit. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Aplica adequadament la definició de derivada direccional, té en compte que $f(0,0)=1$, identifica exactament les direccions $u=(a,a)$ amb $a\\neq0$ per a $f$, analitza correctament els límits laterals en la resta de direccions i calcula les derivades direccionals de $g$ per a tota direcció no nul·la.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5784,
+          "input_tokens": 2242,
+          "output_tokens": 891,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1641,
+          "input_tokens": 2796,
+          "output_tokens": 119,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431722.5998707
+}

@@ -1,0 +1,98 @@
+{
+  "id": "cbe8138d73cd",
+  "exercici": "T2.29",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $(M,d)$ i $(N,d')$ espais mètrics, $K\\subseteq M$ un conjunt compacte i $f:K\\to N$ una funció contínua.",
+        "Aleshores $f$ és uniformement contínua en $K$."
+      ],
+      "fragments_errats": [
+        "Siguin $(M,d)$ i $(N,d')$ espais mètrics, $K\\subseteq M$ un conjunt compacte i $f:K\\to N$ una funció contínua.",
+        "Aleshores $f$ és Lipschitz en $K$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f$ és Lipschitz en $K$",
+        "inici": 10,
+        "fi": 33,
+        "tipus": "conclusio",
+        "explicacio": "Una funció contínua en un compacte és uniformement contínua, però no té per què ser Lipschitz. Per exemple, amb $K=[0,1]$ i $f(x)=\\sqrt{x}$, la funció és contínua i $K$ és compacte, però $\\frac{|f(x)-f(0)|}{|x-0|}=\\frac{1}{\\sqrt{x}}$ no és fitat quan $x\\to0^+$, de manera que no hi ha cap constant de Lipschitz.",
+        "correccio": "Els apunts conclouen que $f$ és uniformement contínua en $K$, no que sigui Lipschitz.",
+        "pista": "Escriu la definició de la propietat que s'afirma de $f$ i prova-la amb unes quantes funcions contínues senzilles en $K=[0,1]$, com ara potències de $x$ amb exponents diferents."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f$ és Lipschitz en $K$",
+            "gravetat": "error",
+            "explicacio": "Una funció contínua en un compacte és uniformement contínua, però no té per què ser Lipschitz. Per exemple, amb $K=[0,1]$ i $f(x)=\\sqrt{x}$, la funció és contínua i $K$ és compacte, però $\\frac{|f(x)-f(0)|}{|x-0|}=\\frac{1}{\\sqrt{x}}$ no és fitat quan $x\\to0^+$, de manera que no hi ha cap constant de Lipschitz."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer pas",
+      "pas": "",
+      "fragments": [
+        "Ho demostrem per contradicció. Si $f$ no fos uniformement contínua, existiria $\\epsilon_0>0$ tal que, per a tot $\\delta>0$, podríem trobar $x,y\\in K$ amb $d(x,y)<\\delta$ i $d'(f(x),f(y))\\geq\\epsilon_0$.",
+        "Prenent $\\delta=1/n$, per a cada $n\\in\\mathbb{N}$ existirien $x_n,y_n\\in K$ tals que $d(x_n,y_n)<\\frac{1}{n}$ i $d'(f(x_n),f(y_n))\\geq\\epsilon_0$. Així, hem establert l'existència de dues successions de punts cada vegada més pròxims les imatges dels quals romanen separades almenys per $\\epsilon_0$."
+      ]
+    },
+    {
+      "titol": "Segon pas",
+      "pas": "",
+      "fragments": [
+        "Com que $K$ és compacte, la successió $(x_n)_n$ admet una subsuccessió $(x_{n_k})_k$ que convergeix cap a algun punt $x^*\\in K$.",
+        "A més, per la desigualtat triangular, $d(y_{n_k},x^*)\\leq d(y_{n_k},x_{n_k})+d(x_{n_k},x^*)<\\frac{1}{n_k}+d(x_{n_k},x^*)\\to0$. Per tant, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$."
+      ]
+    },
+    {
+      "titol": "Pas final",
+      "pas": "",
+      "fragments": [
+        "Per la continuïtat de $f$ en $x^*$, tenim $f(x_{n_k})\\to f(x^*)$ i $f(y_{n_k})\\to f(x^*)$. En conseqüència, $d'(f(x_{n_k}),f(y_{n_k}))\\leq d'(f(x_{n_k}),f(x^*))+d'(f(x^*),f(y_{n_k}))\\to0$.",
+        "Això contradiu que $d'(f(x_{n_k}),f(y_{n_k}))\\geq\\epsilon_0$ per a tot $k$. Així, hem establert que la suposició inicial és falsa i, per tant, $f$ és uniformement contínua en $K$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el teorema dels apunts i la demostració és correcta i completa. La negació de la continuïtat uniforme està ben formulada, la compacitat proporciona una subsuccessió convergent amb límit dins de K, la desigualtat triangular prova que la subsuccessió corresponent de (y_n) té el mateix límit, i la continuïtat de f condueix a la contradicció requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 7091,
+          "input_tokens": 1344,
+          "output_tokens": 928,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1783,
+          "input_tokens": 1843,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446514.9720569
+}

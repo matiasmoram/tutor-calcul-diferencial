@@ -1,0 +1,108 @@
+{
+  "id": "d37f878953bf",
+  "exercici": "T4.18",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, sigui $\\Phi\\in\\mathcal{C}^r(G,\\mathbb{R}^m)$ i sigui $(a,b)\\in G$ tal que $\\operatorname{rang}(D\\Phi(a,b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subseteq\\mathbb{R}^{n+m}$, amb $(a,b)\\in U\\subseteq G$, i un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U$ tal que, escrivint $(u,v)\\in\\mathbb{R}^n\\times\\mathbb{R}^m$, es compleix $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, siguin $r\\geq1$ i $\\Phi:G\\to\\mathbb{R}^m$ diferenciable, i sigui $(a,b)\\in G$ tal que $\\operatorname{rang}(D\\Phi(a,b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subseteq\\mathbb{R}^{n+m}$, amb $(a,b)\\in U\\subseteq G$, i un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U$ tal que, escrivint $(u,v)\\in\\mathbb{R}^n\\times\\mathbb{R}^m$, es compleix $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\Phi:G\\to\\mathbb{R}^m$ diferenciable",
+        "inici": 63,
+        "fi": 100,
+        "tipus": "hipotesi",
+        "explicacio": "Per a $r=1$, considerem $\\Phi(x,y)=y+y^3\\sin(1/y^2)$ si $y\\neq0$ i $\\Phi(x,0)=0$, amb $(a,b)=(0,0)$. Aquesta funció és diferenciable i $D\\Phi(0,0)=(0,1)$ té rang $1$, però no és de classe $\\mathcal{C}^1$ en cap entorn de l'origen; si existís el difeomorfisme afirmat, tindríem $\\Phi=\\pi_2\\circ g^{-1}$ sobre $U$ i, per tant, $\\Phi$ seria $\\mathcal{C}^1$.",
+        "correccio": "Els apunts exigeixen que $\\Phi\\in\\mathcal{C}^r(G,\\mathbb{R}^m)$, no només que sigui diferenciable.",
+        "pista": "El difeomorfisme $g$ s'obté invertint localment $f(x,y)=(x,\\Phi(x,y))$. Escriu les hipòtesis i la conclusió del teorema que ho permet: de quina part de l'enunciat surt cadascuna?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\Phi:G\\to\\mathbb{R}^m$ diferenciable",
+            "gravetat": "error",
+            "explicacio": "Per a $r=1$, considerem $\\Phi(x,y)=y+y^3\\sin(1/y^2)$ si $y\\neq0$ i $\\Phi(x,0)=0$, amb $(a,b)=(0,0)$. Aquesta funció és diferenciable i $D\\Phi(0,0)=(0,1)$ té rang $1$, però no és de classe $\\mathcal{C}^1$ en cap entorn de l'origen; si existís el difeomorfisme afirmat, tindríem $\\Phi=\\pi_2\\circ g^{-1}$ sobre $U$ i, per tant, $\\Phi$ seria $\\mathcal{C}^1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Suposem primer que, amb la descomposició de variables $(x,y)\\in\\mathbb{R}^n\\times\\mathbb{R}^m$, es compleix $\\displaystyle \\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(a,b)\\right)_{i,j=1}^m\\neq 0$. Aquesta és la hipòtesi necessària per aplicar el teorema de la funció inversa a la funció que construirem.",
+        "La condició $\\operatorname{rang}(D\\Phi(a,b))=m$ garanteix l'existència d'algun menor d'ordre $m$ no nul; al final reduirem el cas general al cas anterior mitjançant una permutació de les coordenades. Així, queda establert el cas de variables que cal considerar inicialment."
+      ]
+    },
+    {
+      "titol": "Construcció local",
+      "pas": "",
+      "fragments": [
+        "Definim $f:G\\to\\mathbb{R}^{n+m}$ per $f(x,y)=(x,\\Phi(x,y))$. La seva diferencial en $(a,b)$ té la forma $\\displaystyle Df(a,b)=\\begin{pmatrix}I_n&0\\\\ D_x\\Phi(a,b)&D_y\\Phi(a,b)\\end{pmatrix}$ i, per tant, $\\det Df(a,b)=\\det D_y\\Phi(a,b)\\neq 0$.",
+        "Pel teorema de la funció inversa, existeixen oberts $U\\subseteq G$ i $V\\subseteq\\mathbb{R}^{n+m}$, amb $(a,b)\\in U$ i $f(a,b)\\in V$, tals que $f|_U:U\\to V$ és un $\\mathcal{C}^r$-difeomorfisme. Denotem la seva inversa per $g:V\\to U$.",
+        "Com que la primera component de $f(x,y)$ és $x$, de $f(g(u,v))=(u,v)$ es dedueix que $g(u,v)=(u,h(u,v))$ per a una certa funció $h$. Així, queda establerta l'existència del $\\mathcal{C}^r$-difeomorfisme local $g$."
+      ]
+    },
+    {
+      "titol": "Composició",
+      "pas": "",
+      "fragments": [
+        "De la identitat $f(g(u,v))=(u,v)$ i de les expressions $f(x,y)=(x,\\Phi(x,y))$ i $g(u,v)=(u,h(u,v))$, obtenim $(u,\\Phi(u,h(u,v)))=(u,v)$. En conseqüència, $\\Phi(u,h(u,v))=v$.",
+        "Per tant, $(\\Phi\\circ g)(u,v)=\\Phi(u,h(u,v))=v$ per a tot $(u,v)\\in V$. Així, queda establerta la conclusió quan el menor corresponent a les darreres $m$ variables és no nul."
+      ]
+    },
+    {
+      "titol": "Cas general",
+      "pas": "",
+      "fragments": [
+        "En general, com que $\\operatorname{rang}(D\\Phi(a,b))=m$, existeixen índexs diferents $k_1,\\ldots,k_m\\in\\{1,\\ldots,n+m\\}$ tals que $\\displaystyle \\det\\left(\\frac{\\partial\\Phi_i}{\\partial z_{k_j}}(a,b)\\right)_{i,j=1}^m\\neq 0$, on $z=(x,y)$. Triem una permutació lineal de coordenades $p$ que situï les coordenades $z_{k_1},\\ldots,z_{k_m}$ en les darreres $m$ posicions.",
+        "Considerem $\\Psi=\\Phi\\circ p$ sobre l'obert $p^{-1}(G)$. Per la regla de la cadena, $D\\Psi(p^{-1}(a,b))=D\\Phi(a,b)Dp$, de manera que el menor format per les darreres $m$ columnes de $D\\Psi(p^{-1}(a,b))$ és no nul.",
+        "Aplicant el cas anterior a $\\Psi$, obtenim un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U'$ tal que $(\\Psi\\circ g)(u,v)=v$. Aleshores $p\\circ g:V\\to p(U')\\subseteq G$ és un $\\mathcal{C}^r$-difeomorfisme i $(\\Phi\\circ(p\\circ g))(u,v)=((\\Phi\\circ p)\\circ g)(u,v)=v$; així, queda establerta la conclusió en el cas general."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és completa. El cas en què el menor de les darreres m columnes és no nul s'obté correctament mitjançant el teorema de la funció inversa, i el cas general es redueix adequadament a aquest mitjançant una permutació de coordenades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 15278,
+          "input_tokens": 1907,
+          "output_tokens": 2000,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7832,
+          "input_tokens": 3044,
+          "output_tokens": 760,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447146.9129071
+}

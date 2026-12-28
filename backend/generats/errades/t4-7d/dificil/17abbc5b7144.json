@@ -1,0 +1,238 @@
+{
+  "id": "17abbc5b7144",
+  "exercici": "t4-7d",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Injectivitat a A",
+      "pas": "injectivitat",
+      "fragments": [
+        "Siguin $(x,y)\\in A$ i $F(x,y)=(u,v)$. Com que $u=x^2y$ i $v=xy^2$, tenim $u,v\\neq0$ i $\\frac{u^2}{v}=\\frac{x^4y^2}{xy^2}=x^3$, mentre que $\\frac{v^2}{u}=\\frac{x^2y^4}{x^2y}=y^3$.",
+        "Com que la funció $t\\mapsto t^3$ és injectiva a $\\mathbb{R}$, els valors $u$ i $v$ determinen de manera única $x$ i $y$. Per tant, $F|_A$ és injectiva."
+      ],
+      "fragments_errats": [
+        "Siguin $(x,y)\\in A$ i $F(x,y)=(u,v)$. Com que $u=x^2y$ i $v=xy^2$, tenim $u,v\\neq0$ i $\\frac{u}{v}=\\frac{x}{y}$ i $uv=(xy)^3$, i aquestes dues igualtats determinen de manera única $x$ i $y$.",
+        "Com que la funció $t\\mapsto t^3$ és injectiva a $\\mathbb{R}$, els valors $u$ i $v$ determinen de manera única $x$ i $y$. Per tant, $F|_A$ és injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\frac{u}{v}=\\frac{x}{y}$ i $uv=(xy)^3$, i aquestes dues igualtats determinen de manera única $x$ i $y$",
+        "inici": 86,
+        "fi": 189,
+        "tipus": "logica",
+        "explicacio": "Aquestes igualtats només determinen el quocient $x/y$ i el producte $xy$, però no resolen l'ambigüitat de canviar simultàniament els dos signes. Per exemple, $(1,1)$ i $(-1,-1)$ donen en tots dos casos $x/y=1$ i $(xy)^3=1$, tot i ser punts diferents.",
+        "correccio": "Cal conservar les identitats $\\frac{u^2}{v}=x^3$ i $\\frac{v^2}{u}=y^3$; la injectivitat de l'arrel cúbica real permet aleshores determinar separadament $x$ i $y$.",
+        "pista": "Intenta recuperar $x$ i $y$, pas a pas, a partir de les igualtats que s'han obtingut."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final que $F|_A$ és injectiva és correcta, i el fragment 2 es pot justificar a partir de totes les identitats ja escrites. No obstant això, el fragment 1 conté una afirmació falsa: el producte i el quocient no determinen individualment $x$ i $y$ sense emprar informació addicional de $u$ i $v$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{u}{v}=\\frac{x}{y}$ i $uv=(xy)^3$, i aquestes dues igualtats determinen de manera única $x$ i $y$.",
+            "defensa": "De $uv=(xy)^3$, la injectivitat del cub determina de manera única el producte $p=xy=\\sqrt[3]{uv}$, i $u/v=x/y$ determina el quocient. Tanmateix, producte i quocient no determinen els signes simultanis: per exemple, $(x,y)=(1,1)$ i $(x,y)=(-1,-1)$ tenen tots dos $xy=1$ i $x/y=1$. Per tant, la defensa no aguanta per a les dues igualtats indicades. Sí que es pot obtenir unicitat emprant també les identitats originals: com que $u=x(xy)$ i $v=y(xy)$, resulta $x=u/\\sqrt[3]{uv}$ i $y=v/\\sqrt[3]{uv}$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Les dues igualtats destacades només determinen $(x,y)$ llevat del canvi simultani de signe $(x,y)\\mapsto(-x,-y)$, de manera que no justifiquen per si soles la unicitat afirmada. La injectivitat sí que es pot demostrar combinant $xy=\\sqrt[3]{uv}\\neq0$ amb $u=x(xy)$ i $v=y(xy)$, o bé usant directament $x^3=u^2/v$ i $y^3=v^2/u$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15760,
+              "input_tokens": 6760,
+              "output_tokens": 1591,
+              "cached_tokens": 6590
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6341,
+              "input_tokens": 4900,
+              "output_tokens": 751,
+              "cached_tokens": 4639
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $\\det JF(x,y)=3x^2y^2\\neq0$ a $A$, el teorema de la funció inversa implica que els valors $u$ i $v$ determinen de manera única $x$ i $y$.",
+                "defensa": "El determinant està ben calculat: $JF(x,y)=\\begin{pmatrix}2xy&x^2\\\\y^2&2xy\\end{pmatrix}$ i $\\det JF=3x^2y^2\\neq0$ a $A$. A més, per a aquesta funció concreta la unicitat és certa gràcies a les identitats del fragment 1: $x^3=u^2/v$ i $y^3=v^2/u$, juntament amb la injectivitat de l'arrel cúbica real. Tanmateix, el teorema de la funció inversa només dona una inversa local al voltant de cada punt i no implica injectivitat global a $A$. Per tant, la defensa de la implicació invocada no aguanta, encara que la conclusió es pugui demostrar per un altre argument ja preparat al fragment 1.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el teorema de la funció inversa per concloure unicitat global. Que el determinant jacobià no s'anul·li garanteix injectivitat només local, no injectivitat en tot $A$. Cal concloure la unicitat a partir de $x=\\sqrt[3]{u^2/v}$ i $y=\\sqrt[3]{v^2/u}$, obtinguts al fragment 1."
+              }
+            ],
+            "discrepancies": [
+              "l'error («el teorema de la funció inversa implica que els valors $u$ i $v$ determinen de manera única $x$ i $y$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27344,
+              "input_tokens": 6890,
+              "output_tokens": 3334,
+              "cached_tokens": 6590
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8414,
+              "input_tokens": 4873,
+              "output_tokens": 992,
+              "cached_tokens": 4639
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{u}{v}=\\frac{x}{y}$ i $uv=(xy)^3$, i aquestes dues igualtats determinen de manera única $x$ i $y$.",
+                "defensa": "De $uv=(xy)^3$, la injectivitat del cub determina de manera única el producte $p=xy=\\sqrt[3]{uv}$, i $u/v=x/y$ determina el quocient. Tanmateix, producte i quocient no determinen els signes simultanis: per exemple, $(x,y)=(1,1)$ i $(x,y)=(-1,-1)$ tenen tots dos $xy=1$ i $x/y=1$. Per tant, la defensa no aguanta per a les dues igualtats indicades. Sí que es pot obtenir unicitat emprant també les identitats originals: com que $u=x(xy)$ i $v=y(xy)$, resulta $x=u/\\sqrt[3]{uv}$ i $y=v/\\sqrt[3]{uv}$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les dues igualtats destacades només determinen $(x,y)$ llevat del canvi simultani de signe $(x,y)\\mapsto(-x,-y)$, de manera que no justifiquen per si soles la unicitat afirmada. La injectivitat sí que es pot demostrar combinant $xy=\\sqrt[3]{uv}\\neq0$ amb $u=x(xy)$ i $v=y(xy)$, o bé usant directament $x^3=u^2/v$ i $y^3=v^2/u$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imatge i inversa explícita",
+      "pas": "inversa",
+      "fragments": [
+        "De les igualtats anteriors obtenim $x=\\sqrt[3]{\\frac{u^2}{v}}$ i $y=\\sqrt[3]{\\frac{v^2}{u}}$, on considerem sempre l'arrel cúbica real. Així, la candidata a inversa és $F^{-1}(u,v)=\\left(\\sqrt[3]{\\frac{u^2}{v}},\\sqrt[3]{\\frac{v^2}{u}}\\right)$.",
+        "Per a qualsevol $(u,v)\\in A$, aquest punt pertany a $A$ i satisfà $x^2y=\\sqrt[3]{\\frac{u^4}{v^2}}\\sqrt[3]{\\frac{v^2}{u}}=\\sqrt[3]{u^3}=u$ i $xy^2=\\sqrt[3]{\\frac{u^2}{v}}\\sqrt[3]{\\frac{v^4}{u^2}}=\\sqrt[3]{v^3}=v$. Com que també $F(A)\\subseteq A$, resulta que $F(A)=A$ i, per tant, $F|_A:A\\to A$ és bijectiva amb la inversa indicada."
+      ],
+      "fragments_errats": [
+        "De les igualtats anteriors obtenim $x=\\sqrt[3]{\\frac{u^2}{v}}$ i $y=\\sqrt[3]{\\frac{v^2}{u}}$, on considerem sempre l'arrel cúbica real. Així, la candidata a inversa és $F^{-1}(u,v)=\\left(\\sqrt[3]{\\frac{u^2}{v}},\\sqrt[3]{\\frac{v^2}{u}}\\right)$.",
+        "Si $(x,y)\\in A$, aleshores $x^2y\\neq0$ i $xy^2\\neq0$, de manera que $F(A)\\subseteq A$. Com que $F|_A$ és injectiva i envia $A$ dins d'$A$, resulta que $F(A)=A$ i, per tant, $F|_A:A\\to A$ és bijectiva amb la inversa indicada."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Com que $F|_A$ és injectiva i envia $A$ dins d'$A$, resulta que $F(A)=A$",
+        "inici": 87,
+        "fi": 159,
+        "tipus": "logica",
+        "explicacio": "Una aplicació injectiva d'un conjunt infinit en ell mateix no ha de ser exhaustiva. Per exemple, $H(x,y)=(e^x,y)$ és injectiva i envia $A$ dins d'$A$, però $(-1,1)\\in A$ no és imatge de cap punt. Aquí $F(A)=A$ és cert, però cal comprovar que cada $(u,v)\\in A$ té antiimatge.",
+        "correccio": "Cal prendre $(u,v)\\in A$ qualsevol i comprovar que el punt $(x,y)=\\left(\\sqrt[3]{\\frac{u^2}{v}},\\sqrt[3]{\\frac{v^2}{u}}\\right)$ pertany a $A$ i compleix $x^2y=u$ i $xy^2=v$.",
+        "pista": "Quins passos calen per demostrar una igualtat com $F(A)=A$? Localitza'ls en el text."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $F|_A$ és injectiva i envia $A$ dins d'$A$, resulta que $F(A)=A$",
+            "gravetat": "error",
+            "explicacio": "Una aplicació injectiva d'un conjunt infinit en ell mateix no ha de ser exhaustiva. Per exemple, $H(x,y)=(e^x,y)$ és injectiva i envia $A$ dins d'$A$, però $(-1,1)\\in A$ no és imatge de cap punt. Aquí $F(A)=A$ és cert, però cal comprovar que cada $(u,v)\\in A$ té antiimatge."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Valor exacte i comparació",
+      "pas": "comparar",
+      "fragments": [
+        "Substituint $(u,v)=(4.1,1.9)$ en la fórmula exacta, obtenim $F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)\\approx\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)\\approx(2.0683,0.9585)$. Per tant, aquest és el valor de la inversa amb quatre decimals.",
+        "Prenent els valors no arrodonits de l'aproximació afí de l'apartat anterior, que es mostrava com $(2.0667,0.9583)$, els errors en les dues coordenades són aproximadament $1.6\\cdot10^{-3}$ i $1.3\\cdot10^{-4}$. Com que $\\|(0.1,-0.1)\\|=\\sqrt{0.02}\\approx0.14$, aquests errors són molt menors que l'increment, de manera que el resultat és coherent amb el fet que l'error de l'aproximació de primer ordre en un increment $h$ és $o(\\|h\\|)$ quan $h\\to0$."
+      ],
+      "fragments_errats": [
+        "Substituint $(u,v)=(4.1,1.9)$ en la fórmula exacta, obtenim $F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)\\approx\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)\\approx(2.0683,0.9585)$. Per tant, aquest és el valor de la inversa amb quatre decimals.",
+        "Prenent l'aproximació afí de l'apartat anterior, $(2.0667,0.9583)$, la norma de l'error es calcula com $\\|F(2.0667,0.9583)-(4.1,1.9)\\|\\approx7.2\\cdot10^{-3}$. Com que $\\|(0.1,-0.1)\\|=\\sqrt{0.02}\\approx0.14$, aquest error és molt menor que l'increment, de manera que el resultat és coherent amb el fet que l'error de l'aproximació de primer ordre en un increment $h$ és $o(\\|h\\|)$ quan $h\\to0$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "la norma de l'error es calcula com $\\|F(2.0667,0.9583)-(4.1,1.9)\\|\\approx7.2\\cdot10^{-3}$",
+        "inici": 68,
+        "fi": 157,
+        "tipus": "calcul",
+        "explicacio": "Aquesta norma és el residu en l'espai d'arribada, no l'error de l'aproximació en l'espai de partida. En efecte, el residu té norma aproximadament $7.2\\cdot10^{-3}$, mentre que la diferència directa amb la inversa exacta té norma aproximadament $1.6\\cdot10^{-3}$; una funció no lineal no conserva aquestes distàncies.",
+        "correccio": "Cal calcular l'error restant l'aproximació i el valor de la inversa: els errors en les coordenades són aproximadament $1.6\\cdot10^{-3}$ i $1.3\\cdot10^{-4}$, tots dos molt menors que l'increment.",
+        "pista": "Quina quantitat aproxima $(2.0667,0.9583)$, i quin n'és el valor exacte?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la norma de l'error es calcula com $\\|F(2.0667,0.9583)-(4.1,1.9)\\|\\approx7.2\\cdot10^{-3}$",
+            "gravetat": "error",
+            "explicacio": "Aquesta norma és el residu en l'espai d'arribada, no l'error de l'aproximació en l'espai de partida. En efecte, el residu té norma aproximadament $7.2\\cdot10^{-3}$, mentre que la diferència directa amb la inversa exacta té norma aproximadament $1.6\\cdot10^{-3}$; una funció no lineal no conserva aquestes distàncies."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: demostra la injectivitat, determina i verifica explícitament la inversa sobre tot $A$, calcula correctament el valor demanat i el compara adequadament amb l'aproximació afí anterior.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8545,
+          "input_tokens": 4244,
+          "output_tokens": 1193,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 6701,
+          "input_tokens": 4905,
+          "output_tokens": 737,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 6,
+            "cita": "F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)=\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)",
+            "gravetat": "error",
+            "explicacio": "La segona igualtat és falsa perquè els radicands s'han arrodonit: \\(16.81/1.9=8.847368\\ldots\\), no \\(8.8474\\), i \\(3.61/4.1=0.8804878\\ldots\\), no \\(0.8805\\). Cal escriure \\(\\approx\\) davant de l'expressió amb aquests decimals. La fórmula anterior amb les fraccions sí que dona el valor exacte."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 3, fragment 1: «F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)=\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)» — La segona igualtat és falsa perquè els radicands s'han arrodonit: \\(16.81/1.9=8.847368\\ldots\\), no \\(8.8474\\), i \\(3.61/4.1=0.8804878\\ldots\\), no \\(0.8805\\). Cal escriure \\(\\approx\\) davant de l'expressió amb aquests decimals. La fórmula anterior amb les fraccions sí que dona el valor exacte."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 13175,
+          "input_tokens": 4469,
+          "output_tokens": 1804,
+          "cached_tokens": 4170
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 6003,
+          "input_tokens": 4750,
+          "output_tokens": 521,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428653.3667278
+}

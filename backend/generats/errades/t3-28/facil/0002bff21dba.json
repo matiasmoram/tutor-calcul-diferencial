@@ -1,0 +1,90 @@
+{
+  "id": "0002bff21dba",
+  "exercici": "t3-28",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivar $\\phi$",
+      "pas": "derivar_phi",
+      "fragments": [
+        "Considerem la corba $g(t)=x_0+tv$, que compleix $g'(t)=v$. Aplicant la regla de la cadena a $\\phi=f\\circ g$, obtenim $\\phi'(t)=Df(x_0+tv)\\,v=\\nabla f(x_0+tv)\\cdot v$.",
+        "Per tant, $\\phi'(t)=\\sum_{i=1}^n \\frac{\\partial f}{\\partial x_i}(x_0+tv)v_i$."
+      ]
+    },
+    {
+      "titol": "Condició per ser creixent",
+      "pas": "condicio",
+      "fragments": [
+        "Com que $f$ és de classe $\\mathcal{C}^1$, les seves derivades parcials són contínues; per tant, la fórmula anterior mostra que $\\phi'$ també és contínua.",
+        "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)>0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de creixement d'una variable, $\\phi$ és estrictament creixent en aquest entorn de $0$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és de classe $\\mathcal{C}^1$, les seves derivades parcials són contínues; per tant, la fórmula anterior mostra que $\\phi'$ també és contínua.",
+        "Si triem $v$ amb totes les components positives, aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$ i, per continuïtat, existeix $\\delta>0$ tal que $\\phi'(t)>0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de creixement d'una variable, $\\phi$ és estrictament creixent en aquest entorn de $0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Si triem $v$ amb totes les components positives, aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$",
+        "inici": 0,
+        "fi": 92,
+        "tipus": "desigualtat",
+        "explicacio": "El signe del producte escalar també depèn de les components de $\\nabla f(x_0)$. Per exemple, si $f(x,y)=-x$ i $v=(1,1)$, aleshores $\\nabla f(x_0)\\cdot v=(-1,0)\\cdot(1,1)=-1<0$ i $\\phi$ és decreixent.",
+        "correccio": "Cal triar $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$; la resta de l'argument, per la continuïtat de $\\phi'$, és correcta.",
+        "pista": "Escriu $\\nabla f(x_0)\\cdot v$ com una suma i estudia de què depèn el signe de cada sumand. Prova-ho amb funcions lineals senzilles de dues variables."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si triem $v$ amb totes les components positives, aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$",
+            "gravetat": "error",
+            "explicacio": "El signe del producte escalar també depèn de les components de $\\nabla f(x_0)$. Per exemple, si $f(x,y)=-x$ i $v=(1,1)$, aleshores $\\nabla f(x_0)\\cdot v=(-1,0)\\cdot(1,1)=-1<0$ i $\\phi$ és decreixent."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar el vector",
+      "pas": "triar_v",
+      "fragments": [
+        "Com que $Df(x_0)\\neq0$, també $\\nabla f(x_0)\\neq0$. Triem $v=\\nabla f(x_0)$, i aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot\\nabla f(x_0)=\\|\\nabla f(x_0)\\|^2>0$.",
+        "Per tant, serveix $v=\\nabla f(x_0)$ i, més generalment, qualsevol $v$ tal que $\\nabla f(x_0)\\cdot v>0$; la hipòtesi $f(x_0)=0$ no és necessària."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Aplica adequadament la regla de la cadena, justifica la continuïtat de \\(\\phi'\\), usa aquesta continuïtat per obtenir positivitat en un entorn de \\(0\\), i tria correctament \\(v=\\nabla f(x_0)\\). També identifica encertadament la família general de vectors admissibles i observa que la hipòtesi \\(f(x_0)=0\\) és innecessària.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3651,
+          "input_tokens": 2689,
+          "output_tokens": 446,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1748,
+          "input_tokens": 2871,
+          "output_tokens": 127,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447008.0443676
+}

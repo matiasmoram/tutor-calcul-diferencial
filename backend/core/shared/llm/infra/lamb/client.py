@@ -29,6 +29,7 @@ GENERATION_STAGES = frozenset(
     {
         Stage.MISTAKES_GENERATION,
         Stage.MISTAKES_VERIFICATION,
+        Stage.MISTAKES_JUDGEMENT,
         Stage.QUIZ_GENERATION,
         Stage.QUIZ_VERIFICATION,
         Stage.QUIZ_AUDIT,

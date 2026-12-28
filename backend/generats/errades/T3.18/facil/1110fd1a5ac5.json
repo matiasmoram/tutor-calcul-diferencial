@@ -1,0 +1,121 @@
+{
+  "id": "1110fd1a5ac5",
+  "exercici": "T3.18",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Si totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$ existeixen en un entorn de $a$ i són contínues al punt $a$, aleshores $f$ és diferenciable al punt $a$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Si, per a algun $j\\in\\{1,\\ldots,n\\}$, les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$, $i=1,\\ldots,m$, existeixen en un entorn de $a$ i són contínues al punt $a$, aleshores $f$ és diferenciable al punt $a$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "per a algun $j\\in\\{1,\\ldots,n\\}$",
+        "inici": 113,
+        "fi": 145,
+        "tipus": "quantificador",
+        "explicacio": "Les derivades parcials respecte d'una sola variable no diuen res de com varia $f$ respecte de les altres. Per exemple, $f(x,y)=|y|$ compleix $\\frac{\\partial f}{\\partial x}(x,y)=0$ a tot $\\mathbb{R}^2$, que és contínua, però $\\frac{\\partial f}{\\partial y}(0,0)$ no existeix i, per tant, $f$ no és diferenciable a $(0,0)$.",
+        "correccio": "Els apunts exigeixen que totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$, per a tot $i$ i tot $j$, existeixin en un entorn de $a$ i siguin contínues al punt $a$.",
+        "pista": "Escriu l'enunciat en el cas $n=2$ i $m=1$ i fes la llista de tot el que se suposa de $f$. Prova'l amb unes quantes funcions senzilles de dues variables."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a algun $j\\in\\{1,\\ldots,n\\}$",
+            "gravetat": "error",
+            "explicacio": "Les derivades parcials respecte d'una sola variable no diuen res de com varia $f$ respecte de les altres. Per exemple, $f(x,y)=|y|$ compleix $\\frac{\\partial f}{\\partial x}(x,y)=0$ a tot $\\mathbb{R}^2$, que és contínua, però $\\frac{\\partial f}{\\partial y}(0,0)$ no existeix i, per tant, $f$ no és diferenciable a $(0,0)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Per equivalència de normes a $\\mathbb{R}^m$, existeix $\\mu>0$ tal que $\\|z\\|_2\\leq\\mu\\|z\\|_1$ per a tot $z\\in\\mathbb{R}^m$. Considerarem com a candidata a derivada la matriu $Jf(a)$, la fila $i$-èsima de la qual és $Jf_i(a)=\\left(\\frac{\\partial f_i}{\\partial x_1}(a),\\ldots,\\frac{\\partial f_i}{\\partial x_n}(a)\\right)$.",
+        "Si cada component $f_i$ és diferenciable en $a$ amb derivada $Jf_i(a)$, les estimacions dels seus residus es podran combinar mitjançant la desigualtat anterior. Això estableix la reducció de la demostració a la diferenciabilitat de les funcions components."
+      ]
+    },
+    {
+      "titol": "Descomposició dels increments",
+      "pas": "",
+      "fragments": [
+        "Fixem $i\\in\\{1,\\ldots,m\\}$. Com que $a\\in\\mathring{\\Omega}$ i les derivades parcials estan definides en un entorn de $a$, existeix $\\delta_0>0$ tal que $R(a,\\delta_0)=\\prod_{j=1}^n(a_j-\\delta_0,a_j+\\delta_0)\\subseteq\\Omega$ i hi existeixen totes les derivades parcials considerades.",
+        "Per a $x\\in R(a,\\delta_0)$, descomponem $f_i(x)-f_i(a)$ canviant successivament les coordenades de $x$ per les d'$a$. Aplicant el teorema del valor mitjà a cada coordenada, obtenim $\\displaystyle f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})(x_j-a_j)$, on $a_{<j}=(a_1,\\ldots,a_{j-1})$, $x_{>j}=(x_{j+1},\\ldots,x_n)$ i $\\xi_j$ és interior a l'interval d'extrems $a_j$ i $x_j$.",
+        "En particular, si $y_j=(a_{<j},\\xi_j,x_{>j})$, aleshores $\\|y_j-a\\|_2\\leq\\|x-a\\|_2$, perquè $|\\xi_j-a_j|\\leq|x_j-a_j|$. Això estableix la descomposició de l'increment de $f_i$ en termes de les seves derivades parcials en punts $y_j$ que tendeixen a $a$."
+      ]
+    },
+    {
+      "titol": "Estimació del residu",
+      "pas": "",
+      "fragments": [
+        "Restant la part lineal $Jf_i(a)(x-a)$ de la identitat anterior i aplicant la desigualtat triangular, resulta $\\displaystyle |f_i(x)-f_i(a)-Jf_i(a)(x-a)|\\leq\\sum_{j=1}^n\\left|\\frac{\\partial f_i}{\\partial x_j}(y_j)-\\frac{\\partial f_i}{\\partial x_j}(a)\\right||x_j-a_j|$.",
+        "Fixat $\\varepsilon>0$, la continuïtat en $a$ de les $n$ derivades parcials permet escollir $0<\\delta_i<\\delta_0$ de manera que, si $\\|y-a\\|_2<\\delta_i$, aleshores $\\displaystyle \\left|\\frac{\\partial f_i}{\\partial x_j}(y)-\\frac{\\partial f_i}{\\partial x_j}(a)\\right|<\\frac{\\varepsilon}{n}$ per a tot $j$. Si $\\|x-a\\|_2<\\delta_i$, també $\\|y_j-a\\|_2<\\delta_i$ i $|x_j-a_j|\\leq\\|x-a\\|_2$.",
+        "Per tant, $\\displaystyle |f_i(x)-f_i(a)-Jf_i(a)(x-a)|\\leq\\sum_{j=1}^n\\frac{\\varepsilon}{n}\\|x-a\\|_2=\\varepsilon\\|x-a\\|_2$. Això estableix que $f_i$ és diferenciable en $a$ i que $Df_i(a)=Jf_i(a)$."
+      ]
+    },
+    {
+      "titol": "Conclusió vectorial",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\varepsilon>0$. Per la diferenciabilitat de cada component, existeix $\\delta_i>0$ tal que, si $\\|x-a\\|_2<\\delta_i$, aleshores $\\displaystyle |f_i(x)-f_i(a)-Jf_i(a)(x-a)|\\leq\\frac{\\varepsilon}{\\mu m}\\|x-a\\|_2$.",
+        "Prenent $\\delta=\\min_{1\\leq i\\leq m}\\delta_i$, per a $\\|x-a\\|_2<\\delta$ obtenim $\\displaystyle \\begin{aligned}\\|f(x)-f(a)-Jf(a)(x-a)\\|_2&\\leq\\mu\\|f(x)-f(a)-Jf(a)(x-a)\\|_1\\\\&=\\mu\\sum_{i=1}^m|f_i(x)-f_i(a)-Jf_i(a)(x-a)|\\\\&\\leq\\mu\\sum_{i=1}^m\\frac{\\varepsilon}{\\mu m}\\|x-a\\|_2=\\varepsilon\\|x-a\\|_2.\\end{aligned}$",
+        "Així, $\\displaystyle \\lim_{x\\to a}\\frac{\\|f(x)-f(a)-Jf(a)(x-a)\\|_2}{\\|x-a\\|_2}=0$. Això estableix que $f$ és diferenciable en $a$ i que $Df(a)=Jf(a)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és matemàticament compatible amb el dels apunts: l'existència de les derivades parcials en un entorn explicita el requisit local necessari per parlar de la seva continuïtat en $a$ i per aplicar el teorema del valor mitjà. La demostració és correcta i, llevat del cas degenerat assenyalat, justifica rigorosament la diferenciabilitat de cada component i després la de $f$.",
+    "problemes": [
+      {
+        "fragment": 5,
+        "cita": "\\xi_j és interior a l'interval d'extrems $a_j$ i $x_j$",
+        "gravetat": "imprecisio",
+        "explicacio": "Si $x_j=a_j$, l'interval és degenerat i no té interior, de manera que no es pot escollir \\xi_j tal com s'afirma. El cas es resol immediatament perquè el factor $x_j-a_j$ és zero: es pot prendre, per conveni, \\xi_j=a_j, sense exigir que sigui interior. Això no afecta la resta de la demostració."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 22021,
+          "input_tokens": 2888,
+          "output_tokens": 2903,
+          "cached_tokens": 2885
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 15215,
+          "input_tokens": 4225,
+          "output_tokens": 1499,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "\\xi_j és interior a l'interval d'extrems $a_j$ i $x_j$",
+            "gravetat": "imprecisio",
+            "explicacio": "Si $x_j=a_j$, l'interval és degenerat i no té interior, de manera que no es pot escollir \\xi_j tal com s'afirma. El cas es resol immediatament perquè el factor $x_j-a_j$ és zero: es pot prendre, per conveni, \\xi_j=a_j, sense exigir que sigui interior. Això no afecta la resta de la demostració."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446795.7779334
+}

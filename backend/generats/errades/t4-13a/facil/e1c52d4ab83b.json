@@ -1,0 +1,227 @@
+{
+  "id": "e1c52d4ab83b",
+  "exercici": "t4-13a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Signe constant de la derivada",
+      "pas": "signe_constant",
+      "fragments": [
+        "Com que $g\\in\\mathcal{C}^1(I)$, la derivada $g'$ és contínua. Com que $I$ és un interval i, per tant, connex, la imatge $g'(I)$ també és connexa i és un interval de $\\mathbb{R}$.",
+        "A més, la hipòtesi $g'(x)\\neq 0$ per a tot $x\\in I$ implica que $0\\notin g'(I)$. Per tant, $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$, és a dir, $g'$ té signe constant a $I$."
+      ],
+      "fragments_errats": [
+        "Com que $g\\in\\mathcal{C}^1(I)$, la derivada $g'$ és contínua. Com que $I$ és un interval i, per tant, connex, la imatge $g'(I)$ també és connexa i és un interval de $\\mathbb{R}$.",
+        "A més, la hipòtesi $g'(x)\\neq 0$ per a tot $x\\in I$ implica que $0\\notin g'(I)$. Per tant, $g'(I)\\subseteq(0,\\infty)$, és a dir, $g'$ té signe constant a $I$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Per tant, $g'(I)\\subseteq(0,\\infty)$",
+        "inici": 81,
+        "fi": 117,
+        "tipus": "conclusio",
+        "explicacio": "Que $g'(I)$ sigui connex i no contingui el zero només implica que queda íntegrament en un dels dos semieixos, però no determina que sigui el positiu. Per exemple, si $I=(-1,1)$ i $g(x)=-x$, aleshores $g'(I)=\\{-1\\}\\subseteq(-\\infty,0)$.",
+        "correccio": "Cal dir que $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$ i concloure que $g'$ té signe constant.",
+        "pista": "Representa a la recta real un interval que no contingui el zero i enumera totes les posicions que pot ocupar respecte d'aquest punt. Revisa després el pas línia per línia a partir d'aquesta classificació."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El primer fragment és correcte. El segon arriba correctament a la constància del signe, però afirma injustificadament que aquest signe ha de ser positiu i oblida l'alternativa negativa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $g'(I)\\subseteq(0,\\infty)$, és a dir, $g'$ té signe constant a $I$.",
+            "defensa": "Com que $g'(I)$ és connex i no conté $0$, no pot contenir alhora valors positius i negatius. Això permet concloure que $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$. Tanmateix, les dades no permeten descartar el segon cas; per exemple, $g(x)=-x$ compleix totes les hipòtesis i té $g'(I)=\\{-1\\}$. La defensa de la inclusió concreta en $(0,\\infty)$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'omet el cas en què la derivada és estrictament negativa a tot $I$. La conclusió correcta és $g'(I)\\subseteq(0,\\infty)$ o $g'(I)\\subseteq(-\\infty,0)$. Sí que se'n dedueix que $g'$ té signe constant, però no necessàriament signe positiu; per això la locució «és a dir» tampoc expressa una equivalència correcta amb la inclusió afirmada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7690,
+              "input_tokens": 6119,
+              "output_tokens": 844,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4709,
+              "input_tokens": 4138,
+              "output_tokens": 493,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $(0,\\infty)\\subseteq g'(I)$ o bé $(-\\infty,0)\\subseteq g'(I)$",
+                "defensa": "Que $g'(I)$ sigui un interval que no conté $0$ només permet situar-lo completament en un dels dos semieixos. No obliga que contingui tot un semieix: per exemple, si $g(x)=x$ en $I=(0,1)$, aleshores $g'(I)=\\{1\\}$, que no conté $(0,\\infty)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les inclusions estan invertides. La conclusió correcta és $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$. Això sí que implica que $g'$ té signe constant. La inclusió escrita és falsa i tampoc és equivalent a tenir signe constant."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4488,
+              "input_tokens": 1199,
+              "output_tokens": 329,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de situar l'interval $g'(I)$ dins d'una de les dues semirectes determinades per $0$. Invertir el sentit de la inclusió és una confusió de notació força habitual precisament en aquesta deducció, tot i que converteix l'afirmació en una exigència molt més forta.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19304,
+              "input_tokens": 6125,
+              "output_tokens": 2102,
+              "cached_tokens": 5991
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4811,
+              "input_tokens": 4123,
+              "output_tokens": 485,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $g'(I)\\subseteq(0,\\infty)$, és a dir, $g'$ té signe constant a $I$.",
+                "defensa": "Com que $g'(I)$ és connex i no conté $0$, no pot contenir alhora valors positius i negatius. Això permet concloure que $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$. Tanmateix, les dades no permeten descartar el segon cas; per exemple, $g(x)=-x$ compleix totes les hipòtesis i té $g'(I)=\\{-1\\}$. La defensa de la inclusió concreta en $(0,\\infty)$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'omet el cas en què la derivada és estrictament negativa a tot $I$. La conclusió correcta és $g'(I)\\subseteq(0,\\infty)$ o $g'(I)\\subseteq(-\\infty,0)$. Sí que se'n dedueix que $g'$ té signe constant, però no necessàriament signe positiu; per això la locució «és a dir» tampoc expressa una equivalència correcta amb la inclusió afirmada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3489,
+              "input_tokens": 1172,
+              "output_tokens": 159,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de deduir que l'interval $g'(I)$, com que no conté $0$, queda íntegrament en un dels dos semieixos. És molt típic que un alumne oblidi el cas negatiu i conclogui directament que $g'>0$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12629,
+              "input_tokens": 6119,
+              "output_tokens": 1333,
+              "cached_tokens": 6116
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5049,
+              "input_tokens": 4139,
+              "output_tokens": 571,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $g'(I)\\subseteq(1,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,-1)$",
+                "defensa": "De $0\\notin g'(I)$ i del fet que $g'(I)$ és un interval, sí que es dedueix que tots els seus elements són positius o tots són negatius. Tanmateix, no es pot deduir que el seu valor absolut sigui superior a $1$. Per exemple, $g(x)=x/2$ en qualsevol interval obert compleix $g'(x)=1/2\\neq 0$, però $g'(I)=\\{1/2\\}$ no està contingut en $(1,\\infty)$ ni en $(-\\infty,-1)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les inclusions correctes són $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$. La hipòtesi només exclou el valor zero i no proporciona la fita $|g'|>1$. Malgrat aquesta inclusió falsa, la conclusió final que $g'$ té signe constant sí que és certa i es dedueix de les inclusions correctes."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4170,
+              "input_tokens": 1204,
+              "output_tokens": 240,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de deduir, de la connexitat de $g'(I)$ i del fet que no conté $0$, que tots els valors tenen el mateix signe. Introduir els llindars $1$ i $-1$ no és necessari ni ve suggerit per cap hipòtesi; només seria plausible per una confusió forçada entre “no nul” i “valor absolut més gran que $1$”.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Per tant, $g'(I)\\subseteq(1,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,-1)$») és artificial: El pas havia de deduir, de la connexitat de $g'(I)$ i del fet que no conté $0$, que tots els valors tenen el mateix signe. Introduir els llindars $1$ i $-1$ no és necessari ni ve suggerit per cap hipòtesi; només seria plausible per una confusió forçada entre “no nul” i “valor absolut més gran que $1$”. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Monotonia estricta i injectivitat",
+      "pas": "injectivitat",
+      "fragments": [
+        "Siguin $x_1,x_2\\in I$ amb $x_1<x_2$; com que $I$ és un interval, $[x_1,x_2]\\subseteq I$. Pel teorema del valor mitjà, existeix $\\xi\\in(x_1,x_2)$ tal que $g(x_2)-g(x_1)=g'(\\xi)(x_2-x_1)$.",
+        "Com que $x_2-x_1>0$ i $g'(\\xi)$ té sempre el mateix signe no nul, si $g'>0$ aleshores $g(x_2)>g(x_1)$, i si $g'<0$ aleshores $g(x_2)<g(x_1)$. Per tant, $g$ és estrictament monòtona i injectiva, de manera que $g:I\\to g(I)$ és bijectiva."
+      ]
+    },
+    {
+      "titol": "La imatge és un interval obert",
+      "pas": "imatge_oberta",
+      "fragments": [
+        "Com que $g$ és contínua i $I$ és connex, $g(I)$ és connex i, per tant, és un interval de $\\mathbb{R}$.",
+        "D'altra banda, $I$ és obert, $g\\in\\mathcal{C}^1(I)$ i el seu jacobià en una variable és $g'(x)\\neq 0$ per a tot $x\\in I$. Pel teorema de l'aplicació oberta, $g(I)$ és obert; així, $g(I)$ és un interval obert."
+      ]
+    },
+    {
+      "titol": "La inversa és de classe C^1",
+      "pas": "inversa_c1",
+      "fragments": [
+        "Fixem $y_0\\in g(I)$ i posem $x_0=g^{-1}(y_0)$, de manera que $y_0=g(x_0)$. Com que $g'(x_0)\\neq 0$, el teorema de la funció inversa proporciona entorns oberts $U\\ni x_0$ i $V\\ni y_0$ tals que $g|_U:U\\to V$ és bijectiva i té una inversa $h\\in\\mathcal{C}^1(V)$.",
+        "Com que $g$ és injectiva a tot $I$, per a cada $y\\in V$ l'únic punt $x\\in I$ que satisfà $g(x)=y$ és $h(y)$. Així, $h=g^{-1}|_V$ i el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(h(y))}=\\frac{1}{g'(g^{-1}(y))}$.",
+        "Com que $y_0$ era arbitrari, $g^{-1}$ és derivable a tot $g(I)$ i $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$. La funció $g^{-1}$ és contínua localment perquè coincideix amb les inverses locals $h$, i com que $g'$ és contínua i no s'anul·la, aquesta derivada també és contínua; per tant, $g^{-1}\\in\\mathcal{C}^1(g(I))$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica el signe constant de la derivada, la monotonia estricta i la injectivitat, que la imatge és un interval obert, i identifica adequadament les inverses locals amb la inversa global per concloure que aquesta és de classe \\(\\mathcal{C}^1\\) amb la fórmula correcta per a la derivada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7702,
+          "input_tokens": 3520,
+          "output_tokens": 1145,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2138,
+          "input_tokens": 4139,
+          "output_tokens": 172,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447221.4236555
+}

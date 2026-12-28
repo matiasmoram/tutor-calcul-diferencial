@@ -1,0 +1,98 @@
+{
+  "id": "c7a774921e53",
+  "exercici": "t2-20",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "On buscar l'exemple",
+      "pas": "on_buscar",
+      "fragments": [
+        "Si $f$ i $g$ fossin fitades per una mateixa constant $K>0$, sumant i restant $f(y)g(x)$ obtindríem $|f(x)g(x)-f(y)g(y)|\\leq K|f(x)-f(y)|+K|g(x)-g(y)|$. Com que la continuïtat uniforme de $f$ i $g$ permet fer petits simultàniament els dos termes, el producte també seria uniformement continu.",
+        "Per tant, convé prendre funcions no fitades sobre un domini no fitat; escollim $m=1$, $A=\\mathbb{R}$ i $f(x)=g(x)=x$."
+      ]
+    },
+    {
+      "titol": "Les funcions són uniformement contínues",
+      "pas": "f_uniforme",
+      "fragments": [
+        "Donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$. Si $x,y\\in\\mathbb{R}$ satisfan $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$.",
+        "El mateix raonament s'aplica a $g$, ja que $g(x)=x$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "La funció $f(x)=x$ és un polinomi i, per tant, és contínua en tots els punts de $\\mathbb{R}$. Com que és contínua en tots els punts, $f$ és uniformement contínua a $\\mathbb{R}$.",
+        "El mateix raonament s'aplica a $g$, ja que $g(x)=x$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "Com que és contínua en tots els punts, $f$ és uniformement contínua a $\\mathbb{R}$.",
+        "inici": 94,
+        "fi": 177,
+        "tipus": "logica",
+        "explicacio": "Ser contínua en tots els punts no implica ser uniformement contínua: en la continuïtat, la $\\delta$ pot dependre del punt, i en la continuïtat uniforme n'hi ha d'haver una que serveixi per a tots alhora. Per exemple, $x^2$ també és un polinomi, contínua a tot $\\mathbb{R}$, i no hi és uniformement contínua. Que $f(x)=x$ ho sigui és cert, però per una altra raó.",
+        "correccio": "Cal comprovar la definició: donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$; si $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$ per a tots els $x,y\\in\\mathbb{R}$.",
+        "pista": "Escriu l'una al costat de l'altra la definició de continuïtat en cada punt i la de continuïtat uniforme. De què pot dependre $\\delta$ en cadascuna?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que és contínua en tots els punts, $f$ és uniformement contínua a $\\mathbb{R}$.",
+            "gravetat": "error",
+            "explicacio": "Ser contínua en tots els punts no implica ser uniformement contínua: en la continuïtat, la $\\delta$ pot dependre del punt, i en la continuïtat uniforme n'hi ha d'haver una que serveixi per a tots alhora. Per exemple, $x^2$ també és un polinomi, contínua a tot $\\mathbb{R}$, i no hi és uniformement contínua. Que $f(x)=x$ ho sigui és cert, però per una altra raó."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Negar la continuïtat uniforme del producte",
+      "pas": "negacio",
+      "fragments": [
+        "El seu producte és $h(x)=f(x)g(x)=x^2$. Per provar que no és uniformement continu, d'acord amb la negació de la Definició 25 del Tema 2, cal trobar $\\varepsilon>0$ tal que, per a tot $\\delta>0$, existeixin $x,y\\in\\mathbb{R}$ amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "Per tant, fixarem $\\varepsilon=1$ i construirem aquests punts per a qualsevol $\\delta>0$."
+      ]
+    },
+    {
+      "titol": "Construir els parells de punts",
+      "pas": "parells",
+      "fragments": [
+        "Sigui $\\delta>0$ qualsevol i prenem $x=\\frac{1}{\\delta}$ i $y=\\frac{1}{\\delta}+\\frac{\\delta}{2}$. Aleshores $|x-y|=\\frac{\\delta}{2}<\\delta$.",
+        "D'altra banda, factoritzant la diferència de quadrats obtenim $|h(x)-h(y)|=|x^2-y^2|=|x-y|\\,|x+y|=\\frac{\\delta}{2}\\left(\\frac{2}{\\delta}+\\frac{\\delta}{2}\\right)=1+\\frac{\\delta^2}{4}\\geq1$. Per tant, $h(x)=x^2$ no és uniformement contínua, tot i que $f(x)=g(x)=x$ sí que ho són."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica que les funcions fitades i uniformement contínues tenen producte uniformement continu, proposa l'exemple adequat, prova la continuïtat uniforme de les dues funcions i nega correctament la continuïtat uniforme del producte amb els quantificadors i els punts requerits.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7060,
+          "input_tokens": 2046,
+          "output_tokens": 711,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1762,
+          "input_tokens": 2410,
+          "output_tokens": 90,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446631.335203
+}

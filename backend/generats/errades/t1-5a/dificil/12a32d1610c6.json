@@ -1,0 +1,256 @@
+{
+  "id": "12a32d1610c6",
+  "exercici": "t1-5a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "La implicació $\\Leftarrow$",
+      "pas": "implicacio_facil",
+      "fragments": [
+        "Suposem que $A\\cap B\\neq\\emptyset$ i prenem $c\\in A\\cap B$. Com que $(c,c)\\in A\\times B$ i la distància és no negativa, tenim $0\\leq d(A,B)\\leq d(c,c)=0$.",
+        "Per tant, $A\\cap B\\neq\\emptyset$ implica $d(A,B)=0$."
+      ]
+    },
+    {
+      "titol": "Què diu $d(A,B)=0$",
+      "pas": "analitzar_reciproca",
+      "fragments": [
+        "Si $d(A,B)=0$, per la caracterització de l'ínfim, per a tot $\\varepsilon>0$ existeixen $a\\in A$ i $b\\in B$ tals que $d(a,b)<\\varepsilon$. En particular, escollint $\\varepsilon=1/k$, podem trobar successions $a_k\\in A$ i $b_k\\in B$ amb $d(a_k,b_k)<1/k$, i així $d(a_k,b_k)\\to0$.",
+        "Això no implica que existeixi cap parella amb distància exactament zero, perquè l'ínfim no té per què assolir-se. Per tant, de $d(A,B)=0$ no es pot deduir en general que $A\\cap B\\neq\\emptyset$."
+      ],
+      "fragments_errats": [
+        "Si $d(A,B)=0$, per la caracterització de l'ínfim, per a tot $\\varepsilon>0$ existeixen $a\\in A$ i $b\\in B$ tals que $d(a,b)<\\varepsilon$. En particular, escollint $\\varepsilon=1/k$, podem trobar successions $a_k\\in A$ i $b_k\\in B$ amb $d(a_k,b_k)<1/k$, i així $d(a_k,b_k)\\to0$.",
+        "Per tant, $a_k$ i $b_k$ tenen un mateix límit $c$, però aquest punt no té per què pertànyer a $A$ ni a $B$. Així, de $d(A,B)=0$ no es pot deduir en general que $A\\cap B\\neq\\emptyset$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$a_k$ i $b_k$ tenen un mateix límit $c$",
+        "inici": 10,
+        "fi": 49,
+        "tipus": "conclusio",
+        "explicacio": "Que $d(a_k,b_k)\\to0$ vol dir que els dos punts s'acosten entre ells, no que les successions convergeixin. Per exemple, si $A=B=\\{e_1,-e_1\\}$, amb $e_1=(1,0,\\ldots,0)$, podem triar $a_k=b_k=(-1)^ke_1$: tenim $d(a_k,b_k)=0<1/k$, però cap de les dues successions té límit. La conclusió final és certa, però el motiu és que l'ínfim no té per què assolir-se.",
+        "correccio": "Cal dir que això no implica que existeixi cap parella amb distància exactament zero, perquè l'ínfim no té per què assolir-se.",
+        "pista": "Què se sap de les successions $a_k$ i $b_k$ per separat, i què se sap només de la distància entre elles?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$a_k$ i $b_k$ tenen un mateix límit $c$",
+            "gravetat": "error",
+            "explicacio": "Que $d(a_k,b_k)\\to0$ vol dir que els dos punts s'acosten entre ells, no que les successions convergeixin. Per exemple, si $A=B=\\{e_1,-e_1\\}$, amb $e_1=(1,0,\\ldots,0)$, podem triar $a_k=b_k=(-1)^ke_1$: tenim $d(a_k,b_k)=0<1/k$, però cap de les dues successions té límit. La conclusió final és certa, però el motiu és que l'ínfim no té per què assolir-se."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Contraexemple",
+      "pas": "contraexemple",
+      "fragments": [
+        "Considerem $A=\\{0\\}$ i $B=B(0,1)\\setminus\\{0\\}=\\{x\\in\\mathbb{R}^m:0<\\|x\\|<1\\}$. Tots dos conjunts són no buits i, com que $0\\notin B$, tenim $A\\cap B=\\emptyset$.",
+        "Si $e_1=(1,0,\\ldots,0)$, per a cada $k\\geq2$ el punt $b_k=\\frac1k e_1$ pertany a $B$ i $d(0,b_k)=\\|b_k\\|=\\frac1k\\to0$. Com que les distàncies són no negatives, $0\\leq d(A,B)\\leq 1/k$ per a tot $k\\geq2$, i per tant $d(A,B)=0$.",
+        "Així, l'equivalència proposada és falsa en general: només és certa la implicació $A\\cap B\\neq\\emptyset\\Rightarrow d(A,B)=0$."
+      ],
+      "fragments_errats": [
+        "Considerem $A=\\{0\\}$ i $B=B(0,1)\\setminus\\{0\\}=\\{x\\in\\mathbb{R}^m:0<\\|x\\|<1\\}$. Tots dos conjunts són no buits i, com que $0\\notin B$, tenim $A\\cap B=\\emptyset$.",
+        "Si $e_1=(1,0,\\ldots,0)$, per a cada $k\\geq2$ el punt $b_k=\\frac1k e_1$ pertany a $B$ i $d(0,b_k)=\\|b_k\\|=\\frac1k\\to0$. Com que les distàncies són no negatives, $0\\leq d(A,B)\\leq 1/k$ per a tot $k\\geq2$, i per tant $d(A,B)=0$.",
+        "Així, l'equivalència proposada és falsa en general: si $A$ i $B$ són tancats, la recíproca també és certa."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "si $A$ i $B$ són tancats, la recíproca també és certa",
+        "inici": 52,
+        "fi": 105,
+        "tipus": "logica",
+        "explicacio": "El contraexemple només mostra que la recíproca falla per a uns conjunts concrets; que un d'ells no sigui tancat no permet concloure que n'hi hagi prou que tots dos ho siguin. De fet, $A=\\{ne_1:n\\geq2\\}$ i $B=\\{(n+1/n)e_1:n\\geq2\\}$ són tancats i disjunts, però $d(ne_1,(n+1/n)e_1)=1/n\\to0$, de manera que $d(A,B)=0$.",
+        "correccio": "Hauria de dir: «només és certa la implicació $A\\cap B\\neq\\emptyset\\Rightarrow d(A,B)=0$».",
+        "pista": "El contraexemple tracta un sol parell de conjunts. Què se'n pot deduir per a altres parells? Pensa també en conjunts no fitats."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El contraexemple dels fragments 1 i 2 és correcte i demostra que l'equivalència és falsa en general. Només és incorrecta l'afirmació final addicional sobre dos conjunts tancats.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "si $A$ i $B$ són tancats, la recíproca també és certa.",
+            "defensa": "Es podria intentar defensar l'afirmació prenent successions $a_k\\in A$ i $b_k\\in B$ amb $d(a_k,b_k)\\to0$: si alguna subseqüència convergís, la tancadura dels dos conjunts permetria obtenir un límit comú. Però la tancadura no garanteix l'existència de cap subseqüència convergent, perquè els punts poden escapar cap a l'infinit. De fet, a $\\mathbb{R}^2$, els conjunts $A=\\{(x,0):x\\in\\mathbb{R}\\}$ i $B=\\{(x,1/x):x>0\\}$ són tancats i disjunts, però $d((k,0),(k,1/k))=1/k\\to0$, de manera que $d(A,B)=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que tots dos conjunts siguin tancats no basta perquè una distància nul·la impliqui que s'intersequen. L'afirmació seria certa, per exemple, si un dels conjunts fos compacte i l'altre tancat, però és falsa sota la sola hipòtesi que tots dos siguin tancats."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20098,
+              "input_tokens": 4904,
+              "output_tokens": 2336,
+              "cached_tokens": 4740
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5931,
+              "input_tokens": 3587,
+              "output_tokens": 583,
+              "cached_tokens": 2991
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "si $A$ i $B$ són tancats, la recíproca també és certa.",
+                "defensa": "Es podria intentar defensar l'afirmació prenent successions $a_k\\in A$ i $b_k\\in B$ amb $d(a_k,b_k)\\to0$: si alguna subseqüència convergís, la tancadura dels dos conjunts permetria obtenir un límit comú. Però la tancadura no garanteix l'existència de cap subseqüència convergent, perquè els punts poden escapar cap a l'infinit. De fet, a $\\mathbb{R}^2$, els conjunts $A=\\{(x,0):x\\in\\mathbb{R}\\}$ i $B=\\{(x,1/x):x>0\\}$ són tancats i disjunts, però $d((k,0),(k,1/k))=1/k\\to0$, de manera que $d(A,B)=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que tots dos conjunts siguin tancats no basta perquè una distància nul·la impliqui que s'intersequen. L'afirmació seria certa, per exemple, si un dels conjunts fos compacte i l'altre tancat, però és falsa sota la sola hipòtesi que tots dos siguin tancats."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3259,
+              "input_tokens": 1635,
+              "output_tokens": 216,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta identificar una hipòtesi addicional que faria certa la recíproca. Com que en el contraexemple $B$ no és tancat, és molt típic concloure erròniament que n'hi ha prou que tots dos conjunts siguin tancats, oblidant la manca de compacitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18045,
+              "input_tokens": 4908,
+              "output_tokens": 2102,
+              "cached_tokens": 4740
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8946,
+              "input_tokens": 3593,
+              "output_tokens": 1004,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $e_1=(1,0,\\ldots,0)$, per a cada $k\\geq2$ el punt $b_k=(1-\\frac1k)e_1$ pertany a $B$ i $d(0,b_k)=\\|b_k\\|=\\frac1k\\to0$.",
+                "defensa": "És cert que $b_k\\in B$, perquè $0<1-\\frac1k<1$ per a $k\\geq2$. Tanmateix, $\\|b_k\\|=\\left|1-\\frac1k\\right|=1-\\frac1k$, no pas $\\frac1k$, i aquesta quantitat tendeix a $1$, no a $0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha calculat incorrectament la norma de $b_k$. En conseqüència, tampoc és vàlida l'afirmació posterior $d(A,B)\\leq1/k$ basada en aquests punts. Caldria prendre, per exemple, $b_k=\\frac1k e_1$, que pertany a $B$ per a $k\\geq2$ i satisfà $d(0,b_k)=1/k\\to0$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, l'equivalència proposada és falsa en general: només és certa la implicació $A\\cap B\\neq\\emptyset\\Rightarrow d(A,B)=0$.",
+                "defensa": "La conclusió és matemàticament certa i els conjunts escollits sí que constitueixen realment un contraexemple, ja que es podria provar $d(A,B)=0$ prenent $\\frac1k e_1\\in B$. No obstant això, amb la successió escrita al fragment anterior no s'ha demostrat que $d(A,B)=0$. Per tant, la conclusió és certa però el connector «Així» hereta el càlcul erroni anterior; la defensa del pas tal com està argumentat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La falsedat de l'equivalència no queda justificada pel càlcul anterior, perquè els punts $b_k=(1-1/k)e_1$ no s'aproximen a $0$. La conclusió esdevé justificada en substituir-los per $b_k=(1/k)e_1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3716,
+              "input_tokens": 1661,
+              "output_tokens": 285,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de construir una successió de punts de $B$ que s'apropés a $0$. Triar $b_k=(1-\\frac1k)e_1$, que s'apropa a $e_1$, no segueix aquest objectiu, i afirmar després que la seva norma és $\\frac1k$ sembla un canvi artificial més que un error natural del fil.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$b_k=(1-\\frac1k)e_1$ pertany a $B$ i $d(0,b_k)=\\|b_k\\|=\\frac1k\\to0$») és artificial: El pas havia de construir una successió de punts de $B$ que s'apropés a $0$. Triar $b_k=(1-\\frac1k)e_1$, que s'apropa a $e_1$, no segueix aquest objectiu, i afirmar després que la seva norma és $\\frac1k$ sembla un canvi artificial més que un error natural del fil. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 37486,
+              "input_tokens": 4908,
+              "output_tokens": 4196,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5328,
+              "input_tokens": 3600,
+              "output_tokens": 628,
+              "cached_tokens": 2991
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, l'equivalència proposada és falsa fins i tot si tots dos conjunts són compactes",
+                "defensa": "En el contraexemple concret, \\(A=\\{0\\}\\) sí que és compacte, però \\(B=B(0,1)\\setminus\\{0\\}\\) no ho és: la successió \\(b_k=\\frac1k e_1\\in B\\) convergeix a \\(0\\notin B\\), de manera que \\(B\\) no és tancat i, per tant, no és compacte a \\(\\mathbb{R}^m\\). A més, si \\(A\\) i \\(B\\) fossin tots dos compactes i no buits, la funció contínua \\((a,b)\\mapsto d(a,b)\\) assoliria el mínim sobre el compacte \\(A\\times B\\); si aquest mínim fos zero, existiria una parella amb \\(d(a,b)=0\\), i per tant \\(a=b\\in A\\cap B\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El contraexemple no té tots dos conjunts compactes, perquè \\(B\\) no és compacte. De fet, l'afirmació reforçada és falsa: per a dos conjunts no buits i compactes, sí que val l'equivalència \\(d(A,B)=0\\iff A\\cap B\\neq\\emptyset\\). El contraexemple només demostra que l'equivalència falla per a conjunts no buits arbitraris."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4068,
+              "input_tokens": 1647,
+              "output_tokens": 308,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas extreu l'abast del contraexemple, però afirma que també cobreix el cas compacte perquè probablement confon un conjunt fitat amb un de compacte. És un error força plausible, tot i que $B(0,1)\\setminus\\{0\\}$ no és compacte i, de fet, per a dos compactes no buits l'equivalència sí que és certa.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Demostra rigorosament la implicació $A\\cap B\\neq\\emptyset\\Rightarrow d(A,B)=0$, interpreta adequadament què significa que l'ínfim sigui zero i dona un contraexemple vàlid, amb conjunts no buits i disjunts, que prova que la recíproca és falsa.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4696,
+          "input_tokens": 2607,
+          "output_tokens": 553,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1535,
+          "input_tokens": 2899,
+          "output_tokens": 98,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446142.4416304
+}

@@ -1,0 +1,190 @@
+{
+  "id": "6e0726dc1a40",
+  "exercici": "t3-1a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Determinar el domini",
+      "pas": "domini",
+      "fragments": [
+        "Com que $u$ és un quocient, cal que el denominador no s'anul·li: $x^2-y^2\\neq 0$, equivalentment, $y\\neq x$ i $y\\neq -x$.",
+        "El complementari de les rectes $y=x$ i $y=-x$ és obert. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:x^2\\neq y^2\\}$ i tots els seus punts són interiors."
+      ],
+      "fragments_errats": [
+        "Com que $u$ és un quocient, cal que el denominador no s'anul·li: $x^2-y^2\\neq 0$, equivalentment, $y\\neq x$ i $y\\neq -x$.",
+        "Com que cadascuna de les rectes $y=x$ i $y=-x$ té interior buit, el complementari de la seva unió és obert. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:x^2\\neq y^2\\}$ i tots els seus punts són interiors."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "té interior buit, el complementari de la seva unió és obert",
+        "inici": 47,
+        "fi": 106,
+        "tipus": "logica",
+        "explicacio": "Que dos conjunts tinguin interior buit no implica que el complementari de la seva unió sigui obert. Per exemple, $\\mathbb{Q}^2$ i el conjunt buit tenen interior buit, però $\\mathbb{R}^2\\setminus\\mathbb{Q}^2$ no és obert, perquè tota bola conté punts de $\\mathbb{Q}^2$.",
+        "correccio": "Cal dir que les rectes $y=x$ i $y=-x$ són tancades; per tant, la seva unió és tancada i el seu complementari és obert.",
+        "pista": "Quina propietat ha de tenir un conjunt perquè el seu complementari sigui obert?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El domini està determinat correctament i efectivament és obert, però la justificació de l'obertura utilitza una implicació falsa; cal substituir la propietat d'interior buit per la de ser un conjunt tancat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que cadascuna de les rectes $y=x$ i $y=-x$ té interior buit, el complementari de la seva unió és obert.",
+            "defensa": "Per a aquestes rectes concretes, la conclusió és certa: són conjunts tancats, perquè són els conjunts de zeros de les funcions contínues $(x,y)\\mapsto y-x$ i $(x,y)\\mapsto y+x$; la seva unió finita és tancada i, per tant, el seu complementari és obert. Tanmateix, tenir interior buit no implica que el complementari sigui obert: això requereix que el conjunt sigui tancat. Per tant, la defensa no aguanta amb la justificació escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La implicació emprada és falsa. Que cadascuna de les rectes tingui interior buit no permet concloure que el complementari de la seva unió sigui obert. Cal justificar que les dues rectes són tancades i que, per tant, la seva unió és tancada. La conclusió sobre el domini és correcta, però el raonament donat per obtenir-ne l'obertura no ho és."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14770,
+              "input_tokens": 4065,
+              "output_tokens": 1605,
+              "cached_tokens": 3902
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5847,
+              "input_tokens": 2429,
+              "output_tokens": 629,
+              "cached_tokens": 2221
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Les rectes $y=x$ i $y=-x$ tenen interior buit, i per això el seu complementari és obert.",
+                "defensa": "En aquest cas concret, el complementari de la unió de les dues rectes sí que és obert, perquè cada recta és tancada i una unió finita de tancats és tancada. Tanmateix, això no es dedueix del fet que les rectes tinguin interior buit: tenir interior buit només implica que el complementari és dens, no que sigui obert. Per exemple, $\\mathbb{Q}^2$ té interior buit però el seu complementari no és obert. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'utilitza una implicació topològica falsa: que un conjunt tingui interior buit no implica que el seu complementari sigui obert. Cal justificar que la unió de les rectes $y=x$ i $y=-x$ és tancada; aleshores sí que el seu complementari, que és el domini, és obert."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2057,
+              "input_tokens": 1130,
+              "output_tokens": 164,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que el domini és obert a partir de les propietats de les dues rectes. És força típic confondre «tenir interior buit» amb «ser tancat» i deduir erròniament que el complementari és obert.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Les rectes $y=x$ i $y=-x$ tenen interior buit, i per això el seu complementari és obert.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17668,
+              "input_tokens": 4067,
+              "output_tokens": 1940,
+              "cached_tokens": 3902
+            },
+            "validacio": [
+              "els canvis són massa grans (143 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11635,
+              "input_tokens": 4065,
+              "output_tokens": 1330,
+              "cached_tokens": 3902
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6501,
+              "input_tokens": 2436,
+              "output_tokens": 701,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que cadascuna de les rectes $y=x$ i $y=-x$ té interior buit, el complementari de la seva unió és obert.",
+                "defensa": "Per a aquestes rectes concretes, la conclusió és certa: són conjunts tancats, perquè són els conjunts de zeros de les funcions contínues $(x,y)\\mapsto y-x$ i $(x,y)\\mapsto y+x$; la seva unió finita és tancada i, per tant, el seu complementari és obert. Tanmateix, tenir interior buit no implica que el complementari sigui obert: això requereix que el conjunt sigui tancat. Per tant, la defensa no aguanta amb la justificació escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La implicació emprada és falsa. Que cadascuna de les rectes tingui interior buit no permet concloure que el complementari de la seva unió sigui obert. Cal justificar que les dues rectes són tancades i que, per tant, la seva unió és tancada. La conclusió sobre el domini és correcta, però el raonament donat per obtenir-ne l'obertura no ho és."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2663,
+              "input_tokens": 1124,
+              "output_tokens": 164,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que el domini és obert a partir de les propietats de les rectes excloses. És força típic confondre tenir interior buit amb ser tancat i concloure, erròniament, que el complementari és obert.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada parcial respecte de x",
+      "pas": "parcial_x",
+      "fragments": [
+        "Fixem $y$ i derivem respecte de $x$ aplicant la regla del quocient: $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{(x^2-y^2)^2}$.",
+        "Simplificant el numerador, $2x(x^2-y^2)-2x(x^2+y^2)=-4xy^2$. Així, $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+      ]
+    },
+    {
+      "titol": "Derivada parcial respecte de y",
+      "pas": "parcial_y",
+      "fragments": [
+        "Fixem ara $x$ i derivem respecte de $y$; en particular, $\\frac{\\partial}{\\partial y}(x^2-y^2)=-2y$. Per la regla del quocient, $\\frac{\\partial u}{\\partial y}(x,y)=\\frac{2y(x^2-y^2)-(x^2+y^2)(-2y)}{(x^2-y^2)^2}$.",
+        "El numerador se simplifica com $2y(x^2-y^2)+2y(x^2+y^2)=4x^2y$. Per tant, $\\frac{\\partial u}{\\partial y}(x,y)=\\frac{4x^2y}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina adequadament el domini i el seu caràcter obert, aplica correctament la regla del quocient en totes dues variables i obté les derivades parcials indicades a la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3127,
+          "input_tokens": 1826,
+          "output_tokens": 485,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1605,
+          "input_tokens": 2061,
+          "output_tokens": 73,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431486.3699112
+}

@@ -1,0 +1,254 @@
+{
+  "id": "f4c0af7fdc3f",
+  "exercici": "T3.28",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert pre-convex $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $Jf(a)=0$ en tots els punts $a$ de l'obert $\\Omega$, aleshores $f$ és constant a $\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Si $Jf(a)=0$ en tots els punts $a$ de l'obert $\\Omega$, aleshores $f$ és constant a $\\Omega$.",
+        "inici": 0,
+        "fi": 93,
+        "tipus": "hipotesi",
+        "explicacio": "En un obert qualsevol, la jacobiana nul·la no obliga la funció a prendre el mateix valor a tot arreu, perquè pot ser que dos punts no es puguin unir amb segments dins de $\\Omega$. Per exemple, si $\\Omega=(0,1)\\cup(2,3)$ i $f(x)=0$ per a $x<\\frac32$, $f(x)=1$ per a $x\\geq\\frac32$, aleshores $f'(x)=0$ per a tot $x\\in\\Omega$, però $f$ no és constant a $\\Omega$.",
+        "correccio": "Cal suposar que l'obert $\\Omega$ és pre-convex. Aleshores, si $Jf(a)=0$ per a tot $a\\in\\Omega$, $f$ és constant a $\\Omega$.",
+        "pista": "Quina forma pot tenir l'obert $\\Omega$, i com es comparen els valors de $f$ en dos punts seus?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $Jf(a)=0$ en tots els punts $a$ de l'obert $\\Omega$, aleshores $f$ és constant a $\\Omega$.",
+            "gravetat": "error",
+            "explicacio": "En un obert qualsevol, la jacobiana nul·la no obliga la funció a prendre el mateix valor a tot arreu, perquè pot ser que dos punts no es puguin unir amb segments dins de $\\Omega$. Per exemple, si $\\Omega=(0,1)\\cup(2,3)$ i $f(x)=0$ per a $x<\\frac32$, $f(x)=1$ per a $x\\geq\\frac32$, aleshores $f'(x)=0$ per a tot $x\\in\\Omega$, però $f$ no és constant a $\\Omega$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Siguin $a,b\\in\\Omega$ dos punts qualssevol. Com que $\\Omega$ és pre-convex, existeixen punts $z_0=a,z_1,\\ldots,z_r=b$ tals que $[z_{i-1},z_i]\\subseteq\\Omega$ per a tot $i=1,\\ldots,r$; així, hem establert una cadena de segments dins de $\\Omega$ que connecta $a$ amb $b$."
+      ]
+    },
+    {
+      "titol": "Aplicació segmentària",
+      "pas": "",
+      "fragments": [
+        "Fixem $u\\in\\mathbb{R}^m$. Per a cada $i=1,\\ldots,r$, aplicant el teorema del valor mitjà a la funció escalar obtinguda en restringir $x\\mapsto\\langle u,f(x)\\rangle$ al segment $[z_{i-1},z_i]$, existeix $\\xi_i\\in[z_{i-1},z_i]$ tal que $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,Jf(\\xi_i)(z_i-z_{i-1})\\rangle$.",
+        "Com que $Jf(\\xi_i)=0$, resulta $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,0\\rangle=0$ per a tot $i=1,\\ldots,r$. Així, hem establert que tots els increments de la cadena tenen producte escalar nul amb $u$."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Sumant les igualtats anteriors i telescopant, obtenim $\\langle u,f(b)-f(a)\\rangle=\\sum_{i=1}^r\\langle u,f(z_i)-f(z_{i-1})\\rangle=0$.",
+        "Prenent $u=f(b)-f(a)$, se segueix que $0=\\langle f(b)-f(a),f(b)-f(a)\\rangle=\\|f(b)-f(a)\\|^2$, i per tant $f(b)=f(a)$. Com que $a$ i $b$ eren qualssevol, hem establert que $f$ és constant a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sumant les igualtats anteriors i telescopant, obtenim $\\langle u,f(b)-f(a)\\rangle=\\sum_{i=1}^r\\langle u,f(z_i)-f(z_{i-1})\\rangle=0$.",
+        "Prenent $u=\\frac{f(b)-f(a)}{\\|f(b)-f(a)\\|}$, se segueix que $0=\\left\\langle \\frac{f(b)-f(a)}{\\|f(b)-f(a)\\|},f(b)-f(a)\\right\\rangle=\\|f(b)-f(a)\\|$, i per tant $f(b)=f(a)$. Com que $a$ i $b$ eren qualssevol, hem establert que $f$ és constant a $\\Omega$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Prenent $u=\\frac{f(b)-f(a)}{\\|f(b)-f(a)\\|}$",
+        "inici": 0,
+        "fi": 43,
+        "tipus": "cas_oblidat",
+        "explicacio": "La tria de $u$ divideix per $\\|f(b)-f(a)\\|$ sense haver establert que aquesta quantitat sigui no nul·la. Precisament quan $f(b)=f(a)$, el vector proposat no està definit, de manera que cal separar aquest cas abans d'aplicar la igualtat anterior.",
+        "correccio": "Els apunts prenen $u=f(b)-f(a)$, que sempre està definit, i obtenen $0=\\|f(b)-f(a)\\|^2$; d'aquí se segueix directament que $f(b)=f(a)$.",
+        "pista": "Per poder fer servir un vector $u$ cal que estigui ben definit. Comprova-ho per al que s'ha triat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La telescopació del fragment 1 és correcta. La conclusió és la desitjada, però el fragment 2 conté una divisió potencial per zero; amb una separació de casos o prenent $u=f(b)-f(a)$, la demostració queda corregida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Prenent $u=\\frac{f(b)-f(a)}{\\|f(b)-f(a)\\|}$",
+            "defensa": "Si $f(b)\\neq f(a)$, aquest vector està ben definit i la igualtat del fragment 1 dona $0=\\|f(b)-f(a)\\|$, contradicció. Si $f(b)=f(a)$, la conclusió ja és certa, però el vector triat no està definit perquè el denominador és zero. Per tant, la idea es pot salvar separant casos, però tal com està escrita la defensa no aguanta en tots els casos.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La tria de $u$ divideix per $\\|f(b)-f(a)\\|$ sense haver establert que aquesta norma sigui no nul·la. Cal distingir els casos: si $f(b)=f(a)$, ja s'ha acabat; si $f(b)\\neq f(a)$, es pot fer aquesta tria i obtenir una contradicció. Alternativament, es pot prendre directament $u=f(b)-f(a)$, que sempre està definit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 28201,
+              "input_tokens": 3868,
+              "output_tokens": 3195,
+              "cached_tokens": 3704
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6785,
+              "input_tokens": 2465,
+              "output_tokens": 703,
+              "cached_tokens": 1819
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $a$ i $b$ eren qualssevol, hem establert que $f(x)=f(0)$ per a tot $x\\in\\Omega$.",
+                "defensa": "De l'arbitrarietat de $a,b\\in\\Omega$ sí que es dedueix que $f$ és constant a $\\Omega$. Tanmateix, no s'ha suposat que $0\\in\\Omega$, de manera que no podem prendre $a=0$ ni concloure que el valor constant sigui $f(0)$. Encara que $f(0)$ existeix perquè el domini de $f$ és $\\mathbb{R}^n$, el comportament de $f$ fora de $\\Omega$ no està restringit. Per exemple, si $\\Omega=(1,2)$, es pot tenir $f(x)=0$ a $\\Omega$ i $f(0)=1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f(x)=f(a)$ per a tot $x\\in\\Omega$, on es fixa qualsevol $a\\in\\Omega$, o simplement que $f$ és constant a $\\Omega$. La igualtat amb $f(0)$ només estaria justificada si també se sabés que $0\\in\\Omega$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2664,
+              "input_tokens": 1588,
+              "output_tokens": 234,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol expressar la constància de $f$ identificant-ne el valor amb el d’un punt de referència. És força habitual que un alumne triï automàticament l’origen sense comprovar que $0\\in\\Omega$, tot i que hauria d’escriure $f(x)=f(a)$ per a algun $a\\in\\Omega$ fixat.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11671,
+              "input_tokens": 3867,
+              "output_tokens": 1297,
+              "cached_tokens": 3704
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4467,
+              "input_tokens": 2462,
+              "output_tokens": 497,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $a$ i $b$ eren qualssevol, hem establert que $f$ és constant a $\\mathbb{R}^n$.",
+                "defensa": "Els punts $a$ i $b$ s'havien triat qualssevol dins de $\\Omega$, i l'argument demostra $f(a)=f(b)$ per a qualsevol parell de punts de $\\Omega$. No s'ha considerat cap punt de $\\mathbb{R}^n\\setminus\\Omega$, ni la hipòtesi $Jf=0$ s'ha imposat fora de $\\Omega$. Per tant, la defensa de la constància a tot $\\mathbb{R}^n$ no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f$ és constant a $\\Omega$, no necessàriament a tot $\\mathbb{R}^n$. La funció està definida a $\\mathbb{R}^n$, però la hipòtesi sobre la jacobiana i l'elecció dels punts arbitraris només afecten $\\Omega$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3274,
+              "input_tokens": 1578,
+              "output_tokens": 241,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas generalitza la igualtat obtinguda per a punts arbitraris d'\\Omega i havia de concloure constància només en aquest conjunt. Escriure \\mathbb{R}^n és un canvi de domini sense justificació, possible per confusió amb el domini de f però poc natural perquè l'enunciat i tota la prova remarquen \\Omega.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («constant a $\\mathbb{R}^n$») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part.",
+              "l'error («constant a $\\mathbb{R}^n$») és artificial: El pas generalitza la igualtat obtinguda per a punts arbitraris d'\\Omega i havia de concloure constància només en aquest conjunt. Escriure \\mathbb{R}^n és un canvi de domini sense justificació, possible per confusió amb el domini de f però poc natural perquè l'enunciat i tota la prova remarquen \\Omega. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25400,
+              "input_tokens": 3867,
+              "output_tokens": 2763,
+              "cached_tokens": 3704
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5667,
+              "input_tokens": 2483,
+              "output_tokens": 571,
+              "cached_tokens": 1819
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Prenent $u=\\frac{f(b)-f(a)}{\\|f(b)-f(a)\\|}$",
+                "defensa": "Si $f(b)\\neq f(a)$, aquest vector està ben definit i la igualtat del fragment 1 dona $0=\\|f(b)-f(a)\\|$, contradicció. Si $f(b)=f(a)$, la conclusió ja és certa, però el vector triat no està definit perquè el denominador és zero. Per tant, la idea es pot salvar separant casos, però tal com està escrita la defensa no aguanta en tots els casos.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La tria de $u$ divideix per $\\|f(b)-f(a)\\|$ sense haver establert que aquesta norma sigui no nul·la. Cal distingir els casos: si $f(b)=f(a)$, ja s'ha acabat; si $f(b)\\neq f(a)$, es pot fer aquesta tria i obtenir una contradicció. Alternativament, es pot prendre directament $u=f(b)-f(a)$, que sempre està definit."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3075,
+              "input_tokens": 1611,
+              "output_tokens": 267,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol triar un vector $u$ que permeti deduir que $f(b)-f(a)=0$; és molt típic normalitzar aquest increment i oblidar que la normalització no està definida precisament quan $\\|f(b)-f(a)\\|=0$. Un alumne que segueixi aquest fil pot escriure exactament això sense separar casos.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta i completa. La cadena de segments, l'aplicació del teorema del valor mitjà a la funció escalar, l'ús de la hipòtesi $Jf=0$, la suma telescòpica i l'elecció final de $u=f(b)-f(a)$ reprodueixen vàlidament l'argument de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6783,
+          "input_tokens": 1407,
+          "output_tokens": 893,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2507,
+          "input_tokens": 1881,
+          "output_tokens": 215,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431318.8478737
+}

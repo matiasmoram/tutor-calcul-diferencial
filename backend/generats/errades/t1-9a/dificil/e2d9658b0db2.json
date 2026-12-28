@@ -1,0 +1,264 @@
+{
+  "id": "e2d9658b0db2",
+  "exercici": "t1-9a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Construir les successions",
+      "pas": "directa_construir",
+      "fragments": [
+        "Suposem que $x\\in\\operatorname{Fr}(A)$. Per la definició de punt frontera, per a cada $n\\geq 1$ tenim $B_{1/n}(x)\\cap A\\neq\\varnothing$ i $B_{1/n}(x)\\cap A^c\\neq\\varnothing$.",
+        "Podem triar $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$. Per tant, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<\\frac1n$, $d(y_n,x)<\\frac1n$ per a tot $n\\geq1$."
+      ],
+      "fragments_errats": [
+        "Suposem que $x\\in\\operatorname{Fr}(A)$. Per la definició de punt frontera, per a cada $n\\geq 1$ tenim $B_{1/n}(x)\\cap A\\neq\\varnothing$ i $B_{1/n}(x)\\cap A^c\\neq\\varnothing$.",
+        "Podem triar $x_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A$ i $y_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A^c$. Per tant, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<\\frac1n$, $d(y_n,x)<\\frac1n$ per a tot $n\\geq1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Podem triar $x_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A$",
+        "inici": 0,
+        "fi": 53,
+        "tipus": "conclusio",
+        "explicacio": "Ser punt frontera només assegura que cada bola talla $A$ i $A^c$, però no que totes dues interseccions continguin punts diferents de $x$. Per exemple, si $A=\\{0\\}\\subset\\mathbb R$ i $x=0$, aleshores $x\\in\\operatorname{Fr}(A)$, però $(B_{1/n}(0)\\setminus\\{0\\})\\cap A=\\varnothing$. Les successions que es busquen sí que existeixen, però algun dels seus termes pot ser el mateix punt $x$.",
+        "correccio": "Cal triar $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$, sense exigir que siguin diferents de $x$.",
+        "pista": "Quins punts garanteix la definició de punt frontera dins de cada bola? Compara-ho amb els conjunts d'on es trien $x_n$ i $y_n$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 aplica correctament la definició de frontera. En el fragment 2 és incorrecte exigir que els punts triats siguin diferents de $x$; aquesta condició no és necessària i pot fer impossibles les tries.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Podem triar $x_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A$ i $y_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A^c$.",
+            "defensa": "Es podria intentar justificar la tria dient que tota bola centrada en un punt frontera talla tant $A$ com $A^c$. Tanmateix, la definició no garanteix que aquestes interseccions continguin punts diferents de $x$. Per exemple, si $A=\\{0\\}\\subset\\mathbb{R}$ i $x=0$, aleshores $x\\in\\operatorname{Fr}(A)$, però $(B_{1/n}(0)\\setminus\\{0\\})\\cap A=\\varnothing$. Anàlogament, amb $A=\\mathbb{R}\\setminus\\{0\\}$ falla la tria de $y_n$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós ser punt frontera amb disposar, a tots dos costats, de punts diferents de $x$. Cal triar simplement $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$, sense excloure $x$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<\\frac1n$, $d(y_n,x)<\\frac1n$ per a tot $n\\geq1$.",
+            "defensa": "Si les successions s'haguessin pogut triar com s'afirma, totes aquestes propietats se seguirien correctament de la pertinença a les interseccions indicades. La defensa del pas deductiu aguanta condicionalment, però les successions poden no existir a causa de l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Les propietats indicades són correctes per als elements suposadament triats, però l'afirmació hereta la tria injustificada anterior i, per tant, no estableix realment l'existència d'aquestes successions en general."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14975,
+              "input_tokens": 5024,
+              "output_tokens": 1938,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8068,
+              "input_tokens": 3356,
+              "output_tokens": 912,
+              "cached_tokens": 3089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Podem triar $x_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A$ i $y_n\\in (B_{1/n}(x)\\setminus\\{x\\})\\cap A^c$.",
+                "defensa": "Es podria intentar justificar la tria dient que tota bola centrada en un punt frontera talla tant $A$ com $A^c$. Tanmateix, la definició no garanteix que aquestes interseccions continguin punts diferents de $x$. Per exemple, si $A=\\{0\\}\\subset\\mathbb{R}$ i $x=0$, aleshores $x\\in\\operatorname{Fr}(A)$, però $(B_{1/n}(0)\\setminus\\{0\\})\\cap A=\\varnothing$. Anàlogament, amb $A=\\mathbb{R}\\setminus\\{0\\}$ falla la tria de $y_n$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós ser punt frontera amb disposar, a tots dos costats, de punts diferents de $x$. Cal triar simplement $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$, sense excloure $x$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<\\frac1n$, $d(y_n,x)<\\frac1n$ per a tot $n\\geq1$.",
+                "defensa": "Si les successions s'haguessin pogut triar com s'afirma, totes aquestes propietats se seguirien correctament de la pertinença a les interseccions indicades. La defensa del pas deductiu aguanta condicionalment, però les successions poden no existir a causa de l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Les propietats indicades són correctes per als elements suposadament triats, però l'afirmació hereta la tria injustificada anterior i, per tant, no estableix realment l'existència d'aquestes successions en general."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4011,
+              "input_tokens": 1236,
+              "output_tokens": 233,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix successions d'aproximació a $x$, i és habitual que un alumne cregui erròniament que han de tenir termes diferents de $x$ o que tot punt frontera és punt d'acumulació d'$A$ i d'$A^c$. L'exclusió de $x$ és, doncs, un error molt natural en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16675,
+              "input_tokens": 5030,
+              "output_tokens": 1835,
+              "cached_tokens": 4858
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6185,
+              "input_tokens": 3351,
+              "output_tokens": 595,
+              "cached_tokens": 3089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Podem triar $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$ de manera que ambdues successions siguin injectives.",
+                "defensa": "La condició de frontera garanteix que cadascuna de les interseccions és no buida, però no que contingui prou punts diferents per construir successions injectives. Per exemple, si $A=\\{x\\}\\subset\\mathbb{R}^m$, aleshores $x\\in\\operatorname{Fr}(A)$, però qualsevol successió amb $x_n\\in A$ és constant i, per tant, no és injectiva. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La injectivitat de les successions no està garantida ni és necessària. La definició de punt frontera només permet triar un punt de cada intersecció, i els punts triats es poden repetir. Cal eliminar l'afirmació que ambdues successions poden ser injectives; la resta de propietats indicades al fragment sí que deriva de les pertinences a les boles i als conjunts corresponents."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4323,
+              "input_tokens": 1215,
+              "output_tokens": 332,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix successions de punts d'$A$ i d'$A^c$ que convergeixen a $x$; és força habitual confondre punt frontera amb punt d'acumulació i exigir, innecessàriament, que els termes siguin tots diferents. Un alumne podria afegir aquesta condició en fer la tria, tot i que la definició només garanteix l'existència d'un punt a cada bola.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16810,
+              "input_tokens": 5028,
+              "output_tokens": 1679,
+              "cached_tokens": 4858
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6025,
+              "input_tokens": 3353,
+              "output_tokens": 655,
+              "cached_tokens": 3089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Podem triar $x_n\\in (B_{1/n}(x)\\setminus B_{1/(n+1)}(x))\\cap A$",
+                "defensa": "De $x\\in\\operatorname{Fr}(A)$ només se segueix que $B_{1/n}(x)\\cap A\\neq\\varnothing$; no que hi hagi un punt d'$A$ fora de $B_{1/(n+1)}(x)$. Per exemple, si $A=\\{x\\}\\subset\\mathbb{R}^m$, aleshores $x\\in\\operatorname{Fr}(A)$, però $(B_{1/n}(x)\\setminus B_{1/(n+1)}(x))\\cap A=\\varnothing$ per a tot $n$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La propietat de frontera garanteix que es pot triar $x_n\\in B_{1/n}(x)\\cap A$, però no permet imposar addicionalment que $x_n\\notin B_{1/(n+1)}(x)$. Cal eliminar la diferència de boles. La tria de $y_n\\in B_{1/n}(x)\\cap A^c$ sí que està justificada, i les pertinences i desigualtats posteriors serien correctes si els punts indicats existissin."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3592,
+              "input_tokens": 1239,
+              "output_tokens": 254,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de triar un punt d'$A$ dins de $B_{1/n}(x)$; excloure $B_{1/(n+1)}(x)$ imposa, sense necessitat, que el punt sigui en una corona que podria no tallar $A$. Un alumne podria afegir-ho per intentar que els punts siguin diferents, però aquest objectiu no apareix en el fil de la resolució.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Podem triar $x_n\\in (B_{1/n}(x)\\setminus B_{1/(n+1)}(x))\\cap A$») és artificial: El pas només havia de triar un punt d'$A$ dins de $B_{1/n}(x)$; excloure $B_{1/(n+1)}(x)$ imposa, sense necessitat, que el punt sigui en una corona que podria no tallar $A$. Un alumne podria afegir-ho per intentar que els punts siguin diferents, però aquest objectiu no apareix en el fil de la resolució. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar la convergència",
+      "pas": "directa_convergencia",
+      "fragments": [
+        "Sigui $\\varepsilon>0$ i triem $n_0\\in\\mathbb N$ tal que $n_0>\\frac1\\varepsilon$. Si $n\\geq n_0$, aleshores $d(x_n,x)<\\frac1n\\leq\\frac1{n_0}<\\varepsilon$.",
+        "De la mateixa manera, per a $n\\geq n_0$ tenim $d(y_n,x)<\\frac1n\\leq\\frac1{n_0}<\\varepsilon$. Per tant, $x_n\\to x$ i $y_n\\to x$."
+      ]
+    },
+    {
+      "titol": "Implicació recíproca",
+      "pas": "reciproca",
+      "fragments": [
+        "Recíprocament, suposem que existeixen successions $(x_n)$ i $(y_n)$ convergents a $x$ tals que $x_n\\in A$ i $y_n\\notin A$ per a tot $n\\in\\mathbb N$. Fixem un radi qualsevol $r>0$.",
+        "Com que $x_n\\to x$, existeix un índex $n$ tal que $d(x_n,x)<r$; així, $x_n\\in B_r(x)\\cap A$ i aquesta intersecció és no buida.",
+        "Com que $y_n\\to x$, existeix un índex $m$ tal que $d(y_m,x)<r$; com que $y_m\\in A^c$, tenim $y_m\\in B_r(x)\\cap A^c$. Per tant, les dues interseccions són no buides per a tot $r>0$ i, per la definició de frontera, $x\\in\\operatorname{Fr}(A)$."
+      ],
+      "fragments_errats": [
+        "Recíprocament, suposem que existeixen successions $(x_n)$ i $(y_n)$ convergents a $x$ tals que $x_n\\in A$ i $y_n\\notin A$ per a tot $n\\in\\mathbb N$. Fixem un radi qualsevol $r>0$.",
+        "Com que $x_n\\to x$, existeix un índex $n$ tal que $d(x_n,x)<r$; així, $x_n\\in B_r(x)\\cap A$ i aquesta intersecció és no buida.",
+        "Com que també $y_n\\to x$, per a aquest mateix índex $n$ es compleix $d(y_n,x)<r$; com que $y_n\\in A^c$, tenim $y_n\\in B_r(x)\\cap A^c$. Per tant, les dues interseccions són no buides per a tot $r>0$ i, per la definició de frontera, $x\\in\\operatorname{Fr}(A)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "per a aquest mateix índex $n$ es compleix $d(y_n,x)<r$",
+        "inici": 26,
+        "fi": 80,
+        "tipus": "logica",
+        "explicacio": "L'índex $n$ s'ha triat perquè $d(x_n,x)<r$, i això no diu res de $y_n$: les dues successions poden convergir a ritmes diferents. Per exemple, a $\\mathbb R$, amb $A=(-\\infty,0)$, $x=0$, $x_n=-1/n$, $y_n=10/n$ i $r=1$, l'índex $n=2$ compleix $|x_2|=1/2<1$, però $|y_2|=5$. La conclusió és certa, però cal un índex propi per a $y_n$.",
+        "correccio": "Cal dir que, com que $y_n\\to x$, existeix un índex $m$, possiblement diferent de $n$, tal que $d(y_m,x)<r$; així $y_m\\in B_r(x)\\cap A^c$.",
+        "pista": "De què depèn l'índex que dona la definició de límit per a cadascuna de les dues successions?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "per a aquest mateix índex $n$ es compleix $d(y_n,x)<r$",
+            "gravetat": "error",
+            "explicacio": "L'índex $n$ s'ha triat perquè $d(x_n,x)<r$, i això no diu res de $y_n$: les dues successions poden convergir a ritmes diferents. Per exemple, a $\\mathbb R$, amb $A=(-\\infty,0)$, $x=0$, $x_n=-1/n$, $y_n=10/n$ i $r=1$, l'índex $n=2$ compleix $|x_2|=1/2<1$, però $|y_2|=5$. La conclusió és certa, però cal un índex propi per a $y_n$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Demostra ambdues implicacions: construeix les successions emprant boles de radi $1/n$, en prova la convergència a $x$ i, recíprocament, verifica per a tot radi $r>0$ que la bola corresponent interseca tant $A$ com $A^c$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3995,
+          "input_tokens": 2704,
+          "output_tokens": 566,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1787,
+          "input_tokens": 3019,
+          "output_tokens": 97,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446202.3686123
+}

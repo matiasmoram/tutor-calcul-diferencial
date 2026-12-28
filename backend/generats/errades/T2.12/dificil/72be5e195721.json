@@ -1,0 +1,161 @@
+{
+  "id": "72be5e195721",
+  "exercici": "T2.12",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}^m$ i sigui $(a,b)\\in\\Omega$ tal que $(a-\\eta,a+\\eta)\\times(b-\\eta,b+\\eta)\\subseteq\\Omega$ per a algun $\\eta>0$. Suposem que $\\displaystyle\\lim_{(x,y)\\to(a,b)}f(x,y)=L$, que per a tot $x\\in(a-\\eta,a+\\eta)$ existeix $\\displaystyle\\lim_{y\\to b}f(x,y)$ i que per a tot $y\\in(b-\\eta,b+\\eta)$ existeix $\\displaystyle\\lim_{x\\to a}f(x,y)$.",
+        "Aleshores, $\\displaystyle\\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}^m$ i sigui $(a,b)\\in\\Omega$ tal que $(a-\\eta,a+\\eta)\\times(b-\\eta,b+\\eta)\\subseteq\\Omega$ per a algun $\\eta>0$. Suposem que $\\displaystyle\\lim_{(x,y)\\to(a,b)}f(x,y)=L$.",
+        "Aleshores, existeixen els dos límits iterats i $\\displaystyle\\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "existeixen els dos límits iterats",
+        "inici": 11,
+        "fi": 44,
+        "tipus": "hipotesi",
+        "explicacio": "L'existència del límit conjunt no assegura que existeixin els límits en una sola variable. Per exemple, amb $a=b=0$, sigui $f(x,y)=y\\sin(1/x)$ si $x\\neq0$ i $f(0,y)=0$. Com que $|f(x,y)|\\leq|y|$, el límit conjunt és $0$; però, per a cada $y\\neq0$ fix, no existeix $\\displaystyle\\lim_{x\\to0}f(x,y)$ i, per tant, el límit iterat $\\displaystyle\\lim_{y\\to0}\\lim_{x\\to0}f(x,y)$ no està definit.",
+        "correccio": "Cal afegir com a hipòtesi que existeix $\\displaystyle\\lim_{y\\to b}f(x,y)$ per a tot $x\\in(a-\\eta,a+\\eta)$ i que existeix $\\displaystyle\\lim_{x\\to a}f(x,y)$ per a tot $y\\in(b-\\eta,b+\\eta)$; aleshores els dos límits iterats existeixen i valen $L$.",
+        "pista": "Fixa una de les dues variables: què se sap, amb aquestes hipòtesis, del límit respecte de l'altra?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "existeixen els dos límits iterats",
+            "gravetat": "error",
+            "explicacio": "L'existència del límit conjunt no assegura que existeixin els límits en una sola variable. Per exemple, amb $a=b=0$, sigui $f(x,y)=y\\sin(1/x)$ si $x\\neq0$ i $f(0,y)=0$. Com que $|f(x,y)|\\leq|y|$, el límit conjunt és $0$; però, per a cada $y\\neq0$ fix, no existeix $\\displaystyle\\lim_{x\\to0}f(x,y)$ i, per tant, el límit iterat $\\displaystyle\\lim_{y\\to0}\\lim_{x\\to0}f(x,y)$ no està definit."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Reducció al cas escalar",
+      "pas": "",
+      "fragments": [
+        "Escrivint $f=(f_1,\\ldots,f_m)$ i $L=(L_1,\\ldots,L_m)$, les hipòtesis impliquen les hipòtesis corresponents per a cada component $f_j$, i els límits vectorials equivalen als límits component a component. A més, els dos límits iterats s'obtenen l'un de l'altre intercanviant $x$ amb $y$ i $a$ amb $b$; per tant, queda establert que n'hi ha prou de provar el primer límit en el cas $m=1$."
+      ]
+    },
+    {
+      "titol": "Estimacions inicials",
+      "pas": "",
+      "fragments": [
+        "Definim $g(x):=\\displaystyle\\lim_{y\\to b}f(x,y)$ per a $x\\in(a-\\eta,a+\\eta)$. Donat $\\epsilon>0$, del límit conjunt existeix $\\delta_1>0$, que podem prendre amb $\\delta_1\\leq\\eta$, tal que $0<\\|(x,y)-(a,b)\\|<\\delta_1$ implica $|f(x,y)-L|<\\epsilon/2$.",
+        "D'altra banda, per a cada $x\\in(a-\\eta,a+\\eta)$ existeix $\\delta_2=\\delta_2(\\epsilon/2,x)>0$ tal que $0<|y-b|<\\delta_2$ implica $|f(x,y)-g(x)|<\\epsilon/2$. Així, han quedat establertes les dues estimacions que caldrà aplicar simultàniament."
+      ],
+      "fragments_errats": [
+        "Definim $g(x):=\\displaystyle\\lim_{y\\to b}f(x,y)$ per a $x\\in(a-\\eta,a+\\eta)$. Donat $\\epsilon>0$, del límit conjunt existeix $\\delta_1>0$, que podem prendre amb $\\delta_1\\leq\\eta$, tal que $0<\\|(x,y)-(a,b)\\|<\\delta_1$ implica $|f(x,y)-L|<\\epsilon/2$.",
+        "D'altra banda, existeix $\\delta_2=\\delta_2(\\epsilon/2)>0$ tal que, per a tot $x\\in(a-\\eta,a+\\eta)$, $0<|y-b|<\\delta_2$ implica $|f(x,y)-g(x)|<\\epsilon/2$. Així, han quedat establertes les dues estimacions que caldrà aplicar simultàniament."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "existeix $\\delta_2=\\delta_2(\\epsilon/2)>0$ tal que, per a tot $x\\in(a-\\eta,a+\\eta)$",
+        "inici": 15,
+        "fi": 98,
+        "tipus": "quantificador",
+        "explicacio": "La hipòtesi dona, per a cada $x$, un radi que pot dependre de $x$; aquí s'afirma que un mateix radi serveix per a tots. Per exemple, amb $a=b=0$ i $\\eta=1$, sigui $f(x,y)=\\frac{|y|}{|x-1/2|+|y|}$ si $x\\neq\\frac12$ i $f(\\frac12,y)=0$. El límit conjunt a l'origen és $0$ i $g(x)=0$ per a tot $x$, però $f(x,y)=\\frac12$ quan $|y|=|x-\\frac12|\\neq0$, i aquest $|y|$ pot ser tan petit com es vulgui; per tant, no hi ha cap radi comú per a $\\epsilon/2=\\frac12$.",
+        "correccio": "Per a cada $x\\in(a-\\eta,a+\\eta)$ existeix $\\delta_2=\\delta_2(\\epsilon/2,x)>0$, que pot dependre de $x$, tal que $0<|y-b|<\\delta_2$ implica $|f(x,y)-g(x)|<\\epsilon/2$.",
+        "pista": "De què pot dependre cadascun dels radis que proporcionen les hipòtesis?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "existeix $\\delta_2=\\delta_2(\\epsilon/2)>0$ tal que, per a tot $x\\in(a-\\eta,a+\\eta)$",
+            "gravetat": "error",
+            "explicacio": "La hipòtesi dona, per a cada $x$, un radi que pot dependre de $x$; aquí s'afirma que un mateix radi serveix per a tots. Per exemple, amb $a=b=0$ i $\\eta=1$, sigui $f(x,y)=\\frac{|y|}{|x-1/2|+|y|}$ si $x\\neq\\frac12$ i $f(\\frac12,y)=0$. El límit conjunt a l'origen és $0$ i $g(x)=0$ per a tot $x$, però $f(x,y)=\\frac12$ quan $|y|=|x-\\frac12|\\neq0$, i aquest $|y|$ pot ser tan petit com es vulgui; per tant, no hi ha cap radi comú per a $\\epsilon/2=\\frac12$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció dels radis",
+      "pas": "",
+      "fragments": [
+        "Prenem $\\displaystyle\\delta=\\min\\left\\{\\eta,\\frac{\\delta_1}{\\sqrt{2}}\\right\\}$ i suposem que $|x-a|<\\delta$. Aleshores $x\\in(a-\\eta,a+\\eta)$ i podem escollir $y$ de manera que $\\displaystyle 0<|y-b|<\\min\\left\\{\\delta_2(\\epsilon/2,x),\\frac{\\delta_1}{\\sqrt{2}}\\right\\}$.",
+        "Amb aquesta elecció, $\\displaystyle 0<\\|(x,y)-(a,b)\\|=\\sqrt{(x-a)^2+(y-b)^2}<\\sqrt{\\frac{\\delta_1^2}{2}+\\frac{\\delta_1^2}{2}}=\\delta_1$. Per tant, queden establertes simultàniament les desigualtats $|f(x,y)-L|<\\epsilon/2$ i $|g(x)-f(x,y)|<\\epsilon/2$."
+      ],
+      "fragments_errats": [
+        "Prenem $\\displaystyle\\delta=\\min\\{\\eta,\\delta_1\\}$ i suposem que $|x-a|<\\delta$. Aleshores $x\\in(a-\\eta,a+\\eta)$ i podem escollir $y$ de manera que $\\displaystyle 0<|y-b|<\\min\\{\\delta_2(\\epsilon/2,x),\\delta_1\\}$.",
+        "Amb aquesta elecció, $\\displaystyle 0<\\|(x,y)-(a,b)\\|\\leq\\max\\{|x-a|,|y-b|\\}<\\delta_1$. Per tant, queden establertes simultàniament les desigualtats $|f(x,y)-L|<\\epsilon/2$ i $|g(x)-f(x,y)|<\\epsilon/2$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "$\\displaystyle 0<\\|(x,y)-(a,b)\\|\\leq\\max\\{|x-a|,|y-b|\\}<\\delta_1$",
+        "inici": 21,
+        "fi": 86,
+        "tipus": "desigualtat",
+        "explicacio": "La norma euclidiana d'un vector és més gran o igual que el màxim dels valors absoluts de les components, no més petita. Per exemple, amb $(a,b)=(0,0)$, $\\delta_1=1$ i $x=y=\\frac45$, el màxim és $\\frac45<1$, però $\\|(x,y)\\|=\\frac{4\\sqrt2}{5}>1$; per tant, no es pot aplicar l'estimació del límit conjunt.",
+        "correccio": "Cal prendre $\\displaystyle|x-a|<\\frac{\\delta_1}{\\sqrt2}$ i $\\displaystyle|y-b|<\\frac{\\delta_1}{\\sqrt2}$; així, $\\displaystyle\\|(x,y)-(a,b)\\|=\\sqrt{(x-a)^2+(y-b)^2}<\\sqrt{\\frac{\\delta_1^2}{2}+\\frac{\\delta_1^2}{2}}=\\delta_1$.",
+        "pista": "Dibuixa el conjunt de punts $(x,y)$ que compleixen les condicions escollides. On ha de quedar contingut per poder aplicar l'estimació del límit conjunt?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\displaystyle 0<\\|(x,y)-(a,b)\\|\\leq\\max\\{|x-a|,|y-b|\\}<\\delta_1$",
+            "gravetat": "error",
+            "explicacio": "La norma euclidiana d'un vector és més gran o igual que el màxim dels valors absoluts de les components, no més petita. Per exemple, amb $(a,b)=(0,0)$, $\\delta_1=1$ i $x=y=\\frac45$, el màxim és $\\frac45<1$, però $\\|(x,y)\\|=\\frac{4\\sqrt2}{5}>1$; per tant, no es pot aplicar l'estimació del límit conjunt."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Per la desigualtat triangular, $\\displaystyle |g(x)-L|\\leq |g(x)-f(x,y)|+|f(x,y)-L|<\\frac{\\epsilon}{2}+\\frac{\\epsilon}{2}=\\epsilon$. Com que $\\delta$ només depèn de $\\epsilon$, això estableix que $\\displaystyle\\lim_{x\\to a}g(x)=L$, és a dir, $\\displaystyle\\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L$.",
+        "Intercanviant $x$ amb $y$ i $a$ amb $b$ en el mateix argument s'obté $\\displaystyle\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)=L$. Aplicant el resultat component a component, queda establerta la igualtat dels dos límits iterats amb $L$ per a tot $m\\geq1$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. La reducció al cas escalar i a un sol límit iterat està justificada; l'elecció de \\(\\delta\\) garanteix que \\(x\\) pertany a l'interval requerit, i l'elecció posterior de \\(y\\) permet aplicar simultàniament els dos límits. Finalment, la desigualtat triangular prova el primer límit iterat, i l'argument simètric i component a component completa el resultat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 19955,
+          "input_tokens": 1639,
+          "output_tokens": 2267,
+          "cached_tokens": 1636
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4986,
+          "input_tokens": 2531,
+          "output_tokens": 396,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433348.2262099
+}

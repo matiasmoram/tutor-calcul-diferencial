@@ -1,0 +1,252 @@
+{
+  "id": "ad2f562a6550",
+  "exercici": "t3-28",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivar $\\phi$",
+      "pas": "derivar_phi",
+      "fragments": [
+        "Considerem la corba $\\gamma(t)=x_0+tv$, per a la qual $\\gamma'(t)=v$. Aplicant la regla de la cadena a $\\phi=f\\circ\\gamma$, obtenim $\\phi'(t)=Df(x_0+tv)\\,v=\\nabla f(x_0+tv)\\cdot v$.",
+        "Per tant, $\\phi'(t)=\\nabla f(x_0+tv)\\cdot v$."
+      ],
+      "fragments_errats": [
+        "Considerem la corba $\\gamma(t)=x_0+tv$, per a la qual $\\gamma'(t)=v$. Com que $f$ té derivades parcials en tots els punts i $\\gamma$ és derivable, podem aplicar la regla de la cadena a $\\phi=f\\circ\\gamma$ i obtenim $\\phi'(t)=Df(x_0+tv)\\,v=\\nabla f(x_0+tv)\\cdot v$.",
+        "Per tant, $\\phi'(t)=\\nabla f(x_0+tv)\\cdot v$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Com que $f$ té derivades parcials en tots els punts i $\\gamma$ és derivable, podem aplicar la regla de la cadena",
+        "inici": 70,
+        "fi": 182,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La regla de la cadena demana que $f$ sigui diferenciable, i tenir derivades parcials no ho assegura. Per exemple, $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $f(0,0)=0$, té derivades parcials en tots els punts i $\\nabla f(0,0)=(0,0)$. Però amb $x_0=(0,0)$ i $v=(1,1)$ resulta $\\phi(t)=\\frac{|t|}{\\sqrt2}$, que no és derivable en $t=0$, mentre que la fórmula donaria $\\phi'(0)=0$.",
+        "correccio": "Com que $f\\in\\mathcal{C}^1$, $f$ és diferenciable, i això és el que permet aplicar la regla de la cadena a $\\phi=f\\circ\\gamma$.",
+        "pista": "Què demana la regla de la cadena a cadascuna de les dues funcions que es componen?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f$ té derivades parcials en tots els punts i $\\gamma$ és derivable, podem aplicar la regla de la cadena",
+            "gravetat": "error",
+            "explicacio": "La regla de la cadena demana que $f$ sigui diferenciable, i tenir derivades parcials no ho assegura. Per exemple, $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $f(0,0)=0$, té derivades parcials en tots els punts i $\\nabla f(0,0)=(0,0)$. Però amb $x_0=(0,0)$ i $v=(1,1)$ resulta $\\phi(t)=\\frac{|t|}{\\sqrt2}$, que no és derivable en $t=0$, mentre que la fórmula donaria $\\phi'(0)=0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Condició per ser creixent",
+      "pas": "condicio",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1$, les seves derivades parcials són contínues i, per tant, també ho és $\\phi'(t)=\\sum_{i=1}^n\\frac{\\partial f}{\\partial x_i}(x_0+tv)v_i$.",
+        "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)>0$ per a tot $t\\in(-\\delta,\\delta)$. Així, $\\phi$ és estrictament creixent en un entorn de $0$."
+      ],
+      "fragments_errats": [
+        "Com que $f\\in\\mathcal{C}^1$, les seves derivades parcials són contínues i, per tant, també ho és $\\phi'(t)=\\sum_{i=1}^n\\frac{\\partial f}{\\partial x_i}(x_0+tv)v_i$.",
+        "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\geq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\geq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, $\\phi$ és no decreixent en un entorn de $0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\geq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\geq0$",
+        "inici": 0,
+        "fi": 124,
+        "tipus": "logica",
+        "explicacio": "La continuïtat no permet deduir que una funció sigui no negativa en un entorn quan el seu valor al punt és zero. Per exemple, amb $f(x,y)=x+y^2$, $x_0=(0,0)$ i $v=(0,1)$, es compleixen les hipòtesis i $\\phi'(0)=0$, però $\\phi(t)=t^2$ i $\\phi'(t)=2t<0$ si $t<0$.",
+        "correccio": "Cal exigir $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$; aleshores la continuïtat dona $\\phi'(t)>0$ en un entorn de $0$ i $\\phi$ hi és estrictament creixent.",
+        "pista": "Què es pot dir del signe de $\\phi'$ a prop de $0$ segons quin sigui el valor de $\\phi'(0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2 cal substituir $\\nabla f(x_0)\\cdot v\\geq0$ per $\\nabla f(x_0)\\cdot v>0$; aleshores la continuïtat dona $\\phi'(t)>0$ en un entorn de $0$ i $\\phi$ hi és estrictament creixent.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\geq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\geq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, $\\phi$ és no decreixent en un entorn de $0$.",
+            "defensa": "Si $\\phi'(0)>0$, la continuïtat de $\\phi'$ sí que permet trobar un entorn on $\\phi'(t)>0$. Però la condició escrita admet $\\phi'(0)=0$, i en aquest cas la continuïtat no controla el signe als punts propers. Per exemple, amb $n=2$, $x_0=(0,0)$, $f(x,y)=x+y^2$ i $v=(0,1)$, es compleix $f(x_0)=0$, $Df(x_0)\\neq0$ i $\\nabla f(x_0)\\cdot v=0$, però $\\phi(t)=t^2$ i $\\phi'(t)=2t<0$ per a $t<0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $\\phi'(0)\\geq0$ i la continuïtat de $\\phi'$ no se segueix que $\\phi'\\geq0$ en un entorn de $0$: cal exigir $\\phi'(0)>0$. A més, l'objectiu és obtenir una funció estrictament creixent; amb la condició correcta $\\nabla f(x_0)\\cdot v>0$ s'obté $\\phi'>0$ en un entorn i, per tant, creixement estricte, no només la conclusió més feble de ser no decreixent."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26914,
+              "input_tokens": 4867,
+              "output_tokens": 2997,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7231,
+              "input_tokens": 3421,
+              "output_tokens": 882,
+              "cached_tokens": 3081
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\geq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\geq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, $\\phi$ és no decreixent en un entorn de $0$.",
+                "defensa": "Si $\\phi'(0)>0$, la continuïtat de $\\phi'$ sí que permet trobar un entorn on $\\phi'(t)>0$. Però la condició escrita admet $\\phi'(0)=0$, i en aquest cas la continuïtat no controla el signe als punts propers. Per exemple, amb $n=2$, $x_0=(0,0)$, $f(x,y)=x+y^2$ i $v=(0,1)$, es compleix $f(x_0)=0$, $Df(x_0)\\neq0$ i $\\nabla f(x_0)\\cdot v=0$, però $\\phi(t)=t^2$ i $\\phi'(t)=2t<0$ per a $t<0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $\\phi'(0)\\geq0$ i la continuïtat de $\\phi'$ no se segueix que $\\phi'\\geq0$ en un entorn de $0$: cal exigir $\\phi'(0)>0$. A més, l'objectiu és obtenir una funció estrictament creixent; amb la condició correcta $\\nabla f(x_0)\\cdot v>0$ s'obté $\\phi'>0$ en un entorn i, per tant, creixement estricte, no només la conclusió més feble de ser no decreixent."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2427,
+              "input_tokens": 1320,
+              "output_tokens": 178,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol usar la continuïtat de \\(\\phi'\\) per conservar-ne el signe en un entorn de \\(0\\). És molt típic que un alumne substitueixi erròniament la desigualtat estricta \\(\\phi'(0)>0\\) per \\(\\phi'(0)\\geq 0\\), sense adonar-se que la continuïtat no preserva un signe no estricte quan el valor és zero.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21864,
+              "input_tokens": 4870,
+              "output_tokens": 2409,
+              "cached_tokens": 4696
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9623,
+              "input_tokens": 3420,
+              "output_tokens": 1103,
+              "cached_tokens": 3081
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\geq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\geq0$ per a tot $t\\in(-\\delta,\\delta)$.",
+                "defensa": "La continuïtat preserva localment una desigualtat estricta, però no necessàriament una igualtat límit. Si $\\phi'(0)>0$, l'afirmació sí que seria certa. Amb $\\phi'(0)=0$, pot fallar: prenent $f(x,y)=x-y^2$, $x_0=(0,0)$ i $v=(0,1)$, es compleixen $f(x_0)=0$, $Df(x_0)\\neq0$ i $\\nabla f(x_0)\\cdot v=0$, però $\\phi(t)=-t^2$ i $\\phi'(t)=-2t<0$ per a $t>0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $\\phi'(0)\\geq0$ i la continuïtat de $\\phi'$ no se'n dedueix que $\\phi'$ sigui no negativa en un entorn de $0$. Cal exigir $\\phi'(0)>0$, és a dir, $\\nabla f(x_0)\\cdot v>0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $\\phi$ és creixent en un entorn de $0$.",
+                "defensa": "Si fos cert que $\\phi'(t)\\geq0$ en tot l'interval $(-\\delta,\\delta)$, el teorema del valor mitjà permetria concloure que $\\phi$ hi és no decreixent. Per tant, aquest pas és correcte sota l'afirmació precedent, però hereta que aquella afirmació no està justificada. La defensa aguanta només condicionalment.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió depèn de la falsa deducció anterior. En el contraexemple $\\phi(t)=-t^2$, la funció decreix per a $t>0$ i, per tant, no és creixent en cap entorn de $0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2295,
+              "input_tokens": 1310,
+              "output_tokens": 151,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol transmetre el signe de \\(\\phi'(0)\\) a un entorn mitjançant la continuïtat. Confondre la preservació local d'una desigualtat estricta amb la d'una desigualtat no estricta és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23659,
+              "input_tokens": 4863,
+              "output_tokens": 2544,
+              "cached_tokens": 4696
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8055,
+              "input_tokens": 3423,
+              "output_tokens": 939,
+              "cached_tokens": 3081
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per continuïtat podem prendre $\\delta=\\phi'(0)/2$ de manera que $\\phi'(t)>0$ per a tot $t\\in(-\\delta,\\delta)$",
+                "defensa": "La continuïtat de $\\phi'$ en $0$ permet fixar $\\varepsilon=\\phi'(0)/2>0$ i obtenir algun radi $\\delta>0$ tal que, si $|t|<\\delta$, aleshores $|\\phi'(t)-\\phi'(0)|<\\varepsilon$; però no permet identificar aquest radi amb $\\phi'(0)/2$. De fet, prenent $n=1$, $x_0=0$, $v=1$ i $f(x)=2x-5x^2$, es compleixen $f(0)=0$ i $f'(0)=2>0$, però el radi proposat seria $\\delta=1$ i $\\phi'(1/2)=f'(1/2)=-3<0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la tolerància en els valors de la funció amb el radi de l'entorn del punt. Cal prendre $\\varepsilon=\\phi'(0)/2$ i, per continuïtat, afirmar que existeix algun $\\delta>0$ tal que $|t|<\\delta$ implica $|\\phi'(t)-\\phi'(0)|<\\phi'(0)/2$; d'aquí sí que se segueix $\\phi'(t)>\\phi'(0)/2>0$. La conclusió que $\\phi$ és estrictament creixent en algun entorn de $0$ és correcta amb aquesta esmena."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3371,
+              "input_tokens": 1282,
+              "output_tokens": 269,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ha d’usar la continuïtat de \\(\\phi'\\) per obtenir un radi \\(\\delta\\) que mantingui \\(\\phi'(t)\\) positiu. És molt típic confondre el marge vertical \\(\\varepsilon=\\phi'(0)/2\\) amb el radi horitzontal \\(\\delta\\) i assignar-los el mateix valor.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar el vector",
+      "pas": "triar_v",
+      "fragments": [
+        "Prenem $v=\\nabla f(x_0)$. Com que $Df(x_0)\\neq0$, tenim $\\nabla f(x_0)\\neq0$ i, en conseqüència, $\\phi'(0)=\\nabla f(x_0)\\cdot\\nabla f(x_0)=\\|\\nabla f(x_0)\\|^2>0$.",
+        "Per tant, serveix $v=\\nabla f(x_0)$; més generalment, serveix qualsevol $v$ tal que $\\nabla f(x_0)\\cdot v>0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la regla de la cadena, justifica la continuïtat de \\(\\phi'\\), dedueix que és positiva en un entorn de l'origen i tria correctament \\(v=\\nabla f(x_0)\\). També identifica encertadament la família general de vectors que serveixen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3213,
+          "input_tokens": 2689,
+          "output_tokens": 434,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1538,
+          "input_tokens": 2858,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431615.786253
+}

@@ -81,6 +81,7 @@ class Stage(StrEnum):
     TRANSCRIPTION = "transcription"
     MISTAKES_GENERATION = "mistakes_generation"
     MISTAKES_VERIFICATION = "mistakes_verification"
+    MISTAKES_JUDGEMENT = "mistakes_judgement"
     MISTAKES_GRADING = "mistakes_grading"
     QUIZ_GENERATION = "quiz_generation"
     QUIZ_VERIFICATION = "quiz_verification"

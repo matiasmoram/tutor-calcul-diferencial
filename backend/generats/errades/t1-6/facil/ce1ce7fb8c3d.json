@@ -1,0 +1,205 @@
+{
+  "id": "ce1ce7fb8c3d",
+  "exercici": "t1-6",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "$A$ fitat $\\Rightarrow$ $D_A$ fitat",
+      "pas": "fitat_implica",
+      "fragments": [
+        "Suposem que $A$ és fitat. Per la definició de conjunt fitat, existeixen $p\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B_L(p)$.",
+        "Si $x,y\\in A$, la desigualtat triangular dona $0\\leq d(x,y)\\leq d(x,p)+d(p,y)<L+L=2L$. Per tant, $D_A\\subseteq[0,2L]$ i $D_A$ és fitat."
+      ]
+    },
+    {
+      "titol": "$D_A$ fitat $\\Rightarrow$ $A$ fitat",
+      "pas": "reciproc",
+      "fragments": [
+        "Suposem que $D_A$ és fitat i que $A\\neq\\emptyset$. Com que totes les distàncies són no negatives, podem prendre una fita superior $K\\geq0$ tal que $d(x,y)\\leq K$ per a tot $x,y\\in A$.",
+        "Fixem $a_0\\in A$; aleshores, per a qualsevol $x\\in A$, tenim $d(x,a_0)\\leq K<K+1$, de manera que $x\\in B_{K+1}(a_0)$. Per tant, $A\\subseteq B_{K+1}(a_0)$ i $A$ és fitat; si $A=\\emptyset$, tant $A$ com $D_A$ són fitats trivialment."
+      ],
+      "fragments_errats": [
+        "Suposem que $D_A$ és fitat i que $A\\neq\\emptyset$. Com que totes les distàncies són no negatives, podem prendre una fita superior $K\\geq0$ tal que $d(x,y)\\leq K$ per a tot $x,y\\in A$.",
+        "Fixem $a_0\\in A$; aleshores, per a qualsevol $x\\in A$, tenim $d(x,a_0)\\leq K$, de manera que $x\\in B_K(a_0)$. Per tant, $A\\subseteq B_K(a_0)$ i $A$ és fitat; si $A=\\emptyset$, tant $A$ com $D_A$ són fitats trivialment."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$d(x,a_0)\\leq K$, de manera que $x\\in B_K(a_0)$",
+        "inici": 61,
+        "fi": 108,
+        "tipus": "conclusio",
+        "explicacio": "De $d(x,a_0)\\leq K$ no se segueix que $x$ pertanyi a la bola oberta $B_K(a_0)$, perquè aquesta exigeix una desigualtat estricta. Per exemple, si $A=\\{0,1\\}$, $a_0=0$ i $K=1$, el punt $x=1$ satisfà $d(x,a_0)=K$ però no pertany a $B_K(a_0)$. És cert que $A$ és fitat, però cal prendre un radi més gran que $K$.",
+        "correccio": "Cal mantenir el marge estricte: $d(x,a_0)\\leq K<K+1$, de manera que $x\\in B_{K+1}(a_0)$ i, per tant, $A\\subseteq B_{K+1}(a_0)$.",
+        "pista": "Quina desigualtat defineix la bola oberta de centre $a_0$ i radi $K$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea del recíproc és correcta i el tractament del cas buit també ho és, però cal augmentar el radi de la bola per convertir la desigualtat no estricta en una desigualtat estricta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "tenim $d(x,a_0)\\leq K$, de manera que $x\\in B_K(a_0)$. Per tant, $A\\subseteq B_K(a_0)$",
+            "defensa": "Per definició, $x\\in B_K(a_0)$ exigeix $d(x,a_0)<K$, mentre que només s'ha demostrat $d(x,a_0)\\leq K$. A més, si $K=0$ —cas possible, per exemple si $A$ és un singleton—, $B_K(a_0)$ ni tan sols és una bola oberta de radi admissible segons la definició del curs. La defensa no aguanta. Es pot corregir prenent $B_{K+1}(a_0)$, ja que $d(x,a_0)\\leq K<K+1$.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "Es confon la bola oberta amb la bola tancada: de $d(x,a_0)\\leq K$ no se segueix que $x\\in B_K(a_0)$. Per tant, tampoc queda justificada la inclusió $A\\subseteq B_K(a_0)$ tal com està escrita. Cal usar una bola de radi estrictament més gran, per exemple $A\\subseteq B_{K+1}(a_0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7835,
+              "input_tokens": 5921,
+              "output_tokens": 978,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6948,
+              "input_tokens": 3965,
+              "output_tokens": 742,
+              "cached_tokens": 3577
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tenim $d(x,a_0)\\leq K$, de manera que $x\\in B_K(a_0)$. Per tant, $A\\subseteq B_K(a_0)$",
+                "defensa": "Per definició, $x\\in B_K(a_0)$ exigeix $d(x,a_0)<K$, mentre que només s'ha demostrat $d(x,a_0)\\leq K$. A més, si $K=0$ —cas possible, per exemple si $A$ és un singleton—, $B_K(a_0)$ ni tan sols és una bola oberta de radi admissible segons la definició del curs. La defensa no aguanta. Es pot corregir prenent $B_{K+1}(a_0)$, ja que $d(x,a_0)\\leq K<K+1$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Es confon la bola oberta amb la bola tancada: de $d(x,a_0)\\leq K$ no se segueix que $x\\in B_K(a_0)$. Per tant, tampoc queda justificada la inclusió $A\\subseteq B_K(a_0)$ tal com està escrita. Cal usar una bola de radi estrictament més gran, per exemple $A\\subseteq B_{K+1}(a_0)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2890,
+              "input_tokens": 1361,
+              "output_tokens": 199,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol incloure $A$ dins d'una bola a partir de la fita de les distàncies. És molt típic confondre la desigualtat no estricta $d(x,a_0)\\leq K$ amb la condició estricta $d(x,a_0)<K$ necessària per pertànyer a la bola oberta $B_K(a_0)$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7380,
+              "input_tokens": 5921,
+              "output_tokens": 845,
+              "cached_tokens": 5785
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «de manera que $x\\in B_K(a_0)$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12090,
+              "input_tokens": 5921,
+              "output_tokens": 1390,
+              "cached_tokens": 5918
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6836,
+              "input_tokens": 3965,
+              "output_tokens": 705,
+              "cached_tokens": 3962
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tenim $d(x,a_0)\\leq K$, de manera que $x\\in B_K(a_0)$. Per tant, $A\\subseteq B_K(a_0)$",
+                "defensa": "Per pertànyer a la bola oberta $B_K(a_0)$ cal que $K>0$ i $d(x,a_0)<K$. Aquí només s'ha obtingut $d(x,a_0)\\leq K$, i fins i tot s'ha permès $K=0$. La defensa no aguanta: per exemple, si la distància màxima és $K$, els punts que l'assoleixen no pertanyen a $B_K(a_0)$; si $A$ és un singleton i $K=0$, $B_0(a_0)$ ni tan sols és una bola oberta admissible segons la definició. Cal usar, per exemple, $B_{K+1}(a_0)$, ja que $d(x,a_0)\\leq K<K+1$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La desigualtat no estricta $d(x,a_0)\\leq K$ no implica la pertinença a la bola oberta $B_K(a_0)$, definida mitjançant $d(x,a_0)<K$ i amb radi positiu. Per tant, la inclusió escrita no està justificada, encara que la conclusió que $A$ és fitat sigui certa i es corregeixi immediatament prenent radi $K+1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3336,
+              "input_tokens": 1350,
+              "output_tokens": 237,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol incloure $A$ dins d'una bola centrada en $a_0$, però de $d(x,a_0)\\leq K$ no se'n dedueix que $x\\in B_K(a_0)$, ja que la bola és oberta i exigeix $d(x,a_0)<K$. És un error molt típic en aquest punt: confondre la desigualtat estricta de la bola oberta amb una de no estricta.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diàmetre de $B_2$",
+      "pas": "diam_B2",
+      "fragments": [
+        "Per a $x,y\\in B_2$, la desigualtat triangular implica $\\|x-y\\|\\leq\\|x\\|+\\|y\\|<2$. Així, $2$ és una fita superior de $D_{B_2}$.",
+        "Per comprovar que és la menor fita superior, prenem $x_t=te_1$ i $y_t=-te_1$, amb $0<t<1$; aquests punts pertanyen a $B_2$ i $\\|x_t-y_t\\|=2t\\to2$ quan $t\\to1^-$. Per tant, $\\operatorname{diam}(B_2)=2$, tot i que aquesta distància no s'assoleix."
+      ]
+    },
+    {
+      "titol": "Diàmetre de $B_1$",
+      "pas": "diam_B1",
+      "fragments": [
+        "Per a qualsevol $v\\in\\mathbb{R}^m$, tenim $\\|v\\|^2=\\sum_{i=1}^m v_i^2\\leq\\left(\\sum_{i=1}^m|v_i|\\right)^2$, i per tant $\\|v\\|\\leq\\sum_{i=1}^m|v_i|$.",
+        "Si $x,y\\in B_1$, resulta $\\|x-y\\|\\leq\\sum_{i=1}^m|x_i-y_i|\\leq\\sum_{i=1}^m|x_i|+\\sum_{i=1}^m|y_i|<2$. Així, $2$ és una fita superior de les distàncies en $B_1$.",
+        "Ara, els punts $x_t=te_1$ i $y_t=-te_1$, amb $0<t<1$, pertanyen a $B_1$ i satisfan $\\|x_t-y_t\\|=2t\\to2$ quan $t\\to1^-$. Per tant, $\\operatorname{diam}(B_1)=2$, i el suprem no s'assoleix."
+      ]
+    },
+    {
+      "titol": "Diàmetre de $B_3$",
+      "pas": "diam_B3",
+      "fragments": [
+        "Si $x,y\\in B_3$, per a cada $i$ tenim $|x_i-y_i|\\leq|x_i|+|y_i|<2$. En conseqüència, $\\|x-y\\|^2=\\sum_{i=1}^m(x_i-y_i)^2<4m$, i per tant $\\|x-y\\|<2\\sqrt m$.",
+        "Per veure que aquesta fita és òptima, prenem $x_t=t(1,\\ldots,1)$ i $y_t=-x_t$, amb $0<t<1$; tots dos punts són de $B_3$ i $\\|x_t-y_t\\|=2t\\sqrt m\\to2\\sqrt m$ quan $t\\to1^-$. Per tant, $\\operatorname{diam}(B_3)=2\\sqrt m$, encara que el suprem no s'assoleix."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Prova rigorosament les dues implicacions de l'equivalència entre la fitació de $A$ i la de $D_A$, incloent-hi el cas $A=\\emptyset$. També obté una fita superior i en demostra l'optimalitat per a cadascun dels tres diàmetres, sense confondre el suprem amb un màxim.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6926,
+          "input_tokens": 3205,
+          "output_tokens": 1105,
+          "cached_tokens": 3202
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1718,
+          "input_tokens": 3910,
+          "output_tokens": 106,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446446.4106982
+}

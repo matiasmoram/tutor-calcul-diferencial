@@ -1,0 +1,294 @@
+{
+  "id": "ca78f074e90c",
+  "exercici": "T1.21",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric i sigui $(x_n)_{n\\in\\mathbb{N}}$ una successió de punts de $M$.",
+        "i) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és de Cauchy. ii) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és fitada. iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy i té una subsuccessió convergent, aleshores és convergent."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric i sigui $(x_n)_{n\\in\\mathbb{N}}$ una successió de punts de $M$.",
+        "i) $(x_n)_{n\\in\\mathbb{N}}$ és convergent si i només si és de Cauchy. ii) Si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és fitada. iii) Si $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy i té una subsuccessió convergent, aleshores és convergent."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$(x_n)_{n\\in\\mathbb{N}}$ és convergent si i només si és de Cauchy",
+        "inici": 3,
+        "fi": 68,
+        "tipus": "implicacio",
+        "explicacio": "Tota successió convergent és de Cauchy, però el recíproc falla si l'espai no és complet. Per exemple, a $M=(0,1)$ amb la distància usual, la successió $x_n=\\frac{1}{n+1}$ és de Cauchy però no convergeix a cap punt de $M$.",
+        "correccio": "Els apunts només afirmen una implicació: si $(x_n)_{n\\in\\mathbb{N}}$ és convergent, aleshores és de Cauchy. Per al recíproc cal alguna hipòtesi més, com la de l'apartat iii).",
+        "pista": "L'enunciat parla d'un espai mètric qualsevol. Quins dels apartats continuen sent certs si a l'espai li falten punts, com passa amb $\\mathbb{Q}$ o amb un interval obert?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$(x_n)_{n\\in\\mathbb{N}}$ és convergent si i només si és de Cauchy",
+            "gravetat": "error",
+            "explicacio": "Tota successió convergent és de Cauchy, però el recíproc falla si l'espai no és complet. Per exemple, a $M=(0,1)$ amb la distància usual, la successió $x_n=\\frac{1}{n+1}$ és de Cauchy però no convergeix a cap punt de $M$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Apartat i)",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\lim_{n\\to\\infty}x_n=x$. Donat $\\varepsilon>0$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x)<\\frac{\\varepsilon}{2}$ per a tot $n\\geq n_0$.",
+        "Si $p,q\\geq n_0$, per la desigualtat triangular, $d(x_p,x_q)\\leq d(x_p,x)+d(x,x_q)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Per tant, hem establert que $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy."
+      ]
+    },
+    {
+      "titol": "Apartat ii)",
+      "pas": "",
+      "fragments": [
+        "Suposem que $(x_n)_{n\\in\\mathbb{N}}$ convergeix a $x$. Prenent $\\varepsilon=1$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x)<1$ per a tot $n\\geq n_0$.",
+        "Considerem $R=\\max\\{d(x_1,x),d(x_2,x),\\ldots,d(x_{n_0},x),1\\}$. Aleshores $d(x_n,x)\\leq R$ per a tot $n\\in\\mathbb{N}$ i, per tant, hem establert que $(x_n)_{n\\in\\mathbb{N}}$ és fitada."
+      ],
+      "fragments_errats": [
+        "Suposem que $(x_n)_{n\\in\\mathbb{N}}$ convergeix a $x$. Prenent $\\varepsilon=1$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x)<1$ per a tot $n\\geq n_0$.",
+        "Considerem $R=\\max\\{d(x_1,x),d(x_2,x),\\ldots,d(x_{n_0},x)\\}$. Aleshores $d(x_n,x)\\leq R$ per a tot $n\\in\\mathbb{N}$ i, per tant, hem establert que $(x_n)_{n\\in\\mathbb{N}}$ és fitada."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$d(x_n,x)\\leq R$ per a tot $n\\in\\mathbb{N}$",
+        "inici": 72,
+        "fi": 115,
+        "tipus": "pas_injustificat",
+        "explicacio": "El màxim només controla els termes fins a $n_0$, mentre que dels termes posteriors únicament sabem que la seva distància a $x$ és menor que $1$. Per exemple, a $\\mathbb{R}$, si $x=0$, $x_1=x_2=0$ i $x_n=1/n$ per a $n\\geq3$, podem prendre $n_0=2$: aleshores $R=0$, però $d(x_3,x)=1/3>R$. La successió sí que és fitada, però no amb aquest valor de $R$.",
+        "correccio": "Els apunts inclouen també $1$ en el màxim: $R=\\max\\{d(x_1,x),d(x_2,x),\\ldots,d(x_{n_0},x),1\\}$, de manera que $R$ controla tant els primers termes com tota la cua.",
+        "pista": "Separa els termes de la successió en els que tenen $n\\leq n_0$ i els que tenen $n>n_0$: què se sap de la distància a $x$ en cada grup?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$d(x_n,x)\\leq R$ per a tot $n\\in\\mathbb{N}$",
+            "gravetat": "error",
+            "explicacio": "El màxim només controla els termes fins a $n_0$, mentre que dels termes posteriors únicament sabem que la seva distància a $x$ és menor que $1$. Per exemple, a $\\mathbb{R}$, si $x=0$, $x_1=x_2=0$ i $x_n=1/n$ per a $n\\geq3$, podem prendre $n_0=2$: aleshores $R=0$, però $d(x_3,x)=1/3>R$. La successió sí que és fitada, però no amb aquest valor de $R$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Apartat iii)",
+      "pas": "",
+      "fragments": [
+        "Suposem que $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy i que una subsuccessió $(x_{n_k})_{k\\in\\mathbb{N}}$ convergeix a $x$. Donat $\\varepsilon>0$, existeix $n_1\\in\\mathbb{N}$ tal que $d(x_p,x_q)<\\frac{\\varepsilon}{2}$ per a tots $p,q\\geq n_1$.",
+        "Com que $x_{n_k}\\to x$, existeix $k_0\\in\\mathbb{N}$ tal que $d(x_{n_k},x)<\\frac{\\varepsilon}{2}$ per a tot $k\\geq k_0$. Escollim $k\\geq k_0$ de manera que $n_k\\geq n_1$.",
+        "Per a tot $n\\geq n_1$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Així, $x_n\\to x$ i hem establert que $(x_n)_{n\\in\\mathbb{N}}$ és convergent."
+      ],
+      "fragments_errats": [
+        "Suposem que $(x_n)_{n\\in\\mathbb{N}}$ és de Cauchy i que una subsuccessió $(x_{n_k})_{k\\in\\mathbb{N}}$ convergeix a $x$. Donat $\\varepsilon>0$, existeix $n_1\\in\\mathbb{N}$ tal que $d(x_p,x_q)<\\frac{\\varepsilon}{2}$ per a tots $p,q\\geq n_1$.",
+        "Com que $x_{n_k}\\to x$, existeix $k_0\\in\\mathbb{N}$ tal que $d(x_{n_k},x)<\\frac{\\varepsilon}{2}$ per a tot $k\\geq k_0$. Escollim $k\\geq k_0$ de manera que $n_k\\geq n_1$.",
+        "Per a tot $n\\in\\mathbb{N}$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$. Així, $x_n\\to x$ i hem establert que $(x_n)_{n\\in\\mathbb{N}}$ és convergent."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 9,
+        "cita": "Per a tot $n\\in\\mathbb{N}$",
+        "inici": 0,
+        "fi": 26,
+        "tipus": "quantificador",
+        "explicacio": "La cota de Cauchy només controla $d(x_n,x_{n_k})$ quan tots dos índexs són com a mínim $n_1$, de manera que no permet obtenir la desigualtat per als termes inicials. Per exemple, a $\\mathbb{R}$, si $x_1=2$ i $x_n=0$ per a $n\\geq2$, amb $x=0$ i $\\varepsilon=1$, la desigualtat afirmada falla per a $n=1$. La convergència $x_n\\to x$ és certa, però es dedueix de la desigualtat per a $n\\geq n_1$.",
+        "correccio": "Els apunts apliquen la desigualtat només per a tot $n\\geq n_1$, que és precisament el que cal per concloure que $x_n\\to x$.",
+        "pista": "D'on surt cadascuna de les dues cotes $\\frac{\\varepsilon}{2}$, i quines condicions demana sobre els índexs?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració segueix l'argument correcte, però al fragment 3 afirma indegudament l'estimació per a tots els índexs. Cal restringir-la als $n\\geq n_1$; amb aquesta correcció, la conclusió queda demostrada.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per a tot $n\\in\\mathbb{N}$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$.",
+            "defensa": "La desigualtat triangular és vàlida per a tot $n$, i s'ha escollit $n_k\\geq n_1$, de manera que el segon sumand és menor que $\\frac{\\varepsilon}{2}$. Tanmateix, la propietat de Cauchy només garanteix $d(x_n,x_{n_k})<\\frac{\\varepsilon}{2}$ quan també $n\\geq n_1$. Per als índexs $n<n_1$, aquest terme pot ser arbitràriament gran. Per tant, la defensa de l'afirmació per a tot $n\\in\\mathbb{N}$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El quantificador és incorrecte: l'estimació només queda demostrada per a tot $n\\geq n_1$, no per a tot $n\\in\\mathbb{N}$. Substituint el començament per «Per a tot $n\\geq n_1$», la mateixa estimació prova correctament que $x_n\\to x$; per tant, la conclusió final de convergència és correcta, però l'afirmació intermèdia tal com està escrita és falsa o no justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11237,
+              "input_tokens": 4271,
+              "output_tokens": 1335,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12036,
+              "input_tokens": 2863,
+              "output_tokens": 1432,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix $n_1\\in\\mathbb{N}$ tal que $d(x_p,x_q)<\\frac{\\varepsilon}{2}$ per a tots $p,q$ tals que $p+q\\geq n_1$",
+                "defensa": "La definició de successió de Cauchy només garanteix l'existència d'un llindar $n_1$ tal que la desigualtat val quan $p,q\\geq n_1$, no quan només $p+q\\geq n_1$. La condició escrita permet que un índex sigui fix i petit. Per exemple, la successió de Cauchy $x_n=1/n$ a $\\mathbb{R}$ no satisfà aquesta afirmació per a $\\varepsilon=1$: fixant $p=1$ i prenent $q\\geq\\max\\{n_1,3\\}$, tenim $p+q\\geq n_1$ però $|x_1-x_q|=1-1/q\\geq2/3>1/2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la condició $p,q\\geq n_1$ de la definició de successió de Cauchy per $p+q\\geq n_1$. Aquesta propietat més forta no es dedueix del fet que la successió sigui de Cauchy."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per a tot $n\\geq n_1$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$.",
+                "defensa": "Admetent l'afirmació del fragment 1, el pas és formalment correcte: com que $n\\geq n_1$ i $n_k\\geq n_1$, en particular $n+n_k\\geq n_1$, de manera que la propietat allí afirmada donaria $d(x_n,x_{n_k})<\\varepsilon/2$; el fragment 2 dona l'altra estimació. Per tant, la defensa aguanta condicionada a l'afirmació errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'estimació i la conclusió hereten l'existència injustificada del $n_1$ del fragment 1. El raonament quedaria corregit prenent $n_1$ de manera que $d(x_p,x_q)<\\varepsilon/2$ per a tots $p,q\\geq n_1$; aleshores $n\\geq n_1$ i $n_k\\geq n_1$ permetrien aplicar directament la condició de Cauchy."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6086,
+              "input_tokens": 1928,
+              "output_tokens": 461,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar directament la definició de successió de Cauchy, que exigeix que tots dos índexs siguin prou grans. Confondre aquesta condició amb $p+q\\geq n_1$ és possible si l'alumne interpreta que la parella d'índexs és \"gran\" en conjunt, però és una confusió força forçada.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («per a tots $p,q$ tals que $p+q\\geq n_1$») és artificial: El pas havia d'aplicar directament la definició de successió de Cauchy, que exigeix que tots dos índexs siguin prou grans. Confondre aquesta condició amb $p+q\\geq n_1$ és possible si l'alumne interpreta que la parella d'índexs és \"gran\" en conjunt, però és una confusió força forçada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12018,
+              "input_tokens": 4270,
+              "output_tokens": 1224,
+              "cached_tokens": 4105
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6506,
+              "input_tokens": 2838,
+              "output_tokens": 660,
+              "cached_tokens": 2023
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, tota successió de Cauchy a $M$ és convergent.",
+                "defensa": "Per a la successió concreta considerada, el raonament anterior demostra que $x_n\\to x$, perquè, a més de ser de Cauchy, té una subsuccessió convergent a $x$. Tanmateix, no permet concloure el mateix per a qualsevol successió de Cauchy de $M$, ja que aquestes altres successions no tenen necessàriament una subsuccessió convergent. De fet, això només seria cert si $M$ fos complet; per exemple, a $\\mathbb{Q}$ hi ha successions de Cauchy que no convergeixen en $\\mathbb{Q}$. La defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "La conclusió elimina la hipòtesi essencial que la successió tingui una subsuccessió convergent i afirma, sense haver suposat que $M$ sigui complet, que totes les successions de Cauchy de $M$ convergeixen. El que s'ha demostrat és únicament que la successió considerada convergeix a $x$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3750,
+              "input_tokens": 1897,
+              "output_tokens": 306,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure que aquesta successió concreta convergeix a $x$, fent servir tant que és de Cauchy com que té una subsuccessió convergent. És força plausible que un alumne generalitzi indegudament la conclusió i confongui el resultat amb la completitud de $M$, tot oblidant la hipòtesi sobre la subsuccessió.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («tota successió de Cauchy a $M$ és convergent») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 21946,
+              "input_tokens": 4268,
+              "output_tokens": 2343,
+              "cached_tokens": 4105
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6657,
+              "input_tokens": 2857,
+              "output_tokens": 723,
+              "cached_tokens": 2023
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per a tot $n\\in\\mathbb{N}$, la desigualtat triangular dona $d(x_n,x)\\leq d(x_n,x_{n_k})+d(x_{n_k},x)<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon$.",
+                "defensa": "La desigualtat triangular és vàlida per a tot $n$, i s'ha escollit $n_k\\geq n_1$, de manera que el segon sumand és menor que $\\frac{\\varepsilon}{2}$. Tanmateix, la propietat de Cauchy només garanteix $d(x_n,x_{n_k})<\\frac{\\varepsilon}{2}$ quan també $n\\geq n_1$. Per als índexs $n<n_1$, aquest terme pot ser arbitràriament gran. Per tant, la defensa de l'afirmació per a tot $n\\in\\mathbb{N}$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El quantificador és incorrecte: l'estimació només queda demostrada per a tot $n\\geq n_1$, no per a tot $n\\in\\mathbb{N}$. Substituint el començament per «Per a tot $n\\geq n_1$», la mateixa estimació prova correctament que $x_n\\to x$; per tant, la conclusió final de convergència és correcta, però l'afirmació intermèdia tal com està escrita és falsa o no justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3310,
+              "input_tokens": 1914,
+              "output_tokens": 278,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la condició de Cauchy a $x_n$ i $x_{n_k}$, però aquesta estimació només està garantida quan $n\\geq n_1$ i $n_k\\geq n_1$. Estendre-la a tot $n\\in\\mathbb{N}$ és un error de quantificadors molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i les tres parts queden demostrades correctament. Les petites variacions en l'elecció dels índexs i del radi són equivalents i no alteren la matemàtica.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9497,
+          "input_tokens": 1608,
+          "output_tokens": 1288,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2942,
+          "input_tokens": 2295,
+          "output_tokens": 243,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445815.6609886
+}

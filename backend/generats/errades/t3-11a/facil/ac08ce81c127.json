@@ -1,0 +1,99 @@
+{
+  "id": "ac08ce81c127",
+  "exercici": "t3-11a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Domini i derivades parcials",
+      "pas": "domini_parcials",
+      "fragments": [
+        "El logaritme exigeix $x+y+1>0$, mentre que la integral està definida per a qualsevol $x,y\\in\\mathbb R$. Així, el domini és $\\Omega=\\{(x,y)\\in\\mathbb R^2:x+y+1>0\\}$, que és un conjunt obert.",
+        "Escrivim $f(x,y)=\\log(x+y+1)+yG(x)$, on $G(x)=\\int_0^x\\cos(t^2)\\,dt$. Pel teorema fonamental del càlcul, $G'(x)=\\cos(x^2)$.",
+        "Derivant respecte de cada variable obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{1}{x+y+1}+G(x)$. Per tant, $\\partial_xf=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $\\partial_yf=\\frac{1}{x+y+1}+\\int_0^x\\cos(t^2)\\,dt$ en tot $\\Omega$."
+      ]
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "La funció $G$ és contínua perquè és una primitiva de la funció contínua $x\\mapsto\\cos(x^2)$. A més, en $\\Omega$ es compleix $x+y+1>0$, de manera que el denominador de les expressions anteriors no s'anul·la.",
+        "Així, les dues derivades parcials són contínues en l'obert $\\Omega$. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tot el seu domini i, per tant, $f\\in\\mathcal C^1(\\Omega)$."
+      ]
+    },
+    {
+      "titol": "Diferencial a l'origen",
+      "pas": "diferencial",
+      "fragments": [
+        "Com que $G(0)=\\int_0^0\\cos(t^2)\\,dt=0$, tenim $\\partial_xf(0,0)=\\frac{1}{1}+0\\cos 0=1$ i $\\partial_yf(0,0)=\\frac{1}{1}+G(0)=1$.",
+        "La matriu de la diferencial és la jacobiana, de manera que $Jf(0,0)=(1\\ \\ 1)$. Per tant, $Df(0,0)(h,k)=h+k$."
+      ]
+    },
+    {
+      "titol": "Aproximació lineal",
+      "pas": "aproximar",
+      "fragments": [
+        "Primer calculem $f(0,0)=\\log 1+\\int_0^0 0\\cos(t^2)\\,dt=0$. L'aproximació afí al voltant de l'origen és $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)=x+y$.",
+        "Substituint $(x,y)=(0.03,0.02)$ resulta $f(0.03,0.02)\\approx0+0.03+0.02$. Per tant, $f(0.03,0.02)\\approx0.05$."
+      ],
+      "fragments_errats": [
+        "Primer calculem $f(0,0)=\\log 1+\\int_0^0 0\\cos(t^2)\\,dt=0$. L'aproximació afí al voltant de l'origen és $f(x,y)\\approx f(0,0)+\\partial_xf(x,y)\\,x+\\partial_yf(x,y)\\,y$.",
+        "En $(x,y)=(0.03,0.02)$ tenim $\\partial_xf(0.03,0.02)\\approx0.972$ i $\\partial_yf(0.03,0.02)\\approx0.982$. Per tant, $f(0.03,0.02)\\approx0+0.972\\cdot0.03+0.982\\cdot0.02\\approx0.049$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "$f(x,y)\\approx f(0,0)+\\partial_xf(x,y)\\,x+\\partial_yf(x,y)\\,y$",
+        "inici": 103,
+        "fi": 165,
+        "tipus": "calcul",
+        "explicacio": "A l'aproximació afí al voltant de l'origen, les derivades parcials s'avaluen a l'origen, que és el punt base, i no al punt $(x,y)$ on es vol aproximar la funció. L'expressió escrita ni tan sols és afí: conté, per exemple, el terme $\\frac{x}{x+y+1}$. Amb $\\partial_xf(0,0)=\\partial_yf(0,0)=1$ resulta $f(x,y)\\approx x+y$, i no el que diu el pas.",
+        "correccio": "Cal escriure $f(x,y)\\approx f(0,0)+\\partial_xf(0,0)\\,x+\\partial_yf(0,0)\\,y=x+y$ i, per tant, $f(0.03,0.02)\\approx0.05$.",
+        "pista": "Escriu la definició de diferenciabilitat a l'origen i indica, a cada terme, en quin punt s'avalua. Quina forma ha de tenir una funció afí de $(x,y)$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,y)\\approx f(0,0)+\\partial_xf(x,y)\\,x+\\partial_yf(x,y)\\,y$",
+            "gravetat": "error",
+            "explicacio": "A l'aproximació afí al voltant de l'origen, les derivades parcials s'avaluen a l'origen, que és el punt base, i no al punt $(x,y)$ on es vol aproximar la funció. L'expressió escrita ni tan sols és afí: conté, per exemple, el terme $\\frac{x}{x+y+1}$. Amb $\\partial_xf(0,0)=\\partial_yf(0,0)=1$ resulta $f(x,y)\\approx x+y$, i no el que diu el pas."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina bé el domini obert, calcula correctament les derivades parcials, en justifica la continuïtat i la diferenciabilitat, obté la diferencial a l'origen i aplica adequadament l'aproximació afí per arribar a 0.05.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7389,
+          "input_tokens": 3554,
+          "output_tokens": 943,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1464,
+          "input_tokens": 4002,
+          "output_tokens": 84,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446833.9527643
+}

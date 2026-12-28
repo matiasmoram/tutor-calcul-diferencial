@@ -1,0 +1,252 @@
+{
+  "id": "2a9877c3c6f5",
+  "exercici": "t3-8",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fora de l'origen",
+      "pas": "fora_origen",
+      "fragments": [
+        "En l'obert $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ podem escriure $f(x,y)=1+\\frac{2xy}{x^2+y^2}$. Com que $x^2+y^2\\neq 0$, per l'àlgebra de funcions contínues i diferenciables, $f$ és contínua i diferenciable en tots els punts d'aquest obert.",
+        "Aplicant la regla del quocient obtenim $\\partial_x f(x,y)=\\frac{2y(x^2+y^2)-4x^2y}{(x^2+y^2)^2}=\\frac{2y(y^2-x^2)}{(x^2+y^2)^2}$ i $\\partial_y f(x,y)=\\frac{2x(x^2+y^2)-4xy^2}{(x^2+y^2)^2}=\\frac{2x(x^2-y^2)}{(x^2+y^2)^2}$. Per tant, fora de l'origen $f$ és contínua, té aquestes dues derivades parcials i és diferenciable."
+      ]
+    },
+    {
+      "titol": "Continuïtat a l'origen",
+      "pas": "continuitat_origen",
+      "fragments": [
+        "Considerem les rectes $y=mx$ i, per a $x\\neq 0$, calculem $f(x,mx)=\\frac{(x+mx)^2}{x^2+m^2x^2}=\\frac{(1+m)^2}{1+m^2}$. Aquest valor depèn del pendent $m$.",
+        "En particular, sobre $y=0$ tenim $f(x,0)=1$, mentre que sobre $y=x$ tenim $f(x,x)=2$. Com que els límits pels dos camins són diferents, no existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i, per tant, $f$ no és contínua a l'origen."
+      ]
+    },
+    {
+      "titol": "Parcials a l'origen",
+      "pas": "parcials_origen",
+      "fragments": [
+        "Per la definició de derivada parcial i tenint en compte que $f(0,0)=1$, tenim $\\partial_x f(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}$. Com que $f(t,0)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, el quocient és zero i $\\partial_x f(0,0)=0$.",
+        "Anàlogament, $f(0,t)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, de manera que $\\partial_y f(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, a l'origen existeixen totes dues derivades parcials i valen $\\partial_x f(0,0)=\\partial_y f(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Per la definició de derivada parcial i tenint en compte que $f(0,0)=1$, tenim $\\partial_x f(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}$. Com que $f(t,0)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, el quocient és zero i $\\partial_x f(0,0)=0$.",
+        "Anàlogament, $f(0,t)=\\frac{t^2}{t^2}=1$ per a $t\\neq0$, de manera que $\\partial_y f(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, a l'origen existeixen totes les derivades direccionals i valen zero."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "existeixen totes les derivades direccionals i valen zero",
+        "inici": 146,
+        "fi": 202,
+        "tipus": "conclusio",
+        "explicacio": "Els càlculs fets només estudien les direccions dels dos eixos i no permeten concloure res sobre totes les altres direccions. En la direcció $(1,1)$, com que $f(t,t)=2$, el quocient direccional és $\\frac{f(t,t)-f(0,0)}{t}=\\frac1t$, que no té límit quan $t\\to0$.",
+        "correccio": "Hauria de dir que a l'origen existeixen totes dues derivades parcials i valen $\\partial_x f(0,0)=\\partial_y f(0,0)=0$.",
+        "pista": "A quines direccions $u$ corresponen els límits que s'han calculat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les dues derivades parcials a l'origen són correctes i donen zero. L'únic error és ampliar injustificadament aquesta conclusió a totes les derivades direccionals, afirmació que és falsa per a aquesta funció.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, a l'origen existeixen totes les derivades direccionals i valen zero.",
+            "defensa": "Els càlculs anteriors només estableixen les derivades en les direccions dels eixos. Comprovant una direcció concreta diferent, per exemple u=(1,1), per a t diferent de zero tenim f(t,t)=2 i, per tant, el quocient direccional és (f(t,t)-f(0,0))/t=1/t, que no té límit quan t tendeix a zero. En general, per a u=(a,b) no nul, f(ta,tb)=(a+b)^2/(a^2+b^2), i la derivada direccional només pot existir si aquest valor és 1, és a dir, si ab=0. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de les dues derivades parcials no implica l'existència de totes les derivades direccionals. De fet, en aquest cas les direccions no axials no tenen derivada direccional a l'origen; per exemple, en la direcció (1,1), el quocient és 1/t i el límit no existeix."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22459,
+              "input_tokens": 5744,
+              "output_tokens": 2709,
+              "cached_tokens": 5570
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5293,
+              "input_tokens": 4344,
+              "output_tokens": 568,
+              "cached_tokens": 3599
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per la regla de la cadena, $0=h'(0)=Df(0,0)(0,1)=\\partial_y f(0,0)$",
+                "defensa": "La funció $h(t)=f(0,t)$ és constant igual a $1$, també en $t=0$, i per tant $h'(0)=0$. Això permet calcular directament $\\partial_y f(0,0)$ mitjançant la definició. Tanmateix, la igualtat amb $Df(0,0)(0,1)$ i l'aplicació de la regla de la cadena exigirien que $f$ fos diferenciable a l'origen. No s'ha demostrat aquesta hipòtesi i, de fet, $f$ no hi és diferenciable perquè no hi és contínua. La defensa no aguanta per al raonament escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica indegudament la regla de la cadena i s'utilitza $Df(0,0)$ sense que existeixi la diferencial total. La conclusió $\\partial_y f(0,0)=0$ és certa, però s'ha de justificar directament: $\\partial_y f(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5389,
+              "input_tokens": 1771,
+              "output_tokens": 457,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol calcular la derivada parcial respecte de $y$ a partir de la restricció $h(t)=f(0,t)$. És força plausible que un alumne identifiqui erròniament $h'(0)$ amb $Df(0,0)(0,1)$ i apliqui mecànicament la regla de la cadena, tot i haver establert que $f$ no és contínua ni diferenciable a l'origen.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26414,
+              "input_tokens": 5736,
+              "output_tokens": 2974,
+              "cached_tokens": 5570
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8402,
+              "input_tokens": 4300,
+              "output_tokens": 937,
+              "cached_tokens": 3599
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tenim $\\partial_x f(0,0)=\\lim_{t\\to0}\\partial_x f(t,0)$",
+                "defensa": "En aquest cas concret, per a $t\\neq0$ es té efectivament $\\partial_x f(t,0)=0$, de manera que el límit de la dreta és zero. A més, calculant independentment la derivada parcial per definició, $\\frac{f(t,0)-f(0,0)}{t}=\\frac{1-1}{t}=0$, també s'obté $\\partial_xf(0,0)=0$. Per tant, la igualtat resulta certa numèricament, però no es dedueix de la definició: per establir la derivada parcial a l'origen cal usar el quocient incremental, i la convergència de les derivades en punts propers no garanteix en general l'existència de la derivada al punt. La defensa del raonament escrit no aguanta, tot i que la conclusió sigui correcta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica una definició incorrecta de derivada parcial. La definició és $\\partial_xf(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}$, no pas el límit de $\\partial_xf(t,0)$. El càlcul correcte dona igualment zero perquè $f(t,0)=f(0,0)=1$, però aquest càlcul no s'ha fet en el fragment."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3655,
+              "input_tokens": 1743,
+              "output_tokens": 287,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’aplicar la definició de derivada parcial a l’origen, però substitueix el límit dels quocients incrementals pel límit de les derivades en punts propers. És una confusió força habitual, especialment perquè les derivades fora de l’origen ja s’havien calculat, tot i que la menció de $f(0,0)=1$ queda desconnectada del límit escrit.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Per la definició de derivada parcial i tenint en compte que $f(0,0)=1$, tenim $\\partial_x f(0,0)=\\lim_{t\\to0}\\partial_x f(t,0)$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10932,
+              "input_tokens": 5735,
+              "output_tokens": 1311,
+              "cached_tokens": 5570
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4974,
+              "input_tokens": 4300,
+              "output_tokens": 552,
+              "cached_tokens": 3599
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, a l'origen existeixen totes les derivades direccionals i valen zero.",
+                "defensa": "Els càlculs anteriors només estableixen les derivades en les direccions dels eixos. Comprovant una direcció concreta diferent, per exemple u=(1,1), per a t diferent de zero tenim f(t,t)=2 i, per tant, el quocient direccional és (f(t,t)-f(0,0))/t=1/t, que no té límit quan t tendeix a zero. En general, per a u=(a,b) no nul, f(ta,tb)=(a+b)^2/(a^2+b^2), i la derivada direccional només pot existir si aquest valor és 1, és a dir, si ab=0. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de les dues derivades parcials no implica l'existència de totes les derivades direccionals. De fet, en aquest cas les direccions no axials no tenen derivada direccional a l'origen; per exemple, en la direcció (1,1), el quocient és 1/t i el límit no existeix."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2806,
+              "input_tokens": 1708,
+              "output_tokens": 250,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calculava només les dues derivades parcials a l’origen, i és molt típic que un alumne les confongui amb totes les derivades direccionals i generalitzi indegudament que també existeixen i valen zero.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferenciabilitat a l'origen",
+      "pas": "diferenciabilitat_origen",
+      "fragments": [
+        "La Proposició 14 del Tema 3 estableix que tota funció diferenciable en un punt és contínua en aquell punt. Com que ja hem comprovat que $f$ no és contínua a $(0,0)$, per contraposició no pot ser-hi diferenciable; per tant, $f$ no és diferenciable a l'origen, tot i que hi té les dues derivades parcials."
+      ],
+      "fragments_errats": [
+        "Sobre la recta $y=2x$ tenim $\\partial_x f(x,2x)=\\frac{12}{25x}$, que no tendeix a $\\partial_x f(0,0)=0$ quan $x\\to0$; per tant, $\\partial_x f$ no és contínua a l'origen. Com que no es compleixen les hipòtesis del Teorema 18 del Tema 3, $f$ no és diferenciable a l'origen, tot i que hi té les dues derivades parcials."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Com que no es compleixen les hipòtesis del Teorema 18 del Tema 3, $f$ no és diferenciable a l'origen",
+        "inici": 170,
+        "fi": 270,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El Teorema 18 del Tema 3 dona una condició suficient, no necessària: que les parcials no siguin contínues no permet concloure que la funció no sigui diferenciable. Per exemple, $g(x,y)=x^2\\sin\\frac1x$ si $x\\neq0$, amb $g(0,y)=0$, té $\\partial_x g(x,y)=2x\\sin\\frac1x-\\cos\\frac1x$ per a $x\\neq0$, que no té límit quan $x\\to0$; però $\\frac{|g(x,y)|}{\\sqrt{x^2+y^2}}\\leq|x|\\to0$, de manera que $g$ és diferenciable a l'origen. Aquí $f$ no ho és, però per una altra raó.",
+        "correccio": "La Proposició 14 del Tema 3 diu que tota funció diferenciable en un punt hi és contínua. Com que $f$ no és contínua a $(0,0)$, no hi pot ser diferenciable.",
+        "pista": "Quin sentit té la implicació del teorema que es cita?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que no es compleixen les hipòtesis del Teorema 18 del Tema 3, $f$ no és diferenciable a l'origen",
+            "gravetat": "error",
+            "explicacio": "El Teorema 18 del Tema 3 dona una condició suficient, no necessària: que les parcials no siguin contínues no permet concloure que la funció no sigui diferenciable. Per exemple, $g(x,y)=x^2\\sin\\frac1x$ si $x\\neq0$, amb $g(0,y)=0$, té $\\partial_x g(x,y)=2x\\sin\\frac1x-\\cos\\frac1x$ per a $x\\neq0$, que no té límit quan $x\\to0$; però $\\frac{|g(x,y)|}{\\sqrt{x^2+y^2}}\\leq|x|\\to0$, de manera que $g$ és diferenciable a l'origen. Aquí $f$ no ho és, però per una altra raó."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Justifica adequadament la continuïtat i la diferenciabilitat fora de l'origen, calcula correctament les derivades parcials, demostra la discontinuïtat a l'origen mitjançant dos camins, calcula les parcials a l'origen per definició i conclou correctament que no hi és diferenciable.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5759,
+          "input_tokens": 3231,
+          "output_tokens": 907,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1598,
+          "input_tokens": 3719,
+          "output_tokens": 97,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431762.5319538
+}

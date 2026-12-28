@@ -1,0 +1,98 @@
+{
+  "id": "fb742773ffb7",
+  "exercici": "t3-12",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "Considerem l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y>0\\}$, que conté el punt $(4,1)$. En aquest obert, les potències $x^{3/2}$ i $y^{3/2}$ no presenten cap problema de derivabilitat.",
+        "Escrivint $f=(f_1,f_2)$, les derivades parcials són $\\frac{\\partial f_1}{\\partial x}=y^{3/2}$, $\\frac{\\partial f_1}{\\partial y}=\\frac32xy^{1/2}$, $\\frac{\\partial f_2}{\\partial x}=\\frac32x^{1/2}$ i $\\frac{\\partial f_2}{\\partial y}=-2y$. Totes són contínues a $U$, perquè són productes i composicions de funcions contínues; per la condició suficient de diferenciabilitat, $f$ és diferenciable en tot $U$ i, per tant, en un entorn de $(4,1)$."
+      ]
+    },
+    {
+      "titol": "Matriu jacobiana al punt",
+      "pas": "jacobiana",
+      "fragments": [
+        "El valor de la funció al punt base és $f(4,1)=(4\\cdot1^{3/2},\\ 4^{3/2}-1^2)=(4,8-1)=(4,7)$.",
+        "Les files de la jacobiana corresponen, respectivament, a les components $f_1$ i $f_2$, de manera que $Jf(x,y)=\\begin{pmatrix}y^{3/2}&\\frac32xy^{1/2}\\\\[2pt]\\frac32x^{1/2}&-2y\\end{pmatrix}$. Avaluant en $(4,1)$, obtenim $Jf(4,1)=\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "Com que $4^{3/2}=\\sqrt[3]{4^2}=\\sqrt[3]{16}$, el valor de la funció al punt base és $f(4,1)=(4\\cdot1^{3/2},\\ 4^{3/2}-1^2)=(4,\\sqrt[3]{16}-1)$.",
+        "Les files de la jacobiana corresponen, respectivament, a les components $f_1$ i $f_2$, de manera que $Jf(x,y)=\\begin{pmatrix}y^{3/2}&\\frac32xy^{1/2}\\\\[2pt]\\frac32x^{1/2}&-2y\\end{pmatrix}$. Avaluant en $(4,1)$, obtenim $Jf(4,1)=\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$4^{3/2}=\\sqrt[3]{4^2}=\\sqrt[3]{16}$",
+        "inici": 8,
+        "fi": 44,
+        "tipus": "calcul",
+        "explicacio": "En una potència d'exponent fraccionari, el denominador és l'índex de l'arrel i el numerador és l'exponent: $x^{3/2}=\\sqrt{x^3}$, mentre que $\\sqrt[3]{x^2}=x^{2/3}$. Així, $4^{3/2}=\\sqrt{4^3}=\\sqrt{64}=8$, i $\\sqrt[3]{16}\\approx2.52$ és $4^{2/3}$.",
+        "correccio": "Cal escriure $4^{3/2}=(\\sqrt4)^3=8$ i, per tant, $f(4,1)=(4,8-1)=(4,7)$.",
+        "pista": "Refés l'avaluació de $f$ i de $Jf$ en $(4,1)$ escrivint cada potència d'exponent fraccionari com una arrel, i comprova-ho amb les propietats de les potències."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$4^{3/2}=\\sqrt[3]{4^2}=\\sqrt[3]{16}$",
+            "gravetat": "error",
+            "explicacio": "En una potència d'exponent fraccionari, el denominador és l'índex de l'arrel i el numerador és l'exponent: $x^{3/2}=\\sqrt{x^3}$, mentre que $\\sqrt[3]{x^2}=x^{2/3}$. Així, $4^{3/2}=\\sqrt{4^3}=\\sqrt{64}=8$, i $\\sqrt[3]{16}\\approx2.52$ és $4^{2/3}$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Escriure l'aproximació lineal",
+      "pas": "aproximacio_lineal",
+      "fragments": [
+        "Com que $f$ és diferenciable en $(4,1)$, la seva aproximació afí és $L(x,y)=f(4,1)+Jf(4,1)\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$.",
+        "Substituint-hi els valors calculats i fent el producte matricial, resulta $L(x,y)=(4,7)+\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$. Per tant, l'aproximació lineal és $L(x,y)=\\big(4+(x-4)+6(y-1),\\ 7+3(x-4)-2(y-1)\\big)$."
+      ]
+    },
+    {
+      "titol": "Avaluar l'aproximació",
+      "pas": "avaluar",
+      "fragments": [
+        "L'increment respecte del punt base és $(4.2-4,\\ 1.1-1)=(0.2,0.1)$. Per això, $L(4.2,1.1)=\\big(4+0.2+6\\cdot0.1,\\ 7+3\\cdot0.2-2\\cdot0.1\\big)$.",
+        "Calculant les dues components obtenim $L(4.2,1.1)=(4+0.2+0.6,\\ 7+0.6-0.2)=(4.8,7.4)$. Així, $f(4.2,1.1)\\approx(4.8,7.4)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica la diferenciabilitat en un obert que conté el punt, calcula correctament el valor de la funció i la jacobiana, formula l'aproximació afí amb l'increment adequat i obté l'estimació correcta.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9224,
+          "input_tokens": 3631,
+          "output_tokens": 913,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1444,
+          "input_tokens": 4173,
+          "output_tokens": 81,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446845.9599879
+}

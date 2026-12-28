@@ -1,12 +1,14 @@
-/* «Mapa» of Teoria: what a result of the notes rests on and what rests on it, or what to know before an exercise.
+/* «Mapa» of Teoria: the whole course in one drawing, what a result rests on and what rests on it, and what to know before an
+   exercise.
 
-   #/teoria/mapa            search
-   #/teoria/mapa/T2.23      a result
-   #/teoria/mapa/t2-15a     an exercise
+   #/teoria/mapa            the course
+   #/teoria/mapa/T2.23      with a result chosen
+   #/teoria/mapa/t2-15a     with what an exercise needs
 
-   The data is the knowledge graph (docs/graf.md): GET /api/mapa/{id}. The strip draws the notes as a line, one mark per result
-   in their order; the lists below say the same in words and are what one can press. Shares el(), math(), api(), crumbs(), show(),
-   getTeoria(), getLlista(), plana(), statement(), llegeixEnObrir() and etiquetaCurta() with app.js. */
+   One page for the three: the drawing (mapa-dibuix.js) stays, the address says what is lit, and the notes beside it say it in
+   words. The data is the knowledge graph (docs/graf.md): GET /api/mapa and GET /api/mapa/{id}. Shares el(), math(), api(),
+   crumbs(), show(), getTeoria(), getLlistes(), getLlista(), plana(), statement(), llegeixEnObrir() and etiquetaCurta() with
+   app.js. */
 
 const EXERCICI = /^t(\d)-(\d+)([a-z]?)$/;
 
@@ -20,63 +22,131 @@ function nomResultat(it) {
   return it.num != null ? etiquetaCurta(it.etiqueta) : it.nom;
 }
 
+// The names of the notes write C^r and R^n without dollars, and the drawing has no KaTeX.
+const EXPONENTS = { r: "ʳ", n: "ⁿ", m: "ᵐ", p: "ᵖ", 1: "¹", 2: "²", 3: "³" };
+const nomMapa = (it) => (it.nom || nomResultat(it)).replace(/\^([rnmp123])(?!\w)/g, (_, e) => EXPONENTS[e]);
+
+document.addEventListener("keydown", (e) => {
+  // On the document: after opening an address the focus is nowhere yet.
+  if (e.key === "Escape" && !e.defaultPrevented && !e.target.closest(".mapa-cerca") && location.hash.startsWith("#/teoria/mapa/")) location.hash = "#/teoria/mapa";
+});
+
+let mapa = null;  // the page once built: { byId, graf, dibuix, cerca, notes }
+let muntant = null;  // its building, shared by the addresses visited meanwhile
+
 async function viewMapa(id) {
-  show("teoria");
-  const path = [["Inici", "#/"], ["Teoria", "#/teoria"]];
-  crumbs([...path, ["Mapa", id ? "#/teoria/mapa" : null], ...(id ? [[id, null]] : [])]);
-  const root = $("#view-teoria");
+  show("mapa");
+  crumbs([["Inici", "#/"], ["Teoria", "#/teoria"], ["Mapa", null]]);
   const req = routeReq;
-  root.replaceChildren(carregant());
-  const [teoria, llistes, veins] = await Promise.all([getTeoria(), getLlistes(), id ? api(`/api/mapa/${encodeURIComponent(id)}`) : null]);
-  if (!teoria.byKey) indexTeoria(teoria);
+  if (!mapa) $("#view-mapa").replaceChildren(el("div", { class: "mapa-full" }, carregant()));
+  else if (id) {
+    // What the drawing already knows, at once; the words come after.
+    if (mapa.byId[id]) mapa.dibuix.mostra(mapa.dibuix.veins(id));
+    mapa.notes.replaceChildren(carregant());
+  }
+  muntant ??= muntaMapa().catch((err) => { muntant = null; throw err; });
+  const [veins] = await Promise.all([id ? api(`/api/mapa/${encodeURIComponent(id)}`) : null, muntant]);
+  const exercici = id && EXERCICI.test(id) ? nomExercici(id) : null;
+  const enunciat = exercici ? await enunciatMapa(id, exercici) : [];
   if (req !== routeReq) return;
 
+  const { byId, dibuix, cerca, notes } = mapa;
+  const directes = veins ? veins.necessita.filter((n) => n.motius.length) : [];
+  dibuix.mostra(!id ? null : exercici
+    ? { centre: null, amunt: directes.map((n) => n.id), avall: [], lluny: veins.necessita.map((n) => n.id) }
+    : dibuix.veins(id));
+  cerca.buida();
+  notes.replaceChildren(...(exercici ? notesMapaExercici(exercici, enunciat, veins) : id ? notesMapaResultat(byId[id], veins) : notesMapaInici()));
+  notes.scrollTop = 0;
+  if (id) document.title = `${exercici ? `${exercici.curt} del Tema ${exercici.tema}` : nomResultat(byId[id])} – Tutor socràtic`;
+}
+
+async function muntaMapa() {
+  const [teoria, llistes, enllacos] = await Promise.all([getTeoria(), getLlistes(), api("/api/mapa")]);
+  if (!teoria.byKey) indexTeoria(teoria);
   const items = teoria.temes.flatMap((t) => t.items);
   const byId = Object.fromEntries(items.map((it) => [it.id, it]));
-  const exercici = id && EXERCICI.test(id) ? nomExercici(id) : null;
-  const titol = exercici ? `${exercici.curt} del Tema ${exercici.tema}` : id ? nomResultat(byId[id]) : "Mapa de la teoria";
-  crumbs([...path, ["Mapa", id ? "#/teoria/mapa" : null], ...(id ? [[titol, null]] : [])]);
+  const graf = grafMapa(enllacos);
+  const dibuix = muntaDibuix({
+    temes: teoria.temes, graf,
+    nom: (id) => nomMapa(byId[id]),
+    etiqueta: (id) => `${nomResultat(byId[id])}${byId[id].nom ? `. ${nomMapa(byId[id])}` : ""}`,
+    href: (id) => `#/teoria/mapa/${id}`,
+  });
+  const cerca = cercaMapa(items, llistes);
+  const notes = el("aside", { class: "mapa-notes", "aria-label": "Notes del mapa" });
+  mapa = { byId, graf, dibuix, cerca, notes };
+  $("#view-mapa").replaceChildren(
+    el("div", { class: "mapa-full" },
+      el("header", { class: "page-head" }, el("h1", { class: "title", text: "Mapa del curs" }), cerca.node),
+      el("figure", {}, dibuix.node, llegenda())),
+    notes,
+    el("section", { class: "mapa-full mapa-llista" },
+      el("h2", { text: "Els mateixos resultats, en llista" }),
+      ...bandes(items.filter(esMarca).map((it) => ({ id: it.id, motius: [] })), byId, true,
+        (tema) => `Tema ${tema}. ${teoria.temes.find((t) => t.tema === tema).titol}`)));
+}
 
-  const cap = id && !exercici && byId[id].num != null
-    ? el("h1", { class: "title" }, el("span", { class: "doc-label", text: titol }), math(el("span", { text: byId[id].nom ? `. ${byId[id].nom}` : "" })))
-    : el("h1", { class: "title", text: titol });
-  const parts = [el("header", { class: "page-head" }, cap, cercaMapa(items, llistes))];
-  if (!id) {
-    parts.push(el("p", { class: "mapa-intro", text: "Tria un resultat i veuràs en què es recolza i on es fa servir. Tria un exercici i veuràs què cal saber abans de començar-lo." }));
-    const teoremes = items.filter((it) => it.num != null && (it.tipus === "teorema" || (it.nom || "").startsWith("Teorema")));
-    parts.push(el("section", { class: "mapa-inici" },
-      el("h2", { text: "Els teoremes del curs" }),
-      ...bandes(teoremes.map((it) => ({ id: it.id, motius: [] })), byId)));
-    root.replaceChildren(...parts);
-    return;
-  }
+function llegenda() {
+  const mostra = (cls, ...fills) => svgEl("svg", { class: "mapa-mostra", viewBox: "0 0 26 14", "aria-hidden": "true" }, svgEl("g", { class: cls }, ...fills));
+  const punt = () => svgEl("circle", { cx: 13, cy: 7, r: 5, class: "marca" });
+  const ratlla = (cls) => svgEl("path", { d: "M1 12C1 1 25 1 25 12", class: `arc ${cls}` });
+  return el("figcaption", { class: "mapa-llegenda" },
+    ...[[mostra("demostrat", punt()), "resultat demostrat"], [mostra("definicio", punt()), "definició"],
+      [mostra("arcs", ratlla("fons")), "una cita"],
+      [mostra("arcs", ratlla("amunt")), "en què es recolza"], [mostra("arcs", ratlla("avall")), "on es fa servir"],
+      [mostra("arcs", ratlla("amunt proposta")), "proposta sense revisar"]]
+      .map(([dibuix, text]) => el("span", {}, dibuix, text)),
+    el("span", { text: "Com més gran és la marca, més cops es fa servir." }));
+}
 
-  const directes = (l) => l.filter((n) => n.motius.length);
-  const lluny = (l) => l.filter((n) => !n.motius.length);
-  parts.push(...(exercici ? await enunciatMapa(id, exercici) : [textMapa(byId[id])]));
-  if (req !== routeReq) return;
-  parts.push(tiraMapa(teoria.temes, exercici ? null : id, veins));
+/* ---------- The notes beside the drawing ---------- */
 
-  const columna = (titolCol, buit, veinsCol, resum) => {
-    const mes = lluny(veinsCol);
-    return el("section", { class: "mapa-col" },
-      el("h2", { text: titolCol }),
-      directes(veinsCol).length ? perTemes(directes(veinsCol), byId) : el("p", { class: "muted", text: buit }),
-      mes.length ? el("details", { class: "mapa-lluny" }, el("summary", { text: resum(mes.length) }), perTemes(mes, byId)) : null);
-  };
-  const cols = [exercici
-    ? columna("Què cal saber abans", "L'enunciat no fa servir cap noció dels apunts.", veins.necessita, (n) => `I, darrere d'això, ${n} més`)
-    : columna("En què es recolza", "No es recolza en cap altre resultat dels apunts.", veins.necessita, (n) => `I, darrere d'aquests, ${n} més`)];
-  if (!exercici) {
-    cols.push(columna("On es fa servir", "Cap altre resultat dels apunts no el fa servir.", veins.serveix, (n) => `I, a través d'aquests, ${n} més`));
-  }
-  parts.push(el("div", { class: "mapa-cols" }, ...cols));
-  if (veins.exercicis.length) parts.push(exercicisMapa(veins.exercicis));
-  root.replaceChildren(...parts);
+function notesMapaInici() {
+  const { byId, graf } = mapa;
+  const cops = (id) => graf.serveix[id].length;
+  const primers = Object.keys(graf.serveix).filter((id) => esMarca(byId[id])).sort((a, b) => cops(b) - cops(a)).slice(0, 8);
+  return [
+    el("h2", { text: "Què es recolza en què" }),
+    el("p", { text: "Tria un resultat i veuràs en què es recolza i on es fa servir. Si cerques un exercici, veuràs què cal saber abans de començar-lo." }),
+    el("h3", { text: "El que més es fa servir" }),
+    el("ol", { class: "mapa-primers" }, ...primers.map((id) => el("li", {},
+      el("a", { href: `#/teoria/mapa/${id}`, text: nomMapa(byId[id]) }), el("span", { text: `${cops(id)} cops` })))),
+  ];
+}
+
+function notesMapaCap(etiqueta, nom) {
+  return el("header", { class: "mapa-notes-cap" },
+    el("h2", {}, el("span", { class: "doc-label", text: etiqueta }), nom ? math(el("span", { text: `. ${nom}` })) : null),
+    el("a", { class: "icon-btn", href: "#/teoria/mapa", "aria-label": "Torna al mapa sencer", text: "×" }));
+}
+
+function notesMapaResultat(it, { necessita, serveix, exercicis }) {
+  return [
+    it.num != null ? notesMapaCap(nomResultat(it), it.nom && nomMapa(it)) : notesMapaCap(nomMapa(it)),
+    textMapa(it),
+    veinsMapa("En què es recolza", "No es recolza en cap altre resultat dels apunts.", necessita, (n) => `I, darrere d'aquests, ${n} més`),
+    veinsMapa("On es fa servir", "Cap altre resultat dels apunts no el fa servir.", serveix, (n) => `I, a través d'aquests, ${n} més`),
+    exercicis.length ? exercicisMapa(exercicis) : null].filter(Boolean);
+}
+
+function notesMapaExercici({ curt, tema }, enunciat, { necessita }) {
+  return [
+    notesMapaCap(`${curt} del Tema ${tema}`), ...enunciat,
+    veinsMapa("Què cal saber abans", "L'enunciat no fa servir cap noció dels apunts.", necessita, (n) => `I, darrere d'això, ${n} més`)];
+}
+
+function veinsMapa(titol, buit, veins, resum) {
+  // Those beside it, with the words that put them there; those further away, folded.
+  const directes = veins.filter((n) => n.motius.length), lluny = veins.filter((n) => !n.motius.length);
+  return el("section", {},
+    el("h3", { text: titol }),
+    ...(directes.length ? bandes(directes, mapa.byId, directes.length >= MOLTS) : [el("p", { class: "muted", text: buit })]),
+    lluny.length ? el("details", { class: "mapa-lluny" }, el("summary", { text: resum(lluny.length) }), ...bandes(lluny, mapa.byId, lluny.length >= MOLTS)) : null);
 }
 
 function textMapa(it) {
-  const body = el("div", { class: "result-body mapa-text", "data-cites": it.tema });
+  const body = el("div", { class: "result-body", "data-cites": it.tema });
   const d = el("details", {}, el("summary", { text: `Llegeix-ne el text (Tema ${it.tema}, pàg. ${it.pagina})` }), body);
   llegeixEnObrir(d, body, it);
   return d;
@@ -96,7 +166,7 @@ function cercaMapa(items, llistes) {
   const trobats = el("ul", { class: "mapa-trobats hidden", id: "mapa-trobats" });
   const cap = el("p", { class: "muted", role: "status" });
   const tot = [
-    ...items.filter((it) => it.num != null).map((it) => ({ id: it.id, nom: it.nom, etiqueta: it.etiqueta, clau: plana(`${it.etiqueta} ${it.nom || ""} ${it.id}`) })),
+    ...items.filter((it) => it.num != null).map((it) => ({ id: it.id, nom: it.nom && nomMapa(it), etiqueta: it.etiqueta, clau: plana(`${it.etiqueta} ${it.nom || ""} ${it.id}`) })),
     ...llistes.flatMap((l) => l.exercicis).filter((id) => EXERCICI.test(id)).map((id) => {
       const { curt, tema } = nomExercici(id);
       return { id, etiqueta: `${curt} (Tema ${tema})`, clau: plana(`${curt} (tema ${tema}) ${id} ${id.slice(1).replace("-", ".")}`) };
@@ -104,12 +174,13 @@ function cercaMapa(items, llistes) {
   ];
   camp.addEventListener("input", () => {
     const paraules = plana(camp.value).split(/\s+/).filter(Boolean);
-    const bons = paraules.length ? tot.filter((x) => paraules.every((p) => x.clau.includes(p))).slice(0, 8) : [];
+    const tots = paraules.length ? tot.filter((x) => paraules.every((p) => x.clau.includes(p))) : [];
+    const bons = tots.slice(0, 8);
     trobats.replaceChildren(...bons.map((x) => el("li", {},
       el("a", { href: `#/teoria/mapa/${x.id}` }, el("span", { class: "mapa-etiqueta", text: x.etiqueta }), x.nom ? math(el("span", { text: x.nom })) : null))));
     trobats.classList.toggle("hidden", !bons.length);
-    cap.textContent = !paraules.length ? "" : bons.length ? `${bons.length} ${bons.length === 1 ? "coincidència" : "coincidències"}` : "Cap resultat ni exercici amb aquest nom.";
-    cap.classList.toggle("sr-only", bons.length > 0);
+    cap.textContent = !paraules.length ? "" : bons.length ? `${tots.length > bons.length ? `${bons.length} de ` : ""}${tots.length} ${tots.length === 1 ? "coincidència" : "coincidències"}` : "Cap resultat ni exercici amb aquest nom.";
+    cap.classList.toggle("sr-only", bons.length > 0 && bons.length === tots.length);
   });
   camp.addEventListener("keydown", (e) => {
     if (e.key === "Enter") trobats.querySelector("a")?.click();
@@ -120,30 +191,25 @@ function cercaMapa(items, llistes) {
   });
   camp.addEventListener("focus", () => trobats.classList.toggle("hidden", !trobats.children.length));
   trobats.addEventListener("mousedown", (e) => e.preventDefault());  // Safari does not focus a pressed link: the list would close first
-  return cerca;
+  return { node: cerca, buida() { camp.value = ""; camp.dispatchEvent(new Event("input")); } };
 }
 
 const MOLTS = 15;  // from here on a list shows its topics closed, with how many each one has
 
-function perTemes(veins, byId) {
-  return el("div", { class: "mapa-bandes" }, ...bandes(veins, byId, veins.length >= MOLTS));
-}
-
-function bandes(veins, byId, plegades = false) {
+function bandes(veins, byId, plegades = false, titol = (tema, n) => `Tema ${tema}: ${n}`) {
   // One band per topic, in the order of the notes.
   const temes = Map.groupBy(veins, (n) => byId[n.id].tema);
   const fila = (n) => {
     const it = byId[n.id];
-    return el("li", {},
-      el("a", { href: `#/teoria/mapa/${n.id}` },
-        el("span", { class: "mapa-etiqueta", text: etiquetaCurta(it.etiqueta).replace(/^Apunts del Tema \d+, §?$|^Apunts del Tema \d+, /, "") }),
-        it.nom ? math(el("span", { text: it.nom })) : null),
-      n.motius.length ? math(el("p", { class: "mapa-motiu", text: motiu(n) })) : null);
+    return el("li", {}, el("a", { href: `#/teoria/mapa/${n.id}` },
+      el("span", { class: "mapa-etiqueta", text: etiquetaCurta(it.etiqueta).replace(/^Apunts del Tema \d+, §?$|^Apunts del Tema \d+, /, "") }), " ",
+      it.nom ? math(el("span", { text: nomMapa(it) })) : null,
+      n.motius.length ? math(el("span", { class: "mapa-motiu", text: motiu(n) })) : null));
   };
   return [...temes].map(([tema, l]) => {
     const files = el("ul", {}, ...l.map(fila));
-    if (!plegades || temes.size === 1) return el("section", { class: "mapa-banda" }, el("h3", { text: `Tema ${tema}` }), files);
-    return el("details", { class: "mapa-banda plegada" }, el("summary", { text: `Tema ${tema}: ${l.length}` }), files);
+    if (!plegades || temes.size === 1) return el("section", { class: "mapa-banda" }, el("h4", { text: `Tema ${tema}` }), files);
+    return el("details", { class: "mapa-banda plegada" }, el("summary", {}, math(el("span", { text: titol(tema, l.length) }))), files);
   });
 }
 
@@ -156,60 +222,7 @@ function motiu(n) {
 function exercicisMapa(exercicis) {
   const temes = Map.groupBy(exercicis, (n) => nomExercici(n.id).tema);
   return el("section", { class: "mapa-exercicis" },
-    el("h2", { text: "Exercicis on cal saber-ho" }),
+    el("h3", { text: "Exercicis on cal saber-ho" }),
     ...[...temes].map(([tema, l]) => el("p", {}, el("span", { class: "mapa-tema", text: `Tema ${tema}` }),
       ...l.map((n) => el("a", { href: nomExercici(n.id).href, title: n.motius[0], text: nomExercici(n.id).curt.replace("Exercici ", "") })))));
-}
-
-/* The notes as a line: a mark per result, a gap between topics. Arcs above go to what the chosen one rests on, arcs below to
-   what rests on it; the marks further away are only darker. Hidden from screen readers: the lists say it in words. */
-function tiraMapa(temes, triat, { necessita, serveix }) {
-  const PAS = 4, BUIT = 14, ALT = 84;
-  const NS = "http://www.w3.org/2000/svg";
-  const svg = (tag, attrs) => {
-    const n = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-    return n;
-  };
-  const lloc = {};
-  const fills = [];
-  let x = 6;
-  const temaX = temes.map((t) => {
-    const inici = x;
-    for (const it of t.items) { lloc[it.id] = x; x += PAS; }
-    const fi = x - PAS;
-    x += BUIT;
-    return [t.tema, inici, fi];
-  });
-  const ample = x - BUIT + 2;
-  const amunt = Object.fromEntries(necessita.map((n) => [n.id, n]));
-  const avall = Object.fromEntries(serveix.map((n) => [n.id, n]));
-  const baix = triat ? ALT : 0;  // an exercise is not in the notes: nothing rests on it
-  const y = ALT;
-  for (const [id, cx] of Object.entries(lloc)) {
-    const n = amunt[id] || avall[id];
-    const classe = id === triat ? "triat" : n ? (n.motius.length ? "prop" : "lluny") : "";
-    fills.push(svg("line", { x1: cx, x2: cx, y1: y - (classe ? 7 : 4), y2: y + (classe ? 7 : 4), class: `marca ${classe}` }));
-  }
-  const des = triat ? lloc[triat] : null;
-  if (des != null) {
-    for (const [l, sentit] of [[necessita, -1], [serveix, 1]]) {
-      for (const n of l) {
-        if (!n.motius.length) continue;
-        const a = lloc[n.id];
-        const h = Math.min(ALT - 12, 14 + Math.abs(a - des) * 0.16) * sentit;
-        fills.push(svg("path", { d: `M ${des} ${y + 8 * sentit} C ${des} ${y + 8 * sentit + h * 1.2}, ${a} ${y + 8 * sentit + h * 1.2}, ${a} ${y + 8 * sentit}`, class: `arc${n.proposta ? " proposta" : ""}` }));
-      }
-    }
-  }
-  const dibuix = svg("svg", { viewBox: `0 ${triat ? 0 : ALT - 12} ${ample} ${(triat ? ALT : 12) + (baix || 12)}`, preserveAspectRatio: "none", "aria-hidden": "true", class: "mapa-tira-svg" });
-  dibuix.append(...fills);
-  const noms = el("div", { class: "mapa-tira-temes", "aria-hidden": "true" }, ...temaX.map(([tema, a, b]) => {
-    const s = el("span", { text: `Tema ${tema}` });
-    s.style.left = `${(100 * (a + b)) / 2 / ample}%`;
-    return s;
-  }));
-  return el("figure", { class: `mapa-tira${triat ? "" : " curta"}` }, dibuix, noms,
-    triat ? el("figcaption", { text: "Els apunts en línia, del Tema 1 al 6. Amunt, en què es recolza; avall, on es fa servir." })
-      : el("figcaption", { text: "Els apunts en línia, del Tema 1 al 6, amb el que cal saber marcat." }));
 }

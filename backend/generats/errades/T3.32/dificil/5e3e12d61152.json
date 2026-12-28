@@ -1,0 +1,429 @@
+{
+  "id": "5e3e12d61152",
+  "exercici": "T3.32",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "(Regla de Leibniz.) Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$ de classe $\\mathcal{C}^1(\\Omega)$, amb $\\Omega$ obert. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables.",
+        "La funció $F(y)=\\displaystyle\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "fragments_errats": [
+        "(Regla de Leibniz.) Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$ de classe $\\mathcal{C}^1(\\Omega)$, amb $\\Omega$ obert. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables.",
+        "La funció $F(y)=\\displaystyle\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "és de classe $\\mathcal{C}^1$ a $(c,d)$",
+        "inici": 210,
+        "fi": 248,
+        "tipus": "conclusio",
+        "explicacio": "La derivabilitat de $u$ i $v$ no implica que les seves derivades siguin contínues, de manera que $G'$ tampoc no ha de ser contínua. Per exemple, amb $f\\equiv1$, $a=0$, $b=1$, $(c,d)=(-1,1)$, $v\\equiv1$ i $u(0)=1/2$, $u(y)=1/2+(y^2/4)\\sin(1/y)$ si $y\\ne0$, tenim $u(y)\\in[0,1]$ i $G=1-u$, però $G'$ no és contínua a $0$ pel terme $\\cos(1/y)$.",
+        "correccio": "Els apunts només conclouen que $G$ és derivable a $(c,d)$ i donen la fórmula de $G'(y)$; no afirmen que $G$ sigui de classe $\\mathcal{C}^1$.",
+        "pista": "Quines hipòtesis es fan sobre $u$ i $v$, i en quins termes de la fórmula de $G'(y)$ intervenen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat i la fórmula de Leibniz són correctes, excepte per l'afirmació injustificada i, en general, falsa que $G$ és de classe $\\mathcal{C}^1$; només se'n pot assegurar la derivabilitat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$",
+            "defensa": "Es podria intentar justificar la regularitat $\\mathcal{C}^1$ amb la fórmula donada per a $G'$, però aquesta conté $u'(y)$ i $v'(y)$, que no han de ser contínues perquè només se suposa que $u$ i $v$ són derivables. De fet, prenguem $a=0$, $b=1$, $c=-1$, $d=1$, $f(x,y)=1$, $u(y)=0$ i $v(0)=1/2$, $v(y)=1/2+(1/4)y^2\\sin(1/y)$ si $y\\ne0$. Aleshores $u,v:(-1,1)\\to[0,1]$ són derivables, però $v'$ no és contínua en $0$. Com que $G(y)=v(y)$, tampoc $G$ és de classe $\\mathcal{C}^1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Les hipòtesis només garanteixen que $G$ és derivable, no que sigui de classe $\\mathcal{C}^1$. Per concloure aquesta regularitat caldria, per exemple, suposar que $u$ i $v$ són de classe $\\mathcal{C}^1$. La fórmula indicada per a $G'$ sí que és correcta sota les hipòtesis escrites."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13531,
+              "input_tokens": 6003,
+              "output_tokens": 1638,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6246,
+              "input_tokens": 3473,
+              "output_tokens": 763,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és de classe $\\mathcal{C}^1$ a $(c,d)$",
+                "defensa": "Es podria intentar justificar la regularitat $\\mathcal{C}^1$ amb la fórmula donada per a $G'$, però aquesta conté $u'(y)$ i $v'(y)$, que no han de ser contínues perquè només se suposa que $u$ i $v$ són derivables. De fet, prenguem $a=0$, $b=1$, $c=-1$, $d=1$, $f(x,y)=1$, $u(y)=0$ i $v(0)=1/2$, $v(y)=1/2+(1/4)y^2\\sin(1/y)$ si $y\\ne0$. Aleshores $u,v:(-1,1)\\to[0,1]$ són derivables, però $v'$ no és contínua en $0$. Com que $G(y)=v(y)$, tampoc $G$ és de classe $\\mathcal{C}^1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les hipòtesis només garanteixen que $G$ és derivable, no que sigui de classe $\\mathcal{C}^1$. Per concloure aquesta regularitat caldria, per exemple, suposar que $u$ i $v$ són de classe $\\mathcal{C}^1$. La fórmula indicada per a $G'$ sí que és correcta sota les hipòtesis escrites."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3032,
+              "input_tokens": 1404,
+              "output_tokens": 216,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas estableix la regularitat de $G$, i és força habitual confondre \\\"derivable\\\" amb \\\"de classe $\\mathcal{C}^1$\\\". Amb $u$ i $v$ només derivables, no es pot garantir la continuïtat de $G'$, de manera que un alumne podria fer naturalment aquest reforç injustificat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 23237,
+              "input_tokens": 6002,
+              "output_tokens": 2454,
+              "cached_tokens": 5838
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9159,
+              "input_tokens": 3505,
+              "output_tokens": 1042,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Recíprocament, si aquesta identitat val per a tot $y\\in(c,d)$, aleshores $f$ és de classe $\\mathcal{C}^1(\\Omega)$.",
+                "defensa": "Sota la lectura estrictament literal de tot l’enunciat, ja s’ha suposat al fragment 1 que $f\\in\\mathcal{C}^1(\\Omega)$, de manera que aquesta implicació és certa però tautològica i no constitueix cap recíproc. Si, com indica el mot «Recíprocament», es pretén eliminar aquesta hipòtesi i deduir-la de la identitat, l’afirmació és falsa. Per exemple, amb $\\Omega=\\mathbb{R}^2$, $a=0$, $b=1$ i $f(x,y)=|x-1/2|$, tenim $F(y)=\\int_0^1|x-1/2|\\,dx=1/4$ i $F'(y)=0=\\int_0^1\\frac{\\partial f}{\\partial y}(x,y)\\,dx$ per a tot $y$, però $f$ no és de classe $\\mathcal{C}^1$ perquè no és derivable respecte de $x$ quan $x=1/2$. Per tant, la defensa del pas com a autèntic recíproc no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de Leibniz només estableix la implicació des de la regularitat $\\mathcal{C}^1$ fins a la derivació sota el signe integral; no n’estableix el recíproc. La identitat integral només aporta informació agregada sobre la dependència en $y$ i no permet deduir ni tan sols la derivabilitat respecte de $x$, i encara menys que totes les derivades parcials siguin contínues. A més, mantenint literalment la hipòtesi inicial $f\\in\\mathcal{C}^1(\\Omega)$, la frase no és un recíproc sinó una conclusió redundant."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2242,
+              "input_tokens": 1454,
+              "output_tokens": 161,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia d'enunciar la derivació sota el signe integral; afegir-ne un recíproc sobre la regularitat global de $f$ no és necessari ni segueix el fil de la regla. Un alumne difícilment introduiria espontàniament aquesta afirmació, que a més pretén deduir una propietat a tot $\\Omega$ d'una identitat integrada sobre un rectangle.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («si aquesta identitat val per a tot $y\\in(c,d)$, aleshores $f$ és de classe $\\mathcal{C}^1(\\Omega)$») és artificial: El pas només havia d'enunciar la derivació sota el signe integral; afegir-ne un recíproc sobre la regularitat global de $f$ no és necessari ni segueix el fil de la regla. Un alumne difícilment introduiria espontàniament aquesta afirmació, que a més pretén deduir una propietat a tot $\\Omega$ d'una identitat integrada sobre un rectangle. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11085,
+              "input_tokens": 6000,
+              "output_tokens": 1276,
+              "cached_tokens": 5838
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12409,
+              "input_tokens": 3472,
+              "output_tokens": 1467,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables en algun punt de $(c,d)$",
+                "defensa": "Es podria intentar interpretar que la conclusió sobre $G$ només es vol en els punts on $u$ i $v$ són derivables, però el fragment 2 afirma que $G$ és derivable a tot $(c,d)$. A més, la hipòtesi escrita permet funcions no derivables en altres punts. Per exemple, amb $(c,d)=(0,2)$, $[a,b]=[0,1]$, $u(y)=0$ i $v(y)=|y-1|$, totes dues són derivables en algun punt però $v$ no és derivable a $y=1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La regla de Leibniz enunciada requereix que $u$ i $v$ siguin derivables a tot l'interval $(c,d)$, no només en algun punt. La hipòtesi ha estat afeblida i ja no permet concloure que $G$ sigui derivable a tot $(c,d)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "A més, la funció $G(y)=\\displaystyle\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+                "defensa": "La conclusió seria correcta si $u$ i $v$ fossin derivables a tot $(c,d)$. Amb les hipòtesis escrites, però, prenguem $f(x,y)=1$, $u(y)=0$ i $v(y)=|y-1|$ en $(0,2)$, amb $[a,b]=[0,1]$ i, per exemple, $\\Omega=\\mathbb{R}^2$. Aleshores $G(y)=|y-1|$, que no és derivable a $y=1$, i en aquest punt tampoc no existeix $v'(1)$ per aplicar la fórmula. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació sobre $G$ hereta l'afebliment incorrecte de la hipòtesi del fragment 1. Amb funcions $u,v$ derivables només en algun punt, $G$ no ha de ser derivable a tot l'interval i la fórmula ni tan sols està definida als punts on no existeixen $u'$ o $v'$. L'afirmació anterior sobre $F$, en canvi, és correcta i no depèn de $u$ ni de $v$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3484,
+              "input_tokens": 1400,
+              "output_tokens": 284,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia les hipòtesis necessàries perquè la fórmula valgui per a tot $y\\in(c,d)$, de manera que cal que $u$ i $v$ siguin derivables a tot l'interval. Un alumne podria confondre una afirmació puntual amb una d global, però mantenir després la conclusió a tot $(c,d)$ fa que l'afegit «en algun punt» resulti força desconnectat.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («dues funcions derivables en algun punt de $(c,d)$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («dues funcions derivables en algun punt de $(c,d)$») és artificial: El pas enuncia les hipòtesis necessàries perquè la fórmula valgui per a tot $y\\in(c,d)$, de manera que cal que $u$ i $v$ siguin derivables a tot l'interval. Un alumne podria confondre una afirmació puntual amb una d global, però mantenir després la conclusió a tot $(c,d)$ fa que l'afegit «en algun punt» resulti força desconnectat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Fixem $y\\in(c,d)$ i prenem $h\\neq0$ prou petit perquè $y+h\\in(c,d)$. Aleshores, $\\displaystyle\\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{f(x,y+h)-f(x,y)}{h}-\\frac{\\partial f}{\\partial y}(x,y)\\right|\\,dx$.",
+        "Per a cada $x\\in[a,b]$, el teorema del valor mitjà aplicat a $f(x,\\cdot)$ dona un punt $\\xi_{h,x}$ entre $y$ i $y+h$ tal que $\\displaystyle\\frac{f(x,y+h)-f(x,y)}{h}=\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})$. Per tant, $\\displaystyle\\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})-\\frac{\\partial f}{\\partial y}(x,y)\\right|\\,dx$, i així queda establerta l'estimació del quocient incremental."
+      ],
+      "fragments_errats": [
+        "Fixem $y\\in(c,d)$ i prenem $h\\neq0$ prou petit perquè $y+h\\in(c,d)$. Aleshores, $\\displaystyle\\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{f(x,y+h)-f(x,y)}{h}-\\frac{\\partial f}{\\partial y}(x,y)\\right|\\,dx$.",
+        "Per a cada $x\\in[a,b]$, el teorema del valor mitjà aplicat a $f(x,\\cdot)$ dona un punt $\\xi_{h,x}$ entre $y$ i $y+h$ tal que $\\displaystyle\\frac{f(x,y+h)-f(x,y)}{h}=\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})$. Per tant, $\\displaystyle\\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})-\\frac{\\partial f}{\\partial y}(x,y)\\right|\\,dx$, i així queda establerta l'existència del límit del quocient incremental."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "queda establerta l'existència del límit del quocient incremental",
+        "inici": 431,
+        "fi": 495,
+        "tipus": "pas_injustificat",
+        "explicacio": "La desigualtat obtinguda només acota l'error mitjançant una integral, però encara no prova que aquesta integral tendeixi a zero quan $h\\to0$. Cal un control uniforme en $x$ de la diferència de derivades parcials, que s'obté després mitjançant la continuïtat uniforme.",
+        "correccio": "Els apunts conclouen aquí únicament que queda establerta l'estimació del quocient incremental; l'existència del límit es dedueix a la part següent.",
+        "pista": "Què s'ha demostrat fins aquí sobre l'última integral quan $h\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les desigualtats i l'aplicació del teorema del valor mitjà són correctes, però la conclusió final és prematura: falta controlar uniformement l'integrand i fer-lo tendir a zero.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i així queda establerta l'existència del límit del quocient incremental.",
+            "defensa": "Com que \\(\\xi_{h,x}\\) és entre \\(y\\) i \\(y+h\\), tenim \\(|\\xi_{h,x}-y|\\leq |h|\\). La conclusió es podria completar observant que \\(\\partial f/\\partial y\\) és uniformement contínua en un rectangle compacte que contingui tots aquests punts; aleshores l'integrand tendiria uniformement a zero i la integral també. Tanmateix, aquesta uniformitat ni s'invoca ni es demostra, i la desigualtat escrita per si sola no implica que el membre dret tendeixi a zero. La defensa no aguanta tal com està redactat el pas.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'aplicació del teorema del valor mitjà només proporciona punts \\(\\xi_{h,x}\\) que depenen de \\(x\\) i de \\(h\\). Per concloure que el quocient incremental té límit cal justificar que la integral del membre dret tendeix a zero quan \\(h\\to0\\), emprant la continuïtat uniforme de \\(\\partial f/\\partial y\\) sobre un compacte i una estimació uniforme en \\(x\\). Aquesta argumentació essencial ha estat omesa, de manera que l'existència del límit encara no ha quedat establerta pels passos escrits."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11081,
+              "input_tokens": 6003,
+              "output_tokens": 1182,
+              "cached_tokens": 5838
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5241,
+              "input_tokens": 3764,
+              "output_tokens": 614,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per a cada $x\\in[a,b]$, el teorema del valor mitjà aplicat a $f(x,\\cdot)$ dona un punt $\\xi_{h,x}\\in(y,y+h)$ tal que $\\displaystyle\\frac{f(x,y+h)-f(x,y)}{h}=\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})$.",
+                "defensa": "Si $h>0$, el teorema del valor mitjà dona efectivament $\\xi_{h,x}\\in(y,y+h)$ i la igualtat indicada. Però el fragment 1 també admet $h<0$; en aquest cas, $(y,y+h)$ és buit amb la notació usual d'interval i el punt proporcionat pel teorema pertany a $(y+h,y)$. Per tant, la defensa no aguanta per a tots els $h$ considerats.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Cal escriure que $\\xi_{h,x}$ és un punt estrictament comprès entre $y$ i $y+h$, és a dir, $\\xi_{h,x}\\in(\\min\\{y,y+h\\},\\max\\{y,y+h\\})$. L'afirmació $\\xi_{h,x}\\in(y,y+h)$ és falsa quan $h<0$. La igualtat obtinguda mitjançant el teorema del valor mitjà i l'estimació posterior continuen sent correctes amb aquesta rectificació."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3151,
+              "input_tokens": 1742,
+              "output_tokens": 269,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema del valor mitjà i ha de situar \\(\\xi_{h,x}\\) entre \\(y\\) i \\(y+h\\). És molt típic escriure \\((y,y+h)\\) oblidant que \\(h\\) també pot ser negatiu, cas en què aquest interval és buit.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («dona un punt $\\xi_{h,x}\\in(y,y+h)$ tal que») es veu sense entendre el pas: El pas aplica el teorema del valor mitjà i ha de situar \\(\\xi_{h,x}\\) entre \\(y\\) i \\(y+h\\). És molt típic escriure \\((y,y+h)\\) oblidant que \\(h\\) també pot ser negatiu, cas en què aquest interval és buit. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7782,
+              "input_tokens": 6002,
+              "output_tokens": 762,
+              "cached_tokens": 5838
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11785,
+              "input_tokens": 3771,
+              "output_tokens": 1196,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i així queda establerta l'existència del límit del quocient incremental.",
+                "defensa": "Com que \\(\\xi_{h,x}\\) és entre \\(y\\) i \\(y+h\\), tenim \\(|\\xi_{h,x}-y|\\leq |h|\\). La conclusió es podria completar observant que \\(\\partial f/\\partial y\\) és uniformement contínua en un rectangle compacte que contingui tots aquests punts; aleshores l'integrand tendiria uniformement a zero i la integral també. Tanmateix, aquesta uniformitat ni s'invoca ni es demostra, i la desigualtat escrita per si sola no implica que el membre dret tendeixi a zero. La defensa no aguanta tal com està redactat el pas.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'aplicació del teorema del valor mitjà només proporciona punts \\(\\xi_{h,x}\\) que depenen de \\(x\\) i de \\(h\\). Per concloure que el quocient incremental té límit cal justificar que la integral del membre dret tendeix a zero quan \\(h\\to0\\), emprant la continuïtat uniforme de \\(\\partial f/\\partial y\\) sobre un compacte i una estimació uniforme en \\(x\\). Aquesta argumentació essencial ha estat omesa, de manera que l'existència del límit encara no ha quedat establerta pels passos escrits."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2629,
+              "input_tokens": 1748,
+              "output_tokens": 184,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas pretén demostrar que el quocient incremental convergeix, però l'estimació obtinguda encara s'ha de combinar amb la continuïtat uniforme de \\(\\partial f/\\partial y\\) en un compacte per provar que el membre dret tendeix a zero. És força típic que un alumne doni la conclusió prematurament i ometi aquest argument d'uniformitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 27196,
+              "input_tokens": 5999,
+              "output_tokens": 2880,
+              "cached_tokens": 5838
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9300,
+              "input_tokens": 3796,
+              "output_tokens": 873,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i així queda establert que $F$ és derivable i que $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$",
+                "defensa": "Les hipòtesis permeten completar la prova: com que $\\frac{\\partial f}{\\partial y}$ és contínua sobre el compacte $[a,b]\\times[c,d]$, és uniformement contínua; a més, $|\\xi_{h,x}-y|\\leq |h|$. Això permet acotar uniformement l'integrand i demostrar que el membre dret tendeix a zero. Tanmateix, cap d'aquests passos apareix escrit, i la desigualtat obtinguda per si sola no implica que el membre dret tendeixi a zero. La defensa no aguanta com a justificació del que s'ha escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivabilitat i la fórmula de la derivada encara no han quedat establertes. Cal provar que $\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})-\\frac{\\partial f}{\\partial y}(x,y)\\right|\\,dx\\to0$ quan $h\\to0$. La continuïtat puntual no basta directament perquè $x$ i $\\xi_{h,x}$ varien; s'ha d'invocar la continuïtat uniforme de $\\frac{\\partial f}{\\partial y}$ sobre el rectangle compacte i usar $|\\xi_{h,x}-y|\\leq|h|$ per obtenir una fita uniforme en $x$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2255,
+              "input_tokens": 1768,
+              "output_tokens": 160,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’obtenir una estimació del quocient incremental per després demostrar que el membre dret tendeix a zero, emprant la continuïtat uniforme de \\(\\partial f/\\partial y\\) en un compacte. És molt típic que un alumne doni per acabada la prova immediatament després de l’estimació i ometi aquest argument de convergència uniforme.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimació",
+      "pas": "",
+      "fragments": [
+        "Si $a=b$, la conclusió és immediata; suposem, doncs, que $a<b$. Com que $\\displaystyle\\frac{\\partial f}{\\partial y}$ és contínua sobre el compacte $[a,b]\\times[c,d]$, és uniformement contínua: donat $\\varepsilon>0$, existeix $\\delta_1>0$ tal que $|y'-y|<\\delta_1$ implica $\\displaystyle\\left|\\frac{\\partial f}{\\partial y}(x,y')-\\frac{\\partial f}{\\partial y}(x,y)\\right|<\\frac{\\varepsilon}{b-a}$ per a tot $x\\in[a,b]$.",
+        "Prenent $|h|<\\delta_1$ i prou petit perquè $y+h\\in(c,d)$, tenim $|\\xi_{h,x}-y|\\leq|h|<\\delta_1$ i, per tant, $\\displaystyle\\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|<\\int_a^b\\frac{\\varepsilon}{b-a}\\,dx=\\varepsilon$. Així, $\\displaystyle F'(y)=\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$, i queda establert l'apartat (i)."
+      ]
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Per a l'apartat (ii), considerem $F:[a,b]\\times[a,b]\\times[c,d]\\to\\mathbb{R}$ definida per $\\displaystyle F(u,v,y)=\\int_u^v f(x,y)\\,dx$. Pel teorema fonamental del càlcul i per l'apartat (i), $\\displaystyle\\frac{\\partial F}{\\partial u}(u,v,y)=-f(u,y)$, $\\displaystyle\\frac{\\partial F}{\\partial v}(u,v,y)=f(v,y)$ i $\\displaystyle\\frac{\\partial F}{\\partial y}(u,v,y)=\\int_u^v\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+        "Aquestes tres derivades parcials són contínues perquè $f$ i $\\displaystyle\\frac{\\partial f}{\\partial y}$ són contínues. Així, queda establert que $F$ és de classe $\\mathcal{C}^1$ i que $\\displaystyle JF(u,v,y)=\\left(-f(u,y)\\quad f(v,y)\\quad\\int_u^v\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right)$."
+      ],
+      "fragments_errats": [
+        "Per a l'apartat (ii), considerem $F:[a,b]\\times[a,b]\\times[c,d]\\to\\mathbb{R}$ definida per $\\displaystyle F(u,v,y)=\\int_u^v f(x,y)\\,dx$. Pel teorema fonamental del càlcul i per l'apartat (i), $\\displaystyle\\frac{\\partial F}{\\partial u}(u,v,y)=-f(u,y)$, $\\displaystyle\\frac{\\partial F}{\\partial v}(u,v,y)=f(v,y)$ i $\\displaystyle\\frac{\\partial F}{\\partial y}(u,v,y)=\\int_u^v\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+        "Com que $f$ i $\\displaystyle\\frac{\\partial f}{\\partial y}$ són contínues, cadascuna d'aquestes tres derivades parcials és contínua respecte de $u$, respecte de $v$ i respecte de $y$ per separat i, per tant, és contínua. Així, queda establert que $F$ és de classe $\\mathcal{C}^1$ i que $\\displaystyle JF(u,v,y)=\\left(-f(u,y)\\quad f(v,y)\\quad\\int_u^v\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "és contínua respecte de $u$, respecte de $v$ i respecte de $y$ per separat i, per tant, és contínua",
+        "inici": 119,
+        "fi": 218,
+        "tipus": "pas_injustificat",
+        "explicacio": "Una funció pot ser contínua en cada variable per separat i no ser contínua. Per exemple, $p(u,v)=\\frac{uv}{u^2+v^2}$, amb $p(0,0)=0$, és contínua en $u$ per a cada $v$ fixat i en $v$ per a cada $u$ fixat, però $p(t,t)=\\frac12$ per a tot $t\\neq0$, de manera que no és contínua a l'origen.",
+        "correccio": "Les tres derivades parcials són contínues com a funcions de $(u,v,y)$ perquè $f$ i $\\frac{\\partial f}{\\partial y}$ són contínues com a funcions de dues variables.",
+        "pista": "Què vol dir que una funció de diverses variables sigui contínua en un punt, i com es comprova aquí?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "és contínua respecte de $u$, respecte de $v$ i respecte de $y$ per separat i, per tant, és contínua",
+            "gravetat": "error",
+            "explicacio": "Una funció pot ser contínua en cada variable per separat i no ser contínua. Per exemple, $p(u,v)=\\frac{uv}{u^2+v^2}$, amb $p(0,0)=0$, és contínua en $u$ per a cada $v$ fixat i en $v$ per a cada $u$ fixat, però $p(t,t)=\\frac12$ per a tot $t\\neq0$, de manera que no és contínua a l'origen."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Composició",
+      "pas": "",
+      "fragments": [
+        "Definim $h:(c,d)\\to[a,b]\\times[a,b]\\times[c,d]$ per $h(y)=(u(y),v(y),y)$; aquesta funció és diferenciable i $Jh(y)=(u'(y),v'(y),1)^{T}$. Com que $G=F\\circ h$, la regla de la cadena dona $G'(y)=JF(h(y))\\,Jh(y)$.",
+        "En conseqüència, $\\displaystyle G'(y)=\\left(-f(u(y),y)\\quad f(v(y),y)\\quad\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right)\\begin{pmatrix}u'(y)\\\\v'(y)\\\\1\\end{pmatrix}=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. Per tant, queda establert l'apartat (ii) i completada la demostració de la regla de Leibniz."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració n’estableix correctament els dos apartats. Les reformulacions i condensacions efectuades són matemàticament equivalents a l’original.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 25142,
+          "input_tokens": 2710,
+          "output_tokens": 3443,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7883,
+          "input_tokens": 4032,
+          "output_tokens": 719,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431368.0272706
+}

@@ -1,0 +1,99 @@
+{
+  "id": "057670a0b238",
+  "exercici": "t2-9a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a les components",
+      "pas": "components",
+      "fragments": [
+        "Per a qualsevol punt $p\\in\\mathbb{R}^2$, la continuïtat de les dues components implica la de $F=(F_1,F_2)$ per l'àlgebra de límits. Recíprocament, si $F$ és contínua en $p$, aleshores $|F_i(q)-F_i(p)|\\leq\\|F(q)-F(p)\\|\\to0$ per a $i=1,2$.",
+        "Per tant, $F$ és contínua en $p$ si i només si $F_1$ i $F_2$ ho són, i el conjunt de discontinuïtats de $F$ és la unió dels conjunts de discontinuïtats de les components."
+      ],
+      "fragments_errats": [
+        "Si $F_1$ i $F_2$ són contínues en un punt $p\\in\\mathbb{R}^2$, aleshores $\\|F(q)-F(p)\\|=|F_1(q)-F_1(p)|+|F_2(q)-F_2(p)|\\to0$ quan $q\\to p$, i per tant $F=(F_1,F_2)$ és contínua en $p$. Recíprocament, si $F$ és contínua en $p$, aleshores $|F_i(q)-F_i(p)|\\leq\\|F(q)-F(p)\\|\\to0$ per a $i=1,2$.",
+        "Per tant, $F$ és contínua en $p$ si i només si $F_1$ i $F_2$ ho són, i el conjunt de discontinuïtats de $F$ és la unió dels conjunts de discontinuïtats de les components."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\|F(q)-F(p)\\|=|F_1(q)-F_1(p)|+|F_2(q)-F_2(p)|\\to0$",
+        "inici": 72,
+        "fi": 123,
+        "tipus": "calcul",
+        "explicacio": "La norma euclidiana és l'arrel de la suma dels quadrats, no la suma dels valors absoluts. Per exemple, si $F(q)-F(p)=(3,4)$, la norma és $5$ i la suma és $7$. La conclusió que $F$ és contínua és certa, perquè la norma sí que és menor o igual que la suma, però la igualtat és falsa.",
+        "correccio": "Cal escriure $\\|F(q)-F(p)\\|=\\sqrt{(F_1(q)-F_1(p))^2+(F_2(q)-F_2(p))^2}\\leq|F_1(q)-F_1(p)|+|F_2(q)-F_2(p)|\\to0$.",
+        "pista": "Escriu la norma d'un vector $(a,b)$ i comprova amb nombres concrets les relacions entre normes i valors absoluts que fa servir el pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\|F(q)-F(p)\\|=|F_1(q)-F_1(p)|+|F_2(q)-F_2(p)|\\to0$",
+            "gravetat": "error",
+            "explicacio": "La norma euclidiana és l'arrel de la suma dels quadrats, no la suma dels valors absoluts. Per exemple, si $F(q)-F(p)=(3,4)$, la norma és $5$ i la suma és $7$. La conclusió que $F$ és contínua és certa, perquè la norma sí que és menor o igual que la suma, però la igualtat és falsa."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat de la primera component",
+      "pas": "F1",
+      "fragments": [
+        "Si $(x,y)\\neq(0,0)$, la funció $F_1(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ és un quocient de funcions contínues amb denominador no nul. Així, $F_1$ és contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+        "A l'origen, la desigualtat $2|xy|\\leq x^2+y^2$ dona $|F_1(x,y)|\\leq\\frac{x^2+y^2}{2\\sqrt{x^2+y^2}}=\\frac12\\sqrt{x^2+y^2}\\to0=F_1(0,0)$. Per tant, $F_1$ és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Continuïtat de la segona component",
+      "pas": "F2",
+      "fragments": [
+        "Definim $P=\\{(x,y)\\in\\mathbb{R}^2:x+y^2=0\\}$. A $\\mathbb{R}^2\\setminus P$, $F_2(x,y)=\\frac{x}{x+y^2}$ és un quocient de polinomis amb denominador no nul i, per tant, és contínua.",
+        "Sigui $(a,b)\\in P$ diferent de l'origen; aleshores $a=-b^2\\neq0$. Per a $t\\neq0$ tenim $F_2(a+t,b)=\\frac{a+t}{(a+t)+b^2}=\\frac{a+t}{t}=\\frac at+1$, que no és fitada quan $t\\to0$; així, $F_2$ és discontínua en tots aquests punts.",
+        "A l'origen, sobre l'eix horitzontal obtenim $F_2(x,0)=\\frac{x}{x}=1$ per a $x\\neq0$, mentre que sobre l'eix vertical $F_2(0,y)=0$ per a $y\\neq0$. Com que els límits pels dos camins són diferents, el límit a l'origen no existeix i, per tant, $F_2$ és contínua exactament a $\\mathbb{R}^2\\setminus P$."
+      ]
+    },
+    {
+      "titol": "El conjunt de discontinuïtats és tancat",
+      "pas": "tancat",
+      "fragments": [
+        "Com que $F_1$ és contínua arreu i $F_2$ és discontínua exactament sobre $P$, el conjunt de punts de discontinuïtat de $F$ és $P=\\{(x,y):x+y^2=0\\}$.",
+        "Considerem la funció polinòmica $h:\\mathbb{R}^2\\to\\mathbb{R}$ definida per $h(x,y)=x+y^2$, que és contínua. Com que $P=h^{-1}(\\{0\\})$ i $\\{0\\}$ és tancat a $\\mathbb{R}$, la caracterització de la continuïtat mitjançant antiimatges de tancats implica que $P$ és tancat; per tant, el conjunt de discontinuïtats de $F$ és tancat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Estudia adequadament la continuïtat component a component, prova la continuïtat de $F_1$ a l'origen amb una fita vàlida, identifica tots els punts de discontinuïtat de $F_2$ —inclòs l'origen i la resta de la paràbola— i justifica que el conjunt de discontinuïtats és tancat com a antiimatge d'un tancat per una funció contínua.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6745,
+          "input_tokens": 4392,
+          "output_tokens": 1002,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2050,
+          "input_tokens": 5032,
+          "output_tokens": 125,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446732.1954224
+}

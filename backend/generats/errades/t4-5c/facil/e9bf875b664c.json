@@ -1,0 +1,192 @@
+{
+  "id": "e9bf875b664c",
+  "exercici": "t4-5c",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Hipòtesis del TFI",
+      "pas": "hipotesis",
+      "fragments": [
+        "El domini $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és obert, i les dues components de $G(x,y)=(x^2-y^2,xy)$ són polinomis. Per tant, $G$ és de classe $\\mathcal{C}^\\infty$ en tot el domini.",
+        "La matriu jacobiana i el seu determinant són $JG(x,y)=\\begin{pmatrix}2x&-2y\\\\ y&x\\end{pmatrix}$ i $\\det JG(x,y)=2x^2+2y^2=2(x^2+y^2)$. Com que aquest determinant només s'anul·la a $(0,0)$, que no pertany al domini, $G$ satisfà les hipòtesis del teorema de la funció inversa en tots els punts del domini."
+      ]
+    },
+    {
+      "titol": "Injectivitat",
+      "pas": "injectivitat",
+      "fragments": [
+        "Per a qualsevol $(x,y)\\neq(0,0)$, tenim $G(-x,-y)=((-x)^2-(-y)^2,(-x)(-y))=(x^2-y^2,xy)=G(x,y)$. A més, $(-x,-y)\\neq(x,y)$, ja que aquesta igualtat només seria possible si $(x,y)=(0,0)$.",
+        "Així, $G$ no és injectiva i, per tant, no existeix una inversa global $G^{-1}$, encara que el teorema de la funció inversa garanteix inverses locals al voltant de cada punt del domini."
+      ]
+    },
+    {
+      "titol": "Imatge",
+      "pas": "imatge",
+      "fragments": [
+        "En primer lloc, si $G(x,y)=(0,0)$, aleshores $xy=0$ i $x^2-y^2=0$. De $xy=0$ resulta $x=0$ o $y=0$, i en qualsevol dels dos casos $x^2=y^2$ obliga que $x=y=0$; per tant, $(0,0)$ no pertany a la imatge.",
+        "Recíprocament, sigui $(u,v)\\neq(0,0)$ i considerem el nombre complex $w=u+2iv\\neq0$. Com que tot nombre complex no nul té una arrel quadrada, existeix $z=x+iy\\neq0$ tal que $z^2=w$.",
+        "Desenvolupant, $(x+iy)^2=x^2-y^2+2ixy=u+2iv$, de manera que $x^2-y^2=u$ i $xy=v$. Així, $G(x,y)=(u,v)$ amb $(x,y)\\neq(0,0)$ i, per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ],
+      "fragments_errats": [
+        "En primer lloc, si $G(x,y)=(0,0)$, aleshores $xy=0$ i $x^2-y^2=0$. De $xy=0$ resulta $x=0$ i $y=0$; per tant, $(0,0)$ no pertany a la imatge.",
+        "Recíprocament, sigui $(u,v)\\neq(0,0)$ i considerem el nombre complex $w=u+2iv\\neq0$. Com que tot nombre complex no nul té una arrel quadrada, existeix $z=x+iy\\neq0$ tal que $z^2=w$.",
+        "Desenvolupant, $(x+iy)^2=x^2-y^2+2ixy=u+2iv$, de manera que $x^2-y^2=u$ i $xy=v$. Així, $G(x,y)=(u,v)$ amb $(x,y)\\neq(0,0)$ i, per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "De $xy=0$ resulta $x=0$ i $y=0$",
+        "inici": 67,
+        "fi": 98,
+        "tipus": "logica",
+        "explicacio": "L'equació $xy=0$ només implica que almenys un dels dos factors és zero, no que ho siguin tots dos. Per exemple, $(x,y)=(1,0)$ satisfà $xy=0$, però $x\\neq0$. La conclusió que $(0,0)$ no pertany a la imatge és certa, però per obtenir-la cal fer servir també $x^2-y^2=0$.",
+        "correccio": "Hauria de dir que de $xy=0$ resulta $x=0$ o $y=0$ i que, combinant cadascun dels casos amb $x^2=y^2$, s'obté $x=y=0$.",
+        "pista": "Revisa, una per una, les implicacions del primer paràgraf i anota exactament què permet concloure cadascuna de les dues equacions. Comprova després la deducció combinant tota la informació disponible."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació de la imatge és correcta, llevat de la deducció falsa del fragment 1. Els fragments 2 i 3 proven correctament que qualsevol $(u,v)\\neq(0,0)$ té una preimatge no nul·la mitjançant una arrel quadrada complexa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "De $xy=0$ resulta $x=0$ i $y=0$",
+            "defensa": "De $xy=0$ només es dedueix que $x=0$ o bé $y=0$, no que tots dos siguin zero; per exemple, $(x,y)=(0,1)$ satisfà $xy=0$. Ara bé, combinant-ho amb $x^2-y^2=0$, si $x=0$ resulta $y=0$, i si $y=0$ resulta $x=0$. Per tant, la conclusió final del fragment és certa, però la deducció citada, tal com està escrita i atribuïda només a $xy=0$, no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós la disjunció $x=0$ o $y=0$ amb la conjunció $x=0$ i $y=0$. Cal emprar també l'equació $x^2-y^2=0$ per concloure que necessàriament $x=y=0$. Amb aquesta correcció, queda justificat que l'origen no pertany a la imatge."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16335,
+              "input_tokens": 4789,
+              "output_tokens": 1722,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7780,
+              "input_tokens": 3511,
+              "output_tokens": 897,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que tot nombre real positiu té una arrel quadrada, existeix $z=x+iy\\neq0$ tal que $z^2=w$.",
+                "defensa": "Per al valor concret general $w=u+2iv\\neq0$, la conclusió és certa perquè tot nombre complex no nul té dues arrels quadrades; per exemple, escrivint $w=re^{i\\theta}$ amb $r>0$, es pot prendre $z=\\sqrt r\\,e^{i\\theta/2}\\neq0$. Tanmateix, el fet citat només garanteix arrels quadrades per als reals positius, mentre que $w$ pot no ser real: si $(u,v)=(0,1)$, aleshores $w=2i$. Per tant, la defensa de la conclusió matemàtica aguanta, però la justificació escrita no.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica una propietat dels nombres reals positius a un nombre complex arbitrari. Cal invocar o demostrar que tot nombre complex no nul té una arrel quadrada. Sense aquest resultat addicional, l'existència de $z$ no se segueix de la premissa indicada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4393,
+              "input_tokens": 1777,
+              "output_tokens": 344,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar l'existència d'una arrel quadrada complexa de l'arbitrari $w=u+2iv\\neq0$. Un alumne podria invocar erròniament el resultat conegut per a reals positius, però és força forçat perquè acaba de definir $w$ com a nombre complex i no ha establert que sigui real positiu.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Com que tot nombre real positiu té una arrel quadrada, existeix $z=x+iy\\neq0$ tal que $z^2=w$.») és artificial: El pas havia de justificar l'existència d'una arrel quadrada complexa de l'arbitrari $w=u+2iv\\neq0$. Un alumne podria invocar erròniament el resultat conegut per a reals positius, però és força forçat perquè acaba de definir $w$ com a nombre complex i no ha establert que sigui real positiu. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21324,
+              "input_tokens": 4783,
+              "output_tokens": 2338,
+              "cached_tokens": 4660
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5667,
+              "input_tokens": 3489,
+              "output_tokens": 565,
+              "cached_tokens": 2817
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "De $xy=0$ resulta $x=0$ i $y=0$",
+                "defensa": "De $xy=0$ només es dedueix que $x=0$ o bé $y=0$, no que tots dos siguin zero; per exemple, $(x,y)=(0,1)$ satisfà $xy=0$. Ara bé, combinant-ho amb $x^2-y^2=0$, si $x=0$ resulta $y=0$, i si $y=0$ resulta $x=0$. Per tant, la conclusió final del fragment és certa, però la deducció citada, tal com està escrita i atribuïda només a $xy=0$, no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la disjunció $x=0$ o $y=0$ amb la conjunció $x=0$ i $y=0$. Cal emprar també l'equació $x^2-y^2=0$ per concloure que necessàriament $x=y=0$. Amb aquesta correcció, queda justificat que l'origen no pertany a la imatge."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2048,
+              "input_tokens": 1740,
+              "output_tokens": 121,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol determinar l'única preimatge possible de $(0,0)$, i és força típic que un alumne confongui la disjunció $x=0$ o $y=0$ amb la conjunció $x=0$ i $y=0$. Tot i que arriba directament a la conclusió necessària sense usar $x^2-y^2=0$, l'error encaixa plenament amb el fil de la resolució.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19625,
+              "input_tokens": 4783,
+              "output_tokens": 1917,
+              "cached_tokens": 4660
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «amb $(x,y)\\neq(0,0)$ per a $v\\neq0$ i, per tant, $G(\\mathbb{R}^2\\setminus\\{(0,0)\\})=\\mathbb{R}^2\\setminus\\{(0,0)\\}$»"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: verifica totes les hipòtesis del teorema de la funció inversa, demostra que $G$ no és injectiva i determina rigorosament que la imatge és $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7265,
+          "input_tokens": 2422,
+          "output_tokens": 860,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1373,
+          "input_tokens": 2826,
+          "output_tokens": 87,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447381.092093
+}

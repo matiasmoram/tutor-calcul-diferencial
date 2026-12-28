@@ -1,0 +1,118 @@
+{
+  "id": "59af847609b2",
+  "exercici": "t1-18b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Quina inclusió sempre és certa",
+      "pas": "inclusio_certa",
+      "fragments": [
+        "Com que $V=A\\cap B$, tenim $V\\subseteq A$ i $V\\subseteq B$. Si $x\\in\\overline V$, tota bola centrada en $x$ talla $V$ i, per tant, també talla tant $A$ com $B$.",
+        "Així, $x\\in\\overline A\\cap\\overline B$ i sempre es compleix $\\overline V\\subseteq\\overline A\\cap\\overline B$; per tant, en el contraexemple ha de fallar la inclusió contrària."
+      ],
+      "fragments_errats": [
+        "Com que $V=A\\cap B$, tenim $V\\subseteq A$ i $V\\subseteq B$. Un punt $x$ pertany a $\\overline V$ quan existeix alguna bola centrada en $x$ que talla $V$ i, en aquest cas, la bola també talla tant $A$ com $B$.",
+        "Així, $x\\in\\overline A\\cap\\overline B$ i sempre es compleix $\\overline V\\subseteq\\overline A\\cap\\overline B$; per tant, en el contraexemple ha de fallar la inclusió contrària."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeix alguna bola centrada en $x$ que talla $V$",
+        "inici": 101,
+        "fi": 151,
+        "tipus": "logica",
+        "explicacio": "Per pertànyer a la clausura no n'hi ha prou amb una bola: totes les boles centrades en $x$ han de tallar el conjunt. Per exemple, si $V=(0,1)$ i $x=3$, la bola $B_3(3)=(0,6)$ talla $V$, però $B_1(3)=(2,4)$ no, i $3\\notin\\overline V=[0,1]$. La inclusió $\\overline V\\subseteq\\overline A\\cap\\overline B$ és certa, però s'ha de raonar amb una bola qualsevol.",
+        "correccio": "Cal dir que, si $x\\in\\overline V$, tota bola centrada en $x$ talla $V$ i, per tant, també talla tant $A$ com $B$.",
+        "pista": "Escriu la definició de clausura amb tots els quantificadors i compara-la amb la que es fa servir aquí."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix alguna bola centrada en $x$ que talla $V$",
+            "gravetat": "error",
+            "explicacio": "Per pertànyer a la clausura no n'hi ha prou amb una bola: totes les boles centrades en $x$ han de tallar el conjunt. Per exemple, si $V=(0,1)$ i $x=3$, la bola $B_3(3)=(0,6)$ talla $V$, però $B_1(3)=(2,4)$ no, i $3\\notin\\overline V=[0,1]$. La inclusió $\\overline V\\subseteq\\overline A\\cap\\overline B$ és certa, però s'ha de raonar amb una bola qualsevol."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar els conjunts",
+      "pas": "contraexemple",
+      "fragments": [
+        "Prenem, a $\\mathbb{R}$, els conjunts $A=(0,1)$ i $B=(1,2)$. Són disjunts, ja que el punt $1$ no pertany a cap dels dos, però és un punt adherent a tots dos.",
+        "Per tant, hem triat $A=(0,1)$ i $B=(1,2)$, amb $A\\cap B=\\varnothing$ i $1\\in\\overline A\\cap\\overline B$."
+      ]
+    },
+    {
+      "titol": "Comprovar el contraexemple",
+      "pas": "verificar",
+      "fragments": [
+        "En aquest cas, $V=A\\cap B=\\varnothing$, de manera que $\\overline V=\\overline\\varnothing=\\varnothing$.",
+        "D'altra banda, la clausura de cada interval obert s'obté afegint-hi els extrems, de manera que $\\overline A=[0,1]$ i $\\overline B=[1,2]$. Per tant, $\\overline A\\cap\\overline B=[0,1]\\cap[1,2]=\\{1\\}\\neq\\varnothing=\\overline V$, i la igualtat proposada és falsa."
+      ],
+      "fragments_errats": [
+        "En aquest cas, $V=A\\cap B=\\varnothing$, de manera que $\\overline V=\\overline\\varnothing=\\varnothing$.",
+        "D'altra banda, $[0,1]$ i $[1,2]$ són tancats i contenen $A$ i $B$, respectivament; per tant, $\\overline A=[0,1]$ i $\\overline B=[1,2]$. Així, $\\overline A\\cap\\overline B=[0,1]\\cap[1,2]=\\{1\\}\\neq\\varnothing=\\overline V$, i la igualtat proposada és falsa."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "són tancats i contenen $A$ i $B$, respectivament; per tant, $\\overline A=[0,1]$ i $\\overline B=[1,2]$",
+        "inici": 33,
+        "fi": 134,
+        "tipus": "logica",
+        "explicacio": "Que un conjunt sigui tancat i contingui $A$ només permet deduir que $\\overline A$ hi està continguda, no que hi coincideixi. Per exemple, $[-1,2]$ també és tancat i conté $A=(0,1)$, però no és la seva clausura. Les igualtats $\\overline A=[0,1]$ i $\\overline B=[1,2]$ són certes, però falta justificar que els extrems són adherents.",
+        "correccio": "Cal afegir que els extrems de cada interval obert són adherents a l'interval: així $[0,1]\\subseteq\\overline A$ i $[1,2]\\subseteq\\overline B$, i s'obtenen les igualtats.",
+        "pista": "Quines dues inclusions calen per tenir $\\overline A=[0,1]$? Busca on es justifica cadascuna."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "són tancats i contenen $A$ i $B$, respectivament; per tant, $\\overline A=[0,1]$ i $\\overline B=[1,2]$",
+            "gravetat": "error",
+            "explicacio": "Que un conjunt sigui tancat i contingui $A$ només permet deduir que $\\overline A$ hi està continguda, no que hi coincideixi. Per exemple, $[-1,2]$ també és tancat i conté $A=(0,1)$, però no és la seva clausura. Les igualtats $\\overline A=[0,1]$ i $\\overline B=[1,2]$ són certes, però falta justificar que els extrems són adherents."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica la inclusió que sempre es compleix, construeix un contraexemple adequat i calcula correctament les clausures per demostrar que la igualtat és falsa.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3477,
+          "input_tokens": 2115,
+          "output_tokens": 413,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1229,
+          "input_tokens": 2274,
+          "output_tokens": 63,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446054.1637316
+}

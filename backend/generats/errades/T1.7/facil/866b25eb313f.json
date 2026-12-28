@@ -1,0 +1,99 @@
+{
+  "id": "866b25eb313f",
+  "exercici": "T1.7",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(E,\\langle\\cdot,\\cdot\\rangle)$ un espai euclidià, amb la norma definida per $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Per a qualssevol $u,v\\in E$, es verifica la desigualtat de Cauchy-Schwarz: $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$."
+      ],
+      "fragments_errats": [
+        "Sigui $(E,\\langle\\cdot,\\cdot\\rangle)$ un espai euclidià, amb la norma definida per $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Per a qualssevol $u,v\\in E$, es verifica la desigualtat de Cauchy-Schwarz: $|\\langle u,v\\rangle|\\leq\\langle u,u\\rangle\\cdot\\langle v,v\\rangle$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$|\\langle u,v\\rangle|\\leq\\langle u,u\\rangle\\cdot\\langle v,v\\rangle$",
+        "inici": 75,
+        "fi": 142,
+        "tipus": "desigualtat",
+        "explicacio": "Com que $\\langle u,u\\rangle=\\|u\\|^2$, el membre dret és $\\|u\\|^2\\|v\\|^2$ i no $\\|u\\|\\,\\|v\\|$. Per exemple, a $E=\\mathbb{R}$ amb $\\langle u,v\\rangle=uv$ i $u=v=\\frac12$, el membre esquerre val $\\frac14$ i el dret val $\\frac1{16}$, de manera que la desigualtat escrita és falsa.",
+        "correccio": "Els apunts afirmen que $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|=\\sqrt{\\langle u,u\\rangle}\\,\\sqrt{\\langle v,v\\rangle}$ per a qualssevol $u,v\\in E$.",
+        "pista": "Què passa amb cada membre de la desigualtat si multipliques $u$ per un nombre $\\lambda>0$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$|\\langle u,v\\rangle|\\leq\\langle u,u\\rangle\\cdot\\langle v,v\\rangle$",
+            "gravetat": "error",
+            "explicacio": "Com que $\\langle u,u\\rangle=\\|u\\|^2$, el membre dret és $\\|u\\|^2\\|v\\|^2$ i no $\\|u\\|\\,\\|v\\|$. Per exemple, a $E=\\mathbb{R}$ amb $\\langle u,v\\rangle=uv$ i $u=v=\\frac12$, el membre esquerre val $\\frac14$ i el dret val $\\frac1{16}$, de manera que la desigualtat escrita és falsa."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Si $u=0$, aleshores $\\|u\\|=0$ i, per la linealitat del producte escalar, $\\langle 0,v\\rangle=\\langle 0+0,v\\rangle=2\\langle 0,v\\rangle$, d'on $\\langle 0,v\\rangle=0$. Per tant, $|\\langle 0,v\\rangle|=0=\\|0\\|\\,\\|v\\|$.",
+        "Anàlogament, si $v=0$, tenim $|\\langle u,0\\rangle|=0=\\|u\\|\\,\\|0\\|$. Així, la desigualtat ha quedat establerta quan almenys un dels vectors és nul."
+      ]
+    },
+    {
+      "titol": "Normalització",
+      "pas": "",
+      "fragments": [
+        "Suposem que $u\\neq0$ i $v\\neq0$, de manera que $\\|u\\|\\neq0$ i $\\|v\\|\\neq0$, i definim $u'=\\frac{u}{\\|u\\|}$ i $v'=\\frac{v}{\\|v\\|}$. Per l'homogeneïtat de la norma, $\\|u'\\|=\\|v'\\|=1$.",
+        "La positivitat del producte escalar dona $0\\leq\\|u'-v'\\|^2=\\langle u'-v',u'-v'\\rangle=\\|u'\\|^2-2\\langle u',v'\\rangle+\\|v'\\|^2=2-2\\langle u',v'\\rangle$. En conseqüència, $\\langle u',v'\\rangle\\leq1$.",
+        "Com que $\\langle u',v'\\rangle=\\frac{1}{\\|u\\|\\,\\|v\\|}\\langle u,v\\rangle$ i $\\|u\\|\\,\\|v\\|>0$, obtenim $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. Així, ha quedat establerta la cota superior per a vectors no nuls."
+      ]
+    },
+    {
+      "titol": "Pas final",
+      "pas": "",
+      "fragments": [
+        "Apliquem la cota superior ja demostrada als vectors $u$ i $-v$: $-\\langle u,v\\rangle=\\langle u,-v\\rangle\\leq\\|u\\|\\,\\|-v\\|=\\|u\\|\\,\\|v\\|$. Per tant, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+        "Combinant les dues cotes, $-\\|u\\|\\,\\|v\\|\\leq\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$, i, per tant, $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$. Juntament amb el cas nul, això estableix la desigualtat per a qualssevol $u,v\\in E$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és completa i correcta. Tracta els casos en què algun vector és nul, normalitza correctament els vectors no nuls, obté la cota superior mitjançant la positivitat del producte escalar, dedueix la cota inferior aplicant la cota superior a $u$ i $-v$, i combina totes dues cotes per concloure la desigualtat amb valor absolut.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 10962,
+          "input_tokens": 1878,
+          "output_tokens": 1080,
+          "cached_tokens": 1875
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2746,
+          "input_tokens": 2548,
+          "output_tokens": 188,
+          "cached_tokens": 1698
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446316.0599465
+}

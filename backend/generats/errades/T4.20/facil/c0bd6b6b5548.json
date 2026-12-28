@@ -1,0 +1,110 @@
+{
+  "id": "c0bd6b6b5548",
+  "exercici": "T4.20",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció de classe $\\mathcal{C}^r$ i sigui $b\\in G$ tal que $\\mathrm{rang}\\bigl(D\\Phi(b)\\bigr)=m$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subset\\mathbb{R}^m$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ una funció injectiva de classe $\\mathcal{C}^r$ i sigui $b\\in G$.",
+        "Aleshores existeixen oberts $U,V\\subset\\mathbb{R}^{n+m}$, amb $\\Phi(b)\\in V$, un $\\mathcal{C}^r$-difeomorfisme $h:V\\to U$ i un obert $U'\\subset G$, amb $b\\in U'$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "una funció injectiva de classe $\\mathcal{C}^r$",
+        "inici": 73,
+        "fi": 119,
+        "tipus": "hipotesi",
+        "explicacio": "Que $\\Phi$ sigui injectiva no implica que ho sigui la seva diferencial. Per exemple, amb $m=n=1$, $\\Phi(y)=(0,y^3)$ és injectiva i de classe $\\mathcal{C}^\\infty$, però $\\Phi'(0)=(0,0)$. Si existís el difeomorfisme $h$ amb $h(\\Phi(y))=(0,y)$ prop de $b=0$, derivant en $0$ s'obtindria $Dh(\\Phi(0))\\Phi'(0)=(0,1)$, i això és impossible perquè el membre esquerre és nul.",
+        "correccio": "Els apunts exigeixen $\\mathrm{rang}\\bigl(D\\Phi(b)\\bigr)=m$, és a dir, que la diferencial de $\\Phi$ en $b$ tingui rang màxim; no demanen que $\\Phi$ sigui injectiva.",
+        "pista": "Deriva la identitat final en el punt $b$ amb la regla de la cadena. Què se'n dedueix de $D\\Phi(b)$, i de quina hipòtesi de l'enunciat hauria de sortir?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "una funció injectiva de classe $\\mathcal{C}^r$",
+            "gravetat": "error",
+            "explicacio": "Que $\\Phi$ sigui injectiva no implica que ho sigui la seva diferencial. Per exemple, amb $m=n=1$, $\\Phi(y)=(0,y^3)$ és injectiva i de classe $\\mathcal{C}^\\infty$, però $\\Phi'(0)=(0,0)$. Si existís el difeomorfisme $h$ amb $h(\\Phi(y))=(0,y)$ prop de $b=0$, derivant en $0$ s'obtindria $Dh(\\Phi(0))\\Phi'(0)=(0,1)$, i això és impossible perquè el membre esquerre és nul."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Com que $\\mathrm{rang}\\bigl(D\\Phi(b)\\bigr)=m$, existeix un menor d'ordre $m$ de $D\\Phi(b)$ amb determinant no nul. Suposem primer que correspon a les darreres $m$ components i escrivim $\\Phi=(\\Phi_1,\\Phi_2)$, on $\\Phi_1:G\\to\\mathbb{R}^n$, $\\Phi_2:G\\to\\mathbb{R}^m$ i $\\det D\\Phi_2(b)\\neq0$.",
+        "Definim $f:\\mathbb{R}^n\\times G\\to\\mathbb{R}^{n+m}$ per $f(x,y)=(x+\\Phi_1(y),\\Phi_2(y))$. Aquesta funció és de classe $\\mathcal{C}^r$ i compleix $f(0,b)=(\\Phi_1(b),\\Phi_2(b))=\\Phi(b)$.",
+        "Així, hem establert la funció auxiliar $f$ i la igualtat $f(0,b)=\\Phi(b)$."
+      ]
+    },
+    {
+      "titol": "Aplicació local",
+      "pas": "",
+      "fragments": [
+        "La matriu derivada de $f$ té forma triangular per blocs: $Df(x,y)=\\begin{pmatrix}I_n&D\\Phi_1(y)\\\\0&D\\Phi_2(y)\\end{pmatrix}$. Per tant, $\\det Df(0,b)=\\det D\\Phi_2(b)\\neq0$.",
+        "Pel teorema de la funció inversa, existeixen oberts $U_0,V_0\\subset\\mathbb{R}^{n+m}$, amb $(0,b)\\in U_0$ i $\\Phi(b)\\in V_0$, tals que $f:U_0\\to V_0$ és un $\\mathcal{C}^r$-difeomorfisme. Definim $h_0=f^{-1}:V_0\\to U_0$.",
+        "Així, hem establert l'existència del $\\mathcal{C}^r$-difeomorfisme local $h_0=f^{-1}$."
+      ]
+    },
+    {
+      "titol": "Restricció",
+      "pas": "",
+      "fragments": [
+        "Definim $U'=\\{y\\in\\mathbb{R}^m:(0,y)\\in U_0\\}$. Com que l'aplicació $y\\mapsto(0,y)$ és contínua, $U'$ és obert; a més, $b\\in U'$ i, com que $U_0\\subset\\mathbb{R}^n\\times G$, tenim $U'\\subset G$.",
+        "Si $y\\in U'$, aleshores $(0,y)\\in U_0$ i $\\Phi(y)=f(0,y)\\in V_0$, de manera que $h_0\\circ\\Phi$ està ben definida. A més, $h_0(\\Phi(y))=f^{-1}(f(0,y))=(0,y)$.",
+        "Així, hem establert la conclusió quan el menor no nul correspon a les darreres $m$ components de $\\Phi$."
+      ]
+    },
+    {
+      "titol": "Etapa final",
+      "pas": "",
+      "fragments": [
+        "En el cas general, sigui $P:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ una permutació de coordenades que situa al final les $m$ components corresponents a un menor no nul de $D\\Phi(b)$. Aleshores $\\widetilde\\Phi=P\\circ\\Phi$ satisfà el cas anterior.",
+        "Pel cas ja provat, existeixen oberts $\\widetilde U,\\widetilde V\\subset\\mathbb{R}^{n+m}$ i un $\\mathcal{C}^r$-difeomorfisme $\\widetilde h:\\widetilde V\\to\\widetilde U$ tals que $\\widetilde h(\\widetilde\\Phi(y))=(0,y)$ en un obert $U'\\subset G$ que conté $b$. Prenent $V=P^{-1}(\\widetilde V)$, $U=\\widetilde U$ i $h=\\widetilde h\\circ P:V\\to U$, obtenim $h(\\Phi(y))=\\widetilde h(P(\\Phi(y)))=(0,y)$.",
+        "Així, hem establert el resultat per a qualsevol menor no nul i queda demostrat el teorema."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. Es construeix adequadament la funció auxiliar, s'aplica el teorema de la funció inversa, es defineix l'obert $U'$ i es tracta correctament el cas general mitjançant una permutació de coordenades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 17784,
+          "input_tokens": 2112,
+          "output_tokens": 2249,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3441,
+          "input_tokens": 3219,
+          "output_tokens": 277,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447145.2982712
+}

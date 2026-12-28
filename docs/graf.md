@@ -1,7 +1,8 @@
 # The knowledge graph of the course
 
 Code: `backend/core/course/` (`domain/entities/knowledge_graph.py`, `domain/services/graph_builder.py`, `practice.py`,
-`course_map.py`). Data: `backend/graf/`. Page: `frontend/mapa.js`. Route: `#/teoria/mapa`.
+`course_map.py`). Data: `backend/graf/`. Page: `frontend/mapa.js` and its
+drawing `frontend/mapa-dibuix.js`. Route: `#/teoria/mapa`.
 
 ## What it is
 
@@ -84,12 +85,26 @@ To be checked by a professor. The first four were compared with the PDF.
 
 ## The page
 
-`#/teoria/mapa` searches a result or an exercise and lists the theorems of the course. Each result of Teoria links to its own
-map.
+`#/teoria/mapa` is the whole course in one drawing. Each topic is a line, read from left to right as the notes are: a full
+mark for a proved result, a hollow one for a definition, a tick for the rest (examples, remarks, links between sections). A
+mark is as big as the number of items that rest on it. It is found from the home page, from Teoria and from each of its
+results.
 
-`#/teoria/mapa/T2.23` shows what a result rests on and what rests on it: the notes as a line with the arcs of that result,
-and the same as lists by topic, each neighbour with the words that put it there. What is further away is folded.
-`#/teoria/mapa/t2-15a` shows what to know before an exercise, and the tutor links to it from its Teoria tab.
+- **At rest** it draws only the citations between marks, 52 of the 889 pairs, and names the marks that fit, the most used first.
+- **With a result chosen** (`#/teoria/mapa/T2.23`) its arcs appear, blue to what it rests on and black to where it is used,
+  dashed if only a proposal says so. The chain further away stays lit without arcs, and everything else is dimmed. The notes
+  beside the drawing say the same in words: the text of the result, each neighbour with the reason that puts it there, what
+  is further away, folded, and the exercises where one has to know it.
+- **With an exercise** (`#/teoria/mapa/t2-15a`) it lights what to know before it. The tutor links to it from its Teoria tab.
+- Passing the mouse or moving with the arrows shows the same for a moment; a click, a tap or Enter chooses; Esc goes back.
+- The marks are smaller than a finger: a tap takes the nearest one, and the same results are in a list under the drawing, by
+  topic, with links of the usual size. The search finds results and exercises.
+
+The layout is computed in the browser from the notes and the width alone (`disposaMapa`), so it never moves between visits.
+`GET /api/mapa` gives the pairs of the notes, each in its surest layer, and no exercise. `GET /api/mapa/{id}` gives the
+reasons.
+
+When the tutor closes an exercise, its last reply names what the solution rests on, with links to the map.
 
 The theory of a step names its strategy. For an exercise the student sees what the statement names, the background theory of
 the sheet and the definitions behind them. The theory of its steps is there only if the statement or that background names
@@ -164,6 +179,36 @@ and 3 ties. The turns are all of Tema 6 and of simulated students. **The tutor h
   jacobianes» → 3.2), but the catalogue has 32 entries and a professor can write that column by hand. The general ones
   («Afirmar sense justificar») have no notion.
 - **Distractors for Ordena: not tried.** Its proofs already have a graph of lines, finer than this one.
+
+### How to draw it
+
+Four layouts were drawn with the real data before choosing:
+
+| Layout | What it shows | Why not |
+|---|---|---|
+| **A line per topic**, in the order of the notes | where a result is, what is around it, how topics lean on earlier ones | chosen |
+| Topics as columns, height by depth in the graph | «rests on» read literally, from the definitions up | up to seven marks share a cell, names collide with marks; the depth (0 to 14) depends on single words of the vocabulary |
+| Topics as rows, depth from left to right | the same, sideways | the same, and half the sheet is empty |
+| A circle with chords | every name fits | the names are read tilted, the place of a mark says nothing, and it does not fit a phone |
+
+A force layout, what [03cathycho/knowledge-graph](https://github.com/03cathycho/knowledge-graph) (MIT) suggests for its 882
+concepts through an external viewer, shows clusters and little else: where a mark falls means nothing. From that project comes
+the idea that each edge keeps its reason; no code or data was used. People asked to find paths in a drawn network fail often
+from 50 nodes on if it is dense, and 100 if it is not ([Yoghourdjian et al., 2020](https://arxiv.org/abs/2008.07944)). That is
+why the arcs appear by choosing. The users of Obsidian say the same of its global graph: they use the local one, and they
+complain that the marks move at each visit.
+
+### Where else a student could meet it
+
+- **On closing an exercise**: built. What the solution rests on, taken from its sheet, with links to the map.
+- **The next exercise by the notions it adds**: not built. The order is still not proved (above), and on the page it would
+  reveal what the exercise needs.
+- **What a student already knows, painted on the map**: not built. It needs the student model, and a mark painted on weak
+  evidence would mislead.
+- **The map inside the tutor's dock**: no. The dock is narrow and the drawing would show the way to the solution; the link to
+  what to know before is enough.
+- **A path to study a theorem from the definitions**: no. The chain behind the inverse function theorem has 50 items;
+  read in order, it is the notes again.
 
 ## In short
 

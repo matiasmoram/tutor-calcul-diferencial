@@ -1,0 +1,331 @@
+{
+  "id": "20a02159ffab",
+  "exercici": "t4-13a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Signe constant de la derivada",
+      "pas": "signe_constant",
+      "fragments": [
+        "Com que $g\\in\\mathcal{C}^1(I)$, la derivada $g'$ és contínua. A més, $I$ és un interval i, per tant, és connex; així, $g'(I)$ també és connex perquè és la imatge contínua d'un connex.",
+        "Com que $0\\notin g'(I)$, l'interval $g'(I)$ no pot contenir alhora valors positius i negatius, ja que aleshores contindria el $0$. Per tant, $g'(I)\\subseteq(0,\\infty)$ o bé $g'(I)\\subseteq(-\\infty,0)$, és a dir, $g'$ té signe constant a $I$."
+      ]
+    },
+    {
+      "titol": "Monotonia estricta i injectivitat",
+      "pas": "injectivitat",
+      "fragments": [
+        "Siguin $x_1,x_2\\in I$ amb $x_1<x_2$; com que $I$ és un interval, $[x_1,x_2]\\subseteq I$. Pel teorema del valor mitjà, existeix $\\xi\\in(x_1,x_2)$ tal que $g(x_2)-g(x_1)=g'(\\xi)(x_2-x_1)$.",
+        "Com que $x_2-x_1>0$ i $g'(\\xi)$ té sempre el mateix signe no nul, si $g'>0$ resulta $g(x_2)>g(x_1)$, mentre que si $g'<0$ resulta $g(x_2)<g(x_1)$. Per tant, $g$ és estrictament monòtona i injectiva, de manera que $g:I\\to g(I)$ és bijectiva."
+      ],
+      "fragments_errats": [
+        "Siguin $x_1,x_2\\in I$ amb $x_1<x_2$; com que $I$ és un interval, $[x_1,x_2]\\subseteq I$. Pel teorema del valor mitjà, existeix $\\xi\\in(x_1,x_2)$ tal que $g(x_2)-g(x_1)=g'(\\xi)(x_2-x_1)$.",
+        "Com que $g'$ és contínua i no s'anul·la, existeix $m>0$ tal que $|g'(x)|\\geq m$ per a tot $x\\in I$; així, $|g(x_2)-g(x_1)|\\geq m|x_2-x_1|>0$. Per tant, $g$ és estrictament monòtona i injectiva, de manera que $g:I\\to g(I)$ és bijectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "existeix $m>0$ tal que $|g'(x)|\\geq m$ per a tot $x\\in I$",
+        "inici": 41,
+        "fi": 98,
+        "tipus": "desigualtat",
+        "explicacio": "La continuïtat i la no anul·lació de $g'$ en un interval obert no impliquen que $|g'|$ tingui una cota inferior estrictament positiva. Per exemple, $g(x)=e^x$ en $I=\\mathbb{R}$ compleix totes les hipòtesis, però $g'(x)=e^x\\to0$ quan $x\\to-\\infty$, de manera que no existeix aquest $m>0$.",
+        "correccio": "Cal dir que, com que $x_2-x_1>0$ i $g'(\\xi)$ té signe constant no nul, si $g'>0$ resulta $g(x_2)>g(x_1)$, mentre que si $g'<0$ resulta $g(x_2)<g(x_1)$.",
+        "pista": "En quins conjunts es pot assegurar que una funció contínua assoleix el mínim?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 introdueix una fita inferior global falsa en general; la desigualtat següent en depèn, encara que la conclusió de monotonia estricta, injectivitat i bijectivitat sobre la imatge sí que és correcta i es dedueix directament del signe constant de $g'$ i del teorema del valor mitjà.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $g'$ és contínua i no s'anul·la, existeix $m>0$ tal que $|g'(x)|\\geq m$ per a tot $x\\in I$",
+            "defensa": "La continuïtat i la no anul·lació permeten obtenir una fita inferior positiva en cada subinterval compacte, per exemple en $[x_1,x_2]$. Tanmateix, $I$ pot no ser compacte i la fita uniforme global pot fallar: per a $I=\\mathbb{R}$ i $g(x)=e^x$, tenim $g'(x)=e^x>0$, però no existeix cap $m>0$ tal que $e^x\\geq m$ per a tot $x\\in\\mathbb{R}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat i el fet que $g'$ no s'anul·li no impliquen que $|g'|$ estigui globalment separat de zero en un interval obert arbitrari. Només es pot assegurar aquesta fita en compactes com $[x_1,x_2]$, i el valor de $m$ pot dependre dels punts."
+          },
+          {
+            "fragment": 2,
+            "cita": "així, $|g(x_2)-g(x_1)|\\geq m|x_2-x_1|>0$",
+            "defensa": "Si existís el $m>0$ global afirmat, la igualtat del valor mitjà donaria $|g(x_2)-g(x_1)|=|g'(\\xi)|\\,|x_2-x_1|\\geq m|x_2-x_1|>0$. Per tant, el càlcul és condicionalment correcte, però depèn de l'existència injustificada de $m$. La defensa aguanta només sota aquesta premissa errònia.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La desigualtat hereta l'error de la fita global anterior. Amb tot, per a aquests punts es podria corregir prenent el mínim positiu de $|g'|$ sobre el compacte $[x_1,x_2]$, o simplement emprant el signe constant de $g'$ ja demostrat. La conclusió final de monotonia estricta i injectivitat és certa: l'expressió del valor mitjà té sempre el signe constant i no nul de $g'$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13880,
+              "input_tokens": 6195,
+              "output_tokens": 1708,
+              "cached_tokens": 6020
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9291,
+              "input_tokens": 4354,
+              "output_tokens": 1053,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $g'$ és contínua i no s'anul·la, existeix $m>0$ tal que $|g'(x)|\\geq m$ per a tot $x\\in I$",
+                "defensa": "La continuïtat i la no anul·lació permeten obtenir una fita inferior positiva en cada subinterval compacte, per exemple en $[x_1,x_2]$. Tanmateix, $I$ pot no ser compacte i la fita uniforme global pot fallar: per a $I=\\mathbb{R}$ i $g(x)=e^x$, tenim $g'(x)=e^x>0$, però no existeix cap $m>0$ tal que $e^x\\geq m$ per a tot $x\\in\\mathbb{R}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat i el fet que $g'$ no s'anul·li no impliquen que $|g'|$ estigui globalment separat de zero en un interval obert arbitrari. Només es pot assegurar aquesta fita en compactes com $[x_1,x_2]$, i el valor de $m$ pot dependre dels punts."
+              },
+              {
+                "fragment": 2,
+                "cita": "així, $|g(x_2)-g(x_1)|\\geq m|x_2-x_1|>0$",
+                "defensa": "Si existís el $m>0$ global afirmat, la igualtat del valor mitjà donaria $|g(x_2)-g(x_1)|=|g'(\\xi)|\\,|x_2-x_1|\\geq m|x_2-x_1|>0$. Per tant, el càlcul és condicionalment correcte, però depèn de l'existència injustificada de $m$. La defensa aguanta només sota aquesta premissa errònia.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La desigualtat hereta l'error de la fita global anterior. Amb tot, per a aquests punts es podria corregir prenent el mínim positiu de $|g'|$ sobre el compacte $[x_1,x_2]$, o simplement emprant el signe constant de $g'$ ja demostrat. La conclusió final de monotonia estricta i injectivitat és certa: l'expressió del valor mitjà té sempre el signe constant i no nul de $g'$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La imatge és un interval obert",
+      "pas": "imatge_oberta",
+      "fragments": [
+        "La funció $g$ és contínua i $I$ és connex, de manera que $g(I)$ és connex i, com a subconjunt de $\\mathbb{R}$, és un interval.",
+        "D'altra banda, en una variable el determinant jacobià de $g$ és $\\det Jg(x)=g'(x)\\neq0$ per a tot $x\\in I$. Pel teorema de l'aplicació oberta, com que $I$ és obert, $g(I)$ és obert; per tant, $g(I)$ és un interval obert."
+      ],
+      "fragments_errats": [
+        "La funció $g$ és contínua i $I$ és connex, de manera que $g(I)$ és connex i, com a subconjunt de $\\mathbb{R}$, és un interval.",
+        "D'altra banda, en una variable el determinant jacobià de $g$ és $\\det Jg(x)=g'(x)\\neq0$ per a tot $x\\in I$. Com que $g'(x)\\neq0$, $g(I)$ té interior no buit; com que també és connex, $g(I)$ és obert; per tant, $g(I)$ és un interval obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "com que també és connex, $g(I)$ és obert",
+        "inici": 158,
+        "fi": 198,
+        "tipus": "conclusio",
+        "explicacio": "El pas afirma que un subconjunt connex de $\\mathbb{R}$ amb interior no buit ha de ser obert, però aquestes propietats no ho impliquen. Per exemple, $[0,1]$ és connex i té interior $(0,1)$ no buit, però no és obert.",
+        "correccio": "Cal aplicar el teorema de l'aplicació oberta usant que $g\\in\\mathcal{C}^1(I)$ i que $g'(x)\\neq0$ per a tot $x\\in I$; com que $I$ és obert, se'n dedueix que $g(I)$ és obert.",
+        "pista": "Quins tipus d'intervals hi ha a $\\mathbb{R}$, i com és l'interior de cadascun?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 identifica correctament que el jacobià no s'anul·la i arriba a la conclusió correcta, però ho fa mitjançant una implicació falsa; cal substituir-la per una aplicació explícita del teorema de l'aplicació oberta o de la inversió local.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $g'(x)\\neq0$, $g(I)$ té interior no buit; com que també és connex, $g(I)$ és obert",
+            "defensa": "De $g'(x)\\neq0$ a tot $I$ es pot demostrar que cada punt de $g(I)$ és interior mitjançant el teorema de la funció inversa o, directament, que $g(I)$ és obert mitjançant el teorema de l'aplicació oberta. Tanmateix, el text només afirma que l'interior és no buit i després combina aquesta propietat amb la connexió. Aquestes dues propietats no impliquen que el conjunt sigui obert: per exemple, $[0,1]$ és connex i té interior no buit, però no és obert. Per tant, la defensa de la deducció escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inferència «connex i amb interior no buit implica obert» és falsa. La conclusió que $g(I)$ és obert és certa, però cal aplicar el teorema de l'aplicació oberta, ja que $I$ és obert, $g\\in\\mathcal{C}^1(I)$ i $\\det Jg(x)=g'(x)\\neq0$ per a tot $x\\in I$; alternativament, cal usar la inversió local per provar que cada punt de $g(I)$ és interior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16058,
+              "input_tokens": 6195,
+              "output_tokens": 1902,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5886,
+              "input_tokens": 4499,
+              "output_tokens": 718,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de l'aplicació oberta, com que $[x_1,x_2]\\subseteq I$, $g([x_1,x_2])$ és obert; com que aquests intervals cobreixen $I$, $g(I)$ és un interval obert.",
+                "defensa": "El teorema de l'aplicació oberta afirma que $g(B)$ és obert quan $B\\subseteq I$ és obert, però $[x_1,x_2]$ no és obert a $\\mathbb{R}$. De fet, per a $g(x)=x$ i $I=\\mathbb{R}$, es compleixen totes les hipòtesis i $g([x_1,x_2])=[x_1,x_2]$, que no és obert. Encara que la unió d'aquests intervals sigui $I$, no s'ha provat que les seves imatges siguin obertes, de manera que l'argument per unions tampoc justifica la conclusió. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema de l'aplicació oberta a un conjunt que no és obert. La conclusió global $g(I)$ és obert és certa, però no se segueix d'aquest argument. Cal aplicar directament el teorema a l'obert $I$, obtenint que $g(I)$ és obert."
+              }
+            ],
+            "discrepancies": [
+              "l'error («com que $[x_1,x_2]\\subseteq I$, $g([x_1,x_2])$ és obert») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38700,
+              "input_tokens": 6320,
+              "output_tokens": 4320,
+              "cached_tokens": 6020
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7486,
+              "input_tokens": 4484,
+              "output_tokens": 794,
+              "cached_tokens": 3898
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $g'(x)\\neq0$, $g(I)$ té interior no buit; com que també és connex, $g(I)$ és obert",
+                "defensa": "De $g'(x)\\neq0$ a tot $I$ es pot demostrar que cada punt de $g(I)$ és interior mitjançant el teorema de la funció inversa o, directament, que $g(I)$ és obert mitjançant el teorema de l'aplicació oberta. Tanmateix, el text només afirma que l'interior és no buit i després combina aquesta propietat amb la connexió. Aquestes dues propietats no impliquen que el conjunt sigui obert: per exemple, $[0,1]$ és connex i té interior no buit, però no és obert. Per tant, la defensa de la deducció escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inferència «connex i amb interior no buit implica obert» és falsa. La conclusió que $g(I)$ és obert és certa, però cal aplicar el teorema de l'aplicació oberta, ja que $I$ és obert, $g\\in\\mathcal{C}^1(I)$ i $\\det Jg(x)=g'(x)\\neq0$ per a tot $x\\in I$; alternativament, cal usar la inversió local per provar que cada punt de $g(I)$ és interior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La inversa és de classe C^1",
+      "pas": "inversa_c1",
+      "fragments": [
+        "Fixem $y_0\\in g(I)$ i posem $x_0=g^{-1}(y_0)$, de manera que $g(x_0)=y_0$. Com que $g'(x_0)\\neq0$, el teorema de la funció inversa proporciona entorns oberts $U$ de $x_0$ i $V$ de $y_0$ tals que $g|_U:U\\to V$ és bijectiva i la seva inversa local $h:V\\to U$ és de classe $\\mathcal{C}^1$.",
+        "Per a tot $y\\in V$, es compleix $g(h(y))=y$; com que $g$ és injectiva a tot $I$, necessàriament $h(y)=g^{-1}(y)$. Així, $h=g^{-1}|_V$ i el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(h(y))}=\\frac{1}{g'(g^{-1}(y))}$.",
+        "Com que $y_0$ era arbitrari, $g^{-1}$ és derivable a tot $g(I)$ i $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$. La inversa és contínua localment perquè coincideix al voltant de cada punt amb una inversa local de classe $\\mathcal{C}^1$; per tant, aquesta derivada és contínua com a composició i quocient de funcions contínues amb denominador no nul, i així $g^{-1}\\in\\mathcal{C}^1(g(I))$."
+      ],
+      "fragments_errats": [
+        "Fixem $y_0\\in g(I)$ i posem $x_0=g^{-1}(y_0)$, de manera que $g(x_0)=y_0$. Com que $g'(x_0)\\neq0$, el teorema de la funció inversa proporciona entorns oberts $U$ de $x_0$ i $V$ de $y_0$ tals que $g|_U:U\\to V$ és bijectiva i la seva inversa local $h:V\\to U$ és de classe $\\mathcal{C}^1$.",
+        "Per a tot $y\\in V$, es compleix $g(h(y))=y$; com que $g$ és injectiva a tot $I$, necessàriament $h(y)=g^{-1}(y)$. Així, $h=g^{-1}|_V$ i el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(x_0)}$.",
+        "Com que $y_0$ era arbitrari, $g^{-1}$ és derivable a tot $g(I)$ i $(g^{-1})'$ és localment constant. La inversa és contínua localment perquè coincideix al voltant de cada punt amb una inversa local de classe $\\mathcal{C}^1$; per tant, aquesta derivada és contínua perquè és localment constant, i així $g^{-1}\\in\\mathcal{C}^1(g(I))$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(x_0)}$",
+        "inici": 136,
+        "fi": 198,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa avalua la derivada de $g$ en $h(y)$, no sempre en el punt fix $x_0=h(y_0)$. Per exemple, si $g(x)=e^x$ i $y_0=1$, aleshores $x_0=0$ però $h(y)=\\log y$ té derivada $h'(y)=1/y$, que no és constant en cap entorn de $1$.",
+        "correccio": "Cal escriure $h'(y)=\\frac{1}{g'(h(y))}=\\frac{1}{g'(g^{-1}(y))}$. Per tant, $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$, i aquesta derivada és contínua per composició i quocient de funcions contínues amb denominador no nul.",
+        "pista": "Deriva respecte de $y$ la igualtat $g(h(y))=y$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció de la inversa local i la seva identificació amb la inversa global són correctes. L'únic error originari és la fórmula de la derivada: el denominador ha de ser $g'(h(y))$, no $g'(x_0)$ per a tot $y$. Això provoca les afirmacions posteriors, falses en general, que la derivada és localment constant i que la seva continuïtat s'obté d'aquesta constància. Amb la fórmula correcta —o directament amb la coincidència local amb inverses de classe $\\mathcal{C}^1$— la conclusió final queda demostrada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(x_0)}$",
+            "defensa": "El teorema només dona $h'(y_0)=\\frac{1}{g'(x_0)}$, perquè $h(y_0)=x_0$. Per a un punt general $y\\in V$, la fórmula és $h'(y)=\\frac{1}{g'(h(y))}$. La fórmula escrita seria vàlida si $g'$ fos constant a $U$, però això no consta ni se segueix de les hipòtesis. Per exemple, per $g(x)=e^x$ la inversa té derivada $1/y$, que no és constant en cap entorn. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament $h(y)$ per $x_0$ en la fórmula de la derivada de la inversa. Només al punt $y=y_0$ es té $h(y_0)=x_0$; en general, $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$."
+          },
+          {
+            "fragment": 3,
+            "cita": "$(g^{-1})'$ és localment constant",
+            "defensa": "Aquesta afirmació se seguiria de la fórmula errònia del fragment 2, que assigna a $h'$ el valor constant $1/g'(x_0)$ en tot $V$. Amb la fórmula correcta, però, la derivada és $\\frac{1}{g'(g^{-1}(y))}$ i no té per què ser localment constant; per exemple, si $g(x)=e^x$, és $1/y$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La suposada constància local de la derivada hereta l'error del fragment 2. La continuïtat de $(g^{-1})'$ s'ha de justificar perquè, en cada entorn $V$, $g^{-1}|_V=h$ és de classe $\\mathcal{C}^1$, o bé perquè $\\frac{1}{g'(g^{-1}(y))}$ és una composició i un quocient de funcions contínues amb denominador no nul."
+          },
+          {
+            "fragment": 3,
+            "cita": "per tant, aquesta derivada és contínua perquè és localment constant",
+            "defensa": "És cert que qualsevol funció localment constant és contínua, de manera que la implicació abstracta és correcta. Tanmateix, aquí l'antecedent —que $(g^{-1})'$ sigui localment constant— prové de la fórmula incorrecta anterior i és fals en general. La continuïtat de la derivada sí que és certa, però no queda establerta per aquesta premissa falsa. La defensa només aguanta com a implicació condicional, no com a justificació aplicada a aquesta derivada.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió que la derivada és contínua és correcta, però la justificació escrita depèn de la falsa constància local heretada de l'error del fragment 2. Cal usar que localment $g^{-1}$ coincideix amb una funció $h$ de classe $\\mathcal{C}^1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 43323,
+              "input_tokens": 6199,
+              "output_tokens": 5060,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10319,
+              "input_tokens": 4825,
+              "output_tokens": 1344,
+              "cached_tokens": 3901
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el teorema de la funció inversa dona $h'(y)=\\frac{1}{g'(x_0)}$",
+                "defensa": "El teorema només dona $h'(y_0)=\\frac{1}{g'(x_0)}$, perquè $h(y_0)=x_0$. Per a un punt general $y\\in V$, la fórmula és $h'(y)=\\frac{1}{g'(h(y))}$. La fórmula escrita seria vàlida si $g'$ fos constant a $U$, però això no consta ni se segueix de les hipòtesis. Per exemple, per $g(x)=e^x$ la inversa té derivada $1/y$, que no és constant en cap entorn. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament $h(y)$ per $x_0$ en la fórmula de la derivada de la inversa. Només al punt $y=y_0$ es té $h(y_0)=x_0$; en general, $(g^{-1})'(y)=\\frac{1}{g'(g^{-1}(y))}$."
+              },
+              {
+                "fragment": 3,
+                "cita": "$(g^{-1})'$ és localment constant",
+                "defensa": "Aquesta afirmació se seguiria de la fórmula errònia del fragment 2, que assigna a $h'$ el valor constant $1/g'(x_0)$ en tot $V$. Amb la fórmula correcta, però, la derivada és $\\frac{1}{g'(g^{-1}(y))}$ i no té per què ser localment constant; per exemple, si $g(x)=e^x$, és $1/y$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La suposada constància local de la derivada hereta l'error del fragment 2. La continuïtat de $(g^{-1})'$ s'ha de justificar perquè, en cada entorn $V$, $g^{-1}|_V=h$ és de classe $\\mathcal{C}^1$, o bé perquè $\\frac{1}{g'(g^{-1}(y))}$ és una composició i un quocient de funcions contínues amb denominador no nul."
+              },
+              {
+                "fragment": 3,
+                "cita": "per tant, aquesta derivada és contínua perquè és localment constant",
+                "defensa": "És cert que qualsevol funció localment constant és contínua, de manera que la implicació abstracta és correcta. Tanmateix, aquí l'antecedent —que $(g^{-1})'$ sigui localment constant— prové de la fórmula incorrecta anterior i és fals en general. La continuïtat de la derivada sí que és certa, però no queda establerta per aquesta premissa falsa. La defensa només aguanta com a implicació condicional, no com a justificació aplicada a aquesta derivada.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que la derivada és contínua és correcta, però la justificació escrita depèn de la falsa constància local heretada de l'error del fragment 2. Cal usar que localment $g^{-1}$ coincideix amb una funció $h$ de classe $\\mathcal{C}^1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica el signe constant de la derivada, la monotonia estricta i la injectivitat global, que $g(I)$ és un interval obert, i identifica adequadament les inverses locals amb la inversa global per concloure que $g^{-1}\\in\\mathcal{C}^1(g(I))$ amb la fórmula correcta per a la derivada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8044,
+          "input_tokens": 3520,
+          "output_tokens": 1143,
+          "cached_tokens": 3517
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2643,
+          "input_tokens": 4168,
+          "output_tokens": 218,
+          "cached_tokens": 3231
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428295.487558
+}

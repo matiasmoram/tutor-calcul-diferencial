@@ -1,0 +1,253 @@
+{
+  "id": "3fad2ae5aeaa",
+  "exercici": "t3-15a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|<1\\}$. En aquest conjunt, $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$, i l'argument $x\\log y$ pertany a $(-1,1)$, on $\\arcsin$ té derivada contínua.",
+        "Com que $0\\log 1=0$, tenim $a=(0,1,2)\\in U$; a més, les operacions de suma, producte, composició i exponenciació conserven la classe $\\mathcal{C}^1$. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, $f$ és diferenciable a $a$ i, per tant, existeix l'hiperplà tangent a la seva gràfica en $(a,f(a))$."
+      ],
+      "fragments_errats": [
+        "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$. En aquest conjunt, $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$, i l'argument $x\\log y$ pertany a $[-1,1]$, on $\\arcsin$ té derivada contínua.",
+        "Com que $0\\log 1=0$, tenim $a=(0,1,2)\\in U$; a més, les operacions de suma, producte, composició i exponenciació conserven la classe $\\mathcal{C}^1$. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, $f$ és diferenciable a $a$ i, per tant, existeix l'hiperplà tangent a la seva gràfica en $(a,f(a))$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$",
+        "inici": 11,
+        "fi": 71,
+        "tipus": "hipotesi",
+        "explicacio": "El punt $(1,e,0)$ pertany a aquest $U$ perquè $1\\log e=1$, però no és interior: qualsevol entorn seu conté punts amb $x\\log y>1$. A més, la derivada de $\\arcsin t$ és $1/\\sqrt{1-t^2}$ i no és finita ni contínua en $t=1$, de manera que no es pot afirmar que $f$ sigui de classe $\\mathcal{C}^1$ en aquest conjunt.",
+        "correccio": "Cal prendre $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|<1\\}$; aleshores és obert i l'argument de l'arcsinus pertany a $(-1,1)$, on la seva derivada és contínua.",
+        "pista": "Quina és la derivada de $\\arcsin t$, i per a quins valors de $t$ existeix?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió del fragment 2 és correcta: $f$ és diferenciable a $a$ i existeix l'hiperplà tangent. Tanmateix, la justificació prèvia conté un error essencial en l'elecció de l'entorn i en la regularitat de l'arcsinus als extrems. Substituint $\\leq1$ per $<1$, l'argument queda corregit.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$. En aquest conjunt, $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$, i l'argument $x\\log y$ pertany a $[-1,1]$, on $\\arcsin$ té derivada contínua.",
+            "defensa": "La condició $|x\\log y|\\leq 1$ defineix un conjunt tancat respecte d'aquesta desigualtat, i els punts amb $|x\\log y|=1$ no són interiors d'$U$; per tant, $U$ no és obert. A més, $\\arcsin'(t)=1/\\sqrt{1-t^2}$ només existeix i és contínua per $|t|<1$, no als extrems $t=\\pm1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Són falses tant l'afirmació que $U$ és obert com l'afirmació que $\\arcsin$ té derivada contínua a tot $[-1,1]$. Cal prendre l'obert $U=\\{y>0,\\ |x\\log y|<1\\}$; aquest conté $a$ i permet afirmar que totes les peces de $f$ són de classe $\\mathcal{C}^1$ en un entorn d'$a$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17425,
+              "input_tokens": 5320,
+              "output_tokens": 2014,
+              "cached_tokens": 5149
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7747,
+              "input_tokens": 3597,
+              "output_tokens": 910,
+              "cached_tokens": 3305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "les operacions de suma, producte, composició i exponenciació conserven la continuïtat. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, $f$ és diferenciable a $a$",
+                "defensa": "Amb les dades concretes, el raonament es pot completar: $y$, $\\log y$, $x\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$ a $U$; $\\arcsin$ és $\\mathcal{C}^1$ a $(-1,1)$ i $t\\mapsto 2^t$ és $\\mathcal{C}^1$ a $\\mathbb{R}$. Per les regles de producte i composició, els dos sumands de $f$ són $\\mathcal{C}^1$ a $U$, de manera que les parcials existeixen i són contínues a $a$. La defensa aguanta quant a la conclusió, però el text només afirma conservació de la continuïtat, que per si sola no permet aplicar el Teorema 18.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "Cal afirmar que aquestes operacions conserven la classe $\\mathcal{C}^1$ en aquest cas, o bé comprovar que les derivades parcials existeixen i són contínues. La mera continuïtat de $f$ no implica diferenciabilitat ni satisfà les hipòtesis del Teorema 18. Tanmateix, les dades del fragment permeten completar immediatament la justificació correcta, i la conclusió és certa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2335,
+              "input_tokens": 1320,
+              "output_tokens": 214,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’establir que $f$ és de classe $\\mathcal{C}^1$ en un entorn de $a$ per aplicar la condició suficient de diferenciabilitat. És força típic que un alumne rebaixi erròniament la conclusió a continuïtat i després la confongui amb una condició suficient de diferenciabilitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («conserven la continuïtat. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, $f$ és diferenciable a $a$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26366,
+              "input_tokens": 5316,
+              "output_tokens": 2760,
+              "cached_tokens": 5149
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10709,
+              "input_tokens": 3605,
+              "output_tokens": 1135,
+              "cached_tokens": 3305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$. En aquest conjunt, $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$, i l'argument $x\\log y$ pertany a $[-1,1]$, on $\\arcsin$ té derivada contínua.",
+                "defensa": "La condició $|x\\log y|\\leq 1$ defineix un conjunt tancat respecte d'aquesta desigualtat, i els punts amb $|x\\log y|=1$ no són interiors d'$U$; per tant, $U$ no és obert. A més, $\\arcsin'(t)=1/\\sqrt{1-t^2}$ només existeix i és contínua per $|t|<1$, no als extrems $t=\\pm1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Són falses tant l'afirmació que $U$ és obert com l'afirmació que $\\arcsin$ té derivada contínua a tot $[-1,1]$. Cal prendre l'obert $U=\\{y>0,\\ |x\\log y|<1\\}$; aquest conté $a$ i permet afirmar que totes les peces de $f$ són de classe $\\mathcal{C}^1$ en un entorn d'$a$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2537,
+              "input_tokens": 1326,
+              "output_tokens": 221,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas buscava un entorn obert de $a$ on la composició amb $\\arcsin$ fos de classe $\\mathcal{C}^1$. És molt típic que un alumne inclogui els extrems del domini de $\\arcsin$ amb $\\leq 1$ i passi per alt que així el conjunt no és obert i que la derivada no és contínua als extrems.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19175,
+              "input_tokens": 5321,
+              "output_tokens": 1908,
+              "cached_tokens": 5149
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12607,
+              "input_tokens": 3605,
+              "output_tokens": 1422,
+              "cached_tokens": 3305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$. En aquest conjunt, $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$, i l'argument $x\\log y$ pertany a $(-1,1)$, on $\\arcsin$ té derivada contínua.",
+                "defensa": "La condició $y>0$ sí que garanteix la regularitat de $\\log y$ i de $x/y$. Tanmateix, el punt $(1,e,0)$ pertany a $U$ perquè $1\\log e=1$, però no és interior de $U$: qualsevol bola al seu voltant conté punts amb $x\\log y>1$. A més, en aquest punt l'argument de l'arcsinus és $1$, que no pertany a $(-1,1)$, i la derivada de $\\arcsin$ no és contínua ni finita a l'extrem. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El conjunt definit amb $|x\\log y|\\leq1$ no és obert i no garanteix que $x\\log y\\in(-1,1)$: permet els valors $\\pm1$. Cal definir $U=\\{y>0,\\ |x\\log y|<1\\}$. Amb aquesta correcció, $U$ és un obert que conté $a$ i la composició amb $\\arcsin$ és de classe $\\mathcal{C}^1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2150,
+              "input_tokens": 1329,
+              "output_tokens": 192,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix un entorn obert de $a$ on la composició amb $\\arcsin$ sigui de classe $\\mathcal{C}^1$. És molt típic que un alumne escrigui $\\leq 1$ en lloc de $<1$ i no adverteixi que el conjunt deixa de ser obert i inclou arguments iguals a $\\pm1$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|\\leq 1\\}$.») es veu sense entendre el pas: El pas construeix un entorn obert de $a$ on la composició amb $\\arcsin$ sigui de classe $\\mathcal{C}^1$. És molt típic que un alumne escrigui $\\leq 1$ en lloc de $<1$ i no adverteixi que el conjunt deixa de ser obert i inclou arguments iguals a $\\pm1$. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Valor al punt",
+      "pas": "valor",
+      "fragments": [
+        "Substituint $a=(0,1,2)$ en la funció, obtenim $f(0,1,2)=1\\cdot\\arcsin(0\\log 1)+2^{0/1}=0+1$. Per tant, $f(a)=1$."
+      ]
+    },
+    {
+      "titol": "Gradient al punt",
+      "pas": "gradient",
+      "fragments": [
+        "Derivant respecte de $x$ i aplicant la regla de la cadena, resulta $\\frac{\\partial f}{\\partial x}=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{\\log 2}{y}2^{x/y}$. En particular, $\\frac{\\partial f}{\\partial x}(0,1,2)=\\log 2$.",
+        "Respecte de $y$, tenim $\\frac{\\partial f}{\\partial y}=\\arcsin(x\\log y)+\\frac{x}{\\sqrt{1-x^2\\log^2 y}}-\\frac{x\\log 2}{y^2}2^{x/y}$, de manera que $\\frac{\\partial f}{\\partial y}(0,1,2)=0$. Com que $f$ no depèn de $z$, $\\frac{\\partial f}{\\partial z}=0$ i, per tant, $\\nabla f(a)=(\\log 2,0,0)$."
+      ]
+    },
+    {
+      "titol": "Escriure l'hiperplà",
+      "pas": "hiperpla",
+      "fragments": [
+        "Per la fórmula de l'hiperplà tangent, en coordenades $(x,y,z,w)$ de $\\mathbb{R}^4$ tenim $w=f(a)+\\nabla f(a)\\cdot((x,y,z)-a)=1+(\\log 2)(x-0)+0(y-1)+0(z-2)$. Així, l'hiperplà tangent és $w=1+(\\log 2)x$."
+      ],
+      "fragments_errats": [
+        "L'hiperplà tangent és perpendicular al gradient $\\nabla f(a)=(\\log 2,0,0)$ i passa pel punt $a=(0,1,2)$, de manera que la seva equació és $\\nabla f(a)\\cdot((x,y,z)-a)=(\\log 2)(x-0)+0(y-1)+0(z-2)=0$. Així, l'hiperplà tangent és $x=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "L'hiperplà tangent és perpendicular al gradient $\\nabla f(a)=(\\log 2,0,0)$ i passa pel punt $a=(0,1,2)$",
+        "inici": 0,
+        "fi": 103,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El gradient és un vector de $\\mathbb{R}^3$ perpendicular al conjunt de nivell de $f$ que passa per $a$, no a la gràfica, que és dins de $\\mathbb{R}^4$ i passa pel punt $(0,1,2,1)$. Per exemple, $f(t,1,2)=2^t$, de manera que la corba $(t,1,2,2^t)$ és a la gràfica i té vector tangent $(1,0,0,\\log 2)$ en $t=0$; aquest vector no és paral·lel a l'hiperplà $x=0$.",
+        "correccio": "En coordenades $(x,y,z,w)$ de $\\mathbb{R}^4$, l'hiperplà tangent a la gràfica és $w=f(a)+\\nabla f(a)\\cdot((x,y,z)-a)=1+(\\log 2)x$.",
+        "pista": "Quantes coordenades té un punt de la gràfica de $f$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "L'hiperplà tangent és perpendicular al gradient $\\nabla f(a)=(\\log 2,0,0)$ i passa pel punt $a=(0,1,2)$",
+            "gravetat": "error",
+            "explicacio": "El gradient és un vector de $\\mathbb{R}^3$ perpendicular al conjunt de nivell de $f$ que passa per $a$, no a la gràfica, que és dins de $\\mathbb{R}^4$ i passa pel punt $(0,1,2,1)$. Per exemple, $f(t,1,2)=2^t$, de manera que la corba $(t,1,2,2^t)$ és a la gràfica i té vector tangent $(1,0,0,\\log 2)$ en $t=0$; aquest vector no és paral·lel a l'hiperplà $x=0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica la diferenciabilitat en un obert que conté el punt, calcula correctament el valor i el gradient, i obté l'hiperplà tangent en \\(\\mathbb{R}^4\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6452,
+          "input_tokens": 2915,
+          "output_tokens": 865,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1404,
+          "input_tokens": 3300,
+          "output_tokens": 76,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431442.4909458
+}

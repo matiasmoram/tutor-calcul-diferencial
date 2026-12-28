@@ -118,7 +118,7 @@ def corrupt(data: JsonObject, clean: list[str] = CLEAN, theory: bool = False) ->
 
 def test_a_corruption_is_applied_by_code_and_its_error_numbered_in_the_document() -> None:
     check = corrupt(PART2_ERROR)
-    assert check.valid and not check.unfit
+    assert check.valid
     assert check.flawed_fragments == ["Com que $x^4 \\ge x^4+y^2$, el quocient està fitat per $|x|$.", CLEAN[1]]
     m = check.mistake
     assert m is not None and m.fragment == 3 and m.quote == "$x^4 \\ge x^4+y^2$" and m.id == "e1"
@@ -137,21 +137,9 @@ def test_a_deletion_is_an_edit_too() -> None:
     assert check.valid and check.flawed_fragments[0] == "Com que $x^4 \\le x^4+y^2$ està fitat per $|x|$."
 
 
-def test_an_unfit_part_is_not_a_failed_attempt() -> None:
+def test_a_part_the_author_finds_unfit_has_no_mistake() -> None:
     check = corrupt(corruption([], "", apte=False))
-    assert check.unfit and check.mistake is None and check.problems
-
-
-def test_an_unfit_answer_for_a_part_that_cannot_be_swapped_is_a_rejection() -> None:
-    unfit = CorruptionDraft.model_validate(corruption([], "", apte=False))
-    part = check_corruption(CLEAN, unfit, 3, "e1", False, required=True)
-    assert not part.unfit and part.mistake is None
-    assert part.problems == [
-        "aquesta part ha de tenir un error («apte» ha de ser true): fes un error versemblant en un càlcul, una regla "
-        "o una justificació d'aquesta part"
-    ]
-    statement = check_corruption(THEORY_STATEMENT, unfit, 1, "e1", True, required=True)
-    assert not statement.unfit and statement.problems[0].startswith("l'enunciat sempre admet un error")
+    assert check.mistake is None and check.problems == ["l'autor no hi troba cap error versemblant («apte» és fals)"]
 
 
 @pytest.mark.parametrize(

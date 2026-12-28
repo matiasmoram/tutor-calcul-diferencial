@@ -1,0 +1,97 @@
+{
+  "id": "2eff3936d038",
+  "exercici": "T2.28",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:(\\Omega,d)\\longrightarrow(Y,d')$ una aplicació entre espais mètrics. Si $f$ és Lipschitz, aleshores és uniformement contínua; si és uniformement contínua, aleshores és contínua.",
+        "Els recíprocs són falsos: una funció contínua no ha de ser uniformement contínua, i una funció uniformement contínua no ha de ser Lipschitz."
+      ],
+      "fragments_errats": [
+        "Sigui $f:(\\Omega,d)\\longrightarrow(Y,d')$ una aplicació entre espais mètrics. Si $f$ és Lipschitz, aleshores és uniformement contínua; si és uniformement contínua, aleshores és contínua.",
+        "Dels dos recíprocs, només un és cert: una funció contínua no ha de ser uniformement contínua, però una funció uniformement contínua sí que ha de ser Lipschitz."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "una funció uniformement contínua sí que ha de ser Lipschitz",
+        "inici": 99,
+        "fi": 158,
+        "tipus": "implicacio",
+        "explicacio": "La funció $f(x)=\\sqrt{x}$ és uniformement contínua a $[0,1]$, perquè $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$. No és Lipschitz, ja que, prenent $y=0$, el quocient $|f(x)-f(0)|/|x|=1/\\sqrt{x}$ no és fitat quan $x\\to0^+$.",
+        "correccio": "Els dos recíprocs són falsos: la continuïtat no implica continuïtat uniforme, i la continuïtat uniforme no implica que la funció sigui Lipschitz.",
+        "pista": "Escriu per separat els dos recíprocs i intenta deduir-los directament de les definicions. Compara amb cura els quantificadors i les constants que apareixen en cada definició."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "una funció uniformement contínua sí que ha de ser Lipschitz",
+            "gravetat": "error",
+            "explicacio": "La funció $f(x)=\\sqrt{x}$ és uniformement contínua a $[0,1]$, perquè $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$. No és Lipschitz, ja que, prenent $y=0$, el quocient $|f(x)-f(0)|/|x|=1/\\sqrt{x}$ no és fitat quan $x\\to0^+$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és Lipschitz. Aleshores existeix $C>0$ tal que $d'(f(x),f(y))\\leq C\\,d(x,y)$ per a tots $x,y\\in\\Omega$.",
+        "Donat $\\epsilon>0$, prenem $\\delta=\\epsilon/C$. Si $d(x,y)<\\delta$, aleshores $d'(f(x),f(y))\\leq C\\,d(x,y)<C\\delta=\\epsilon$; per tant, queda establert que $f$ és uniformement contínua."
+      ]
+    },
+    {
+      "titol": "Segona implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és uniformement contínua i fixem $x_0\\in\\Omega$. Donat $\\epsilon>0$, existeix $\\delta>0$ tal que, si $d(x,x_0)<\\delta$, aleshores $d'(f(x),f(x_0))<\\epsilon$, aplicant la definició d'uniformitat als punts $x$ i $x_0$. Així, queda establert que $f$ és contínua en tot punt $x_0\\in\\Omega$."
+      ]
+    },
+    {
+      "titol": "Casos recíprocs",
+      "pas": "",
+      "fragments": [
+        "La funció $f:(0,1]\\longrightarrow\\mathbb{R}$ definida per $f(x)=1/x$ és contínua. Tanmateix, prenent $\\epsilon=1$ i, per a cada $\\delta>0$, $t=\\min\\{\\delta,1\\}$, $x=t/2$ i $y=t/3$, tenim $|x-y|=t/6<\\delta$ però $|f(x)-f(y)|=1/t\\geq1$; per tant, queda establert que $f$ no és uniformement contínua.",
+        "La funció $g:[0,1]\\longrightarrow\\mathbb{R}$ definida per $g(x)=\\sqrt{x}$ és uniformement contínua, ja que $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$ i, donat $\\epsilon>0$, podem prendre $\\delta=\\epsilon^2$. No és Lipschitz: si existís $C>0$ amb $|\\sqrt{x}-\\sqrt{y}|\\leq C|x-y|$, prenent $y=0$ i $x=1/(C+1)^2$ obtindríem $1/\\sqrt{x}\\leq C$, és a dir, $C+1\\leq C$, una contradicció; així, queda establert que els dos recíprocs són falsos."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada és matemàticament correcta i demostra totes dues implicacions. Els contraexemples estan ben justificats i estableixen que els dos recíprocs són falsos. Les diferències respecte dels apunts són reformulacions equivalents o millores de rigor.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 13902,
+          "input_tokens": 1479,
+          "output_tokens": 1744,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4994,
+          "input_tokens": 2045,
+          "output_tokens": 387,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446530.5615706
+}

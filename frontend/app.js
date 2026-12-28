@@ -300,7 +300,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
+const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "mapa", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -473,7 +473,7 @@ async function viewTeoria() {
     el("header", { class: "page-head" },
       el("h1", { class: "title", text: "Teoria" }),
       el("div", { class: "tools" }, cerca,
-        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa" }),
+        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa del curs" }),
         el("a", { class: "btn small", href: data.problemes_pdf, target: "_blank", rel: "noopener", text: "Col·lecció de problemes (PDF)" }))),
     cap, ...temes);
 }
@@ -528,6 +528,7 @@ function menu(open) {
 $("#menu-btn").addEventListener("click", () => menu(!$("#nav").classList.contains("open")));
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || !$("#nav").classList.contains("open")) return;
+  e.preventDefault();  // it closes the menu and nothing else
   menu(false);
   $("#menu-btn").focus();
 });
@@ -677,6 +678,7 @@ const PRACTICA = [
 const CONSULTA = [
   ["Visualitzador", "#/visual", "Gràfica, corbes de nivell i punts crítics d'una funció."],
   ["Teoria", "#/teoria", "Els resultats dels apunts, per temes."],
+  ["Mapa del curs", "#/teoria/mapa", "Tots els resultats en un dibuix: què es recolza en què."],
 ];
 
 async function continua() {
@@ -979,7 +981,7 @@ function pintaConversa(torns) {
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
-    addResposta(t, ex.tema);
+    addResposta(t, ex.tema, t === torns.at(-1) ? teoriaDeLaSolucio() : null);
   }
   renderProf();
 }
@@ -1304,11 +1306,22 @@ function addMessage(rol, text, ...extra) {
   return node;
 }
 
-function addResposta({ missatge: text, referencies }, tema) {
+function teoriaDeLaSolucio() {
+  // Once the exercise is closed: what its solution rests on, each with a link to where it leads in the map of the course.
+  const items = (state.session.progres.teoria || []).map((id) => cache.teoria?.temes.flatMap((t) => t.items).find((it) => it.id === id));
+  const ambNom = items.filter((it) => it?.num != null);
+  if (!ambNom.length) return null;
+  return el("div", { class: "msg-map" },
+    el("p", { text: "La solució es recolza en això. Al mapa veuràs on més es fa servir:" }),
+    el("ul", {}, ...ambNom.map((it) => el("li", {},
+      el("a", { href: `#/teoria/mapa/${it.id}`, target: "_blank" }, `${it.etiqueta}${it.nom ? ". " : ""}`, math(el("span", { text: it.nom ? nomMapa(it) : "" })))))));
+}
+
+function addResposta({ missatge: text, referencies }, tema, extra = null) {
   const refs = referencies.length
     ? el("div", { class: "msg-refs" }, ...referencies.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it])))
     : null;
-  linkCitations(addMessage("tutor", text, refs).querySelector(".msg-text"), tema);
+  linkCitations(addMessage("tutor", text, refs, extra).querySelector(".msg-text"), tema);
 }
 
 function baixaConversa(node) {
@@ -1360,7 +1373,8 @@ async function send(text) {
     sess.traces.push(data.trace);
     sess.progres = data.progres;
     pintaProgres();
-    addResposta(data, sess.exercici.tema);
+    $("#messages .msg-map")?.remove();  // it goes under the last reply
+    addResposta(data, sess.exercici.tema, teoriaDeLaSolucio());
     renderProf();
   } catch (err) {
     if (state.session !== sess) return;

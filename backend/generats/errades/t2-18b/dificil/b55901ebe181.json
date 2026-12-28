@@ -1,0 +1,254 @@
+{
+  "id": "b55901ebe181",
+  "exercici": "t2-18b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Estudiar $C_1$",
+      "pas": "c1",
+      "fragments": [
+        "Com que el determinant és continu, podem escriure $C_1=\\det^{-1}(\\mathbb{R}\\setminus\\{0\\})$. Com que $\\mathbb{R}\\setminus\\{0\\}$ és obert, el Teorema 17 del Tema 2 implica que $C_1$ és obert.",
+        "Considerem $A_n=\\frac{1}{n}I$, que pertany a $C_1$ perquè $\\det A_n=\\frac{1}{n^2}\\neq 0$. Tanmateix, $A_n\\to 0$ i la matriu nul·la no és invertible, de manera que la caracterització seqüencial dels tancats mostra que $C_1$ no és tancat; per tant, $C_1$ és obert i no és tancat."
+      ]
+    },
+    {
+      "titol": "Estudiar $C_2$",
+      "pas": "c2",
+      "fragments": [
+        "Tenim $C_2=\\det^{-1}(\\{1\\})$ i el conjunt $\\{1\\}$ és tancat a $\\mathbb{R}$. Per la continuïtat del determinant i el Teorema 17 del Tema 2, $C_2$ és tancat.",
+        "La identitat compleix $I\\in C_2$, però les matrius $B_n=(1+\\frac{1}{n})I$ convergeixen a $I$ i satisfan $\\det B_n=(1+\\frac{1}{n})^2\\neq 1$. Així, qualsevol bola centrada a $I$ conté algun $B_n\\notin C_2$, de manera que $I$ no és interior i, per tant, $C_2$ és tancat però no és obert."
+      ],
+      "fragments_errats": [
+        "Tenim $C_2=\\det^{-1}(\\{1\\})$ i el conjunt $\\{1\\}$ és tancat a $\\mathbb{R}$. Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ és compacta.",
+        "La identitat compleix $I\\in C_2$, però les matrius $B_n=(1+\\frac{1}{n})I$ convergeixen a $I$ i satisfan $\\det B_n=(1+\\frac{1}{n})^2\\neq 1$. Així, qualsevol bola centrada a $I$ conté algun $B_n\\notin C_2$, de manera que $I$ no és interior i, per tant, $C_2$ és tancat però no és obert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la seva antiimatge $C_2$ és compacta",
+        "inici": 133,
+        "fi": 169,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La continuïtat preserva la compacitat de les imatges de compactes, però no assegura que l'antiimatge d'un compacte sigui compacta. De fet, $D_n=\\operatorname{diag}(n,1/n)$ pertany a $C_2$ perquè té determinant $1$, però $\\|F(D_n)\\|\\geq n$, de manera que $C_2$ no és fitat ni compacte.",
+        "correccio": "Com que $\\{1\\}$ és tancat i el determinant és continu, el Teorema 17 del Tema 2 implica que la seva antiimatge $C_2$ és tancada.",
+        "pista": "Quines propietats d'un conjunt es conserven en prendre antiimatges per una funció contínua, i quines en prendre imatges?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 conté una aplicació falsa de la continuïtat i conclou erròniament que $C_2$ és compacte. El fragment 2 demostra correctament que $I$ no és interior i, per tant, que $C_2$ no és obert; la conclusió que és tancat també és correcta a partir de la continuïtat del determinant i del fet que $\\{1\\}$ és tancat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ és compacta.",
+            "defensa": "Es pot intentar aplicar la conservació de la compacitat per continuïtat, però aquest resultat afirma que la imatge contínua d'un compacte és compacta, no que l'antiimatge d'un compacte ho sigui. En aquest cas concret, $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertany a $C_2$ per a tot $n$, ja que $\\det A_n=1$, i la successió és no fitada. Per tant, $C_2$ no és compacte. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament la conservació de la compacitat sota aplicacions contínues a una antiimatge. La continuïtat del determinant i el fet que $\\{1\\}$ sigui compacte no impliquen que $\\det^{-1}(\\{1\\})$ sigui compacte. De fet, $C_2$ és no fitat i, per Heine-Borel, no és compacte. En canvi, com que $\\{1\\}$ és tancat, la continuïtat sí que permet concloure que $C_2$ és tancat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13377,
+              "input_tokens": 6216,
+              "output_tokens": 1303,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8414,
+              "input_tokens": 4554,
+              "output_tokens": 774,
+              "cached_tokens": 4096
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ és compacta.",
+                "defensa": "Es pot intentar aplicar la conservació de la compacitat per continuïtat, però aquest resultat afirma que la imatge contínua d'un compacte és compacta, no que l'antiimatge d'un compacte ho sigui. En aquest cas concret, $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertany a $C_2$ per a tot $n$, ja que $\\det A_n=1$, i la successió és no fitada. Per tant, $C_2$ no és compacte. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la conservació de la compacitat sota aplicacions contínues a una antiimatge. La continuïtat del determinant i el fet que $\\{1\\}$ sigui compacte no impliquen que $\\det^{-1}(\\{1\\})$ sigui compacte. De fet, $C_2$ és no fitat i, per Heine-Borel, no és compacte. En canvi, com que $\\{1\\}$ és tancat, la continuïtat sí que permet concloure que $C_2$ és tancat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2561,
+              "input_tokens": 1430,
+              "output_tokens": 184,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol deduir una propietat topològica de $C_2$ a partir de la continuïtat del determinant. Confondre que la imatge contínua d'un compacte és compacta amb la mateixa afirmació per a antiimatges és un error molt típic i natural en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13843,
+              "input_tokens": 6217,
+              "output_tokens": 1149,
+              "cached_tokens": 6043
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9841,
+              "input_tokens": 4552,
+              "output_tokens": 917,
+              "cached_tokens": 4096
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la continuïtat del determinant i el Teorema 17 del Tema 2, $C_2$ és compacte.",
+                "defensa": "El Teorema 17 només permet concloure que l'antiimatge del tancat $\\{1\\}$ per la funció contínua determinant és tancada. No permet concloure que sigui compacta. De fet, les matrius $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertanyen a $C_2$ perquè tenen determinant $1$, però formen un conjunt no fitat. Per Heine–Borel, $C_2$ no és compacte. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la conclusió «tancat» del teorema de l'antiimatge de tancats per «compacte». En realitat, $C_2$ és tancat però no compacte, ja que no és fitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3852,
+              "input_tokens": 1422,
+              "output_tokens": 313,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la continuïtat del determinant per deduir una propietat topològica de la preimatge de \\(\\{1\\}\\). És força versemblant que un alumne confongui \"tancat\" amb \"compacte\" o atribueixi erròniament a les preimatges contínues la conservació de la compacitat.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$C_2$ és compacte») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16303,
+              "input_tokens": 6218,
+              "output_tokens": 1569,
+              "cached_tokens": 6043
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6747,
+              "input_tokens": 4573,
+              "output_tokens": 668,
+              "cached_tokens": 4096
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la continuïtat del determinant i la conservació de la compacitat per aplicacions contínues, com que $\\{1\\}$ és compacte, $C_2$ és compacte i, en particular, tancat.",
+                "defensa": "La continuïtat garanteix que la imatge d'un compacte és compacta, però no que l'antiimatge d'un compacte ho sigui. En aquest cas concret, $C_2$ tampoc és compacte: les matrius $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertanyen a $C_2$ perquè tenen determinant $1$, però formen un conjunt no fitat. Per tant, la defensa de la compacitat no aguanta. En canvi, que $C_2$ sigui tancat sí que és cert, ja que és l'antiimatge del tancat $\\{1\\}$ per una aplicació contínua.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la conservació de la compacitat a una antiimatge. Les aplicacions contínues conserven la compacitat de les imatges, no pas necessàriament de les antiimatges. De fet, $C_2$ no és compacte perquè no és fitat. La conclusió que és tancat és correcta, però s'ha de deduir directament de la continuïtat del determinant i del fet que $\\{1\\}$ és tancat, no de la falsa afirmació de compacitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3042,
+              "input_tokens": 1453,
+              "output_tokens": 232,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol deduir que $C_2$ és tancat a partir de la continuïtat del determinant, però confon la conservació de la compacitat per imatges contínues amb una propietat de les antiimatges. És una confusió típica i pertinent just en aquest punt, perquè l'alumne està aplicant un teorema de continuïtat en la direcció equivocada.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar $C_3$",
+      "pas": "c3",
+      "fragments": [
+        "Es pot expressar $C_3=\\det^{-1}((0,+\\infty))$. Com que $(0,+\\infty)$ és obert i el determinant és continu, el Teorema 17 del Tema 2 implica que $C_3$ és obert.",
+        "Per a $A_n=\\frac{1}{n}I$ tenim $\\det A_n=\\frac{1}{n^2}>0$, de manera que $A_n\\in C_3$. Però $A_n\\to 0$ i $\\det 0=0$, així que $0\\notin C_3$ i, per tant, $C_3$ és obert i no és tancat."
+      ],
+      "fragments_errats": [
+        "Es pot expressar $C_3=\\det^{-1}((0,+\\infty))$. Com que $(0,+\\infty)$ és obert i el determinant és continu, el Teorema 17 del Tema 2 implica que $C_3$ és obert.",
+        "D'altra banda, $(0,+\\infty)$ no és tancat a $\\mathbb{R}$ i, com que el determinant és continu, la seva antiimatge tampoc no és tancada. Per tant, $C_3$ és obert i no és tancat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "com que el determinant és continu, la seva antiimatge tampoc no és tancada",
+        "inici": 60,
+        "fi": 134,
+        "tipus": "logica",
+        "explicacio": "La continuïtat assegura que l'antiimatge d'un tancat és tancada, però no diu res de l'antiimatge d'un conjunt que no és tancat. Per exemple, $h(x)=x^2$ és contínua i $(-1,+\\infty)$ no és tancat, però $h^{-1}((-1,+\\infty))=\\mathbb{R}$ sí que ho és. La conclusió sobre $C_3$ és certa, però aquest argument no la prova.",
+        "correccio": "Cal trobar una successió de $C_3$ amb límit fora de $C_3$: les matrius $A_n=\\frac1nI$ compleixen $\\det A_n=\\frac{1}{n^2}>0$ i $A_n\\to0$, però $\\det0=0$ i $0\\notin C_3$.",
+        "pista": "Què afirma el Teorema 17 sobre les antiimatges, i per a quins conjunts ho afirma?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que el determinant és continu, la seva antiimatge tampoc no és tancada",
+            "gravetat": "error",
+            "explicacio": "La continuïtat assegura que l'antiimatge d'un tancat és tancada, però no diu res de l'antiimatge d'un conjunt que no és tancat. Per exemple, $h(x)=x^2$ és contínua i $(-1,+\\infty)$ no és tancat, però $h^{-1}((-1,+\\infty))=\\mathbb{R}$ sí que ho és. La conclusió sobre $C_3$ és certa, però aquest argument no la prova."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Compacitat",
+      "pas": "compacitat",
+      "fragments": [
+        "Com que tot conjunt compacte és tancat, el fet que $C_1$ i $C_3$ no siguin tancats implica directament que no són compactes.",
+        "Per estudiar $C_2$, considerem $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$, per a la qual $\\det A_n=1$ i, per tant, $A_n\\in C_2$. En canvi, $\\|F(A_n)\\|=\\sqrt{n^2+1/n^2}\\geq n\\to\\infty$, de manera que $C_2$ no és fitat i el teorema de Heine-Borel implica que no és compacte; per tant, cap dels tres conjunts és compacte."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Classifica adequadament l'obertura, el tancament i la compacitat de cadascun dels tres conjunts, i justifica totes les afirmacions mitjançant la continuïtat del determinant, successions i el teorema de Heine-Borel.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7324,
+          "input_tokens": 3709,
+          "output_tokens": 972,
+          "cached_tokens": 3706
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1499,
+          "input_tokens": 4197,
+          "output_tokens": 87,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433516.8418696
+}

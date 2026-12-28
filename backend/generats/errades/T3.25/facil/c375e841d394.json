@@ -1,0 +1,128 @@
+{
+  "id": "c375e841d394",
+  "exercici": "T3.25",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$, i sigui $u\\in\\mathbb{R}^m$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeixen $\\eta\\in(0,1)$ i $\\xi=(1-\\eta)a+\\eta b\\in(a,b)$ tals que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$, i sigui $u\\in\\mathbb{R}^m$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, el punt mitjà $\\xi=\\frac12(a+b)$ compleix que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "el punt mitjà $\\xi=\\frac12(a+b)$ compleix",
+        "inici": 58,
+        "fi": 99,
+        "tipus": "conclusio",
+        "explicacio": "El teorema assegura que hi ha algun punt del segment on es compleix la igualtat, però no diu quin és. Per exemple, amb $n=m=1$, $u=1$, $f(x)=x^3$, $a=0$ i $b=1$, tenim $f(1)-f(0)=1$, mentre que en el punt mitjà $f'\\left(\\frac12\\right)=\\frac34$.",
+        "correccio": "Els apunts afirmen que existeixen $\\eta\\in(0,1)$ i $\\xi=(1-\\eta)a+\\eta b\\in(a,b)$ que compleixen la igualtat, sense dir quin és $\\eta$.",
+        "pista": "Escriu l'enunciat del teorema del valor mitjà per a funcions d'una variable i prova'l amb un parell de polinomis de graus diferents. Compara els punts que hi trobes amb el que diu aquest enunciat."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el punt mitjà $\\xi=\\frac12(a+b)$ compleix",
+            "gravetat": "error",
+            "explicacio": "El teorema assegura que hi ha algun punt del segment on es compleix la igualtat, però no diu quin és. Per exemple, amb $n=m=1$, $u=1$, $f(x)=x^3$, $a=0$ i $b=1$, tenim $f(1)-f(0)=1$, mentre que en el punt mitjà $f'\\left(\\frac12\\right)=\\frac34$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Considerem les funcions $h:[0,1]\\to\\Omega$, $h(t)=(1-t)a+tb$, i $g_u:\\mathbb{R}^m\\to\\mathbb{R}$, $g_u(y)=\\langle u,y\\rangle$. Com que $[a,b]\\subseteq\\Omega$, es té $h([0,1])\\subseteq\\Omega$.",
+        "La funció $\\varphi=g_u\\circ f\\circ h$ ve donada per $\\varphi(t)=\\langle u,f((1-t)a+tb)\\rangle$ i és contínua a $[0,1]$ i derivable a $(0,1)$, per composició. Així, s'han establert les hipòtesis necessàries per aplicar el teorema del valor mitjà clàssic a $\\varphi$."
+      ]
+    },
+    {
+      "titol": "Aplicació del resultat unidimensional",
+      "pas": "",
+      "fragments": [
+        "Pel teorema del valor mitjà clàssic, existeix $\\eta\\in(0,1)$ tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)=\\varphi'(\\eta)$.",
+        "Com que $h(0)=a$ i $h(1)=b$, resulta $\\langle u,f(b)-f(a)\\rangle=\\varphi'(\\eta)$. Prenent $\\xi=h(\\eta)=(1-\\eta)a+\\eta b$, tenim $\\xi\\in(a,b)$; per tant, s'han establert un punt $\\xi$ del segment obert i la igualtat amb $\\varphi'(\\eta)$."
+      ]
+    },
+    {
+      "titol": "Càlcul de la derivada",
+      "pas": "",
+      "fragments": [
+        "Per la regla de la cadena, per a tot $t\\in(0,1)$, $\\varphi'(t)=Jg_u(f(h(t)))\\,Jf(h(t))\\,Jh(t)$. Ara bé, $Jg_u(y)=(u_1\\ \\cdots\\ u_m)$ i $Jh(t)=b-a$.",
+        "En conseqüència, $\\varphi'(\\eta)=\\langle u,Jf(h(\\eta))(b-a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Combinant aquesta identitat amb l'etapa anterior, queda establert que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$, tal com volíem demostrar."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració n'estableix correctament totes les afirmacions mitjançant el teorema del valor mitjà clàssic i la regla de la cadena.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9464,
+          "input_tokens": 1636,
+          "output_tokens": 1161,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 8070,
+          "input_tokens": 2178,
+          "output_tokens": 729,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Per a tot $a,b\\in\\Omega$, amb $a\\neq b$ i $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$",
+            "gravetat": "error",
+            "explicacio": "S'hi afegeix la hipòtesi $a\\neq b$, que no apareix en l'enunciat dels apunts. Això restringeix el quantificador i dona un enunciat diferent: la demostració revisada només tracta segments no degenerats i no prova el cas $a=b$ inclòs literalment als apunts. Cal observar que l'enunciat original sembla tenir una omissió, perquè amb la convenció usual $(a,a)=\\varnothing$ no pot existir $\\xi\\in(a,a)$; tanmateix, respecte de l'original proporcionat, la hipòtesi ha estat canviada."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 1, fragment 2: «Per a tot $a,b\\in\\Omega$, amb $a\\neq b$ i $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$» — S'hi afegeix la hipòtesi $a\\neq b$, que no apareix en l'enunciat dels apunts. Això restringeix el quantificador i dona un enunciat diferent: la demostració revisada només tracta segments no degenerats i no prova el cas $a=b$ inclòs literalment als apunts. Cal observar que l'enunciat original sembla tenir una omissió, perquè amb la convenció usual $(a,a)=\\varnothing$ no pot existir $\\xi\\in(a,a)$; tanmateix, respecte de l'original proporcionat, la hipòtesi ha estat canviada.",
+          "la demostració no demostra l'enunciat complet"
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8923,
+          "input_tokens": 1870,
+          "output_tokens": 1172,
+          "cached_tokens": 1571
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4282,
+          "input_tokens": 2228,
+          "output_tokens": 321,
+          "cached_tokens": 1453
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446807.0000029
+}

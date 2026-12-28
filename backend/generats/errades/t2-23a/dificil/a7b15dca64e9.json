@@ -1,0 +1,90 @@
+{
+  "id": "a7b15dca64e9",
+  "exercici": "t2-23a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Decidir i triar un candidat",
+      "pas": "decidir",
+      "fragments": [
+        "L'afirmació és falsa, perquè la proposició sobre límits iterats només assegura la implicació des de l'existència del límit doble cap a la coincidència dels iterats, però no el recíproc.",
+        "Considerem el contraexemple $f(x,y)=\\frac{xy}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$. Com que $f(x,0)=f(0,y)=0$, la funció s'anul·la sobre els eixos; per tant, és una candidata adequada."
+      ]
+    },
+    {
+      "titol": "Calcular els límits iterats",
+      "pas": "iterats",
+      "fragments": [
+        "Fixat $y\\neq0$, tenim $\\lim_{x\\to0}f(x,y)=\\lim_{x\\to0}\\frac{xy}{x^2+y^2}=\\frac{0}{y^2}=0$; si $y=0$, també és $0$ perquè $f(x,0)=0$ per a tot $x$. Així, $\\lim_{x\\to0}f(x,y)=0$ per a tot $y$ i, per tant, $\\lim_{y\\to0}\\lim_{x\\to0}f(x,y)=0$.",
+        "Anàlogament, fixat $x\\neq0$, $\\lim_{y\\to0}f(x,y)=\\frac{0}{x^2}=0$, i per a $x=0$ la funció també s'anul·la. Per tant, $\\lim_{x\\to0}\\lim_{y\\to0}f(x,y)=0$, de manera que els dos límits iterats existeixen i coincideixen."
+      ]
+    },
+    {
+      "titol": "Veure que no hi ha límit doble",
+      "pas": "no_limit",
+      "fragments": [
+        "Sobre una recta $y=mx$, per a $x\\neq0$ obtenim $f(x,mx)=\\frac{mx^2}{x^2+m^2x^2}=\\frac{m}{1+m^2}$. Així, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$, que depèn del pendent $m$.",
+        "En particular, pel camí $y=0$ el límit és $0$, mentre que pel camí $y=x$ és $\\frac12$. Per la proposició del límit per camins, no existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i, per tant, l'afirmació és falsa."
+      ],
+      "fragments_errats": [
+        "Sobre una recta $y=mx$, per a $x\\neq0$ obtenim $f(x,mx)=\\frac{mx^2}{x^2+m^2x^2}=\\frac{m}{1+m^2}$. Així, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$, que depèn del pendent $m$.",
+        "Per la proposició del límit per camins, si el límit fos el mateix sobre totes les rectes que passen per l'origen, el límit doble existiria. Com que pel camí $y=0$ el límit és $0$ i pel camí $y=x$ és $\\frac12$, no existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i, per tant, l'afirmació és falsa."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "si el límit fos el mateix sobre totes les rectes que passen per l'origen, el límit doble existiria",
+        "inici": 40,
+        "fi": 138,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La proposició va en l'altre sentit: si existeix el límit doble, tots els camins donen aquest mateix límit. La implicació escrita és falsa: per a $h(x,y)=\\frac{x^2y}{x^4+y^2}$, el límit és $0$ sobre totes les rectes que passen per l'origen, però $h(x,x^2)=\\frac12$ i el límit doble no existeix. A més, encara que fos certa, negar-ne la hipòtesi no permetria negar-ne la conclusió.",
+        "correccio": "Si existís el límit doble, el límit sobre qualsevol camí hauria de ser el mateix. Com que pel camí $y=0$ és $0$ i pel camí $y=x$ és $\\frac12$, el límit doble no existeix.",
+        "pista": "Què diu exactament la proposició del límit per camins: quina és la hipòtesi i quina la conclusió?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "si el límit fos el mateix sobre totes les rectes que passen per l'origen, el límit doble existiria",
+            "gravetat": "error",
+            "explicacio": "La proposició va en l'altre sentit: si existeix el límit doble, tots els camins donen aquest mateix límit. La implicació escrita és falsa: per a $h(x,y)=\\frac{x^2y}{x^4+y^2}$, el límit és $0$ sobre totes les rectes que passen per l'origen, però $h(x,x^2)=\\frac12$ i el límit doble no existeix. A més, encara que fos certa, negar-ne la hipòtesi no permetria negar-ne la conclusió."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. El contraexemple compleix la hipòtesi perquè els dos límits iterats existeixen i valen 0, mentre que els límits pels camins $y=0$ i $y=x$ són diferents, cosa que justifica que el límit doble no existeix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4170,
+          "input_tokens": 3232,
+          "output_tokens": 561,
+          "cached_tokens": 3229
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1610,
+          "input_tokens": 3551,
+          "output_tokens": 87,
+          "cached_tokens": 2953
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433555.7953775
+}

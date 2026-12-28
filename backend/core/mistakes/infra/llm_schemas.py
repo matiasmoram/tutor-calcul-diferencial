@@ -4,13 +4,18 @@ from core.mistakes.domain.values.llm_outputs import EXPLANATION_GRADES, NO_MISTA
 from core.mistakes.domain.values.mistake_kind import PROBLEM_MISTAKE_KINDS, THEORY_MISTAKE_KINDS
 from core.shared.llm.client import JsonObject
 
-# A hint that turns the wrong claim into a question («garanteix…?») tells the student which claim is wrong.
+# Asked for more than one task, the author adds «compara-ho amb…» and points at the wrong claim; asked for a check, it gives
+# the counterexample (docs/troba-l-error.md, Measurements).
 _HINT: JsonObject = {
     "type": "string",
-    "description": "Una comprovació concreta que l'alumne pot fer (avaluar en un punt, comparar dos valors o dos casos, "
-    "repassar una per una les condicions d'una definició) i que, un cop feta, li fa veure l'error. No diguis quina "
-    "afirmació falla, no la converteixis en pregunta («garanteix…?», «és realment…?», «n'hi ha prou amb…?», «per a tot…?») i "
-    "no avancis què en sortirà.",
+    "description": "Una sola tasca breu sobre el pas, en una frase, que l'alumne pugui fer sense saber on és l'error: "
+    "escriure sencera una definició o l'enunciat d'un teorema, fer la llista del que s'afirma i buscar on es "
+    "demostra, dibuixar-ho, refer un càlcul, anotar al costat de cada línia per a quins valors val, "
+    "provar-ho amb un exemple senzill triat per ell. Ha de portar al lloc de l'error, però és l'alumne qui "
+    "ha de veure què no quadra: no hi afegeixis una segona frase que digui amb què ho ha de comparar o en "
+    "què s'ha de fixar, no anomenis l'aspecte que falla (el domini, el signe, el factor, el quantificador, "
+    "la condició que falta), no donis cap contraexemple ni les seves dades, i no diguis quina afirmació "
+    "falla ni quin és el teorema o el càlcul correcte.",
 }
 
 
@@ -189,6 +194,19 @@ _FOR_STUDENT: JsonObject = {
     "type": "string",
     "description": "Anomena els fragments «paràgraf 1», mai «fragment», i no hi escriguis cap codi (a1, e2).",
 }
+
+
+def judgement_schema() -> JsonObject:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["motiu", "versemblanca", "evident"],
+        "properties": {
+            "motiu": {"type": "string"},
+            "versemblanca": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
+            "evident": {"type": "boolean"},
+        },
+    }
 
 
 def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObject:

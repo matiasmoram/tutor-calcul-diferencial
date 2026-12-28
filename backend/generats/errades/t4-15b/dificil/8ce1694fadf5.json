@@ -1,0 +1,177 @@
+{
+  "id": "8ce1694fadf5",
+  "exercici": "t4-15b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punt on avaluar la jacobiana",
+      "pas": "antiimatge",
+      "fragments": [
+        "Com que $f'$ és contínua i no s'anul·la en l'interval $\\mathbb{R}$, té signe constant; per tant, $f$ és estrictament monòtona i defineix una bijecció de $\\mathbb{R}$ sobre $f(\\mathbb{R})$. Com que $(u_0,v_0)\\in\\operatorname{Im}G$, l'equació $f(x_0)=u_0$ té una única solució, $x_0=f^{-1}(u_0)$.",
+        "La segona component de $G(x_0,y_0)=(u_0,v_0)$ dona $-y_0+x_0f(x_0)=v_0$, i, com que $f(x_0)=u_0$, obtenim $y_0=x_0u_0-v_0$. Per tant, l'antiimatge és $(x_0,y_0)=\\big(f^{-1}(u_0),x_0u_0-v_0\\big)$."
+      ],
+      "fragments_errats": [
+        "Com que $f'$ és contínua i no s'anul·la en l'interval $\\mathbb{R}$, té signe constant i $|f'|$ assoleix un mínim estrictament positiu; per tant, $f$ és estrictament monòtona i defineix una bijecció de $\\mathbb{R}$ sobre $\\mathbb{R}$. Com que $(u_0,v_0)\\in\\operatorname{Im}G$, l'equació $f(x_0)=u_0$ té una única solució, $x_0=f^{-1}(u_0)$.",
+        "La segona component de $G(x_0,y_0)=(u_0,v_0)$ dona $-y_0+x_0f(x_0)=v_0$, i, com que $f(x_0)=u_0$, obtenim $y_0=x_0u_0-v_0$. Per tant, l'antiimatge és $(x_0,y_0)=\\big(f^{-1}(u_0),x_0u_0-v_0\\big)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$|f'|$ assoleix un mínim estrictament positiu",
+        "inici": 88,
+        "fi": 133,
+        "tipus": "hipotesi",
+        "explicacio": "La continuïtat de $f'$ i el fet que no s'anul·li no impliquen que $|f'|$ assoleixi un mínim positiu, perquè $\\mathbb{R}$ no és compacte. Per exemple, si $f(x)=e^x$, aleshores $f'(x)=e^x>0$, però $\\inf_{x\\in\\mathbb{R}}|f'(x)|=0$ i, de fet, $f(\\mathbb{R})=(0,\\infty)\\neq\\mathbb{R}$.",
+        "correccio": "Cal dir que $f'$ té signe constant i, per tant, $f$ és estrictament monòtona i defineix una bijecció de $\\mathbb{R}$ sobre $f(\\mathbb{R})$, sense afirmar que $|f'|$ assoleix un mínim positiu.",
+        "pista": "Prova diverses funcions $f$ amb derivada contínua i sense zeros: quines propietats tenen totes i quines només algunes?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 2 és correcte. En el fragment 1, la continuïtat i la no-anul·lació de $f'$ sí que impliquen que $f'$ té signe constant i que $f$ és estrictament monòtona, però no impliquen ni una cota inferior positiva per a $|f'|$ ni la sobrejectivitat de $f$ sobre $\\mathbb{R}$. Malgrat això, la identificació única de $x_0$ és correcta perquè el punt donat pertany a $\\operatorname{Im}G$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$|f'|$ assoleix un mínim estrictament positiu",
+            "defensa": "La continuïtat i la no-anul·lació de $f'$ en tot $\\mathbb{R}$ no garanteixen que $|f'|$ assoleixi un mínim positiu, perquè $\\mathbb{R}$ no és compacte. Per exemple, si $f(x)=e^x$, aleshores $f'(x)=e^x>0$ per a tot $x$, però $\\inf_{x\\in\\mathbb{R}}|f'(x)|=0$ i aquest ínfim no s'assoleix. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma injustificadament que una funció contínua i estrictament positiva en $\\mathbb{R}$ té un mínim estrictament positiu. Aquesta conclusió exigiria hipòtesis addicionals, com ara treballar en un compacte."
+          },
+          {
+            "fragment": 1,
+            "cita": "defineix una bijecció de $\\mathbb{R}$ sobre $\\mathbb{R}$",
+            "defensa": "Si fos certa l'afirmació anterior que $|f'|\\geq m>0$ i, a més, $f'$ tingués signe constant, el teorema del valor mitjà permetria provar que $f(x)$ tendeix a infinits oposats quan $x\\to\\pm\\infty$ i, per tant, que $f$ és bijectiva de $\\mathbb{R}$ sobre $\\mathbb{R}$. Així, el pas se segueix de l'afirmació anterior, però hereta la seva falsedat. Sota les hipòtesis reals de l'enunciat, $f(x)=e^x$ és un contraexemple, ja que la seva imatge és $(0,\\infty)$. La defensa només aguanta condicionada a l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "En general només es pot concloure que $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva, no que sigui sobrejectiva sobre tot $\\mathbb{R}$. Tanmateix, com que $(u_0,v_0)\\in\\operatorname{Im}G$, sí que $u_0\\in f(\\mathbb{R})$; juntament amb l'estricta monotonia, això justifica correctament que $f(x_0)=u_0$ tingui una única solució."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21500,
+              "input_tokens": 4749,
+              "output_tokens": 2431,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10367,
+              "input_tokens": 3114,
+              "output_tokens": 1177,
+              "cached_tokens": 2779
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$|f'|$ assoleix un mínim estrictament positiu",
+                "defensa": "La continuïtat i la no-anul·lació de $f'$ en tot $\\mathbb{R}$ no garanteixen que $|f'|$ assoleixi un mínim positiu, perquè $\\mathbb{R}$ no és compacte. Per exemple, si $f(x)=e^x$, aleshores $f'(x)=e^x>0$ per a tot $x$, però $\\inf_{x\\in\\mathbb{R}}|f'(x)|=0$ i aquest ínfim no s'assoleix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma injustificadament que una funció contínua i estrictament positiva en $\\mathbb{R}$ té un mínim estrictament positiu. Aquesta conclusió exigiria hipòtesis addicionals, com ara treballar en un compacte."
+              },
+              {
+                "fragment": 1,
+                "cita": "defineix una bijecció de $\\mathbb{R}$ sobre $\\mathbb{R}$",
+                "defensa": "Si fos certa l'afirmació anterior que $|f'|\\geq m>0$ i, a més, $f'$ tingués signe constant, el teorema del valor mitjà permetria provar que $f(x)$ tendeix a infinits oposats quan $x\\to\\pm\\infty$ i, per tant, que $f$ és bijectiva de $\\mathbb{R}$ sobre $\\mathbb{R}$. Així, el pas se segueix de l'afirmació anterior, però hereta la seva falsedat. Sota les hipòtesis reals de l'enunciat, $f(x)=e^x$ és un contraexemple, ja que la seva imatge és $(0,\\infty)$. La defensa només aguanta condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "En general només es pot concloure que $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva, no que sigui sobrejectiva sobre tot $\\mathbb{R}$. Tanmateix, com que $(u_0,v_0)\\in\\operatorname{Im}G$, sí que $u_0\\in f(\\mathbb{R})$; juntament amb l'estricta monotonia, això justifica correctament que $f(x_0)=u_0$ tingui una única solució."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5565,
+              "input_tokens": 1358,
+              "output_tokens": 457,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que $f$ és invertible i, de manera més forta, exhaustiva sobre $\\mathbb{R}$; és força habitual aplicar erròniament el teorema del mínim a una funció contínua i positiva sobre un domini no compacte. Un alumne podria escriure-ho naturalment, tot i que aquí només cal la bijectivitat sobre $f(\\mathbb{R})$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobiana al punt",
+      "pas": "jacobiana",
+      "fragments": [
+        "Derivant les dues components de $G$, obtenim $JG(x,y)=\\begin{pmatrix}f'(x)&0\\\\ f(x)+xf'(x)&-1\\end{pmatrix}$. Com que $f(x_0)=u_0$, resulta $JG(x_0,y_0)=\\begin{pmatrix}f'(x_0)&0\\\\ u_0+x_0f'(x_0)&-1\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Diferencial de la inversa",
+      "pas": "invertir",
+      "fragments": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$, de manera que podem aplicar el teorema de la funció inversa. Així, $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $\\big(DG(x_0,y_0)\\big)^{-1}=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\ -(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, tenim $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$. Com que això val en tot punt, pel teorema de la funció inversa $G$ és injectiva i té una inversa diferenciable definida a tot $\\operatorname{Im}G$. Així, $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $\\big(DG(x_0,y_0)\\big)^{-1}=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\ -(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, tenim $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Com que això val en tot punt, pel teorema de la funció inversa $G$ és injectiva",
+        "inici": 53,
+        "fi": 132,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només dona injectivitat en un entorn de cada punt, encara que la jacobiana sigui invertible a tot arreu. Per exemple, $H(x,y)=(e^x\\cos y,e^x\\sin y)$ té determinant jacobià $e^{2x}\\neq0$ en tot punt, però $H(0,0)=H(0,2\\pi)=(1,0)$. Aquí $G$ sí que és injectiva, però per una altra raó: $f$ ho és, i $(u_0,v_0)$ determina primer $x_0$ i després $y_0$.",
+        "correccio": "Com que $\\det JG(x_0,y_0)\\neq0$, el teorema de la funció inversa dona una inversa local diferenciable al voltant del punt, i això és suficient per escriure $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "pista": "Què conclou el teorema de la funció inversa quan s'aplica en un punt, i sobre quin conjunt?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que això val en tot punt, pel teorema de la funció inversa $G$ és injectiva",
+            "gravetat": "error",
+            "explicacio": "El teorema de la funció inversa només dona injectivitat en un entorn de cada punt, encara que la jacobiana sigui invertible a tot arreu. Per exemple, $H(x,y)=(e^x\\cos y,e^x\\sin y)$ té determinant jacobià $e^{2x}\\neq0$ en tot punt, però $H(0,0)=H(0,2\\pi)=(1,0)$. Aquí $G$ sí que és injectiva, però per una altra raó: $f$ ho és, i $(u_0,v_0)$ determina primer $x_0$ i després $y_0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica de manera justificada l'antiimatge únic, calcula correctament la jacobiana, comprova que el determinant no s'anul·la, aplica adequadament el teorema de la funció inversa i obté la matriu indicada a la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5768,
+          "input_tokens": 2386,
+          "output_tokens": 779,
+          "cached_tokens": 2383
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1661,
+          "input_tokens": 2733,
+          "output_tokens": 89,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429839.2994547
+}

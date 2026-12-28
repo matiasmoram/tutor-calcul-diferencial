@@ -1,0 +1,211 @@
+{
+  "id": "baea2bed0709",
+  "exercici": "t3-13",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar la funció i el punt base",
+      "pas": "triar_funcio",
+      "fragments": [
+        "Definim $f(x,y)=\\sqrt{3+e^x\\cos y+5\\sin y}$ i prenem com a punt base $(0,0)$, que és proper a $(-0.1,0.05)$. Aleshores, $f(0,0)=\\sqrt{3+1+0}=2$ i el nombre que volem aproximar és $f(-0.1,0.05)$."
+      ]
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "L'argument de l'arrel val $3+e^0\\cos 0+5\\sin 0=4>0$ a l'origen i, per continuïtat, continua sent positiu en un entorn de $(0,0)$. En aquest entorn, $f$ és una composició de funcions de classe $\\mathcal{C}^1$ i, per la condició suficient de diferenciabilitat, és diferenciable a $(0,0)$."
+      ],
+      "fragments_errats": [
+        "L'argument de l'arrel val $3+e^0\\cos 0+5\\sin 0=4>0$ a l'origen i, per continuïtat, és positiu a tot $\\mathbb{R}^2$. En tot $\\mathbb{R}^2$, $f$ és una composició de funcions de classe $\\mathcal{C}^1$ i, per la condició suficient de diferenciabilitat, és diferenciable a $(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per continuïtat, és positiu a tot $\\mathbb{R}^2$",
+        "inici": 66,
+        "fi": 114,
+        "tipus": "logica",
+        "explicacio": "La continuïtat i el valor positiu a l'origen només permeten assegurar la positivitat en algun entorn de l'origen, no en tot el pla. De fet, en $(0,-\\pi/2)$ l'argument de l'arrel val $3+0-5=-2$, de manera que $f$ ni tan sols hi està definida com a funció real.",
+        "correccio": "Cal dir que, per continuïtat, l'argument continua sent positiu en un entorn de $(0,0)$; en aquest entorn, $f$ és de classe $\\mathcal{C}^1$ i, per tant, diferenciable a l'origen.",
+        "pista": "Quins valors pot prendre $5\\sin y$, i com afecten el que hi ha dins de l'arrel?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió de diferenciabilitat a $(0,0)$ és correcta, però la justificació conté una extensió global falsa. La continuïtat només assegura positivitat local prop de l'origen; aquesta propietat local és suficient per aplicar la condició de diferenciabilitat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "L'argument de l'arrel val $3+e^0\\cos 0+5\\sin 0=4>0$ a l'origen i, per continuïtat, és positiu a tot $\\mathbb{R}^2$.",
+            "defensa": "La continuïtat de l'argument i el valor positiu a l'origen només garanteixen que és positiu en algun entorn de $(0,0)$, no pas a tot el pla. De fet, en $(0,-\\pi/2)$ val $3+e^0\\cos(-\\pi/2)+5\\sin(-\\pi/2)=3+0-5=-2<0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'infereix incorrectament una propietat global a partir de la continuïtat i del valor en un únic punt. Només calia concloure que l'argument és positiu en un entorn de l'origen."
+          },
+          {
+            "fragment": 1,
+            "cita": "En tot $\\mathbb{R}^2$, $f$ és una composició de funcions de classe $\\mathcal{C}^1$",
+            "defensa": "Aquesta afirmació seria certa si l'argument de l'arrel fos positiu a tot $\\mathbb{R}^2$. Però, per exemple, en $(0,-\\pi/2)$ és $-2$, de manera que l'arrel quadrada real ni tan sols hi està definida. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La falsa afirmació global és conseqüència de l'error anterior. En realitat, $f$ només és de classe $\\mathcal{C}^1$ en l'obert on $3+e^x\\cos y+5\\sin y>0$. Aquest obert conté un entorn de $(0,0)$, cosa que sí que permet concloure correctament que $f$ és diferenciable a l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15389,
+              "input_tokens": 5249,
+              "output_tokens": 1710,
+              "cached_tokens": 5079
+            },
+            "validacio": [
+              "els canvis són massa grans (156 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18161,
+              "input_tokens": 5251,
+              "output_tokens": 1877,
+              "cached_tokens": 5079
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9239,
+              "input_tokens": 3518,
+              "output_tokens": 1059,
+              "cached_tokens": 3220
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "L'argument de l'arrel val $3+e^0\\cos 0+5\\sin 0=4>0$ a l'origen i, per continuïtat, és positiu a tot $\\mathbb{R}^2$.",
+                "defensa": "La continuïtat de l'argument i el valor positiu a l'origen només garanteixen que és positiu en algun entorn de $(0,0)$, no pas a tot el pla. De fet, en $(0,-\\pi/2)$ val $3+e^0\\cos(-\\pi/2)+5\\sin(-\\pi/2)=3+0-5=-2<0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'infereix incorrectament una propietat global a partir de la continuïtat i del valor en un únic punt. Només calia concloure que l'argument és positiu en un entorn de l'origen."
+              },
+              {
+                "fragment": 1,
+                "cita": "En tot $\\mathbb{R}^2$, $f$ és una composició de funcions de classe $\\mathcal{C}^1$",
+                "defensa": "Aquesta afirmació seria certa si l'argument de l'arrel fos positiu a tot $\\mathbb{R}^2$. Però, per exemple, en $(0,-\\pi/2)$ és $-2$, de manera que l'arrel quadrada real ni tan sols hi està definida. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La falsa afirmació global és conseqüència de l'error anterior. En realitat, $f$ només és de classe $\\mathcal{C}^1$ en l'obert on $3+e^x\\cos y+5\\sin y>0$. Aquest obert conté un entorn de $(0,0)$, cosa que sí que permet concloure correctament que $f$ és diferenciable a l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3017,
+              "input_tokens": 1197,
+              "output_tokens": 242,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de garantir només que l'argument de l'arrel fos positiu en un entorn de l'origen. És força plausible que un alumne confongui la conclusió local que dona la continuïtat amb una afirmació global sobre tot \\(\\mathbb{R}^2\\).",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6851,
+              "input_tokens": 5245,
+              "output_tokens": 772,
+              "cached_tokens": 5079
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3175,
+              "input_tokens": 3518,
+              "output_tokens": 409,
+              "cached_tokens": 3220
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "és diferenciable a tot $\\mathbb{R}^2$",
+                "defensa": "La positivitat demostrada només val en algun entorn de $(0,0)$. De fet, per exemple, en $(0,-\\pi/2)$ l'argument de l'arrel és $3+e^0\\cos(-\\pi/2)+5\\sin(-\\pi/2)=3+0-5=-2$, de manera que $f$ ni tan sols està definida com a funció real en aquest punt. Per tant, la defensa de la diferenciabilitat a tot $\\mathbb{R}^2$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De la continuïtat i la positivitat de l'argument a l'origen només es dedueix que $f$ és de classe $\\mathcal{C}^1$, i per tant diferenciable, en un entorn de $(0,0)$; no pas a tot $\\mathbb{R}^2$. La conclusió necessària per a l'exercici —que és diferenciable a $(0,0)$— sí que queda justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2887,
+              "input_tokens": 1192,
+              "output_tokens": 233,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar la diferenciabilitat a l'origen mitjançant la positivitat local de l'argument de l'arrel. És força típic que un alumne extrapoli indegudament aquesta conclusió local a tot \\(\\mathbb{R}^2\\).",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («és diferenciable a tot $\\mathbb{R}^2$») es veu sense entendre el pas: El pas vol justificar la diferenciabilitat a l'origen mitjançant la positivitat local de l'argument de l'arrel. És força típic que un alumne extrapoli indegudament aquesta conclusió local a tot \\(\\mathbb{R}^2\\). Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Aplicant la regla de la cadena, obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{e^x\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{e^x\\cos y}{2f(x,y)}$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{1}{2\\cdot2}=\\frac14$.",
+        "De la mateixa manera, $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{-e^x\\sin y+5\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{-e^x\\sin y+5\\cos y}{2f(x,y)}$. Així, $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{5}{2\\cdot2}=\\frac54$ i, per tant, $\\nabla f(0,0)=\\left(\\frac14,\\frac54\\right)$."
+      ]
+    },
+    {
+      "titol": "Aproximar",
+      "pas": "aproximar",
+      "fragments": [
+        "Com que $f$ és diferenciable a l'origen, fem servir l'aproximació afí $f(x,y)\\approx f(0,0)+\\nabla f(0,0)\\cdot(x,y)$. Substituint $(x,y)=(-0.1,0.05)$, obtenim $f(-0.1,0.05)\\approx2+\\frac14(-0.1)+\\frac54(0.05)$.",
+        "Calculant els increments, $2+\\frac14(-0.1)+\\frac54(0.05)=2-0.025+0.0625=2.0375$. Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: tria adequadament la funció i el punt base, justifica la diferenciabilitat, calcula correctament el gradient i aplica l'aproximació afí amb els increments i els signes correctes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5055,
+          "input_tokens": 2839,
+          "output_tokens": 672,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1482,
+          "input_tokens": 3232,
+          "output_tokens": 70,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431403.3677726
+}

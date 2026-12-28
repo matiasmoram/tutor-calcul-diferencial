@@ -1,0 +1,107 @@
+{
+  "id": "9321ac73bb6a",
+  "exercici": "t3-7",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat fora de l'origen",
+      "pas": "continuitat_fora",
+      "fragments": [
+        "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són contínues. A més, si $(x,y)\\neq(0,0)$, aleshores $\\sqrt{x^2+y^2}>0$.",
+        "Per l'àlgebra de funcions contínues, el producte i el quocient $f(x,y)=\\dfrac{x|y|}{\\sqrt{x^2+y^2}}$ són continus sempre que el denominador no sigui nul. Per tant, $f$ és contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ]
+    },
+    {
+      "titol": "Continuïtat a l'origen",
+      "pas": "continuitat_origen",
+      "fragments": [
+        "Per a $(x,y)\\neq(0,0)$ tenim $|x|\\leq\\sqrt{x^2+y^2}$ i, per tant, $|f(x,y)|=\\dfrac{|x||y|}{\\sqrt{x^2+y^2}}\\leq |y|$.",
+        "Com que $0\\leq |f(x,y)|\\leq |y|$ i $|y|\\to0$ quan $(x,y)\\to(0,0)$, pel teorema del sandvitx obtenim $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$. Així, $f$ és contínua a l'origen i, juntament amb el cas anterior, a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat on y no és zero",
+      "pas": "diferenciable_fora_eix",
+      "fragments": [
+        "En l'obert $\\{y>0\\}$ es compleix $|y|=y$ i, per tant, $f(x,y)=\\dfrac{xy}{\\sqrt{x^2+y^2}}$; en l'obert $\\{y<0\\}$ tenim $|y|=-y$ i $f(x,y)=-\\dfrac{xy}{\\sqrt{x^2+y^2}}$.",
+        "En tots dos oberts el denominador és estrictament positiu, i aquestes expressions són quocients de funcions de classe $\\mathcal C^1$ amb denominador no nul. Les seves derivades parcials són, doncs, contínues i, pel Teorema 18 del Tema 3, $f$ és diferenciable en tot punt $(x,y)$ amb $y\\neq0$."
+      ],
+      "fragments_errats": [
+        "En l'obert $\\{y>0\\}$ es compleix $|y|=y$ i, per tant, $f(x,y)=\\dfrac{xy}{\\sqrt{x^2+y^2}}$; en l'obert $\\{y<0\\}$ tenim $|y|=-y$ i $f(x,y)=-\\dfrac{xy}{\\sqrt{x^2+y^2}}$.",
+        "En tots dos oberts, aquestes expressions són quocients de funcions contínues amb denominador no nul i, per tant, són de classe $\\mathcal C^1$. Les seves derivades parcials són, doncs, contínues i, pel Teorema 18 del Tema 3, $f$ és diferenciable en tot punt $(x,y)$ amb $y\\neq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "són quocients de funcions contínues amb denominador no nul i, per tant, són de classe $\\mathcal C^1$",
+        "inici": 41,
+        "fi": 141,
+        "tipus": "logica",
+        "explicacio": "Un quocient de funcions contínues amb denominador no nul és continu, però no té per què ser de classe $\\mathcal C^1$. Per exemple, $\\frac{|x|}{y}$ és un quocient d'aquest tipus a $\\{y>0\\}$ i no té derivada parcial respecte de $x$ en $(0,1)$. La conclusió que $f$ és diferenciable on $y\\neq0$ sí que és certa, però per una altra raó.",
+        "correccio": "Cal dir que són quocients de funcions de classe $\\mathcal C^1$ amb denominador no nul: $xy$ és un polinomi i $\\sqrt{x^2+y^2}$ és de classe $\\mathcal C^1$ fora de l'origen. Per això el quocient també és de classe $\\mathcal C^1$.",
+        "pista": "El Teorema 18 demana una condició sobre les derivades parcials. Busca en aquest pas d'on surt aquesta condició i prova el mateix raonament amb un altre quocient on aparegui un valor absolut."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "són quocients de funcions contínues amb denominador no nul i, per tant, són de classe $\\mathcal C^1$",
+            "gravetat": "error",
+            "explicacio": "Un quocient de funcions contínues amb denominador no nul és continu, però no té per què ser de classe $\\mathcal C^1$. Per exemple, $\\frac{|x|}{y}$ és un quocient d'aquest tipus a $\\{y>0\\}$ i no té derivada parcial respecte de $x$ en $(0,1)$. La conclusió que $f$ és diferenciable on $y\\neq0$ sí que és certa, però per una altra raó."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts de l'eix fora de l'origen",
+      "pas": "eix_sense_origen",
+      "fragments": [
+        "Fixem $(x_0,0)$ amb $x_0\\neq0$. Per la definició de derivada parcial respecte de $y$, cal estudiar $\\dfrac{f(x_0,t)-f(x_0,0)}{t}=\\dfrac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$.",
+        "Quan $t\\to0^+$, aquest quocient tendeix a $\\dfrac{x_0}{|x_0|}$, mentre que quan $t\\to0^-$ tendeix a $-\\dfrac{x_0}{|x_0|}$. Com que els dos límits laterals són diferents, no existeix $\\dfrac{\\partial f}{\\partial y}(x_0,0)$ i, per tant, $f$ no és diferenciable en cap punt $(x_0,0)$ amb $x_0\\neq0$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "Sobre els eixos tenim $f(t,0)=0$ i $f(0,t)=0$. Així, $\\dfrac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\dfrac{f(t,0)-f(0,0)}{t}=0$ i, anàlogament, $\\dfrac{\\partial f}{\\partial y}(0,0)=0$, de manera que l'única candidata a diferencial és $Df(0,0)=0$.",
+        "Amb aquesta candidata, la definició de diferenciabilitat exigiria que $\\dfrac{f(x,y)-f(0,0)}{\\sqrt{x^2+y^2}}=\\dfrac{x|y|}{x^2+y^2}$ tendís a $0$ quan $(x,y)\\to(0,0)$.",
+        "Tanmateix, sobre el camí $y=x$, per a $x\\neq0$, el quocient val $\\dfrac{x|x|}{2x^2}$, que és $\\frac12$ si $x>0$ i $-\\frac12$ si $x<0$. Per tant, aquest límit no és $0$, $f$ no és diferenciable a l'origen i, en conclusió, és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica la continuïtat tant fora de l'origen com a l'origen, prova la diferenciabilitat als punts amb y diferent de zero, descarta correctament la diferenciabilitat als punts de l'eix fora de l'origen mitjançant la inexistència de la derivada parcial respecte de y, i tracta separadament l'origen aplicant la definició de diferenciabilitat. La conclusió coincideix exactament amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7980,
+          "input_tokens": 4009,
+          "output_tokens": 1251,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2217,
+          "input_tokens": 4805,
+          "output_tokens": 130,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447097.5083332
+}

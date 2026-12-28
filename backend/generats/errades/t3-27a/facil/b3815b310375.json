@@ -1,0 +1,91 @@
+{
+  "id": "b3815b310375",
+  "exercici": "t3-27a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts amb $y\\neq0$",
+      "pas": "fora_eix",
+      "fragments": [
+        "En l'obert $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$, la funció ve donada per $f(x,y)=xy^2\\sin\\left(\\frac1y\\right)$. Les seves derivades parcials són $f_x(x,y)=y^2\\sin\\left(\\frac1y\\right)$ i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)-x\\cos\\left(\\frac1y\\right)$.",
+        "Aquestes dues parcials són contínues quan $y\\neq0$, perquè són sumes, productes i composicions de funcions contínues en aquest obert. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$."
+      ]
+    },
+    {
+      "titol": "Parcials als punts de l'eix",
+      "pas": "parcials_eix",
+      "fragments": [
+        "Fixem un punt $(a,0)$, amb $a\\in\\mathbb{R}$. Com que $f(x,0)=0$ per a tot $x$, tenim $f_x(a,0)=\\lim_{t\\to0}\\frac{f(a+t,0)-f(a,0)}{t}=0$.",
+        "Per a l'altra derivada parcial, $f_y(a,0)=\\lim_{k\\to0}\\frac{f(a,k)-f(a,0)}{k}=\\lim_{k\\to0}ak\\sin\\left(\\frac1k\\right)=0$, ja que $\\left|ak\\sin\\left(\\frac1k\\right)\\right|\\leq |a||k|\\to0$. Així, la candidata a diferencial és $Df(a,0)(h,k)=0$."
+      ],
+      "fragments_errats": [
+        "Fixem un punt $(a,0)$, amb $a\\in\\mathbb{R}$. Com que $f(x,0)=0$ per a tot $x$, tenim $f_x(a,0)=\\lim_{t\\to0}\\frac{f(a+t,0)-f(a,0)}{t}=0$.",
+        "Per a l'altra derivada parcial, $f_y(a,0)=\\lim_{k\\to0}\\frac{f(a,k)-f(a,0)}{k}=\\lim_{k\\to0}ak\\sin\\left(\\frac1k\\right)$. Com que $\\lim_{u\\to0}\\frac{\\sin u}{u}=1$, aquest límit és $a\\lim_{k\\to0}\\frac{\\sin(1/k)}{1/k}=a$. Així, la candidata a diferencial és $Df(a,0)(h,k)=ak$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "aquest límit és $a\\lim_{k\\to0}\\frac{\\sin(1/k)}{1/k}=a$",
+        "inici": 161,
+        "fi": 215,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El límit $\\frac{\\sin u}{u}\\to1$ val quan $u\\to0$, però aquí $u=\\frac1k$ i $|u|\\to\\infty$ quan $k\\to0$. Com que el sinus és fitat, $\\left|k\\sin\\left(\\frac1k\\right)\\right|\\leq|k|\\to0$. Per exemple, amb $k=\\frac{1}{n\\pi}$ es té $k\\sin\\left(\\frac1k\\right)=0$ per a tot $n\\geq1$, que no s'acosta a $1$.",
+        "correccio": "Cal dir que $\\left|ak\\sin\\left(\\frac1k\\right)\\right|\\leq|a||k|\\to0$, de manera que $f_y(a,0)=0$ i la candidata a diferencial és $Df(a,0)(h,k)=0$.",
+        "pista": "Fes una taula de valors de $k\\sin\\left(\\frac1k\\right)$ per a valors de $k$ cada cop més petits i compara-la amb els límits que s'utilitzen al pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "aquest límit és $a\\lim_{k\\to0}\\frac{\\sin(1/k)}{1/k}=a$",
+            "gravetat": "error",
+            "explicacio": "El límit $\\frac{\\sin u}{u}\\to1$ val quan $u\\to0$, però aquí $u=\\frac1k$ i $|u|\\to\\infty$ quan $k\\to0$. Com que el sinus és fitat, $\\left|k\\sin\\left(\\frac1k\\right)\\right|\\leq|k|\\to0$. Per exemple, amb $k=\\frac{1}{n\\pi}$ es té $k\\sin\\left(\\frac1k\\right)=0$ per a tot $n\\geq1$, que no s'acosta a $1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferenciabilitat a l'eix",
+      "pas": "diferenciable_eix",
+      "fragments": [
+        "Comprovem la definició de diferenciabilitat amb la candidata nul·la. Si $k\\neq0$, aleshores $\\frac{|f(a+h,k)-f(a,0)-Df(a,0)(h,k)|}{\\|(h,k)\\|}=\\frac{|a+h|k^2\\left|\\sin\\left(\\frac1k\\right)\\right|}{\\|(h,k)\\|}\\leq |a+h|\\frac{k^2}{\\|(h,k)\\|}\\leq |a+h||k|$.",
+        "Si $k=0$, el quocient és exactament $0$, perquè $f(a+h,0)=f(a,0)=0$. Com que $|a+h||k|\\to0$ quan $(h,k)\\to(0,0)$, el quocient tendeix a $0$ pel teorema del sandvitx.",
+        "Per tant, $f$ és diferenciable en cada punt $(a,0)$ i $Df(a,0)=0$; juntament amb l'estudi anterior, $f$ és diferenciable a tot $\\mathbb{R}^2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula correctament les derivades parcials fora de l'eix, en justifica la continuïtat i aplica adequadament la condició suficient de diferenciabilitat. Als punts $(a,0)$ calcula les parcials per definició, identifica la diferencial candidata nul·la i verifica la diferenciabilitat mitjançant una acotació vàlida, incloent separadament el cas $k=0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5631,
+          "input_tokens": 3453,
+          "output_tokens": 743,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2029,
+          "input_tokens": 3851,
+          "output_tokens": 121,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446992.9684455
+}

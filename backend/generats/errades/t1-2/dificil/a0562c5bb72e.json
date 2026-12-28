@@ -1,0 +1,246 @@
+{
+  "id": "a0562c5bb72e",
+  "exercici": "t1-2",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat",
+      "pas": "positivitat",
+      "fragments": [
+        "Siguin $m,n\\in\\mathbb{N}=\\{1,2,3,\\ldots\\}$. Si $m=n$, per definició $d(m,n)=0$; si $m\\neq n$, com que $m,n\\geq 1$, tenim $d(m,n)=\\frac{1}{m}+\\frac{1}{n}>0$.",
+        "Per tant, $d(m,n)\\geq 0$ i $d(m,n)=0\\iff m=n$."
+      ]
+    },
+    {
+      "titol": "Simetria",
+      "pas": "simetria",
+      "fragments": [
+        "Si $m=n$, tenim $d(m,n)=0=d(n,m)$. Si $m\\neq n$, la commutativitat de la suma dona $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$.",
+        "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$."
+      ],
+      "fragments_errats": [
+        "Si $m=n$, tenim $d(m,n)=0=d(n,m)$. Si $m\\neq n$, com que tota distància és simètrica, $d(m,n)=d(n,m)$.",
+        "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "com que tota distància és simètrica, $d(m,n)=d(n,m)$",
+        "inici": 49,
+        "fi": 101,
+        "tipus": "hipotesi",
+        "explicacio": "El pas pressuposa que $d$ ja és una distància per deduir-ne la simetria, però la simetria és precisament una de les condicions que cal comprovar per saber que $d$ és una distància. L'argument és circular. La igualtat $d(m,n)=d(n,m)$ és certa, però s'ha de justificar amb la definició de $d$.",
+        "correccio": "Cal justificar la simetria directament amb la commutativitat de la suma: si $m\\neq n$, aleshores $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$.",
+        "pista": "Què es vol demostrar en aquest exercici, i quines propietats de $d$ es poden fer servir en aquest punt?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La simetria és certa, però la demostració presentada és circular. Cal substituir l'apel·lació a les propietats de les distàncies pel càlcul directe $\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $m\\neq n$, com que tota distància és simètrica, $d(m,n)=d(n,m)$.",
+            "defensa": "Per a aquests valors concrets, la igualtat és certa perquè $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$. Tanmateix, el text no fa aquest càlcul, sinó que pressuposa que $d$ ja és una distància per deduir-ne la simetria, quan precisament s'està comprovant que compleix els axiomes d'una distància. La defensa no aguanta com a justificació del pas escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El raonament és circular: no es pot invocar que tota distància és simètrica abans d'haver demostrat que $d$ és una distància. Cal justificar la igualtat directament mitjançant la commutativitat de la suma."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$.",
+            "defensa": "La conclusió cobreix correctament tots els casos, $m=n$ i $m\\neq n$, i és matemàticament certa. També se segueix formalment de les afirmacions del fragment anterior si aquestes s'accepten. No obstant això, hereta la justificació circular del cas $m\\neq n$; per tant, la defensa aguanta només condicionada al pas anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és certa, però dins del raonament presentat depèn del pas circular del fragment 1 i queda sense una demostració vàlida per al cas $m\\neq n$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17518,
+              "input_tokens": 4210,
+              "output_tokens": 1889,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6660,
+              "input_tokens": 2608,
+              "output_tokens": 707,
+              "cached_tokens": 2305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{2}{m+n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$",
+                "defensa": "Cal comprovar la igualtat intermèdia. En realitat, $\\frac{1}{m}+\\frac{1}{n}=\\frac{m+n}{mn}$, que no és $\\frac{2}{m+n}$. Per exemple, si $m=1$ i $n=2$, s'obté $\\frac{3}{2}\\neq\\frac{2}{3}$. De fet, per a naturals positius la igualtat exigiria $(m+n)^2=2mn$, és a dir, $m^2+n^2=0$, cosa impossible. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cadena conté la igualtat falsa $\\frac{1}{m}+\\frac{1}{n}=\\frac{2}{m+n}$. La simetria sí que és certa, però s'ha de justificar directament per la commutativitat: $\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}$, sense introduir el terme incorrecte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3623,
+              "input_tokens": 1228,
+              "output_tokens": 258,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol demostrar la simetria reordenant els dos sumands, però l'alumne intenta simplificar abans la suma de fraccions i aplica erròniament la regla \\(\\frac{1}{m}+\\frac{1}{n}=\\frac{2}{m+n}\\). És un error de fraccions força habitual, encara que aquesta simplificació no era necessària per provar la simetria.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («la suma dona $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{2}{m+n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$») es veu sense entendre el pas: El pas vol demostrar la simetria reordenant els dos sumands, però l'alumne intenta simplificar abans la suma de fraccions i aplica erròniament la regla \\(\\frac{1}{m}+\\frac{1}{n}=\\frac{2}{m+n}\\). És un error de fraccions força habitual, encara que aquesta simplificació no era necessària per provar la simetria. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21118,
+              "input_tokens": 4205,
+              "output_tokens": 2271,
+              "cached_tokens": 4042
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6917,
+              "input_tokens": 2573,
+              "output_tokens": 764,
+              "cached_tokens": 2305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $m\\neq n$, com que tota distància és simètrica, $d(m,n)=d(n,m)$.",
+                "defensa": "Per a aquests valors concrets, la igualtat és certa perquè $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$. Tanmateix, el text no fa aquest càlcul, sinó que pressuposa que $d$ ja és una distància per deduir-ne la simetria, quan precisament s'està comprovant que compleix els axiomes d'una distància. La defensa no aguanta com a justificació del pas escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El raonament és circular: no es pot invocar que tota distància és simètrica abans d'haver demostrat que $d$ és una distància. Cal justificar la igualtat directament mitjançant la commutativitat de la suma."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$.",
+                "defensa": "La conclusió cobreix correctament tots els casos, $m=n$ i $m\\neq n$, i és matemàticament certa. També se segueix formalment de les afirmacions del fragment anterior si aquestes s'accepten. No obstant això, hereta la justificació circular del cas $m\\neq n$; per tant, la defensa aguanta només condicionada al pas anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és certa, però dins del raonament presentat depèn del pas circular del fragment 1 i queda sense una demostració vàlida per al cas $m\\neq n$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2073,
+              "input_tokens": 1164,
+              "output_tokens": 132,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de verificar la simetria directament a partir de la definició de $d$, però pressuposa justament aquesta propietat en anomenar-la distància. És un raonament circular molt típic quan es comproven els axiomes d'una mètrica.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23828,
+              "input_tokens": 4204,
+              "output_tokens": 2547,
+              "cached_tokens": 4042
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5979,
+              "input_tokens": 2570,
+              "output_tokens": 650,
+              "cached_tokens": 2305
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $m\\neq n$, la positivitat demostrada abans dona $d(m,n)=d(n,m)$.",
+                "defensa": "En aquest cas concret, per definició, $d(m,n)=\\frac{1}{m}+\\frac{1}{n}$ i $d(n,m)=\\frac{1}{n}+\\frac{1}{m}$, de manera que són iguals per la commutativitat de la suma. Tanmateix, aquesta igualtat no es dedueix de la positivitat demostrada abans: una funció pot ser positiva sense ser simètrica. La defensa de la justificació escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és certa, però la justificació és incorrecta: la positivitat no implica simetria. Cal emprar directament la definició i escriure $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$.",
+                "defensa": "La conclusió cobreix els dos casos tractats al fragment anterior, $m=n$ i $m\\neq n$, i és matemàticament certa per la fórmula de $d$. No obstant això, tal com està redactada la demostració, depèn del pas anterior, que no ha justificat vàlidament el cas $m\\neq n$. Per tant, la conclusió hereta aquella deficiència; la defensa del contingut aguanta, però no la seva derivació dins del text.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La simetria afirmada és certa, però la conclusió es presenta com a conseqüència d'un argument anterior invàlid en el cas $m\\neq n$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3054,
+              "input_tokens": 1158,
+              "output_tokens": 207,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar la simetria mitjançant la commutativitat de la suma. Un alumne pot confondre les propietats d'una mètrica i invocar la positivitat, però és una confusió una mica forçada perquè aquesta propietat no proporciona cap igualtat entre $d(m,n)$ i $d(n,m)$.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («la positivitat demostrada abans dona $d(m,n)=d(n,m)$») és artificial: El pas havia de justificar la simetria mitjançant la commutativitat de la suma. Un alumne pot confondre les propietats d'una mètrica i invocar la positivitat, però és una confusió una mica forçada perquè aquesta propietat no proporciona cap igualtat entre $d(m,n)$ i $d(n,m)$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Desigualtat triangular per casos",
+      "pas": "triangular_casos",
+      "fragments": [
+        "Siguin $m,n,k\\in\\mathbb{N}$. Si $m=n$, aleshores $d(m,n)=0\\leq d(m,k)+d(k,n)$, ja que els dos termes del costat dret són no negatius.",
+        "Suposem ara que $m\\neq n$. Si $k=m$, tenim $d(m,k)+d(k,n)=0+d(m,n)=d(m,n)$; anàlogament, si $k=n$, obtenim $d(m,k)+d(k,n)=d(m,n)+0=d(m,n)$.",
+        "Finalment, si $k\\neq m$ i $k\\neq n$, llavors $d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{k}+\\frac{1}{k}+\\frac{1}{n}=\\frac{1}{m}+\\frac{1}{n}+\\frac{2}{k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)$.",
+        "Per tant, en tots els casos es compleix $d(m,n)\\leq d(m,k)+d(k,n)$; per la Definició 5 del Tema 1, $d$ és una distància i $(\\mathbb{N},d)$ és un espai mètric."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova la positivitat i la separació dels punts, la simetria i la desigualtat triangular considerant exhaustivament tots els casos. També utilitza correctament que \\(\\mathbb{N}=\\{1,2,3,\\ldots\\}\\), de manera que els inversos estan ben definits i són positius.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4085,
+          "input_tokens": 1915,
+          "output_tokens": 535,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1755,
+          "input_tokens": 2213,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446087.3702435
+}

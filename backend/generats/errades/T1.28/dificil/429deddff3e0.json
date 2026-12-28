@@ -1,0 +1,266 @@
+{
+  "id": "429deddff3e0",
+  "exercici": "T1.28",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $B\\subseteq A\\subseteq M$. Si $A$ és compacte i $B$ és tancat en $M$, aleshores $B$ és compacte."
+      ],
+      "fragments_errats": [
+        "Siguin $B\\subseteq A\\subseteq M$. Si $A$ és tancat i fitat i $B$ és tancat en $M$, aleshores $B$ és compacte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$A$ és tancat i fitat",
+        "inici": 37,
+        "fi": 58,
+        "tipus": "hipotesi",
+        "explicacio": "En un espai mètric qualsevol, ser tancat i fitat no equival a ser compacte; això és propi de $\\mathbb{R}^n$. Per exemple, si $M=(0,1)$ amb la distància usual i $A=B=M$, aleshores $A$ és tancat en $M$ i fitat, i $B$ és tancat en $M$, però $B=(0,1)$ no és compacte.",
+        "correccio": "Els apunts exigeixen que $A$ sigui compacte: tot tancat en $M$ contingut en un compacte és compacte.",
+        "pista": "Quina propietat d'$A$ es fa servir a la Part 3? Mira si es dedueix de les hipòtesis de l'enunciat en qualsevol espai mètric $M$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$A$ és tancat i fitat",
+            "gravetat": "error",
+            "explicacio": "En un espai mètric qualsevol, ser tancat i fitat no equival a ser compacte; això és propi de $\\mathbb{R}^n$. Per exemple, si $M=(0,1)$ amb la distància usual i $A=B=M$, aleshores $A$ és tancat en $M$ i fitat, i $B$ és tancat en $M$, però $B=(0,1)$ no és compacte."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Ampliació del recobriment",
+      "pas": "",
+      "fragments": [
+        "Considerem un recobriment qualsevol de $B$ per oberts de $M$, és a dir, $B\\subseteq\\bigcup_{i\\in I}U_i$. Com que $B$ és tancat, $B^c$ és obert en $M$.",
+        "Atès que $B\\subseteq A$, per a tot $x\\in A$ es compleix que $x\\in B^c$ o bé $x\\in B\\subseteq\\bigcup_{i\\in I}U_i$; per tant, $A\\subseteq\\left(\\bigcup_{i\\in I}U_i\\right)\\cup B^c$. Així, hem establert que els oberts $U_i$, juntament amb $B^c$, formen un recobriment obert d'$A$."
+      ]
+    },
+    {
+      "titol": "Extracció finita",
+      "pas": "",
+      "fragments": [
+        "Com que $A$ és compacte, d'aquest recobriment podem extreure un subrecobriment finit; per tant, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$.",
+        "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$. Així, hem establert que qualsevol recobriment obert de $B$ admet un subrecobriment finit i, en conseqüència, que $B$ és compacte."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és compacte, d'aquest recobriment podem extreure un subrecobriment finit; per tant, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+        "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$. Així, hem establert que qualsevol recobriment obert de $B$ admet un subrecobriment finit i, en conseqüència, que $B$ és compacte."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$",
+        "inici": 96,
+        "fi": 180,
+        "tipus": "cas_oblidat",
+        "explicacio": "El subrecobriment finit extret pot necessitar l'obert afegit $B^c$, que no pertany a la família original. Per exemple, si $A=[0,1]$, $B=\\{0\\}$ i l'únic obert original és $U=(-1/2,1/2)$, aleshores $U\\cup B^c$ recobreix $A$, però $U$ sol no el recobreix. És cert que els oberts $U_{i_1},\\ldots,U_{i_r}$ recobreixen $B$, però no que recobreixin tot $A$.",
+        "correccio": "Els apunts conclouen que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$; només en restringir el recobriment a $B$ es pot eliminar $B^c$, perquè $B\\cap B^c=\\varnothing$.",
+        "pista": "Fes la llista dels oberts que formen el recobriment d'$A$ construït a la part anterior i mira quins poden aparèixer en el subrecobriment finit."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea global és correcta, però en aplicar la compacitat s'ha eliminat prematurament l'obert $B^c$ del subrecobriment finit. Cal escriure primer $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$ i després usar $B\\cap B^c=\\varnothing$ per concloure que els $U_{i_j}$ cobreixen $B$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $A$ és compacte, d'aquest recobriment podem extreure un subrecobriment finit; per tant, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+            "defensa": "El recobriment d'$A$ al qual s'aplica la compacitat és la família formada pels $U_i$ i també per $B^c$. Per tant, el subrecobriment finit obtingut podria incloure $B^c$; no hi ha cap motiu per assegurar que uns quants $U_i$ cobreixen tot $A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La compacitat només permet concloure que existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$ (si $B^c$ és un dels oberts necessaris del subrecobriment). L'omissió de $B^c$ en aquesta inclusió no està justificada."
+          },
+          {
+            "fragment": 2,
+            "cita": "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+            "defensa": "Si s'accepta la inclusió escrita al fragment anterior, $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$, aleshores $B\\subseteq A$ implica directament la conclusió. També s'obtindria correctament a partir de la inclusió adequada $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$, perquè cap punt de $B$ pertany a $B^c$. Així, el mecanisme deductiu aguanta, però en el text depèn de la conclusió errònia del fragment anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió final és matemàticament correcta, però tal com està redactada hereta l'error del fragment 1. Cal conservar $B^c$ en el subrecobriment finit i eliminar-lo només en restringir la inclusió a $B$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12420,
+              "input_tokens": 3508,
+              "output_tokens": 1249,
+              "cached_tokens": 3339
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7005,
+              "input_tokens": 2097,
+              "output_tokens": 870,
+              "cached_tokens": 2094
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $A$ és compacte, d'aquest recobriment podem extreure un subrecobriment finit; per tant, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+                "defensa": "El recobriment d'$A$ al qual s'aplica la compacitat és la família formada pels $U_i$ i també per $B^c$. Per tant, el subrecobriment finit obtingut podria incloure $B^c$; no hi ha cap motiu per assegurar que uns quants $U_i$ cobreixen tot $A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La compacitat només permet concloure que existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$ (si $B^c$ és un dels oberts necessaris del subrecobriment). L'omissió de $B^c$ en aquesta inclusió no està justificada."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+                "defensa": "Si s'accepta la inclusió escrita al fragment anterior, $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$, aleshores $B\\subseteq A$ implica directament la conclusió. També s'obtindria correctament a partir de la inclusió adequada $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$, perquè cap punt de $B$ pertany a $B^c$. Així, el mecanisme deductiu aguanta, però en el text depèn de la conclusió errònia del fragment anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió final és matemàticament correcta, però tal com està redactada hereta l'error del fragment 1. Cal conservar $B^c$ en el subrecobriment finit i eliminar-lo només en restringir la inclusió a $B$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2595,
+              "input_tokens": 1456,
+              "output_tokens": 216,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la compacitat d'$A$ al recobriment ampliat, però en extreure'n un subrecobriment finit l'alumne omet $B^c$ i afirma indegudament que només uns quants $U_i$ cobreixen $A$. És un error molt típic en aquest argument, perquè es perd de vista l'obert auxiliar introduït just abans.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11137,
+              "input_tokens": 3503,
+              "output_tokens": 1224,
+              "cached_tokens": 3339
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11193,
+              "input_tokens": 2097,
+              "output_tokens": 1342,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $A$ és compacte, d'aquest recobriment podem extreure un subrecobriment finit; per tant, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+                "defensa": "El recobriment d'$A$ al qual s'aplica la compacitat és la família formada pels $U_i$ i també per $B^c$. Per tant, un subrecobriment finit pot contenir $B^c$, i només es pot assegurar $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$. Per exemple, si $M=\\mathbb R$, $A=\\{0,1\\}$, $B=\\{0\\}$ i l'únic $U_i$ és $(-1/2,1/2)$, aleshores $U_i$ i $B^c$ recobreixen $A$, però $U_i$ sol no el recobreix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat indegudament $B^c$ del subrecobriment finit d'$A$. La compacitat d'$A$ no garanteix que una subfamília finita formada exclusivament pels $U_i$ recobreixi tot $A$; garanteix un recobriment finit que pot incloure $B^c$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+                "defensa": "Si s'accepta l'afirmació anterior $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$, la inclusió de $B$ es dedueix directament de $B\\subseteq A$; per tant, el pas és vàlid sota aquella premissa, encara que $B\\cap B^c=\\varnothing$ sigui aleshores innecessari. Amb el pas anterior corregit a $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$, la mateixa conclusió també se segueix precisament perquè $B\\cap B^c=\\varnothing$. La defensa aguanta condicionada a corregir o acceptar la premissa anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és la correcta, però tal com està encadenada depèn de l'afirmació errònia del fragment 1. El raonament correcte ha de conservar primer $B^c$ en el subrecobriment finit d'$A$ i eliminar-lo només en restringir el recobriment a $B$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3062,
+              "input_tokens": 1440,
+              "output_tokens": 232,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la compacitat al recobriment format pels $U_i$ i per $B^c$, però en extreure'n un subrecobriment finit omet indegudament $B^c$. És un error molt típic: l'alumne conserva només els oberts indexats i oblida que $B^c$ també formava part del recobriment.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11944,
+              "input_tokens": 3505,
+              "output_tokens": 1259,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6704,
+              "input_tokens": 2102,
+              "output_tokens": 654,
+              "cached_tokens": 1623
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, se'n dedueix que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+                "defensa": "De $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$ només es pot eliminar $B^c$ quan es restringeix el recobriment als punts de $B$, perquè aquests no pertanyen a $B^c$. En canvi, els punts de $A\\setminus B$ poden estar coberts exclusivament per $B^c$. Per exemple, si $M=A=\\{0,1\\}$ amb la topologia discreta, $B=\\{0\\}$ i $U_{i_1}=\\{0\\}$, aleshores $A\\subseteq U_{i_1}\\cup B^c$, però $A\\nsubseteq U_{i_1}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$, no pas la mateixa inclusió amb $A$. La disjunció $B\\cap B^c=\\varnothing$ permet ignorar $B^c$ només en recobrir $B$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3691,
+              "input_tokens": 1448,
+              "output_tokens": 272,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de restringir el subrecobriment finit d'$A$ als punts de $B$ i eliminar-ne $B^c$. És força plausible que un alumne confongui els conjunts i elimini $B^c$ de tot $A$, concloent erròniament que els $U_{i_j}$ cobreixen $A$ en lloc de $B$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta: parteix d'un recobriment obert arbitrari de $B$, hi afegeix l'obert $B^c$ per obtenir un recobriment d'$A$, aplica la compacitat d'$A$ i elimina $B^c$ del recobriment finit de $B$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5363,
+          "input_tokens": 1211,
+          "output_tokens": 626,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2403,
+          "input_tokens": 1502,
+          "output_tokens": 178,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445858.2622428
+}

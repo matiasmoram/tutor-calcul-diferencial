@@ -1,0 +1,83 @@
+{
+  "id": "0fc9861aa956",
+  "exercici": "t3-3",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar la definició",
+      "pas": "definicio",
+      "fragments": [
+        "Fixem una direcció qualsevol $u=(u_1,u_2)\\neq(0,0)$. Per la definició de derivada direccional, $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}$.",
+        "Com que $f(0,0)=0$, per a $t\\neq0$ tenim $f(tu_1,tu_2)=\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$. Així, $D_uf(0,0)=\\lim_{t\\to0}\\frac{1}{t}\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$."
+      ],
+      "fragments_errats": [
+        "Fixem una direcció qualsevol $u=(u_1,u_2)\\neq(0,0)$. Per la definició de derivada direccional, $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{|t|}$.",
+        "Com que $f(0,0)=0$, per a $t\\neq0$ tenim $f(tu_1,tu_2)=\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$. Així, $D_uf(0,0)=\\lim_{t\\to0}\\frac{1}{|t|}\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{|t|}$",
+        "inici": 95,
+        "fi": 150,
+        "tipus": "calcul",
+        "explicacio": "La definició de derivada direccional divideix l'increment de la funció per $t$, no per $|t|$. Per exemple, amb $u=(1,1)$, el quocient modificat val $\\frac{t}{2|t|}$, de manera que els límits laterals són $\\frac12$ i $-\\frac12$, mentre que la derivada direccional correcta existeix i val $\\frac12$.",
+        "correccio": "Cal escriure $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}$ i mantenir el factor $\\frac1t$ en el càlcul que segueix.",
+        "pista": "La derivada direccional és la derivada en $t=0$ de la funció d'una variable $t\\mapsto f(tu_1,tu_2)$. Escriu-la amb la definició i compara-la amb el que hi ha en aquest pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{|t|}$",
+            "gravetat": "error",
+            "explicacio": "La definició de derivada direccional divideix l'increment de la funció per $t$, no per $|t|$. Per exemple, amb $u=(1,1)$, el quocient modificat val $\\frac{t}{2|t|}$, de manera que els límits laterals són $\\frac12$ i $-\\frac12$, mentre que la derivada direccional correcta existeix i val $\\frac12$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Simplificar i calcular el límit",
+      "pas": "calcular",
+      "fragments": [
+        "Per a $t\\neq0$, simplificant les potències de $t$, el quocient incremental és $\\frac{u_1^2u_2}{u_1^2+u_2^2}$, que no depèn de $t$. Per tant, el límit existeix per a tota direcció no nul·la i $D_uf(0,0)=\\frac{u_1^2u_2}{u_1^2+u_2^2}$.",
+        "Si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i, per tant, $D_uf(0,0)=u_1^2u_2$. En particular, prenent $u=(1,0)$ i $u=(0,1)$, obtenim $\\partial_xf(0,0)=\\partial_yf(0,0)=0$.",
+        "Tot i que existeixen totes les derivades direccionals, l'aplicació $u\\mapsto D_uf(0,0)$ no és lineal, ja que $D_{(1,1)}f(0,0)=\\frac12$ mentre que $D_{(1,0)}f(0,0)+D_{(0,1)}f(0,0)=0$. Per tant, $f$ no és diferenciable a l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la definició de derivada direccional, simplifica bé el quocient incremental, obté totes les derivades direccionals i justifica que la funció no és diferenciable a l'origen perquè l'aplicació de les direccions als valors de les derivades direccionals no és lineal.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6410,
+          "input_tokens": 2054,
+          "output_tokens": 806,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2106,
+          "input_tokens": 2353,
+          "output_tokens": 159,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447034.99603
+}

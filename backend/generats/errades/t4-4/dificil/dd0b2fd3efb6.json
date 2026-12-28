@@ -1,0 +1,132 @@
+{
+  "id": "dd0b2fd3efb6",
+  "exercici": "t4-4",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades respecte de t",
+      "pas": "derivades_t",
+      "fragments": [
+        "Aplicant dues vegades la regla de la cadena respecte de $t$, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$, ja que $\\frac{\\partial}{\\partial t}(x-ct)=-c$ i $\\frac{\\partial}{\\partial t}(x+ct)=c$.",
+        "En derivar novament, $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+c^2g''(x+ct)=c^2f''(x-ct)+c^2g''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=c^2\\bigl(f''(x-ct)+g''(x+ct)\\bigr)$."
+      ],
+      "fragments_errats": [
+        "Les expressions $x-ct$ i $x+ct$ depenen de $t$ a través del producte $ct$, de manera que derivar respecte de $t$ equival a derivar respecte de $x$ i multiplicar per $c$, és a dir, $\\varphi_t=c\\,\\varphi_x$.",
+        "En derivar novament, $\\varphi_{tt}=c^2\\varphi_{xx}$, i la regla de la cadena respecte de $x$ dona $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=c^2\\bigl(f''(x-ct)+g''(x+ct)\\bigr)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\varphi_t=c\\,\\varphi_x$",
+        "inici": 180,
+        "fi": 204,
+        "tipus": "calcul",
+        "explicacio": "La igualtat només val per al sumand $g(x+ct)$; en el sumand $f(x-ct)$ la derivada respecte de $t$ porta el factor $-c$. Per exemple, si $f(u)=u$ i $g=0$, aleshores $\\varphi(x,t)=x-ct$, i $\\varphi_t=-c$ mentre que $c\\,\\varphi_x=c$. L'expressió final de $\\varphi_{tt}$ és correcta perquè $(-c)^2=c^2$, però no per aquesta raó.",
+        "correccio": "Cal aplicar la regla de la cadena a cada sumand: $\\varphi_t(x,t)=-cf'(x-ct)+cg'(x+ct)$ i, derivant novament, $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+c^2g''(x+ct)=c^2\\bigl(f''(x-ct)+g''(x+ct)\\bigr)$.",
+        "pista": "Compara la derivada respecte de $t$ i la derivada respecte de $x$ de cadascun dels dos sumands de $\\varphi$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\varphi_t=c\\,\\varphi_x$",
+            "gravetat": "error",
+            "explicacio": "La igualtat només val per al sumand $g(x+ct)$; en el sumand $f(x-ct)$ la derivada respecte de $t$ porta el factor $-c$. Per exemple, si $f(u)=u$ i $g=0$, aleshores $\\varphi(x,t)=x-ct$, i $\\varphi_t=-c$ mentre que $c\\,\\varphi_x=c$. L'expressió final de $\\varphi_{tt}$ és correcta perquè $(-c)^2=c^2$, però no per aquesta raó."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades respecte de x",
+      "pas": "derivades_x",
+      "fragments": [
+        "Ara, com que $\\frac{\\partial}{\\partial x}(x-ct)=\\frac{\\partial}{\\partial x}(x+ct)=1$, la regla de la cadena dona $\\varphi_x(x,t)=f'(x-ct)+g'(x+ct)$.",
+        "Derivant una altra vegada respecte de $x$, obtenim $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$. Així, $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$."
+      ],
+      "fragments_errats": [
+        "Ara, com que $\\frac{\\partial}{\\partial x}(x-ct)=\\frac{\\partial}{\\partial x}(x+ct)=1$, la regla de la cadena dona $\\varphi_x(x,t)=f'(x-ct)+g'(x+ct)$.",
+        "Com que $f$ i $g$ són dues vegades diferenciables, $f'$ i $g'$ són de classe $\\mathcal{C}^1$ i podem tornar a aplicar la regla de la cadena: $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Com que $f$ i $g$ són dues vegades diferenciables, $f'$ i $g'$ són de classe $\\mathcal{C}^1$",
+        "inici": 0,
+        "fi": 92,
+        "tipus": "logica",
+        "explicacio": "Que $f$ sigui dues vegades diferenciable diu que $f'$ és diferenciable, no que $f''$ sigui contínua. Per exemple, $f(u)=u^4\\sin(1/u)$ per a $u\\neq0$, amb $f(0)=0$, té $f''(0)=0$, però per a $u\\neq0$ és $f''(u)=12u^2\\sin(1/u)-6u\\cos(1/u)-\\sin(1/u)$, que no té límit quan $u\\to0$; per tant, $f'$ no és de classe $\\mathcal{C}^1$.",
+        "correccio": "Per tornar a aplicar la regla de la cadena n'hi ha prou que $f'$ i $g'$ siguin diferenciables, i això és el que diu la hipòtesi: $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$.",
+        "pista": "Quines propietats de $f'$ i $g'$ dona la hipòtesi de l'enunciat, i quines calen per aplicar la regla de la cadena?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $f$ i $g$ són dues vegades diferenciables, $f'$ i $g'$ són de classe $\\mathcal{C}^1$",
+            "gravetat": "error",
+            "explicacio": "Que $f$ sigui dues vegades diferenciable diu que $f'$ és diferenciable, no que $f''$ sigui contínua. Per exemple, $f(u)=u^4\\sin(1/u)$ per a $u\\neq0$, amb $f(0)=0$, té $f''(0)=0$, però per a $u\\neq0$ és $f''(u)=12u^2\\sin(1/u)-6u\\cos(1/u)-\\sin(1/u)$, que no té límit quan $u\\to0$; per tant, $f'$ no és de classe $\\mathcal{C}^1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Substituir a l'equació",
+      "pas": "substituir",
+      "fragments": [
+        "Substituïm les derivades calculades en el membre esquerre de l'equació d'ones: $\\frac{1}{c^2}\\varphi_{tt}-\\varphi_{xx}=\\frac{1}{c^2}\\left(c^2f''(x-ct)+c^2g''(x+ct)\\right)-\\left(f''(x-ct)+g''(x+ct)\\right)$.",
+        "Simplificant, resulta $f''(x-ct)+g''(x+ct)-f''(x-ct)-g''(x+ct)=0$. Per tant, $\\varphi$ satisfà $\\frac{1}{c^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta: calcula adequadament totes les derivades parcials mitjançant la regla de la cadena i, en substituir-les, obté que el membre esquerre de l'equació d'ones és zero. Només hi ha una petita imprecisió de redacció al primer fragment.",
+    "problemes": [
+      {
+        "fragment": 1,
+        "cita": "Aplicant dues vegades la regla de la cadena respecte de $t$, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$",
+        "gravetat": "imprecisio",
+        "explicacio": "La fórmula mostrada és només la primera derivada respecte de $t$; la segona aplicació de la regla de la cadena es fa al fragment següent. El càlcul de $\\varphi_t$ és correcte."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3743,
+          "input_tokens": 2058,
+          "output_tokens": 536,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4208,
+          "input_tokens": 2328,
+          "output_tokens": 396,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 1,
+            "cita": "Aplicant dues vegades la regla de la cadena respecte de $t$, obtenim $\\varphi_t(x,t)=-c f'(x-ct)+c g'(x+ct)$",
+            "gravetat": "imprecisio",
+            "explicacio": "La fórmula mostrada és només la primera derivada respecte de $t$; la segona aplicació de la regla de la cadena es fa al fragment següent. El càlcul de $\\varphi_t$ és correcte."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428556.950957
+}

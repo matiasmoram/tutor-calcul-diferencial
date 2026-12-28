@@ -1,0 +1,100 @@
+{
+  "id": "235f0afc10fb",
+  "exercici": "t3-15a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "Les funcions $\\log y$ i $x/y$ són de classe $\\mathcal{C}^1$ quan $y>0$, mentre que $\\arcsin t$ és de classe $\\mathcal{C}^1$ per $|t|<1$; a més, $2^{x/y}=e^{(x/y)\\log 2}$ també és de classe $\\mathcal{C}^1$ si $y>0$.",
+        "Considerem l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3:y>0,\\ |x\\log y|<1\\}$. Com que per a $a=(0,1,2)$ tenim $1>0$ i $|0\\log 1|=0<1$, resulta que $a\\in U$.",
+        "En aquest obert totes les derivades parcials de $f$ existeixen i són contínues, de manera que, pel Teorema 18 del Tema 3, $f$ és diferenciable a $a$. Per tant, existeix l'hiperplà tangent a la gràfica de $f$ en $(a,f(a))$."
+      ]
+    },
+    {
+      "titol": "Valor al punt",
+      "pas": "valor",
+      "fragments": [
+        "Substituint $a=(0,1,2)$ en la funció, obtenim $f(0,1,2)=1\\cdot\\arcsin(0\\log 1)+2^{0/1}=0+1=1$. Per tant, $f(a)=1$."
+      ]
+    },
+    {
+      "titol": "Gradient al punt",
+      "pas": "gradient",
+      "fragments": [
+        "Derivant respecte de $x$ i aplicant la regla de la cadena, obtenim $\\frac{\\partial f}{\\partial x}(x,y,z)=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{\\log 2}{y}2^{x/y}$.",
+        "Respecte de $y$, la regla del producte i la regla de la cadena donen $\\frac{\\partial f}{\\partial y}(x,y,z)=\\arcsin(x\\log y)+\\frac{x}{\\sqrt{1-x^2\\log^2 y}}-\\frac{x\\log 2}{y^2}2^{x/y}$; com que $f$ no depèn de $z$, tenim $\\frac{\\partial f}{\\partial z}=0$.",
+        "Avaluant en $a=(0,1,2)$, resulta $\\frac{\\partial f}{\\partial x}(a)=\\log 2$, $\\frac{\\partial f}{\\partial y}(a)=0$ i $\\frac{\\partial f}{\\partial z}(a)=0$. Així, $\\nabla f(a)=(\\log 2,0,0)$."
+      ],
+      "fragments_errats": [
+        "Derivant respecte de $x$ i aplicant la regla de la cadena, obtenim $\\frac{\\partial f}{\\partial x}(x,y,z)=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{1}{y}2^{x/y}$.",
+        "Respecte de $y$, la regla del producte i la regla de la cadena donen $\\frac{\\partial f}{\\partial y}(x,y,z)=\\arcsin(x\\log y)+\\frac{x}{\\sqrt{1-x^2\\log^2 y}}-\\frac{x}{y^2}2^{x/y}$; com que $f$ no depèn de $z$, tenim $\\frac{\\partial f}{\\partial z}=0$.",
+        "Avaluant en $a=(0,1,2)$, resulta $\\frac{\\partial f}{\\partial x}(a)=1$, $\\frac{\\partial f}{\\partial y}(a)=0$ i $\\frac{\\partial f}{\\partial z}(a)=0$. Així, $\\nabla f(a)=(1,0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$\\frac{\\partial f}{\\partial x}(x,y,z)=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{1}{y}2^{x/y}$",
+        "inici": 67,
+        "fi": 161,
+        "tipus": "calcul",
+        "explicacio": "El pas deriva $2^u$ com si fos $e^u$. Com que $2^u=e^{u\\log 2}$, la seva derivada és $(\\log 2)\\,2^u$, i falta el factor $\\log 2$ en el terme exponencial de les dues parcials. En $a$, el primer sumand de $\\frac{\\partial f}{\\partial x}$ val zero i l'exponencial aporta $\\log 2$, no $1$.",
+        "correccio": "Cal escriure $\\frac{\\partial f}{\\partial x}=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{\\log 2}{y}2^{x/y}$, i el mateix factor $\\log 2$ en l'últim terme de $\\frac{\\partial f}{\\partial y}$. Per tant, $\\frac{\\partial f}{\\partial x}(a)=\\log 2$ i $\\nabla f(a)=(\\log 2,0,0)$.",
+        "pista": "Refés les derivades parcials terme a terme, escrivint primer la fórmula de derivació de cada funció elemental i tots els factors de la regla de la cadena. Compara després els resultats amb les expressions del pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial f}{\\partial x}(x,y,z)=\\frac{y\\log y}{\\sqrt{1-x^2\\log^2 y}}+\\frac{1}{y}2^{x/y}$",
+            "gravetat": "error",
+            "explicacio": "El pas deriva $2^u$ com si fos $e^u$. Com que $2^u=e^{u\\log 2}$, la seva derivada és $(\\log 2)\\,2^u$, i falta el factor $\\log 2$ en el terme exponencial de les dues parcials. En $a$, el primer sumand de $\\frac{\\partial f}{\\partial x}$ val zero i l'exponencial aporta $\\log 2$, no $1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Escriure l'hiperplà",
+      "pas": "hiperpla",
+      "fragments": [
+        "La gràfica de $f:\\mathbb{R}^3\\to\\mathbb{R}$ és a $\\mathbb{R}^4$, amb coordenades $(x,y,z,w)$, i la fórmula de l'hiperplà tangent és $w=f(a)+\\nabla f(a)\\cdot((x,y,z)-a)$.",
+        "Substituint $f(a)=1$, $a=(0,1,2)$ i $\\nabla f(a)=(\\log 2,0,0)$, obtenim $w=1+(\\log 2)(x-0)+0(y-1)+0(z-2)$. Per tant, l'hiperplà tangent és $w=1+(\\log 2)x$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica la diferenciabilitat en un obert que conté el punt, calcula correctament el valor i el gradient, i obté l'hiperplà tangent correcte a \\(\\mathbb{R}^4\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10932,
+          "input_tokens": 2915,
+          "output_tokens": 1061,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1226,
+          "input_tokens": 3463,
+          "output_tokens": 77,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446882.8879244
+}

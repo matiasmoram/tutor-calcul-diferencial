@@ -1,0 +1,229 @@
+{
+  "id": "05124bf99b95",
+  "exercici": "T4.5",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$ i sigui $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$.",
+        "Aleshores existeix $U\\in\\mathcal{E}_a$, amb $U\\subseteq\\Omega$, tal que: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$; (ii) $V=f(U)$ és obert; i (iii) la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$ i satisfà $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$ i sigui $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$.",
+        "Aleshores, per a tot obert $U\\subseteq\\Omega$ que contingui $a$ i on $\\det Jf$ no s'anul·li, es compleix: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva; (ii) $V=f(U)$ és obert; i (iii) la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$ i satisfà $Df^{-1}(y_0)=\\big(Df(f^{-1}(y_0))\\big)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per a tot obert $U\\subseteq\\Omega$ que contingui $a$ i on $\\det Jf$ no s'anul·li, es compleix: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva",
+        "inici": 11,
+        "fi": 146,
+        "tipus": "quantificador",
+        "explicacio": "Que $\\det Jf$ no s'anul·li en un obert $U$ no fa que $f$ hi sigui injectiva. Per exemple, $f(x,y)=(e^x\\cos y,e^x\\sin y)$ és de classe $\\mathcal{C}^\\infty$ i $\\det Jf(x,y)=e^{2x}\\neq0$ a tot $U=\\Omega=\\mathbb{R}^2$, però $f(0,0)=f(0,2\\pi)=(1,0)$.",
+        "correccio": "Els apunts afirmen que existeix un entorn $U$ de $a$ amb aquestes propietats, no que les tingui qualsevol obert on $\\det Jf$ no s'anul·li.",
+        "pista": "En la demostració del teorema, com es tria l'entorn $U$ i de què depèn la seva mida?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a tot obert $U\\subseteq\\Omega$ que contingui $a$ i on $\\det Jf$ no s'anul·li, es compleix: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva",
+            "gravetat": "error",
+            "explicacio": "Que $\\det Jf$ no s'anul·li en un obert $U$ no fa que $f$ hi sigui injectiva. Per exemple, $f(x,y)=(e^x\\cos y,e^x\\sin y)$ és de classe $\\mathcal{C}^\\infty$ i $\\det Jf(x,y)=e^{2x}\\neq0$ a tot $U=\\Omega=\\mathbb{R}^2$, però $f(0,0)=f(0,2\\pi)=(1,0)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció de l'entorn",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, l'aplicació $x\\mapsto\\det Df(x)$ és contínua i $\\det Df(a)\\neq0$; per tant, existeix $\\delta_1>0$ tal que $\\det Df(z)\\neq0$ per a tot $z\\in B(a,\\delta_1)\\subseteq\\Omega$. Posem $c=1/\\|(Df(a))^{-1}\\|>0$.",
+        "Per l'apartat (iii) de la Proposició 4 del Tema 4, existeix $\\delta_2>0$ tal que, per a tot $x,y\\in B(a,\\delta_2)\\subseteq\\Omega$, es compleix $\\|f(x)-f(y)\\|\\geq \\frac{c}{2}\\|x-y\\|$. Prenem $\\delta=\\min\\{\\delta_1,\\delta_2\\}$ i $U=B(a,\\delta)$.",
+        "Si $x,y\\in U$ i $f(x)=f(y)$, la desigualtat anterior dona $0\\geq \\frac{c}{2}\\|x-y\\|$ i, per tant, $x=y$; a més, $\\det Df(z)\\neq0$ per a tot $z\\in U$. Això estableix l'apartat (i)."
+      ]
+    },
+    {
+      "titol": "Estudi de la imatge",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0\\in V=f(U)$ i sigui $x_0\\in U$ l'únic punt tal que $f(x_0)=y_0$. Escollim $\\eta>0$ de manera que $U_0=B(x_0,\\eta)$ satisfaci $\\overline{U_0}\\subseteq U$.",
+        "Com que $\\operatorname{Fr}(U_0)$ és compacta, $f(\\operatorname{Fr}(U_0))$ també és compacte i no conté $y_0$, per la injectivitat de $f|_U$. Així, $\\sigma=\\min_{x\\in\\operatorname{Fr}(U_0)}\\|y_0-f(x)\\|>0$.",
+        "Donat $y\\in B(y_0,\\sigma/2)$, la funció $\\varphi(x)=\\|f(x)-y\\|$ assoleix el mínim sobre $\\overline{U_0}$ en algun punt $z$, pel teorema de Weierstrass. Com que $\\varphi(x_0)=\\|y_0-y\\|<\\sigma/2$, mentre que per a $x\\in\\operatorname{Fr}(U_0)$ tenim $\\varphi(x)\\geq\\|f(x)-y_0\\|-\\|y_0-y\\|>\\sigma/2$, necessàriament $z\\in U_0$.",
+        "El punt interior $z$ minimitza $\\varphi^2(x)=\\sum_{k=1}^n(f_k(x)-y_k)^2$, de manera que, per a cada $i$, $0=\\frac{\\partial(\\varphi^2)}{\\partial x_i}(z)=2\\sum_{k=1}^n(f_k(z)-y_k)\\frac{\\partial f_k}{\\partial x_i}(z)$; equivalentment, $(f(z)-y)^T Jf(z)=0$. Com que $Jf(z)$ és invertible, resulta $f(z)=y$, i així $B(y_0,\\sigma/2)\\subseteq V$; això estableix l'apartat (ii)."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat de la inversa",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0\\in V$, posem $x_0=f^{-1}(y_0)$ i definim $c_1=1/\\|(Df(x_0))^{-1}\\|>0$. Per a $y\\in V$, si $x=f^{-1}(y)$ i $u=x-x_0-(Df(x_0))^{-1}(y-y_0)$, aleshores $Df(x_0)u=Df(x_0)(x-x_0)-(f(x)-f(x_0))$.",
+        "Per a qualsevol vector $v$ tenim $c_1\\|v\\|\\leq\\|Df(x_0)v\\|$; en particular, $c_1\\|u\\|\\leq\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$. D'altra banda, la diferenciabilitat de $f$ en $x_0$ implica que, donat $\\varepsilon>0$, existeix $\\rho>0$ tal que, si $\\|x-x_0\\|<\\rho$, aleshores $\\|f(x)-f(x_0)-Df(x_0)(x-x_0)\\|\\leq\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|$.",
+        "La desigualtat obtinguda en la primera etapa dona $\\|y-y_0\\|\\geq\\frac{c}{2}\\|x-x_0\\|$. Per tant, si $\\|y-y_0\\|<c\\rho/2$, aleshores $\\|x-x_0\\|<\\rho$ i $\\|u\\|\\leq\\frac{1}{c_1}\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon\\|y-y_0\\|$.",
+        "Això prova que $f^{-1}$ és diferenciable en $y_0$ i que $Df^{-1}(y_0)=(Df(x_0))^{-1}=\\big(Df(f^{-1}(y_0))\\big)^{-1}$. Com que $y_0$ era arbitrari, això estableix la diferenciabilitat i la fórmula de l'apartat (iii)."
+      ],
+      "fragments_errats": [
+        "Fixem $y_0\\in V$, posem $x_0=f^{-1}(y_0)$ i definim $c_1=1/\\|(Df(x_0))^{-1}\\|>0$. Per a $y\\in V$, si $x=f^{-1}(y)$ i $u=x-x_0-(Df(x_0))^{-1}(y-y_0)$, aleshores $Df(x_0)u=Df(x_0)(x-x_0)-(f(x)-f(x_0))$.",
+        "Per a qualsevol vector $v$ tenim $c_1\\|v\\|\\leq\\|Df(x_0)v\\|$; en particular, $c_1\\|u\\|\\leq\\|Df(x_0)(x-x_0)-(f(x)-f(x_0))\\|$. D'altra banda, la diferenciabilitat de $f$ en $x_0$ implica que, donat $\\varepsilon>0$, existeix $\\rho>0$ tal que, si $\\|x-x_0\\|<\\rho$, aleshores $\\|f(x)-f(x_0)-Df(x_0)(x-x_0)\\|\\leq\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|$.",
+        "Com que $f$ és contínua en $x_0$, si $y$ és prou proper a $y_0$ es compleix $\\|x-x_0\\|<\\rho$. A més, la desigualtat obtinguda en la primera etapa dona $\\|y-y_0\\|\\geq\\frac{c}{2}\\|x-x_0\\|$, de manera que $\\|u\\|\\leq\\frac{1}{c_1}\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon\\|y-y_0\\|$.",
+        "Això prova que $f^{-1}$ és diferenciable en $y_0$ i que $Df^{-1}(y_0)=(Df(x_0))^{-1}=\\big(Df(f^{-1}(y_0))\\big)^{-1}$. Com que $y_0$ era arbitrari, això estableix la diferenciabilitat i la fórmula de l'apartat (iii)."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 12,
+        "cita": "Com que $f$ és contínua en $x_0$, si $y$ és prou proper a $y_0$ es compleix $\\|x-x_0\\|<\\rho$",
+        "inici": 0,
+        "fi": 92,
+        "tipus": "implicacio",
+        "explicacio": "La continuïtat de $f$ en $x_0$ diu que, si $x$ és proper a $x_0$, aleshores $f(x)$ és proper a $f(x_0)$; aquí cal la implicació contrària, que és la continuïtat de la inversa. En general és falsa: $f(t)=(\\cos t,\\sin t)$ és contínua i injectiva a $[0,2\\pi)$, i $f(2\\pi-\\frac1n)\\to f(0)$, però $2\\pi-\\frac1n\\not\\to0$. En aquest cas la proximitat de $x$ i $x_0$ es dedueix de la desigualtat de la primera etapa.",
+        "correccio": "De $\\|y-y_0\\|\\geq\\frac{c}{2}\\|x-x_0\\|$ resulta que, si $\\|y-y_0\\|<c\\rho/2$, aleshores $\\|x-x_0\\|<\\rho$.",
+        "pista": "Què diu la definició de continuïtat de $f$ en $x_0$, i què es necessita en aquest pas?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $f$ és contínua en $x_0$, si $y$ és prou proper a $y_0$ es compleix $\\|x-x_0\\|<\\rho$",
+            "gravetat": "error",
+            "explicacio": "La continuïtat de $f$ en $x_0$ diu que, si $x$ és proper a $x_0$, aleshores $f(x)$ és proper a $f(x_0)$; aquí cal la implicació contrària, que és la continuïtat de la inversa. En general és falsa: $f(t)=(\\cos t,\\sin t)$ és contínua i injectiva a $[0,2\\pi)$, i $f(2\\pi-\\frac1n)\\to f(0)$, però $2\\pi-\\frac1n\\not\\to0$. En aquest cas la proximitat de $x$ i $x_0$ es dedueix de la desigualtat de la primera etapa."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Regularitat final",
+      "pas": "",
+      "fragments": [
+        "La diferenciabilitat de $f^{-1}$ implica que $f^{-1}$ és contínua; com que $Df$ també és contínua, l'aplicació $y\\mapsto Df(f^{-1}(y))$ és contínua. La inversió de matrius és contínua sobre $GL_n(\\mathbb{R})$, ja que $A^{-1}=\\operatorname{adj}(A)/\\det A$, i per tant $Df^{-1}(y)=\\big(Df(f^{-1}(y))\\big)^{-1}$ és contínua; així, $f^{-1}\\in\\mathcal{C}^1(V)$.",
+        "Suposem inductivament que $f^{-1}\\in\\mathcal{C}^{k}(V)$ per a algun $1\\leq k<r$; com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k}$, i també ho és la seva inversa matricial. Per la fórmula $Df^{-1}=(Df\\circ f^{-1})^{-1}$, obtenim $Df^{-1}\\in\\mathcal{C}^{k}(V)$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+1}(V)$; per inducció, $f^{-1}\\in\\mathcal{C}^r(V)$, i això estableix completament l'apartat (iii) i el teorema."
+      ],
+      "fragments_errats": [
+        "La diferenciabilitat de $f^{-1}$ implica que $f^{-1}$ és contínua; com que $Df$ també és contínua, l'aplicació $y\\mapsto Df(f^{-1}(y))$ és contínua. La inversió de matrius és contínua sobre $GL_n(\\mathbb{R})$, ja que $A^{-1}=\\operatorname{adj}(A)/\\det A$, i per tant $Df^{-1}(y)=\\big(Df(f^{-1}(y))\\big)^{-1}$ és contínua; així, $f^{-1}\\in\\mathcal{C}^1(V)$.",
+        "Suposem inductivament que $f^{-1}\\in\\mathcal{C}^{k}(V)$ per a algun $1\\leq k<r$; com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$, i també ho és la seva inversa matricial. Per la fórmula $Df^{-1}=(Df\\circ f^{-1})^{-1}$, obtenim $Df^{-1}\\in\\mathcal{C}^{k+1}(V)$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+2}(V)$; per inducció, $f^{-1}\\in\\mathcal{C}^r(V)$, i això estableix completament l'apartat (iii) i el teorema."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 15,
+        "cita": "la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$",
+        "inici": 118,
+        "fi": 181,
+        "tipus": "implicacio",
+        "explicacio": "De $Df\\in\\mathcal{C}^{r-1}$ i $f^{-1}\\in\\mathcal{C}^{k}$ només es dedueix que la composició és de classe $\\mathcal{C}^{k}$, perquè $k<r$; no apareix automàticament una derivada addicional. En particular, quan $k=r-1$, ni tan sols se sap que $Df$ sigui de classe $\\mathcal{C}^{r}$, de manera que el salt proposat no està justificat.",
+        "correccio": "Els apunts conclouen que $Df\\circ f^{-1}$ i la seva inversa matricial són de classe $\\mathcal{C}^{k}$; així, $Df^{-1}\\in\\mathcal{C}^{k}$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+1}$.",
+        "pista": "De quina classe és una composició, segons les classes de les dues funcions que es componen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 arriba a la conclusió correcta, però el pas inductiu sobreestima en un ordre la regularitat de la composició i, en conseqüència, no justifica les regularitats posteriors tal com estan escrites. Substituint $\\mathcal{C}^{k+1}$ per $\\mathcal{C}^k$ en la composició i avançant de $\\mathcal{C}^k$ a $\\mathcal{C}^{k+1}$, la demostració queda corregida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$",
+            "defensa": "Com que $k<r$, tenim $k\\leq r-1$, però la composició d'una aplicació de classe $\\mathcal{C}^{r-1}$ amb una aplicació que només sabem que és $\\mathcal{C}^k$ queda garantida, en general, només com a $\\mathcal{C}^{\\min(r-1,k)}=\\mathcal{C}^k$. La regularitat de l'aplicació interior $f^{-1}$ no permet assegurar una derivada addicional de la composició. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La regularitat de $Df\\circ f^{-1}$ està sobreestimada en un ordre. Sota la hipòtesi inductiva escrita només es pot concloure que $Df\\circ f^{-1}\\in\\mathcal{C}^k(V)$, no que pertanyi a $\\mathcal{C}^{k+1}(V)$. A més, quan $k=r-1$, ni tan sols $Df$ està suposada de classe $\\mathcal{C}^{k+1}=\\mathcal{C}^r$."
+          },
+          {
+            "fragment": 2,
+            "cita": "i també ho és la seva inversa matricial. Per la fórmula $Df^{-1}=(Df\\circ f^{-1})^{-1}$, obtenim $Df^{-1}\\in\\mathcal{C}^{k+1}(V)$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+2}(V)$; per inducció, $f^{-1}\\in\\mathcal{C}^r(V)$",
+            "defensa": "Si fos cert que $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$ i pren valors en $GL_n(\\mathbb{R})$, la suavitat de la inversió matricial sí que implicaria que la seva inversa és $\\mathcal{C}^{k+1}$; aleshores la fórmula de la derivada permetria concloure $f^{-1}\\in\\mathcal{C}^{k+2}$. Així, aquests passos són coherents condicionats a l'afirmació anterior, però aquesta afirmació és errònia. La defensa només aguanta de manera condicionada i el raonament hereta l'error precedent.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Les regularitats $Df^{-1}\\in\\mathcal{C}^{k+1}$ i $f^{-1}\\in\\mathcal{C}^{k+2}$ no queden justificades perquè depenen de la regularitat excessiva atribuïda abans a $Df\\circ f^{-1}$. L'argument correcte és: $Df\\circ f^{-1}\\in\\mathcal{C}^k$, la inversió matricial conserva aquesta classe, de manera que $Df^{-1}\\in\\mathcal{C}^k$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+1}$. Aquesta inducció d'un ordre cada vegada sí que porta fins a $\\mathcal{C}^r$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10753,
+              "input_tokens": 8242,
+              "output_tokens": 1337,
+              "cached_tokens": 8080
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 14707,
+              "input_tokens": 6811,
+              "output_tokens": 1884,
+              "cached_tokens": 4883
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$",
+                "defensa": "Com que $k<r$, tenim $k\\leq r-1$, però la composició d'una aplicació de classe $\\mathcal{C}^{r-1}$ amb una aplicació que només sabem que és $\\mathcal{C}^k$ queda garantida, en general, només com a $\\mathcal{C}^{\\min(r-1,k)}=\\mathcal{C}^k$. La regularitat de l'aplicació interior $f^{-1}$ no permet assegurar una derivada addicional de la composició. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regularitat de $Df\\circ f^{-1}$ està sobreestimada en un ordre. Sota la hipòtesi inductiva escrita només es pot concloure que $Df\\circ f^{-1}\\in\\mathcal{C}^k(V)$, no que pertanyi a $\\mathcal{C}^{k+1}(V)$. A més, quan $k=r-1$, ni tan sols $Df$ està suposada de classe $\\mathcal{C}^{k+1}=\\mathcal{C}^r$."
+              },
+              {
+                "fragment": 2,
+                "cita": "i també ho és la seva inversa matricial. Per la fórmula $Df^{-1}=(Df\\circ f^{-1})^{-1}$, obtenim $Df^{-1}\\in\\mathcal{C}^{k+1}(V)$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+2}(V)$; per inducció, $f^{-1}\\in\\mathcal{C}^r(V)$",
+                "defensa": "Si fos cert que $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^{k+1}$ i pren valors en $GL_n(\\mathbb{R})$, la suavitat de la inversió matricial sí que implicaria que la seva inversa és $\\mathcal{C}^{k+1}$; aleshores la fórmula de la derivada permetria concloure $f^{-1}\\in\\mathcal{C}^{k+2}$. Així, aquests passos són coherents condicionats a l'afirmació anterior, però aquesta afirmació és errònia. La defensa només aguanta de manera condicionada i el raonament hereta l'error precedent.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Les regularitats $Df^{-1}\\in\\mathcal{C}^{k+1}$ i $f^{-1}\\in\\mathcal{C}^{k+2}$ no queden justificades perquè depenen de la regularitat excessiva atribuïda abans a $Df\\circ f^{-1}$. L'argument correcte és: $Df\\circ f^{-1}\\in\\mathcal{C}^k$, la inversió matricial conserva aquesta classe, de manera que $Df^{-1}\\in\\mathcal{C}^k$ i, per tant, $f^{-1}\\in\\mathcal{C}^{k+1}$. Aquesta inducció d'un ordre cada vegada sí que porta fins a $\\mathcal{C}^r$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4010,
+              "input_tokens": 3064,
+              "output_tokens": 331,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ha de determinar la regularitat de la composició per fer avançar la inducció, i és força típic atribuir-li erròniament una derivada més, confonent la regularitat de $f$ amb la de $Df$ o amb la conclusió que es vol obtenir. Un alumne pot escriure naturalment $\\mathcal{C}^{k+1}$ en aquest punt per un desfasament d'índexs.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts. La demostració justifica la injectivitat i la no-singularitat del jacobià a U, que V és obert, la diferenciabilitat de la inversa amb la fórmula de la derivada i, finalment, la regularitat de classe \\(\\mathcal{C}^r\\). Les condensacions i reformulacions introduïdes són vàlides i no alteren el resultat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 20996,
+          "input_tokens": 4471,
+          "output_tokens": 2981,
+          "cached_tokens": 4468
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7137,
+          "input_tokens": 6302,
+          "output_tokens": 512,
+          "cached_tokens": 4309
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429703.446824
+}

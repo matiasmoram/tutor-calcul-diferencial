@@ -27,6 +27,7 @@ from core.mistakes.domain.values.layout import LAYOUTS, Layout
 from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
+from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
 from core.mistakes.infra.llm_part_corrupter import LLMPartCorrupter
 from core.mistakes.infra.llm_part_verifier import LLMPartVerifier
@@ -84,6 +85,7 @@ def make_generator(layout: Layout, llm: LLMClient) -> Generator:
             LLMResolutionVerifier(llm),
             LLMPartCorrupter(llm),
             LLMPartVerifier(llm),
+            LLMMistakeJudge(llm),
             SystemClock(),
         )
     return MistakeExerciseGenerator(LLMMistakeGenerator(llm), LLMMistakeVerifier(llm), SystemClock())

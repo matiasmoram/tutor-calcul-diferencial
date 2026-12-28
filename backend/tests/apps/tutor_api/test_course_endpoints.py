@@ -29,6 +29,13 @@ def test_the_map_around_a_result(api: TestClient) -> None:
     assert api.get("/api/mapa/T9.999").status_code == 404 and api.get("/api/mapa/t9-99").status_code == 404
 
 
+def test_the_whole_map_is_only_of_the_notes(api: TestClient) -> None:
+    whole = api.get("/api/mapa").json()
+    assert "T1.28" in whole["cita"]["T1.26"] and "T1.24" in whole["usa"]["T2.23"]
+    assert "T2.21" in whole["proposada"]["T2.23"]
+    assert not [i for items in whole.values() for i in items if i.startswith("t")]
+
+
 def test_config_and_static_frontend(api: TestClient) -> None:
     cfg = api.get("/api/config").json()
     assert cfg["panell_professor"] is True and cfg["provider"] == "openai" and cfg["api_key"] is True

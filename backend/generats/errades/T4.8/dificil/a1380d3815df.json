@@ -1,0 +1,265 @@
+{
+  "id": "a1380d3815df",
+  "exercici": "T4.8",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, la imatge $f(B)$ és un obert de $\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, la imatge $f(B)$ és un obert de $\\mathbb{R}^n$ i $f|_B$ és injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f|_B$ és injectiva",
+        "inici": 92,
+        "fi": 111,
+        "tipus": "conclusio",
+        "explicacio": "Prenem $U=B=\\mathbb{R}^2$, $V=\\mathbb{R}^2\\setminus\\{0\\}$ i $f(x,y)=(e^x\\cos y,e^x\\sin y)$; aleshores $\\det Jf(x,y)=e^{2x}>0$ a tot $U$. Tanmateix, $f(x,y)=f(x,y+2\\pi)$, de manera que la restricció a $B$ no és injectiva.",
+        "correccio": "Els apunts només conclouen que, per a tot obert $B\\subseteq U$, la imatge $f(B)$ és oberta; la invertibilitat del jacobià dona injectivitat local, però no global.",
+        "pista": "Comprova cada conclusió de l'enunciat amb oberts $B$ petits i amb oberts $B$ grans."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió que $f(B)$ és obert és correcta, però l'afirmació addicional d'injectivitat de $f|_B$ és falsa en general.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f|_B$ és injectiva.",
+            "defensa": "La hipòtesi $\\det Jf(a)\\neq 0$ garanteix injectivitat només local, no necessàriament global sobre $B$. Per exemple, prenent $f:\\mathbb{R}^2\\to\\mathbb{R}^2\\setminus\\{0\\}$ definida per $f(x,y)=(e^x\\cos y,e^x\\sin y)$, tenim $\\det Jf(x,y)=e^{2x}\\neq 0$ per a tot $(x,y)$, però $f(x,y)=f(x,y+2\\pi)$. Amb $B=\\mathbb{R}^2$, la restricció $f|_B$ no és injectiva. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afegeix una conclusió falsa que no forma part del teorema de l'aplicació oberta. La invertibilitat del jacobià en cada punt implica que $f$ és localment injectiva, però no que sigui injectiva en qualsevol obert $B\\subseteq U$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6741,
+              "input_tokens": 3630,
+              "output_tokens": 740,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6492,
+              "input_tokens": 1882,
+              "output_tokens": 779,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\det Jf(a)\\geq 0$ per a tot $a\\in U$",
+                "defensa": "La condició permet que el determinant sigui zero. Es podria intentar defensar-la pensant que el signe no negatiu preserva l'obertura, però això no basta: per exemple, amb $U=V=\\mathbb{R}^n$ i $f(x)=0$, tenim $\\det Jf(a)=0\\geq 0$ per a tot $a$, mentre que la funció no és localment invertible. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi essencial $\\det Jf(a)\\neq 0$ per la condició més feble $\\det Jf(a)\\geq 0$. Aquesta nova hipòtesi admet punts singulars i fa fals l'enunciat."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aleshores, per a tot obert $B\\subseteq U$, la imatge $f(B)$ és un obert de $\\mathbb{R}^n$.",
+                "defensa": "Amb la hipòtesi correcta $\\det Jf(a)\\neq 0$, aquesta és precisament la conclusió del teorema de l'aplicació oberta. Però, sota la hipòtesi escrita al fragment 1, prenent $f(x)=0$ i qualsevol obert no buit $B\\subseteq\\mathbb{R}^n$, resulta $f(B)=\\{0\\}$, que no és obert de $\\mathbb{R}^n$. La defensa no aguanta amb l'enunciat actual.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió deixa de ser certa a causa de l'afebliment erroni de la hipòtesi al fragment 1. És una conseqüència del mateix error anterior, no un error independent."
+              }
+            ],
+            "discrepancies": [
+              "l'error («$\\det Jf(a)\\geq 0$ per a tot $a\\in U$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11582,
+              "input_tokens": 3746,
+              "output_tokens": 1328,
+              "cached_tokens": 3467
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5365,
+              "input_tokens": 1891,
+              "output_tokens": 656,
+              "cached_tokens": 1689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$f|_B$ és injectiva.",
+                "defensa": "La hipòtesi $\\det Jf(a)\\neq 0$ garanteix injectivitat només local, no necessàriament global sobre $B$. Per exemple, prenent $f:\\mathbb{R}^2\\to\\mathbb{R}^2\\setminus\\{0\\}$ definida per $f(x,y)=(e^x\\cos y,e^x\\sin y)$, tenim $\\det Jf(x,y)=e^{2x}\\neq 0$ per a tot $(x,y)$, però $f(x,y)=f(x,y+2\\pi)$. Amb $B=\\mathbb{R}^2$, la restricció $f|_B$ no és injectiva. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afegeix una conclusió falsa que no forma part del teorema de l'aplicació oberta. La invertibilitat del jacobià en cada punt implica que $f$ és localment injectiva, però no que sigui injectiva en qualsevol obert $B\\subseteq U$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció d'un punt",
+      "pas": "",
+      "fragments": [
+        "Fixem $x_0\\in B$. Com que $\\det Jf(x_0)\\neq 0$, pel teorema de la funció inversa existeixen oberts $W\\subseteq U$ i $Z\\subseteq V$, amb $x_0\\in W$ i $f(x_0)\\in Z$, tals que $f|_W:W\\to Z$ és un difeomorfisme.",
+        "El conjunt $B\\cap W$ és obert i, com que $f|_W$ és un homeomorfisme, $f(B\\cap W)$ és obert en $Z$; com que $Z$ és obert en $\\mathbb{R}^n$, també $f(B\\cap W)$ és obert en $\\mathbb{R}^n$. A més, $f(x_0)\\in f(B\\cap W)\\subseteq f(B)$, i així hem establert que $f(x_0)$ té un entorn obert contingut en $f(B)$."
+      ],
+      "fragments_errats": [
+        "Fixem $x_0\\in B$. Com que $\\det Jf(x_0)\\neq 0$, pel teorema de la funció inversa existeixen oberts $W\\subseteq U$ i $Z\\subseteq V$, amb $x_0\\in W$ i $f(x_0)\\in Z$, tals que $f|_W:W\\to Z$ és un difeomorfisme.",
+        "El conjunt $B\\cap W$ és obert i, com que $f|_W$ és un homeomorfisme, la seva imatge és $f(B\\cap W)=f(B)\\cap Z$, un obert en $Z$; com que $Z$ és obert en $\\mathbb{R}^n$, també $f(B)\\cap Z$ és obert en $\\mathbb{R}^n$. A més, $f(x_0)\\in f(B)\\cap Z\\subseteq f(B)$, i així hem establert que $f(x_0)$ té un entorn obert contingut en $f(B)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la seva imatge és $f(B\\cap W)=f(B)\\cap Z$",
+        "inici": 69,
+        "fi": 110,
+        "tipus": "pas_injustificat",
+        "explicacio": "La igualtat afirmada no se segueix de l'homeomorfisme local, perquè punts de $B\\setminus W$ també poden tenir imatge dins de $Z$. Per exemple, amb $f(x)=x^2$, $W=(0.9,1.1)$, $Z=(0.81,1.21)$ i $B=(0.95,1.05)\\cup(-1.09,-1.08)$, el conjunt $f(B)\\cap Z$ conté punts que no pertanyen a $f(B\\cap W)$.",
+        "correccio": "Els apunts només dedueixen que $f(B\\cap W)$ és obert en $Z$ i, com que $Z$ és obert, en $\\mathbb{R}^n$; aquest és l'entorn de $f(x_0)$ que queda contingut en $f(B)$.",
+        "pista": "Escriu què vol dir que un punt pertanyi a cadascun dels conjunts que apareixen en el fragment."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2, la imatge f(B\\cap W) proporciona directament l'entorn obert necessari, però s'identifica injustificadament amb f(B)\\cap Z. La conclusió del teorema continua sent demostrable amb una correcció local molt simple.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "f(B\\cap W)=f(B)\\cap Z",
+            "defensa": "Sempre es té f(B\\cap W)\\subseteq f(B)\\cap Z, perquè B\\cap W\\subseteq B i f(W)=Z. Per a la inclusió inversa, si y\\in f(B)\\cap Z, existeixen b\\in B i w\\in W amb f(b)=y=f(w), però la injectivitat de f|_W només compara punts de W i no permet concloure que b=w ni que w\\in B. La igualtat seria certa si s'hagués triat W\\subseteq B, cosa possible reduint l'entorn del teorema de la funció inversa, però aquesta tria no s'ha escrit. Per tant, la defensa no aguanta amb les propietats declarades de W.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La igualtat no es dedueix del fet que f|_W sigui un homeomorfisme: poden existir punts de B\\setminus W amb imatge dins de Z, sense que la preimatge corresponent situada a W pertanyi a B. Només està justificada la inclusió f(B\\cap W)\\subseteq f(B)\\cap Z."
+          },
+          {
+            "fragment": 2,
+            "cita": "un obert en Z; com que Z és obert en \\mathbb{R}^n, també f(B)\\cap Z és obert en \\mathbb{R}^n. A més, f(x_0)\\in f(B)\\cap Z\\subseteq f(B), i així hem establert que f(x_0) té un entorn obert contingut en f(B).",
+            "defensa": "El homeomorfisme f|_W sí que garanteix que f(B\\cap W) és obert en Z i, com que Z és obert en \\mathbb{R}^n, obert en \\mathbb{R}^n. A més, aquest conjunt conté f(x_0) i està contingut en f(B), de manera que la conclusió final és correcta si s'utilitza f(B\\cap W). En canvi, el text transfereix aquesta obertura a f(B)\\cap Z mitjançant la igualtat anterior, que no està justificada. La defensa del raonament tal com està escrit no aguanta, tot i que es corregeix substituint f(B)\\cap Z per f(B\\cap W).",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'afirmació que f(B)\\cap Z és obert i el seu ús com a entorn hereten la igualtat errònia anterior. La demostració es pot reparar immediatament prenent com a entorn obert f(B\\cap W), sense necessitat de demostrar aquella igualtat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 28864,
+              "input_tokens": 3633,
+              "output_tokens": 3615,
+              "cached_tokens": 3467
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 15934,
+              "input_tokens": 2121,
+              "output_tokens": 1908,
+              "cached_tokens": 1689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "f(B\\cap W)=f(B)\\cap Z",
+                "defensa": "Sempre es té f(B\\cap W)\\subseteq f(B)\\cap Z, perquè B\\cap W\\subseteq B i f(W)=Z. Per a la inclusió inversa, si y\\in f(B)\\cap Z, existeixen b\\in B i w\\in W amb f(b)=y=f(w), però la injectivitat de f|_W només compara punts de W i no permet concloure que b=w ni que w\\in B. La igualtat seria certa si s'hagués triat W\\subseteq B, cosa possible reduint l'entorn del teorema de la funció inversa, però aquesta tria no s'ha escrit. Per tant, la defensa no aguanta amb les propietats declarades de W.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La igualtat no es dedueix del fet que f|_W sigui un homeomorfisme: poden existir punts de B\\setminus W amb imatge dins de Z, sense que la preimatge corresponent situada a W pertanyi a B. Només està justificada la inclusió f(B\\cap W)\\subseteq f(B)\\cap Z."
+              },
+              {
+                "fragment": 2,
+                "cita": "un obert en Z; com que Z és obert en \\mathbb{R}^n, també f(B)\\cap Z és obert en \\mathbb{R}^n. A més, f(x_0)\\in f(B)\\cap Z\\subseteq f(B), i així hem establert que f(x_0) té un entorn obert contingut en f(B).",
+                "defensa": "El homeomorfisme f|_W sí que garanteix que f(B\\cap W) és obert en Z i, com que Z és obert en \\mathbb{R}^n, obert en \\mathbb{R}^n. A més, aquest conjunt conté f(x_0) i està contingut en f(B), de manera que la conclusió final és correcta si s'utilitza f(B\\cap W). En canvi, el text transfereix aquesta obertura a f(B)\\cap Z mitjançant la igualtat anterior, que no està justificada. La defensa del raonament tal com està escrit no aguanta, tot i que es corregeix substituint f(B)\\cap Z per f(B\\cap W).",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació que f(B)\\cap Z és obert i el seu ús com a entorn hereten la igualtat errònia anterior. La demostració es pot reparar immediatament prenent com a entorn obert f(B\\cap W), sense necessitat de demostrar aquella igualtat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas final",
+      "pas": "",
+      "fragments": [
+        "Sigui $y\\in f(B)$. Existeix $x_0\\in B$ tal que $y=f(x_0)$ i, pel que acabem de provar, hi ha un obert $O_y$ amb $y\\in O_y\\subseteq f(B)$.",
+        "Per tant, $f(B)=\\bigcup_{y\\in f(B)}O_y$ és una unió d'oberts i és, doncs, obert. Així hem establert que $f$ és una aplicació oberta."
+      ],
+      "fragments_errats": [
+        "Sigui $y\\in f(B)$. Existeix $x_0\\in B$ tal que $y=f(x_0)$ i, pel que acabem de provar, hi ha un obert $O_y$ de $\\mathbb{R}^n$ que conté $y$.",
+        "Com que cada $y\\in f(B)$ pertany a $O_y$, tenim $f(B)=\\bigcup_{y\\in f(B)}O_y$, que és una unió d'oberts i és, doncs, obert. Així hem establert que $f$ és una aplicació oberta."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "Com que cada $y\\in f(B)$ pertany a $O_y$, tenim $f(B)=\\bigcup_{y\\in f(B)}O_y$",
+        "inici": 0,
+        "fi": 77,
+        "tipus": "pas_injustificat",
+        "explicacio": "Que cada $y$ pertanyi a $O_y$ només dona la inclusió $f(B)\\subseteq\\bigcup_{y\\in f(B)}O_y$; per a l'altra cal que cada $O_y$ estigui contingut en $f(B)$. Per exemple, si $f$ és la identitat de $\\mathbb{R}$, $B=(0,1)$ i $O_y=(y-1,y+1)$, cada $O_y$ és un obert que conté $y$, però la unió és $(-1,2)\\neq f(B)$.",
+        "correccio": "Els apunts prenen, per a cada $y\\in f(B)$, un obert $O_y$ amb $y\\in O_y\\subseteq f(B)$; amb les dues inclusions sí que s'obté $f(B)=\\bigcup_{y\\in f(B)}O_y$.",
+        "pista": "Què cal demostrar per obtenir una igualtat entre dos conjunts?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que cada $y\\in f(B)$ pertany a $O_y$, tenim $f(B)=\\bigcup_{y\\in f(B)}O_y$",
+            "gravetat": "error",
+            "explicacio": "Que cada $y$ pertanyi a $O_y$ només dona la inclusió $f(B)\\subseteq\\bigcup_{y\\in f(B)}O_y$; per a l'altra cal que cada $O_y$ estigui contingut en $f(B)$. Per exemple, si $f$ és la identitat de $\\mathbb{R}$, $B=(0,1)$ i $O_y=(y-1,y+1)$, cada $O_y$ és un obert que conté $y$, però la unió és $(-1,2)\\neq f(B)$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. S'aplica localment el teorema de la funció inversa a cada punt de $B$, s'obté un entorn obert de cada punt de $f(B)$ contingut en $f(B)$ i es conclou que $f(B)$ és obert com a unió d'oberts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 10096,
+          "input_tokens": 1277,
+          "output_tokens": 1161,
+          "cached_tokens": 1274
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4844,
+          "input_tokens": 1643,
+          "output_tokens": 448,
+          "cached_tokens": 1088
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428208.8762517
+}

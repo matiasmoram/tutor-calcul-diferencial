@@ -1,4 +1,5 @@
-"""Code gates of the per-parts pipeline (Catalan messages: they go back to the model as rejection reasons).
+"""Code gates of the per-parts pipeline (Catalan messages: stage A's go back to the model as rejection
+reasons, and all of them are stored with the attempt).
 
 A  RESOLUTION  the correct resolution: the parts follow the sheet's steps in order (theory: the statement, then 2 to
                5 proof stages), 1 to 4 fragments each, every fragment renders; a blind check finds nothing wrong
@@ -31,6 +32,7 @@ from core.mistakes.domain.values.llm_outputs import (
     SEVERITY_CONSEQUENCE,
     SEVERITY_ERROR,
     CorruptionDraft,
+    MistakeJudgement,
     PartReport,
     ResolutionDraft,
     ResolutionReport,
@@ -149,7 +151,6 @@ def resolution_verification_problems(resolution: Resolution, report: ResolutionR
 
 
 class CorruptionCheck(BaseModel):
-    unfit: bool  # the model found no believable error in a part that can be swapped: another part is chosen
     flawed_fragments: list[str]
     mistake: DeclaredMistake | None
     problems: list[str]  # empty: valid
@@ -228,22 +229,6 @@ def _on_edit(span: tuple[int, int], start: int, end: int) -> bool:
     return span[0] <= start <= span[1]
 
 
-def _unfit(clean: list[str], statement: bool, required: bool) -> CorruptionCheck:
-    """The writer says the part admits no error: another part is tried, or the answer is rejected if it has to be this."""
-    if not required:
-        return CorruptionCheck(
-            unfit=True, flawed_fragments=clean, mistake=None, problems=["la part no és apta per a un error"]
-        )
-    reason = (
-        "l'enunciat sempre admet un error («apte» ha de ser true): fes-lo fals canviant-ne una hipòtesi, la "
-        "conclusió, un quantificador o una desigualtat"
-        if statement
-        else "aquesta part ha de tenir un error («apte» ha de ser true): fes un error versemblant en un càlcul, "
-        "una regla o una justificació d'aquesta part"
-    )
-    return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=[reason])
-
-
 def _field_problems(draft: CorruptionDraft) -> list[str]:
     problems: list[str] = []
     for field, value in (
@@ -267,16 +252,15 @@ def check_corruption(
     first_fragment: int,
     mistake_id: str,
     theory: bool,
-    required: bool = False,
 ) -> CorruptionCheck:
     """Stage B, by code. `clean`: the part's correct fragments; `first_fragment`: the document-wide number of its
-    first one, which numbers the declared error like every fragment of the document. `required`: the part cannot be
-    swapped (theory's statement, or no unused part is left), so answering it unfit is a rejected attempt."""
+    first one, which numbers the declared error like every fragment of the document."""
     if draft.fit is False:
-        return _unfit(clean, statement=theory and first_fragment == 1, required=required)
+        reason = "l'autor no hi troba cap error versemblant («apte» és fals)"
+        return CorruptionCheck(flawed_fragments=clean, mistake=None, problems=[reason])
     edits, problems = _edits(clean, draft)
     if problems:
-        return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=problems)
+        return CorruptionCheck(flawed_fragments=clean, mistake=None, problems=problems)
 
     flawed = _apply(clean, edits)
     problems += fragment_problems(flawed)
@@ -313,7 +297,7 @@ def check_corruption(
             correction=draft.correction,
             hint=draft.hint,
         )
-    return CorruptionCheck(unfit=False, flawed_fragments=flawed, mistake=mistake, problems=problems)
+    return CorruptionCheck(flawed_fragments=flawed, mistake=mistake, problems=problems)
 
 
 def _inherited(finding: VerifierFinding, mistake: DeclaredMistake, clean: list[str], flawed: list[str]) -> bool:
@@ -325,6 +309,22 @@ def _inherited(finding: VerifierFinding, mistake: DeclaredMistake, clean: list[s
     if not quote or locate(flawed[fragment - 1], quote) is None or locate(clean[fragment - 1], quote) is None:
         return False
     return not located_before(finding, mistake, flawed)
+
+
+MIN_PLAUSIBILITY = 4  # of 5: below, most errors read as artificial to the reviewers (docs/troba-l-error.md)
+
+
+def judgement_problems(judgement: MistakeJudgement, quote: str, needs_reasoning: bool) -> list[str]:
+    """Why a real error is not worth looking for."""
+    reason = judgement.reason.strip()
+    if judgement.plausibility < MIN_PLAUSIBILITY:
+        return [
+            f"l'error («{quote}») és artificial: {reason} Tria l'error que faria un alumne en el pas que fa aquesta "
+            "part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+        ]
+    if needs_reasoning and judgement.evident:
+        return [f"l'error («{quote}») es veu sense entendre el pas: {reason} Tria'n un que demani entendre'l."]
+    return []
 
 
 def part_verification_problems(
@@ -340,7 +340,7 @@ def part_verification_problems(
     it, and the earlier parts are judged correct. The verifier numbers the part's fragments from 1; imprecisions are
     ignored. `statement`: theory's statement, whose error is found against the notes and not against earlier text.
     `needs_reasoning`: an error seen by recalling a definition or a theorem is not enough.
-    The reasons go back to stage B, so they say what to change."""
+    """
     local = mistake.model_copy(update={"fragment": mistake.fragment - first_fragment + 1})
     errors = [p for p in report.findings if p.severity == SEVERITY_ERROR]
     found = [p for p in errors if same_problem(local, p, flawed)]

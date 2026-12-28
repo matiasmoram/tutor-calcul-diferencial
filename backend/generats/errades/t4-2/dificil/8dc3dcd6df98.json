@@ -1,0 +1,282 @@
+{
+  "id": "8dc3dcd6df98",
+  "exercici": "t4-2",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades primeres",
+      "pas": "primeres",
+      "fragments": [
+        "Si $y\\neq 0$, podem derivar amb les regles habituals i obtenim $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$.",
+        "Sobre l'eix $y=0$ cal aplicar la definició de derivada parcial: $f_x(x,0)=\\lim_{h\\to0}\\frac{f(x+h,0)-f(x,0)}{h}=0$. D'altra banda, $f_y(x,0)=\\lim_{k\\to0}\\frac{f(x,k)-f(x,0)}{k}=\\lim_{k\\to0}xk\\sin(1/k)=0$, ja que $|xk\\sin(1/k)|\\leq |xk|\\to0$.",
+        "Per tant, $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$ si $y\\neq0$, mentre que $f_x(x,0)=f_y(x,0)=0$."
+      ],
+      "fragments_errats": [
+        "Si $y\\neq 0$, podem derivar amb les regles habituals i obtenim $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$.",
+        "Sobre l'eix $y=0$ cal aplicar la definició de derivada parcial: $f_x(x,0)=\\lim_{h\\to0}\\frac{f(x+h,0)-f(x,0)}{h}=0$. D'altra banda, $f_y(x,0)=\\lim_{k\\to0}\\frac{f(x,k)-f(x,0)}{k}=\\lim_{k\\to0}xk\\sin(1/k)=0$, per la regla de l'Hôpital aplicada al quocient $\\frac{x\\sin(1/k)}{1/k}$.",
+        "Per tant, $f_x(x,y)=y^2\\sin(1/y)$ i $f_y(x,y)=2xy\\sin(1/y)-x\\cos(1/y)$ si $y\\neq0$, mentre que $f_x(x,0)=f_y(x,0)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per la regla de l'Hôpital aplicada al quocient $\\frac{x\\sin(1/k)}{1/k}$",
+        "inici": 205,
+        "fi": 276,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Per aplicar la regla de l'Hôpital cal que existeixi el límit del quocient de les derivades. Aquí aquest quocient és $\\frac{-\\frac{x}{k^2}\\cos(1/k)}{-\\frac{1}{k^2}}=x\\cos(1/k)$, que per a $x\\neq0$ no té límit quan $k\\to0$. Per tant, la regla no permet concloure res, encara que el límit buscat existeixi i valgui $0$.",
+        "correccio": "Cal justificar el límit per comparació: $|xk\\sin(1/k)|\\leq |xk|\\to0$, i per tant $f_y(x,0)=0$.",
+        "pista": "Quines condicions ha de complir un quocient per poder-hi aplicar la regla de l'Hôpital?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les fórmules de les derivades primeres són correctes, tant fora de l'eix com sobre $y=0$. L'únic problema és la justificació incorrecta del límit que defineix $f_y(x,0)$ mitjançant la regla de l'Hôpital.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per la regla de l'Hôpital aplicada al quocient $\\frac{x\\sin(1/k)}{1/k}$",
+            "defensa": "El límit afirmat és cert, perquè $|xk\\sin(1/k)|\\leq |x||k|\\to0$. Tanmateix, el quocient $\\frac{x\\sin(1/k)}{1/k}$ no presenta una indeterminació del tipus $0/0$ ni $\\infty/\\infty$: el numerador és fitat i oscil·la, mentre que el denominador és no fitat. A més, el quocient de les derivades seria $x\\cos(1/k)$, que tampoc no té límit en general. Per tant, la defensa de l'aplicació de l'Hôpital no aguanta, encara que el valor final del límit sigui correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La regla de l'Hôpital s'aplica sense que se'n compleixin les hipòtesis. El límit s'ha de justificar, per exemple, mitjançant l'acotació $|xk\\sin(1/k)|\\leq |x||k|$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9867,
+              "input_tokens": 5321,
+              "output_tokens": 1134,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5488,
+              "input_tokens": 3514,
+              "output_tokens": 640,
+              "cached_tokens": 3172
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per la regla de l'Hôpital aplicada al quocient $\\frac{x\\sin(1/k)}{1/k}$",
+                "defensa": "El límit afirmat és cert, perquè $|xk\\sin(1/k)|\\leq |x||k|\\to0$. Tanmateix, el quocient $\\frac{x\\sin(1/k)}{1/k}$ no presenta una indeterminació del tipus $0/0$ ni $\\infty/\\infty$: el numerador és fitat i oscil·la, mentre que el denominador és no fitat. A més, el quocient de les derivades seria $x\\cos(1/k)$, que tampoc no té límit en general. Per tant, la defensa de l'aplicació de l'Hôpital no aguanta, encara que el valor final del límit sigui correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de l'Hôpital s'aplica sense que se'n compleixin les hipòtesis. El límit s'ha de justificar, per exemple, mitjançant l'acotació $|xk\\sin(1/k)|\\leq |x||k|$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2934,
+              "input_tokens": 1398,
+              "output_tokens": 239,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que $xk\\sin(1/k)\\to0$, i és versemblant que un alumne reescrigui el producte com un quocient i invoqui mecànicament la regla de l'Hôpital. És un ús indegut força típic, perquè el numerador $x\\sin(1/k)$ no té límit quan $x\\neq0$ i no es dona una indeterminació admissible.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades creuades a l'origen",
+      "pas": "creuades_origen",
+      "fragments": [
+        "Seguint l'ordre dels subíndexs, $f_{xy}(0,0)=\\frac{\\partial}{\\partial y}(f_x)(0,0)$. Per definició, $f_{xy}(0,0)=\\lim_{k\\to0}\\frac{f_x(0,k)-f_x(0,0)}{k}=\\lim_{k\\to0}k\\sin(1/k)=0$, perquè $|k\\sin(1/k)|\\leq |k|$.",
+        "Anàlogament, $f_{yx}(0,0)=\\frac{\\partial}{\\partial x}(f_y)(0,0)=\\lim_{h\\to0}\\frac{f_y(h,0)-f_y(0,0)}{h}=\\lim_{h\\to0}\\frac{0}{h}=0$. Per tant, les dues derivades creuades coincideixen a l'origen i valen $f_{xy}(0,0)=f_{yx}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Seguint l'ordre dels subíndexs, $f_{xy}(0,0)=\\frac{\\partial}{\\partial y}(f_x)(0,0)$. Per definició, $f_{xy}(0,0)=\\lim_{k\\to0}\\frac{f_x(0,k)-f_x(0,0)}{k}=\\lim_{k\\to0}k\\sin(1/k)=0$, perquè $|k\\sin(1/k)|\\leq 1$.",
+        "Anàlogament, $f_{yx}(0,0)=\\frac{\\partial}{\\partial x}(f_y)(0,0)=\\lim_{h\\to0}\\frac{f_y(h,0)-f_y(0,0)}{h}=\\lim_{h\\to0}\\frac{0}{h}=0$. Per tant, les dues derivades creuades coincideixen a l'origen i valen $f_{xy}(0,0)=f_{yx}(0,0)=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "perquè $|k\\sin(1/k)|\\leq 1$",
+        "inici": 180,
+        "fi": 207,
+        "tipus": "logica",
+        "explicacio": "Aquesta acotació només prova que el quocient està fitat prop de zero, no que tendeixi a zero. Per aplicar el teorema del sandvitx, la cota superior també ha de tendir a zero, mentre que la constant $1$ no ho fa.",
+        "correccio": "Cal escriure $|k\\sin(1/k)|\\leq |k|$; com que $|k|\\to0$, el teorema del sandvitx dona $k\\sin(1/k)\\to0$.",
+        "pista": "Quines condicions han de complir les fites en el teorema del sandvitx?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les dues derivades creuades i la conclusió que coincideixen i valen zero són correctes. Només és incorrecta la justificació del primer límit mitjançant la fita per $1$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\lim_{k\\to0}k\\sin(1/k)=0$, perquè $|k\\sin(1/k)|\\leq 1$.",
+            "defensa": "El límit és efectivament zero, però la desigualtat escrita només mostra que $k\\sin(1/k)$ és fitada i no que tendeixi a zero. Per justificar el límit cal usar $|k\\sin(1/k)|\\leq |k|\\to0$. Per tant, la defensa de la justificació escrita no aguanta, encara que el valor del límit sigui correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La fita per una constant igual a $1$ no permet aplicar el teorema del sandvitx ni concloure que el límit és zero. Cal fitar el valor absolut per $|k|$, que sí que tendeix a zero."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30850,
+              "input_tokens": 5323,
+              "output_tokens": 3072,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5544,
+              "input_tokens": 3735,
+              "output_tokens": 516,
+              "cached_tokens": 3169
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\lim_{k\\to0}k\\sin(1/k)=0$, perquè $|k\\sin(1/k)|\\leq 1$.",
+                "defensa": "El límit és efectivament zero, però la desigualtat escrita només mostra que $k\\sin(1/k)$ és fitada i no que tendeixi a zero. Per justificar el límit cal usar $|k\\sin(1/k)|\\leq |k|\\to0$. Per tant, la defensa de la justificació escrita no aguanta, encara que el valor del límit sigui correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fita per una constant igual a $1$ no permet aplicar el teorema del sandvitx ni concloure que el límit és zero. Cal fitar el valor absolut per $|k|$, que sí que tendeix a zero."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3321,
+              "input_tokens": 1584,
+              "output_tokens": 241,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que $k\\sin(1/k)\\to0$ mitjançant una fita que també tendís a zero. És força plausible que un alumne confongui estar fitat per $1$ amb tenir límit zero, tot i que la fita escrita no permet aplicar el teorema del sandvitx.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La hipòtesi de Schwarz no es compleix",
+      "pas": "hipotesi_falla",
+      "fragments": [
+        "Per $y\\neq0$, derivant primer $f_x$ respecte de $y$ i $f_y$ respecte de $x$, obtenim $f_{xy}(x,y)=2y\\sin(1/y)-\\cos(1/y)$ i $f_{yx}(x,y)=2y\\sin(1/y)-\\cos(1/y)$.",
+        "Considerem la successió $(x_n,y_n)=(0,1/(n\\pi))$, que tendeix a $(0,0)$. En aquests punts, les dues derivades creuades valen $\\frac{2}{n\\pi}\\sin(n\\pi)-\\cos(n\\pi)=(-1)^{n+1}$, successió que no té límit.",
+        "Així, les derivades creuades no són contínues a $(0,0)$ i, en conseqüència, no poden ser contínues en cap entorn de l'origen. Per tant, no se satisfà la hipòtesi de continuïtat del teorema de Schwarz, tot i que $f_{xy}(0,0)=f_{yx}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Per $y\\neq0$, derivant primer $f_x$ respecte de $y$ i $f_y$ respecte de $x$, obtenim $f_{xy}(x,y)=2y\\sin(1/y)-\\cos(1/y)$ i $f_{yx}(x,y)=2y\\sin(1/y)-\\cos(1/y)$.",
+        "Considerem la successió $(x_n,y_n)=(0,1/(n\\pi))$, que tendeix a $(0,0)$. En aquests punts, les dues derivades creuades valen $\\frac{2}{n\\pi}\\sin(n\\pi)-\\cos(n\\pi)=(-1)^{n+1}$, successió que no té límit.",
+        "Així, les derivades creuades no són contínues a $(0,0)$ i, en conseqüència, no són contínues en cap punt d'un entorn de l'origen. Per tant, no se satisfà la hipòtesi de continuïtat del teorema de Schwarz, tot i que $f_{xy}(0,0)=f_{yx}(0,0)=0$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "no són contínues en cap punt d'un entorn de l'origen",
+        "inici": 76,
+        "fi": 128,
+        "tipus": "logica",
+        "explicacio": "La discontinuïtat a l'origen impedeix que les derivades creuades siguin contínues en tot un entorn, però no implica que siguin discontínues en cadascun dels seus punts. De fet, en qualsevol punt amb $y\\neq0$ la fórmula $2y\\sin(1/y)-\\cos(1/y)$ defineix una funció contínua.",
+        "correccio": "Cal dir que les derivades creuades no poden ser contínues en cap entorn de l'origen.",
+        "pista": "Escriu amb cura la negació de la frase «la funció és contínua en un entorn de l'origen»."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades creuades i la successió que demostra la manca de límit són correctes. Només hi ha una afirmació excessiva al fragment 3: es confon no ser contínues en cap entorn de l'origen amb no ser contínues en cap punt d'un entorn.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "i, en conseqüència, no són contínues en cap punt d'un entorn de l'origen.",
+            "defensa": "La successió del fragment 2 prova que les derivades creuades no són contínues a l'origen. També són discontínues en tots els punts de l'eix \\(y=0\\), però en qualsevol punt amb \\(y\\neq0\\) venen donades per \\(2y\\sin(1/y)-\\cos(1/y)\\), que és una funció contínua localment. Com que qualsevol entorn de l'origen conté punts amb \\(y\\neq0\\), no és cert que no siguin contínues en cap punt d'aquest entorn. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De la discontinuïtat a \\((0,0)\\) no es dedueix que les derivades creuades siguin discontínues en tots els punts d'un entorn. La formulació correcta és que no són contínues en cap entorn complet de l'origen, és a dir, no existeix cap entorn de l'origen en el qual siguin contínues a tots els punts. La conclusió posterior sobre la hipòtesi de Schwarz sí que és correcta, perquè la discontinuïtat a l'origen ja impedeix la continuïtat en un entorn de l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13956,
+              "input_tokens": 5327,
+              "output_tokens": 1526,
+              "cached_tokens": 5150
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4916,
+              "input_tokens": 3999,
+              "output_tokens": 615,
+              "cached_tokens": 3172
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "i, en conseqüència, no són contínues en cap punt d'un entorn de l'origen.",
+                "defensa": "La successió del fragment 2 prova que les derivades creuades no són contínues a l'origen. També són discontínues en tots els punts de l'eix \\(y=0\\), però en qualsevol punt amb \\(y\\neq0\\) venen donades per \\(2y\\sin(1/y)-\\cos(1/y)\\), que és una funció contínua localment. Com que qualsevol entorn de l'origen conté punts amb \\(y\\neq0\\), no és cert que no siguin contínues en cap punt d'aquest entorn. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De la discontinuïtat a \\((0,0)\\) no es dedueix que les derivades creuades siguin discontínues en tots els punts d'un entorn. La formulació correcta és que no són contínues en cap entorn complet de l'origen, és a dir, no existeix cap entorn de l'origen en el qual siguin contínues a tots els punts. La conclusió posterior sobre la hipòtesi de Schwarz sí que és correcta, perquè la discontinuïtat a l'origen ja impedeix la continuïtat en un entorn de l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3864,
+              "input_tokens": 1867,
+              "output_tokens": 344,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol deduir de la discontinuïtat a l'origen que no hi ha cap entorn on les derivades siguin contínues. És molt típic confondre «no són contínues en cap entorn» amb «no són contínues en cap punt d'un entorn», intercanviant els quantificadors.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Calcula rigorosament les derivades primeres també sobre l'eix $y=0$, obté per definició les dues derivades creuades a l'origen, comprova que totes dues valen $0$ i demostra mitjançant una successió que les derivades creuades no són contínues a l'origen. Així justifica correctament que no es compleix la hipòtesi de continuïtat del teorema de Schwarz.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8265,
+          "input_tokens": 2785,
+          "output_tokens": 1154,
+          "cached_tokens": 2782
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2285,
+          "input_tokens": 3304,
+          "output_tokens": 178,
+          "cached_tokens": 2499
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429920.694289
+}

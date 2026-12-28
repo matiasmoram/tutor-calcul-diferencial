@@ -1,0 +1,394 @@
+{
+  "id": "079e76b4df6b",
+  "exercici": "T2.33",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "A $\\mathbb{R}^n$, totes les normes són equivalents; és a dir, donades dues normes $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$, existeixen constants $0<\\lambda\\leq\\mu$ tals que $\\lambda\\|x\\|_a\\leq\\|x\\|_b\\leq\\mu\\|x\\|_a$ per a tot $x\\in\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "A $\\mathbb{R}^n$, totes les normes són equivalents; és a dir, existeixen constants $0<\\lambda\\leq\\mu$ tals que, per a qualssevol dues normes $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$, $\\lambda\\|x\\|_a\\leq\\|x\\|_b\\leq\\mu\\|x\\|_a$ per a tot $x\\in\\mathbb{R}^n$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeixen constants $0<\\lambda\\leq\\mu$ tals que, per a qualssevol dues normes",
+        "inici": 62,
+        "fi": 140,
+        "tipus": "quantificador",
+        "explicacio": "Aquesta ordenació afirma que hi ha unes mateixes constants que funcionen simultàniament per a totes les parelles de normes. Donades aquestes constants, prenent $\\|x\\|_a=\\|x\\|_1$ i $\\|x\\|_b=(\\mu+1)\\|x\\|_1$, la desigualtat superior falla per a qualsevol $x\\neq0$.",
+        "correccio": "Els apunts afirmen que, per a cada parella de normes $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$, existeixen constants $0<\\lambda\\leq\\mu$ —que poden dependre de la parella— tals que les desigualtats valen per a tot $x\\in\\mathbb{R}^n$.",
+        "pista": "De què poden dependre les constants $\\lambda$ i $\\mu$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'afirmació principal és correcta només si les constants es quantifiquen després d'escollir les dues normes. Amb l'ordre de quantificadors escrit, l'enunciat és fals.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeixen constants $0<\\lambda\\leq\\mu$ tals que, per a qualssevol dues normes $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$, $\\lambda\\|x\\|_a\\leq\\|x\\|_b\\leq\\mu\\|x\\|_a$ per a tot $x\\in\\mathbb{R}^n$",
+            "defensa": "Es podria intentar entendre que $\\lambda$ i $\\mu$ depenen de les dues normes escollides. Tanmateix, l'ordre literal dels quantificadors afirma que primer existeixen unes constants i que aquestes serveixen després per a qualssevol dues normes. Això no és possible: fixada una norma $\\|\\cdot\\|_a$, per a cada $c>0$ podem prendre $\\|x\\|_b=c\\|x\\|_a$. Per a $x\\neq0$, les desigualtats exigirien $\\lambda\\leq c\\leq\\mu$ per a tot $c>0$, cosa impossible amb constants fixes positives i finites. La defensa no aguanta sota la lectura literal de l'enunciat.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els quantificadors estan en un ordre incorrecte. El resultat correcte és que, per a cada parell de normes $\\|\\cdot\\|_a,\\|\\cdot\\|_b$, existeixen constants $0<\\lambda\\leq\\mu$ —que poden dependre del parell— tals que les desigualtats valen per a tot $x$. Tal com està escrit, es demanen constants universals vàlides simultàniament per a totes les parelles de normes, una afirmació falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8657,
+              "input_tokens": 5154,
+              "output_tokens": 837,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6978,
+              "input_tokens": 2603,
+              "output_tokens": 578,
+              "cached_tokens": 2415
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeixen constants $0<\\lambda=\\mu$ tals que $\\lambda\\|x\\|_a\\leq\\|x\\|_b\\leq\\mu\\|x\\|_a$",
+                "defensa": "Si $\\lambda=\\mu=c$, les dues desigualtats obliguen que $\\|x\\|_b=c\\|x\\|_a$ per a tot $x$, és a dir, que les normes siguin proporcionals. Això no passa per a totes les normes: a $\\mathbb{R}^2$, prenent $\\|\\cdot\\|_a=\\|\\cdot\\|_1$ i $\\|\\cdot\\|_b=\\|\\cdot\\|_2$, el vector $(1,0)$ força $c=1$, però per a $(1,1)$ tindríem falsament $\\sqrt2=2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La igualtat $\\lambda=\\mu$ reforça falsament l'equivalència de normes fins a exigir que siguin proporcionals. La condició correcta és que existeixin constants $0<\\lambda\\leq\\mu$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3069,
+              "input_tokens": 1088,
+              "output_tokens": 215,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formulava la definició d'equivalència de normes mitjançant dues constants de comparació. És plausible que un alumne confongui normes equivalents amb normes proporcionals i imposi \\(\\lambda=\\mu\\), tot i que no és l'error més habitual.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («existeixen constants $0<\\lambda=\\mu$ tals que») és artificial: El pas formulava la definició d'equivalència de normes mitjançant dues constants de comparació. És plausible que un alumne confongui normes equivalents amb normes proporcionals i imposi \\(\\lambda=\\mu\\), tot i que no és l'error més habitual. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9031,
+              "input_tokens": 5153,
+              "output_tokens": 932,
+              "cached_tokens": 4991
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6764,
+              "input_tokens": 2610,
+              "output_tokens": 639,
+              "cached_tokens": 2415
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeixen constants $0<\\lambda\\leq\\mu$ tals que, per a qualssevol dues normes $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$, $\\lambda\\|x\\|_a\\leq\\|x\\|_b\\leq\\mu\\|x\\|_a$ per a tot $x\\in\\mathbb{R}^n$",
+                "defensa": "Es podria intentar entendre que $\\lambda$ i $\\mu$ depenen de les dues normes escollides. Tanmateix, l'ordre literal dels quantificadors afirma que primer existeixen unes constants i que aquestes serveixen després per a qualssevol dues normes. Això no és possible: fixada una norma $\\|\\cdot\\|_a$, per a cada $c>0$ podem prendre $\\|x\\|_b=c\\|x\\|_a$. Per a $x\\neq0$, les desigualtats exigirien $\\lambda\\leq c\\leq\\mu$ per a tot $c>0$, cosa impossible amb constants fixes positives i finites. La defensa no aguanta sota la lectura literal de l'enunciat.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els quantificadors estan en un ordre incorrecte. El resultat correcte és que, per a cada parell de normes $\\|\\cdot\\|_a,\\|\\cdot\\|_b$, existeixen constants $0<\\lambda\\leq\\mu$ —que poden dependre del parell— tals que les desigualtats valen per a tot $x$. Tal com està escrit, es demanen constants universals vàlides simultàniament per a totes les parelles de normes, una afirmació falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3141,
+              "input_tokens": 1106,
+              "output_tokens": 224,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula explícitament els quantificadors de l'equivalència de normes, i és força habitual confondre constants que depenen de cada parella de normes amb unes constants universals per a totes les normes. Un alumne pot arribar-hi naturalment en interpretar massa literalment «totes les normes són equivalents».",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 18611,
+              "input_tokens": 5153,
+              "output_tokens": 1927,
+              "cached_tokens": 4991
+            },
+            "validacio": [
+              "els canvis són massa grans (164 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera reducció",
+      "pas": "",
+      "fragments": [
+        "Fixem una base $\\{e_1,\\ldots,e_n\\}$ de $\\mathbb{R}^n$ i escrivim $x=\\sum_{i=1}^n\\alpha_i e_i$. Considerem la 1-norma $\\|x\\|_1=\\sum_{i=1}^n|\\alpha_i|$.",
+        "Suposem que $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ són equivalents a $\\|\\cdot\\|_1$, de manera que $\\lambda_a\\|x\\|_1\\leq\\|x\\|_a\\leq\\mu_a\\|x\\|_1$ i $\\lambda_b\\|x\\|_1\\leq\\|x\\|_b\\leq\\mu_b\\|x\\|_1$, amb constants positives. Aleshores $\\displaystyle \\frac{\\lambda_b}{\\mu_a}\\|x\\|_a\\leq\\|x\\|_b\\leq\\frac{\\mu_b}{\\lambda_a}\\|x\\|_a$, i això estableix que n'hi ha prou de provar que qualsevol norma és equivalent a $\\|\\cdot\\|_1$."
+      ]
+    },
+    {
+      "titol": "Normalització",
+      "pas": "",
+      "fragments": [
+        "Fixem una norma $\\|\\cdot\\|_a$ i volem trobar $\\lambda,\\mu>0$ tals que $\\lambda\\|x\\|_1\\leq\\|x\\|_a\\leq\\mu\\|x\\|_1$. Per a $x=0$ aquestes desigualtats són immediates.",
+        "Si $x\\neq0$, definim $u=\\displaystyle\\frac{x}{\\|x\\|_1}$, de manera que $\\|u\\|_1=1$ i $\\displaystyle\\frac{\\|x\\|_a}{\\|x\\|_1}=\\|u\\|_a$. Per tant, trobar $0<\\lambda\\leq\\mu$ amb $\\lambda\\leq\\|u\\|_a\\leq\\mu$ per a tot $u$ tal que $\\|u\\|_1=1$ estableix la reducció a l'esfera unitat de la 1-norma."
+      ]
+    },
+    {
+      "titol": "Regularitat",
+      "pas": "",
+      "fragments": [
+        "Per la desigualtat triangular, $\\|x\\|_a-\\|x'\\|_a\\leq\\|x-x'\\|_a$ i $\\|x'\\|_a-\\|x\\|_a\\leq\\|x-x'\\|_a$. En conseqüència, $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq\\|x-x'\\|_a$.",
+        "Si $x=\\sum_{i=1}^n\\alpha_i e_i$ i $x'=\\sum_{i=1}^n\\alpha_i'e_i$, aleshores $\\displaystyle\\|x-x'\\|_a\\leq\\sum_{i=1}^n|\\alpha_i-\\alpha_i'|\\,\\|e_i\\|_a\\leq M\\|x-x'\\|_1$, on $M=\\max_{1\\leq i\\leq n}\\|e_i\\|_a>0$.",
+        "Donat $\\epsilon>0$, prenent $\\delta=\\epsilon/M$, de $\\|x-x'\\|_1<\\delta$ se segueix que $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq M\\|x-x'\\|_1<\\epsilon$. Això estableix que la funció $x\\mapsto\\|x\\|_a$ és contínua respecte de la topologia induïda per $\\|\\cdot\\|_1$."
+      ],
+      "fragments_errats": [
+        "Per la desigualtat triangular, $\\|x\\|_a-\\|x'\\|_a\\leq\\|x-x'\\|_a$ i $\\|x'\\|_a-\\|x\\|_a\\leq\\|x-x'\\|_a$. En conseqüència, $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq\\|x-x'\\|_a$.",
+        "Si $x=\\sum_{i=1}^n\\alpha_i e_i$ i $x'=\\sum_{i=1}^n\\alpha_i'e_i$, aleshores $\\displaystyle\\|x-x'\\|_a\\leq\\sum_{i=1}^n|\\alpha_i-\\alpha_i'|\\,\\|e_i\\|_a\\leq M\\|x-x'\\|_1$, on $M=\\max_{1\\leq i\\leq n}\\|e_i\\|_a>0$.",
+        "Donats $\\epsilon>0$ i $\\delta>0$, de $\\|x-x'\\|_1<\\delta$ se segueix que $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq M\\|x-x'\\|_1<\\epsilon$. Això estableix que la funció $x\\mapsto\\|x\\|_a$ és contínua respecte de la topologia induïda per $\\|\\cdot\\|_1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "Donats $\\epsilon>0$ i $\\delta>0$, de $\\|x-x'\\|_1<\\delta$ se segueix que $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq M\\|x-x'\\|_1<\\epsilon$",
+        "inici": 0,
+        "fi": 125,
+        "tipus": "quantificador",
+        "explicacio": "El pas afirma la implicació per a qualsevol $\\delta>0$, però la cota només la garanteix quan $M\\delta\\leq\\epsilon$. Per exemple, si $n=1$, $\\|x\\|_a=|x|$, $\\epsilon=1$, $\\delta=3$, $x=2$ i $x'=0$, tenim $|x-x'|<\\delta$ però $\\big||x|-|x'|\\big|=2\\not<1$.",
+        "correccio": "Els apunts fixen primer $\\epsilon>0$ i després escullen $\\delta=\\epsilon/M$, de manera que $M\\|x-x'\\|_1<M\\delta=\\epsilon$.",
+        "pista": "Escriu la definició de continuïtat: en quin ordre apareixen $\\epsilon$ i $\\delta$, i qui tria cadascun?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Donats $\\epsilon>0$ i $\\delta>0$, de $\\|x-x'\\|_1<\\delta$ se segueix que $\\big|\\|x\\|_a-\\|x'\\|_a\\big|\\leq M\\|x-x'\\|_1<\\epsilon$",
+            "gravetat": "error",
+            "explicacio": "El pas afirma la implicació per a qualsevol $\\delta>0$, però la cota només la garanteix quan $M\\delta\\leq\\epsilon$. Per exemple, si $n=1$, $\\|x\\|_a=|x|$, $\\epsilon=1$, $\\delta=3$, $x=2$ i $x'=0$, tenim $|x-x'|<\\delta$ però $\\big||x|-|x'|\\big|=2\\not<1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "El conjunt $S=\\{u\\in\\mathbb{R}^n:\\|u\\|_1=1\\}$ és compacte i la funció $u\\mapsto\\|u\\|_a$ hi és contínua; per tant, assoleix el mínim i el màxim: $C_1=\\min_{u\\in S}\\|u\\|_a$ i $C_2=\\max_{u\\in S}\\|u\\|_a$. Com que tot $u\\in S$ és no nul, $C_2\\geq C_1>0$.",
+        "Així, $C_1\\leq\\|u\\|_a\\leq C_2$ per a tot $u\\in S$. Si $x\\neq0$ i $u=x/\\|x\\|_1$, multiplicant aquestes desigualtats per $\\|x\\|_1$ obtenim $C_1\\|x\\|_1\\leq\\|x\\|_a\\leq C_2\\|x\\|_1$, i per a $x=0$ també es compleixen.",
+        "Per tant, qualsevol norma de $\\mathbb{R}^n$ és equivalent a la 1-norma i, per la primera reducció, dues normes qualssevol de $\\mathbb{R}^n$ són equivalents. Això estableix el teorema."
+      ],
+      "fragments_errats": [
+        "El conjunt $S=\\{u\\in\\mathbb{R}^n:\\|u\\|_1=1\\}$ és compacte i la funció $u\\mapsto\\|u\\|_a$ hi és contínua; per tant, assoleix el mínim i el màxim: $C_1=\\min_{u\\in S}\\|u\\|_a$ i $C_2=\\max_{u\\in S}\\|u\\|_a$. Com que tot $u\\in S$ és no nul, $C_2>C_1>0$.",
+        "Així, $C_1\\leq\\|u\\|_a\\leq C_2$ per a tot $u\\in S$. Si $x\\neq0$ i $u=x/\\|x\\|_1$, multiplicant aquestes desigualtats per $\\|x\\|_1$ obtenim $C_1\\|x\\|_1\\leq\\|x\\|_a\\leq C_2\\|x\\|_1$, i per a $x=0$ també es compleixen.",
+        "Per tant, qualsevol norma de $\\mathbb{R}^n$ és equivalent a la 1-norma i, per la primera reducció, dues normes qualssevol de $\\mathbb{R}^n$ són equivalents. Això estableix el teorema."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 9,
+        "cita": "tot $u\\in S$ és no nul, $C_2>C_1>0$",
+        "inici": 209,
+        "fi": 244,
+        "tipus": "desigualtat",
+        "explicacio": "Que la norma sigui positiva en tots els punts de $S$ implica $C_1>0$, però no que el màxim sigui estrictament més gran que el mínim. Si $\\|\\cdot\\|_a=\\|\\cdot\\|_1$, aleshores $\\|u\\|_a=1$ per a tot $u\\in S$ i, per tant, $C_1=C_2=1$.",
+        "correccio": "Els apunts conclouen $C_2\\geq C_1>0$, permetent que el màxim i el mínim coincideixin.",
+        "pista": "Què se sap de la funció $u\\mapsto\\|u\\|_a$ sobre $S$, i què permet dir això en comparar-ne el mínim i el màxim?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració és correcta llevat de l'afirmació innecessàriament estricta $C_2>C_1$; substituint-la per $C_2\\geq C_1$, la conclusió queda plenament justificada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que tot $u\\in S$ és no nul, $C_2>C_1>0$.",
+            "defensa": "Que tot $u\\in S$ sigui no nul implica $\\|u\\|_a>0$; com que el mínim s'assoleix, això justifica $C_1>0$. També se segueix que $C_2\\geq C_1$. Tanmateix, no hi ha cap motiu perquè la funció prengui valors diferents sobre $S$: si $\\|\\cdot\\|_a=\\|\\cdot\\|_1$, aleshores $\\|u\\|_a=1$ per a tot $u\\in S$ i $C_1=C_2=1$. Per tant, la defensa de la desigualtat estricta $C_2>C_1$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat estricta $C_2>C_1$ és falsa en general. La conclusió correcta és $C_2\\geq C_1>0$. Això no afecta els fragments posteriors, que només necessiten la positivitat de $C_1$ i les desigualtats $C_1\\leq\\|u\\|_a\\leq C_2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 28128,
+              "input_tokens": 5160,
+              "output_tokens": 3342,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8297,
+              "input_tokens": 3746,
+              "output_tokens": 805,
+              "cached_tokens": 2421
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "multiplicant aquestes desigualtats per $\\|x\\|_1$ obtenim $\\frac{1}{C_2}\\|x\\|_1\\leq\\|x\\|_a\\leq\\frac{1}{C_1}\\|x\\|_1$",
+                "defensa": "De $C_1\\leq\\|u\\|_a\\leq C_2$, amb $u=x/\\|x\\|_1$, se segueix que $C_1\\|x\\|_1\\leq\\|x\\|_a\\leq C_2\\|x\\|_1$, no pas la desigualtat escrita. Els recíprocs no queden justificats i l'afirmació pot ser falsa: si $\\|x\\|_a=2\\|x\\|_1$, aleshores $C_1=C_2=2$ i la cota superior escrita exigiria $2\\|x\\|_1\\leq\\frac12\\|x\\|_1$ per a $x\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "En multiplicar per $\\|x\\|_1$ s'han substituït incorrectament $C_1$ i $C_2$ pels seus recíprocs. Les desigualtats correctes són $C_1\\|x\\|_1\\leq\\|x\\|_a\\leq C_2\\|x\\|_1$. Tot i això, aquestes cotes correctes sí que permeten concloure l'equivalència afirmada al fragment 3."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3737,
+              "input_tokens": 2461,
+              "output_tokens": 262,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de desnormalitzar la desigualtat multiplicant-la per \\(\\|x\\|_1\\), de manera que les constants havien de continuar sent \\(C_1\\) i \\(C_2\\). Invertir-les és una confusió plausible amb les constants d'equivalència, però resulta una mica forçat just després d'afirmar explícitament que només es multiplica per \\(\\|x\\|_1\\).",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («obtenim $\\frac{1}{C_2}\\|x\\|_1\\leq\\|x\\|_a\\leq\\frac{1}{C_1}\\|x\\|_1$») és artificial: El pas havia de desnormalitzar la desigualtat multiplicant-la per \\(\\|x\\|_1\\), de manera que les constants havien de continuar sent \\(C_1\\) i \\(C_2\\). Invertir-les és una confusió plausible amb les constants d'equivalència, però resulta una mica forçat just després d'afirmar explícitament que només es multiplica per \\(\\|x\\|_1\\). Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12043,
+              "input_tokens": 5157,
+              "output_tokens": 1204,
+              "cached_tokens": 4997
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4929,
+              "input_tokens": 3734,
+              "output_tokens": 483,
+              "cached_tokens": 2421
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que tot $u\\in S$ és no nul, $C_2>C_1>0$.",
+                "defensa": "Que tot $u\\in S$ sigui no nul implica $\\|u\\|_a>0$; com que el mínim s'assoleix, això justifica $C_1>0$. També se segueix que $C_2\\geq C_1$. Tanmateix, no hi ha cap motiu perquè la funció prengui valors diferents sobre $S$: si $\\|\\cdot\\|_a=\\|\\cdot\\|_1$, aleshores $\\|u\\|_a=1$ per a tot $u\\in S$ i $C_1=C_2=1$. Per tant, la defensa de la desigualtat estricta $C_2>C_1$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat estricta $C_2>C_1$ és falsa en general. La conclusió correcta és $C_2\\geq C_1>0$. Això no afecta els fragments posteriors, que només necessiten la positivitat de $C_1$ i les desigualtats $C_1\\leq\\|u\\|_a\\leq C_2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5570,
+              "input_tokens": 2423,
+              "output_tokens": 396,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'ordenar els extrems i justificar que el mínim és positiu. És força plausible que un alumne escrigui automàticament una desigualtat estricta entre mínim i màxim, sense advertir que \\|\\cdot\\|_a pot ser constant sobre $S$ (per exemple, si és proporcional a \\|\\cdot\\|_1).",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 34027,
+              "input_tokens": 5159,
+              "output_tokens": 3330,
+              "cached_tokens": 4997
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7824,
+              "input_tokens": 3752,
+              "output_tokens": 895,
+              "cached_tokens": 2421
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "dues normes qualssevol de $\\mathbb{R}^n$ són equivalents amb les mateixes constants $C_1$ i $C_2$",
+                "defensa": "Per a una norma fixada $\\|\\cdot\\|_a$, les constants $C_1,C_2$ obtingudes satisfan $C_1\\|x\\|_1\\leq\\|x\\|_a\\leq C_2\\|x\\|_1$. Però, per comparar $\\|\\cdot\\|_a$ amb una altra norma $\\|\\cdot\\|_b$, calen també les constants pròpies d'aquesta segona norma. En general, si $A_1\\|x\\|_1\\leq\\|x\\|_a\\leq A_2\\|x\\|_1$ i $B_1\\|x\\|_1\\leq\\|x\\|_b\\leq B_2\\|x\\|_1$, les constants de comparació són $B_1/A_2$ i $B_2/A_1$, no necessàriament $C_1,C_2$. Per exemple, si $\\|x\\|_a=\\|x\\|_1$ i $\\|x\\|_b=100\\|x\\|_1$, per a la primera norma s'obté $C_1=C_2=1$, però aquestes constants no comparen les dues normes. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les constants $C_1,C_2$ depenen de la norma fixada i només en donen la comparació amb la 1-norma. La primera reducció sí que permet concloure que dues normes qualssevol són equivalents, però les constants corresponents s'han de construir combinant les constants de cadascuna respecte de la 1-norma; no són, en general, les mateixes $C_1,C_2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4911,
+              "input_tokens": 2454,
+              "output_tokens": 312,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de concloure l'equivalència mitjançant la primera reducció, que produeix constants noves a partir de les de cada norma. Afegir que són les mateixes $C_1$ i $C_2$ és un reforç gratuït després d'haver completat l'argument, i aquestes constants només corresponen a la norma fixada respecte de la 1-norma.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («dues normes qualssevol de $\\mathbb{R}^n$ són equivalents amb les mateixes constants $C_1$ i $C_2$») és artificial: El pas només havia de concloure l'equivalència mitjançant la primera reducció, que produeix constants noves a partir de les de cada norma. Afegir que són les mateixes $C_1$ i $C_2$ és un reforç gratuït després d'haver completat l'argument, i aquestes constants només corresponen a la norma fixada respecte de la 1-norma. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és completa i matemàticament correcta. Es redueix adequadament el problema a l'equivalència amb la 1-norma, se'n prova la continuïtat, s'aplica l'existència de mínim i màxim sobre l'esfera unitat compacta i s'obtenen constants estrictament positives que permeten concloure l'equivalència de dues normes qualssevol.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 14955,
+          "input_tokens": 2006,
+          "output_tokens": 1997,
+          "cached_tokens": 2003
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2763,
+          "input_tokens": 3197,
+          "output_tokens": 210,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433371.0807095
+}

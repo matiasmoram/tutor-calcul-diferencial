@@ -49,7 +49,8 @@ Each rule below is a test in `tests/test_import_restrictions.py` (imports under 
 3. **`application/`** never imports an SDK or framework (`anthropic`, `openai`, `google`, `httpx`, `sqlmodel`,
    `sqlalchemy`, `fastapi`, `yaml`), `settings`, `apps`, any `infra` module or `core.shared.storage`.
 4. From the LLM port, **`application/`** may import only `core.shared.llm.call_scope` and the error types `LLMError`,
-   `LLMProviderError` and `TruncatedOutputError` (`core.shared.llm.client`).
+   `LLMProviderError`, `LLMQuotaExhaustedError`, `LLMUsageLimitError` and `TruncatedOutputError`
+   (`core.shared.llm.client`).
 5. **The shared kernel outside `infra/` and `storage/`** imports no SDK.
 6. **`infra/` is private.** A context's `infra` is imported only by its own `infra`. The shared kernel's `infra` and
    `storage` are imported only from `infra` modules.
@@ -103,7 +104,7 @@ Two further rules are conventions:
 - The port is `LLMClient.structured(stage, request)` (`core/shared/llm/client.py`). A request has a system prompt, a
   user prompt, an optional JSON schema (none means plain text, returned as `{"text": ...}`), an optional image, and an
   optional static `context` sent first so providers can cache it.
-- `Stage` enumerates the 12 stages. `stage_configs()` resolves each stage's model, effort and token cap from the
+- `Stage` enumerates the 13 stages. `stage_configs()` resolves each stage's model, effort and token cap from the
   provider defaults and the `TUTOR_MODEL_<STAGE>` / `TUTOR_EFFORT_<STAGE>` overrides.
 - The server stacks `RetryingLLMClient(LoggedLLMClient(provider client))`. The logging layer writes every call,
   failures included, to `llm_calls`, attributed to the session and turn set by the use case's `call_scope`; a failure

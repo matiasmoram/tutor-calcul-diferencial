@@ -1,0 +1,234 @@
+{
+  "id": "6314dc938f17",
+  "exercici": "t3-14a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat al punt",
+      "pas": "diferenciable",
+      "fragments": [
+        "Podem escriure $f(x,y)=\\frac12\\log(x^2+y^2)$, definida a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Les seves derivades parcials són $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$.",
+        "Aquestes derivades parcials són contínues en un entorn de $(1,0)$ perquè allí $x^2+y^2\\neq0$. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, per tant, $f$ és diferenciable en $(1,0)$."
+      ],
+      "fragments_errats": [
+        "Podem escriure $f(x,y)=\\frac12\\log(x^2+y^2)$, definida a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Les seves derivades parcials són $f_x(x,y)=\\frac{2x}{x^2+y^2}$ i $f_y(x,y)=\\frac{2y}{x^2+y^2}$.",
+        "Aquestes derivades parcials són contínues en un entorn de $(1,0)$ perquè allí $x^2+y^2\\neq0$. Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, per tant, $f$ és diferenciable en $(1,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Les seves derivades parcials són $f_x(x,y)=\\frac{2x}{x^2+y^2}$ i $f_y(x,y)=\\frac{2y}{x^2+y^2}$.",
+        "inici": 91,
+        "fi": 186,
+        "tipus": "calcul",
+        "explicacio": "En derivar $\\frac12\\log(x^2+y^2)$, el factor $\\frac12$ es cancel·la amb el factor $2$ que apareix per la regla de la cadena. Per tant, els numeradors de les derivades parcials han de ser $x$ i $y$, no pas $2x$ i $2y$.",
+        "correccio": "Ha de dir $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$.",
+        "pista": "Deriva $\\frac12\\log(x^2+y^2)$ mantenint separats el factor exterior $\\frac12$ i el factor que aporta la regla de la cadena."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La reescriptura de la funció, el domini i la conclusió de diferenciabilitat són correctes, però les dues derivades parcials tenen un factor $2$ de més. Cal corregir-les abans d'invocar la condició suficient de diferenciabilitat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Les seves derivades parcials són $f_x(x,y)=\\frac{2x}{x^2+y^2}$ i $f_y(x,y)=\\frac{2y}{x^2+y^2}$.",
+            "defensa": "Derivant $f(x,y)=\\frac12\\log(x^2+y^2)$ per la regla de la cadena, s'obté $f_x=\\frac12\\frac{2x}{x^2+y^2}=\\frac{x}{x^2+y^2}$ i, anàlogament, $f_y=\\frac{y}{x^2+y^2}$. Per tant, la defensa no aguanta: en totes dues parcials s'ha omès el factor exterior $\\frac12$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Les dues derivades parcials estan multiplicades erròniament per $2$. Les expressions correctes són $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, per tant, $f$ és diferenciable en $(1,0)$.",
+            "defensa": "Les expressions mostrades al fragment 1 són contínues prop de $(1,0)$, i les parcials correctes, $\\frac{x}{x^2+y^2}$ i $\\frac{y}{x^2+y^2}$, també ho són perquè el denominador no s'anul·la en un entorn prou petit del punt. Així, la conclusió que $f$ és diferenciable en $(1,0)$ és certa. Tanmateix, tal com està escrit, el teorema s'aplica a unes expressions identificades erròniament com les derivades parcials; el pas només queda justificat després de corregir el càlcul anterior. La defensa de la conclusió aguanta matemàticament, però la justificació escrita hereta l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La diferenciabilitat és correcta, però l'aplicació escrita del teorema es basa en les fórmules incorrectes de les derivades parcials del fragment 1. Amb les parcials corregides, l'argument és vàlid."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22603,
+              "input_tokens": 4884,
+              "output_tokens": 2447,
+              "cached_tokens": 4755
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7599,
+              "input_tokens": 3271,
+              "output_tokens": 796,
+              "cached_tokens": 3051
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquestes derivades parcials existeixen en $(1,0)$; per tant, pel Teorema 18 del Tema 3, $f$ és diferenciable en $(1,0)$.",
+                "defensa": "Les fórmules del fragment 1 mostren que les parcials són funcions racionals amb denominador $x^2+y^2$, que no s'anul·la en $(1,0)$ ni en un entorn prou petit del punt. Per tant, les parcials són contínues en $(1,0)$ i la conclusió de diferenciabilitat és correcta. La defensa aguanta quant a la conclusió, però el text només esmenta explícitament l'existència de les parcials i omet la continuïtat exigida pel teorema.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "El Teorema 18 no permet deduir la diferenciabilitat només de l'existència de les derivades parcials: també en requereix la continuïtat al punt. En aquest cas concret aquesta continuïtat es dedueix immediatament de les fórmules del fragment anterior, de manera que la conclusió és certa; només falta explicitar aquesta hipòtesi en aplicar el teorema."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2288,
+              "input_tokens": 1199,
+              "output_tokens": 139,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol aplicar una condició suficient de diferenciabilitat, però substitueix la continuïtat de les derivades parcials en un entorn per la mera existència al punt. És una confusió molt típica dels alumnes en aplicar aquest teorema.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («Aquestes derivades parcials existeixen en $(1,0)$; per tant, pel Teorema 18 del Tema 3, $f$ és diferenciable en $(1,0)$.») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8145,
+              "input_tokens": 4882,
+              "output_tokens": 775,
+              "cached_tokens": 4755
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6936,
+              "input_tokens": 3300,
+              "output_tokens": 688,
+              "cached_tokens": 3051
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Les seves derivades parcials són $f_x(x,y)=\\frac{2x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$.",
+                "defensa": "Derivant $f(x,y)=\\frac12\\log(x^2+y^2)$ respecte de $x$, obtenim $f_x(x,y)=\\frac12\\frac{2x}{x^2+y^2}=\\frac{x}{x^2+y^2}$. Per tant, el factor $2$ indicat al numerador no es pot justificar; la defensa no aguanta. La derivada respecte de $y$, en canvi, sí que és correcta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada parcial respecte de $x$ està mal calculada: s'ha oblidat compensar el factor $2x$ de la regla de la cadena amb el factor $\\frac12$. La fórmula correcta és $f_x(x,y)=\\frac{x}{x^2+y^2}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3207,
+              "input_tokens": 1211,
+              "output_tokens": 219,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de calcular les derivades parcials per aplicar el criteri de diferenciabilitat, i és força habitual oblidar el factor \\(\\frac12\\) en aplicar la regla de la cadena. Que només s'oblidi en \\(f_x\\) i no en \\(f_y\\) ho fa una mica menys coherent, però continua sent un lapse plausible.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20262,
+              "input_tokens": 4883,
+              "output_tokens": 2129,
+              "cached_tokens": 4755
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6433,
+              "input_tokens": 3301,
+              "output_tokens": 832,
+              "cached_tokens": 3051
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Les seves derivades parcials són $f_x(x,y)=\\frac{2x}{x^2+y^2}$ i $f_y(x,y)=\\frac{2y}{x^2+y^2}$.",
+                "defensa": "Derivant $f(x,y)=\\frac12\\log(x^2+y^2)$ per la regla de la cadena, s'obté $f_x=\\frac12\\frac{2x}{x^2+y^2}=\\frac{x}{x^2+y^2}$ i, anàlogament, $f_y=\\frac{y}{x^2+y^2}$. Per tant, la defensa no aguanta: en totes dues parcials s'ha omès el factor exterior $\\frac12$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les dues derivades parcials estan multiplicades erròniament per $2$. Les expressions correctes són $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per la condició suficient de diferenciabilitat del Teorema 18 del Tema 3, per tant, $f$ és diferenciable en $(1,0)$.",
+                "defensa": "Les expressions mostrades al fragment 1 són contínues prop de $(1,0)$, i les parcials correctes, $\\frac{x}{x^2+y^2}$ i $\\frac{y}{x^2+y^2}$, també ho són perquè el denominador no s'anul·la en un entorn prou petit del punt. Així, la conclusió que $f$ és diferenciable en $(1,0)$ és certa. Tanmateix, tal com està escrit, el teorema s'aplica a unes expressions identificades erròniament com les derivades parcials; el pas només queda justificat després de corregir el càlcul anterior. La defensa de la conclusió aguanta matemàticament, però la justificació escrita hereta l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La diferenciabilitat és correcta, però l'aplicació escrita del teorema es basa en les fórmules incorrectes de les derivades parcials del fragment 1. Amb les parcials corregides, l'argument és vàlid."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2554,
+              "input_tokens": 1234,
+              "output_tokens": 141,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calculava les derivades parcials per aplicar el criteri de diferenciabilitat, i és molt habitual oblidar el factor \\frac12 o no cancel·lar-lo amb el 2 de la regla de la cadena. Un alumne podria obtenir exactament aquestes dues expressions.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Gradient al punt",
+      "pas": "gradient",
+      "fragments": [
+        "Per la definició de gradient, $\\nabla f(x,y)=\\left(f_x(x,y),f_y(x,y)\\right)=\\left(\\frac{x}{x^2+y^2},\\frac{y}{x^2+y^2}\\right)$.",
+        "Avaluant en el punt indicat obtenim $\\nabla f(1,0)=\\left(\\frac{1}{1^2+0^2},\\frac{0}{1^2+0^2}\\right)=(1,0)$. Així, $\\nabla f(1,0)=(1,0)$."
+      ]
+    },
+    {
+      "titol": "Derivada direccional",
+      "pas": "direccional",
+      "fragments": [
+        "Com que $f$ és diferenciable en $(1,0)$, la Proposició 9 del Tema 3 permet calcular la derivada direccional mitjançant el producte escalar amb el vector donat, sense normalitzar-lo: $D_{\\mathbf v}f(1,0)=\\langle\\nabla f(1,0),\\mathbf v\\rangle$.",
+        "Substituint $\\nabla f(1,0)=(1,0)$ i $\\mathbf v=(2,1)$, resulta $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle=1\\cdot2+0\\cdot1=2$. Per tant, $D_{\\mathbf v}f(1,0)=2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica la diferenciabilitat, calcula correctament el gradient i aplica la fórmula de la derivada direccional amb el vector donat sense normalitzar-lo.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4011,
+          "input_tokens": 2657,
+          "output_tokens": 515,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3302,
+          "input_tokens": 2917,
+          "output_tokens": 60,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446936.7552545
+}

@@ -1,0 +1,218 @@
+{
+  "id": "67d81683e869",
+  "exercici": "T2.18",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $f,g:\\mathbb{R}^n\\longrightarrow\\mathbb{R}$ funcions contínues.",
+        "El conjunt $A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és obert, i el conjunt $B=\\{x\\in\\mathbb{R}^n:f(x)\\geq g(x)\\}$ és tancat."
+      ],
+      "fragments_errats": [
+        "Siguin $f,g:\\mathbb{R}^n\\longrightarrow\\mathbb{R}$ funcions contínues.",
+        "El conjunt $A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és tancat, i el conjunt $B=\\{x\\in\\mathbb{R}^n:f(x)\\geq g(x)\\}$ és tancat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és tancat",
+        "inici": 11,
+        "fi": 55,
+        "tipus": "conclusio",
+        "explicacio": "Per a $n=1$, prenent $f(x)=x$ i $g(x)=0$, totes dues funcions són contínues i $A=(0,+\\infty)$. Aquest conjunt no és tancat, perquè la successió $1/k$ és dins d'$A$ i convergeix a $0\\notin A$.",
+        "correccio": "Els apunts afirmen que $A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és obert.",
+        "pista": "Defineix $h=f-g$ i escriu $A$ i $B$ com a antiimatges mitjançant $h$. Compara després els intervals obtinguts amb la caracterització dels conjunts oberts i tancats per antiimatges d'una funció contínua."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat sobre $B$ és correcte, però el de $A$ canvia erròniament «obert» per «tancat».",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El conjunt $A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és tancat",
+            "defensa": "Com que $f-g$ és contínua, $A=(f-g)^{-1}((0,+\\infty))$ és obert. En casos particulars també podria ser tancat, però no ho és necessàriament: per $n=1$, $f(x)=x$ i $g(x)=0$, resulta $A=(0,+\\infty)$, que no és tancat. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la conclusió «és obert» per «és tancat». La continuïtat de $f$ i $g$ només garanteix aquí que el conjunt definit per la desigualtat estricta és obert; no garanteix que sigui tancat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5228,
+              "input_tokens": 3576,
+              "output_tokens": 552,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6402,
+              "input_tokens": 1872,
+              "output_tokens": 542,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El conjunt $A=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}$ és tancat",
+                "defensa": "Com que $f-g$ és contínua, $A=(f-g)^{-1}((0,+\\infty))$ és obert. En casos particulars també podria ser tancat, però no ho és necessàriament: per $n=1$, $f(x)=x$ i $g(x)=0$, resulta $A=(0,+\\infty)$, que no és tancat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la conclusió «és obert» per «és tancat». La continuïtat de $f$ i $g$ només garanteix aquí que el conjunt definit per la desigualtat estricta és obert; no garanteix que sigui tancat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3119,
+              "input_tokens": 1067,
+              "output_tokens": 194,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas classifica els conjunts definits per desigualtats com a oberts o tancats. Confondre la preimatge de $(0,\\infty)$ amb la d'un conjunt tancat és un error molt típic en aplicar la continuïtat a una desigualtat estricta.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5394,
+              "input_tokens": 3576,
+              "output_tokens": 555,
+              "cached_tokens": 3452
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5177,
+              "input_tokens": 1873,
+              "output_tokens": 559,
+              "cached_tokens": 1698
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El conjunt $A=\\{x\\in\\mathbb{R}^n:f(x)\\geq g(x)\\}$ és obert",
+                "defensa": "Per a algunes funcions contínues aquest conjunt sí que pot ser obert, per exemple si $f=g$, cas en què és tot $\\mathbb{R}^n$. Però l'afirmació és universal i no sempre es compleix: amb $n=1$, $f(x)=x$ i $g(x)=0$, resulta $A=[0,+\\infty)$, que no és obert. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la desigualtat estricta $f(x)>g(x)$ de la definició d'$A$ per $f(x)\\geq g(x)$. Amb la desigualtat no estricta, el conjunt és tancat, però en general no és obert. Això també fa que $A$ i $B$ quedin definits exactament com el mateix conjunt, a diferència de l'enunciat correcte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4995,
+              "input_tokens": 1069,
+              "output_tokens": 422,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de distingir la desigualtat estricta, que dona la preimatge d'un obert, de la no estricta, que dona la preimatge d'un tancat. Confondre-les és possible, però aquí fa que $A$ i $B$ quedin definits exactament igual i, per tant, sembla més un canvi de símbol accidental que un error natural del raonament.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$A=\\{x\\in\\mathbb{R}^n:f(x)\\geq g(x)\\}$ és obert») és artificial: El pas havia de distingir la desigualtat estricta, que dona la preimatge d'un obert, de la no estricta, que dona la preimatge d'un tancat. Confondre-les és possible, però aquí fa que $A$ i $B$ quedin definits exactament igual i, per tant, sembla més un canvi de símbol accidental que un error natural del raonament. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6194,
+              "input_tokens": 3577,
+              "output_tokens": 624,
+              "cached_tokens": 3452
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9479,
+              "input_tokens": 1869,
+              "output_tokens": 960,
+              "cached_tokens": 1698
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Siguin $f,g:\\mathbb{R}^n\\longrightarrow\\mathbb{R}$ funcions.",
+                "defensa": "Es podria intentar defensar l'enunciat si la continuïtat fos automàtica per a aquestes funcions, però no ho és: s'estan considerant funcions arbitràries. Per exemple, per a $n\\geq 1$, si $f=\\mathbf{1}_{\\mathbb{Q}^n}$ i $g\\equiv \\frac12$, aleshores tant $A$ com $B$ són $\\mathbb{Q}^n$, que no és ni obert ni tancat en $\\mathbb{R}^n$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la hipòtesi essencial que $f$ i $g$ siguin contínues. Amb funcions arbitràries, les dues conclusions del fragment 2 poden ser falses, de manera que l'enunciat és diferent i més fort que el dels apunts."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2878,
+              "input_tokens": 1061,
+              "output_tokens": 207,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas fixa les hipòtesis necessàries perquè les preimatges de $(0,\\infty)$ i $[0,\\infty)$ per $f-g$ siguin, respectivament, oberta i tancada. Ometre la continuïtat és un error molt típic, ja que un alumne pot donar per fet que aquestes propietats valen per a funcions arbitràries.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer conjunt",
+      "pas": "",
+      "fragments": [
+        "Considerem la funció $h:\\mathbb{R}^n\\longrightarrow\\mathbb{R}$ definida per $h(x)=f(x)-g(x)$. Com que $f$ i $g$ són contínues, $h$ també és contínua.",
+        "L'interval $(0,+\\infty)$ és obert en $\\mathbb{R}$ i, per la continuïtat de $h$, la seva antiimatge $h^{-1}((0,+\\infty))$ és oberta en $\\mathbb{R}^n$. A més, $h^{-1}((0,+\\infty))=\\{x\\in\\mathbb{R}^n:h(x)>0\\}=\\{x\\in\\mathbb{R}^n:f(x)>g(x)\\}=A$; per tant, hem establert que $A$ és obert."
+      ]
+    },
+    {
+      "titol": "Segon conjunt",
+      "pas": "",
+      "fragments": [
+        "Aplicant el resultat anterior a les funcions contínues $g$ i $f$, el conjunt $C=\\{x\\in\\mathbb{R}^n:g(x)>f(x)\\}=\\{x\\in\\mathbb{R}^n:f(x)<g(x)\\}$ és obert.",
+        "Com que $B=\\{x\\in\\mathbb{R}^n:f(x)\\geq g(x)\\}=\\mathbb{R}^n\\setminus C$, el conjunt $B$ és el complementari d'un obert i, per tant, és tancat. Així, hem establert que $B$ és tancat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta i completa. La continuïtat de $h=f-g$ permet provar que $A$ és obert mitjançant l'antiimatge de $(0,+\\infty)$, i $B$ és tancat perquè és el complementari de l'obert $C=\\{x:g(x)>f(x)\\}$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 4752,
+          "input_tokens": 1286,
+          "output_tokens": 666,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1912,
+          "input_tokens": 1630,
+          "output_tokens": 109,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446476.2258906
+}

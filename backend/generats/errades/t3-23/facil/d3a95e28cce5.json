@@ -1,0 +1,257 @@
+{
+  "id": "d3a95e28cce5",
+  "exercici": "t3-23",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar $g$ i $h$",
+      "pas": "descomposicio",
+      "fragments": [
+        "L'expressió que es repeteix en les dues components de $f$ és $y\\log x$, de manera que definim $h:D\\to\\mathbb{R}$ per $h(x,y)=y\\log x$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$.",
+        "En efecte, $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)$. Per tant, $f=g\\circ h$ amb $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$."
+      ],
+      "fragments_errats": [
+        "L'expressió que es repeteix en les dues components de $f$ és $y\\log x$, de manera que definim $h:D\\to\\mathbb{R}$ per $h(x,y)=y\\log x$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$.",
+        "En efecte, $g(h(x,y))=(\\sin(y\\log x),y(\\log x)^2)=f(x,y)$. Per tant, $f=g\\circ h$ amb $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "En efecte, $g(h(x,y))=(\\sin(y\\log x),y(\\log x)^2)=f(x,y)$",
+        "inici": 0,
+        "fi": 57,
+        "tipus": "calcul",
+        "explicacio": "En elevar $h(x,y)=y\\log x$ al quadrat, cal elevar al quadrat tot el producte: $(y\\log x)^2=y^2(\\log x)^2$, no pas $y(\\log x)^2$. Per exemple, si $x=e$ i $y=2$, la segona component de $g(h(x,y))$ val $4$, mentre que l'expressió escrita dona $2$.",
+        "correccio": "Ha de dir $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)$.",
+        "pista": "Refés la composició $g(h(x,y))$ component a component, posant l'expressió sencera de $h(x,y)$ al lloc de $s$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La tria de $h$ i $g$ és correcta, però la comprovació de la composició conté un error algebraic en la segona component.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$g(h(x,y))=(\\sin(y\\log x),y(\\log x)^2)=f(x,y)$",
+            "defensa": "Substituint $h(x,y)=y\\log x$ a $g(s)=(\\sin s,s^2)$ s'obté $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=(\\sin(y\\log x),y^2(\\log x)^2)$. L'expressió escrita només coincidiria amb aquesta segona component quan $y^2=y$, no per a tot $(x,y)\\in D$; per exemple, amb $x=e$ i $y=2$, dona $4$ en lloc de $2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha desenvolupat incorrectament el quadrat: $(y\\log x)^2=y^2(\\log x)^2$, no $y(\\log x)^2$. Amb el càlcul corregit sí que resulta $g(h(x,y))=f(x,y)$ i, per tant, la descomposició final indicada és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12611,
+              "input_tokens": 6166,
+              "output_tokens": 1329,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6954,
+              "input_tokens": 4229,
+              "output_tokens": 540,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$g(h(x,y))=(\\sin(y\\log x),y(\\log x)^2)=f(x,y)$",
+                "defensa": "Substituint $h(x,y)=y\\log x$ a $g(s)=(\\sin s,s^2)$ s'obté $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=(\\sin(y\\log x),y^2(\\log x)^2)$. L'expressió escrita només coincidiria amb aquesta segona component quan $y^2=y$, no per a tot $(x,y)\\in D$; per exemple, amb $x=e$ i $y=2$, dona $4$ en lloc de $2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha desenvolupat incorrectament el quadrat: $(y\\log x)^2=y^2(\\log x)^2$, no $y(\\log x)^2$. Amb el càlcul corregit sí que resulta $g(h(x,y))=f(x,y)$ i, per tant, la descomposició final indicada és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2407,
+              "input_tokens": 1196,
+              "output_tokens": 133,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas comprova la composició substituint $s=y\\log x$ a $g(s)$, i és molt típic que un alumne desenvolupi malament el quadrat i oblidi que també cal elevar $y$ al quadrat.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17470,
+              "input_tokens": 6166,
+              "output_tokens": 1871,
+              "cached_tokens": 6163
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12400,
+              "input_tokens": 4241,
+              "output_tokens": 1124,
+              "cached_tokens": 3990
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "En efecte, $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)$.",
+                "defensa": "Substituint literalment les funcions definides al fragment 1, s'obté $g(h(x,y))=(\\sin\\sqrt{|(y\\log x)^2|},(y\\log x)^2)=(\\sin|y\\log x|,(y\\log x)^2)$, ja que $\\sqrt{t^2}=|t|$, no pas $t$. Això només coincideix necessàriament amb $f(x,y)$ quan $y\\log x\\geq 0$. Per exemple, si $x=e$ i $y=-1$, la primera component de $g(h(x,y))$ és $\\sin 1$, mentre que la de $f(x,y)$ és $\\sin(-1)=-\\sin 1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La composició indicada no és igual a $f$ en tot $D$: la funció $h(x,y)=(y\\log x)^2$ perd el signe de $y\\log x$, i $g$ en recupera només el valor absolut. Per obtenir la descomposició requerida es pot prendre $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5897,
+              "input_tokens": 1227,
+              "output_tokens": 255,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta triar com a variable intermèdia el quadrat de $y\\log x$ i recuperar-ne el valor dins del sinus, però en prendre l'arrel es perd el signe: $\\sqrt{(y\\log x)^2}=|y\\log x|$. És un error molt típic en construir una composició alternativa.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 1 («$h(x,y)=(y\\log x)^2$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin\\sqrt{|s|},s)$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17415,
+              "input_tokens": 6173,
+              "output_tokens": 1731,
+              "cached_tokens": 6037
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4256,
+              "input_tokens": 4237,
+              "output_tokens": 432,
+              "cached_tokens": 3990
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquesta descomposició és única.",
+                "defensa": "La composició proposada és correcta, però cal comprovar si és l'única. Per exemple, també es pot definir \\(\\widetilde h(x,y)=2y\\log x\\) i \\(\\widetilde g(s)=(\\sin(s/2),(s/2)^2)\\). Aleshores \\(\\widetilde g(\\widetilde h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)\\), i aquesta descomposició és diferent de la indicada. Per tant, la defensa de la unicitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La descomposició no és única. Es poden reparametritzar els valors intermedis mitjançant una bijecció de \\(\\mathbb R\\), com mostra el contraexemple de la defensa. L'enunciat només demana trobar dues funcions que proporcionin una descomposició, no demostrar-ne la unicitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2514,
+              "input_tokens": 1184,
+              "output_tokens": 144,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de trobar una descomposició $f=g\\circ h$, i ja havia quedat complet verificat. Afirmar-ne després la unicitat és un afegit innecessari que no segueix del fil de la resolució, de manera que és molt poc versemblant com a error propi d'aquest pas.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Aquesta descomposició és única.») és artificial: El pas només havia de trobar una descomposició $f=g\\circ h$, i ja havia quedat complet verificat. Afirmar-ne després la unicitat és un afegit innecessari que no segueix del fil de la resolució, de manera que és molt poc versemblant com a error propi d'aquest pas. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar les hipòtesis",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "El conjunt $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$ és obert, i les funcions $(x,y)\\mapsto y$ i $(x,y)\\mapsto\\log x$ tenen derivades parcials contínues a $D$. Per la condició suficient de diferenciabilitat i l'àlgebra de funcions diferenciables, el producte $h(x,y)=y\\log x$ és diferenciable a $D$.",
+        "Les components de $g$, és a dir, $s\\mapsto\\sin s$ i $s\\mapsto s^2$, tenen derivades contínues $\\cos s$ i $2s$ a tot $\\mathbb{R}$. Així, $g$ és diferenciable a $\\mathbb{R}$ i $h$ és diferenciable a $D$, de manera que es pot aplicar la regla de la cadena."
+      ]
+    },
+    {
+      "titol": "Jacobianes de $g$ i $h$",
+      "pas": "jacobianes",
+      "fragments": [
+        "Com que $h:D\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$, la seva jacobiana és una matriu $1\\times2$, i les derivades parcials són $\\frac{\\partial h}{\\partial x}(x,y)=\\frac{y}{x}$ i $\\frac{\\partial h}{\\partial y}(x,y)=\\log x$. Per tant, $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x} & \\log x\\end{pmatrix}$.",
+        "Com que $g:\\mathbb{R}\\to\\mathbb{R}^2$, la seva jacobiana és una matriu $2\\times1$, obtinguda derivant les dues components respecte de $s$. Així, $Jg(s)=\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "producte",
+      "fragments": [
+        "Per la regla de la cadena, cal multiplicar les jacobianes en l'ordre $Jf(x,y)=Jg(h(x,y))\\,Jh(x,y)$. Com que $h(x,y)=y\\log x$, tenim $Jg(h(x,y))=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}$.",
+        "Multiplicant la matriu $2\\times1$ per la matriu $1\\times2$, obtenim $Jf(x,y)=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}\\begin{pmatrix}\\frac{y}{x} & \\log x\\end{pmatrix}=\\begin{pmatrix}\\frac{y}{x}\\cos(y\\log x) & \\log x\\cos(y\\log x)\\\\\\frac{2y^2\\log x}{x} & 2y(\\log x)^2\\end{pmatrix}$. Per tant, $Df(x,y)$ està representada per aquesta matriu jacobiana $2\\times2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Identifica adequadament la descomposició $f=g\\circ h$, justifica la diferenciabilitat de $g$ i $h$, calcula les jacobianes amb les dimensions correctes i aplica la regla de la cadena en l'ordre adequat. La matriu final coincideix amb el resultat de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5908,
+          "input_tokens": 3611,
+          "output_tokens": 900,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 4905,
+          "input_tokens": 4180,
+          "output_tokens": 457,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+            "gravetat": "error",
+            "explicacio": "El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$, ja que $\\log x$ només està definit per a $x>0$. Això no altera la mida $1\\times2$ de la jacobiana ni el càlcul posterior."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 3, fragment 1: «com que $h:\\mathbb{R}^2\\to\\mathbb{R}$» — El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$, ja que $\\log x$ només està definit per a $x>0$. Això no altera la mida $1\\times2$ de la jacobiana ni el càlcul posterior."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6221,
+          "input_tokens": 3759,
+          "output_tokens": 972,
+          "cached_tokens": 3530
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1952,
+          "input_tokens": 4183,
+          "output_tokens": 94,
+          "cached_tokens": 3320
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446990.841446
+}

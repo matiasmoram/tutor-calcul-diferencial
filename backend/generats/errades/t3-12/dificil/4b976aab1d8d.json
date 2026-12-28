@@ -1,0 +1,398 @@
+{
+  "id": "4b976aab1d8d",
+  "exercici": "t3-12",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "Considerem l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y>0\\}$, que conté el punt $(4,1)$. En aquest obert, les derivades parcials són $\\frac{\\partial f_1}{\\partial x}=y^{3/2}$, $\\frac{\\partial f_1}{\\partial y}=\\frac32xy^{1/2}$, $\\frac{\\partial f_2}{\\partial x}=\\frac32x^{1/2}$ i $\\frac{\\partial f_2}{\\partial y}=-2y$, i totes són contínues a $U$.",
+        "Per la condició suficient de diferenciabilitat, com que totes les derivades parcials existeixen i són contínues, $f$ és diferenciable en tot $U$. Per tant, $f$ és diferenciable en un entorn de $(4,1)$."
+      ],
+      "fragments_errats": [
+        "Considerem l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y>0\\}$, que conté el punt $(4,1)$. En aquest obert, les derivades parcials són $\\frac{\\partial f_1}{\\partial x}=y^{3/2}$, $\\frac{\\partial f_1}{\\partial y}=\\frac32xy^{1/2}$, $\\frac{\\partial f_2}{\\partial x}=\\frac32x^{1/2}$ i $\\frac{\\partial f_2}{\\partial y}=-2y$, i totes són contínues a $U$.",
+        "Per la condició suficient de diferenciabilitat, com que totes les derivades parcials existeixen i són contínues, $f$ és diferenciable en tot el seu domini. Per tant, $f$ és diferenciable en un entorn de $(4,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f$ és diferenciable en tot el seu domini",
+        "inici": 113,
+        "fi": 154,
+        "tipus": "conclusio",
+        "explicacio": "El domini de $f$ és $[0,\\infty)\\times[0,\\infty)$, però l'argument només comprova les hipòtesis del teorema a l'obert $U=(0,\\infty)\\times(0,\\infty)$. Els punts de la frontera, com ara $(0,1)$, no són interiors del domini i la definició de diferenciabilitat del curs no permet concloure-hi la diferenciabilitat.",
+        "correccio": "Cal dir que $f$ és diferenciable en tot $U$ i, per tant, en un entorn de $(4,1)$.",
+        "pista": "En quin conjunt s'han comprovat les hipòtesis de la condició suficient?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La justificació és correcta a l'obert $U$ i prova adequadament la diferenciabilitat en un entorn de $(4,1)$. Només és incorrecta l'afirmació intermèdia, innecessàriament més forta, que estén la diferenciabilitat a tot el domini.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per la condició suficient de diferenciabilitat, com que totes les derivades parcials existeixen i són contínues, $f$ és diferenciable en tot el seu domini.",
+            "defensa": "Al fragment 1 només s'ha comprovat l'existència i la continuïtat de les parcials a l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y>0\\}$. Això permet aplicar el teorema a cada punt de $U$, però no als punts de la frontera del domini, on $x=0$ o $y=0$. A més, segons la definició del curs, la diferenciabilitat es defineix en punts interiors. Per tant, la defensa de l'afirmació sobre tot el domini no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De les comprovacions fetes només se segueix que $f$ és diferenciable a tot $U$, no en tot el seu domini natural $[0,\\infty)^2$. La conclusió final demanada sí que és correcta, perquè $U$ és un entorn obert de $(4,1)$ on $f$ és diferenciable."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17581,
+              "input_tokens": 6225,
+              "output_tokens": 1849,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9087,
+              "input_tokens": 4295,
+              "output_tokens": 1152,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En aquest obert, les derivades parcials són $\\frac{\\partial f_1}{\\partial x}=y^{3/2}$, $\\frac{\\partial f_1}{\\partial y}=\\frac32xy^{1/2}$, $\\frac{\\partial f_2}{\\partial x}=\\frac32x^{1/2}$ i $\\frac{\\partial f_2}{\\partial y}=-2y$, i totes són contínues a $U$.",
+                "defensa": "L'obert $U=\\{xy>0\\}$ conté el quadrant positiu, on $x>0$ i $y>0$ i totes les fórmules indicades són correctes i contínues. Tanmateix, també conté punts del quadrant negatiu, per exemple $(-1,-1)$, on les potències reals $x^{3/2}$, $y^{3/2}$, $x^{1/2}$ i $y^{1/2}$ no estan definides. Per tant, $f$ ni tan sols està definida en tot $U$, i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha triat un obert massa gran. Cal prendre, per exemple, $V=\\{(x,y):x>0,\\ y>0\\}$, que conté $(4,1)$. En el subconjunt de $U$ on $x<0$ i $y<0$, la funció i les parcials escrites no estan definides com a funcions reals."
+              },
+              {
+                "fragment": 2,
+                "cita": "$f$ és diferenciable en tot $U$.",
+                "defensa": "Si realment totes les parcials existissin i fossin contínues en cada punt de $U$, la condició suficient permetria concloure que $f$ és diferenciable en tot $U$. Així, la inferència formal a partir de l'afirmació anterior és adequada. Però aquesta afirmació anterior és falsa perquè $f$ no està definida al quadrant negatiu inclòs en $U$; per això la conclusió sobre tot $U$ no es pot mantenir. La defensa només aguanta condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 1: no es pot afirmar que $f$ sigui diferenciable en tot $U$. La conclusió final que és diferenciable en un entorn de $(4,1)$ sí que és certa, però s'ha de justificar restringint-se a l'obert $\\{x>0,\\ y>0\\}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3011,
+              "input_tokens": 1290,
+              "output_tokens": 232,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas busca un entorn obert on les arrels i les derivades parcials estiguin ben definides i siguin contínues. És força plausible confondre les condicions $x>0$ i $y>0$ amb $xy>0$, sense advertir que aquesta última també inclou el tercer quadrant, on apareixen arrels quadrades de nombres negatius.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 1 («l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:xy>0\\}$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12736,
+              "input_tokens": 6224,
+              "output_tokens": 1445,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6029,
+              "input_tokens": 4299,
+              "output_tokens": 567,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la condició suficient de diferenciabilitat, com que totes les derivades parcials existeixen i són contínues, $f$ és diferenciable en tot el seu domini.",
+                "defensa": "Al fragment 1 només s'ha comprovat l'existència i la continuïtat de les parcials a l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y>0\\}$. Això permet aplicar el teorema a cada punt de $U$, però no als punts de la frontera del domini, on $x=0$ o $y=0$. A més, segons la definició del curs, la diferenciabilitat es defineix en punts interiors. Per tant, la defensa de l'afirmació sobre tot el domini no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De les comprovacions fetes només se segueix que $f$ és diferenciable a tot $U$, no en tot el seu domini natural $[0,\\infty)^2$. La conclusió final demanada sí que és correcta, perquè $U$ és un entorn obert de $(4,1)$ on $f$ és diferenciable."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4398,
+              "input_tokens": 1279,
+              "output_tokens": 366,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el criteri de continuïtat de les derivades parcials, però les hipòtesis només s’han comprovat a l’obert $U$, no a tot el domini. És una generalització excessiva força habitual: l’alumne pot confondre l’obert triat amb el domini complet, encara que per concloure la diferenciabilitat en un entorn de $(4,1)$ només calgui parlar de $U$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17134,
+              "input_tokens": 6223,
+              "output_tokens": 1877,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13413,
+              "input_tokens": 4300,
+              "output_tokens": 1448,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Considerem l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:x>0,\\ y\\geq1\\}$, que conté el punt $(4,1)$.",
+                "defensa": "El conjunt sí que conté $(4,1)$ i la condició $x>0$ és oberta. Tanmateix, qualsevol bola centrada en $(4,1)$ conté punts amb $y<1$, que no pertanyen a $U$. Per tant, $(4,1)$ no és interior a $U$ i $U$ no és obert. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que $U$ sigui obert. En particular, no és un entorn de $(4,1)$, perquè aquest punt és a la frontera determinada per $y=1$. Es podria corregir prenent, per exemple, l'obert $V=\\{(x,y):x>0,\\ y>0\\}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per la condició suficient de diferenciabilitat, com que totes les derivades parcials existeixen i són contínues, $f$ és diferenciable en tot $U$. Per tant, $f$ és diferenciable en un entorn de $(4,1)$.",
+                "defensa": "Les fórmules de les parcials són correctes i, de fet, són contínues a l'obert $V=\\{x>0,\\ y>0\\}$, de manera que la conclusió final sobre $f$ és vertadera. Però, amb l'argument escrit, $U$ no és obert ni és un entorn de $(4,1)$; per això la darrera inferència no queda justificada a partir de $U$. La defensa de l'aplicació tal com està escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El pas hereta l'error anterior: no es pot concloure que $f$ sigui diferenciable en un entorn de $(4,1)$ afirmant que ho és en $U$, ja que $U$ no és cap entorn d'aquest punt. A més, per aplicar directament el teorema als punts amb $y=1$ cal considerar-los dins d'un domini on siguin interiors, com ara $V=\\{x>0,\\ y>0\\}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2855,
+              "input_tokens": 1300,
+              "output_tokens": 238,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas busca un obert que contingui $(4,1)$ per aplicar-hi el criteri de diferenciabilitat. És força plausible que un alumne triï $\\{x>0,\\ y\\geq1\\}$ i el qualifiqui erròniament d'obert, sense adonar-se que $(4,1)$ és a la frontera i no té cap entorn contingut en el conjunt.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Matriu jacobiana al punt",
+      "pas": "jacobiana",
+      "fragments": [
+        "El valor de la funció al punt és $f(4,1)=(4\\cdot1^{3/2},\\ 4^{3/2}-1^2)=(4,7)$. D'altra banda, posant a cada fila les derivades de la component corresponent, obtenim $Jf(x,y)=\\begin{pmatrix}y^{3/2}&\\frac32xy^{1/2}\\\\[2pt]\\frac32x^{1/2}&-2y\\end{pmatrix}$.",
+        "Avaluant en $(4,1)$, resulta $Jf(4,1)=\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}$. Així, $f(4,1)=(4,7)$ i la matriu de la diferencial és $Jf(4,1)=\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Escriure l'aproximació lineal",
+      "pas": "aproximacio_lineal",
+      "fragments": [
+        "L'aproximació lineal de $f$ al voltant de $(4,1)$ és $L(x,y)=f(4,1)+Jf(4,1)\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$. Substituint-hi els valors calculats, queda $L(x,y)=(4,7)+\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$.",
+        "Efectuant el producte matricial, obtenim $L(x,y)=\\big(4+(x-4)+6(y-1),\\ 7+3(x-4)-2(y-1)\\big)$. Per tant, aquesta és la funció afí que aproxima $f$ prop de $(4,1)$."
+      ],
+      "fragments_errats": [
+        "L'aproximació lineal de $f$ al voltant de $(4,1)$ és $L(x,y)=f(4,1)+Jf(4,1)\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$. Substituint-hi els valors calculats, queda $L(x,y)=(4,7)+\\begin{pmatrix}1&6\\\\3&-2\\end{pmatrix}\\begin{pmatrix}x-4\\\\y-1\\end{pmatrix}$.",
+        "Efectuant el producte matricial, obtenim $L(x,y)=\\big(4+(x-4)+6(y-1),\\ 7+3(x-4)-2(y-1)\\big)$. Per tant, la diferenciabilitat dona $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|^2)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "la diferenciabilitat dona $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|^2)$",
+        "inici": 104,
+        "fi": 168,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La diferenciabilitat només implica que el residu és $o(\\|(x-4,y-1)\\|)$, no pas $o(\\|(x-4,y-1)\\|^2)$. En el camí $(x,y)=(4+h,1)$, la segona component del residu és $(4+h)^{3/2}-8-3h=\\frac{3}{16}h^2+o(h^2)$, de manera que el quocient entre la norma del residu i $h^2$ tendeix a $\\frac{3}{16}$, no a zero.",
+        "correccio": "Hauria de dir que $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|)$ quan $(x,y)\\to(4,1)$.",
+        "pista": "Escriu el límit que apareix en la definició de diferenciabilitat. Entre què s'hi divideix el residu?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La fórmula de l'aproximació lineal i el producte matricial són correctes. Només és incorrecta l'afirmació final sobre l'ordre del residu.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, la diferenciabilitat dona $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|^2)$.",
+            "defensa": "La diferenciabilitat només garanteix directament un residu $o(\\|(x-4,y-1)\\|)$. A més, l'afirmació més forta escrita no és certa ni tan sols per a aquesta funció: prenent $(x,y)=(4+h,1)$, la segona component del residu és $(4+h)^{3/2}-8-3h=\\frac{3}{16}h^2+o(h^2)$, mentre que la primera component del residu és zero. Per tant, el quocient entre la norma del residu i $\\|(h,0)\\|^2$ tendeix a $3/16$, no a zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha elevat indegudament al quadrat l'ordre respecte de l'increment. La conclusió correcta derivada de la diferenciabilitat és $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|)$. En aquest cas concret el residu és d'ordre quadràtic, però no és $o$ del quadrat de la norma."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10662,
+              "input_tokens": 6229,
+              "output_tokens": 1263,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5061,
+              "input_tokens": 4723,
+              "output_tokens": 515,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, com que $f$ és diferenciable en tot $U$, aquesta mateixa funció afí aproxima $f$ al voltant de qualsevol punt de $U$.",
+                "defensa": "Que $f$ sigui diferenciable en tot $U$ garanteix una aproximació afí a cada punt, però cal comprovar si pot ser sempre aquesta mateixa $L$. Per exemple, a $(1,1)\\in U$ es té $L(1,1)=(1,-2)$, mentre que $f(1,1)=(1,0)$. Com que ni tan sols coincideixen al punt base, $L$ no és l'aproximació afí de $f$ al voltant de $(1,1)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La funció afí escrita és l'aproximació lineal centrada específicament en $(4,1)$. La diferenciabilitat en tot $U$ implica que per a cada $a\\in U$ hi ha una aproximació pròpia, $L_a(z)=f(a)+Df(a)(z-a)$, no que una única funció afí serveixi com a aproximació lineal al voltant de tots els punts."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3739,
+              "input_tokens": 1701,
+              "output_tokens": 276,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia obtingut l'aproximació lineal al punt $(4,1)$; l'afegit intenta estendre-la a tot $U$ confonent que $f$ sigui diferenciable a cada punt amb tenir-hi la mateixa linealització. És una confusió conceptual possible, però resulta una conclusió força afegida i no necessària per al càlcul demanat.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («aquesta mateixa funció afí aproxima $f$ al voltant de qualsevol punt de $U$») és artificial: El pas ja havia obtingut l'aproximació lineal al punt $(4,1)$; l'afegit intenta estendre-la a tot $U$ confonent que $f$ sigui diferenciable a cada punt amb tenir-hi la mateixa linealització. És una confusió conceptual possible, però resulta una conclusió força afegida i no necessària per al càlcul demanat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19463,
+              "input_tokens": 6229,
+              "output_tokens": 2217,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5723,
+              "input_tokens": 4721,
+              "output_tokens": 593,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, la diferenciabilitat dona $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|^2)$.",
+                "defensa": "La diferenciabilitat només garanteix directament un residu $o(\\|(x-4,y-1)\\|)$. A més, l'afirmació més forta escrita no és certa ni tan sols per a aquesta funció: prenent $(x,y)=(4+h,1)$, la segona component del residu és $(4+h)^{3/2}-8-3h=\\frac{3}{16}h^2+o(h^2)$, mentre que la primera component del residu és zero. Per tant, el quocient entre la norma del residu i $\\|(h,0)\\|^2$ tendeix a $3/16$, no a zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha elevat indegudament al quadrat l'ordre respecte de l'increment. La conclusió correcta derivada de la diferenciabilitat és $\\|f(x,y)-L(x,y)\\|=o(\\|(x-4,y-1)\\|)$. En aquest cas concret el residu és d'ordre quadràtic, però no és $o$ del quadrat de la norma."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2888,
+              "input_tokens": 1709,
+              "output_tokens": 222,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas explicita el terme d'error de l'aproximació lineal, una conseqüència natural de la diferenciabilitat. És força plausible que un alumne confongui el residu $o(\\|h\\|)$ amb un residu d'ordre quadràtic $o(\\|h\\|^2)$, sobretot per associació amb el Taylor de primer ordre.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18025,
+              "input_tokens": 6228,
+              "output_tokens": 1832,
+              "cached_tokens": 6053
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5128,
+              "input_tokens": 4710,
+              "output_tokens": 556,
+              "cached_tokens": 4010
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquesta és l'aproximació lineal de $f$ en qualsevol punt de $U$.",
+                "defensa": "Es podria intentar interpretar que $L$ està definida per a qualsevol $(x,y)\\in U$, però això no significa que sigui l'aproximació lineal de $f$ basada en qualsevol punt de $U$. De fet, a $(1,1)$ s'obté $L(1,1)=(1,-2)$, mentre que $f(1,1)=(1,0)$; una aproximació lineal basada en $(1,1)$ hauria de coincidir amb $f$ en aquest punt. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fórmula obtinguda és l'aproximació afí de $f$ basada en $(4,1)$ i aproxima $f$ per a punts propers a $(4,1)$. No és l'aproximació lineal de $f$ basada en qualsevol punt de $U$, ja que en general caldria usar $f(a)+Jf(a)((x,y)-a)$ per a cada punt base $a\\in U$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3370,
+              "input_tokens": 1686,
+              "output_tokens": 255,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’identificar la funció afí obtinguda com l’aproximació de $f$ prop de $(4,1)$. És força plausible que un alumne confongui el fet que $f$ sigui diferenciable en tot $U$ amb el fet que una única aproximació lineal, calculada a $(4,1)$, serveixi en qualsevol punt de $U$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Avaluar l'aproximació",
+      "pas": "avaluar",
+      "fragments": [
+        "L'increment des del punt base fins a $(4.2,1.1)$ és $(4.2-4,\\ 1.1-1)=(0.2,0.1)$. Per això, $L(4.2,1.1)=\\big(4+0.2+6\\cdot0.1,\\ 7+3\\cdot0.2-2\\cdot0.1\\big)=(4.8,7.4)$.",
+        "Com que $(4.2,1.1)$ és proper a $(4,1)$, fem servir $f(4.2,1.1)\\approx L(4.2,1.1)$. Així, $f(4.2,1.1)\\approx(4.8,7.4)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica la diferenciabilitat en un entorn adequat, calcula correctament el valor de la funció i la jacobiana, construeix l'aproximació lineal i l'avalua en el punt indicat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6552,
+          "input_tokens": 3631,
+          "output_tokens": 942,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1801,
+          "input_tokens": 4200,
+          "output_tokens": 76,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431389.5226467
+}

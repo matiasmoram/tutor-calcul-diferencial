@@ -1,0 +1,227 @@
+{
+  "id": "7b307177d07c",
+  "exercici": "T1.6",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Tot espai normat $(E,\\|\\cdot\\|)$ és un espai mètric si definim $d(u,v)=\\|u-v\\|$."
+      ],
+      "fragments_errats": [
+        "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+        "Tot espai normat $(E,\\|\\cdot\\|)$ és un espai mètric si definim $d(u,v)=\\|u-v\\|$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "definim $\\|u\\|=\\langle u,u\\rangle$",
+        "inici": 45,
+        "fi": 79,
+        "tipus": "definicio",
+        "explicacio": "A $E=\\mathbb{R}$ amb el producte escalar usual, aquesta definició dona $\\|x\\|=x^2$. Aleshores $\\|2\\|=4$, però $|2|\\,\\|1\\|=2$, de manera que no es compleix l'homogeneïtat d'una norma.",
+        "correccio": "Els apunts defineixen $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; amb aquesta arrel quadrada sí que s'obté una norma.",
+        "pista": "Comprova, una per una, les tres condicions de la definició de norma amb la fórmula de l'enunciat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El segon enunciat és correcte. El primer és fals perquè la definició proposada no dona una norma en general.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+            "defensa": "La funció proposada és no negativa i definida positiva, però no compleix en general l'homogeneïtat d'una norma: $\\|\\lambda u\\|=\\langle \\lambda u,\\lambda u\\rangle=\\lambda^2\\langle u,u\\rangle$, mentre que caldria obtenir $|\\lambda|\\,\\|u\\|$. Per exemple, en $E=\\mathbb R$ amb el producte escalar usual, la funció és $\\|u\\|=u^2$ i $\\|2\\|=4\\neq2\\|1\\|=2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta l'arrel quadrada. La norma induïda pel producte escalar és $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; sense l'arrel, la funció no és homogènia de grau 1 i, en general, tampoc satisfà la desigualtat triangular."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6879,
+              "input_tokens": 4197,
+              "output_tokens": 670,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3607,
+              "input_tokens": 2246,
+              "output_tokens": 390,
+              "cached_tokens": 2089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$d(u,v)=\\|u+v\\|$",
+                "defensa": "Cal comprovar si aquesta expressió defineix una distància. En general no ho fa: en qualsevol espai normat no trivial, si $u\\neq 0$, aleshores $d(u,u)=\\|2u\\|=2\\|u\\|>0$, mentre que una distància ha de satisfer $d(u,u)=0$. També $d(u,-u)=0$ tot i que $u\\neq -u$ quan $u\\neq 0$. Per exemple, això falla en l'espai normat $E=\\mathbb{R}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La distància induïda per una norma és $d(u,v)=\\|u-v\\|$, no $\\|u+v\\|$. La fórmula proposada no satisfà, en general, la propietat d'identitat dels indiscernibles i, per tant, l'enunciat és fals."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6033,
+              "input_tokens": 1026,
+              "output_tokens": 464,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix la mètrica induïda per una norma; un alumne pot confondre el vector diferència amb la suma dels dos vectors, tot i que és un error una mica forçat i falla immediatament en comprovar que $d(u,u)=0$.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («mètric si definim $d(u,v)=\\|u+v\\|$») és artificial: El pas construeix la mètrica induïda per una norma; un alumne pot confondre el vector diferència amb la suma dels dos vectors, tot i que és un error una mica forçat i falla immediatament en comprovar que $d(u,u)=0$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7460,
+              "input_tokens": 4197,
+              "output_tokens": 771,
+              "cached_tokens": 4194
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4544,
+              "input_tokens": 2243,
+              "output_tokens": 463,
+              "cached_tokens": 2089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+                "defensa": "La funció proposada és no negativa i definida positiva, però no compleix en general l'homogeneïtat d'una norma: $\\|\\lambda u\\|=\\langle \\lambda u,\\lambda u\\rangle=\\lambda^2\\langle u,u\\rangle$, mentre que caldria obtenir $|\\lambda|\\,\\|u\\|$. Per exemple, en $E=\\mathbb R$ amb el producte escalar usual, la funció és $\\|u\\|=u^2$ i $\\|2\\|=4\\neq2\\|1\\|=2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta l'arrel quadrada. La norma induïda pel producte escalar és $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; sense l'arrel, la funció no és homogènia de grau 1 i, en general, tampoc satisfà la desigualtat triangular."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3132,
+              "input_tokens": 1020,
+              "output_tokens": 191,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de construir la norma induïda pel producte escalar, i oblidar l'arrel quadrada és un error molt típic en recordar aquesta fórmula. A més, la definició proposada falla immediatament en l'homogeneïtat de la norma.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7903,
+              "input_tokens": 4197,
+              "output_tokens": 795,
+              "cached_tokens": 4073
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4643,
+              "input_tokens": 2246,
+              "output_tokens": 471,
+              "cached_tokens": 2089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Tot espai normat $(E,\\|\\cdot\\|)$ és un espai mètric complet si definim $d(u,v)=\\|u-v\\|$.",
+                "defensa": "La distància $d(u,v)=\\|u-v\\|$ converteix efectivament qualsevol espai normat en un espai mètric. Tanmateix, la completitud no se'n dedueix. Per exemple, l'espai $c_{00}$ de successions reals amb suport finit, amb la norma $\\ell^2$, no és complet: les successions formades pels truncaments de $(1/n)_{n\\geq 1}$ constitueixen una successió de Cauchy en $c_{00}$, però el seu límit en $\\ell^2$ no pertany a $c_{00}$. Per tant, la defensa de l'afirmació de completitud no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La norma sempre indueix una mètrica, però aquesta mètrica no és necessàriament completa. La completitud és una propietat addicional dels espais de Banach i no de tots els espais normats. A més, l'enunciat és més fort i diferent del dels apunts, que només conclou que $(E,d)$ és un espai mètric."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3749,
+              "input_tokens": 1014,
+              "output_tokens": 228,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol construir la mètrica induïda per la norma; és força habitual que un alumne confongui \"espai normat\" amb \"espai de Banach\" i atribueixi automàticament completesa a aquesta mètrica, tot i que no calia demostrar-la.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera construcció",
+      "pas": "",
+      "fragments": [
+        "Sigui $E$ un espai euclidià i definim $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$. Com que $\\langle u,u\\rangle\\geq 0$, tenim $\\|u\\|\\geq 0$, i $\\|u\\|=0\\iff\\langle u,u\\rangle=0\\iff u=0$.",
+        "Per a tot escalar $\\lambda$, $\\|\\lambda u\\|=\\sqrt{\\langle\\lambda u,\\lambda u\\rangle}=\\sqrt{\\lambda^2\\langle u,u\\rangle}=|\\lambda|\\sqrt{\\langle u,u\\rangle}=|\\lambda|\\,\\|u\\|$. Així, hem establert la positivitat definida i l'homogeneïtat absoluta."
+      ]
+    },
+    {
+      "titol": "Compleció del primer cas",
+      "pas": "",
+      "fragments": [
+        "Com que els dos membres són no negatius, provar $\\|u+v\\|\\leq\\|u\\|+\\|v\\|$ equival a provar $\\|u+v\\|^2\\leq(\\|u\\|+\\|v\\|)^2$.",
+        "Per la desigualtat de Cauchy-Schwarz, $\\|u+v\\|^2=\\langle u+v,u+v\\rangle=\\|u\\|^2+\\|v\\|^2+2\\langle u,v\\rangle\\leq\\|u\\|^2+\\|v\\|^2+2\\|u\\|\\,\\|v\\|=(\\|u\\|+\\|v\\|)^2$. Per tant, queda establerta la desigualtat triangular i, en conseqüència, $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$ és una norma sobre $E$."
+      ]
+    },
+    {
+      "titol": "Segona construcció",
+      "pas": "",
+      "fragments": [
+        "Sigui $(E,\\|\\cdot\\|)$ un espai normat i definim $d(u,v)=\\|u-v\\|$. Aleshores $d(u,v)\\geq 0$, i $d(u,v)=0\\iff\\|u-v\\|=0\\iff u-v=0\\iff u=v$.",
+        "A més, $d(u,v)=\\|u-v\\|=\\|(-1)(v-u)\\|=|-1|\\,\\|v-u\\|=\\|v-u\\|=d(v,u)$.",
+        "Finalment, $d(u,w)=\\|u-w\\|=\\|(u-v)+(v-w)\\|\\leq\\|u-v\\|+\\|v-w\\|=d(u,v)+d(v,w)$. Així, hem establert totes les propietats d'una distància i, per tant, $(E,d)$ és un espai mètric."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració verifica correctament totes les propietats de la norma i de la distància.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 7732,
+          "input_tokens": 1677,
+          "output_tokens": 1048,
+          "cached_tokens": 1674
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1919,
+          "input_tokens": 2263,
+          "output_tokens": 105,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446279.7585185
+}

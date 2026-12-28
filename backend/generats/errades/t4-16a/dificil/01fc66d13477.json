@@ -1,0 +1,195 @@
+{
+  "id": "01fc66d13477",
+  "exercici": "t4-16a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Jacobiana i determinant",
+      "pas": "jacobia",
+      "fragments": [
+        "Derivant les dues components respecte de $u$ i de $v$, obtenim $Jf(u,v)=\\begin{pmatrix}3u^2-3v^2&-6uv\\\\6uv&3u^2-3v^2\\end{pmatrix}$.",
+        "El seu determinant és $(3u^2-3v^2)^2-(-6uv)(6uv)=9(u^2-v^2)^2+36u^2v^2=9(u^2+v^2)^2$. Per tant, $\\det Jf(u,v)=9(u^2+v^2)^2$."
+      ]
+    },
+    {
+      "titol": "Punts on s'aplica el TFI",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Com que les components de $f$ són polinomis, tenim $f\\in\\mathcal{C}^\\infty(\\mathbb{R}^2)$. A més, $\\det Jf(u,v)=9(u^2+v^2)^2\\neq0$ exactament quan $(u,v)\\neq(0,0)$.",
+        "Pel teorema de la funció inversa, al voltant de cada punt $(u,v)\\neq(0,0)$ existeixen entorns en els quals $f$ és invertible i la seva inversa és de classe $\\mathcal{C}^\\infty$. Així, $f$ té inversa local diferenciable en tots els punts diferents de l'origen."
+      ],
+      "fragments_errats": [
+        "Com que les components de $f$ són polinomis, tenim $f\\in\\mathcal{C}^\\infty(\\mathbb{R}^2)$. A més, $\\det Jf(u,v)=9(u^2+v^2)^2\\neq0$ exactament quan $(u,v)\\neq(0,0)$.",
+        "Pel teorema de la funció inversa, com que $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és connex, $f$ és invertible en tot aquest obert i la seva inversa és de classe $\\mathcal{C}^\\infty$. Així, $f$ té inversa local diferenciable en tots els punts diferents de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és connex, $f$ és invertible en tot aquest obert",
+        "inici": 42,
+        "fi": 123,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només proporciona inverses en entorns de cada punt; la connexitat del domini no permet ajuntar-les en una inversa global. Per exemple, per a $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents però tots dos tenen imatge $(r^3,0)$.",
+        "correccio": "Pel teorema de la funció inversa, al voltant de cada punt $(u,v)\\neq(0,0)$ existeixen entorns en els quals $f$ és invertible i la seva inversa és de classe $\\mathcal{C}^\\infty$.",
+        "pista": "Escriu les hipòtesis i la conclusió del teorema de la funció inversa: què hi diu sobre els oberts que hi intervenen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. Al fragment 2 hi ha una confusió entre invertibilitat local i global: la connexitat del domini no converteix les inverses locals del TFI en una inversa global. Malgrat això, la conclusió final demanada —existència d'inversa local diferenciable en tots els punts no nuls— és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel teorema de la funció inversa, com que $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és connex, $f$ és invertible en tot aquest obert i la seva inversa és de classe $\\mathcal{C}^\\infty$.",
+            "defensa": "El determinant és no nul en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i aquest conjunt és connex. Tanmateix, el TFI només proporciona inverses en entorns de cada punt; la connexitat no permet unir-les per obtenir una inversa global. De fet, escrivint els punts en polars, $f(r\\cos\\theta,r\\sin\\theta)=(r^3\\cos 3\\theta,r^3\\sin 3\\theta)$, de manera que, per a qualsevol $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents però tenen la mateixa imatge. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament el teorema de la funció inversa com si garantís invertibilitat global sobre un obert connex. Només garanteix invertibilitat local al voltant de cada punt amb determinant jacobià no nul. En aquest cas concret, $f$ no és injectiva en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. La conclusió posterior sobre l'existència d'inversa local en cada punt no nul sí que és certa i es dedueix directament del TFI, sense necessitat de la falsa afirmació global."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15721,
+              "input_tokens": 5585,
+              "output_tokens": 1920,
+              "cached_tokens": 5412
+            },
+            "validacio": [
+              "els canvis són massa grans (239 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11764,
+              "input_tokens": 5648,
+              "output_tokens": 1402,
+              "cached_tokens": 5412
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6559,
+              "input_tokens": 4114,
+              "output_tokens": 723,
+              "cached_tokens": 3722
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de la funció inversa, com que $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és connex, $f$ és invertible en tot aquest obert i la seva inversa és de classe $\\mathcal{C}^\\infty$.",
+                "defensa": "El determinant és no nul en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i aquest conjunt és connex. Tanmateix, el TFI només proporciona inverses en entorns de cada punt; la connexitat no permet unir-les per obtenir una inversa global. De fet, escrivint els punts en polars, $f(r\\cos\\theta,r\\sin\\theta)=(r^3\\cos 3\\theta,r^3\\sin 3\\theta)$, de manera que, per a qualsevol $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents però tenen la mateixa imatge. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el teorema de la funció inversa com si garantís invertibilitat global sobre un obert connex. Només garanteix invertibilitat local al voltant de cada punt amb determinant jacobià no nul. En aquest cas concret, $f$ no és injectiva en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. La conclusió posterior sobre l'existència d'inversa local en cada punt no nul sí que és certa i es dedueix directament del TFI, sense necessitat de la falsa afirmació global."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Què passa a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "A l'origen tenim $f(0,0)=(0,0)$ i $Df(0,0)=0$. Si existís una inversa local diferenciable $h$ amb $h\\circ f=\\operatorname{Id}$ prop de l'origen, la regla de la cadena donaria $Dh(0,0)Df(0,0)=D\\operatorname{Id}(0,0)=I$.",
+        "Tanmateix, $Dh(0,0)Df(0,0)=Dh(0,0)\\,0=0$, contradicció amb $I\\neq0$. Per tant, a l'origen no existeix cap inversa local diferenciable."
+      ],
+      "fragments_errats": [
+        "A l'origen tenim $f(0,0)=(0,0)$ i $Df(0,0)=0$. Si existís una inversa local diferenciable $h$ amb $h\\circ f=\\operatorname{Id}$ prop de l'origen, la regla de la cadena donaria $Dh(0,0)Df(0,0)=D\\operatorname{Id}(0,0)=I$.",
+        "Tanmateix, $Dh(0,0)Df(0,0)=Dh(0,0)\\,0=0$, contradicció amb $I\\neq0$. Per tant, a l'origen no existeix cap inversa local, ni tan sols contínua."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "no existeix cap inversa local, ni tan sols contínua",
+        "inici": 90,
+        "fi": 141,
+        "tipus": "conclusio",
+        "explicacio": "L'argument deriva $h$ en l'origen i, per tant, només descarta les inverses diferenciables. No prova res sobre les contínues: per a $t\\mapsto t^3$ el mateix argument descarta una inversa derivable en $0$, però $\\sqrt[3]{s}$ n'és una inversa contínua. Aquí és cert que no hi ha cap inversa local, però per una altra raó: $f$ no és injectiva prop de l'origen, perquè $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ tenen la mateixa imatge.",
+        "correccio": "La conclusió justificada és: «Per tant, a l'origen no existeix cap inversa local diferenciable.»",
+        "pista": "Què se suposa de $h$ al començament de l'argument? Mira quina suposició queda descartada amb la contradicció."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El raonament descarta correctament una inversa local diferenciable a l'origen, però la conclusió final sobre la inexistència d'una inversa local contínua és més forta i no queda justificada amb l'argument escrit.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, a l'origen no existeix cap inversa local, ni tan sols contínua.",
+            "defensa": "Per a aquesta funció, la conclusió és certa: per a tot $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents, poden prendre's arbitràriament prop de l'origen i tenen la mateixa imatge, perquè $f$ correspon en coordenades polars a $(r,\\theta)\\mapsto(r^3,3\\theta)$. Així, $f$ no és localment injectiva a l'origen i no pot tenir-hi cap inversa local, contínua o no. Tanmateix, aquest argument no apareix al text: la contradicció mitjançant la regla de la cadena només descarta inverses locals diferenciables. Una inversa contínua no ha de ser diferenciable, de manera que la defensa del «per tant» no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La regla de la cadena només prova que no existeix una inversa local diferenciable. No permet concloure que no n'existeix cap de contínua. Per justificar aquesta conclusió més forta cal demostrar que $f$ no és localment injectiva a l'origen, per exemple exhibint els dos punts indicats en la defensa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15019,
+              "input_tokens": 5583,
+              "output_tokens": 1505,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6603,
+              "input_tokens": 4266,
+              "output_tokens": 762,
+              "cached_tokens": 3722
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, a l'origen no existeix cap inversa local, ni tan sols contínua.",
+                "defensa": "Per a aquesta funció, la conclusió és certa: per a tot $r>0$, els punts $(r,0)$ i $(r\\cos(2\\pi/3),r\\sin(2\\pi/3))$ són diferents, poden prendre's arbitràriament prop de l'origen i tenen la mateixa imatge, perquè $f$ correspon en coordenades polars a $(r,\\theta)\\mapsto(r^3,3\\theta)$. Així, $f$ no és localment injectiva a l'origen i no pot tenir-hi cap inversa local, contínua o no. Tanmateix, aquest argument no apareix al text: la contradicció mitjançant la regla de la cadena només descarta inverses locals diferenciables. Una inversa contínua no ha de ser diferenciable, de manera que la defensa del «per tant» no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de la cadena només prova que no existeix una inversa local diferenciable. No permet concloure que no n'existeix cap de contínua. Per justificar aquesta conclusió més forta cal demostrar que $f$ no és localment injectiva a l'origen, per exemple exhibint els dos punts indicats en la defensa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. La jacobiana i el determinant estan ben calculats, s'aplica adequadament el teorema de la funció inversa als punts diferents de l'origen i s'exclou rigorosament l'existència d'una inversa local diferenciable a l'origen mitjançant la regla de la cadena.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5644,
+          "input_tokens": 3328,
+          "output_tokens": 490,
+          "cached_tokens": 3325
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1426,
+          "input_tokens": 3569,
+          "output_tokens": 93,
+          "cached_tokens": 3046
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428336.5476966
+}

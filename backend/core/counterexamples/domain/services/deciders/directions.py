@@ -70,9 +70,10 @@ def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
     """The real slopes m where f(h, m h) can behave differently from a generic m, and True when these are all of them.
 
     Away from them, every part of f that matters for the limit has the leading term in h of a generic m. They are the
-    real roots of the coefficients (polynomials in m) of the rational functions of h that f is built from. A part that
-    matters is a denominator, or whatever is inside a function; a numerator that vanishes for some m only makes f
-    smaller. Where the leading term cannot be read (a difference of sines, sin(m)), the answer is not complete."""
+    real roots of the coefficients (polynomials in m) of the rational functions of h that f is built from, and of the
+    first Taylor term of its analytic sums, such as sin(m h) - 2 h. A part that matters is a denominator, or whatever is
+    inside a function, an absolute value or a root; a numerator that vanishes for some m only makes f smaller. Where the
+    leading term cannot be read (sin(m), a sum with |h|^(1/2)), the answer is not complete."""
     roots: set[sp.Expr] = set()
 
     def visit(e: sp.Basic, matters: bool) -> bool:
@@ -82,12 +83,15 @@ def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
         if expanded_degree(e) <= MAX_EXPANDED_DEGREE and (found := _coefficient_roots(e)) is not None:
             roots.update(found)
             return True
+        if isinstance(e, sp.Add) and (found := _taylor_roots(e)) is not None:
+            roots.update(found)
+            return True
         if isinstance(e, sp.Pow) and not e.exp.has(M):
-            return visit(e.base, matters or e.exp.is_positive is not True)
+            return visit(e.base, matters or not (e.exp.is_Integer and e.exp.is_positive))
         if isinstance(e, sp.Mul):
             return all([visit(a, matters) for a in e.args])
         if isinstance(e, sp.Add):
-            # The leading terms of the summands can cancel: sin(m h) - sin(7 h) for m = 7. Not when none is negative;
+            # The leading terms of the summands can cancel: h sin(1/h) - m h. Not when none is negative;
             # and, outside a denominator, not when each summand has its own finite limit.
             found_all = all([visit(a, matters) for a in e.args])
             alone = all(never_negative(a) for a in e.args)
@@ -95,7 +99,7 @@ def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
         if isinstance(e, sp.exp):  # never 0
             return visit(e.args[0], True)
         if isinstance(e, sp.Abs):
-            return visit(e.args[0], matters)
+            return visit(e.args[0], True)
         if isinstance(e, (sp.Max, sp.Min)) and len(e.args) == 2:  # max(a, b) = (a + b + |a - b|)/2
             return visit(e.rewrite(sp.Abs), matters)
         if isinstance(e, sp.floor):
@@ -159,3 +163,26 @@ def _real_roots(p: sp.Poly) -> list[sp.Expr]:
     if any(root.is_real is None for root in roots):
         raise _RootsUnknown
     return [root for root in roots if root.is_real]
+
+
+_ANALYTIC = (sp.Add, sp.Mul, sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
+_MAX_TAYLOR = 6
+
+
+def _taylor_roots(e: sp.Expr) -> set[sp.Expr] | None:
+    """The real roots in m of the first Taylor coefficient in h of e; None when e is not analytic in h, or that coefficient
+    is not found or not a polynomial. For any other m, e has that leading term."""
+    if not all(
+        isinstance(node, _ANALYTIC)
+        or node.is_Atom
+        or (isinstance(node, sp.Pow) and node.exp.is_Integer and node.exp > 0)
+        for node in sp.preorder_traversal(e)
+    ):
+        return None
+    derivative = e
+    for _ in range(_MAX_TAYLOR):
+        coefficient = sp.expand(derivative.subs(H, 0))
+        if sp.simplify(coefficient) != 0:
+            return set(_real_roots(sp.Poly(coefficient, M))) if coefficient.is_polynomial(M) else None
+        derivative = sp.diff(derivative, H)
+    return None

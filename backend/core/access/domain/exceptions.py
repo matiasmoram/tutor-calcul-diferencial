@@ -37,3 +37,34 @@ class ExportKeyEndedException(AccessException):
 
     def __init__(self) -> None:
         super().__init__("La clau no és vàlida o ha caducat. Genera'n una de nova al panell del professorat.", 401)
+
+
+class AllowanceSpentException(AccessException):
+    """What one student may use in a day is spent, until the day changes in `retry_after_s` seconds."""
+
+    def __init__(self, message: str, retry_after_s: int) -> None:
+        super().__init__(message, 429)
+        self.retry_after_s = retry_after_s
+
+
+class GenerationsSpentException(AllowanceSpentException):
+    def __init__(self, limit: int, entered: bool, retry_after_s: int) -> None:
+        exercises = "1 exercici" if limit == 1 else f"{limit} exercicis"
+        super().__init__(
+            f"Avui ja has generat {exercises}. Demà en podràs generar més; mentrestant pots fer els que ja hi ha."
+            if entered
+            else f"Avui ja s'han generat {exercises} sense entrar des d'Atenea. Entra-hi per generar-ne tu, "
+            "o fes els que ja hi ha.",
+            retry_after_s,
+        )
+
+
+class AnswersSpentException(AllowanceSpentException):
+    def __init__(self, limit: int, entered: bool, retry_after_s: int) -> None:
+        super().__init__(
+            f"Avui ja has fet servir totes les respostes i correccions del tutor ({limit}). Demà podràs continuar."
+            if entered
+            else f"Avui ja s'han fet servir totes les respostes i correccions del tutor ({limit}) per a qui no entra "
+            "des d'Atenea. Entra-hi per continuar.",
+            retry_after_s,
+        )

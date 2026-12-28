@@ -5,8 +5,8 @@
    the end), and pressing it opens it beside the work.
 
    indexaCites() and trobaCites() only read text, and the Node tests run them over the whole course. A page links what it
-   has painted with linkCitations(node, tema), once ensureCites() is done. Shares el(), math(), api(), theoryText(),
-   statement(), openTheory() and the lists with app.js. */
+   has painted with linkCitations(node, tema), once ensureCites() is done. Shares el(), math(), api(), getTeoria(),
+   getLlista(), theoryText(), theoryContent(), problemaCitat() and openTheory() with app.js. */
 
 /* ---------- finding them ---------- */
 
@@ -53,7 +53,7 @@ function destiCita(tipus, num, tema, { clau, numero, exercicis }) {
 }
 
 function trobaCites(text, tema, index) {
-  // [{ inici, fi, id, tipus }] in order, without overlaps. `tipus` is said of the numbers of a list, that do not carry it.
+  // [{ inici, fi, id, tipus, perNom }] in order, without overlaps. `tipus` is said of the numbers of a list, that do not carry it.
   // A citation without topic is of `tema`. Formulas are not read.
   const net = text.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)/g, (f) => "\0".repeat(f.length));
   const cites = [];
@@ -83,7 +83,7 @@ function trobaCites(text, tema, index) {
   }
   // By name: the longest one counts, and only the first time, if the text does not cite its number too.
   const noms = index.noms.filter((n) => n.tema <= tema)
-    .flatMap((n) => [...net.matchAll(n.re)].map((m) => ({ inici: m.index, fi: m.index + m[0].length, id: n.id, tipus: "" })))
+    .flatMap((n) => [...net.matchAll(n.re)].map((m) => ({ inici: m.index, fi: m.index + m[0].length, id: n.id, tipus: "", perNom: true })))
     .sort((a, b) => (b.fi - b.inici) - (a.fi - a.inici) || a.inici - b.inici);
   const lliure = (x, l) => l.every((c) => x.fi <= c.inici || c.fi <= x.inici);
   const llargs = noms.reduce((l, n) => (lliure(n, l) ? [...l, n] : l), []).sort((a, b) => a.inici - b.inici);
@@ -102,3 +102,180 @@ function trossosAmbCites(text, cites) {
   }
   return trossos;
 }
+
+/* ---------- links ---------- */
+
+let indexCites = null;  // once ensureCites() is done
+let resultatReservat = null;  // the result that is the answer key of the work on screen: it is not a link
+
+function ensureCites() {
+  // Without the notes the citations stay as text, and the page works.
+  return Promise.all([getTeoria(), getLlistes()]).then(([t, l]) => { indexCites ??= indexaCites(t, l); }).catch(() => {});
+}
+
+const EXERCICI = /^t(\d)-(\d+)([a-z]?)$/;
+
+function nomExercici(id) {
+  // An exercise as an entry of the notes: with what its card, its link and its row need. Without part, the whole problem.
+  const [, tema, num, part] = EXERCICI.exec(id);
+  const curt = `Exercici ${num}${part ? `(${part})` : ""}`;
+  return { id, tema: Number(tema), curt, etiqueta: `${curt} (Tema ${tema})`, nom: "", href: `#/exercicis/tema-${tema}/${part ? id : `p${num}`}` };
+}
+
+const entradaCitada = (id) => indexCites?.items.get(id) || (EXERCICI.test(id) ? nomExercici(id) : null);
+
+async function textCitat(it, sencer) {
+  // What a citation shows: the statement and, `sencer`, also what goes with it (the proof, the way to the exercise).
+  if (!it.href) {
+    const item = await llegeixResultat(it.id);
+    return sencer ? theoryContent(item) : theoryText(item.enunciat);
+  }
+  const { exercicis } = await getLlista(`tema-${it.tema}`);
+  const parts = exercicis.filter((e) => e.id === it.id || e.id.replace(/[a-z]$/, "") === it.id);
+  return [problemaCitat(parts), sencer ? el("a", { class: "theory-src", href: it.href, target: "_blank", text: "Obre l'exercici" }) : null].filter(Boolean);
+}
+
+const resultatsLlegits = new Map();
+
+function llegeixResultat(id) {
+  if (!resultatsLlegits.has(id)) {
+    const lectura = api(`/api/teoria/${id}`);
+    resultatsLlegits.set(id, lectura);
+    lectura.catch(() => resultatsLlegits.delete(id));  // the next time it is asked for again
+  }
+  return resultatsLlegits.get(id);
+}
+
+function citesEnllacables(text, tema, propi) {
+  // Without the result under review nor the text's own item («Com en el teorema 20», in the proof of 20).
+  if (!indexCites) return [];
+  return trobaCites(text, tema, indexCites).filter((c) => c.id !== resultatReservat && c.id !== propi);
+}
+
+function enllacCita(cita, text) {
+  // The address is the PDF at its page, or the exercise: with Ctrl or the middle button it is an ordinary link.
+  const it = entradaCitada(cita.id);
+  return el("a", { class: "cita", "data-cita": cita.id, href: it.pdf || it.href, target: "_blank", rel: "noopener", draggable: "false",
+    ...(cita.tipus ? { "aria-label": `${cita.tipus} ${text}` } : {}), text });
+}
+
+function citaMarcable(cita) {
+  // In a text to be marked (errades.js), whose words go inside. With no address: a long press selects its words, as in the
+  // rest of the text, instead of opening the browser's menu for links.
+  return el("a", { class: "cita", "data-cita": cita.id, role: "link", tabindex: "0" });
+}
+
+function linkCitations(node, tema, propi = null) {
+  // The citations in what is painted under `node`, whose text is of the topic `tema` (and of the item or exercise `propi`).
+  // Not in what the student wrote. A result called by its name is a link only the first time.
+  if (!indexCites) return node;
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+    acceptNode: (t) => t.parentElement?.closest(".katex, a, button, .note-student, .note-quote, .quiz-preview") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  });
+  const texts = [];
+  while (walker.nextNode()) texts.push(walker.currentNode);
+  const dits = new Set([...node.querySelectorAll(".cita")].map((a) => a.dataset.cita));
+  for (const t of texts) {
+    const cites = citesEnllacables(t.data, tema, propi).filter((c) => !c.perNom || !dits.has(c.id));
+    if (!cites.length) continue;
+    for (const c of cites) dits.add(c.id);
+    t.replaceWith(...trossosAmbCites(t.data, cites).map((x) => (x.cita ? enllacCita(x.cita, x.text) : x.text)));
+  }
+  return node;
+}
+
+function relinkCitations(root) {
+  // The texts of the notes already on screen, after `resultatReservat` has changed: the links to it go back to text, and
+  // what was text because of it becomes a link.
+  for (const box of root.querySelectorAll("[data-cites]")) {
+    for (const a of box.querySelectorAll(".cita")) if (a.dataset.cita === resultatReservat) a.replaceWith(a.textContent);
+    box.normalize();
+    linkCitations(box, Number(box.dataset.cites), box.dataset.propi);
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.(".cita");
+  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (e.detail && !getSelection().isCollapsed) return;  // the end of a selection dragged over it
+  const it = entradaCitada(a.dataset.cita);
+  openTheory(it.etiqueta, [it]);
+});
+document.addEventListener("keydown", (e) => {
+  // The ones without address (errades.js): Enter presses them too.
+  if (e.key === "Enter" && !e.defaultPrevented && e.target.matches?.(".cita:not([href])")) e.target.click();
+});
+
+/* ---------- the quick look ---------- */
+
+/* With the mouse on a citation (or on any [data-cita]), or on reaching it with Tab, its statement in a panel beside it. It
+   waits a little, so that crossing a text opens nothing; the mouse can go into the panel; Esc, scrolling and pressing
+   close it. On a touch screen there is none: a tap opens the result. */
+
+const ULLADA_ESPERA = 350, ULLADA_GRACIA = 200;  // ms before it opens, and before it closes when the mouse leaves
+const ullada = { node: null, de: null, rellotge: 0 };  // `de`: the citation it is about, on screen or on its way
+
+function miraCita(a, y = null) {
+  clearTimeout(ullada.rellotge);
+  if (a === ullada.de && ullada.node) return;
+  ullada.rellotge = setTimeout(async () => {
+    tancaUllada();
+    ullada.de = a;
+    const it = entradaCitada(a.dataset.cita);
+    let cos;
+    try { cos = it && await textCitat(it, false); } catch { /* pressing it says what went wrong */ }
+    if (ullada.de !== a) return;
+    if (!cos || !a.isConnected) { ullada.de = null; return; }
+    pintaUllada(a, it, cos, y);
+  }, ULLADA_ESPERA);
+}
+
+function pintaUllada(a, it, cos, y) {
+  const text = el("div", { class: "ullada-text course" }, ...cos);
+  const node = el("div", { class: "ullada", id: "ullada", role: "tooltip", popover: "manual" },
+    el("p", { class: "ullada-cap" }, el("span", { class: "theory-label", text: it.etiqueta }), it.nom ? math(el("span", { text: ` ${it.nom}` })) : null), text);
+  // Inside the dialog, if the citation is in one: the rest of the page is inert.
+  (a.closest("dialog") || document.body).append(node);
+  node.showPopover?.();
+  a.setAttribute("aria-describedby", "ullada");
+  ullada.node = node;
+  if (text.scrollHeight > text.clientHeight + 4) {
+    text.classList.add("cut");
+    node.append(el("p", { class: "ullada-peu", text: "Prem la citació per llegir-ho tot." }));
+  }
+  // Under the line of the text it is in (a citation may take two), or above it where there is more room.
+  const files = [...a.getClientRects()];
+  const fila = files.find((r) => y != null && y >= r.top && y <= r.bottom) || files[0];
+  const { width, height } = node.getBoundingClientRect(), marge = 8;
+  const sota = innerHeight - fila.bottom >= height + marge || innerHeight - fila.bottom > fila.top;
+  node.style.left = `${Math.max(marge, Math.min(fila.left, document.documentElement.clientWidth - width - marge))}px`;
+  node.style.top = `${sota ? fila.bottom + 4 : Math.max(marge, fila.top - height - 4)}px`;
+}
+
+function tancaUllada() {
+  clearTimeout(ullada.rellotge);
+  ullada.node?.remove();
+  ullada.de?.removeAttribute("aria-describedby");
+  Object.assign(ullada, { node: null, de: null });
+}
+
+document.addEventListener("pointerover", (e) => {
+  if (e.pointerType !== "mouse" || e.buttons) return;
+  const a = e.target.closest?.("[data-cita]");
+  if (a) return miraCita(a, e.clientY);
+  clearTimeout(ullada.rellotge);
+  if (ullada.node?.contains(e.target)) return;
+  ullada.rellotge = setTimeout(tancaUllada, ullada.node ? ULLADA_GRACIA : 0);
+});
+document.addEventListener("keyup", (e) => { if (e.key === "Tab" && e.target.matches?.("[data-cita]")) miraCita(e.target); });
+document.addEventListener("focusout", (e) => { if (e.target.matches?.("[data-cita]")) tancaUllada(); });
+document.addEventListener("pointerdown", (e) => { if (!ullada.node?.contains(e.target)) tancaUllada(); });
+document.addEventListener("scroll", (e) => { if (!ullada.node?.contains(e.target)) tancaUllada(); }, true);
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !ullada.node) return;
+  e.preventDefault();  // it closes the look and nothing else
+  e.stopPropagation();
+  tancaUllada();
+}, true);
+window.addEventListener("hashchange", tancaUllada);

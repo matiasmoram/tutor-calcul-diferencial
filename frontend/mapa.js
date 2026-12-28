@@ -8,14 +8,7 @@
    One page for the three: the drawing (mapa-dibuix.js) stays, the address says what is lit, and the notes beside it say it in
    words. The data is the knowledge graph (docs/graf.md): GET /api/mapa and GET /api/mapa/{id}. Shares el(), math(), api(),
    crumbs(), show(), getTeoria(), getLlistes(), getLlista(), plana(), statement(), llegeixEnObrir() and etiquetaCurta() with
-   app.js. */
-
-const EXERCICI = /^t(\d)-(\d+)([a-z]?)$/;
-
-function nomExercici(id) {
-  const [, tema, num, part] = EXERCICI.exec(id);
-  return { curt: `Exercici ${num}${part ? `(${part})` : ""}`, tema: Number(tema), href: `#/exercicis/tema-${tema}/${id}` };
-}
+   app.js, and nomExercici() and linkCitations() with cites.js. */
 
 function nomResultat(it) {
   // A paragraph of the notes without number goes by its title.
@@ -62,8 +55,7 @@ async function viewMapa(id) {
 }
 
 async function muntaMapa() {
-  const [teoria, llistes, enllacos] = await Promise.all([getTeoria(), getLlistes(), api("/api/mapa")]);
-  if (!teoria.byKey) indexTeoria(teoria);
+  const [teoria, llistes, enllacos] = await Promise.all([getTeoria(), getLlistes(), api("/api/mapa"), ensureCites()]);
   const items = teoria.temes.flatMap((t) => t.items);
   const byId = Object.fromEntries(items.map((it) => [it.id, it]));
   const graf = grafMapa(enllacos);
@@ -146,7 +138,7 @@ function veinsMapa(titol, buit, veins, resum) {
 }
 
 function textMapa(it) {
-  const body = el("div", { class: "result-body", "data-cites": it.tema });
+  const body = el("div", { class: "result-body" });
   const d = el("details", {}, el("summary", { text: `Llegeix-ne el text (Tema ${it.tema}, pàg. ${it.pagina})` }), body);
   llegeixEnObrir(d, body, it);
   return d;
@@ -155,7 +147,7 @@ function textMapa(it) {
 async function enunciatMapa(id, { tema, href }) {
   const ex = (await getLlista(`tema-${tema}`)).exercicis.find((e) => e.id === id);
   return [
-    math(el("div", { class: "course mapa-enunciat" }, statement(ex, true, true))),
+    linkCitations(math(el("div", { class: "course mapa-enunciat" }, statement(ex, true, true))), tema, id),
     el("a", { class: "btn", href, text: "Obre l'exercici" }),
   ];
 }
@@ -168,8 +160,8 @@ function cercaMapa(items, llistes) {
   const tot = [
     ...items.filter((it) => it.num != null).map((it) => ({ id: it.id, nom: it.nom && nomMapa(it), etiqueta: it.etiqueta, clau: plana(`${it.etiqueta} ${it.nom || ""} ${it.id}`) })),
     ...llistes.flatMap((l) => l.exercicis).filter((id) => EXERCICI.test(id)).map((id) => {
-      const { curt, tema } = nomExercici(id);
-      return { id, etiqueta: `${curt} (Tema ${tema})`, clau: plana(`${curt} (tema ${tema}) ${id} ${id.slice(1).replace("-", ".")}`) };
+      const { curt, tema, etiqueta } = nomExercici(id);
+      return { id, etiqueta, clau: plana(`${curt} (tema ${tema}) ${id} ${id.slice(1).replace("-", ".")}`) };
     }),
   ];
   camp.addEventListener("input", () => {

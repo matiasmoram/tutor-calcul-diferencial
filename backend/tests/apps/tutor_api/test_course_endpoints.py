@@ -24,7 +24,9 @@ def test_the_theory_index_says_how_results_are_called_by_name(api: TestClient) -
     # A longer name of something the notes do not state is there too, so that it is not taken for the shorter one.
     assert any(n["id"] is None and "valor mitjà" in n["text"][0] for n in names)
     # «Teorema de Taylor» is one result until T5.13 and another one from T5.14 on: only the one that lasts.
-    assert [(n["id"], n["des_de"]) for n in names if n["text"] == ["(teorema|fórmula) de Taylor"]] == [("T5.14", "T5.14")]
+    assert [(n["id"], n["des_de"]) for n in names if n["text"] == ["(teorema|fórmula) de Taylor"]] == [
+        ("T5.14", "T5.14")
+    ]
     assert not [n for n in names if n["id"] == "T1.24"]  # a notion, not a result
 
 

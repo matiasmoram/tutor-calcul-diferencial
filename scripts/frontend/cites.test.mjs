@@ -5,6 +5,8 @@ import { test } from "node:test";
 import vm from "node:vm";
 import { AVISOS, contingut, indexDelCurs } from "./contingut.mjs";
 
+// Only what reads text is tested here: the listeners of the page go nowhere.
+globalThis.document = globalThis.window = { addEventListener() {} };
 vm.runInThisContext(fs.readFileSync(new URL("../../frontend/cites.js", import.meta.url), "utf8"), { filename: "cites.js" });
 const { indexaCites, trobaCites, trossosAmbCites } = globalThis;
 

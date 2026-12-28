@@ -1,12 +1,18 @@
-"""One-variable limits with sympy, cross-checked numerically, and exact comparison of their values."""
+"""One-variable limits with sympy, cross-checked numerically, the sign near 0, and exact comparison of values."""
 
 import math
 from dataclasses import dataclass
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.numeric import number, value_at
-from core.counterexamples.domain.values.submission import exp_depth
+from core.counterexamples.domain.services.deciders.cross_check import (
+    numerically_elsewhere,
+    numerically_unsettled,
+    signs,
+)
+from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.numeric import value_at
+from core.counterexamples.domain.services.deciders.signs import value_range
 
 
 @dataclass(frozen=True)
@@ -41,7 +47,64 @@ def _unbounded_or_oscillating(lim: sp.Expr) -> bool:
     return isinstance(lim, sp.AccumBounds) or lim.has(sp.AccumBounds) or lim.has(sp.oo, -sp.oo, sp.zoo)
 
 
+_T = sp.Dummy("t", positive=True)
+_CORNERS = (sp.Abs, sp.sign, sp.floor, sp.Max, sp.Min)
+
+
 def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
+    """The limit as var -> 0. With |u|, sign(u) or floor(u) each side is taken on its own, where most of them are u, -u or
+    a constant."""
+    if not expr.has(*_CORNERS):
+        return _limit(expr, var, side)
+    sides = [_limit(_without_jumps(expr.subs(var, s * _T)), _T, "+") for s in signs(side)]
+    if len(sides) == 1 or any(s.exists is False for s in sides):
+        return next((s for s in sides if s.exists is False), sides[0])
+    right, left = sides
+    if right.value is None or left.value is None:
+        return Limit(None)
+    same = compare(right.value, left.value)
+    return right if same else Limit(same)
+
+
+def _without_jumps(e: sp.Expr) -> sp.Expr:
+    """e with every sign(u) and floor(u) that is constant for small t > 0 replaced by its value, and every Max and Min by
+    the one of its arguments that it is there, innermost first."""
+    out = e.replace(lambda j: isinstance(j, (sp.sign, sp.floor)), _constant_near_zero)
+    out = out.replace(lambda m: isinstance(m, (sp.Max, sp.Min)), _chosen_near_zero)
+    assert isinstance(out, sp.Expr)
+    return out
+
+
+def _chosen_near_zero(extreme: sp.Expr) -> sp.Expr:
+    if extreme.free_symbols != {_T}:
+        return extreme
+    wanted = 1 if isinstance(extreme, sp.Max) else -1
+    chosen, *others = extreme.args
+    for other in others:
+        sign = sign_near_zero(other - chosen, _T)  # type: ignore[operator]
+        if sign is None:
+            return extreme
+        if sign == wanted:
+            chosen = other
+    return chosen  # type: ignore[return-value]
+
+
+def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
+    u = jump.args[0]
+    if not isinstance(u, sp.Expr) or u.free_symbols != {_T}:
+        return jump
+    if isinstance(jump, sp.sign):
+        sign = sign_near_zero(u, _T)
+        return jump if sign is None else sp.Integer(sign)
+    settled = limit(u, _T, "+").value
+    if settled is None or not settled.is_real or settled.is_integer is None:
+        return jump
+    below = sp.floor(settled)
+    sign = sign_near_zero(u - below, _T) if settled.is_integer else 1
+    return jump if sign is None else below + min(sign, 0)
+
+
+def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
     if (exact := _rational_limit(expr, var)) is not None:
         return exact
     if (value := _by_continuity(expr, var)) is not None:
@@ -50,7 +113,7 @@ def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
     if lim is None:
         return Limit(None)
     if isinstance(lim, _DoesNotExist):
-        return Limit(False) if _numerically_unsettled(expr, var, side) else Limit(None)
+        return Limit(False) if numerically_unsettled(expr, var, side) else Limit(None)
     if _unbounded_or_oscillating(lim):
         # sympy reads sin(A)^2 + cos(A)^2 with A blowing up as AccumBounds(0, 2): an equivalent form may show the
         # limit. One level of rewrites, each handed straight to sympy (rewriting a rewrite ping-pongs between
@@ -60,34 +123,14 @@ def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
             retry = _sympy_limit(form, var, side)
             if isinstance(retry, sp.Expr) and not _unbounded_or_oscillating(retry):
                 value = sp.simplify(retry)
-                if not _numerically_elsewhere(expr, var, side, value):
+                if not numerically_elsewhere(expr, var, side, value):
                     return Limit(True, value)
         # sympy's "no limit" is a proof only if f visibly keeps oscillating (or jumping, or growing) at every scale.
-        return Limit(False, lim) if _numerically_unsettled(expr, var, side) else Limit(None)
+        return Limit(False, lim) if numerically_unsettled(expr, var, side) else Limit(None)
     value = sp.simplify(lim)
-    if _numerically_elsewhere(expr, var, side, value):
+    if numerically_elsewhere(expr, var, side, value):
         return Limit(None)
     return Limit(True, value)
-
-
-MAX_EXPANDED_DEGREE = 130
-
-
-def expanded_degree(e: sp.Basic) -> int:
-    """A bound for the degree of e written as a quotient of polynomials: (x+y+1)^1000 has half a million terms."""
-    if isinstance(e, sp.Add):
-        return sum(expanded_degree(a) for a in e.args if a.has(sp.Pow) and _divides(a)) + max(
-            map(expanded_degree, e.args)
-        )
-    if isinstance(e, sp.Mul):
-        return sum(map(expanded_degree, e.args))
-    if isinstance(e, sp.Pow) and isinstance(e.exp, sp.Rational):
-        return math.ceil(abs(e.exp) * expanded_degree(e.base))
-    return 1 if e.free_symbols else 0
-
-
-def _divides(e: sp.Basic) -> bool:
-    return any(p.exp.is_negative for p in e.atoms(sp.Pow))
 
 
 def _rational_limit(expr: sp.Expr, var: sp.Symbol) -> Limit | None:
@@ -113,9 +156,6 @@ def _rational_limit(expr: sp.Expr, var: sp.Symbol) -> Limit | None:
     return Limit(True, sp.simplify(top / bottom) if top_power == bottom_power else sp.Integer(0))
 
 
-_PARAMETER_VALUES = (sp.Rational(3, 7), sp.Rational(-5, 11))
-
-
 _CONTINUOUS = (sp.Add, sp.Mul, sp.Abs, sp.sin, sp.cos, sp.exp, sp.atan, sp.sinh, sp.cosh, sp.tanh, sp.Max, sp.Min)
 
 
@@ -134,7 +174,7 @@ def _by_continuity(expr: sp.Expr, var: sp.Symbol) -> sp.Expr | None:
         if isinstance(e, (sp.log, sp.sign)):
             there = e.args[0].subs(var, 0)
             return there.is_positive is True or (isinstance(e, sp.sign) and there.is_nonzero is True)
-        if isinstance(e, sp.Pow) and isinstance(e.exp, sp.Rational):
+        if isinstance(e, sp.Pow) and e.exp.is_number and e.exp.is_real:
             there = e.base.subs(var, 0)
             return there.is_positive is True or (
                 (there.is_nonzero is True or bool(e.exp.is_positive))
@@ -163,80 +203,42 @@ def _rewritten(expr: sp.Expr) -> list[sp.Expr]:
     return out
 
 
-def _signs(side: str) -> tuple[int, ...]:
-    return {"+": (1,), "-": (-1,)}.get(side, (1, -1))
+_S = sp.Dummy("s", positive=True)
+_CLOSE = (sp.Rational(1, 7 * 10**4), sp.Rational(1, 7 * 10**6))
+_MAX_ORDER = 1000
 
 
-_WINDOW = tuple(sp.Rational(w, 100) for w in (100, 121, 143, 167, 194))
-_SCALES = tuple(sp.Rational(1, 10**k) for k in (3, 6, 9, 12))
-# Far below any float: t^(1/100) or 1/sqrt(log t) still look constant at 1e-12, and here they do not. sin(1/t^2)
-# needs 2000 digits to be evaluated.
-_DEEP_SCALE = sp.Rational(1, 10**1000)
-_DEEP_DIGITS = 12000
+def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
+    """The sign of e for every small t > 0: 1, -1, or 0 when e is identically 0 there; None when it is not decided."""
+    # t = s^6 covers the same points, and makes sqrt(t) and cbrt(t) powers of s.
+    in_s = sp.powdenest(sp.sympify(e.subs(t, _S**6)))
+    assert isinstance(in_s, sp.Expr)
+    if in_s.is_positive:
+        return 1
+    if in_s.is_negative:
+        return -1
+    if in_s.is_zero or sp.simplify(in_s) == 0:
+        return 0
+    lowest, highest = value_range(in_s)
+    if lowest.is_positive:
+        return 1
+    if highest.is_negative:
+        return -1
+    return _sign_of_first_term(in_s)
 
 
-def _window(expr: sp.Expr, var: sp.Symbol, side: str, scale: sp.Expr) -> list[sp.Float] | None:
-    """f across [scale, 2 scale], on the sides asked for; None if it is not real at some point."""
-    digits = _DEEP_DIGITS if scale == _DEEP_SCALE else 400
-    values = [value_at(expr, {var: sign * w * scale}, digits) for sign in _signs(side) for w in _WINDOW]
-    return None if None in values else [v for v in values if v is not None]
-
-
-def _numerically_unsettled(expr: sp.Expr, var: sp.Symbol, side: str) -> bool:
-    """f near 0 keeps a spread that does not shrink: across the window [s, 2s] (both sides when two-sided) the values
-    differ at every scale s, and as much at the smallest scale as at the largest. A jump, an oscillation like
-    sin(1/t) and a blow-up all qualify; a slow convergence, or an identity sympy did not see, does not."""
-    params = sorted(expr.free_symbols - {var}, key=str)
-    # exp(exp(1/t)) has no value that fits in memory at the deep scale.
-    scales = (*_SCALES, _DEEP_SCALE) if exp_depth(expr) < 2 else _SCALES
-    for p_value in _PARAMETER_VALUES:
-        fixed = expr.subs([(p, p_value) for p in params])
-        spreads: list[sp.Expr] = []
-        for scale in scales:
-            values = _window(fixed, var, side, scale)
-            if values is None:
-                return False
-            spread = max(values) - min(values)
-            if not spread > sp.Float("1e-6") * max(sp.Float(1), min(abs(v) for v in values)):
-                return False
-            spreads.append(spread)
-        if not spreads[-1] >= spreads[0] / 10:
-            return False
-    return True
-
-
-_EPSILONS = (sp.Rational(1, 10**9), sp.Rational(1, 10**12))
-
-
-def _settled(a: sp.Float, b: sp.Float) -> bool:
-    return bool(abs(a - b) <= 1e-6 * max(1.0, abs(b)))
-
-
-def _numerically_elsewhere(expr: sp.Expr, var: sp.Symbol, side: str, value: sp.Expr) -> bool:
-    """sympy can return a wrong finite limit (with atan(y/x) it loses a sign). Cross-check: with the parameters fixed
-    to sample values, f near 0 settles (two scales agree) on a number other than sympy's, blows up (|f| large and
-    growing between the two scales, as h^(-1/3) does), or is as far from it at the deep scale as at 1e-12. Slow
-    convergence (1/log) is none of these."""
-    params = sorted((expr.free_symbols | value.free_symbols) - {var}, key=str)
-    for p_value in _PARAMETER_VALUES:
-        fixed = expr.subs([(p, p_value) for p in params])
-        target = number(value.subs([(p, p_value) for p in params]))
-        if target is None or not math.isfinite(target):
-            continue
-        tolerance = 1e-3 * max(1.0, abs(target))
-        for sign in _signs(side):
-            near = [value_at(fixed, {var: sign * eps}) for eps in _EPSILONS]
-            if near[0] is None or near[1] is None:
-                continue
-            a, b = near[0], near[1]
-            if abs(b - target) <= tolerance:
-                continue
-            if _settled(a, b) or (abs(b) > 1e3 * max(1.0, abs(target)) and abs(b) > 2 * abs(a)):
-                return True
-            deep = _window(fixed, var, "+" if sign > 0 else "-", _DEEP_SCALE) if exp_depth(expr) < 2 else None
-            if deep and max(abs(v - target) for v in deep) > abs(b - target) / 2:
-                return True
-    return False
+def _sign_of_first_term(e: sp.Expr) -> int | None:
+    """The numbers say which power of s the first term has, and an exact limit confirms it."""
+    far, near = (value_at(e, {_S: s}) for s in _CLOSE)
+    if not far or not near or sp.sign(far) != sp.sign(near):
+        return None
+    order = sp.Integer(round(sp.log(far / near) / sp.log(_CLOSE[0] / _CLOSE[1])))
+    # 1/e for what is no power of s, such as 1/log(s) and exp(-1/s).
+    for scaled in (e / _S**order, 1 / e) if abs(order) <= _MAX_ORDER else (1 / e,):
+        first = limit(scaled, _S, "+").value
+        if first is not None and first.is_extended_nonzero and sp.sign(first) == sp.sign(near):
+            return int(sp.sign(near))
+    return None
 
 
 def compare(a: sp.Expr, b: sp.Expr) -> bool | None:

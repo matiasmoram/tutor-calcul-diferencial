@@ -6,7 +6,7 @@ from collections.abc import Iterable
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.one_variable import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
 from core.counterexamples.domain.services.deciders.plane import Found, never_zero_off_origin
 from core.shared.math.sympy_checks import SYMBOLS
 
@@ -45,6 +45,9 @@ def value_range(e: sp.Basic) -> Range:
     if isinstance(e, sp.exp):
         lo, hi = value_range(e.args[0])
         return sp.exp(lo), sp.exp(hi)
+    if isinstance(e, sp.log):
+        lo, hi = value_range(e.args[0])
+        return (sp.log(lo) if lo.is_extended_positive else -sp.oo), (sp.log(hi) if hi.is_extended_positive else sp.oo)
     if isinstance(e, sp.Abs):
         lo, hi = value_range(e.args[0])
         return (_ZERO if not (lo.is_positive or hi.is_negative) else _smallest((abs(lo), abs(hi)))), _largest(
@@ -73,8 +76,10 @@ def value_range(e: sp.Basic) -> Range:
 def never_negative(e: sp.Basic) -> bool:
     if e.is_nonnegative or value_range(e)[0].is_nonnegative:
         return True
-    if isinstance(e, (sp.Add, sp.Mul)):
+    if isinstance(e, (sp.Add, sp.Mul, sp.Min)):
         return all(never_negative(a) for a in e.args)
+    if isinstance(e, sp.Max):
+        return any(never_negative(a) for a in e.args)
     return isinstance(e, sp.Pow) and e.exp.is_number and never_negative(e.base)
 
 
@@ -88,6 +93,8 @@ def positive_off_origin(e: sp.Basic) -> bool:
         return True
     if isinstance(e, sp.Abs):
         return positive_off_origin(e.args[0]) or positive_off_origin(-e.args[0])
+    if isinstance(e, sp.Max) and all(never_negative(a) for a in e.args):
+        return positive_off_origin(sp.Add(*e.args))  # type: ignore[arg-type]
     if not isinstance(e, sp.Add):
         return False
     if all(never_negative(a) for a in e.args) and (

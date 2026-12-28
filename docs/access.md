@@ -77,17 +77,22 @@ Two kinds, because a generation costs far more than an answer, and the answers a
 17,000 tokens). There is no limit per week: seven days of the daily one bound it.
 
 - **No table of its own.** Every finished use already leaves a row with its student and its time, so the count survives
-  a restart, and a use that fails costs the student nothing. The uses in progress are counted in memory: two at once cannot both take
-  the last one, as long as there is one server process.
+  a restart, and a use that fails costs the student nothing. The uses in progress are counted in memory: two at
+  once cannot both take the last one, as long as there is one server process.
+- **The log is trusted.** A generation whose calls could not be written to `llm_calls` is not counted.
 - **Not a use**: a ready exercise, a hint, Contraexemples, Ordena, and waiting for the generation another student
-  started. A grading counts even when nothing was marked or justified and no model was needed.
-- **The day** changes at midnight in Barcelona. A student counts by participant, in all their activities together.
-- **Professors and whoever runs the tool** have no limit.
+  started. Nor is reading again a grading already stored. A grading counts even when nothing was marked or justified and
+  no model was needed.
+- **The day** changes at midnight in Barcelona, and a use belongs to the day it ends. A student counts by participant, in
+  all their activities together.
+- **Professors and whoever runs the tool** have no limit. What a professor used counts if they enter later the same day as
+  a student.
 - **Visitors who did not enter from a platform** cannot be told apart without keeping their address, so together they
   have the allowance of one student. The sessions opened with the professor key have no owner either, and count there. With
   `TUTOR_ACCES=obert`, then, a class that does not enter from the platform shares one allowance: use `lti`.
 - **The refusal** is a 429 with `Retry-After`, the seconds until midnight, and a message that says when they can go on.
-  The ready exercises still open.
+  The ready exercises still open. When what is left is only in progress, the 429 has no `Retry-After` and asks to wait
+  for it to end.
 
 The rule is `AllowanceKeeper` (`application/allowance_keeper.py`).
 

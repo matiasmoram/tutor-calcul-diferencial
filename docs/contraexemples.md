@@ -65,14 +65,14 @@ Twenty-nine property kinds (`domain/values/properties.py`), each with the certif
 - **Only one-variable limits are trusted.** sympy's two-variable limits are unsound: with the angle left free, the polar
   limit of $x^2y/(x^4+y^2)$ is 0, yet the limit does not exist. So partial and directional derivatives are limits of
   difference quotients in $h$, iterated limits are two one-variable limits, and a path reduces $f$ to a function of $t$.
-  A limit of a rational function is computed exactly from its lowest terms, that of its exponential from it, and that of
-  an expression continuous at the point is its value there; a bounded factor times one that tends to 0 tends to 0. Any
-  other limit is sympy's, checked against the numbers at $t=10^{-9}$ and $10^{-12}$ and, when these are not yet near it,
-  at $10^{-1000}$, where limits as slow as $1/\log t$ begin to show. When sympy has no answer for a sum, a product, a
-  power or an arctangent, its limit is taken from those of its parts. With `Abs`, `sign`, `floor`, `Max` or `Min` each
-  side is taken alone, and every jump or choice that is constant near 0 is replaced by its value. An infinite limit has
-  a sign only when it is known, and is never used as a value. The sign of an expression near 0 is that of its factors,
-  of its lowest power, or of an exact limit.
+  Rules come first, and they are exact (`_exact_limit` in `deciders/one_variable.py`): the first term of a rational or
+  analytic function and of their products and powers, the value of an expression continuous at the point, a bounded
+  factor or a logarithm times a power of $t$ that tends to 0, and the limit of a sum, a product, a power, an exponential
+  or an arctangent from those of its parts. Any other limit is sympy's, checked against the numbers at $t=10^{-9}$ and
+  $10^{-12}$ and, when these are not yet near it, at $10^{-1000}$, where limits as slow as $1/\log t$ begin to show.
+  With `Abs`, `sign`, `floor`, `Max` or `Min` each side is taken alone, and every jump or choice that is constant near 0
+  is replaced by its value. An infinite limit has a sign only when it is known, and is never used as a value. The sign
+  of an expression near 0 is that of its factors, of its lowest power, or of an exact limit.
 - **"Near 0" is a symbol, not a sample.** In the iterated limits and the crossed derivatives the variable that goes last
   is `SMALL` or its opposite, a number below every constant of the formula: $\operatorname{sign}(y)\max(0,x^2-1/100)$ is
   0 there. A corner or a jump that is crossed at values of it as near 0 as one likes, as in

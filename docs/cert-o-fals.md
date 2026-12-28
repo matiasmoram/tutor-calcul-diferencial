@@ -143,7 +143,7 @@ for the same source and difficulty share one generation.
 | `POST /api/afirmacions/sessions` | `{font, dificultat, nova, excepte}` | `session_id`, the quiz (statements and concept labels only), `generat_ara`, the focus item |
 | `GET /api/afirmacions/sessions/{id}` | — | The session as the student left it: the quiz, the hints used and, once graded, the answers and the result. The page asks for it on a reload |
 | `POST /api/afirmacions/sessions/{id}/pista/{statement_id}` | — | The hint |
-| `POST /api/afirmacions/sessions/{id}/correccio` | `{respostes: [{id, veredicte, justificacio}]}` | Grade, per-statement results and solutions, cited items of the notes |
+| `POST /api/afirmacions/sessions/{id}/correccio` | `{respostes: [{id, veredicte, justificacio}]}` | Grade, per-statement results and solutions, cited items of the notes, the result each false statement contradicts and how (`contradiu`) and where to go next (`passos`) ([architecture.md](architecture.md), Connections) |
 
 Tables: `quizzes`, `quiz_sessions`, `quiz_gradings`. Stages: `quiz_generation`, `quiz_verification` (blind solver),
 `quiz_audit`, `quiz_grading`, `quiz_extraction` (transcriber).

@@ -116,7 +116,7 @@ worker processes (default 1), `TUTOR_SYMPY_WORKER_MEMORY_MB` caps each one's mem
 |---|---|---|
 | `GET /api/contraexemples` | — | Challenges with their properties |
 | `GET /api/contraexemples/{id}` | — | Statement, hint, theory items, properties; the authored example for professors |
-| `POST /api/contraexemples/{id}/comprova` | `{funcio, valor, certificats: {<property>: {camins, fita, direccio, parcial}}}` | `superat`, `rigoros`, `veredictes`; the example once passed |
+| `POST /api/contraexemples/{id}/comprova` | `{funcio, valor, certificats: {<property>: {camins, fita, direccio, parcial}}}` | `superat`, `rigoros`, `veredictes`; the example and `passos` (where to go next, [architecture.md](architecture.md), Connections) once passed |
 
 The check endpoint is rate-limited per client, since each submission keeps sympy workers busy. Nothing is stored.
 

@@ -62,9 +62,11 @@ class Connections:
         return _chosen([*self._about_result(item, reason, order), self._in_problems(item)])
 
     def after_quiz(self, source_id: str, failed: Sequence[TheoryItemId]) -> list[NextStep]:
-        """`source_id`: a topic or a result. `failed`: what the statements they got wrong contradict."""
+        """`source_id`: a topic or a result. `failed`: what the statements they got wrong contradict, once for each. The
+        result of the quiz goes first, and then the ones failed more times."""
         order: tuple[Activity, ...] = ("contraexemples", "errades", "ordena")
-        steps = self._one_of_each(failed, "ha_fallat", order)
+        items = sorted(dict.fromkeys(failed), key=lambda i: (i != source_id, -failed.count(i)))
+        steps = self._one_of_each(items, "ha_fallat", order)
         if source_id not in self._course.theory:
             return _chosen([*steps, NextStep(activity="exercicis", id=source_id, reason="tema")])
         item = TheoryItemId(source_id)

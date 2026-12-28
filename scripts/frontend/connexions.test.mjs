@@ -23,6 +23,8 @@ test("a step says why, in words of the subject", () => {
   assert.equal(pas("contraexemples", "mateix_resultat", definicio), "També és sobre la Definició 14.");
   assert.equal(pas("exercicis", "mateix_resultat", teorema), "Per fer servir el Teorema 6 en un problema.");
   assert.equal(pas("exercicis", "seguent"), "El següent de la llista.");
+  const primer = { activitat: "errades", motiu: "mateix_resultat", resultat: "T5.6" };
+  assert.equal(motiuDelPas({ ...primer, activitat: "ordena" }, teorema, primer), "Refés-ne la demostració.");
 });
 
 test("each activity has its address", () => {

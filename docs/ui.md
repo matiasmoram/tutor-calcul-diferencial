@@ -74,6 +74,23 @@ the same look and behaviour on every page. All of it is in `cites.js`.
 `node --test scripts/frontend/cites.test.mjs` reads the whole course and fails if a citation leads nowhere. If it is a mistake of
 the text, correct the text; if it is not a citation, add it to `AVISOS` in `contingut.mjs` with its reason.
 
+## Connections
+
+The activities lead to each other in three ways, all in `connexions.js`. Each appears once, where it is needed, in few words, and
+only when there is something ready.
+
+- **«Repassa»**, `repassa(id, why)`: after a mistake, the result it breaks and in what («A l'afirmació li falta una hipòtesi»).
+  It is a line of `.xips`, whose results look and open like a citation. When the data does not say which result it is,
+  there is nothing: never the likely one. Of a step of Troba l'error the sheet only says what it rests on, and that is what the
+  line says («Aquest pas es recolza en»).
+- **«I ara?»**, `iAra(passos)`: at the end of an activity, at most two ways on, each to a different activity and with its reason.
+  The server chooses them; the page only writes them. It is not «recommended for you»: it follows from what was just done.
+- **«Per practicar-ho»**, `perPracticar(id)`: one line under a result, the same in Teoria, in the map and in a card of the dock.
+  Several things of a kind are a button with how many, that shows their names. From a work half done they open in another tab.
+
+What is asked for before time is not hidden by the page: the server does not send it ([architecture.md](architecture.md),
+Connections). To add an activity: its words and address in `connexions.js`, and its place in the order in `core/connections`.
+
 ## Mathematics
 
 - Course text at 18 px with 1.55 of leading and at most `--measure` wide.

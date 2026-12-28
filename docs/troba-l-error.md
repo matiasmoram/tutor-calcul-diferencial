@@ -48,7 +48,7 @@ layouts have separate pools of ready documents.
 4. They can ask for the part's hint («Pista (−15 %)»), which lowers that part's score. Submitting grades that part and
    shows its error, correction and feedback, then the correct text of the clean parts up to the next flawed part, which
    opens. After the last flawed part comes the final result: the score, the score of each part, the totals and the whole
-   correct resolution, and for a problem a link to solve it with the tutor.
+   correct resolution, and at most two ways on ([architecture.md](architecture.md), Connections): for a problem, first, to solve it with the tutor.
 5. In the theory activity, the original item of the notes is shown at the end. Until then only its label is shown: its
    original statement is the answer key, and the citations of that item are plain text.
 
@@ -283,13 +283,13 @@ document, `primer_fragment` being the number of the part's first one, and annota
 
 **Part correction** (`.../parts/{part}/correccio`): `part` must be a flawed part and the next one not yet graded. The
 response has the grading JSON of Document sencer restricted to the part (`nota`, `trobats`, `total`,
-`falsos_positius`, `anotacions`, `errors`, `resum`, `crida`) plus `part`, `correcte` (the part's correct fragments)
-and:
+`falsos_positius`, `anotacions`, `errors`, `resum`, `crida`) plus `part`, `correcte` (the part's correct fragments),
+`teoria` (what the sheet says its step rests on, or nothing: `step_theory`) and:
 
 - `seguent`: the next part to review, in the shape of `actual`; `null` after the last one;
 - `final`, after the last one only: `{nota, trobats, total, falsos_positius, parts: [{part, nota, pista}], resolucio:
-  [{part, fragments}], original?}`. `resolucio` is the whole correct resolution; `original` (theory) is the item of
-  the notes.
+  [{part, fragments}], original?, passos}`. `resolucio` is the whole correct resolution; `original` (theory) is the item of
+  the notes, and `passos`, where to go next.
 
 A part with nothing marked is graded 0 with no model call.
 

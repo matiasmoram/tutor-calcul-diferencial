@@ -101,6 +101,8 @@ def test_after_a_quiz_what_was_failed_goes_first() -> None:
         ("contraexemples", CHALLENGE.id, "ha_fallat"),
         ("errades", "T2.23", "ha_fallat"),
     ]
+    assert connections.after_quiz("tema-5", [SCHWARZ, WEIERSTRASS, WEIERSTRASS])[0].item == WEIERSTRASS
+    assert connections.after_quiz("T5.6", [WEIERSTRASS, WEIERSTRASS, SCHWARZ])[0].item == SCHWARZ
     assert _where(connections.after_quiz("T2.23", [])) == [
         ("errades", "T2.23", "mateix_resultat"),
         ("ordena", "weierstrass", "mateix_resultat"),

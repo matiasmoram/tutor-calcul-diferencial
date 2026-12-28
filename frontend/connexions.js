@@ -7,8 +7,8 @@
    perPracticar()  under a result of the notes: what there is about it
 
    The server decides what there is to say (core/connections): it comes with the reply that corrects or closes something, so
-   the page has nothing to show before time. Shares el(), math(), theoryButton() and etiquetaCurta() with app.js, and
-   entradaCitada(), nomExercici() and llegeixUnCop() with cites.js. */
+   the page has nothing to show before time. Shares el(), math() and theoryButton() with app.js, nomMapa() with mapa.js, and
+   entradaCitada(), linkCitations(), nomExercici() and llegeixUnCop() with cites.js. */
 
 /* ---------- words ---------- */
 
@@ -41,13 +41,15 @@ function ambArticle(etiqueta) {
   return `${/^[OE]/.test(curta) ? "l'" : /^(Definició|Proposició|Nota)/.test(curta) ? "la " : "el "}${curta}`;
 }
 
-function motiuDelPas({ activitat, motiu }, it = null) {
+function motiuDelPas({ activitat, motiu, resultat }, it = null, anterior = null) {
+  // `anterior`: the step above. The same cause is not said twice.
   if (!it) return MOTIUS[motiu];
   if (activitat === "ordena" && motiu === "altra_part") return MOTIUS.altra_part;
   if (activitat === "exercicis") return `Per fer servir ${ambArticle(it.etiqueta)} en un problema.`;
   // A definition has no limits to show: that it is the same one is reason enough.
-  const que = activitat === "contraexemples" && it.tipus === "definicio" ? "" : `: ${PASSOS[activitat].que}`;
-  return `${CAUSES[motiu]} ${ambArticle(it.etiqueta)}${que}.`;
+  const que = activitat === "contraexemples" && it.tipus === "definicio" ? "" : PASSOS[activitat].que;
+  if (que && anterior?.motiu === motiu && anterior.resultat === resultat) return `${que[0].toUpperCase()}${que.slice(1)}.`;
+  return `${CAUSES[motiu]} ${ambArticle(it.etiqueta)}${que && `: ${que}`}.`;
 }
 
 function adrecaDe(activitat, id) {
@@ -61,7 +63,7 @@ function titolDelPas({ activitat, id, motiu, titol }, it) {
   const tema = id.replace("tema-", "Tema ");
   if (activitat === "exercicis") return EXERCICI.test(id) ? nomExercici(id).curt : `Exercicis del ${tema}`;
   if (!it) return `${PASSOS[activitat].nom}: ${tema}`;
-  return `${PASSOS[activitat].nom}: ${titol || it.nom || etiquetaCurta(it.etiqueta)}`;
+  return `${PASSOS[activitat].nom}: ${titol || nomMapa(it)}`;
 }
 
 /* ---------- the pieces ---------- */
@@ -84,8 +86,9 @@ function iAra(passos) {
   const files = (passos || []).map((p) => ({ p, it: p.resultat && entradaCitada(p.resultat) })).filter(({ p, it }) => it || !p.resultat);
   if (!files.length) return null;
   return el("section", { class: "i-ara" }, el("h2", { text: "I ara?" }),
-    el("ul", {}, ...files.map(({ p, it }) => el("li", {},
-      math(el("a", { href: adrecaDe(p.activitat, p.id), text: titolDelPas(p, it) })), el("p", { text: motiuDelPas(p, it) })))));
+    el("ul", {}, ...files.map(({ p, it }, i) => el("li", {},
+      math(el("a", { href: adrecaDe(p.activitat, p.id), text: titolDelPas(p, it) })),
+      linkCitations(el("p", { text: motiuDelPas(p, it, files[i - 1]?.p) }), it?.tema)))));
 }
 
 function perPracticar(id, { exercicis = true } = {}) {

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from core.mistakes.application.mistake_exercise_generator import MistakeExerciseGenerator
-from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
+from core.mistakes.application.parted_mistake_exercise_generator import PROPOSALS, PartedMistakeExerciseGenerator
 from core.mistakes.domain.entities.mistake_exercise import MistakeExercise
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
@@ -79,8 +79,12 @@ async def test_pregenerate_errades_per_parts_reports_attempts_calls_and_tokens(
     calls = pregenerate_errades.CallLog(
         ScriptedLLMClient(
             {
-                Stage.MISTAKES_GENERATION: [written(), PART_ERRORS[2], PART_ERRORS[3]],
-                Stage.MISTAKES_VERIFICATION: [resolution_checked(True), PART_FOUND[2], PART_FOUND[3]],
+                Stage.MISTAKES_GENERATION: [written(), *[PART_ERRORS[2]] * PROPOSALS, *[PART_ERRORS[3]] * PROPOSALS],
+                Stage.MISTAKES_VERIFICATION: [
+                    resolution_checked(True),
+                    *[PART_FOUND[2]] * PROPOSALS,
+                    *[PART_FOUND[3]] * PROPOSALS,
+                ],
             }
         )
     )
@@ -95,7 +99,7 @@ async def test_pregenerate_errades_per_parts_reports_attempts_calls_and_tokens(
     assert "resolució correcta (A):\n    intent 1: validacio=[] discrepancies=[]" in out
     assert "part 2 «Acotar el quocient» (B, C)" in out and "correcte: Com que $x^4 \\le x^4+y^2$" in out
     assert "ERROR e2 @[6] (calcul) «el límit és $1$»" in out
-    usage = "calls 6 (mistakes_generation 3, mistakes_verification 3); tokens in 60 (cached 0), out 12"
+    usage = "calls 14 (mistakes_generation 7, mistakes_verification 7); tokens in 140 (cached 0), out 28"
     assert f"{usage}; cost $0.0000 (no price for scripted); wall " in out
     assert f"saved {document.id}" in out and out.count("FAILED") == 1
 

@@ -56,8 +56,7 @@ class PartCorrupter(Protocol):
         resolution: Resolution,
         part: int,
         difficulty: Difficulty,
-        rejections: list[str],
-        plan: CorruptionPlan | None = None,
+        plan: CorruptionPlan,
     ) -> tuple[CorruptionDraft, ModelUsage]:
         """One error put into part `part` of the correct resolution, as small edits of its text. `plan`: the kind to
         prefer and the kinds planned for the other flawed parts."""

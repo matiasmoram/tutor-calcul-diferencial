@@ -150,7 +150,6 @@ def resolution_verification_problems(resolution: Resolution, report: ResolutionR
 
 
 class CorruptionCheck(BaseModel):
-    unfit: bool  # the model found no believable error in a part that can be swapped: another part is chosen
     flawed_fragments: list[str]
     mistake: DeclaredMistake | None
     problems: list[str]  # empty: valid
@@ -229,22 +228,6 @@ def _on_edit(span: tuple[int, int], start: int, end: int) -> bool:
     return span[0] <= start <= span[1]
 
 
-def _unfit(clean: list[str], statement: bool, required: bool) -> CorruptionCheck:
-    """The writer says the part admits no error: another part is tried, or the answer is rejected if it has to be this."""
-    if not required:
-        return CorruptionCheck(
-            unfit=True, flawed_fragments=clean, mistake=None, problems=["la part no és apta per a un error"]
-        )
-    reason = (
-        "l'enunciat sempre admet un error («apte» ha de ser true): fes-lo fals canviant-ne una hipòtesi, la "
-        "conclusió, un quantificador o una desigualtat"
-        if statement
-        else "aquesta part ha de tenir un error («apte» ha de ser true): fes un error versemblant en un càlcul, "
-        "una regla o una justificació d'aquesta part"
-    )
-    return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=[reason])
-
-
 def _field_problems(draft: CorruptionDraft) -> list[str]:
     problems: list[str] = []
     for field, value in (
@@ -268,16 +251,15 @@ def check_corruption(
     first_fragment: int,
     mistake_id: str,
     theory: bool,
-    required: bool = False,
 ) -> CorruptionCheck:
     """Stage B, by code. `clean`: the part's correct fragments; `first_fragment`: the document-wide number of its
-    first one, which numbers the declared error like every fragment of the document. `required`: the part cannot be
-    swapped (theory's statement, or no unused part is left), so answering it unfit is a rejected attempt."""
+    first one, which numbers the declared error like every fragment of the document."""
     if draft.fit is False:
-        return _unfit(clean, statement=theory and first_fragment == 1, required=required)
+        reason = "l'autor no hi troba cap error versemblant («apte» és fals)"
+        return CorruptionCheck(flawed_fragments=clean, mistake=None, problems=[reason])
     edits, problems = _edits(clean, draft)
     if problems:
-        return CorruptionCheck(unfit=False, flawed_fragments=clean, mistake=None, problems=problems)
+        return CorruptionCheck(flawed_fragments=clean, mistake=None, problems=problems)
 
     flawed = _apply(clean, edits)
     problems += fragment_problems(flawed)
@@ -314,7 +296,7 @@ def check_corruption(
             correction=draft.correction,
             hint=draft.hint,
         )
-    return CorruptionCheck(unfit=False, flawed_fragments=flawed, mistake=mistake, problems=problems)
+    return CorruptionCheck(flawed_fragments=flawed, mistake=mistake, problems=problems)
 
 
 def _inherited(finding: VerifierFinding, mistake: DeclaredMistake, clean: list[str], flawed: list[str]) -> bool:

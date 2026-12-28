@@ -8,7 +8,7 @@ from core.mistakes.application.annotations_grader import GRADING_CLAIM_TIMEOUT_S
 from core.mistakes.application.availability_lister import AvailabilityLister
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
-from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
+from core.mistakes.application.parted_mistake_exercise_generator import PROPOSALS, PartedMistakeExerciseGenerator
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_exercise import MistakeExercise
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading
@@ -369,8 +369,11 @@ async def test_a_missing_per_parts_document_is_generated_by_the_parted_generator
 ) -> None:
     llm = ScriptedLLMClient(
         {
-            Stage.MISTAKES_GENERATION: [written(), PART2_ERROR],
-            Stage.MISTAKES_VERIFICATION: [resolution_checked(True), part_checked(finding(1, "x^4 \\ge"))],
+            Stage.MISTAKES_GENERATION: [written(), *[PART2_ERROR] * PROPOSALS],
+            Stage.MISTAKES_VERIFICATION: [
+                resolution_checked(True),
+                *[part_checked(finding(1, "x^4 \\ge"))] * PROPOSALS,
+            ],
         }
     )
     w = Wiring(session_provider, llm, parted=parted_generator(llm, seed=seed_choosing(2, 1)))
@@ -382,7 +385,7 @@ async def test_a_missing_per_parts_document_is_generated_by_the_parted_generator
     assert started.document.flawed_parts == [2]
     assert await w.lister.availability("per_parts") == {"t2-4c": {"facil": 1}}
     assert not await w.starter.needs_generation(request)
-    assert llm.calls(Stage.MISTAKES_GENERATION) == 2
+    assert llm.calls(Stage.MISTAKES_GENERATION) == 1 + PROPOSALS
 
 
 async def test_without_a_parted_generator_per_parts_documents_are_only_served_ready(

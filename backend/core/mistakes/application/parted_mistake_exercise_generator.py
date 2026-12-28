@@ -251,8 +251,8 @@ class PartedMistakeExerciseGenerator:
         earlier = resolution.parts[: part - 1]
         first = resolution.first_fragment(part)
         theory = isinstance(source, TheorySource)
-        draft, generation_call = await self._corrupter.corrupt(source, resolution, part, difficulty, [], plan)
-        check = check_corruption(clean.fragments, draft, first, "e1", theory, required=True)
+        draft, generation_call = await self._corrupter.corrupt(source, resolution, part, difficulty, plan)
+        check = check_corruption(clean.fragments, draft, first, "e1", theory)
         if check.mistake is None:
             attempt = GenerationAttempt(attempt=number, generation=generation_call, validation=check.problems)
             return _Proposal(attempt, check.problems, [], check.flawed_fragments)

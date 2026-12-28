@@ -178,8 +178,8 @@ def test_assign_picks_the_parts_by_the_seed_and_briefs_the_corruption_writer(
     clean = resolution()
     assert prompts.PART_CORRUPTION_SYSTEM in text
     assert prompts.corruption_context(problem_source(), clean) in text
-    assert prompts.corruption_user(clean, 2, "normal", []) in text
-    assert prompts.corruption_user(clean, 3, "normal", []) in text and "### Part 1" not in text
+    assert prompts.corruption_user(clean, 2, "normal") in text
+    assert prompts.corruption_user(clean, 3, "normal") in text and "### Part 1" not in text
     assert '"canvis"' in text and 'the document {"id": "t2-4c", "dificultat": "normal"}' in text
     theory_brief = (tmp_path / "lot.brief.T3.21.normal.md").read_text(encoding="utf-8")
     assert prompts.THEORY_PART_CORRUPTION_SYSTEM in theory_brief and "### Part 1" in theory_brief
@@ -234,7 +234,8 @@ def test_validate_runs_stage_b_gates_on_per_parts_documents(tmp_path: Path, caps
     out = capsys.readouterr().out
     assert "parts_amb_error must be the parts its llavor picks: [2, 3]" in out
     assert "part 2: l'«original» del canvi 1 ha d'aparèixer exactament una vegada" in out
-    assert "part 3: no corruption written" in out and "part 2: la part no és apta per a un error" in out
+    assert "part 3: no corruption written" in out
+    assert "part 2: l'autor no hi troba cap error versemblant" in out
     assert "1 ok, 4 with problems" in out
 
 

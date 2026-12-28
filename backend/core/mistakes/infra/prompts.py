@@ -346,7 +346,7 @@ def resolution_check_system(source: MistakeSource) -> str:
 
 def clean_resolution(source: MistakeSource, resolution: Resolution) -> str:
     """The correct resolution, every part with its fragments numbered inside the part. A pure function of the
-    resolution: byte-identical for every part corrupted and every retry, so it is cached with the reference."""
+    resolution: byte-identical for every part corrupted and every proposal, so it is cached with the reference."""
     tag = "document_correcte" if isinstance(source, TheorySource) else "resolucio_correcta"
     parts = "\n\n".join(f"Part {i} — {p.title}\n{numbered(p.fragments)}" for i, p in enumerate(resolution.parts, 1))
     return f"<{tag}>\n{parts}\n</{tag}>"
@@ -361,12 +361,9 @@ def corruption_system(source: MistakeSource) -> str:
 
 
 def corruption_user(
-    resolution: Resolution,
-    part: int,
-    difficulty: Difficulty,
-    rejections: list[str],
-    plan: CorruptionPlan | None = None,
+    resolution: Resolution, part: int, difficulty: Difficulty, plan: CorruptionPlan | None = None
 ) -> str:
+    """Without a plan (a batch written offline) the author chooses the kind."""
     p = resolution.parts[part - 1]
     n = len(p.fragments)
     user = (
@@ -384,7 +381,7 @@ def corruption_user(
                 f"\nEls altres errors del document són a: {others}. L'error d'aquesta part ha de ser de naturalesa "
                 "diferent."
             )
-    return user + _rejected(rejections)
+    return user
 
 
 def judgement_user(earlier: list[ResolutionPart], clean: ResolutionPart, flawed: list[str], quote: str) -> str:

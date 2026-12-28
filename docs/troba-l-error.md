@@ -88,15 +88,14 @@ the document.
 | Stage | Kind | What it does |
 |---|---|---|
 | A. Correct resolution | LLM writer, code gates (`check_resolution`), blind LLM check | Writes the whole correct resolution in parts. Up to 3 attempts, regenerating with the reasons |
-| B. Corruption | LLM corrupter, code gates (`check_corruption`) | For each chosen part, one error as small edits of its correct text, applied by code |
+| B. Corruption | LLM corrupter, code gates (`check_corruption`) | For each chosen part, `PROPOSALS` (3) errors asked for at once, each as small edits of its correct text, applied by code |
 | C. Part check | Blind LLM check, code (`part_verification_problems`) | Checks the corrupted part with the earlier parts as correct context |
 | C. Judgement | LLM judge, code (`judgement_problems`) | Says how likely a student is to make that error in that step. Runs beside the part check |
 
 The part check also says how the error is seen: `raonant` (ideas have to be combined), `recordant_un_enunciat` (a word
 changed in something known by heart) or `comparant_textos` (it contradicts text already written). The last one is always
-rejected, except in a theory statement. The second one is rejected at `normal` and `dificil`, except on the last attempt.
-What the check finds wrong after the planted error, in text the edits left alone, counts as its consequence. When a part
-gives no verified error and no unused part is left, the document goes out with the errors that were verified, at least one.
+rejected, except in a theory statement. The second one makes the error a weak one at `normal` and `dificil` (see Proposals).
+What the check finds wrong after the planted error, in text the edits left alone, counts as its consequence.
 
 Stage A gates, in code:
 
@@ -119,8 +118,9 @@ Stage B: the corrupter answers `apte` (fit), up to 3 `canvis` (`fragment`, `orig
 - the quote is located on the edited text, on the first edit.
 
 The model does not write the corrupted text: code applies the edits to the correct one, so everything outside the
-edits is identical. Each corrupter is told a distinct preferred `tipus`, planned by code before the chains run (for
-the theory statement, one of `hipotesi`, `conclusio`, `quantificador`, `implicacio`, `desigualtat`).
+edits is identical. Each corrupter is told a preferred `tipus`, distinct from those of the other parts, planned by code
+before the chains run, once per proposal (for the theory statement, one of `hipotesi`, `conclusio`, `quantificador`,
+`implicacio`, `desigualtat`).
 
 Stage C: a verifier that never sees the declared error reads the earlier parts (correct) and the corrupted part. Code
 requires that it:
@@ -132,18 +132,40 @@ requires that it:
 
 The judge is not blind: it reads the earlier parts, the correct part, the part with the error and the quote. It is not
 asked whether the error is one (the part check says that), only how plausible it is (`versemblanca`, 1 to 5) and whether
-it is seen without understanding the step (`evident`). Code rejects an error below `MIN_PLAUSIBILITY` (4) and, at `normal`
-and `dificil`, an evident one, except on the last attempt. A real error that the judge rejects is kept: if no attempt
-gives a better one, the chain hands over the most plausible of them, because a dull exercise is better than none.
+it is seen without understanding the step (`evident`). An error below `MIN_PLAUSIBILITY` (4) is weak, and so is an evident
+one at `normal` and `dificil`.
 
-The reasons of a rejection, from the check or from the judge, go back to stage B.
+**Proposals.** The three errors proposed for a part are written, checked and judged independently, all at the same time.
+Code drops those that are not sound (stage B gates, part check) and keeps the most plausible of the rest. Nothing goes
+back to the corrupter: an error rewritten with the reasons of its rejection was worse than a new one (see
+Measurements).
 
-**Chains and retries.** The k parts are corrupted in parallel, each from the correct text, so their errors never
-compound. A chain tries its part up to 3 times (B then C, with the reasons of the last rejection). A part that keeps
-failing, or that the corrupter answers is unfit, is swapped for an unused part of the reserve (shared by the
-chains). The theory statement is never swapped and cannot be answered unfit: if it fails or the reserve is empty,
-the generation fails (503). The whole generation runs under the same deadline as above. Every stage's attempts are
-stored with the resolution (stage A) and with each flawed part (B and C).
+A part without a good error, or with only weak ones, is swapped for an unused part of the reserve, which the chains
+share. When the reserve is empty the document goes out with fewer errors. A weak error goes out only if the document
+would have none, or if it is the one of a theory statement. The statement is never swapped: it gets up to three rounds of
+proposals while none is sound. With no sound error at all the generation fails (503).
+
+The k parts are corrupted in parallel, each from the correct text, so their errors never compound. The whole generation
+runs under the same deadline as above. Every stage's attempts, with all the proposals of a part, are stored with the
+resolution (stage A) and with each flawed part (B and C).
+
+### Measurements
+
+Each change was compared, on the same sources at `dificil`, with the generator in use until December 2026: one error at a
+time, asked for again with the reasons of the rejection, and no judge. Two reviewers scored the errors without knowing
+which version had written them. An error had to be rewritten when it was stuck onto a finished step, artificial,
+off level or outside the course.
+
+| Change | Sources | To rewrite, before and after | Kept |
+|---|---|---|---|
+| Asking for natural errors in the instructions | Tema 4 | no difference (p = 0.61) | no |
+| Judge, asking again with its reasons | 34, Tema 4 | 41 % and 42 % (p = 0.88) | no |
+| Three proposals, judged, the best one kept | 41, Tema 3 | 55 % and 42 % (p = 0.04), a difference seen by one reviewer only | repeated before deciding |
+| The same, repeated with two other reviewers | 31, Tema 2 | 64 % and 34 % (p < 0.001) | yes |
+
+In the repetition the level was right in 78 % and 87 % of the errors, and the errors were natural in 44 % and 69 %. The cost
+is about three times as many calls (31 against 10 for a document) and output tokens (32,000 against 12,000), and fewer
+errors per document: 2.0 against 2.9. The time is the same (median 57 s against 55 s), because the proposals run at once.
 
 ## Gates
 
@@ -313,4 +335,8 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   dependence the verifier misses can survive.
 - The grader judges explanations in free text; only placement and arithmetic are deterministic.
 - A problem with a single-step solution sheet is not available as Pas a pas.
-- Live generation takes about 30 to 100 seconds and costs money, which is why students are served from the ready pool.
+- About one in three generated errors would still be rewritten by a careful author. The usual faults are a claim stuck onto
+  a finished step, a hint that gives the counterexample away and an imprecise `tipus`. Documents are
+  reviewed before they join the ready pool; the ones generated live are not.
+- Live generation of a Pas a pas document takes about a minute (up to two) and some thirty calls, which is why students
+  are served from the ready pool.

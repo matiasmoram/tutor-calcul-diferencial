@@ -1,0 +1,229 @@
+{
+  "id": "897356423513",
+  "exercici": "t5-4",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Valor al punt",
+      "pas": "valor",
+      "fragments": [
+        "En el punt $(0,1)$, l'argument del logaritme és $1+0^2+0\\cdot1+1^2=2$, mentre que $g(0,1)=0$ i, per tant, $\\int_0^{g(0,1)}f(t)\\,dt=\\int_0^0f(t)\\,dt=0$. Així, $F(0,1)=\\log 2$."
+      ]
+    },
+    {
+      "titol": "Taylor del logaritme",
+      "pas": "part_log",
+      "fragments": [
+        "Posem $v=y-1$ i considerem $L(x,y)=\\log(1+x^2+xy+y^2)$. Substituint $y=1+v$, obtenim $1+x^2+x(1+v)+(1+v)^2=2+w$, on $w=x+2v+x^2+xv+v^2$.",
+        "Pel desenvolupament de Taylor del logaritme al voltant de $2$, tenim $\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{8}+O_3$. Fins a grau dos, $w^2=(x+2v)^2+O_3=x^2+4xv+4v^2+O_3$.",
+        "Aleshores, $L(x,y)=\\log 2+\\frac{x}{2}+v+\\frac{x^2+xv+v^2}{2}-\\frac{x^2+4xv+4v^2}{8}+O_3$, i els termes en $xv$ i $v^2$ es cancel·len. Per tant, el polinomi de Taylor de grau dos d'aquesta part és $P_{2,L}(x,y)=\\log 2+\\frac{x}{2}+(y-1)+\\frac{3}{8}x^2$."
+      ],
+      "fragments_errats": [
+        "Posem $v=y-1$ i considerem $L(x,y)=\\log(1+x^2+xy+y^2)$. Substituint $y=1+v$, obtenim $1+x^2+x(1+v)+(1+v)^2=2+w$, on $w=x+2v+x^2+xv+v^2$.",
+        "Pel desenvolupament de Taylor del logaritme al voltant de $2$, tenim $\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{2}+O_3$. Fins a grau dos, $w^2=(x+2v)^2+O_3=x^2+4xv+4v^2+O_3$.",
+        "Aleshores, $L(x,y)=\\log 2+\\frac{x}{2}+v+\\frac{x^2+xv+v^2}{2}-\\frac{x^2+4xv+4v^2}{2}+O_3$. Per tant, el polinomi de Taylor de grau dos d'aquesta part és $P_{2,L}(x,y)=\\log 2+\\frac{x}{2}+(y-1)-\\frac32x(y-1)-\\frac32(y-1)^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{2}+O_3$",
+        "inici": 69,
+        "fi": 117,
+        "tipus": "calcul",
+        "explicacio": "La segona derivada de $\\log s$ és $-\\frac{1}{s^2}$, que a $s=2$ val $-\\frac14$. El coeficient de $w^2$ és la meitat d'aquest valor, $-\\frac18$, i no $-\\frac12$.",
+        "correccio": "Cal escriure $\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{8}+O_3$; així s'obté $P_{2,L}(x,y)=\\log 2+\\frac{x}{2}+(y-1)+\\frac{3}{8}x^2$.",
+        "pista": "Calcula la primera i la segona derivada de $\\log s$ a $s=2$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\log(2+w)=\\log 2+\\frac{w}{2}-\\frac{w^2}{2}+O_3$",
+            "gravetat": "error",
+            "explicacio": "La segona derivada de $\\log s$ és $-\\frac{1}{s^2}$, que a $s=2$ val $-\\frac14$. El coeficient de $w^2$ és la meitat d'aquest valor, $-\\frac18$, i no $-\\frac12$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Taylor de la part integral",
+      "pas": "part_integral",
+      "fragments": [
+        "Definim $\\Phi(s)=\\int_0^s f(t)\\,dt$ i $G(x,y)=\\Phi(g(x,y))$. Pel teorema fonamental del càlcul, $\\Phi'(s)=f(s)$ i $\\Phi''(s)=f'(s)$, de manera que la regla de la cadena dona $G_i=f(g)g_i$.",
+        "Derivant novament, amb $G_{ij}$ entès com derivar primer respecte de la variable $i$ i després respecte de la variable $j$, obtenim $G_{ij}=f'(g)g_i g_j+f(g)g_{ij}$. Com que $g(0,1)=0$, $f(0)=1$ i $Jg(0,1)=(2\\ \\ -3)$, resulta $JG(0,1)=f(0)Jg(0,1)=(2\\ \\ -3)$.",
+        "Per a la hessiana, $HG(0,1)=f'(0)\\nabla g(0,1)^T\\nabla g(0,1)+f(0)Hg(0,1)=-\\frac18\\begin{pmatrix}4&-6\\\\-6&9\\end{pmatrix}+\\begin{pmatrix}3/4&5/4\\\\5/4&5/4\\end{pmatrix}=\\begin{pmatrix}1/4&2\\\\2&1/8\\end{pmatrix}$.",
+        "Com que $G(0,1)=\\Phi(0)=0$, la fórmula de Taylor dona $P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+4x(y-1)+\\frac18(y-1)^2\\right)$. Per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi(s)=\\int_0^s f(t)\\,dt$ i $G(x,y)=\\Phi(g(x,y))$. Pel teorema fonamental del càlcul, $\\Phi'(s)=f(s)$ i $\\Phi''(s)=f'(s)$, de manera que la regla de la cadena dona $G_i=f(g)g_i$.",
+        "Derivant novament, amb $G_{ij}$ entès com derivar primer respecte de la variable $i$ i després respecte de la variable $j$, obtenim $G_{ij}=f'(g)g_i g_j+f(g)g_{ij}$. Com que $g(0,1)=0$, $f(0)=1$ i $Jg(0,1)=(2\\ \\ -3)$, resulta $JG(0,1)=f(0)Jg(0,1)=(2\\ \\ -3)$.",
+        "Per a la hessiana, $HG(0,1)=f'(0)\\nabla g(0,1)^T\\nabla g(0,1)+f(0)Hg(0,1)=-\\frac18\\begin{pmatrix}4&-6\\\\-6&9\\end{pmatrix}+\\begin{pmatrix}3/4&5/4\\\\5/4&5/4\\end{pmatrix}=\\begin{pmatrix}1/4&2\\\\2&1/8\\end{pmatrix}$.",
+        "Com que $G(0,1)=\\Phi(0)=0$, la fórmula de Taylor dona $P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+2x(y-1)+\\frac18(y-1)^2\\right)$. Per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+x(y-1)+\\frac1{16}(y-1)^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "la fórmula de Taylor dona $P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+2x(y-1)+\\frac18(y-1)^2\\right)$",
+        "inici": 28,
+        "fi": 132,
+        "tipus": "calcul",
+        "explicacio": "La forma quadràtica associada a la hessiana conté tant el terme d'índex $(1,2)$ com el d'índex $(2,1)$. Com que tots dos valen $2x(y-1)$, dins del parèntesi el terme mixt ha de ser $4x(y-1)$, no $2x(y-1)$.",
+        "correccio": "Cal escriure $P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+4x(y-1)+\\frac18(y-1)^2\\right)$ i, per tant, el coeficient final de $x(y-1)$ és $2$.",
+        "pista": "En la suma $\\frac12\\sum_{i,j=1}^2G_{ij}h_ih_j$, quins termes corresponen als parells $(i,j)=(1,2)$ i $(2,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1–3 són correctes. Al fragment 4 es calcula malament el terme mixt de la forma quadràtica hessiana; això produeix un coeficient final $1$ en lloc de $2$ per a $x(y-1)$.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "$P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+2x(y-1)+\\frac18(y-1)^2\\right)$",
+            "defensa": "Amb l'increment $h=(x,y-1)$ i la hessiana $HG(0,1)=\\begin{pmatrix}1/4&2\\\\2&1/8\\end{pmatrix}$, el terme quadràtic és $\\frac12h^THG(0,1)h$. En desenvolupar-lo, les dues entrades no diagonals aporten $2x(y-1)+2x(y-1)=4x(y-1)$ dins del parèntesi. Per tant, hauria de ser $\\frac12\\left(\\frac14x^2+4x(y-1)+\\frac18(y-1)^2\\right)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha comptat una sola vegada l'aportació mixta de la hessiana. En la forma quadràtica $h^THh$, les entrades $H_{12}=H_{21}=2$ contribueixen totes dues, de manera que el coeficient dins del parèntesi és $4x(y-1)$, no $2x(y-1)$."
+          },
+          {
+            "fragment": 4,
+            "cita": "Per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+x(y-1)+\\frac1{16}(y-1)^2$.",
+            "defensa": "La simplificació algebraica de l'expressió immediatament anterior és correcta: multiplicar aquell parèntesi per $\\frac12$ dona precisament els coeficients $\\frac18$, $1$ i $\\frac1{16}$. Així, el pas se segueix del que s'havia escrit, però hereta el terme mixt incorrecte. La defensa aguanta només com a deducció de l'expressió anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El coeficient final de $x(y-1)$ és incorrecte a causa de l'error anterior: ha de ser $2$, no $1$. El polinomi correcte és $2x-3(y-1)+\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30644,
+              "input_tokens": 7068,
+              "output_tokens": 3501,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4203,
+              "input_tokens": 5395,
+              "output_tokens": 384,
+              "cached_tokens": 4447
+            },
+            "problemes_verificador": [],
+            "discrepancies": [
+              "l'error declarat al fragment 4 («$G$ és de classe $\\mathcal{C}^2$, el teorema de Taylor de grau dos dona») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24642,
+              "input_tokens": 7175,
+              "output_tokens": 2716,
+              "cached_tokens": 6903
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7687,
+              "input_tokens": 5372,
+              "output_tokens": 966,
+              "cached_tokens": 4447
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "$P_{2,G}(x,y)=2x-3(y-1)+\\frac12\\left(\\frac14x^2+2x(y-1)+\\frac18(y-1)^2\\right)$",
+                "defensa": "Amb l'increment $h=(x,y-1)$ i la hessiana $HG(0,1)=\\begin{pmatrix}1/4&2\\\\2&1/8\\end{pmatrix}$, el terme quadràtic és $\\frac12h^THG(0,1)h$. En desenvolupar-lo, les dues entrades no diagonals aporten $2x(y-1)+2x(y-1)=4x(y-1)$ dins del parèntesi. Per tant, hauria de ser $\\frac12\\left(\\frac14x^2+4x(y-1)+\\frac18(y-1)^2\\right)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha comptat una sola vegada l'aportació mixta de la hessiana. En la forma quadràtica $h^THh$, les entrades $H_{12}=H_{21}=2$ contribueixen totes dues, de manera que el coeficient dins del parèntesi és $4x(y-1)$, no $2x(y-1)$."
+              },
+              {
+                "fragment": 4,
+                "cita": "Per tant, $P_{2,G}(x,y)=2x-3(y-1)+\\frac18x^2+x(y-1)+\\frac1{16}(y-1)^2$.",
+                "defensa": "La simplificació algebraica de l'expressió immediatament anterior és correcta: multiplicar aquell parèntesi per $\\frac12$ dona precisament els coeficients $\\frac18$, $1$ i $\\frac1{16}$. Així, el pas se segueix del que s'havia escrit, però hereta el terme mixt incorrecte. La defensa aguanta només com a deducció de l'expressió anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El coeficient final de $x(y-1)$ és incorrecte a causa de l'error anterior: ha de ser $2$, no $1$. El polinomi correcte és $2x-3(y-1)+\\frac18x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Sumar",
+      "pas": "sumar",
+      "fragments": [
+        "El polinomi de Taylor de $F=L+G$ és la suma dels dos polinomis calculats, de manera que $P_2(x,y)=\\log 2+\\left(\\frac12+2\\right)x+(1-3)(y-1)+\\left(\\frac38+\\frac18\\right)x^2+2x(y-1)+\\frac1{16}(y-1)^2$.",
+        "Simplificant els coeficients, obtenim finalment $P_2(x,y)=\\log 2+\\frac52x-2(y-1)+\\frac12x^2+2x(y-1)+\\frac1{16}(y-1)^2$."
+      ],
+      "fragments_errats": [
+        "El polinomi de Taylor de $F=L+G$ és la suma dels dos polinomis calculats, de manera que $P_2(x,y)=\\log 2+\\left(\\frac12+2\\right)x+(1-3)(y-1)+\\left(\\frac38+\\frac18\\right)x^2+2x(y-1)+\\frac1{16}(y-1)^2$.",
+        "Simplificant els coeficients, obtenim finalment $P_2(x,y)=\\log 2+\\frac52x-2(y-1)+\\frac12x^2+2x(y-1)+\\frac1{16}(y-1)^2$. A més, l'error compleix $|F(x,y)-P_2(x,y)|\\leq K\\|(x,y-1)\\|^3$ prop de $(0,1)$ per a alguna constant $K$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "l'error compleix $|F(x,y)-P_2(x,y)|\\leq K\\|(x,y-1)\\|^3$ prop de $(0,1)$ per a alguna constant $K$",
+        "inici": 127,
+        "fi": 224,
+        "tipus": "hipotesi",
+        "explicacio": "Aquesta fita demana més regularitat: aquí $f$ només és de classe $\\mathcal{C}^1$ i $g$ de classe $\\mathcal{C}^2$. Per exemple, $h(x)=|x|^{5/2}$ és de classe $\\mathcal{C}^2$ i té $P_2=0$ a l'origen, però $\\frac{|h(x)|}{|x|^3}=|x|^{-1/2}$ no és fitat prop de $0$.",
+        "correccio": "Amb aquestes hipòtesis només es pot dir que $\\frac{F(x,y)-P_2(x,y)}{\\|(x,y-1)\\|^2}\\to0$ quan $(x,y)\\to(0,1)$.",
+        "pista": "Per a $h(x)=|x|^{5/2}$, calcula $P_2$ a l'origen i el quocient $\\frac{|h(x)|}{|x|^3}$ quan $x\\to0$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "l'error compleix $|F(x,y)-P_2(x,y)|\\leq K\\|(x,y-1)\\|^3$ prop de $(0,1)$ per a alguna constant $K$",
+            "gravetat": "error",
+            "explicacio": "Aquesta fita demana més regularitat: aquí $f$ només és de classe $\\mathcal{C}^1$ i $g$ de classe $\\mathcal{C}^2$. Per exemple, $h(x)=|x|^{5/2}$ és de classe $\\mathcal{C}^2$ i té $P_2=0$ a l'origen, però $\\frac{|h(x)|}{|x|^3}=|x|^{-1/2}$ no és fitat prop de $0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula adequadament el valor al punt, els desenvolupaments de Taylor de la part logarítmica i de la part integral, aplica correctament la regla de la cadena en les derivades primeres i segones, incorpora el factor \\frac12 de la forma quadràtica hessiana i suma correctament els dos polinomis.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8506,
+          "input_tokens": 4051,
+          "output_tokens": 1402,
+          "cached_tokens": 4048
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2626,
+          "input_tokens": 4847,
+          "output_tokens": 227,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413129.6209993
+}

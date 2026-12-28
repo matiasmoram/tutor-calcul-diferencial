@@ -1,0 +1,208 @@
+{
+  "id": "697a61649463",
+  "exercici": "T5.23",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$ una funció diferenciable en $\\mathbf{a}\\in\\Omega$. Si $\\mathbf{a}$ és un màxim o un mínim local de $f$, aleshores $\\mathbf{a}$ és un punt crític de $f$, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$ una funció diferenciable en $\\mathbf{a}\\in\\Omega$. Si $\\mathbf{a}$ és un màxim o un mínim local de la restricció de $f$ a una recta que passa per $\\mathbf{a}$, aleshores $\\mathbf{a}$ és un punt crític de $f$, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "mínim local de la restricció de $f$ a una recta que passa per $\\mathbf{a}$, aleshores $\\mathbf{a}$ és un punt crític",
+        "inici": 161,
+        "fi": 277,
+        "tipus": "hipotesi",
+        "explicacio": "Ser un extrem només al llarg d'una recta no obliga a anul·lar les derivades en les altres direccions. Per exemple, per a $f(x,y)=y$ i $\\mathbf{a}=(0,0)$, la restricció a l'eix $x$ és constant i té un extrem local en l'origen, però $Df(0,0)=(0\\ 1)\\neq(0\\ 0)$.",
+        "correccio": "Els apunts exigeixen que $\\mathbf{a}$ sigui un màxim o un mínim local de $f$ en tot l'obert $\\Omega$; així, és un extrem de cada restricció coordenada i totes les derivades parcials s'anul·len.",
+        "pista": "Per a $f(x,y)=y$ en $\\mathbb{R}^2$, què val la restricció a l'eix $x$ i quin és el diferencial de $f$ en l'origen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals per a dimensions $n\\geq 2$: cal que $\\mathbf{a}$ sigui un extrem local de $f$, no només de la seva restricció a una recta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $\\mathbf{a}$ és un màxim o un mínim local de la restricció de $f$ a una recta que passa per $\\mathbf{a}$, aleshores $\\mathbf{a}$ és un punt crític de $f$",
+            "defensa": "Un extrem de la restricció a una recta només força que la derivada direccional en la direcció d'aquesta recta sigui zero. Això no obliga que totes les derivades parcials s'anul·lin. Per exemple, en $\\mathbb{R}^2$, prenent $f(x,y)=y$, $\\mathbf{a}=(0,0)$ i la recta $y=0$, la restricció és constant i, per tant, $\\mathbf{a}$ n'és alhora màxim i mínim local; tanmateix, $Df(0,0)=(0\\ 1)\\neq(0\\ 0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi que $\\mathbf{a}$ sigui un extrem local de $f$ en l'obert per la condició molt més feble que sigui un extrem de la restricció a una sola recta. Aquesta condició només controla una direcció i no permet concloure que $Df(\\mathbf{a})=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 19101,
+              "input_tokens": 3873,
+              "output_tokens": 2232,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4425,
+              "input_tokens": 1852,
+              "output_tokens": 503,
+              "cached_tokens": 1647
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $\\mathbf{a}$ és un màxim o un mínim local de la restricció de $f$ a una recta que passa per $\\mathbf{a}$, aleshores $\\mathbf{a}$ és un punt crític de $f$",
+                "defensa": "Un extrem de la restricció a una recta només força que la derivada direccional en la direcció d'aquesta recta sigui zero. Això no obliga que totes les derivades parcials s'anul·lin. Per exemple, en $\\mathbb{R}^2$, prenent $f(x,y)=y$, $\\mathbf{a}=(0,0)$ i la recta $y=0$, la restricció és constant i, per tant, $\\mathbf{a}$ n'és alhora màxim i mínim local; tanmateix, $Df(0,0)=(0\\ 1)\\neq(0\\ 0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi que $\\mathbf{a}$ sigui un extrem local de $f$ en l'obert per la condició molt més feble que sigui un extrem de la restricció a una sola recta. Aquesta condició només controla una direcció i no permet concloure que $Df(\\mathbf{a})=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Restricció a les coordenades",
+      "pas": "",
+      "fragments": [
+        "Com que $\\Omega$ és obert i $\\mathbf{a}\\in\\Omega$, existeix $\\epsilon>0$ prou petit perquè, per a cada $i=1,\\ldots,n$, puguem considerar $g_i:(a_i-\\epsilon,a_i+\\epsilon)\\to\\mathbb{R}$ definida per $g_i(x)=f(a_1,\\ldots,a_{i-1},x,a_{i+1},\\ldots,a_n)$.",
+        "La diferenciabilitat de $f$ en $\\mathbf{a}$ implica que $g_i$ és derivable en $a_i$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$. Així, hem establert la relació entre les derivades de les restriccions $g_i$ i les derivades parcials de $f$ en $\\mathbf{a}$."
+      ],
+      "fragments_errats": [
+        "Com que $\\Omega$ és obert i $\\mathbf{a}\\in\\Omega$, existeix $\\epsilon>0$ prou petit perquè, per a cada $i=1,\\ldots,n$, puguem considerar $g_i:(a_i-\\epsilon,a_i+\\epsilon)\\to\\mathbb{R}$ definida per $g_i(x)=f(a_1,\\ldots,a_{i-1},x,a_{i+1},\\ldots,a_n)$.",
+        "La diferenciabilitat de $f$ en $\\mathbf{a}$ implica que $g_i$ és derivable en tot l'interval $(a_i-\\epsilon,a_i+\\epsilon)$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$. Així, hem establert la relació entre les derivades de les restriccions $g_i$ i les derivades parcials de $f$ en $\\mathbf{a}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "és derivable en tot l'interval $(a_i-\\epsilon,a_i+\\epsilon)$",
+        "inici": 62,
+        "fi": 122,
+        "tipus": "pas_injustificat",
+        "explicacio": "La diferenciabilitat de $f$ només en $\\mathbf{a}$ no implica la derivabilitat de la restricció en tot un interval. Per exemple, amb $n=1$, $a=0$ i $f(0)=0$, $f(x)=x^2|\\sin(1/x)|$ si $x\\ne0$, la funció és diferenciable en $0$, però no és derivable en els punts $x=1/(k\\pi)$, que s'acumulen en $0$.",
+        "correccio": "Amb aquesta hipòtesi només es pot dir que $g_i$ és derivable en $a_i$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$.",
+        "pista": "Per a $f(0)=0$ i $f(x)=x^2|\\sin(1/x)|$ si $x\\ne0$, calcula la derivada en $0$ i examina què passa en els punts $x=1/(k\\pi)$; què observes en qualsevol interval al voltant de $0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció de les restriccions coordenades és correcta, i també ho és la igualtat $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$. L'únic error és afirmar derivabilitat de $g_i$ en tot l'interval a partir de la diferenciabilitat de $f$ només en $\\mathbf{a}$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La diferenciabilitat de $f$ en $\\mathbf{a}$ implica que $g_i$ és derivable en tot l'interval $(a_i-\\epsilon,a_i+\\epsilon)$",
+            "defensa": "De la diferenciabilitat de $f$ en $\\mathbf{a}$ sí que es dedueix que la restricció $g_i$ és derivable en $a_i$, perquè $g_i'(a_i)$ és la derivada direccional de $f$ en la direcció coordenada corresponent. Tanmateix, no hi ha cap hipòtesi sobre la diferenciabilitat de $f$ en els altres punts de la recta coordenada dins l'interval, de manera que no es pot garantir que $g_i$ hi sigui derivable. La defensa no aguanta per a tot l'interval.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La hipòtesi només afirma que $f$ és diferenciable en $\\mathbf{a}$, no en un entorn de $\\mathbf{a}$. Per tant, només permet concloure que $g_i$ és derivable en $a_i$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$, que és tot el que cal per continuar la demostració."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11977,
+              "input_tokens": 3881,
+              "output_tokens": 1359,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4079,
+              "input_tokens": 2050,
+              "output_tokens": 526,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La diferenciabilitat de $f$ en $\\mathbf{a}$ implica que $g_i$ és derivable en tot l'interval $(a_i-\\epsilon,a_i+\\epsilon)$",
+                "defensa": "De la diferenciabilitat de $f$ en $\\mathbf{a}$ sí que es dedueix que la restricció $g_i$ és derivable en $a_i$, perquè $g_i'(a_i)$ és la derivada direccional de $f$ en la direcció coordenada corresponent. Tanmateix, no hi ha cap hipòtesi sobre la diferenciabilitat de $f$ en els altres punts de la recta coordenada dins l'interval, de manera que no es pot garantir que $g_i$ hi sigui derivable. La defensa no aguanta per a tot l'interval.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi només afirma que $f$ és diferenciable en $\\mathbf{a}$, no en un entorn de $\\mathbf{a}$. Per tant, només permet concloure que $g_i$ és derivable en $a_i$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$, que és tot el que cal per continuar la demostració."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicació en una variable",
+      "pas": "",
+      "fragments": [
+        "Com que $\\mathbf{a}$ és un extrem local de $f$, el punt $a_i$ és un extrem local de $g_i$ per a cada $i=1,\\ldots,n$. Per tant, pel resultat d'una variable segons el qual la derivada en un extrem local interior és nul·la, $g_i'(a_i)=0$.",
+        "En conseqüència, $\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})=0$ per a tot $i=1,\\ldots,n$, i, per tant, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$. Així, hem establert que $\\mathbf{a}$ és un punt crític de $f$."
+      ],
+      "fragments_errats": [
+        "Com que $\\mathbf{a}$ és un extrem local de $f$, el punt $a_i$ és un extrem local de $g_i$ per a cada $i=1,\\ldots,n$. Per tant, pel resultat d'una variable segons el qual la derivada en un extrem local interior és nul·la, $g_i'(a_i)=0$.",
+        "En conseqüència, $\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})=0$ per a tot $i=1,\\ldots,n$, i, per tant, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$. Així, hem establert que $\\mathbf{a}$ és un punt crític de $f$ i, recíprocament, que tot punt crític de $f$ és un extrem local."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "recíprocament, que tot punt crític de $f$ és un extrem local",
+        "inici": 203,
+        "fi": 263,
+        "tipus": "implicacio",
+        "explicacio": "S'ha demostrat que un extrem local és un punt crític, però no el recíproc. Per exemple, $f(x)=x^3$ té $f'(0)=0$ i pren valors positius i negatius prop de $0$.",
+        "correccio": "Només es pot concloure que $\\mathbf{a}$ és un punt crític de $f$, és a dir, que $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$.",
+        "pista": "Per a $f(x)=x^3$, calcula $f'(0)$ i el signe de $f$ a cada costat de $0$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "recíprocament, que tot punt crític de $f$ és un extrem local",
+            "gravetat": "error",
+            "explicacio": "S'ha demostrat que un extrem local és un punt crític, però no el recíproc. Per exemple, $f(x)=x^3$ té $f'(0)=0$ i pren valors positius i negatius prop de $0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració és correcta. L’obertura de \\(\\Omega\\) permet definir totes les restriccions \\(g_i\\) en intervals al voltant de \\(a_i\\); la diferenciabilitat de \\(f\\) en \\(\\mathbf{a}\\) garanteix que cadascuna és derivable en \\(a_i\\); i l’extrem local es conserva en restringir \\(f\\) a cada direcció coordenada. El resultat d’una variable dona l’anul·lació de totes les derivades parcials i, per tant, de \\(Df(\\mathbf{a})\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5928,
+          "input_tokens": 1238,
+          "output_tokens": 742,
+          "cached_tokens": 1235
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3146,
+          "input_tokens": 1604,
+          "output_tokens": 254,
+          "cached_tokens": 1046
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412882.9443896
+}

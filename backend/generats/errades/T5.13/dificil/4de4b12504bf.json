@@ -1,0 +1,287 @@
+{
+  "id": "4de4b12504bf",
+  "exercici": "T5.13",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $r\\in\\mathbb{N}\\cup\\{0\\}$ i sigui $P(\\mathbf{x})\\neq 0$ un polinomi en $\\mathbf{x}=(x_1,\\ldots,x_n)$. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, tots els monomis de $P$ són de grau $\\geqslant r+1$."
+      ],
+      "fragments_errats": [
+        "Sigui $r\\in\\mathbb{N}\\cup\\{0\\}$ i sigui $P(\\mathbf{x})\\neq 0$ un polinomi en $\\mathbf{x}=(x_1,\\ldots,x_n)$. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, tots els monomis de $P$ són de grau $>r+1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "si, i només si, tots els monomis de $P$ són de grau $>r+1$",
+        "inici": 205,
+        "fi": 263,
+        "tipus": "desigualtat",
+        "explicacio": "La condició estricta exclou incorrectament els monomis de grau exactament $r+1$. Per exemple, si $n=1$ i $P(x)=x^{r+1}$, aleshores $|P(x)/|x|^r|=|x|\\to0$, però l'únic monomi de $P$ no té grau $>r+1$.",
+        "correccio": "Els apunts afirmen que tots els monomis de $P$ són de grau $\\geqslant r+1$, incloent-hi els de grau exactament $r+1$.",
+        "pista": "Pren $n=1$, considera $P(x)=x^{r+1}$ i calcula el valor absolut de $P(x)/|x|^r$ quan $x\\to0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és incorrecte perquè imposa una condició de grau una unitat més forta que la necessària.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "tots els monomis de $P$ són de grau $>r+1$",
+            "defensa": "Es pot comprovar si la desigualtat estricta és necessària prenent, per exemple, $P(\\mathbf{x})=x_1^{r+1}$. Aquest polinomi té un monomi de grau exactament $r+1$, però $\\left|\\frac{x_1^{r+1}}{\\|\\mathbf{x}\\|^r}\\right|\\leq \\|\\mathbf{x}\\|$, que tendeix a zero quan $\\mathbf{x}\\to\\mathbf{0}$. Per tant, la defensa de la desigualtat estricta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és que tots els monomis tinguin grau $\\geq r+1$, no pas grau $>r+1$. L'enunciat proposat exclou incorrectament els monomis de grau exactament $r+1$ i, per tant, la implicació del límit cap a la condició sobre els graus és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5329,
+              "input_tokens": 5911,
+              "output_tokens": 579,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5616,
+              "input_tokens": 3121,
+              "output_tokens": 581,
+              "cached_tokens": 2927
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tots els monomis de $P$ són de grau $>r+1$",
+                "defensa": "La condició escrita és suficient, perquè graus $>r+1$ impliquen graus almenys $r+2$ i, per tant, el quocient tendeix a zero. Tanmateix, no és necessària: en una variable, per a $P(x)=x^{r+1}$, tenim $\\left|\\frac{x^{r+1}}{|x|^r}\\right|=|x|\\to0$, però l'únic monomi té grau $r+1$, no pas grau $>r+1$. La defensa de l'equivalència no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La desigualtat de graus és massa estricta. La condició correcta és que tots els monomis tinguin grau $\\geq r+1$, no grau $>r+1$. Així, l'enunciat exclou incorrectament els polinomis amb monomis de grau exactament $r+1$, tot i que aquests també donen límit zero."
+              }
+            ],
+            "discrepancies": [
+              "l'error («tots els monomis de $P$ són de grau $>r+1$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10816,
+              "input_tokens": 6025,
+              "output_tokens": 1185,
+              "cached_tokens": 5746
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5493,
+              "input_tokens": 3123,
+              "output_tokens": 620,
+              "cached_tokens": 2927
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "el polinomi $P$ és de grau $\\geqslant r+1$",
+                "defensa": "En el sentit habitual, el grau d’un polinomi és el màxim dels graus dels seus monomis. Aquesta condició no controla els termes de grau inferior. Per exemple, amb $n=1$ i $P(x)=1+x^{r+1}$, tenim $\\deg P=r+1$, però si $r=0$ el quocient tendeix a $1$, i si $r>0$, $\\frac{1+x^{r+1}}{|x|^r}$ no tendeix a zero. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que tots els monomis de $P$ han de ser de grau $\\geqslant r+1$, és a dir, que $P$ no pot tenir cap terme de grau menor o igual que $r$. Exigir només que el grau total de $P$ sigui almenys $r+1$ és una condició molt més feble i fa falsa l’equivalència."
+              }
+            ],
+            "discrepancies": [
+              "l'error («el polinomi $P$ és de grau $\\geqslant r+1$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7131,
+              "input_tokens": 6026,
+              "output_tokens": 756,
+              "cached_tokens": 5746
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3476,
+              "input_tokens": 3121,
+              "output_tokens": 392,
+              "cached_tokens": 3118
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tots els monomis de $P$ són de grau $>r+1$",
+                "defensa": "Es pot comprovar si la desigualtat estricta és necessària prenent, per exemple, $P(\\mathbf{x})=x_1^{r+1}$. Aquest polinomi té un monomi de grau exactament $r+1$, però $\\left|\\frac{x_1^{r+1}}{\\|\\mathbf{x}\\|^r}\\right|\\leq \\|\\mathbf{x}\\|$, que tendeix a zero quan $\\mathbf{x}\\to\\mathbf{0}$. Per tant, la defensa de la desigualtat estricta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és que tots els monomis tinguin grau $\\geq r+1$, no pas grau $>r+1$. L'enunciat proposat exclou incorrectament els monomis de grau exactament $r+1$ i, per tant, la implicació del límit cap a la condició sobre els graus és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $P(\\mathbf{x})=\\sum_{|\\alpha|\\geqslant r+1}a_\\alpha\\mathbf{x}^\\alpha$. Per a cada $\\alpha$, podem escriure $\\mathbf{x}^\\alpha=x_{i_1}\\cdots x_{i_{r+1}}\\mathbf{x}^\\beta$, on $|\\beta|\\geqslant0$, perquè el monomi $\\mathbf{x}^\\alpha$ té almenys $r+1$ factors.",
+        "Per tant, $\\displaystyle\\left|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}\\right|\\leqslant\\sum_{|\\alpha|\\geqslant r+1}|a_\\alpha|\\frac{|x_{i_1}|}{\\|\\mathbf{x}\\|}\\cdots\\frac{|x_{i_r}|}{\\|\\mathbf{x}\\|}|x_{i_{r+1}}||\\mathbf{x}^\\beta|$. Com que $|x_i|\\leqslant\\|\\mathbf{x}\\|$, els quocients estan fitats, $|x_{i_{r+1}}|\\to0$ i $|\\mathbf{x}^\\beta|$ és fitat prop de $\\mathbf{0}$; com que la suma és finita, queda establert que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$."
+      ],
+      "fragments_errats": [
+        "Suposem que $P(\\mathbf{x})=\\sum_{|\\alpha|\\geqslant r+1}a_\\alpha\\mathbf{x}^\\alpha$. Per a cada $\\alpha$, podem escriure $\\mathbf{x}^\\alpha=x_{i_1}\\cdots x_{i_{r+1}}\\mathbf{x}^\\beta$, on $|\\beta|\\geqslant0$, perquè el monomi $\\mathbf{x}^\\alpha$ té almenys $r+1$ factors.",
+        "Per tant, $\\displaystyle\\left|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}\\right|\\leqslant\\sum_{|\\alpha|\\geqslant r+1}|a_\\alpha|\\frac{|x_{i_1}|}{\\|\\mathbf{x}\\|}\\cdots\\frac{|x_{i_r}|}{\\|\\mathbf{x}\\|}|x_{i_{r+1}}||\\mathbf{x}^\\beta|$. Com que $|x_i|\\leqslant\\|\\mathbf{x}\\|$, els quocients $\\frac{|x_{i_j}|}{\\|\\mathbf{x}\\|}$ tendeixen a $0$, mentre que $|x_{i_{r+1}}|$ i $|\\mathbf{x}^\\beta|$ són fitats prop de $\\mathbf{0}$; com que la suma és finita, queda establert que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Com que $|x_i|\\leqslant\\|\\mathbf{x}\\|$, els quocients $\\frac{|x_{i_j}|}{\\|\\mathbf{x}\\|}$ tendeixen a $0$",
+        "inici": 226,
+        "fi": 330,
+        "tipus": "pas_injustificat",
+        "explicacio": "De $|x_i|\\leqslant\\|\\mathbf{x}\\|$ només es dedueix que els quocients són com a molt $1$. Per exemple, en els punts $(t,0,\\ldots,0)$ amb $t\\neq0$ tenim $\\frac{|x_1|}{\\|\\mathbf{x}\\|}=1$.",
+        "correccio": "Cal dir que els quocients són fitats per $1$ i que el factor que tendeix a $0$ és $|x_{i_{r+1}}|$. Com que $|\\mathbf{x}^\\beta|$ és fitat prop de $\\mathbf{0}$, cada sumand tendeix a $0$.",
+        "pista": "Calcula $\\frac{|x_1|}{\\|\\mathbf{x}\\|}$ en els punts $(t,0,\\ldots,0)$ amb $t\\neq0$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $|x_i|\\leqslant\\|\\mathbf{x}\\|$, els quocients $\\frac{|x_{i_j}|}{\\|\\mathbf{x}\\|}$ tendeixen a $0$",
+            "gravetat": "error",
+            "explicacio": "De $|x_i|\\leqslant\\|\\mathbf{x}\\|$ només es dedueix que els quocients són com a molt $1$. Per exemple, en els punts $(t,0,\\ldots,0)$ amb $t\\neq0$ tenim $\\frac{|x_1|}{\\|\\mathbf{x}\\|}=1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Demostrem la implicació recíproca per inducció sobre $r$. Si $r=0$ i $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, la continuïtat de $P$ dona $P(\\mathbf{0})=0$.",
+        "Així, el terme constant de $P$ és nul i tots els seus monomis tenen grau $\\geqslant1$; queda establert el cas inicial de la inducció."
+      ]
+    },
+    {
+      "titol": "Pas inductiu",
+      "pas": "",
+      "fragments": [
+        "Suposem que el resultat és cert per a $r=m$ i que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}=0$. Com que $\\displaystyle\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=\\|\\mathbf{x}\\|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}$, també tenim $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=0$.",
+        "Per la hipòtesi d'inducció, tots els monomis de $P$ tenen grau $\\geqslant m+1$. Si, per reducció a l'absurd, n'hi hagués algun de grau exactament $m+1$, podríem escriure $P=P_{m+1}+P_{\\geqslant m+2}$, on $P_{m+1}\\not\\equiv0$ és homogeni de grau $m+1$ i $P_{\\geqslant m+2}$ només conté monomis de grau $\\geqslant m+2$; queda establerta aquesta descomposició sota la hipòtesi de contradicció."
+      ],
+      "fragments_errats": [
+        "Suposem que el resultat és cert per a $r=m$ i que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}=0$. Com que $\\displaystyle\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=\\|\\mathbf{x}\\|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}$, també tenim $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=0$.",
+        "Per la hipòtesi d'inducció, tots els monomis de $P$ tenen grau $\\geqslant m+1$. Si, per reducció a l'absurd, n'hi hagués algun de grau exactament $m+1$, podríem escriure $P=P_{m+1}+P_{\\geqslant m+2}$, on $P_{m+1}\\not\\equiv0$ és un monomi de grau $m+1$ i $P_{\\geqslant m+2}$ només conté monomis de grau $\\geqslant m+2$; queda establerta aquesta descomposició sota la hipòtesi de contradicció."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "$P_{m+1}\\not\\equiv0$ és un monomi de grau $m+1$",
+        "inici": 204,
+        "fi": 251,
+        "tipus": "pas_injustificat",
+        "explicacio": "De l'existència d'algun monomi de grau $m+1$ no se segueix que tota la part de grau $m+1$ sigui un sol monomi. Per exemple, si $P(x,y)=x^{m+1}+y^{m+1}+x^{m+2}$, en triar només un dels dos primers monomis, l'altre no es pot incloure a $P_{\\geqslant m+2}$.",
+        "correccio": "Els apunts defineixen $P_{m+1}$ com la suma de tots els termes de grau exactament $m+1$; per això és un polinomi homogeni no nul, però no necessàriament un monomi.",
+        "pista": "En la descomposició de $P(x,y)=x^{m+1}+y^{m+1}+x^{m+2}$, on es col·loca el segon terme de grau $m+1$ si $P_{m+1}$ és un sol monomi?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El primer fragment i l'aplicació de la hipòtesi d'inducció són correctes. En el segon fragment, la idea de separar la part de grau $m+1$ és adequada, però aquesta part s'ha de definir com un polinomi homogeni no nul, no com un únic monomi.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "podríem escriure $P=P_{m+1}+P_{\\geqslant m+2}$, on $P_{m+1}\\not\\equiv0$ és un monomi de grau $m+1$ i $P_{\\geqslant m+2}$ només conté monomis de grau $\\geqslant m+2$",
+            "defensa": "Es podria prendre un monomi no nul de grau $m+1$ com a $P_{m+1}$ si aquest fos l'únic terme d'aquest grau. Però la hipòtesi només assegura que n'hi ha almenys un. Per exemple, si $P(x,y)=x^{m+1}+y^{m+1}+x^{m+2}$, en separar-ne un sol monomi de grau $m+1$, l'altre queda al residu, que ja no conté exclusivament monomis de grau $\\geqslant m+2$. Per tant, la defensa no aguanta en general.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "$P_{m+1}$ ha de ser la suma de tots els monomis de grau exactament $m+1$, és a dir, el component homogeni de grau $m+1$, i no necessàriament un sol monomi. Amb la definició escrita, la descomposició afirmada pot no existir amb un residu que només tingui graus $\\geqslant m+2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 20458,
+              "input_tokens": 5915,
+              "output_tokens": 2286,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5373,
+              "input_tokens": 3850,
+              "output_tokens": 613,
+              "cached_tokens": 2930
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "podríem escriure $P=P_{m+1}+P_{\\geqslant m+2}$, on $P_{m+1}\\not\\equiv0$ és un monomi de grau $m+1$ i $P_{\\geqslant m+2}$ només conté monomis de grau $\\geqslant m+2$",
+                "defensa": "Es podria prendre un monomi no nul de grau $m+1$ com a $P_{m+1}$ si aquest fos l'únic terme d'aquest grau. Però la hipòtesi només assegura que n'hi ha almenys un. Per exemple, si $P(x,y)=x^{m+1}+y^{m+1}+x^{m+2}$, en separar-ne un sol monomi de grau $m+1$, l'altre queda al residu, que ja no conté exclusivament monomis de grau $\\geqslant m+2$. Per tant, la defensa no aguanta en general.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "$P_{m+1}$ ha de ser la suma de tots els monomis de grau exactament $m+1$, és a dir, el component homogeni de grau $m+1$, i no necessàriament un sol monomi. Amb la definició escrita, la descomposició afirmada pot no existir amb un residu que només tingui graus $\\geqslant m+2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tancament de la inducció",
+      "pas": "",
+      "fragments": [
+        "Com que $P_{m+1}\\not\\equiv0$, existeix $\\mathbf{v}\\neq\\mathbf{0}$ tal que $P_{m+1}(\\mathbf{v})\\neq0$. Per a $t>0$, l'homogeneïtat dona $P_{m+1}(t\\mathbf{v})=t^{m+1}P_{m+1}(\\mathbf{v})$ i, per tant, $\\displaystyle\\frac{P(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=\\frac{P_{m+1}(\\mathbf{v})}{\\|\\mathbf{v}\\|^{m+1}}+\\frac{P_{\\geqslant m+2}(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}$.",
+        "La primera implicació, ja demostrada, aplicada a $P_{\\geqslant m+2}$ mostra que el segon terme tendeix a zero quan $t\\to0^+$. Així, el límit lateral és $\\displaystyle\\frac{P_{m+1}(\\mathbf{v})}{\\|\\mathbf{v}\\|^{m+1}}\\neq0$, en contradicció amb la hipòtesi que el límit de $P(\\mathbf{x})/\\|\\mathbf{x}\\|^{m+1}$ és zero.",
+        "Per tant, $P$ no té monomis de grau $m+1$ i tots els seus monomis tenen grau $\\geqslant m+2$. Queda establert el pas inductiu i, en conseqüència, la implicació recíproca i el lema."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el resultat dels apunts i la demostració és correcta. La implicació directa controla adequadament cada monomi i usa que la suma és finita. La implicació recíproca tracta el cas inicial i el pas inductiu, i l’argument sobre la recta $t\\mathbf{v}$ pren correctament el límit lateral $t\\to0^+$, evitant el problema de paritat assenyalat a la nota dels apunts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 17624,
+          "input_tokens": 2518,
+          "output_tokens": 2294,
+          "cached_tokens": 2515
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2764,
+          "input_tokens": 3667,
+          "output_tokens": 229,
+          "cached_tokens": 2341
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412847.5087106
+}

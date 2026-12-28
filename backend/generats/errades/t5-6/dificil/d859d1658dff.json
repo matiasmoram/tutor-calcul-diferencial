@@ -1,0 +1,256 @@
+{
+  "id": "d859d1658dff",
+  "exercici": "t5-6",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics segons $k$",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x=0$ i $f_y=0$. Tenim $f_x(x,y)=x+ky$ i $f_y(x,y)=kx+y$, de manera que cal resoldre $\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}$.",
+        "El determinant de la matriu del sistema és $1-k^2$. Si $k\\neq\\pm1$, aquest determinant és no nul i, per tant, l'única solució és $(x,y)=(0,0)$.",
+        "Si $k=1$, les dues equacions es redueixen a $x+y=0$, mentre que, si $k=-1$, es redueixen a $x-y=0$. Així, els punts crítics són només $(0,0)$ quan $k\\neq\\pm1$, tota la recta $y=-x$ quan $k=1$ i tota la recta $y=x$ quan $k=-1$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x=0$ i $f_y=0$. Tenim $f_x(x,y)=x+ky$ i $f_y(x,y)=kx+y$, de manera que cal resoldre $\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}$.",
+        "El determinant de la matriu del sistema és $1-k^2$. Si $k\\neq\\pm1$, aquest determinant és no nul i, per tant, l'única solució és $(x,y)=(0,0)$.",
+        "Si $k=1$, les dues equacions es redueixen a $x+y=0$, mentre que, si $k=-1$, es redueixen a $x-y=0$. Així, els punts crítics són només $(0,0)$ quan $k\\neq\\pm1$, tota la recta $y=-x$ quan $k=1$ i tota la recta $y=x$ quan $k=-1$. En els casos $k=\\pm1$, com que el gradient s'anul·la al llarg de tota una recta, la funció és localment constant en un entorn de cadascun dels seus punts."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la funció és localment constant en un entorn de cadascun dels seus punts",
+        "inici": 308,
+        "fi": 380,
+        "tipus": "conclusio",
+        "explicacio": "Que el gradient s'anul·li al llarg d'una recta només permet concloure que els seus punts són crítics, no que la funció sigui constant en cap entorn obert. Per exemple, si $k=1$, aleshores $f(a,-a)=0$, però $f(a+\\varepsilon,-a)=\\frac12\\varepsilon^2>0$ per a qualsevol $\\varepsilon\\neq0$.",
+        "correccio": "En els casos $k=\\pm1$, la funció és constant sobre la recta crítica corresponent, però no és localment constant en un entorn dels seus punts.",
+        "pista": "Per a $k=1$, què val $f(a+\\varepsilon,-a)$ en comparació amb $f(a,-a)$ quan $\\varepsilon\\neq0$ és petit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul i la descripció dels punts crítics són correctes per a tots els valors de $k$. Només és falsa l’afirmació final de constància local en un entorn.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "En els casos $k=\\pm1$, com que el gradient s’anul·la al llarg de tota una recta, la funció és localment constant en un entorn de cadascun dels seus punts.",
+            "defensa": "Per a $k=1$, la funció és $f(x,y)=\\frac12(x+y)^2$. En un punt $(a,-a)$ de la recta crítica val $0$, però en el punt arbitràriament proper $(a,-a+t)$ val $\\frac12t^2>0$ si $t\\neq0$. Anàlogament, per a $k=-1$, $f(x,y)=\\frac12(x-y)^2$ i, prop de $(a,a)$, el punt $(a,a+t)$ té valor $\\frac12t^2>0$. Per tant, la funció només és constant sobre la recta crítica, no en cap entorn obert dels seus punts. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L’anul·lació del gradient al llarg d’una recta no implica que la funció sigui localment constant en un entorn dels punts de la recta. En aquest cas concret, la funció varia en qualsevol direcció transversal a la recta crítica."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13854,
+              "input_tokens": 6525,
+              "output_tokens": 1435,
+              "cached_tokens": 6355
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4296,
+              "input_tokens": 4294,
+              "output_tokens": 530,
+              "cached_tokens": 3905
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "En els casos $k=\\pm1$, com que el gradient s’anul·la al llarg de tota una recta, la funció és localment constant en un entorn de cadascun dels seus punts.",
+                "defensa": "Per a $k=1$, la funció és $f(x,y)=\\frac12(x+y)^2$. En un punt $(a,-a)$ de la recta crítica val $0$, però en el punt arbitràriament proper $(a,-a+t)$ val $\\frac12t^2>0$ si $t\\neq0$. Anàlogament, per a $k=-1$, $f(x,y)=\\frac12(x-y)^2$ i, prop de $(a,a)$, el punt $(a,a+t)$ té valor $\\frac12t^2>0$. Per tant, la funció només és constant sobre la recta crítica, no en cap entorn obert dels seus punts. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L’anul·lació del gradient al llarg d’una recta no implica que la funció sigui localment constant en un entorn dels punts de la recta. En aquest cas concret, la funció varia en qualsevol direcció transversal a la recta crítica."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones són $f_{xx}=1$, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=k$, $f_{yx}=\\frac{\\partial}{\\partial x}(f_y)=k$ i $f_{yy}=1$. Per tant, la hessiana, que és constant, és $Hf(x,y)=\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$.",
+        "El seu determinant i la seva traça són $\\det Hf=1-k^2$ i $\\mathrm{tr}\\,Hf=1+1=2$. Així, $\\det Hf=1-k^2$ i $\\mathrm{tr}\\,Hf=2>0$ a tot punt."
+      ]
+    },
+    {
+      "titol": "Classificar l'origen quan $k\\neq\\pm1$",
+      "pas": "classificar_no_degenerat",
+      "fragments": [
+        "Suposem primer que $|k|<1$. Aleshores $\\det Hf=1-k^2>0$ i $\\mathrm{tr}\\,Hf=2>0$, de manera que la forma hessiana és definida positiva i, pel teorema de condicions suficients d'extrem, $(0,0)$ és un mínim local estricte.",
+        "De fet, els valors propis de la matriu hessiana són $1+k$ i $1-k$, tots dos positius quan $|k|<1$. Com que $f(x,y)=\\frac12\\begin{pmatrix}x&y\\end{pmatrix}Hf\\begin{pmatrix}x\\\\y\\end{pmatrix}$, resulta que $f(x,y)\\geq0=f(0,0)$, amb igualtat només a l'origen; per tant, l'origen també és un mínim absolut.",
+        "Si $|k|>1$, tenim $\\det Hf=1-k^2<0$, i la hessiana és indefinida. A més, $f(t,t)=(1+k)t^2$ i $f(t,-t)=(1-k)t^2$ tenen signes oposats per a $t\\neq0$; així, quan $|k|>1$, l'origen és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Suposem primer que $|k|<1$. Aleshores $\\det Hf=1-k^2>0$ i $\\mathrm{tr}\\,Hf=2>0$, de manera que la forma hessiana és definida positiva i, pel teorema de condicions suficients d'extrem, $(0,0)$ és un mínim local estricte.",
+        "De fet, els valors propis de la matriu hessiana són $1+k$ i $1-k$, tots dos positius quan $|k|<1$. Com que $f(x,y)=\\frac12\\begin{pmatrix}x&y\\end{pmatrix}Hf\\begin{pmatrix}x\\\\y\\end{pmatrix}$, resulta que $f(x,y)\\geq\\frac{1-k}{2}(x^2+y^2)\\geq0=f(0,0)$, amb igualtat només a l'origen; per tant, l'origen també és un mínim absolut.",
+        "Si $|k|>1$, tenim $\\det Hf=1-k^2<0$, i la hessiana és indefinida. A més, $f(t,t)=(1+k)t^2$ i $f(t,-t)=(1-k)t^2$ tenen signes oposats per a $t\\neq0$; així, quan $|k|>1$, l'origen és un punt de sella."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "resulta que $f(x,y)\\geq\\frac{1-k}{2}(x^2+y^2)\\geq0=f(0,0)$",
+        "inici": 190,
+        "fi": 248,
+        "tipus": "desigualtat",
+        "explicacio": "El més petit dels dos valors propis $1+k$ i $1-k$ és $1-|k|$, no sempre $1-k$. Per exemple, amb $k=-\\frac12$ i $(x,y)=(1,1)$, tenim $f(1,1)=\\frac12$, mentre que la fita afirmada dona $\\frac{1-k}{2}(x^2+y^2)=\\frac32$, de manera que la desigualtat és falsa.",
+        "correccio": "Cal escriure $f(x,y)\\geq\\frac{1-|k|}{2}(x^2+y^2)\\geq0=f(0,0)$; com que $1-|k|>0$, la igualtat només es dona a l'origen.",
+        "pista": "Quins valors prenen els dos membres de la desigualtat si tries $k=-\\frac12$ i $(x,y)=(1,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La classificació és correcta en tots els casos tractats. L'únic error és la cota quantitativa del fragment 2 per a $-1<k<0$; cal substituir $1-k$ per $1-|k|$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "resulta que $f(x,y)\\geq\\frac{1-k}{2}(x^2+y^2)$",
+            "defensa": "Per a una matriu simètrica, la cota inferior és la meitat del menor valor propi multiplicada per $x^2+y^2$. Els valors propis són $1+k$ i $1-k$, de manera que el menor és $1-|k|$, no sempre $1-k$. La cota escrita és correcta si $0\\leq k<1$, però falla si $-1<k<0$. Per exemple, amb $k=-\\frac12$ i $(x,y)=(t,t)$, es té $f(t,t)=\\frac12t^2$, mentre que la dreta de la desigualtat escrita és $\\frac32t^2$. Per tant, la defensa no aguanta per a tot $|k|<1$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat uniforme correcta és $f(x,y)\\geq\\frac{1-|k|}{2}(x^2+y^2)$. Tanmateix, la conclusió que l'origen és un mínim absolut amb igualtat només a l'origen continua sent correcta, perquè els dos valors propis són positius quan $|k|<1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21204,
+              "input_tokens": 6529,
+              "output_tokens": 2302,
+              "cached_tokens": 6355
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6835,
+              "input_tokens": 4745,
+              "output_tokens": 785,
+              "cached_tokens": 3905
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "resulta que $f(x,y)\\geq\\frac{1-k}{2}(x^2+y^2)$",
+                "defensa": "Per a una matriu simètrica, la cota inferior és la meitat del menor valor propi multiplicada per $x^2+y^2$. Els valors propis són $1+k$ i $1-k$, de manera que el menor és $1-|k|$, no sempre $1-k$. La cota escrita és correcta si $0\\leq k<1$, però falla si $-1<k<0$. Per exemple, amb $k=-\\frac12$ i $(x,y)=(t,t)$, es té $f(t,t)=\\frac12t^2$, mentre que la dreta de la desigualtat escrita és $\\frac32t^2$. Per tant, la defensa no aguanta per a tot $|k|<1$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat uniforme correcta és $f(x,y)\\geq\\frac{1-|k|}{2}(x^2+y^2)$. Tanmateix, la conclusió que l'origen és un mínim absolut amb igualtat només a l'origen continua sent correcta, perquè els dos valors propis són positius quan $|k|<1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar els casos $k=\\pm1$",
+      "pas": "casos_degenerats",
+      "fragments": [
+        "Quan $k=1$, podem escriure $f(x,y)=\\frac12(x^2+2xy+y^2)=\\frac12(x+y)^2\\geq0$. Sobre la recta crítica $y=-x$ es té $f=0$, de manera que cada punt d'aquesta recta és un mínim local i absolut.",
+        "Aquests mínims no són estrictes, perquè en qualsevol bola centrada en un punt de la recta $y=-x$ hi ha altres punts de la mateixa recta amb el mateix valor $f=0$. Per tant, per a $k=1$ tots els punts crítics són mínims absoluts no estrictes.",
+        "Quan $k=-1$, anàlogament, $f(x,y)=\\frac12(x^2-2xy+y^2)=\\frac12(x-y)^2\\geq0$, i $f=0$ exactament sobre la recta crítica $y=x$. Així, per a $k=-1$ tots els punts de $y=x$ són mínims locals i absoluts no estrictes."
+      ],
+      "fragments_errats": [
+        "Quan $k=1$, podem escriure $f(x,y)=\\frac12(x^2+2xy+y^2)=\\frac12(x+y)^2\\geq0$. Sobre la recta crítica $y=-x$ es té $f=0$, de manera que cada punt d'aquesta recta és un mínim local i absolut.",
+        "Aquests mínims no són estrictes, perquè la hessiana té determinant zero en tots els punts de la recta $y=-x$. Per tant, per a $k=1$ tots els punts crítics són mínims absoluts no estrictes.",
+        "Quan $k=-1$, anàlogament, $f(x,y)=\\frac12(x^2-2xy+y^2)=\\frac12(x-y)^2\\geq0$, i $f=0$ exactament sobre la recta crítica $y=x$. Així, per a $k=-1$ tots els punts de $y=x$ són mínims locals i absoluts no estrictes."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "no són estrictes, perquè la hessiana té determinant zero",
+        "inici": 15,
+        "fi": 71,
+        "tipus": "logica",
+        "explicacio": "Que la hessiana tingui determinant zero no implica que un mínim no pugui ser estricte. Per exemple, $g(u,v)=u^4+v^2$ té hessiana amb determinant zero a l'origen, però $g(u,v)>g(0,0)$ per a tot $(u,v)\\neq(0,0)$. En aquest exercici, la manca d'estrictesa prové dels altres punts de $y=-x$ amb el mateix valor.",
+        "correccio": "Cal dir que els mínims no són estrictes perquè qualsevol bola centrada en un punt de $y=-x$ conté altres punts d'aquesta recta amb el mateix valor $f=0$.",
+        "pista": "Quin determinant té la hessiana de $g(u,v)=u^4+v^2$ a l'origen i quin tipus de mínim hi presenta la funció?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La classificació dels casos $k=1$ i $k=-1$ és correcta. L'únic problema és la justificació emprada al fragment 2: els mínims per a $k=1$ són realment no estrictes, però no se'n pot deduir l'absència d'estricte només a partir del determinant nul de la hessiana. El fragment 3 sí que afirma correctament la no-estricte, atès que ja s'ha establert que $f=0$ exactament sobre tota la recta $y=x$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Aquests mínims no són estrictes, perquè la hessiana té determinant zero en tots els punts de la recta $y=-x$.",
+            "defensa": "En aquest cas concret els mínims efectivament no són estrictes: per a qualsevol punt $(a,-a)$ i qualsevol entorn seu hi ha altres punts $(a+t,-a-t)$ de la mateixa recta, amb $f(a+t,-a-t)=0=f(a,-a)$. Tanmateix, el determinant nul de la hessiana, per si sol, no implica que un mínim no sigui estricte; per exemple, una funció pot tenir un mínim estricte amb hessiana degenerada. Per tant, la conclusió és certa gràcies a l'existència de punts diferents i arbitràriament pròxims de la recta on $f=0$, però la justificació escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'infereix incorrectament la manca d'estricte del fet que $\\det Hf=0$. Una hessiana degenerada només fa que el criteri de la hessiana no decideixi. Cal justificar-ho observant que, a qualsevol entorn d'un punt de $y=-x$, hi ha altres punts de la mateixa recta amb el mateix valor $f=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18347,
+              "input_tokens": 6527,
+              "output_tokens": 1875,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7079,
+              "input_tokens": 4955,
+              "output_tokens": 763,
+              "cached_tokens": 3905
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquests mínims no són estrictes, perquè la hessiana té determinant zero en tots els punts de la recta $y=-x$.",
+                "defensa": "En aquest cas concret els mínims efectivament no són estrictes: per a qualsevol punt $(a,-a)$ i qualsevol entorn seu hi ha altres punts $(a+t,-a-t)$ de la mateixa recta, amb $f(a+t,-a-t)=0=f(a,-a)$. Tanmateix, el determinant nul de la hessiana, per si sol, no implica que un mínim no sigui estricte; per exemple, una funció pot tenir un mínim estricte amb hessiana degenerada. Per tant, la conclusió és certa gràcies a l'existència de punts diferents i arbitràriament pròxims de la recta on $f=0$, però la justificació escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'infereix incorrectament la manca d'estricte del fet que $\\det Hf=0$. Una hessiana degenerada només fa que el criteri de la hessiana no decideixi. Cal justificar-ho observant que, a qualsevol entorn d'un punt de $y=-x$, hi ha altres punts de la mateixa recta amb el mateix valor $f=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Determina adequadament els punts crítics segons el valor de k, calcula i classifica la hessiana, i tracta correctament els casos degenerats k=\\pm1, inclosa la distinció entre mínims estrictes i no estrictes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9624,
+          "input_tokens": 3533,
+          "output_tokens": 1379,
+          "cached_tokens": 3530
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1840,
+          "input_tokens": 4282,
+          "output_tokens": 113,
+          "cached_tokens": 3241
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413120.2004879
+}

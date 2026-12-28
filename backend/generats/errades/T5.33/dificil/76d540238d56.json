@@ -1,0 +1,331 @@
+{
+  "id": "76d540238d56",
+  "exercici": "T5.33",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$.",
+        "Aleshores: (i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim local estricte de $f$; (ii) si $q_{Hf(\\mathbf{a})}$ és definida negativa, $\\mathbf{a}$ és un màxim local estricte de $f$; (iii) si $q_{Hf(\\mathbf{a})}$ és indefinida, $\\mathbf{a}$ és un punt de sella de $f$; (iv) si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida positiva; (v) si $\\mathbf{a}$ és un màxim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida negativa."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1(\\Omega)$ que té totes les derivades parcials segones en $\\mathbf{a}$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$.",
+        "Aleshores: (i) si $q_{Hf(\\mathbf{a})}$ és definida positiva, $\\mathbf{a}$ és un mínim local estricte de $f$; (ii) si $q_{Hf(\\mathbf{a})}$ és definida negativa, $\\mathbf{a}$ és un màxim local estricte de $f$; (iii) si $q_{Hf(\\mathbf{a})}$ és indefinida, $\\mathbf{a}$ és un punt de sella de $f$; (iv) si $\\mathbf{a}$ és un mínim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida positiva; (v) si $\\mathbf{a}$ és un màxim local de $f$, $q_{Hf(\\mathbf{a})}$ és semidefinida negativa."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "una funció de classe $\\mathcal{C}^1(\\Omega)$ que té totes les derivades parcials segones en $\\mathbf{a}$",
+        "inici": 76,
+        "fi": 180,
+        "tipus": "hipotesi",
+        "explicacio": "Aquesta regularitat no assegura que el residu respecte del polinomi de Taylor sigui $o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$. Per exemple, a $\\mathbb{R}^2$, sigui $f(0,0)=0$ i $f(x,y)=x^2+y^2-6\\frac{x^2y^2}{x^2+y^2}$ fora de l'origen: és $\\mathcal{C}^1$, l'origen és crític i totes les derivades parcials segones hi existeixen, amb $Hf(0,0)=2I$, però $f(t,t)=-t^2<0$, de manera que l'origen no és un mínim local.",
+        "correccio": "Els apunts exigeixen que $f$ sigui de classe $\\mathcal{C}^2(\\Omega)$; aquesta hipòtesi permet aplicar el desenvolupament de Taylor de segon ordre amb residu $o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$.",
+        "pista": "Per a $f(x,y)=x^2+y^2-6\\frac{x^2y^2}{x^2+y^2}$ fora de l'origen i $f(0,0)=0$, calcula el gradient i les derivades parcials segones a l'origen, i compara després $f(t,t)$ amb $f(0,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat reprodueix correctament les cinc conclusions, però afebleix de manera essencial la hipòtesi de regularitat. Amb només regularitat $\\mathcal{C}^1$ i derivades parcials segones existents en el punt, el criteri de la Hessiana no és vàlid.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "una funció de classe $\\mathcal{C}^1(\\Omega)$ que té totes les derivades parcials segones en $\\mathbf{a}$",
+            "defensa": "Es podria intentar defensar aquesta hipòtesi pensant que l'existència de totes les derivades parcials segones en $\\mathbf{a}$ permet aplicar el desenvolupament de Taylor de segon ordre. Això, però, no és cert sense regularitat addicional. Per exemple, en $\\mathbb{R}^2$, sigui $f(0,0)=0$ i, fora de l'origen, $$f(x,y)=x^2+y^2-\\frac{x^2y^2}{(x^2+y^2)^{5/4}}.$$ Aquesta funció és $\\mathcal{C}^1$, l'origen és crític i totes les derivades parcials segones hi existeixen. Com que el terme fraccionari i les seves derivades pertinents s'anul·len sobre els eixos, $Hf(0,0)=2I$, de manera que la forma quadràtica és definida positiva. Tanmateix, $$f(t,t)=2t^2-2^{-5/4}|t|^{3/2}<0=f(0,0)$$ per a $t\\ne0$ prou petit, i per tant l'origen no és un mínim local. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha afeblit la hipòtesi $f\\in\\mathcal{C}^2(\\Omega)$ dels apunts a $f\\in\\mathcal{C}^1(\\Omega)$ amb mera existència de les derivades parcials segones en el punt. Aquesta hipòtesi no garanteix el desenvolupament de Taylor de segon ordre amb residu $o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$ que fonamenta el criteri. En particular, el contraexemple de la defensa fa falsa la conclusió (i), i canviant el signe de la funció també es fa falsa (ii). Per tant, l'enunciat resultant és diferent del dels apunts i no és vàlid."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14132,
+              "input_tokens": 6750,
+              "output_tokens": 1692,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13907,
+              "input_tokens": 3536,
+              "output_tokens": 1574,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció amb derivades parcials segones en tot punt de $\\Omega$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$.",
+                "defensa": "L'existència de totes les derivades parcials segones no implica que $f$ sigui de classe $\\mathcal{C}^2$, ni tan sols que admeti el desenvolupament de Taylor de segon ordre necessari. De fet, en $\\mathbb{R}^2$ es pot prendre $f(0,0)=0$ i, fora de l'origen, $f(x,y)=x^2+y^2-4\\frac{x^2y^2}{x^4+y^2}$. Totes les derivades parcials segones existeixen en tot punt; a l'origen, $\\nabla f(0,0)=0$ i $Hf(0,0)=2I$, de manera que la forma quadràtica hessiana és definida positiva. Tanmateix, sobre la corba $y=x^2$ tenim $f(x,x^2)=-x^2+x^4<0=f(0,0)$ per a $x\\neq0$ prou petit, i per tant l'origen no és un mínim local. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi $f\\in\\mathcal{C}^2(\\Omega)$ per la hipòtesi estrictament més feble que existeixin les derivades parcials segones en tot punt. Sense la continuïtat d'aquestes derivades no queda garantit el desenvolupament de Taylor de segon ordre, i les conclusions de l'enunciat —en particular (i)— poden ser falses, com mostra el contraexemple de la defensa."
+              }
+            ],
+            "discrepancies": [
+              "l'error («amb derivades parcials segones en tot punt de $\\Omega$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17272,
+              "input_tokens": 6860,
+              "output_tokens": 1918,
+              "cached_tokens": 6586
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 18883,
+              "input_tokens": 3552,
+              "output_tokens": 2116,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de la restricció de $f$ a alguna recta que passa per $\\mathbf{a}$.",
+                "defensa": "Ser punt crític de la restricció a una recta només garanteix que una derivada direccional s'anul·la, no que $\\nabla f(\\mathbf a)=0$. Aquesta hipòtesi no permet defensar (i): per a $f(x,y)=x+x^2+y^2$ i $\\mathbf a=(0,0)$, la restricció a l'eix $y$ és $t\\mapsto t^2$ i té un punt crític en $0$, mentre que $Hf(0,0)=2I$ és definida positiva; tanmateix, $f(-t,0)=-t+t^2<0=f(0,0)$ si $0<t<1$, de manera que l'origen no és un mínim local. Tampoc permet defensar (ii): amb $f(x,y)=x-x^2-y^2$, la restricció a l'eix $y$ té un punt crític en l'origen i $Hf(0,0)=-2I$ és definida negativa, però $f(t,0)=t-t^2>0=f(0,0)$ per a $0<t<1$, de manera que l'origen no és un màxim local. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi correcta és que $\\mathbf a$ sigui un punt crític de $f$, és a dir, que s'anul·lin totes les derivades parcials. Substituir-la per la condició molt més feble de ser crític sobre alguna recta fa falses almenys les implicacions (i) i (ii) del fragment 2, com mostren els contraexemples de la defensa."
+              }
+            ],
+            "discrepancies": [
+              "l'error («punt crític de la restricció de $f$ a alguna recta que passa per $\\mathbf{a}$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16447,
+              "input_tokens": 6870,
+              "output_tokens": 1945,
+              "cached_tokens": 6586
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 21255,
+              "input_tokens": 3551,
+              "output_tokens": 2340,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "una funció de classe $\\mathcal{C}^1(\\Omega)$ que té totes les derivades parcials segones en $\\mathbf{a}$",
+                "defensa": "Es podria intentar defensar aquesta hipòtesi pensant que l'existència de totes les derivades parcials segones en $\\mathbf{a}$ permet aplicar el desenvolupament de Taylor de segon ordre. Això, però, no és cert sense regularitat addicional. Per exemple, en $\\mathbb{R}^2$, sigui $f(0,0)=0$ i, fora de l'origen, $$f(x,y)=x^2+y^2-\\frac{x^2y^2}{(x^2+y^2)^{5/4}}.$$ Aquesta funció és $\\mathcal{C}^1$, l'origen és crític i totes les derivades parcials segones hi existeixen. Com que el terme fraccionari i les seves derivades pertinents s'anul·len sobre els eixos, $Hf(0,0)=2I$, de manera que la forma quadràtica és definida positiva. Tanmateix, $$f(t,t)=2t^2-2^{-5/4}|t|^{3/2}<0=f(0,0)$$ per a $t\\ne0$ prou petit, i per tant l'origen no és un mínim local. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha afeblit la hipòtesi $f\\in\\mathcal{C}^2(\\Omega)$ dels apunts a $f\\in\\mathcal{C}^1(\\Omega)$ amb mera existència de les derivades parcials segones en el punt. Aquesta hipòtesi no garanteix el desenvolupament de Taylor de segon ordre amb residu $o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$ que fonamenta el criteri. En particular, el contraexemple de la defensa fa falsa la conclusió (i), i canviant el signe de la funció també es fa falsa (ii). Per tant, l'enunciat resultant és diferent del dels apunts i no és vàlid."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer cas",
+      "pas": "",
+      "fragments": [
+        "Pel Corol·lari 15 i com que $\\mathbf{a}$ és un punt crític, tenim $f(\\mathbf{x})-f(\\mathbf{a})=\\frac12(\\mathbf{x}-\\mathbf{a})^T Hf(\\mathbf{a})(\\mathbf{x}-\\mathbf{a})+r(\\mathbf{x})$, on $\\displaystyle \\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}=0$. Per tant, per a tot $\\varepsilon>0$ existeix $\\delta>0$ tal que, si $0<\\|\\mathbf{x}-\\mathbf{a}\\|<\\delta$, aleshores $|r(\\mathbf{x})|<\\varepsilon\\|\\mathbf{x}-\\mathbf{a}\\|^2$.",
+        "Com que $q_{Hf(\\mathbf{a})}$ és definida positiva, pel Lema 28 existeix $c>0$ tal que $\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}\\geq c\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$. Aplicant-ho a $\\mathbf{u}=\\mathbf{x}-\\mathbf{a}$, obtenim $f(\\mathbf{x})-f(\\mathbf{a})\\geq\\left(\\frac c2-\\varepsilon\\right)\\|\\mathbf{x}-\\mathbf{a}\\|^2$.",
+        "Prenent $0<\\varepsilon<c/2$, resulta que $f(\\mathbf{x})>f(\\mathbf{a})$ sempre que $0<\\|\\mathbf{x}-\\mathbf{a}\\|<\\delta$. Així, hem establert que $\\mathbf{a}$ és un mínim local estricte de $f$, tal com afirma (i)."
+      ]
+    },
+    {
+      "titol": "Segon cas",
+      "pas": "",
+      "fragments": [
+        "Suposem que $q_{Hf(\\mathbf{a})}$ és definida negativa i considerem $g=-f$. Aleshores $Dg(\\mathbf{a})=-Df(\\mathbf{a})=0$ i $Hg(\\mathbf{a})=-Hf(\\mathbf{a})$, de manera que $q_{Hg(\\mathbf{a})}$ és definida positiva.",
+        "Per l'apartat (i), $\\mathbf{a}$ és un mínim local estricte de $g$, és a dir, $-f(\\mathbf{x})>-f(\\mathbf{a})$ per a tot $\\mathbf{x}$ prou proper a $\\mathbf{a}$ i diferent de $\\mathbf{a}$. Per tant, $f(\\mathbf{x})<f(\\mathbf{a})$, i hem establert que $\\mathbf{a}$ és un màxim local estricte de $f$, tal com afirma (ii)."
+      ]
+    },
+    {
+      "titol": "Tercer cas",
+      "pas": "",
+      "fragments": [
+        "Suposem que $q_{Hf(\\mathbf{a})}$ és indefinida. Aleshores existeixen vectors unitaris $\\mathbf{u},\\mathbf{v}\\in\\mathbb{R}^n$ tals que $\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$ i $\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$.",
+        "Restringint el desenvolupament de segon ordre a la recta $\\mathbf{x}=\\mathbf{a}+t\\mathbf{u}$, obtenim $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$. En conseqüència, per a tot $t\\neq0$ prou petit es compleix $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+        "Anàlogament, $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$, i per a tot $t\\neq0$ prou petit tenim $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$. Així, en qualsevol entorn de $\\mathbf{a}$ hi ha punts on $f$ pren valors més grans i punts on pren valors més petits que $f(\\mathbf{a})$, i hem establert que $\\mathbf{a}$ és un punt de sella, tal com afirma (iii)."
+      ],
+      "fragments_errats": [
+        "Suposem que $q_{Hf(\\mathbf{a})}$ és indefinida. Aleshores existeixen vectors unitaris $\\mathbf{u},\\mathbf{v}\\in\\mathbb{R}^n$ tals que $\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$ i $\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$.",
+        "Restringint el desenvolupament de segon ordre a la recta $\\mathbf{x}=\\mathbf{a}+t\\mathbf{u}$, obtenim $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$. En conseqüència, per a tot $t\\neq0$ prou petit es compleix $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$.",
+        "Anàlogament, $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$, i per a tot $t\\neq0$ prou petit tenim $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$. Així, en qualsevol recta que passa per $\\mathbf{a}$ hi ha punts on $f$ pren valors més grans i punts on pren valors més petits que $f(\\mathbf{a})$, i hem establert que $\\mathbf{a}$ és un punt de sella, tal com afirma (iii)."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 10,
+        "cita": "en qualsevol recta que passa per $\\mathbf{a}$ hi ha punts on $f$ pren valors més grans i punts on pren valors més petits",
+        "inici": 228,
+        "fi": 348,
+        "tipus": "quantificador",
+        "explicacio": "El raonament només estudia les dues direccions escollides $\\mathbf{u}$ i $\\mathbf{v}$, però la frase afirma el mateix comportament en totes les rectes. Per exemple, per a $f(x,y)=x^2-y^2$ a l'origen, sobre l'eix $x$ només hi ha valors més grans, sobre l'eix $y$ només més petits i sobre les rectes $y=\\pm x$ el valor és constant.",
+        "correccio": "Els apunts conclouen que en qualsevol entorn de $\\mathbf{a}$ hi ha punts amb valors més grans i punts amb valors més petits que $f(\\mathbf{a})$, gràcies a les dues direccions concretes trobades.",
+        "pista": "Per a $f(x,y)=x^2-y^2$, quins valors pren la funció sobre les rectes $y=0$, $x=0$ i $y=x$ prop de l'origen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs dels tres fragments són correctes i les dues direccions de signe oposat justifiquen que $\\mathbf{a}$ és un punt de sella. L'únic error és afirmar, més fortament, que totes les rectes contenen punts dels dos tipus.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Així, en qualsevol recta que passa per $\\mathbf{a}$ hi ha punts on $f$ pren valors més grans i punts on pren valors més petits que $f(\\mathbf{a})$",
+            "defensa": "Els fragments 2 i 3 només estudien dues rectes concretes: en la direcció $\\mathbf{u}$ s'obtenen valors més grans i en la direcció $\\mathbf{v}$, valors més petits. Això no permet afirmar el mateix per a cadascuna de les rectes que passen per $\\mathbf{a}$. Per exemple, per a $f(x,y)=x^2-y^2$ en $(0,0)$, sobre l'eix $x$ només hi ha valors positius fora de l'origen, i sobre l'eix $y$ només n'hi ha de negatius. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La quantificació «en qualsevol recta» és falsa i no es dedueix de les dues direccions trobades. El que sí s'ha provat és que hi ha una recta amb punts arbitràriament propers on $f>f(\\mathbf{a})$ i una altra recta amb punts arbitràriament propers on $f<f(\\mathbf{a})$. Això ja basta per concloure correctament que $\\mathbf{a}$ és un punt de sella; per tant, la conclusió final no queda invalidada per aquesta afirmació intermèdia excessiva."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17872,
+              "input_tokens": 6753,
+              "output_tokens": 1866,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5089,
+              "input_tokens": 4544,
+              "output_tokens": 626,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, en qualsevol recta que passa per $\\mathbf{a}$ hi ha punts on $f$ pren valors més grans i punts on pren valors més petits que $f(\\mathbf{a})$",
+                "defensa": "Els fragments 2 i 3 només estudien dues rectes concretes: en la direcció $\\mathbf{u}$ s'obtenen valors més grans i en la direcció $\\mathbf{v}$, valors més petits. Això no permet afirmar el mateix per a cadascuna de les rectes que passen per $\\mathbf{a}$. Per exemple, per a $f(x,y)=x^2-y^2$ en $(0,0)$, sobre l'eix $x$ només hi ha valors positius fora de l'origen, i sobre l'eix $y$ només n'hi ha de negatius. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La quantificació «en qualsevol recta» és falsa i no es dedueix de les dues direccions trobades. El que sí s'ha provat és que hi ha una recta amb punts arbitràriament propers on $f>f(\\mathbf{a})$ i una altra recta amb punts arbitràriament propers on $f<f(\\mathbf{a})$. Això ja basta per concloure correctament que $\\mathbf{a}$ és un punt de sella; per tant, la conclusió final no queda invalidada per aquesta afirmació intermèdia excessiva."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Quart cas",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\mathbf{a}$ és un mínim local de $f$ i, per contradicció, que $q_{Hf(\\mathbf{a})}$ no és semidefinida positiva. Aleshores existeix $\\mathbf{v}\\in\\mathbb{R}^n$ tal que $\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$, i el desenvolupament sobre la recta $\\mathbf{a}+t\\mathbf{v}$ dona $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{v})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{v}^T Hf(\\mathbf{a})\\mathbf{v}<0$.",
+        "Per tant, $f(\\mathbf{a}+t\\mathbf{v})<f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit, en contradicció amb el fet que $\\mathbf{a}$ sigui un mínim local. Així, hem establert que $q_{Hf(\\mathbf{a})}$ és semidefinida positiva, tal com afirma (iv)."
+      ]
+    },
+    {
+      "titol": "Cinquè cas",
+      "pas": "",
+      "fragments": [
+        "Suposem que $\\mathbf{a}$ és un màxim local de $f$ i, per contradicció, que $q_{Hf(\\mathbf{a})}$ no és semidefinida negativa. Aleshores existeix $\\mathbf{u}\\in\\mathbb{R}^n$ tal que $\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$, i $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t^2}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$.",
+        "D'aquí se segueix que $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit, cosa que contradiu que $\\mathbf{a}$ sigui un màxim local. Així, hem establert que $q_{Hf(\\mathbf{a})}$ és semidefinida negativa, tal com afirma (v)."
+      ],
+      "fragments_errats": [
+        "Suposem que $\\mathbf{a}$ és un màxim local de $f$ i, per contradicció, que $q_{Hf(\\mathbf{a})}$ no és semidefinida negativa. Aleshores existeix $\\mathbf{u}\\in\\mathbb{R}^n$ tal que $\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$, i $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$.",
+        "D'aquí se segueix que $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ per a tot $t>0$ prou petit, cosa que contradiu que $\\mathbf{a}$ sigui un màxim local. Així, hem establert que $q_{Hf(\\mathbf{a})}$ és semidefinida negativa, tal com afirma (v)."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 13,
+        "cita": "i $\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0$",
+        "inici": 223,
+        "fi": 349,
+        "tipus": "calcul",
+        "explicacio": "En restringir el desenvolupament de segon ordre a aquesta recta, el numerador és $\\frac12t^2\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}+o(t^2)$. En dividir-lo per $t$, el límit és $0$, no pas $\\frac12\\mathbf{u}^THf(\\mathbf{a})\\mathbf{u}$; aquest darrer valor s'obté dividint per $t^2$.",
+        "correccio": "Els apunts divideixen per $t^2$ i obtenen un límit estrictament positiu; d'aquí dedueixen $f(\\mathbf{a}+t\\mathbf{u})>f(\\mathbf{a})$ per a tot $t\\neq0$ prou petit.",
+        "pista": "Substitueix $\\mathbf{x}-\\mathbf{a}=t\\mathbf{u}$ en el terme quadràtic del desenvolupament: quina potència de $t$ apareix i per quina potència cal dividir per obtenir un límit no nul?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració conté un error en el quocient del límit del fragment 1. Substituint \\(t\\) per \\(t^2\\) al denominador, el fragment 2 queda justificat i conclou correctament l'apartat (v).",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "\\(\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0\\)",
+            "defensa": "Com que \\(\\mathbf a\\) és un punt crític, el desenvolupament de segon ordre dona \\(f(\\mathbf a+t\\mathbf u)-f(\\mathbf a)=\\frac12t^2\\mathbf u^THf(\\mathbf a)\\mathbf u+o(t^2)\\). En dividir per \\(t\\), s'obté \\(\\frac12t\\mathbf u^THf(\\mathbf a)\\mathbf u+o(t)\\), que tendeix a \\(0\\), no pas a una constant positiva. La igualtat indicada només seria correcta amb \\(t^2\\) al denominador. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El denominador ha de ser \\(t^2\\), no \\(t\\). Amb el denominador escrit, el límit val \\(0\\), perquè \\(Df(\\mathbf a)=0\\). La resta del fragment —que la manca de semidefinitud negativa proporciona un vector amb forma quadràtica positiva— és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14431,
+              "input_tokens": 6750,
+              "output_tokens": 1699,
+              "cached_tokens": 6586
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7348,
+              "input_tokens": 5035,
+              "output_tokens": 834,
+              "cached_tokens": 3195
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "\\(\\displaystyle \\lim_{t\\to0}\\frac{f(\\mathbf{a}+t\\mathbf{u})-f(\\mathbf{a})}{t}=\\frac12\\mathbf{u}^T Hf(\\mathbf{a})\\mathbf{u}>0\\)",
+                "defensa": "Com que \\(\\mathbf a\\) és un punt crític, el desenvolupament de segon ordre dona \\(f(\\mathbf a+t\\mathbf u)-f(\\mathbf a)=\\frac12t^2\\mathbf u^THf(\\mathbf a)\\mathbf u+o(t^2)\\). En dividir per \\(t\\), s'obté \\(\\frac12t\\mathbf u^THf(\\mathbf a)\\mathbf u+o(t)\\), que tendeix a \\(0\\), no pas a una constant positiva. La igualtat indicada només seria correcta amb \\(t^2\\) al denominador. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El denominador ha de ser \\(t^2\\), no \\(t\\). Amb el denominador escrit, el límit val \\(0\\), perquè \\(Df(\\mathbf a)=0\\). La resta del fragment —que la manca de semidefinitud negativa proporciona un vector amb forma quadràtica positiva— és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts i la demostració prova correctament els cinc apartats. Les reformulacions del desenvolupament de Taylor i dels arguments sobre les rectes són equivalents i vàlides.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 15371,
+          "input_tokens": 2783,
+          "output_tokens": 2549,
+          "cached_tokens": 2780
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5827,
+          "input_tokens": 4533,
+          "output_tokens": 468,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412996.6828444
+}

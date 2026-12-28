@@ -1,0 +1,144 @@
+{
+  "id": "c60aa8ad4282",
+  "exercici": "t5-13a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Centrar i desenvolupar els factors",
+      "pas": "canvi_i_factors",
+      "fragments": [
+        "Centrem les variables en $p=(-1,-1)$ posant $u=x+1$ i $v=y+1$; aleshores $x-y=u-v$ i $f(x,y)=e^{u-v}(\\cos u-\\sin v-1)$. En particular, al punt $p$ tenim $u=v=0$ i $f(p)=0$.",
+        "A partir dels desenvolupaments de Taylor d'una variable, $\\cos u=1-\\frac12u^2+O_4(u)$ i $\\sin v=v-\\frac16v^3+O_4(v)$, de manera que $\\cos u-1-\\sin v=-v-\\frac12u^2+\\frac16v^3+O_4(u,v)$. Com que aquest factor no té terme constant, només cal desenvolupar l'exponencial fins a grau $2$: així, $e^{u-v}=1+(u-v)+\\frac12(u-v)^2+O_3(u,v)$."
+      ],
+      "fragments_errats": [
+        "Centrem les variables en $p=(-1,-1)$ posant $u=x+1$ i $v=y+1$; aleshores $x-y=u-v$ i $f(x,y)=e^{u-v}(\\cos u-\\sin v-1)$. En particular, al punt $p$ tenim $u=v=0$ i $f(p)=0$.",
+        "A partir dels desenvolupaments de Taylor d'una variable, $\\cos u=1-\\frac12u^2+O_4(u)$ i $\\sin v=v-\\frac16v^3+O_4(v)$, de manera que $\\cos u-1-\\sin v=-v-\\frac12u^2+\\frac16v^3+O_4(u,v)$. Com que aquest factor no té terme constant, només cal desenvolupar l'exponencial fins a grau $1$: així, $e^{u-v}=1+(u-v)+O_2(u,v)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "només cal desenvolupar l'exponencial fins a grau $1$",
+        "inici": 229,
+        "fi": 281,
+        "tipus": "logica",
+        "explicacio": "El segon factor comença amb el terme lineal $-v$, de manera que el terme quadràtic $\\frac12(u-v)^2$ de l'exponencial produeix termes de grau $3$ en multiplicar-los. Truncar l'exponencial a grau $1$ deixa, doncs, sense calcular una contribució cúbica que forma part de $P_3$.",
+        "correccio": "Cal desenvolupar l'exponencial fins a grau $2$: $e^{u-v}=1+(u-v)+\\frac12(u-v)^2+O_3(u,v)$.",
+        "pista": "Multiplica el terme lineal $-v$ del segon factor per $\\frac12(u-v)^2$ i determina el grau dels monomis resultants."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El centratge i els desenvolupaments del factor trigonomètric són correctes. L'únic error és truncar massa aviat l'exponencial: cal arribar-hi fins a grau $2$ per poder obtenir tots els termes del producte de grau com a màxim $3$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que aquest factor no té terme constant, només cal desenvolupar l'exponencial fins a grau $1$: així, $e^{u-v}=1+(u-v)+O_2(u,v)$.",
+            "defensa": "El segon factor comença en grau $1$, però això implica que, per obtenir el producte fins a grau $3$, cal conèixer l'exponencial fins a grau $2$, no només fins a grau $1$. En concret, el terme quadràtic $\\frac12(u-v)^2$ de l'exponencial, multiplicat pel terme lineal $-v$, produeix $-\\frac12v(u-v)^2$, que conté termes cúbics no nuls. Per tant, tot i que la igualtat $e^{u-v}=1+(u-v)+O_2(u,v)$ és certa, la defensa de la truncació com a suficient no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Per calcular el polinomi de Taylor de grau $3$ cal escriure $e^{u-v}=1+(u-v)+\\frac12(u-v)^2+O_3(u,v)$. Ometre el terme quadràtic de l'exponencial faria perdre contribucions cúbiques del producte, concretament les provinents de $\\frac12(u-v)^2(-v)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12242,
+              "input_tokens": 6644,
+              "output_tokens": 1284,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4607,
+              "input_tokens": 4858,
+              "output_tokens": 522,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que aquest factor no té terme constant, només cal desenvolupar l'exponencial fins a grau $1$: així, $e^{u-v}=1+(u-v)+O_2(u,v)$.",
+                "defensa": "El segon factor comença en grau $1$, però això implica que, per obtenir el producte fins a grau $3$, cal conèixer l'exponencial fins a grau $2$, no només fins a grau $1$. En concret, el terme quadràtic $\\frac12(u-v)^2$ de l'exponencial, multiplicat pel terme lineal $-v$, produeix $-\\frac12v(u-v)^2$, que conté termes cúbics no nuls. Per tant, tot i que la igualtat $e^{u-v}=1+(u-v)+O_2(u,v)$ és certa, la defensa de la truncació com a suficient no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Per calcular el polinomi de Taylor de grau $3$ cal escriure $e^{u-v}=1+(u-v)+\\frac12(u-v)^2+O_3(u,v)$. Ometre el terme quadràtic de l'exponencial faria perdre contribucions cúbiques del producte, concretament les provinents de $\\frac12(u-v)^2(-v)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Multiplicar per graus",
+      "pas": "producte",
+      "fragments": [
+        "Multipliquem els termes homogenis per graus. El terme de grau $1$ és $-v$, mentre que el de grau $2$ és $-\\frac12u^2+(u-v)(-v)=-\\frac12u^2-uv+v^2$.",
+        "El terme de grau $3$ és $\\frac16v^3+(u-v)\\left(-\\frac12u^2\\right)+\\frac12(u-v)^2(-v)$. Desenvolupant i simplificant, obtenim $-\\frac12u^3+uv^2-\\frac13v^3$.",
+        "Per la unicitat del polinomi de Taylor, $P_3=-v-\\frac12u^2-uv+v^2-\\frac12u^3+uv^2-\\frac13v^3$. Per tant, substituint $u=x+1$ i $v=y+1$, queda $P_3(x,y)=-(y+1)-\\frac12(x+1)^2-(x+1)(y+1)+(y+1)^2-\\frac12(x+1)^3+(x+1)(y+1)^2-\\frac13(y+1)^3$."
+      ],
+      "fragments_errats": [
+        "Multipliquem els termes homogenis per graus. El terme de grau $1$ és $-v$, mentre que el de grau $2$ és $-\\frac12u^2+(u-v)(-v)=-\\frac12u^2-uv+v^2$.",
+        "El terme de grau $3$ és $\\frac16v^3+(u-v)\\left(-\\frac12u^2\\right)+\\frac12(u-v)^2(-v)$. Desenvolupant i simplificant, obtenim $-\\frac12u^3-uv^2-\\frac13v^3$.",
+        "Per la unicitat del polinomi de Taylor, $P_3=-v-\\frac12u^2-uv+v^2-\\frac12u^3-uv^2-\\frac13v^3$. Per tant, substituint $u=x+1$ i $v=y+1$, queda $P_3(x,y)=-(y+1)-\\frac12(x+1)^2-(x+1)(y+1)+(y+1)^2-\\frac12(x+1)^3-(x+1)(y+1)^2-\\frac13(y+1)^3$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Desenvolupant i simplificant, obtenim $-\\frac12u^3-uv^2-\\frac13v^3$",
+        "inici": 87,
+        "fi": 154,
+        "tipus": "calcul",
+        "explicacio": "El terme $\\frac12(u-v)^2(-v)$ conté $\\frac12(-2uv)(-v)=uv^2$, i cap altre sumand no dona un terme en $uv^2$. Per tant, el seu coeficient és $1$, no $-1$.",
+        "correccio": "Cal escriure $-\\frac12u^3+uv^2-\\frac13v^3$ i, en conseqüència, $+(x+1)(y+1)^2$ a l'expressió final de $P_3(x,y)$.",
+        "pista": "Avalua en $u=v=1$ la suma dels tres productes i l'expressió simplificada."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Desenvolupant i simplificant, obtenim $-\\frac12u^3-uv^2-\\frac13v^3$",
+            "gravetat": "error",
+            "explicacio": "El terme $\\frac12(u-v)^2(-v)$ conté $\\frac12(-2uv)(-v)=uv^2$, i cap altre sumand no dona un terme en $uv^2$. Per tant, el seu coeficient és $1$, no $-1$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: centra adequadament les variables, usa els desenvolupaments de Taylor necessaris, multiplica correctament els termes homogenis fins a grau 3 i obté exactament el polinomi de la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5811,
+          "input_tokens": 4168,
+          "output_tokens": 799,
+          "cached_tokens": 4165
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1639,
+          "input_tokens": 4434,
+          "output_tokens": 73,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412954.8501596
+}

@@ -59,7 +59,7 @@ class Connections:
         if missed_statement:
             order = ("contraexemples", "afirmacions", "ordena")
         reason: Reason = "ha_fallat" if missed_statement or missed_proof else "mateix_resultat"
-        return _chosen([*self._about_result(item, reason, order), *self._exercise_naming(item)])
+        return _chosen([*self._about_result(item, reason, order), self._in_problems(item)])
 
     def after_quiz(self, source_id: str, failed: Sequence[TheoryItemId]) -> list[NextStep]:
         """`source_id`: a topic or a result. `failed`: what the statements they got wrong contradict."""
@@ -69,7 +69,7 @@ class Connections:
             return _chosen([*steps, NextStep(activity="exercicis", id=source_id, reason="tema")])
         item = TheoryItemId(source_id)
         same = self._about_result(item, "mateix_resultat", ("errades", "ordena", "contraexemples"))
-        return _chosen([*steps, *same, *self._exercise_naming(item)])
+        return _chosen([*steps, *same, self._in_problems(item)])
 
     def after_challenge(self, challenge_id: str) -> list[NextStep]:
         """Its theorem in another activity, and another challenge about the same."""
@@ -93,7 +93,7 @@ class Connections:
             if p.id != proof_id
         ]
         same = self._about_result(item, "mateix_resultat", ("errades", "afirmacions", "contraexemples"))
-        return _chosen([*others, *same, *self._exercise_naming(item)])
+        return _chosen([*others, *same, self._in_problems(item)])
 
     def _about_result(self, item: TheoryItemId, reason: Reason, order: Iterable[Activity]) -> Iterator[NextStep]:
         """What is ready about it, in that order."""
@@ -111,14 +111,24 @@ class Connections:
         first = (next(self._about_result(i, reason, order), None) for i in items)
         return [step for step in first if step is not None]
 
-    def _exercise_naming(self, item: TheoryItemId) -> list[NextStep]:
-        first = self._map.exercises_naming(item)[:1]
-        return [NextStep(activity="exercicis", id=e, reason="mateix_resultat", item=item) for e in first]
+    def _in_problems(self, item: TheoryItemId) -> NextStep:
+        """The first exercise that names it or, without any, those of its topic."""
+        for exercise_id in self._map.exercises_naming(item):
+            return NextStep(activity="exercicis", id=exercise_id, reason="mateix_resultat", item=item)
+        return NextStep(activity="exercicis", id=f"tema-{self._course.theory_item(item).topic}", reason="tema")
 
     def _next_in_sheet(self, exercise_id: str) -> list[NextStep]:
-        ids = self._course.sheet(self._course.exercise(exercise_id).sheet_id).exercise_ids
-        after = ids[ids.index(self._course.exercise(exercise_id).id) + 1 :][:1]
-        return [NextStep(activity="exercicis", id=e, reason="seguent") for e in after]
+        """The next exercise or, at the end, the quiz of the whole topic."""
+        exercise = self._course.exercise(exercise_id)
+        ids = self._course.sheet(exercise.sheet_id).exercise_ids
+        if exercise.id != ids[-1]:
+            return [NextStep(activity="exercicis", id=ids[ids.index(exercise.id) + 1], reason="seguent")]
+        sheet = str(exercise.sheet_id)
+        return (
+            [NextStep(activity="afirmacions", id=sheet, reason="fi_del_tema")]
+            if sheet in self._material.quizzes
+            else []
+        )
 
 
 def _about(pieces: Iterable[Piece], item: TheoryItemId) -> list[Piece]:

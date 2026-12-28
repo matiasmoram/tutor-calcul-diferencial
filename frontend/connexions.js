@@ -25,6 +25,7 @@ const MOTIUS = {
   altra_part: "L'altra part del mateix resultat.",
   seguent: "El següent de la llista.",
   tema: "Per fer-ho servir en problemes.",
+  fi_del_tema: "Has arribat al final de la llista: repassa tot el tema.",
 };
 const CAUSES = { ha_fallat: "T'ha fallat", es_recolza: "El pas on no has vist l'error es recolza en", mateix_resultat: "També és sobre" };
 const TRAMPES = {
@@ -57,7 +58,9 @@ function adrecaDe(activitat, id) {
 function titolDelPas({ activitat, id, motiu, titol }, it) {
   if (motiu === "mateix_exercici") return "Troba l'error en aquest exercici";
   if (motiu === "fes_lo") return "Resol l'exercici amb el tutor";
-  if (activitat === "exercicis") return EXERCICI.test(id) ? nomExercici(id).curt : `Exercicis del ${id.replace("tema-", "Tema ")}`;
+  const tema = id.replace("tema-", "Tema ");
+  if (activitat === "exercicis") return EXERCICI.test(id) ? nomExercici(id).curt : `Exercicis del ${tema}`;
+  if (!it) return `${PASSOS[activitat].nom}: ${tema}`;
   return `${PASSOS[activitat].nom}: ${titol || it.nom || etiquetaCurta(it.etiqueta)}`;
 }
 

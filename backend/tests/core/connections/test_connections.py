@@ -65,9 +65,15 @@ def test_after_an_exercise_its_document_and_what_they_failed_on() -> None:
     assert with_both[1].item == SCHWARZ and with_both[1].title == "Creuades diferents"
 
 
-def test_after_the_last_exercise_of_a_sheet_there_may_be_nothing() -> None:
+def test_after_the_last_exercise_of_a_sheet_the_quiz_of_the_topic() -> None:
     last = COURSE.sheet("tema-2").exercise_ids[-1]
+    assert _where(_connections((), ("tema-2",)).after_exercise(last, [])) == [("afirmacions", "tema-2", "fi_del_tema")]
     assert _connections().after_exercise(last, []) == []
+
+
+def test_a_result_with_nothing_else_leads_to_the_exercises_of_its_topic() -> None:
+    lonely = Piece(id="p", title="P", items=[TheoryItemId("T6.15")])
+    assert _where(_connections((), (), (lonely,)).after_proof("p")) == [("exercicis", "tema-6", "tema")]
 
 
 def test_after_the_document_of_an_exercise_it_is_the_students_turn() -> None:

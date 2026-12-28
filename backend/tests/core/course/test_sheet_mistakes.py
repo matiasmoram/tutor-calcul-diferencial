@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from core.course.domain.services.graph_builder import TextReader
 from core.course.domain.services.sheet_mistakes import SheetMistakes
 from core.course.infra.graph_files import NOTIONS_FILE, load_notions
@@ -23,3 +26,14 @@ def test_a_mistake_that_names_nothing_breaks_nothing_known() -> None:
 
 def test_two_mistakes_about_one_result_say_it_once() -> None:
     assert _broken("t3-31", "tvm_fals", "tvm_vectorial") == ["T3.25"]
+
+
+def test_every_mistake_leads_to_the_result_that_was_read() -> None:
+    """`{exercise/mistake: result}`, read one by one against the sheets. A new one adds its line after reading it."""
+    found = {
+        f"{ex.id}/{m.id}": b.item
+        for ex in COURSE.exercises.values()
+        for m in ex.common_mistakes
+        for b in MISTAKES.broken_by(ex, [m.id])
+    }
+    assert found == json.loads((Path(__file__).parent / "resultats_trencats.json").read_text(encoding="utf-8"))

@@ -15,6 +15,7 @@ Reason = Literal[
     "fes_lo",  # the exercise whose solution they have just read
     "seguent",  # the next one of its list
     "tema",  # the exercises of the topic
+    "fi_del_tema",  # a quiz on the topic whose last exercise they have closed
 ]
 
 

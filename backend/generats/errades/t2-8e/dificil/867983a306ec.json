@@ -1,0 +1,242 @@
+{
+  "id": "867983a306ec",
+  "exercici": "t2-8e",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "No continuïtat a tot el pla",
+      "pas": "no_continua",
+      "fragments": [
+        "Considerem l'aproximació a l'origen sobre la corba $x=y^3$, amb $y\\neq 0$. Aleshores $g(y^3,y)=\\frac{y^3y^2}{y^6+y^6}=\\frac{1}{2y}$, que no tendeix a $0=g(0,0)$ quan $y\\to0$.",
+        "Per la definició de continuïtat, $g$ no és contínua a $(0,0)$ i, per tant, no és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Entendre la regió",
+      "pas": "regio",
+      "fragments": [
+        "Si $r>0$, tenim $x=r\\cos\\varphi$ i $r=\\lVert(x,y)\\rVert$, de manera que $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta\\lVert(x,y)\\rVert$. Si $r=0$, obtenim el punt $(0,0)$; així, $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\lVert(x,y)\\rVert\\}$.",
+        "A més, per a tot $t\\neq0$ es compleix $|t|>\\delta|t|$ perquè $0<\\delta<1$, i per tant $(t,0)\\in D_\\delta$. Fent $t\\to0$, deduïm que $(0,0)$ és un punt d'acumulació de $D_\\delta$."
+      ],
+      "fragments_errats": [
+        "Si $r>0$, tenim $x=r\\cos\\varphi$ i $r=\\lVert(x,y)\\rVert$, de manera que $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta\\lVert(x,y)\\rVert$. Si $r=0$, obtenim el punt $(0,0)$; així, $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\lVert(x,y)\\rVert\\}$.",
+        "A més, la desigualtat $|\\cos\\varphi|>\\delta$ és estricta; pel teorema de la preimatge d'oberts, $D_\\delta$ és obert. Com que conté $(0,0)$, aquest n'és un punt d'acumulació."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "pel teorema de la preimatge d'oberts, $D_\\delta$ és obert",
+        "inici": 58,
+        "fi": 115,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La regió $D_\\delta$ és la imatge dels paràmetres admissibles per l'aplicació polar, no la preimatge d'un obert, de manera que el teorema citat no permet afirmar que sigui oberta. De fet, $(0,0)\\in D_\\delta$, però qualsevol bola centrada a l'origen conté punts $(0,s)$ amb $s\\neq0$, que no compleixen $|x|>\\delta\\lVert(x,y)\\rVert$.",
+        "correccio": "Cal provar directament l'acumulació: per a tot $t\\neq0$, com que $0<\\delta<1$, es té $|t|>\\delta|t|$ i, per tant, $(t,0)\\in D_\\delta$; fent $t\\to0$, resulta que $(0,0)$ és un punt d'acumulació de $D_\\delta$.",
+        "pista": "Per aplicar el teorema cal escriure $D_\\delta=h^{-1}(V)$: quina funció $h$ contínua i quin obert $V$ hi hauria, i com hi entra l'origen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 descriu correctament la regió. En el fragment 2 s'identifica erròniament $D_\\delta$ com un obert; l'origen és realment un punt d'acumulació, però això s'ha de justificar directament.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "pel teorema de la preimatge d'oberts, $D_\\delta$ és obert",
+            "defensa": "La desigualtat estricta defineix un conjunt obert només fora de l'origen: la funció $(x,y)\\mapsto |x|/\\lVert(x,y)\\rVert$ no està definida a $(0,0)$. A més, qualsevol bola centrada a l'origen conté punts $(0,t)$ amb $t\\neq0$, que no satisfan $|x|>\\delta\\lVert(x,y)\\rVert$. Per tant, l'origen no és interior a $D_\\delta$ i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "$D_\\delta$ no és obert a $\\mathbb{R}^2$, perquè conté l'origen però no conté cap bola centrada en aquest punt. El teorema de la preimatge d'oberts només permet obtenir que $D_\\delta\\setminus\\{(0,0)\\}$ és obert en el pla perforat."
+          },
+          {
+            "fragment": 2,
+            "cita": "Com que conté $(0,0)$, aquest n'és un punt d'acumulació.",
+            "defensa": "Si s'acceptés l'afirmació anterior que $D_\\delta$ és obert, com que $(0,0)\\in D_\\delta$, sí que se seguiria que l'origen és un punt d'acumulació. De fet, la conclusió també és certa directament, ja que $(t,0)\\in D_\\delta$ per a tot $t\\neq0$ i aquests punts tendeixen a l'origen. Així, la defensa aguanta només recolzant-se en l'afirmació anterior errònia o afegint aquest argument directe.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és certa, però tal com està presentada depèn de l'afirmació errònia que $D_\\delta$ és obert. La mera pertinença $(0,0)\\in D_\\delta$ no implica que sigui un punt d'acumulació; cal exhibir punts diferents de l'origen arbitràriament propers, per exemple $(t,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27090,
+              "input_tokens": 5958,
+              "output_tokens": 2835,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8938,
+              "input_tokens": 4273,
+              "output_tokens": 906,
+              "cached_tokens": 3816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que les successions $(t_n,0)$ amb $t_n\\to0$ tenen límit a $D_\\delta$, pel criteri seqüencial $D_\\delta$ és tancat.",
+                "defensa": "Les successions concretes $(t_n,0)$ amb $t_n\\to0$ sí que convergeixen a $(0,0)\\in D_\\delta$, però comprovar només aquesta família no basta per provar que el conjunt sigui tancat: cal que tota successió de punts de $D_\\delta$ que sigui convergent tingui el límit dins de $D_\\delta$. De fet, si $c_n=\\delta+\\frac{1-\\delta}{n+1}$ i $p_n=(c_n,\\sqrt{1-c_n^2})$, aleshores $\\|p_n\\|=1$ i $|c_n|>\\delta$, de manera que $p_n\\in D_\\delta$. Tanmateix, $p_n\\to(\\delta,\\sqrt{1-\\delta^2})$, punt que no pertany a $D_\\delta$ perquè compleix la igualtat $|x|=\\delta\\|(x,y)\\|$. Per tant, la defensa no aguanta i $D_\\delta$ no és tancat.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el criteri seqüencial de tancament: verificar una sola classe de successions no permet concloure que el conjunt sigui tancat. A més, la conclusió és falsa, ja que els punts no nuls de les rectes frontereres $|x|=\\delta\\|(x,y)\\|$ són límits de successions de $D_\\delta$ però no pertanyen a $D_\\delta$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4311,
+              "input_tokens": 1441,
+              "output_tokens": 325,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia d'establir que l'origen és punt d'acumulació; afegir que el conjunt és tancat no és necessari. Tot i això, és plausible que un alumne confongui l'existència d'una família de successions amb límit dins del conjunt amb el criteri seqüencial, que exigeix considerar totes les successions del conjunt.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («pel criteri seqüencial $D_\\delta$ és tancat») és artificial: El pas només havia d'establir que l'origen és punt d'acumulació; afegir que el conjunt és tancat no és necessari. Tot i això, és plausible que un alumne confongui l'existència d'una família de successions amb límit dins del conjunt amb el criteri seqüencial, que exigeix considerar totes les successions del conjunt. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17573,
+              "input_tokens": 5956,
+              "output_tokens": 1820,
+              "cached_tokens": 5786
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9134,
+              "input_tokens": 4213,
+              "output_tokens": 980,
+              "cached_tokens": 3816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "pel teorema de la preimatge d'oberts, $D_\\delta$ és obert",
+                "defensa": "La desigualtat estricta defineix un conjunt obert només fora de l'origen: la funció $(x,y)\\mapsto |x|/\\lVert(x,y)\\rVert$ no està definida a $(0,0)$. A més, qualsevol bola centrada a l'origen conté punts $(0,t)$ amb $t\\neq0$, que no satisfan $|x|>\\delta\\lVert(x,y)\\rVert$. Per tant, l'origen no és interior a $D_\\delta$ i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "$D_\\delta$ no és obert a $\\mathbb{R}^2$, perquè conté l'origen però no conté cap bola centrada en aquest punt. El teorema de la preimatge d'oberts només permet obtenir que $D_\\delta\\setminus\\{(0,0)\\}$ és obert en el pla perforat."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que conté $(0,0)$, aquest n'és un punt d'acumulació.",
+                "defensa": "Si s'acceptés l'afirmació anterior que $D_\\delta$ és obert, com que $(0,0)\\in D_\\delta$, sí que se seguiria que l'origen és un punt d'acumulació. De fet, la conclusió també és certa directament, ja que $(t,0)\\in D_\\delta$ per a tot $t\\neq0$ i aquests punts tendeixen a l'origen. Així, la defensa aguanta només recolzant-se en l'afirmació anterior errònia o afegint aquest argument directe.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és certa, però tal com està presentada depèn de l'afirmació errònia que $D_\\delta$ és obert. La mera pertinença $(0,0)\\in D_\\delta$ no implica que sigui un punt d'acumulació; cal exhibir punts diferents de l'origen arbitràriament propers, per exemple $(t,0)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3321,
+              "input_tokens": 1387,
+              "output_tokens": 260,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol provar que $(0,0)$ és punt d'acumulació de $D_\\delta$, i és molt natural intentar-ho afirmant que el conjunt és obert perquè està definit per una desigualtat estricta. És un error típic: s'aplica el teorema de la preimatge d'oberts sense advertir que $|x|/\\lVert(x,y)\\rVert$ no està definida a l'origen i que afegir-hi només $(0,0)$ no fa obert el conjunt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22592,
+              "input_tokens": 5951,
+              "output_tokens": 2130,
+              "cached_tokens": 5786
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4625,
+              "input_tokens": 4226,
+              "output_tokens": 473,
+              "cached_tokens": 3816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Fent $t\\to0$, deduïm que $(0,0)$ és un punt interior de $D_\\delta$.",
+                "defensa": "Els punts $(t,0)\\in D_\\delta$ amb $t\\neq0$ es poden fer tan pròxims a l'origen com es vulgui, però això només mostra que l'origen és un punt d'acumulació. Perquè fos interior, hauria d'existir una bola centrada a l'origen continguda en $D_\\delta$. Tanmateix, qualsevol bola $B_\\rho(0,0)$ conté punts $(0,s)$ amb $0<|s|<\\rho$, i aquests no pertanyen a $D_\\delta$ perquè $|0|>\\delta|s|$ és fals. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós ser punt d'acumulació amb ser punt interior. L'argument amb $(t,0)$ prova que $(0,0)$ és un punt d'acumulació de $D_\\delta$, però l'origen no és interior, ja que cap bola centrada en ell està continguda en la regió."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5481,
+              "input_tokens": 1383,
+              "output_tokens": 443,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol provar que l'origen és punt d'acumulació exhibint punts de $D_\\delta$ diferents de l'origen que hi convergeixen. Confondre punt d'acumulació amb punt interior és un error conceptual força habitual, tot i que la successió construïda només justifica la primera propietat.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar g dins la regió",
+      "pas": "fita",
+      "fragments": [
+        "Siguin $(x,y)\\in D_\\delta\\setminus\\{(0,0)\\}$ i $r=\\lVert(x,y)\\rVert$. Com que $|x|>\\delta r$ i $y^2\\leq r^2$, tenim $|g(x,y)|=\\frac{|x|y^2}{x^2+y^6}\\leq\\frac{|x|y^2}{x^2}=\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac{r}{\\delta}$.",
+        "Com que $\\frac{r}{\\delta}\\to0$ quan $r\\to0$, aquesta fita força $|g(x,y)|\\to0$ dins de $D_\\delta$. Per tant, $\\lim_{(x,y)\\to(0,0),\\,(x,y)\\in D_\\delta}g(x,y)=0$."
+      ]
+    },
+    {
+      "titol": "Concloure la continuïtat a la regió",
+      "pas": "concloure",
+      "fragments": [
+        "El límit de la restricció a l'origen és $0=g(0,0)$, de manera que $g|_{D_\\delta}$ és contínua a $(0,0)$.",
+        "Si $(x,y)\\in D_\\delta\\setminus\\{(0,0)\\}$, llavors $x^2+y^6>0$ i $g(x,y)=\\frac{xy^2}{x^2+y^6}$ és un quocient de polinomis amb denominador no nul; per tant, $g$ i la seva restricció són contínues en aquest punt. Així, $g|_{D_\\delta}$ és contínua a tot $D_\\delta$, mentre que $g$ no és contínua a $\\mathbb{R}^2$, i l'afirmació és certa."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Demostra la discontinuïtat de g a l'origen mitjançant la corba x=y^3, descriu correctament D_δ, comprova que l'origen n'és un punt d'acumulació, obté la fita |g(x,y)|<r/δ dins la regió i conclou rigorosament la continuïtat de la restricció tant a l'origen com a la resta de punts de D_δ.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6283,
+          "input_tokens": 3430,
+          "output_tokens": 890,
+          "cached_tokens": 3427
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1701,
+          "input_tokens": 3933,
+          "output_tokens": 127,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433670.0131593
+}

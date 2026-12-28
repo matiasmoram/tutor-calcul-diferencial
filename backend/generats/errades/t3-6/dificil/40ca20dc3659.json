@@ -1,0 +1,118 @@
+{
+  "id": "40ca20dc3659",
+  "exercici": "t3-6",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Relacionar les dues parcials",
+      "pas": "parcials_iguals",
+      "fragments": [
+        "Com que $f$ és diferenciable en $(0,0)$, hi existeixen les derivades parcials. Per la definició i la simetria de $f$, tenim $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\frac{\\partial f}{\\partial x}(0,0)$.",
+        "Per tant, podem escriure $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=:a$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable en $(0,0)$, hi existeixen les derivades parcials. Per la simetria $f(x,y)=f(y,x)$, les dues variables tenen el mateix paper i, per tant, $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{\\partial f}{\\partial y}(x,y)$ en tot punt on existeixin les dues parcials. En particular, $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)$.",
+        "Per tant, podem escriure $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=:a$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{\\partial f}{\\partial y}(x,y)$ en tot punt on existeixin les dues parcials",
+        "inici": 166,
+        "fi": 281,
+        "tipus": "logica",
+        "explicacio": "La simetria intercanvia les coordenades del punt, de manera que el que dona és $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{\\partial f}{\\partial y}(y,x)$. Per exemple, $f(x,y)=x+y+xy$ és simètrica i $Df(0,0)\\neq0$, però $\\frac{\\partial f}{\\partial x}(x,y)=1+y$ i $\\frac{\\partial f}{\\partial y}(x,y)=1+x$; en $(1,0)$ valen $1$ i $2$.",
+        "correccio": "La igualtat de les dues parcials en un mateix punt només queda assegurada quan $x=y$. A l'origen, $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\frac{\\partial f}{\\partial x}(0,0)$.",
+        "pista": "Escriu el quocient incremental de cada parcial en un punt $(x,y)$ i aplica-hi la simetria."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial f}{\\partial x}(x,y)=\\frac{\\partial f}{\\partial y}(x,y)$ en tot punt on existeixin les dues parcials",
+            "gravetat": "error",
+            "explicacio": "La simetria intercanvia les coordenades del punt, de manera que el que dona és $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{\\partial f}{\\partial y}(y,x)$. Per exemple, $f(x,y)=x+y+xy$ és simètrica i $Df(0,0)\\neq0$, però $\\frac{\\partial f}{\\partial x}(x,y)=1+y$ i $\\frac{\\partial f}{\\partial y}(x,y)=1+x$; en $(1,0)$ valen $1$ i $2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Escriure la diferencial",
+      "pas": "matriu",
+      "fragments": [
+        "Com que $f$ és diferenciable, la matriu de la seva diferencial és la jacobiana; així, $Jf(0,0)=\\begin{pmatrix}a&a\\end{pmatrix}$ i $Df(0,0)(h,k)=a(h+k)$.",
+        "Si fos $a=0$, aquesta aplicació lineal seria nul·la, contradient la hipòtesi $Df(0,0)\\neq0$. Per tant, $a\\neq0$."
+      ]
+    },
+    {
+      "titol": "Calcular el nucli",
+      "pas": "nucli",
+      "fragments": [
+        "Un vector $(h,k)$ pertany al nucli si i només si $Df(0,0)(h,k)=0$, és a dir, $a(h+k)=0$. Com que $a\\neq0$, això equival a $h+k=0$.",
+        "Així, $\\ker Df(0,0)=\\{(h,-h):h\\in\\mathbb{R}\\}=\\langle(1,-1)\\rangle$, que és la recta $y=-x$."
+      ],
+      "fragments_errats": [
+        "Com que $f(h,k)=f(0,0)+Df(0,0)(h,k)$, un vector $(h,k)$ pertany al nucli si i només si $f(h,k)=f(0,0)$, és a dir, $a(h+k)=0$. Com que $a\\neq0$, això equival a $h+k=0$.",
+        "Així, $\\ker Df(0,0)=\\{(h,-h):h\\in\\mathbb{R}\\}=\\langle(1,-1)\\rangle$, que és la recta $y=-x$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "Com que $f(h,k)=f(0,0)+Df(0,0)(h,k)$",
+        "inici": 0,
+        "fi": 36,
+        "tipus": "logica",
+        "explicacio": "La diferenciabilitat només dona una aproximació, $f(h,k)=f(0,0)+Df(0,0)(h,k)+o(\\|(h,k)\\|)$, no una igualtat. Per exemple, $f(x,y)=x+y+(x-y)^2$ és simètrica i $Df(0,0)(h,k)=h+k$; el vector $(1,-1)$ és del nucli, però $f(1,-1)=4\\neq0=f(0,0)$.",
+        "correccio": "El nucli es defineix amb la diferencial, no amb els valors de $f$: $(h,k)$ hi pertany si i només si $Df(0,0)(h,k)=a(h+k)=0$, i com que $a\\neq0$, això equival a $h+k=0$.",
+        "pista": "Quina relació hi ha entre els valors de $f$ prop de l'origen i els de l'aplicació lineal $Df(0,0)$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f(h,k)=f(0,0)+Df(0,0)(h,k)$",
+            "gravetat": "error",
+            "explicacio": "La diferenciabilitat només dona una aproximació, $f(h,k)=f(0,0)+Df(0,0)(h,k)+o(\\|(h,k)\\|)$, no una igualtat. Per exemple, $f(x,y)=x+y+(x-y)^2$ és simètrica i $Df(0,0)(h,k)=h+k$; el vector $(1,-1)$ és del nucli, però $f(1,-1)=4\\neq0=f(0,0)$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Usa adequadament la diferenciabilitat per garantir l'existència de les derivades parcials, aplica la simetria per demostrar que són iguals, expressa correctament la diferencial mitjançant la jacobiana, dedueix de $Df(0,0)\\neq 0$ que $a\\neq 0$ i calcula el nucli sense ometre cap cas.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3139,
+          "input_tokens": 2905,
+          "output_tokens": 421,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1745,
+          "input_tokens": 3070,
+          "output_tokens": 113,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431736.0325482
+}

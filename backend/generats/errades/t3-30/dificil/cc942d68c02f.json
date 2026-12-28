@@ -1,0 +1,264 @@
+{
+  "id": "cc942d68c02f",
+  "exercici": "t3-30",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Primera derivada",
+      "pas": "derivada_primera",
+      "fragments": [
+        "Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ i apliquem la regla de Leibniz, tenint en compte tant el límit superior com la dependència de l'integrand respecte de $x$. Així, $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "Com que $g(x,x)=f(x)\\sin 0=0$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, obtenim $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$."
+      ],
+      "fragments_errats": [
+        "Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ i apliquem la regla de Leibniz, tenint en compte tant el límit superior com la dependència de l'integrand respecte de $x$. Així, $\\varphi'(x)=g(0,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "Com que $g(0,x)=f(0)\\sin x$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, obtenim $\\varphi'(x)=f(0)\\sin x+\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Així, $\\varphi'(x)=g(0,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "inici": 159,
+        "fi": 237,
+        "tipus": "calcul",
+        "explicacio": "El terme de frontera associat al límit superior mòbil és $g(x,x)\\cdot 1$, mentre que el límit inferior constant aporta $-g(0,x)\\cdot 0=0$. Per exemple, si $f\\equiv1$, aleshores $\\varphi(x)=1-\\cos x$ i $\\varphi'(x)=\\sin x$, però la fórmula proposada dona $2\\sin x$.",
+        "correccio": "Cal escriure $\\varphi'(x)=g(x,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$.",
+        "pista": "Si prens $f\\equiv1$, quina derivada obtens calculant primer explícitament $\\varphi(x)$ i quina obtens amb la fórmula del text?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La derivació té un terme de frontera incorrecte: cal avaluar l'integrand al límit superior $\\xi=x$, no al límit inferior $\\xi=0$. Per tant, $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. També cal justificar la derivació malgrat que $f$ només sigui contínua.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $\\varphi'(x)=g(0,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+            "defensa": "Amb límit inferior $u(x)=0$ i superior $v(x)=x$, Leibniz dona el terme de frontera $g(v(x),x)v'(x)-g(u(x),x)u'(x)=g(x,x)\\cdot1-g(0,x)\\cdot0=g(x,x)=f(x)\\sin0=0$. Per tant, no apareix $g(0,x)$. A més, el teorema T3.32 exigeix que $g$ sigui de classe $\\mathcal C^1$, cosa que no està garantida perquè $f$ només és contínua. La fórmula es pot justificar amb una versió més feble de Leibniz o mitjançant la identitat trigonomètrica i el teorema fonamental del càlcul, però aquesta justificació no s'ha donat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós el terme corresponent al límit superior amb el del límit inferior: el terme correcte és $g(x,x)$, mentre que $g(0,x)$ queda multiplicat per la derivada del límit inferior, que és zero. A més, l'aplicació directa del teorema T3.32 no està justificada sota la sola continuïtat de $f$, ja que $g$ no ha de ser $\\mathcal C^1$ respecte de $\\xi$."
+          },
+          {
+            "fragment": 2,
+            "cita": "obtenim $\\varphi'(x)=f(0)\\sin x+\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$.",
+            "defensa": "Les identitats $g(0,x)=f(0)\\sin x$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$ són correctes. Així, l'expressió s'obté correctament a partir de la fórmula errònia del fragment 1. Tanmateix, la derivada real és només $\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$; el terme $f(0)\\sin x$ no hi ha de ser i no és necessàriament nul. La defensa de la conclusió no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta el terme de frontera incorrecte introduït al fragment 1. Les substitucions fetes aquí són correctes, però l'expressió resultant no és en general $\\varphi'(x)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12147,
+              "input_tokens": 4695,
+              "output_tokens": 1392,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9431,
+              "input_tokens": 2941,
+              "output_tokens": 1209,
+              "cached_tokens": 2620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ i apliquem la regla de Leibniz",
+                "defensa": "El càlcul resultant és cert: com que $g$ i $\\frac{\\partial g}{\\partial x}=f(\\xi)\\cos(x-\\xi)$ són contínues, una versió més general de Leibniz permet obtenir la fórmula indicada; també es pot justificar separant el sinus amb una identitat trigonomètrica. Tanmateix, la regla de Leibniz T3.32 citada al curs exigeix que $g$ sigui de classe $\\mathcal C^1$, i això no està garantit perquè $f$ només és contínua i pot no ser derivable respecte de $\\xi$. Per tant, la defensa de l'aplicació directa del teorema dels apunts no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica T3.32 sense verificar-ne la hipòtesi $g\\in\\mathcal C^1$. Cal justificar la versió de Leibniz que només requereix la continuïtat de $g$ i de la derivada parcial respecte del paràmetre, o bé emprar $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$ i el teorema fonamental del càlcul."
+              },
+              {
+                "fragment": 2,
+                "cita": "com que $|\\cos(x-\\xi)|\\leq 1$, se'n dedueix $|\\varphi'(x)|\\leq\\int_0^x |f(\\xi)|\\,d\\xi$ per a tot $x\\in\\mathbb{R}$",
+                "defensa": "Si $x\\geq0$, la desigualtat triangular dona efectivament $|\\varphi'(x)|\\leq\\int_0^x|f(\\xi)|\\,d\\xi$. Però, si $x<0$, la integral de la dreta és no positiva. Per exemple, amb $f\\equiv1$ i $x=-1$, el membre esquerre és $|\\sin(-1)|=\\sin1>0$, mentre que el dret és $\\int_0^{-1}1\\,d\\xi=-1$. Així, la defensa no aguanta per a tot $x\\in\\mathbb R$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat ignora l'orientació de la integral quan $x<0$. Una cota vàlida per a tot $x$ és $|\\varphi'(x)|\\leq\\int_{\\min\\{0,x\\}}^{\\max\\{0,x\\}}|f(\\xi)|\\,d\\xi$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3789,
+              "input_tokens": 1313,
+              "output_tokens": 309,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia acabat correctament el càlcul de la primera derivada; la desigualtat és una estimació addicional que no calia obtenir. Tot i que un alumne podria intentar-la de manera espontània i oblidar que, si $x<0$, cal invertir els límits, queda força enganxada al final de la resolució.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 1: «Prenem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ i apliquem la regla de Leibniz» — S'aplica T3.32 sense verificar-ne la hipòtesi $g\\in\\mathcal C^1$. Cal justificar la versió de Leibniz que només requereix la continuïtat de $g$ i de la derivada parcial respecte del paràmetre, o bé emprar $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$ i el teorema fonamental del càlcul. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error.",
+              "l'error («$|\\varphi'(x)|\\leq\\int_0^x |f(\\xi)|\\,d\\xi$ per a tot $x\\in\\mathbb{R}$») és artificial: El pas ja havia acabat correctament el càlcul de la primera derivada; la desigualtat és una estimació addicional que no calia obtenir. Tot i que un alumne podria intentar-la de manera espontània i oblidar que, si $x<0$, cal invertir els límits, queda força enganxada al final de la resolució. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21188,
+              "input_tokens": 4691,
+              "output_tokens": 2191,
+              "cached_tokens": 4527
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11186,
+              "input_tokens": 2886,
+              "output_tokens": 1450,
+              "cached_tokens": 2620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $\\varphi'(x)=g(0,x)+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+                "defensa": "Amb límit inferior $u(x)=0$ i superior $v(x)=x$, Leibniz dona el terme de frontera $g(v(x),x)v'(x)-g(u(x),x)u'(x)=g(x,x)\\cdot1-g(0,x)\\cdot0=g(x,x)=f(x)\\sin0=0$. Per tant, no apareix $g(0,x)$. A més, el teorema T3.32 exigeix que $g$ sigui de classe $\\mathcal C^1$, cosa que no està garantida perquè $f$ només és contínua. La fórmula es pot justificar amb una versió més feble de Leibniz o mitjançant la identitat trigonomètrica i el teorema fonamental del càlcul, però aquesta justificació no s'ha donat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós el terme corresponent al límit superior amb el del límit inferior: el terme correcte és $g(x,x)$, mentre que $g(0,x)$ queda multiplicat per la derivada del límit inferior, que és zero. A més, l'aplicació directa del teorema T3.32 no està justificada sota la sola continuïtat de $f$, ja que $g$ no ha de ser $\\mathcal C^1$ respecte de $\\xi$."
+              },
+              {
+                "fragment": 2,
+                "cita": "obtenim $\\varphi'(x)=f(0)\\sin x+\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Per tant, aquesta és la primera derivada de $\\varphi$.",
+                "defensa": "Les identitats $g(0,x)=f(0)\\sin x$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$ són correctes. Així, l'expressió s'obté correctament a partir de la fórmula errònia del fragment 1. Tanmateix, la derivada real és només $\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$; el terme $f(0)\\sin x$ no hi ha de ser i no és necessàriament nul. La defensa de la conclusió no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta el terme de frontera incorrecte introduït al fragment 1. Les substitucions fetes aquí són correctes, però l'expressió resultant no és en general $\\varphi'(x)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2143,
+              "input_tokens": 1259,
+              "output_tokens": 159,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la regla de Leibniz i ha d'avaluar l'integrand al límit superior variable $\\xi=x$. Confondre'l amb el límit inferior $\\xi=0$ és un error típic en aquest punt, i la resta del càlcul segueix coherentment aquesta confusió.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14781,
+              "input_tokens": 4692,
+              "output_tokens": 1604,
+              "cached_tokens": 4527
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8969,
+              "input_tokens": 2858,
+              "output_tokens": 1122,
+              "cached_tokens": 2620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "apliquem la regla de Leibniz",
+                "defensa": "La fórmula obtinguda és certa perquè, per a la variable respecte de la qual es deriva, $g$ i $\\frac{\\partial g}{\\partial x}=f(\\xi)\\cos(x-\\xi)$ són contínues. Tanmateix, la regla de Leibniz T3.32 citada als apunts exigeix que $g$ sigui de classe $\\mathcal C^1$ en totes dues variables, cosa que no està garantida perquè $f$ només és contínua i pot no ser derivable respecte de $\\xi$. Cal justificar una versió més feble de Leibniz o emprar la identitat trigonomètrica indicada a la referència. La defensa de l'aplicació directa del teorema dels apunts no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica directament T3.32 sense tenir-ne garantida la hipòtesi $g\\in\\mathcal C^1$. El càlcul resultant és cert, però aquesta invocació del teorema no queda justificada amb la sola continuïtat de $f$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $g(x,x)=f(x)\\sin 0=0$, deduïm que $\\frac{\\partial g}{\\partial x}(\\xi,x)=0$",
+                "defensa": "El valor de frontera $g(x,x)=0$ no implica que la derivada parcial de $g$ respecte de $x$ sigui nul·la. Calculant-la directament, $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, que en general no és zero; per exemple, si $f\\equiv1$, val $\\cos(x-\\xi)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confon el valor nul de l'integrand al punt de frontera amb la seva derivada parcial respecte de $x$. La derivada parcial correcta és $f(\\xi)\\cos(x-\\xi)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "obtenim $\\varphi'(x)=0$. Per tant, aquesta és la primera derivada de $\\varphi$.",
+                "defensa": "Aquesta conclusió se seguiria de la fórmula del fragment 1 si tant el terme de frontera com la derivada parcial fossin nuls. El terme de frontera sí que és nul, però la integral restant és, en realitat, $\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$, que no és necessàriament zero. Per exemple, per a $f\\equiv1$ és $\\sin x$. La defensa no aguanta, però la conclusió hereta directament l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $\\varphi'(x)=0$ és conseqüència de l'afirmació errònia que $\\frac{\\partial g}{\\partial x}=0$. La primera derivada correcta és $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2999,
+              "input_tokens": 1212,
+              "output_tokens": 249,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de calcular \\(\\frac{\\partial g}{\\partial x}\\) per completar la regla de Leibniz. Un alumne podria confondre el valor de l'integrand al límit amb la seva derivada, però deduir que aquesta és nul·la només perquè \\(g(x,x)=0\\) és força forçat.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 1: «apliquem la regla de Leibniz» — S'aplica directament T3.32 sense tenir-ne garantida la hipòtesi $g\\in\\mathcal C^1$. El càlcul resultant és cert, però aquesta invocació del teorema no queda justificada amb la sola continuïtat de $f$. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error.",
+              "l'error («deduïm que $\\frac{\\partial g}{\\partial x}(\\xi,x)=0$») és artificial: El pas havia de calcular \\(\\frac{\\partial g}{\\partial x}\\) per completar la regla de Leibniz. Un alumne podria confondre el valor de l'integrand al límit amb la seva derivada, però deduir que aquesta és nul·la només perquè \\(g(x,x)=0\\) és força forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Segona derivada",
+      "pas": "derivada_segona",
+      "fragments": [
+        "Tornem a aplicar la regla de Leibniz a l'expressió de $\\varphi'$. Com que la derivada respecte de $x$ de $f(\\xi)\\cos(x-\\xi)$ és $-f(\\xi)\\sin(x-\\xi)$, resulta $\\varphi''(x)=f(x)\\cos 0-\\int_0^x f(\\xi)\\sin(x-\\xi)\\,d\\xi$.",
+        "Usant $\\cos 0=1$ i la definició de $\\varphi$, tenim $\\varphi''(x)=f(x)-\\varphi(x)$. Per tant, $\\varphi''(x)+\\varphi(x)=f(x)$ per a tot $x\\in\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Justificar les hipòtesis",
+      "pas": "hipotesis",
+      "fragments": [
+        "Com que $f$ només és contínua, l'integrand $g(\\xi,x)$ no ha de ser necessàriament de classe $\\mathcal{C}^1$ respecte de totes dues variables. Tanmateix, podem justificar rigorosament els càlculs escrivint $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$.",
+        "Definim $A(x)=\\int_0^x f(\\xi)\\cos\\xi\\,d\\xi$ i $B(x)=\\int_0^x f(\\xi)\\sin\\xi\\,d\\xi$, de manera que $\\varphi(x)=\\sin x\\,A(x)-\\cos x\\,B(x)$. Pel teorema fonamental del càlcul, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$.",
+        "Derivant i simplificant els termes que contenen $f(x)$, obtenim $\\varphi'(x)=\\cos x\\,A(x)+\\sin x\\,B(x)$. Una nova derivació dona $\\varphi''(x)=-\\sin x\\,A(x)+\\cos x\\,B(x)+f(x)(\\cos^2x+\\sin^2x)=f(x)-\\varphi(x)$.",
+        "Per tant, la continuïtat de $f$ és suficient per justificar que $\\varphi$ és dues vegades derivable i que $\\varphi''+\\varphi=f$ a tot $\\mathbb{R}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i rigorosa. Calcula adequadament les dues derivades, inclou els termes de frontera de la regla de Leibniz, obté \\(\\varphi''(x)=f(x)-\\varphi(x)\\) i justifica la derivabilitat sota la sola hipòtesi de continuïtat de \\(f\\) mitjançant la descomposició trigonomètrica i el teorema fonamental del càlcul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6201,
+          "input_tokens": 2238,
+          "output_tokens": 880,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3112,
+          "input_tokens": 2697,
+          "output_tokens": 194,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431667.5467513
+}

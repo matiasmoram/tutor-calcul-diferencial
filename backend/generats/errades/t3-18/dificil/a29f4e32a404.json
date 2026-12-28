@@ -1,0 +1,226 @@
+{
+  "id": "a29f4e32a404",
+  "exercici": "t3-18",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les rectes eviten $A$ prop de l'origen",
+      "pas": "rectes_fora",
+      "fragments": [
+        "Fixem una direcció $u=(u_1,u_2)\\neq(0,0)$ i considerem els punts $(tu_1,tu_2)$ de la recta corresponent. Si $u_2=0$, tenim $y=0$ i el punt no pertany a $A$; si $u_1=0$, la condició $0<tu_2<t^2u_1^2=0$ és impossible.",
+        "Si $u_1u_2\\neq0$ i $(tu_1,tu_2)\\in A$, aleshores $0<tu_2<t^2u_1^2$, d'on se segueix $|u_2|<|t|u_1^2$. Aquesta desigualtat és falsa quan $0<|t|<\\frac{|u_2|}{u_1^2}$; per tant, per a qualsevol direcció $u$, es compleix $f(tu_1,tu_2)=1$ si $t$ és prou proper a $0$."
+      ],
+      "fragments_errats": [
+        "Fixem una direcció $u=(u_1,u_2)\\neq(0,0)$ i considerem els punts $(tu_1,tu_2)$ de la recta corresponent. Si $u_2=0$, tenim $y=0$ i el punt no pertany a $A$; si $u_1=0$, la condició $0<tu_2<t^2u_1^2=0$ és impossible.",
+        "Si $u_1u_2\\neq0$ i $(tu_1,tu_2)\\in A$, aleshores $0<tu_2<t^2u_1^2$, d'on se segueix $|u_2|<|t|u_1^2$. Aquesta desigualtat és falsa quan $0<|t|<\\frac{|u_2|}{u_1^2}$; per tant, existeix $\\delta>0$ independent de la direcció tal que, per a qualsevol direcció unitària $u$, es compleix $f(tu_1,tu_2)=1$ sempre que $0<|t|<\\delta$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "existeix $\\delta>0$ independent de la direcció",
+        "inici": 175,
+        "fi": 221,
+        "tipus": "logica",
+        "explicacio": "La fita obtinguda per a cada recta és $|t|<|u_2|/u_1^2$, que depèn de la direcció i pot acostar-se arbitràriament a zero fins i tot entre vectors unitaris. En efecte, per a $0<t<\\sqrt2$, si $u=(\\sqrt{1-t^2/4},t/2)$, aleshores $u$ és unitari i $(tu_1,tu_2)=(t\\sqrt{1-t^2/4},t^2/2)\\in A$, de manera que $f(tu_1,tu_2)=0$.",
+        "correccio": "Cal dir que, per a cada direcció fixa $u$, existeix un $\\delta_u>0$ tal que $f(tu_1,tu_2)=1$ sempre que $0<|t|<\\delta_u$; no es pot triar un mateix $\\delta$ per a totes les direccions.",
+        "pista": "De què depèn la fita $\\frac{|u_2|}{u_1^2}$, i com varia quan canvia la direcció $u$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 i la deducció inicial del fragment 2 són correctes i demostren que cada recta fixa evita $A$ en un entorn de l'origen. L'únic error és convertir aquest entorn dependent de la direcció en un entorn uniforme per a totes les direccions unitàries.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per tant, existeix $\\delta>0$ independent de la direcció tal que, per a qualsevol direcció unitària $u$, es compleix $f(tu_1,tu_2)=1$ sempre que $0<|t|<\\delta$.",
+            "defensa": "Per a cada direcció fixa amb $u_1u_2\\neq0$, es pot prendre $\\delta_u=|u_2|/u_1^2$, però cal comprovar si aquests radis tenen una fita inferior positiva quan $u$ varia entre les direccions unitàries. No la tenen: $|u_2|/u_1^2\\to0$ quan $u_2\\to0$ i $u_1\\to1$. Concretament, donat qualsevol $\\delta>0$, triem $0<s<\\min\\{\\delta,1\\}$ i $u=(1,s/2)/\\sqrt{1+s^2/4}$. Aleshores $u$ és unitari i, prenent $t=s$, tenim $0<tu_2<t^2u_1^2$, de manera que $(tu_1,tu_2)\\in A$ i $f(tu_1,tu_2)=0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat anterior només proporciona un $\\delta$ que depèn de la direcció. No existeix cap $\\delta>0$ uniforme per a totes les direccions unitàries, perquè hi ha direccions cada vegada més pròximes a l'eix horitzontal que entren a $A$ a distàncies arbitràriament petites de l'origen. El que sí que es pot concloure és que, per a cada direcció fixa $u$, existeix un $\\delta_u>0$ tal que $f(tu)=1$ quan $0<|t|<\\delta_u$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11289,
+              "input_tokens": 7075,
+              "output_tokens": 1463,
+              "cached_tokens": 6903
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8568,
+              "input_tokens": 5220,
+              "output_tokens": 1048,
+              "cached_tokens": 4879
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per tant, existeix $\\delta>0$ independent de la direcció tal que, per a qualsevol direcció unitària $u$, es compleix $f(tu_1,tu_2)=1$ sempre que $0<|t|<\\delta$.",
+                "defensa": "Per a cada direcció fixa amb $u_1u_2\\neq0$, es pot prendre $\\delta_u=|u_2|/u_1^2$, però cal comprovar si aquests radis tenen una fita inferior positiva quan $u$ varia entre les direccions unitàries. No la tenen: $|u_2|/u_1^2\\to0$ quan $u_2\\to0$ i $u_1\\to1$. Concretament, donat qualsevol $\\delta>0$, triem $0<s<\\min\\{\\delta,1\\}$ i $u=(1,s/2)/\\sqrt{1+s^2/4}$. Aleshores $u$ és unitari i, prenent $t=s$, tenim $0<tu_2<t^2u_1^2$, de manera que $(tu_1,tu_2)\\in A$ i $f(tu_1,tu_2)=0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat anterior només proporciona un $\\delta$ que depèn de la direcció. No existeix cap $\\delta>0$ uniforme per a totes les direccions unitàries, perquè hi ha direccions cada vegada més pròximes a l'eix horitzontal que entren a $A$ a distàncies arbitràriament petites de l'origen. El que sí que es pot concloure és que, per a cada direcció fixa $u$, existeix un $\\delta_u>0$ tal que $f(tu)=1$ quan $0<|t|<\\delta_u$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2623,
+              "input_tokens": 1361,
+              "output_tokens": 225,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure que, per a cada direcció fixa, hi ha un radi que en depèn; confondre aquesta dependència amb l’existència d’un únic \\(\\delta\\) uniforme per a totes les direccions és un intercanvi de quantificadors molt típic.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14967,
+              "input_tokens": 7076,
+              "output_tokens": 1699,
+              "cached_tokens": 6903
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7601,
+              "input_tokens": 5206,
+              "output_tokens": 873,
+              "cached_tokens": 4879
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquesta desigualtat és falsa quan $0<|t|<\\delta$, on es pot triar $\\delta>0$ independent de $u$; per tant, per a qualsevol direcció $u$, es compleix $f(tu_1,tu_2)=1$ si $0<|t|<\\delta$.",
+                "defensa": "Per a una direcció fixa amb $u_1u_2\\neq0$, la desigualtat necessària per pertànyer a $A$ és $|u_2|<|t|u_1^2$, i queda descartada si $0<|t|\\le |u_2|/u_1^2$. Així, es pot prendre un $\\delta_u>0$ per a cada $u$. Tanmateix, no es pot triar uniformement respecte de totes les direccions: donat qualsevol $\\delta>0$, prenent $0<t<\\delta$ i $u=(1,t/2)$ s'obté $(tu_1,tu_2)=(t,t^2/2)\\in A$. Per tant, la defensa de la independència respecte de $u$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El radi que garanteix que la recta evita $A$ depèn de la direcció: per a $u_1u_2\\neq0$ es pot prendre, per exemple, $\\delta_u=|u_2|/u_1^2$. L'afirmació d'un únic $\\delta>0$ vàlid per a totes les direccions és falsa. La conclusió correcta és que, per a cada $u\\neq0$, existeix un $\\delta_u>0$ tal que $f(tu_1,tu_2)=1$ quan $0<|t|<\\delta_u$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3120,
+              "input_tokens": 1348,
+              "output_tokens": 284,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de triar un radi per a cada direcció, però l’alumne confon aquesta dependència amb l’existència d’un únic \\(\\delta\\) uniforme. És una confusió de quantificadors molt típica en passar del comportament sobre cada recta al comportament en un entorn.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13847,
+              "input_tokens": 7081,
+              "output_tokens": 1489,
+              "cached_tokens": 6903
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6302,
+              "input_tokens": 5200,
+              "output_tokens": 714,
+              "cached_tokens": 4879
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aleshores $0<tu_2<t^2u_1^2$, d'on se segueix $|u_2|<t u_1^2$",
+                "defensa": "Si $t>0$, de $0<tu_2<t^2u_1^2$ es pot dividir per $t$ i obtenir $0<u_2<tu_1^2$, és a dir, $|u_2|<tu_1^2$. Però si $t<0$, la pertinença a $A$ obliga $u_2<0$ i, en dividir per $t$, les desigualtats canvien de sentit; el resultat correcte, vàlid per als dos signes de $t$, és $|u_2|<|t|u_1^2$. Per tant, la defensa no aguanta tal com està escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès el valor absolut de $t$. La desigualtat afirmada no se segueix quan $t<0$, de manera que l'argument escrit no tracta correctament aquest cas. La conclusió final és certa, però cal usar $|u_2|<|t|u_1^2$, que és impossible si $0<|t|<\\frac{|u_2|}{u_1^2}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3904,
+              "input_tokens": 1347,
+              "output_tokens": 341,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’eliminar el signe de $t$ prenent valors absoluts en la desigualtat $0<tu_2<t^2u_1^2$. Ometre el valor absolut de $t$ és un error de signe molt típic en dividir o simplificar aquesta desigualtat.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («d'on se segueix $|u_2|<t u_1^2$») es veu sense entendre el pas: El pas havia d’eliminar el signe de $t$ prenent valors absoluts en la desigualtat $0<tu_2<t^2u_1^2$. Ometre el valor absolut de $t$ és un error de signe molt típic en dividir o simplificar aquesta desigualtat. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular les direccionals",
+      "pas": "calcular_direccionals",
+      "fragments": [
+        "Com que $(0,0)\\notin A$, tenim $f(0,0)=1$. Per la Definició 1 del Tema 3 i pel que acabem de provar, per a qualsevol $u\\neq0$ resulta $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{1-1}{t}=0$.",
+        "Així, existeixen totes les derivades direccionals de $f$ a l'origen i totes tenen el mateix valor, $D_uf(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "Quina hauria de ser la diferencial",
+      "pas": "candidat_diferencial",
+      "fragments": [
+        "Suposem que $f$ fos diferenciable a $(0,0)$. Per la Proposició 9 del Tema 3, hauríem de tenir $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$; com que totes aquestes derivades són nul·les, l'aplicació lineal diferencial hauria de satisfer $Df(0,0)u=0$ per a tot $u$.",
+        "Per tant, l'únic candidat possible seria $Df(0,0)=0$ i la definició de diferenciabilitat exigiria $\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-1|}{\\sqrt{x^2+y^2}}=0$."
+      ]
+    },
+    {
+      "titol": "Un camí dins de $A$",
+      "pas": "cami_dins_A",
+      "fragments": [
+        "Prenem el camí $y=\\frac{x^2}{2}$ amb $x\\neq0$. Com que $0<\\frac{x^2}{2}<x^2$, els punts $\\left(x,\\frac{x^2}{2}\\right)$ pertanyen a $A$ i, per tant, $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "Sobre aquest camí, el quocient de diferenciabilitat és $\\frac{|0-1|}{\\left\\|\\left(x,\\frac{x^2}{2}\\right)\\right\\|}=\\frac{1}{\\sqrt{x^2+\\frac{x^4}{4}}}=\\frac{1}{|x|\\sqrt{1+\\frac{x^2}{4}}}$, que tendeix a $+\\infty$ quan $x\\to0$. Per tant, el límit requerit no val $0$ i $f$ no és diferenciable a l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica que cada recta per l'origen queda fora d'A en un entorn de l'origen, calcula correctament totes les derivades direccionals com a 0 i demostra la no diferenciabilitat mitjançant el camí y=x^2/2, sobre el qual el quocient de diferenciabilitat tendeix a +∞.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6704,
+          "input_tokens": 4510,
+          "output_tokens": 963,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1600,
+          "input_tokens": 5048,
+          "output_tokens": 105,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431471.4922931
+}

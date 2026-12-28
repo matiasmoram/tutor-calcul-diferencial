@@ -1,0 +1,419 @@
+{
+  "id": "94b1c505c98c",
+  "exercici": "t2-20",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "On buscar l'exemple",
+      "pas": "on_buscar",
+      "fragments": [
+        "Si $f$ i $g$ fossin fitades per una constant $K>0$, sumant i restant $f(x)g(y)$ obtindríem $|f(x)g(x)-f(y)g(y)|\\leq K|g(x)-g(y)|+K|f(x)-f(y)|$. Com que $f$ i $g$ són uniformement contínues, aquesta estimació implicaria que el producte també ho és.",
+        "Per tant, convé considerar funcions no fitades sobre un domini no fitat, i triem $m=1$, $A=\\mathbb{R}$ i $f(x)=g(x)=x$."
+      ],
+      "fragments_errats": [
+        "Si $f$ i $g$ fossin fitades per una constant $K>0$, sumant i restant $f(x)g(y)$ obtindríem $|f(x)g(x)-f(y)g(y)|\\leq K|g(x)-g(y)|+K|f(x)-f(y)|$. Com que $f$ i $g$ són uniformement contínues, aquesta estimació implicaria que el producte també ho és.",
+        "Per tant, qualsevol exemple ha de tenir totes dues funcions no fitades sobre un domini no fitat, i triem $m=1$, $A=\\mathbb{R}$ i $f(x)=g(x)=x$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "qualsevol exemple ha de tenir totes dues funcions no fitades",
+        "inici": 10,
+        "fi": 70,
+        "tipus": "conclusio",
+        "explicacio": "L'estimació només prova que les dues funcions no poden ser simultàniament fitades, però no obliga que totes dues siguin no fitades. Per exemple, a $\\mathbb{R}$, $f(x)=\\sin x$ és fitada i uniformement contínua i $g(x)=x$ és uniformement contínua, mentre que per a $x_n=2\\pi n$ i $y_n=2\\pi n+1/n$ tenim $|x_n-y_n|\\to0$ però $|x_n\\sin x_n-y_n\\sin y_n|\\to2\\pi$.",
+        "correccio": "Hauria de dir que almenys una de les dues funcions ha de ser no fitada; després es pot triar, per simplicitat, que totes dues siguin la identitat.",
+        "pista": "Quina és exactament la negació de «$f$ i $g$ són totes dues fitades»?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estratègia i l'exemple triat són correctes, però s'imposa innecessàriament i falsament que totes dues funcions hagin de ser no fitades; n'hi ha prou que no siguin fitades totes dues alhora.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, qualsevol exemple ha de tenir totes dues funcions no fitades sobre un domini no fitat",
+            "defensa": "L'estimació del fragment 1 només prova que no poden ser fitades totes dues alhora; no prova que cadascuna hagi de ser no fitada. De fet, es pot prendre $f(x)=x$ i $g(x)=\\sin x$ a $\\mathbb{R}$: totes dues són uniformement contínues i $g$ és fitada, però $h(x)=x\\sin x$ no és uniformement contínua. En efecte, amb $x_n=2\\pi n$ i $y_n=2\\pi n+1/n$, tenim $|x_n-y_n|=1/n\\to0$, mentre que $|h(y_n)-h(x_n)|=(2\\pi n+1/n)\\sin(1/n)\\to2\\pi$. Per tant, la defensa no aguanta pel que fa a l'afirmació que totes dues han de ser no fitades.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és massa forta: de l'argument anterior només se segueix que almenys una de les dues funcions ha de ser no fitada. Sí que és correcte que el domini haurà de ser no fitat, perquè una funció uniformement contínua definida en un subconjunt fitat de $\\mathbb{R}^m$ és fitada. La tria posterior $f(x)=g(x)=x$ a $\\mathbb{R}$ és, malgrat això, correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13148,
+              "input_tokens": 4416,
+              "output_tokens": 1376,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7897,
+              "input_tokens": 2654,
+              "output_tokens": 814,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $f$ fos fitada per una constant $K>0$, sumant i restant $f(x)g(y)$ obtindríem $|f(x)g(x)-f(y)g(y)|\\leq K|g(x)-g(y)|+K|f(x)-f(y)|$.",
+                "defensa": "Sumant i restant $f(x)g(y)$ s'obté $|f(x)(g(x)-g(y))+g(y)(f(x)-f(y))|\\leq |f(x)|\\,|g(x)-g(y)|+|g(y)|\\,|f(x)-f(y)|$. La hipòtesi $|f|\\leq K$ només permet substituir el primer coeficient per $K$; per substituir també $|g(y)|$ per $K$ cal que $g$ sigui fitada per la mateixa constant, o prendre una cota comuna de totes dues funcions. De fet, amb $f(x)=\\sin x$ i $g(x)=x$, $f$ és fitada i totes dues són uniformement contínues, però $fg(x)=x\\sin x$ no és uniformement contínua. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'estimació requereix que tant $f$ com $g$ siguin fitades, però només s'ha suposat que $f$ ho és. La conclusió posterior que el producte seria uniformement continu tampoc se segueix d'aquesta única hipòtesi. Cal escriure, per exemple, «si $f$ i $g$ fossin fitades per una cota comuna $K$»."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5672,
+              "input_tokens": 1162,
+              "output_tokens": 440,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol obtenir una estimació del producte a partir de la continuïtat uniforme dels factors, però cal que tant $f$ com $g$ siguin fitades. És força plausible que un alumne ometi per descuit la fitació de $g$ i després utilitzi igualment $K$ per controlar tots dos termes.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Si $f$ fos fitada per una constant $K>0$») es veu sense entendre el pas: El pas vol obtenir una estimació del producte a partir de la continuïtat uniforme dels factors, però cal que tant $f$ com $g$ siguin fitades. És força plausible que un alumne ometi per descuit la fitació de $g$ i després utilitzi igualment $K$ per controlar tots dos termes. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11995,
+              "input_tokens": 4416,
+              "output_tokens": 1244,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8015,
+              "input_tokens": 2663,
+              "output_tokens": 818,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, qualsevol exemple ha de tenir totes dues funcions no fitades sobre un domini no fitat",
+                "defensa": "L'estimació del fragment 1 només prova que no poden ser fitades totes dues alhora; no prova que cadascuna hagi de ser no fitada. De fet, es pot prendre $f(x)=x$ i $g(x)=\\sin x$ a $\\mathbb{R}$: totes dues són uniformement contínues i $g$ és fitada, però $h(x)=x\\sin x$ no és uniformement contínua. En efecte, amb $x_n=2\\pi n$ i $y_n=2\\pi n+1/n$, tenim $|x_n-y_n|=1/n\\to0$, mentre que $|h(y_n)-h(x_n)|=(2\\pi n+1/n)\\sin(1/n)\\to2\\pi$. Per tant, la defensa no aguanta pel que fa a l'afirmació que totes dues han de ser no fitades.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és massa forta: de l'argument anterior només se segueix que almenys una de les dues funcions ha de ser no fitada. Sí que és correcte que el domini haurà de ser no fitat, perquè una funció uniformement contínua definida en un subconjunt fitat de $\\mathbb{R}^m$ és fitada. La tria posterior $f(x)=g(x)=x$ a $\\mathbb{R}$ és, malgrat això, correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3347,
+              "input_tokens": 1169,
+              "output_tokens": 241,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas dedueix les condicions que ha de complir un contraexemple a partir del cas en què totes dues funcions són fitades. És força típic confondre «no poden ser totes dues fitades» amb «totes dues han de ser no fitades», tot i que només cal que almenys una no sigui fitada.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23602,
+              "input_tokens": 4424,
+              "output_tokens": 2604,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8290,
+              "input_tokens": 2671,
+              "output_tokens": 827,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, dues funcions uniformement contínues no fitades sobre un domini no fitat tenen un producte que no és uniformement continu",
+                "defensa": "El fragment anterior només demostra que, si totes dues funcions són fitades, el producte és uniformement continu. La seva contraposició permet concloure que, si el producte no és uniformement continu, almenys una de les funcions no és fitada; no permet afirmar el recíproc. De fet, sobre el domini no fitat $A=\\mathbb{Z}$, les funcions $f(n)=g(n)=n$ són no fitades i uniformement contínues, i el producte $n\\mapsto n^2$ també és uniformement continu, ja que prenent qualsevol $\\delta<1$ la condició $|n-m|<\\delta$ obliga que $n=m$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma un recíproc fals: que la manca de fitació de totes dues funcions, juntament amb la continuïtat uniforme i un domini no fitat, força que el producte no sigui uniformement continu. El fragment 1 només dona una condició suficient perquè el producte sigui uniformement continu i, per contraposició, una condició necessària per trobar un contraexemple. La tria posterior $A=\\mathbb{R}$ i $f(x)=g(x)=x$ sí que és adequada, però cal demostrar separadament que $x^2$ no és uniformement contínua."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3111,
+              "input_tokens": 1191,
+              "output_tokens": 192,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas identifica una condició necessària per buscar un contraexemple i després en tria un de concret. És força plausible que un alumne converteixi erròniament aquesta condició necessària en una afirmació suficient i universal.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Les funcions són uniformement contínues",
+      "pas": "f_uniforme",
+      "fragments": [
+        "Donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$. Si $x,y\\in\\mathbb{R}$ compleixen $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$.",
+        "El mateix argument és vàlid per a $g$, ja que $g(x)=x$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "La funció $f(x)=x$ és contínua a $\\mathbb{R}$. Com que $\\mathbb{R}$ és un conjunt tancat, pel teorema de Heine-Cantor $f$ és uniformement contínua.",
+        "El mateix argument és vàlid per a $g$, ja que $g(x)=x$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Com que $\\mathbb{R}$ és un conjunt tancat, pel teorema de Heine-Cantor $f$ és uniformement contínua",
+        "inici": 47,
+        "fi": 146,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Heine-Cantor demana que el domini sigui compacte, i $\\mathbb{R}$ és tancat però no fitat. Amb aquest argument també seria uniformement contínua a $\\mathbb{R}$ la funció $x^2$, i no ho és: per a $x_n=n$ i $y_n=n+\\frac1n$ tenim $|x_n-y_n|\\to0$, però $|x_n^2-y_n^2|=2+\\frac{1}{n^2}\\geq2$.",
+        "correccio": "Cal comprovar la definició: donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$; si $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$.",
+        "pista": "Enuncia el teorema que es fa servir i comprova'n les hipòtesis una per una."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\mathbb{R}$ és un conjunt tancat, pel teorema de Heine-Cantor $f$ és uniformement contínua",
+            "gravetat": "error",
+            "explicacio": "El teorema de Heine-Cantor demana que el domini sigui compacte, i $\\mathbb{R}$ és tancat però no fitat. Amb aquest argument també seria uniformement contínua a $\\mathbb{R}$ la funció $x^2$, i no ho és: per a $x_n=n$ i $y_n=n+\\frac1n$ tenim $|x_n-y_n|\\to0$, però $|x_n^2-y_n^2|=2+\\frac{1}{n^2}\\geq2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Negar la continuïtat uniforme del producte",
+      "pas": "negacio",
+      "fragments": [
+        "El producte és $h(x)=f(x)g(x)=x^2$. Per negar la continuïtat uniforme, cal trobar un $\\varepsilon>0$ tal que, per a tot $\\delta>0$, existeixin $x,y\\in\\mathbb{R}$ amb $|x-y|<\\delta$ però $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "Per tant, fixarem $\\varepsilon=1$ i construirem aquests punts per a qualsevol $\\delta>0$."
+      ],
+      "fragments_errats": [
+        "El producte és $h(x)=f(x)g(x)=x^2$. Per negar la continuïtat uniforme, cal trobar un $\\varepsilon>0$ tal que, per a tot $\\delta>0$, existeixin $x,y\\in\\mathbb{R}$ amb $|x-y|<\\delta$ però $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "Com que $h'(x)=2x$ no és fitada, $h$ no pot ser uniformement contínua. Fixarem $\\varepsilon=1$ i construirem aquests punts per a qualsevol $\\delta>0$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "Com que $h'(x)=2x$ no és fitada, $h$ no pot ser uniformement contínua.",
+        "inici": 0,
+        "fi": 70,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Que la derivada sigui fitada és suficient per a la continuïtat uniforme, però no necessari. Per exemple, $q(x)=\\sqrt{x}$ és uniformement contínua a $[0,1]$, perquè $|\\sqrt x-\\sqrt y|\\leq\\sqrt{|x-y|}$, però la seva derivada $q'(x)=\\frac{1}{2\\sqrt x}$ no és fitada a $(0,1]$. La funció $h(x)=x^2$ no és uniformement contínua, però cal provar-ho amb la negació de la definició.",
+        "correccio": "Cal dir: «Per tant, fixarem $\\varepsilon=1$ i construirem aquests punts per a qualsevol $\\delta>0$».",
+        "pista": "Quina relació hi ha entre tenir la derivada fitada, ser Lipschitz i ser uniformement contínua? Mira en quin sentit va cada implicació."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 formula correctament la negació de la continuïtat uniforme. Al fragment 2, l'elecció de $\\varepsilon=1$ i l'anunci de la construcció són adequats, però la conclusió prèvia basada únicament en la derivada no fitada és una deducció invàlida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $h'(x)=2x$ no és fitada, $h$ no pot ser uniformement contínua.",
+            "defensa": "En aquest cas concret, $h(x)=x^2$ efectivament no és uniformement contínua, i la forma $h'(x)=2x$ suggereix que els increments de $h$ creixen quan ens allunyem de l'origen. Tanmateix, la mera no-fitació de la derivada no permet concloure en general que una funció no sigui uniformement contínua: per exemple, $u(x)=x^2\\sin(1/x^4)$ per a $x\\neq0$ i $u(0)=0$, restringida a $[-1,1]$, és uniformement contínua perquè és contínua en un compacte, però té derivada no fitada. Per deduir-ho per a $h=x^2$ cal aprofitar-ne la fórmula concreta o construir els punts anunciats. La defensa no aguanta com a deducció escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica implícitament la falsa implicació «derivada no fitada implica funció no uniformement contínua». Que una derivada sigui fitada és una condició suficient per a la continuïtat uniforme en un interval, però no és necessària. La conclusió sobre $x^2$ és certa, però no se segueix només de la no-fitació de $h'$; quedarà justificada quan es construeixin els punts per a cada $\\delta>0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32434,
+              "input_tokens": 4421,
+              "output_tokens": 3348,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13693,
+              "input_tokens": 2913,
+              "output_tokens": 1399,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $h'(x)=2x$ no és fitada, $h$ no pot ser uniformement contínua.",
+                "defensa": "En aquest cas concret, $h(x)=x^2$ efectivament no és uniformement contínua, i la forma $h'(x)=2x$ suggereix que els increments de $h$ creixen quan ens allunyem de l'origen. Tanmateix, la mera no-fitació de la derivada no permet concloure en general que una funció no sigui uniformement contínua: per exemple, $u(x)=x^2\\sin(1/x^4)$ per a $x\\neq0$ i $u(0)=0$, restringida a $[-1,1]$, és uniformement contínua perquè és contínua en un compacte, però té derivada no fitada. Per deduir-ho per a $h=x^2$ cal aprofitar-ne la fórmula concreta o construir els punts anunciats. La defensa no aguanta com a deducció escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica implícitament la falsa implicació «derivada no fitada implica funció no uniformement contínua». Que una derivada sigui fitada és una condició suficient per a la continuïtat uniforme en un interval, però no és necessària. La conclusió sobre $x^2$ és certa, però no se segueix només de la no-fitació de $h'$; quedarà justificada quan es construeixin els punts per a cada $\\delta>0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3260,
+              "input_tokens": 1400,
+              "output_tokens": 270,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que el producte no és uniformement continu abans de construir els punts de la negació. És força típic que un alumne confongui el criteri suficient «derivada fitada implica continuïtat uniforme» amb el seu recíproc i faci aquesta afirmació en veure que $h'(x)=2x$ no és fitada.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 55496,
+              "input_tokens": 4422,
+              "output_tokens": 5886,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9991,
+              "input_tokens": 2907,
+              "output_tokens": 1123,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "que convergeixin al mateix punt quan $\\delta\\to0$",
+                "defensa": "Es podria interpretar informalment com que $x$ i $y$ s'acosten entre si, és a dir, que $|x-y|\\to0$. Tanmateix, escrit literalment exigeix que tots dos punts convergeixin a un mateix punt finit. Això no forma part de la negació de la continuïtat uniforme i, per a $h(x)=x^2$, seria impossible mantenir $|h(x)-h(y)|\\geq\\varepsilon>0$, perquè la continuïtat de $h$ faria que ambdues imatges convergissin al mateix valor. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La negació correcta només exigeix que per a cada $\\delta>0$ existeixin $x,y$ amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$. No exigeix que $x$ i $y$ convergeixin a un mateix punt quan $\\delta\\to0$; de fet, els punts adequats per a $x^2$ s'allunyen cap a l'infinit."
+              },
+              {
+                "fragment": 2,
+                "cita": "construirem aquests punts per a qualsevol $\\delta>0$",
+                "defensa": "Fixar $\\varepsilon=1$ és correcte per demostrar que $x^2$ no és uniformement contínua. També es poden construir, per a cada $\\delta>0$, punts amb $|x-y|<\\delta$ i diferència d'imatges almenys igual a $1$. Però, si «aquests punts» inclou la condició anterior de convergir a un mateix punt, aquesta construcció no és possible. La defensa només aguanta si s'elimina aquella condició errònia.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El propòsit hereta la condició excessiva introduïda al fragment 1. La tria $\\varepsilon=1$ és correcta, però no es poden construir punts que, a més, convergeixin al mateix punt i mantinguin $|x^2-y^2|\\geq1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3627,
+              "input_tokens": 1392,
+              "output_tokens": 253,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la negació de la continuïtat uniforme per preparar la construcció dels punts. És força habitual confondre la condició que la distància entre els punts tendeixi a zero amb el fet que tots dos convergeixin a un mateix punt finit, tot i que aquesta exigència faria impossible el contraexemple per continuïtat de $h$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$x,y\\in\\mathbb{R}$ que convergeixin al mateix punt quan $\\delta\\to0$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16573,
+              "input_tokens": 4428,
+              "output_tokens": 1629,
+              "cached_tokens": 4252
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5548,
+              "input_tokens": 2890,
+              "output_tokens": 580,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $h$ no és fitada, ja podem concloure que $h$ no és uniformement contínua.",
+                "defensa": "En aquest cas concret, $h(x)=x^2$ és efectivament no fitada i també és cert que no és uniformement contínua. Tanmateix, la primera propietat no implica la segona: per exemple, la funció identitat $f(x)=x$, considerada en les parts anteriors, és no fitada i uniformement contínua a $\\mathbb{R}$. Per tant, la defensa del pas no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La no-fitació d'una funció no permet concloure que no sigui uniformement contínua. Cal demostrar la negació formulada al fragment 1, construint per a un $\\varepsilon>0$ fix i per a cada $\\delta>0$ punts $x,y$ adequats. Per exemple, amb $\\varepsilon=1$, $x=1/\\delta$ i $y=1/\\delta+\\delta/2$ s'obté $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2893,
+              "input_tokens": 1373,
+              "output_tokens": 209,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'iniciar la construcció dels punts que satisfan la negació escrita a [1], però substitueix aquesta construcció per la falsa implicació «no fitada \\(\\Rightarrow\\) no uniformement contínua». És una confusió força habitual, especialment perquè abans s'ha remarcat que calia buscar funcions no fitades en un domini no fitat.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construir els parells de punts",
+      "pas": "parells",
+      "fragments": [
+        "Sigui $\\delta>0$ qualsevol i prenem $x=\\frac{1}{\\delta}$ i $y=\\frac{1}{\\delta}+\\frac{\\delta}{2}$. Aleshores $|x-y|=\\frac{\\delta}{2}<\\delta$.",
+        "D'altra banda, factoritzant la diferència de quadrats obtenim $|h(x)-h(y)|=|x^2-y^2|=|x-y|\\,|x+y|=\\frac{\\delta}{2}\\left(\\frac{2}{\\delta}+\\frac{\\delta}{2}\\right)=1+\\frac{\\delta^2}{4}\\geq1$.",
+        "Així, cap $\\delta>0$ satisfà la definició per a $\\varepsilon=1$ i, per tant, $h(x)=x^2$ no és uniformement contínua a $\\mathbb{R}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Justifica que les funcions triades, $f(x)=g(x)=x$ sobre $\\mathbb{R}$, són uniformement contínues i nega correctament, amb els quantificadors adequats i una construcció vàlida per a tot $\\delta>0$, la continuïtat uniforme del producte $h(x)=x^2$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5415,
+          "input_tokens": 2046,
+          "output_tokens": 678,
+          "cached_tokens": 2043
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1720,
+          "input_tokens": 2402,
+          "output_tokens": 109,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433550.2226715
+}

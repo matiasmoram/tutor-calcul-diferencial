@@ -1,0 +1,324 @@
+{
+  "id": "cd062bd1333d",
+  "exercici": "t3-22",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la composició",
+      "pas": "composicio",
+      "fragments": [
+        "Si $t\\neq 0$, substituïm $x=t$ i $y=t$ i obtenim $(f\\circ\\gamma)(t)=f(t,t)=\\frac{t^2t}{t^2+t^2}=\\frac{t}{2}$.",
+        "Si $t=0$, tenim $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$. Per tant, $(f\\circ\\gamma)(t)=\\frac{t}{2}$ per a tot $t\\in\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Si $t\\neq 0$, substituïm $x=t$ i $y=t$ i obtenim $(f\\circ\\gamma)(t)=f(t,t)=\\frac{t^2t}{t^2+t^2}=\\frac{t}{2}$.",
+        "Com que la funció $t\\mapsto \\frac{t}{2}$ és contínua a zero, la igualtat anterior també és vàlida per a $t=0$. Per tant, $(f\\circ\\gamma)(t)=\\frac{t}{2}$ per a tot $t\\in\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Com que la funció $t\\mapsto \\frac{t}{2}$ és contínua a zero, la igualtat anterior també és vàlida per a $t=0$",
+        "inici": 0,
+        "fi": 109,
+        "tipus": "hipotesi",
+        "explicacio": "La continuïtat de $t\\mapsto t/2$ no permet estendre a zero una igualtat que només s'ha provat per a $t\\neq0$ sense saber que $f\\circ\\gamma$ també és contínua a zero. Per exemple, $h(t)=t/2$ si $t\\neq0$ i $h(0)=1$ coincideix amb $t/2$ fora de zero, però no a zero.",
+        "correccio": "Cal comprovar directament el cas exclòs: si $t=0$, $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$.",
+        "pista": "Per a quins valors de $t$ s'ha calculat $f(t,t)$, i d'on surt el valor de $f\\circ\\gamma$ en els altres?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul per a $t\\neq0$ és correcte i l'expressió final també ho és, però la igualtat a $t=0$ s'ha justificat incorrectament; cal avaluar la composició directament a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que la funció $t\\mapsto \\frac{t}{2}$ és contínua a zero, la igualtat anterior també és vàlida per a $t=0$.",
+            "defensa": "Amb les dades concretes, la igualtat a zero és certa: $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$. Tanmateix, això requereix usar explícitament la definició de $f$ a l'origen; no es dedueix de la continuïtat de $t\\mapsto\\frac{t}{2}$. La defensa del resultat aguanta, però la justificació escrita no.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que dues funcions coincideixin per a $t\\neq0$ i que una d'elles sigui contínua a zero no implica que coincideixin també a zero: l'altra podria tenir qualsevol valor en aquest punt. Cal comprovar separadament que $(f\\circ\\gamma)(0)=f(0,0)=0$. La conclusió final és certa, però el pas invocat per justificar-la no és vàlid."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11119,
+              "input_tokens": 6241,
+              "output_tokens": 1239,
+              "cached_tokens": 6076
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6146,
+              "input_tokens": 4389,
+              "output_tokens": 570,
+              "cached_tokens": 4169
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que la funció $t\\mapsto \\frac{t}{2}$ és contínua a zero, la igualtat anterior també és vàlida per a $t=0$.",
+                "defensa": "Amb les dades concretes, la igualtat a zero és certa: $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$. Tanmateix, això requereix usar explícitament la definició de $f$ a l'origen; no es dedueix de la continuïtat de $t\\mapsto\\frac{t}{2}$. La defensa del resultat aguanta, però la justificació escrita no.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que dues funcions coincideixin per a $t\\neq0$ i que una d'elles sigui contínua a zero no implica que coincideixin també a zero: l'altra podria tenir qualsevol valor en aquest punt. Cal comprovar separadament que $(f\\circ\\gamma)(0)=f(0,0)=0$. La conclusió final és certa, però el pas invocat per justificar-la no és vàlid."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2540,
+              "input_tokens": 1162,
+              "output_tokens": 176,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de comprovar directament el valor de la composició a $t=0$, però l’alumne estén una igualtat vàlida només per a $t\\neq0$ apel·lant únicament a la continuïtat de $t\\mapsto \\frac{t}{2}$. És una confusió típica: la continuïtat del segon membre no garanteix que el primer tingui el mateix valor a zero.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11381,
+              "input_tokens": 6249,
+              "output_tokens": 1160,
+              "cached_tokens": 6076
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8154,
+              "input_tokens": 4392,
+              "output_tokens": 910,
+              "cached_tokens": 4169
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $\\lim_{t\\to0}\\frac{t}{2}=0$, per continuïtat, tenim $(f\\circ\\gamma)(0)=0=\\frac{0}{2}$.",
+                "defensa": "Amb les dades concretes, $(f\\circ\\gamma)(0)=f(\\gamma(0))=f(0,0)=0$ per la definició de $f$. A més, com que per a $t\\neq0$ la composició val $t/2$, el seu límit a zero és també $0$, i per tant la composició és efectivament contínua a zero. Així, la igualtat afirmada és certa, però l'ordre lògic està invertit: el valor a zero no s'obté del límit apel·lant a una continuïtat que encara no s'ha justificat. La defensa aguanta quant al resultat, però no quant a la justificació tal com està redactada.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "L'existència i el valor del límit no determinen, per si sols, el valor de la funció en el punt. Cal obtenir primer $(f\\circ\\gamma)(0)=f(0,0)=0$ de la definició; després, comparant-lo amb el límit, es pot concloure que la composició és contínua a zero. La conclusió final és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2501,
+              "input_tokens": 1149,
+              "output_tokens": 185,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de calcular directament el valor de la composició a $t=0$, però l’alumne el dedueix del límit assumint, sense haver-ho justificat, la continuïtat de $f\\circ\\gamma$. És una confusió molt típica entre el valor d’una funció i el seu límit.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («per continuïtat, tenim $(f\\circ\\gamma)(0)=0=\\frac{0}{2}$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9667,
+              "input_tokens": 6241,
+              "output_tokens": 1079,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «Com que $\\lim_{t\\to0,\\ t\\neq0}(f\\circ\\gamma)(t)=0$, tenim $(f\\circ\\gamma)(0)=0$»"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivar a zero",
+      "pas": "derivada",
+      "fragments": [
+        "Per la definició de derivada d'una funció d'una variable, $(f\\circ\\gamma)'(0)=\\lim_{t\\to0}\\frac{(f\\circ\\gamma)(t)-(f\\circ\\gamma)(0)}{t}=\\lim_{t\\to0}\\frac{t/2}{t}$. Així, la derivada existeix i $(f\\circ\\gamma)'(0)=\\frac12$."
+      ]
+    },
+    {
+      "titol": "Parcials de $f$ a l'origen",
+      "pas": "parcials",
+      "fragments": [
+        "Com que $f(t,0)=0$ per a tot $t$, per la definició de derivada parcial tenim $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=0$.",
+        "De la mateixa manera, $f(0,t)=0$ per a tot $t$ i, per tant, $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, $\\nabla f(0,0)=(0,0)$."
+      ],
+      "fragments_errats": [
+        "Com que $f(t,0)=0$ per a tot $t$, per la definició de derivada parcial tenim $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=0$.",
+        "De la mateixa manera, $f(0,t)=0$ per a tot $t$ i, per tant, $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, $\\nabla f(0,0)=(0,0)$ i, com que existeixen totes dues derivades parcials a l'origen, $f$ hi és diferenciable."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "com que existeixen totes dues derivades parcials a l'origen, $f$ hi és diferenciable",
+        "inici": 167,
+        "fi": 251,
+        "tipus": "conclusio",
+        "explicacio": "L'existència de les dues derivades parcials només descriu el comportament de $f$ sobre els eixos i no implica diferenciabilitat. Si $f$ fos diferenciable, la Proposició 9 del Tema 3 donaria $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$, però les parts anteriors mostren que aquesta derivada direccional val $\\frac12$.",
+        "correccio": "Cal concloure únicament que $\\nabla f(0,0)=(0,0)$; de l'existència de les derivades parcials no es pot deduir que $f$ sigui diferenciable a l'origen.",
+        "pista": "Què demana la definició de diferenciabilitat a l'origen? Escriu-ne el quocient per a aquesta funció."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les dues derivades parcials i del gradient són correctes. L'únic error és inferir-ne la diferenciabilitat de $f$ a l'origen; aquesta conclusió és falsa tant en general com per a aquesta funció concreta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que existeixen totes dues derivades parcials a l'origen, $f$ hi és diferenciable.",
+            "defensa": "L'existència de les dues derivades parcials no implica en general la diferenciabilitat. Tampoc no es pot salvar la conclusió amb les dades concretes: les parcials calculades donen $\\nabla f(0,0)=(0,0)$, mentre que la part anterior mostra que la derivada segons la trajectòria $\\gamma(t)=(t,t)$ és $\\frac12$. Si $f$ fos diferenciable, hauria de complir-se $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$, en contradicció amb el valor $\\frac12$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és falsa: l'existència de totes dues derivades parcials a l'origen no garanteix que $f$ hi sigui diferenciable. De fet, en aquest cas concret $f$ no és diferenciable a l'origen, perquè la derivada direccional segons $(1,1)$ val $\\frac12$, però, si fos diferenciable, hauria de coincidir amb $\\nabla f(0,0)\\cdot(1,1)=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20589,
+              "input_tokens": 6246,
+              "output_tokens": 2403,
+              "cached_tokens": 6076
+            },
+            "validacio": [
+              "els canvis són massa grans (186 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9487,
+              "input_tokens": 6253,
+              "output_tokens": 1030,
+              "cached_tokens": 6076
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4234,
+              "input_tokens": 4664,
+              "output_tokens": 495,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que existeixen totes dues derivades parcials a l'origen, $f$ hi és diferenciable.",
+                "defensa": "L'existència de les dues derivades parcials no implica en general la diferenciabilitat. Tampoc no es pot salvar la conclusió amb les dades concretes: les parcials calculades donen $\\nabla f(0,0)=(0,0)$, mentre que la part anterior mostra que la derivada segons la trajectòria $\\gamma(t)=(t,t)$ és $\\frac12$. Si $f$ fos diferenciable, hauria de complir-se $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$, en contradicció amb el valor $\\frac12$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa: l'existència de totes dues derivades parcials a l'origen no garanteix que $f$ hi sigui diferenciable. De fet, en aquest cas concret $f$ no és diferenciable a l'origen, perquè la derivada direccional segons $(1,1)$ val $\\frac12$, però, si fos diferenciable, hauria de coincidir amb $\\nabla f(0,0)\\cdot(1,1)=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2077,
+              "input_tokens": 1444,
+              "output_tokens": 131,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calcula les dues derivades parcials a l’origen i intenta deduir-ne la diferenciabilitat. És un error molt típic confondre l’existència de totes les parcials en un punt amb una condició suficient de diferenciabilitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17553,
+              "input_tokens": 6246,
+              "output_tokens": 1921,
+              "cached_tokens": 6076
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6060,
+              "input_tokens": 4672,
+              "output_tokens": 691,
+              "cached_tokens": 4169
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, la matriu jacobiana de $f$ a l'origen és $(0,0)$ i, per la Proposició 9 del Tema 3, $Df(0,0)=(0,0)$.",
+                "defensa": "Les dues derivades parcials existeixen i valen zero, de manera que la matriu formada per les parcials és efectivament $(0,0)$. Tanmateix, la Proposició 9 només identifica aquesta matriu amb la diferencial $Df(0,0)$ sota la hipòtesi que $f$ sigui diferenciable a l'origen, hipòtesi que no s'ha establert i que aquí és falsa. De fet, si existís $Df(0,0)=(0,0)$, la derivada en la direcció $(1,1)$ hauria de ser $Df(0,0)(1,1)=0$, però les parts anteriors mostren que la derivada de $f(t,t)$ a zero és $1/2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de les derivades parcials no implica la diferenciabilitat. No es pot invocar la Proposició 9 per concloure que existeix $Df(0,0)$, perquè aquesta proposició pressuposa precisament que $f$ és diferenciable. En realitat, $f$ no és diferenciable a l'origen, de manera que $Df(0,0)$ no existeix. Només és correcte afirmar que les parcials, i per tant el vector o la matriu que les agrupa, valen zero."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2918,
+              "input_tokens": 1454,
+              "output_tokens": 247,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas pretén identificar la diferencial a partir de les derivades parcials, però aplica la proposició sense haver comprovat que $f$ sigui diferenciable a l’origen. És una confusió molt típica: deduir l’existència de $Df(0,0)$ només de l’existència de les derivades parcials.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Per què falla la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Com que $\\gamma(0)=(0,0)$ i $\\gamma'(0)=(1,1)$, l'aplicació formal de la regla de la cadena donaria $\\nabla f(0,0)\\cdot\\gamma'(0)=(0,0)\\cdot(1,1)=0$, però ja hem calculat que $(f\\circ\\gamma)'(0)=\\frac12$.",
+        "No hi ha contradicció, perquè la regla de la cadena exigeix que $f$ sigui diferenciable a $\\gamma(0)=(0,0)$. En efecte, $D_{(1,1)}f(0,0)=(f\\circ\\gamma)'(0)=\\frac12$, mentre que, si $f$ fos diferenciable a l'origen, la Proposició 9 del Tema 3 implicaria $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$.",
+        "Aquests valors són incompatibles, de manera que $f$ no és diferenciable a l'origen. Per tant, el valor $(f\\circ\\gamma)'(0)=\\frac12$ no es pot obtenir aplicant la regla de la cadena."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula la composició també en el cas t=0, obté correctament la derivada 1/2, calcula les dues derivades parcials de f a l'origen i justifica que la regla de la cadena no és aplicable perquè f no és diferenciable en aquest punt.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5112,
+          "input_tokens": 3781,
+          "output_tokens": 830,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1395,
+          "input_tokens": 4226,
+          "output_tokens": 88,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431566.4176445
+}

@@ -1,0 +1,222 @@
+{
+  "id": "1259d711b1dc",
+  "exercici": "t2-4c",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar un candidat",
+      "pas": "candidat",
+      "fragments": [
+        "En substituir directament apareix la indeterminació $0/0$. Pel camí $y=kx$, obtenim $\\frac{x^5}{x^4+k^2x^2}=\\frac{x^3}{x^2+k^2}\\to 0$ si $k\\neq 0$, mentre que per $k=0$ el quocient és $x\\to 0$.",
+        "Pel camí adaptat $y=kx^2$, resulta $\\frac{x^5}{x^4+k^2x^4}=\\frac{x}{1+k^2}\\to 0$. Per tant, el candidat és $0$, tot i que comprovar aquests camins encara no demostra l'existència del límit."
+      ]
+    },
+    {
+      "titol": "Acotar el quocient",
+      "pas": "acotar",
+      "fragments": [
+        "Com que $x^4$ i $y^2$ són no negatius, tenim $x^4+y^2\\geq x^4$. Així, si $x\\neq 0$, $0\\leq\\left|\\frac{x^5}{x^4+y^2}\\right|=\\frac{|x|^5}{x^4+y^2}\\leq\\frac{|x|^5}{x^4}=|x|$.",
+        "Si $x=0$ i $y\\neq 0$, el quocient val $0$, de manera que la mateixa desigualtat també es compleix. Per tant, en tot punt del domini diferent de $(0,0)$, $0\\leq\\left|\\frac{x^5}{x^4+y^2}\\right|\\leq |x|$."
+      ]
+    },
+    {
+      "titol": "Concloure amb el sandvitx",
+      "pas": "concloure",
+      "fragments": [
+        "A més, $|x|\\leq\\sqrt{x^2+y^2}=\\|(x,y)\\|$, i per tant $0\\leq\\left|\\frac{x^5}{x^4+y^2}\\right|\\leq\\|(x,y)\\|$.",
+        "Donat $\\epsilon>0$, prenem $\\delta=\\epsilon$; si $0<\\|(x,y)\\|<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$. Així, per la Definició 6 del Tema 2, $\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{x^5}{x^4+y^2}=0$."
+      ],
+      "fragments_errats": [
+        "A més, $|x|\\leq\\sqrt{x^2+y^2}=\\|(x,y)\\|$, i per tant $0\\leq\\left|\\frac{x^5}{x^4+y^2}\\right|\\leq\\|(x,y)\\|$.",
+        "Donat $\\epsilon>0$, prenem $\\delta=\\epsilon$; si $0<x^2+y^2<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$. Així, per la Definició 6 del Tema 2, $\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{x^5}{x^4+y^2}=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "si $0<x^2+y^2<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$",
+        "inici": 46,
+        "fi": 137,
+        "tipus": "desigualtat",
+        "explicacio": "De $x^2+y^2<\\delta=\\epsilon$ només es dedueix $\\|(x,y)\\|<\\sqrt{\\epsilon}$, no pas $\\|(x,y)\\|<\\epsilon$. Per exemple, amb $\\epsilon=1/4$ i $(x,y)=(2/5,0)$ es compleix $0<x^2+y^2<\\delta$, però el quocient val $2/5>\\epsilon$.",
+        "correccio": "Cal mantenir la condició $0<\\|(x,y)\\|<\\delta$ amb $\\delta=\\epsilon$; alternativament, si s'utilitza $0<x^2+y^2<\\delta$, cal prendre $\\delta=\\epsilon^2$.",
+        "pista": "Escriu la condició que s'imposa a $(x,y)$ en termes de $\\|(x,y)\\|$ i segueix la cadena de desigualtats amb el valor triat de $\\delta$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La fita del fragment 1 és correcta i permet concloure que el límit és $0$. Tanmateix, la verificació explícita de la definició en el fragment 2 conté una elecció incoherent de $\\delta$ amb la condició escrita; corregint-la com s'indica, la conclusió queda justificada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "si $0<x^2+y^2<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$",
+            "defensa": "Amb $\\delta=\\epsilon$, la hipòtesi $x^2+y^2<\\delta$ només implica $\\|(x,y)\\|<\\sqrt{\\epsilon}$, no pas $\\|(x,y)\\|<\\epsilon$. Per exemple, si $\\epsilon=1/4$ i $x^2+y^2=1/16$, es compleix $0<x^2+y^2<\\delta$, però $\\|(x,y)\\|=1/4$, que no és estrictament menor que $\\epsilon$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós la distància $\\|(x,y)\\|$ amb el seu quadrat. Si es formula la hipòtesi com $0<\\|(x,y)\\|<\\delta$, es pot prendre $\\delta=\\epsilon$. Si es vol mantenir $0<x^2+y^2<\\delta$, cal prendre, per exemple, $\\delta=\\epsilon^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19045,
+              "input_tokens": 4431,
+              "output_tokens": 1615,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6823,
+              "input_tokens": 3132,
+              "output_tokens": 731,
+              "cached_tokens": 2509
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i l'extensió per continuïtat és diferenciable a l'origen.",
+                "defensa": "Definint l'extensió per \\(F(0,0)=0\\), pel camí \\((t,0)\\) tenim \\(F(t,0)=t\\), de manera que la derivada direccional en la direcció \\((1,0)\\) és \\(1\\). En canvi, per qualsevol \\(k\\neq 0\\), \\(F(t,kt)=\\frac{t^3}{t^2+k^2}\\), i la derivada direccional en la direcció \\((1,k)\\) és \\(\\lim_{t\\to0}\\frac{F(t,kt)}{t}=0\\). Si \\(F\\) fos diferenciable, aquestes derivades haurien de provenir d'una aplicació lineal \\(L\\); però \\(L(1,0)=1\\) i \\(L(1,k)=0\\) per \\(k\\neq0\\) són incompatibles, ja que també s'obté \\(L(0,1)=0\\) estudiant l'eix vertical i, per tant, \\(L(1,k)=1\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència del límit només justifica que l'extensió sigui contínua a l'origen, no que hi sigui diferenciable. De fet, les derivades direccionals de l'extensió no poden correspondre a cap aplicació lineal, així que l'extensió no és diferenciable a l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5176,
+              "input_tokens": 1586,
+              "output_tokens": 485,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de concloure el límit i, com a màxim, la continuïtat de l'extensió; la diferenciabilitat és una afirmació nova que no calia i que s'hi afegeix sense estudiar l'aproximació lineal. És una confusió possible entre continuïtat i diferenciabilitat, però queda enganxada després que l'argument ja s'ha acabat.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («l'extensió per continuïtat és diferenciable a l'origen») és artificial: El pas només havia de concloure el límit i, com a màxim, la continuïtat de l'extensió; la diferenciabilitat és una afirmació nova que no calia i que s'hi afegeix sense estudiar l'aproximació lineal. És una confusió possible entre continuïtat i diferenciabilitat, però queda enganxada després que l'argument ja s'ha acabat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21571,
+              "input_tokens": 4432,
+              "output_tokens": 1895,
+              "cached_tokens": 4265
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8221,
+              "input_tokens": 3114,
+              "output_tokens": 878,
+              "cached_tokens": 2509
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "si $0<x^2+y^2<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$",
+                "defensa": "Amb $\\delta=\\epsilon$, la hipòtesi $x^2+y^2<\\delta$ només implica $\\|(x,y)\\|<\\sqrt{\\epsilon}$, no pas $\\|(x,y)\\|<\\epsilon$. Per exemple, si $\\epsilon=1/4$ i $x^2+y^2=1/16$, es compleix $0<x^2+y^2<\\delta$, però $\\|(x,y)\\|=1/4$, que no és estrictament menor que $\\epsilon$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la distància $\\|(x,y)\\|$ amb el seu quadrat. Si es formula la hipòtesi com $0<\\|(x,y)\\|<\\delta$, es pot prendre $\\delta=\\epsilon$. Si es vol mantenir $0<x^2+y^2<\\delta$, cal prendre, per exemple, $\\delta=\\epsilon^2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2730,
+              "input_tokens": 1598,
+              "output_tokens": 236,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la definició \\(\\epsilon\\)-\\(\\delta\\), però confon la distància \\(\\|(x,y)\\|\\) amb el seu quadrat \\(x^2+y^2\\). És molt típic que un alumne mantingui \\(\\delta=\\epsilon\\) després d'escriure la condició amb la distància al quadrat i conclogui indegudament \\(\\|(x,y)\\|<\\epsilon\\).",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («si $0<x^2+y^2<\\delta$, aleshores $\\left|\\frac{x^5}{x^4+y^2}-0\\right|\\leq\\|(x,y)\\|<\\epsilon$») es veu sense entendre el pas: El pas aplica la definició \\(\\epsilon\\)-\\(\\delta\\), però confon la distància \\(\\|(x,y)\\|\\) amb el seu quadrat \\(x^2+y^2\\). És molt típic que un alumne mantingui \\(\\delta=\\epsilon\\) després d'escriure la condició amb la distància al quadrat i conclogui indegudament \\(\\|(x,y)\\|<\\epsilon\\). Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21451,
+              "input_tokens": 4433,
+              "output_tokens": 1832,
+              "cached_tokens": 4265
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6282,
+              "input_tokens": 3139,
+              "output_tokens": 653,
+              "cached_tokens": 2509
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "a més, l'extensió amb valor $0$ a l'origen és diferenciable en aquest punt.",
+                "defensa": "L'extensió és contínua a l'origen per la fita demostrada, però això no garanteix que sigui diferenciable. Si fos diferenciable, les restriccions als eixos obligarien que la seva diferencial fos $L(h,k)=h$: sobre $y=0$, la funció val $x$, i sobre $x=0$, val $0$. Tanmateix, pel camí $(x,y)=(t,t^2)$, $f(t,t^2)=t/2$, i per tant $f(t,t^2)-L(t,t^2)=-t/2$. Així, $\\frac{|f(t,t^2)-L(t,t^2)|}{\\sqrt{t^2+t^4}}=\\frac{|t|/2}{|t|\\sqrt{1+t^2}}\\to 1/2$, no pas $0$. La defensa no aguanta: l'extensió no és diferenciable a l'origen.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió sobre el límit és correcta, però l'afirmació addicional de diferenciabilitat és falsa. La fita $|f(x,y)|\\leq\\|(x,y)\\|$ només prova continuïtat, no diferenciabilitat, i el camí parabòlic $y=x^2$ mostra que no existeix una aproximació lineal amb error $o(\\|(x,y)\\|)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5803,
+              "input_tokens": 1597,
+              "output_tokens": 458,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de concloure el límit amb el criteri del sandvitx; l'afirmació sobre diferenciabilitat és un afegit no justificat ni necessari. Un alumne podria confondre una cota d'ordre \\(\\|(x,y)\\|\\) amb la condició de diferenciabilitat, però normalment hauria d'introduir explícitament l'aproximació lineal o el quocient corresponent.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («l'extensió amb valor $0$ a l'origen és diferenciable en aquest punt») és artificial: El pas només havia de concloure el límit amb el criteri del sandvitx; l'afirmació sobre diferenciabilitat és un afegit no justificat ni necessari. Un alumne podria confondre una cota d'ordre \\(\\|(x,y)\\|\\) amb la condició de diferenciabilitat, però normalment hauria d'introduir explícitament l'aproximació lineal o el quocient corresponent. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Identifica el candidat mitjançant camins sense confondre aquesta comprovació amb una prova d'existència, obté la fita correcta del valor absolut i conclou el límit amb un argument \\(\\epsilon\\)-\\(\\delta\\) vàlid.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4515,
+          "input_tokens": 2113,
+          "output_tokens": 642,
+          "cached_tokens": 2110
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1485,
+          "input_tokens": 2424,
+          "output_tokens": 85,
+          "cached_tokens": 1833
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433604.1654785
+}

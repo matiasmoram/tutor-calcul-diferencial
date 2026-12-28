@@ -1,0 +1,99 @@
+{
+  "id": "58633c27a8ee",
+  "exercici": "t3-20",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la regla de la cadena",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "Les funcions $u(x,y,z)=xe^y$ i $v(x,y,z)=xy-z$ tenen derivades parcials contínues a tot $\\mathbb{R}^3$, i $g(u,v)=uv^2+\\sin(uv)$ en té a tot $\\mathbb{R}^2$. Pel Teorema 18 del Tema 3, totes tres són diferenciables als seus dominis.",
+        "Com que $(u,v):\\mathbb{R}^3\\to\\mathbb{R}^2$ i $g:\\mathbb{R}^2\\to\\mathbb{R}$ són diferenciables, el Teorema 21 del Tema 3 permet aplicar la regla de la cadena a $f=g\\circ(u,v)$. Per tant, $f$ és diferenciable a tot $\\mathbb{R}^3$."
+      ]
+    },
+    {
+      "titol": "Parcials de la funció exterior",
+      "pas": "parcials_g",
+      "fragments": [
+        "Derivant $g(u,v)=uv^2+\\sin(uv)$ respecte de $u$ i mantenint $v$ constant, obtenim $g_u(u,v)=v^2+v\\cos(uv)$.",
+        "Anàlogament, respecte de $v$ resulta $g_v(u,v)=2uv+u\\cos(uv)$. Per tant, $g_u=v^2+v\\cos(uv)$ i $g_v=2uv+u\\cos(uv)$."
+      ],
+      "fragments_errats": [
+        "Derivant $g(u,v)=uv^2+\\sin(uv)$ respecte de $u$ i mantenint $v$ constant, obtenim $g_u(u,v)=v^2+v\\cos(uv)$.",
+        "Com que $g$ és simètrica en $u$ i $v$, la parcial respecte de $v$ s'obté intercanviant els papers de les dues variables: $g_v(u,v)=u^2+u\\cos(uv)$. Per tant, $g_u=v^2+v\\cos(uv)$ i $g_v=u^2+u\\cos(uv)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$g$ és simètrica en $u$ i $v$",
+        "inici": 8,
+        "fi": 37,
+        "tipus": "hipotesi",
+        "explicacio": "L'argument de simetria només val si $g(u,v)=g(v,u)$ per a tot $(u,v)$. El sumand $\\sin(uv)$ ho compleix, però $uv^2$ no: $g(1,2)=4+\\sin2$ i $g(2,1)=2+\\sin2$. Per això la fórmula obtinguda és falsa: a $(1,2)$ dona $1+\\cos2$, mentre que la derivada de $v\\mapsto g(1,v)=v^2+\\sin v$ a $v=2$ és $4+\\cos2$.",
+        "correccio": "Cal derivar directament respecte de $v$, mantenint $u$ constant: $g_v(u,v)=2uv+u\\cos(uv)$.",
+        "pista": "Què li passa a cada sumand de $g$ quan s'intercanvien $u$ i $v$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$g$ és simètrica en $u$ i $v$",
+            "gravetat": "error",
+            "explicacio": "L'argument de simetria només val si $g(u,v)=g(v,u)$ per a tot $(u,v)$. El sumand $\\sin(uv)$ ho compleix, però $uv^2$ no: $g(1,2)=4+\\sin2$ i $g(2,1)=2+\\sin2$. Per això la fórmula obtinguda és falsa: a $(1,2)$ dona $1+\\cos2$, mentre que la derivada de $v\\mapsto g(1,v)=v^2+\\sin v$ a $v=2$ és $4+\\cos2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials de les funcions interiors",
+      "pas": "parcials_interiors",
+      "fragments": [
+        "Per a $u(x,y,z)=xe^y$, les derivades directes donen $u_x=e^y$, $u_y=xe^y$ i $u_z=0$.",
+        "Per a $v(x,y,z)=xy-z$, obtenim $v_x=y$, $v_y=x$ i $v_z=-1$. Així, les parcials interiors són $(u_x,u_y,u_z)=(e^y,xe^y,0)$ i $(v_x,v_y,v_z)=(y,x,-1)$."
+      ]
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, $f_x=g_u(u,v)u_x+g_v(u,v)v_x$. Substituint les expressions calculades, $\\frac{\\partial f}{\\partial x}=\\big(v^2+v\\cos(uv)\\big)e^y+\\big(2uv+u\\cos(uv)\\big)y$.",
+        "De la mateixa manera, $f_y=g_u(u,v)u_y+g_v(u,v)v_y$, i per tant $\\frac{\\partial f}{\\partial y}=\\big(v^2+v\\cos(uv)\\big)xe^y+\\big(2uv+u\\cos(uv)\\big)x$.",
+        "Finalment, $f_z=g_u(u,v)u_z+g_v(u,v)v_z=0-g_v(u,v)$. Així, $\\frac{\\partial f}{\\partial z}=-\\big(2uv+u\\cos(uv)\\big)$, on en totes tres fórmules $u=xe^y$ i $v=xy-z$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica adequadament la diferenciabilitat i l'aplicació de la regla de la cadena, calcula correctament totes les derivades parcials de les funcions exterior i interiors, i obté les tres fórmules demanades amb l'avaluació correcta en $u=xe^y$ i $v=xy-z$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4534,
+          "input_tokens": 2994,
+          "output_tokens": 700,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1447,
+          "input_tokens": 3428,
+          "output_tokens": 98,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431529.654873
+}

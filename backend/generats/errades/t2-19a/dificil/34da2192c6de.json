@@ -1,0 +1,116 @@
+{
+  "id": "34da2192c6de",
+  "exercici": "t2-19a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Expressar $O_2(\\mathbb{R})$ amb $g$",
+      "pas": "reescriure",
+      "fragments": [
+        "Si $A^TA=I$, aleshores $(\\det A)^2=\\det(A^T)\\det A=1$, de manera que $A$ és invertible. Així, $A^T=A^T(AA^{-1})=(A^TA)A^{-1}=A^{-1}$ i, per tant, $AA^T=I$.",
+        "Recíprocament, si $AA^T=I$, el mateix argument mostra que $A$ és invertible i que $A^T=A^{-1}$, d'on $A^TA=I$. Per tant, $O_2(\\mathbb{R})=\\{A\\in M_2(\\mathbb{R}):AA^T=I\\}=g^{-1}(\\{I\\})$."
+      ],
+      "fragments_errats": [
+        "Si $A^TA=I$, transposant els dos membres obtenim $(A^TA)^T=I^T$, és a dir, $AA^T=I$.",
+        "Recíprocament, si $AA^T=I$, el mateix argument mostra que $A^TA=I$. Per tant, $O_2(\\mathbb{R})=\\{A\\in M_2(\\mathbb{R}):AA^T=I\\}=g^{-1}(\\{I\\})$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$(A^TA)^T=I^T$, és a dir, $AA^T=I$",
+        "inici": 49,
+        "fi": 83,
+        "tipus": "calcul",
+        "explicacio": "En transposar un producte, l'ordre dels factors s'inverteix: $(A^TA)^T=A^T(A^T)^T=A^TA$, de manera que només es torna a obtenir $A^TA=I$. Per exemple, si $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$, aleshores $(A^TA)^T=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$, mentre que $AA^T=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. La igualtat $AA^T=I$ és certa, però cal provar-la d'una altra manera.",
+        "correccio": "De $A^TA=I$ resulta $(\\det A)^2=1$, de manera que $A$ és invertible; aleshores $A^T=A^T(AA^{-1})=(A^TA)A^{-1}=A^{-1}$ i, per tant, $AA^T=I$.",
+        "pista": "Quina és la regla per transposar un producte de dues matrius?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$(A^TA)^T=I^T$, és a dir, $AA^T=I$",
+            "gravetat": "error",
+            "explicacio": "En transposar un producte, l'ordre dels factors s'inverteix: $(A^TA)^T=A^T(A^T)^T=A^TA$, de manera que només es torna a obtenir $A^TA=I$. Per exemple, si $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$, aleshores $(A^TA)^T=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$, mentre que $AA^T=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. La igualtat $AA^T=I$ és certa, però cal provar-la d'una altra manera."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat de $g$",
+      "pas": "g_continua",
+      "fragments": [
+        "Escrivim $A=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$; aleshores $g(A)=AA^T=\\begin{pmatrix}a^2+c^2&ab+cd\\\\ab+cd&b^2+d^2\\end{pmatrix}$. Si $F:M_2(\\mathbb{R})\\to\\mathbb{R}^4$ és la identificació $F(A)=(a,b,c,d)$, obtenim $(F\\circ g\\circ F^{-1})(a,b,c,d)=(a^2+c^2,ab+cd,ab+cd,b^2+d^2)$.",
+        "Les funcions coordenades són lineals i, per tant, contínues; per la Proposició 20 del Tema 2, les seves sumes i els seus productes també són continus. Així, totes les components de $F\\circ g\\circ F^{-1}$ són contínues i, per tant, $g$ és contínua."
+      ]
+    },
+    {
+      "titol": "Antiimatge d'un tancat",
+      "pas": "tancat",
+      "fragments": [
+        "El conjunt format per un sol punt $\\{I\\}$ és tancat a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$. Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que $g^{-1}(\\{I\\})$ és tancat; per tant, $O_2(\\mathbb{R})$ és tancat a $M_2(\\mathbb{R})$."
+      ],
+      "fragments_errats": [
+        "El conjunt format per un sol punt $\\{I\\}$ és tancat a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$. Com que $g$ és contínua i la imatge $g(O_2(\\mathbb{R}))=\\{I\\}$ és un conjunt tancat, el Teorema 17 del Tema 2 implica que $O_2(\\mathbb{R})$ és tancat a $M_2(\\mathbb{R})$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "Com que $g$ és contínua i la imatge $g(O_2(\\mathbb{R}))=\\{I\\}$ és un conjunt tancat, el Teorema 17 del Tema 2 implica que $O_2(\\mathbb{R})$ és tancat a $M_2(\\mathbb{R})$",
+        "inici": 90,
+        "fi": 259,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El Teorema 17 parla de l'antiimatge d'un tancat, no dels conjunts que tenen imatge tancada. Per exemple, la funció constant $h(x)=0$ és contínua a $\\mathbb{R}$ i $h((0,1))=\\{0\\}$ és tancat, però $(0,1)$ no ho és. La conclusió és certa perquè $O_2(\\mathbb{R})$ és tota l'antiimatge $g^{-1}(\\{I\\})$, i no només un conjunt amb imatge $\\{I\\}$.",
+        "correccio": "Com que $g$ és contínua a tot $M_2(\\mathbb{R})$ i $\\{I\\}$ és tancat, el Teorema 17 del Tema 2 implica que $g^{-1}(\\{I\\})=O_2(\\mathbb{R})$ és tancat a $M_2(\\mathbb{R})$.",
+        "pista": "Escriu què afirma el Teorema 17 sobre els conjunts tancats i identifica cada conjunt de l'enunciat del teorema en aquest pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $g$ és contínua i la imatge $g(O_2(\\mathbb{R}))=\\{I\\}$ és un conjunt tancat, el Teorema 17 del Tema 2 implica que $O_2(\\mathbb{R})$ és tancat a $M_2(\\mathbb{R})$",
+            "gravetat": "error",
+            "explicacio": "El Teorema 17 parla de l'antiimatge d'un tancat, no dels conjunts que tenen imatge tancada. Per exemple, la funció constant $h(x)=0$ és contínua a $\\mathbb{R}$ i $h((0,1))=\\{0\\}$ és tancat, però $(0,1)$ no ho és. La conclusió és certa perquè $O_2(\\mathbb{R})$ és tota l'antiimatge $g^{-1}(\\{I\\})$, i no només un conjunt amb imatge $\\{I\\}$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica l'equivalència entre $A^TA=I$ i $AA^T=I$, expressa $O_2(\\mathbb{R})$ com $g^{-1}(\\{I\\})$, demostra la continuïtat de $g$ mitjançant les seves components polinòmiques i conclou correctament que $O_2(\\mathbb{R})$ és tancat perquè és l'antiimatge d'un conjunt tancat per una funció contínua.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8246,
+          "input_tokens": 3574,
+          "output_tokens": 853,
+          "cached_tokens": 3571
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1848,
+          "input_tokens": 3861,
+          "output_tokens": 139,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433506.9881432
+}

@@ -1,0 +1,256 @@
+{
+  "id": "948ac1bfa591",
+  "exercici": "t3-11a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Domini i derivades parcials",
+      "pas": "domini_parcials",
+      "fragments": [
+        "El logaritme exigeix $x+y+1>0$, mentre que la integral està definida per a tot $x,y\\in\\mathbb{R}$. Per tant, el domini és l'obert $\\Omega=\\{(x,y)\\in\\mathbb{R}^2:x+y+1>0\\}$.",
+        "Escrivim $f(x,y)=\\log(x+y+1)+yG(x)$, on $G(x)=\\int_0^x\\cos(t^2)\\,dt$. Pel teorema fonamental del càlcul, $G'(x)=\\cos(x^2)$.",
+        "Derivant respecte de cada variable obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{1}{x+y+1}+G(x)$. Així, $\\partial_xf=\\frac{1}{x+y+1}+y\\cos(x^2)$ i $\\partial_yf=\\frac{1}{x+y+1}+\\int_0^x\\cos(t^2)\\,dt$."
+      ],
+      "fragments_errats": [
+        "El logaritme exigeix $x+y+1>0$, mentre que la integral està definida per a tot $x,y\\in\\mathbb{R}$. Per tant, el domini és l'obert $\\Omega=\\{(x,y)\\in\\mathbb{R}^2:x+y+1>0\\}$.",
+        "Escrivim $f(x,y)=\\log(x+y+1)+yG(x)$, on $G(x)=\\int_0^x\\cos(t^2)\\,dt$. Pel teorema fonamental del càlcul, avaluant l'integrand en els dos límits d'integració, $G'(x)=\\cos(x^2)-\\cos(0^2)=\\cos(x^2)-1$.",
+        "Derivant respecte de cada variable obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{1}{x+y+1}+y\\left(\\cos(x^2)-1\\right)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{1}{x+y+1}+G(x)$. Així, $\\partial_xf=\\frac{1}{x+y+1}+y\\left(\\cos(x^2)-1\\right)$ i $\\partial_yf=\\frac{1}{x+y+1}+\\int_0^x\\cos(t^2)\\,dt$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$G'(x)=\\cos(x^2)-\\cos(0^2)=\\cos(x^2)-1$",
+        "inici": 158,
+        "fi": 197,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Es barreja la derivada de $G$ amb la regla de Barrow: el que s'avalua en els dos límits és una primitiva de l'integrand, per calcular la integral, no pas l'integrand per calcular $G'$. Com que el límit inferior és constant, no aporta cap terme a la derivada. Es veu a $x=0$: $G'(0)=\\lim_{x\\to0}\\frac1x\\int_0^x\\cos(t^2)\\,dt=1$, perquè l'integrand és continu i val $1$ a $t=0$, mentre que la fórmula escrita dona $0$.",
+        "correccio": "Pel teorema fonamental del càlcul, $G'(x)=\\cos(x^2)$ i, per tant, $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{1}{x+y+1}+y\\cos(x^2)$.",
+        "pista": "Quin paper té cadascun dels dos límits d'integració quan es deriva $G$ respecte de $x$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$G'(x)=\\cos(x^2)-\\cos(0^2)=\\cos(x^2)-1$",
+            "gravetat": "error",
+            "explicacio": "Es barreja la derivada de $G$ amb la regla de Barrow: el que s'avalua en els dos límits és una primitiva de l'integrand, per calcular la integral, no pas l'integrand per calcular $G'$. Com que el límit inferior és constant, no aporta cap terme a la derivada. Es veu a $x=0$: $G'(0)=\\lim_{x\\to0}\\frac1x\\int_0^x\\cos(t^2)\\,dt=1$, perquè l'integrand és continu i val $1$ a $t=0$, mentre que la fórmula escrita dona $0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "La funció $G$ és contínua perquè és una primitiva de la funció contínua $x\\mapsto\\cos(x^2)$. A més, a $\\Omega$ es compleix $x+y+1>0$, de manera que el denominador de les dues derivades parcials no s'anul·la.",
+        "Per tant, $\\partial_xf$ i $\\partial_yf$ són contínues a l'obert $\\Omega$ i, per la condició suficient de diferenciabilitat, $f$ és diferenciable a tot $\\Omega$; de fet, $f\\in\\mathcal{C}^1(\\Omega)$."
+      ],
+      "fragments_errats": [
+        "La funció $G$ és contínua perquè és una primitiva de la funció contínua $x\\mapsto\\cos(x^2)$. A més, com que a $\\Omega$ es compleix $x+y+1>0$, existeix $\\varepsilon>0$ tal que $x+y+1\\geq\\varepsilon$ a tot $\\Omega$, de manera que el denominador de les dues derivades parcials no s'anul·la.",
+        "Per tant, $\\partial_xf$ i $\\partial_yf$ són contínues a l'obert $\\Omega$ i, per la condició suficient de diferenciabilitat, $f$ és diferenciable a tot $\\Omega$; de fet, $f\\in\\mathcal{C}^1(\\Omega)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "existeix $\\varepsilon>0$ tal que $x+y+1\\geq\\varepsilon$ a tot $\\Omega$",
+        "inici": 142,
+        "fi": 212,
+        "tipus": "desigualtat",
+        "explicacio": "La positivitat de $x+y+1$ en tot l'obert no implica que aquesta expressió estigui uniformement separada de zero. En els punts $(0,-1+1/n)\\in\\Omega$ val $x+y+1=1/n$, que pot ser menor que qualsevol $\\varepsilon>0$ prefixat.",
+        "correccio": "Cal dir només que $x+y+1>0$ a cada punt de $\\Omega$ i, per tant, el denominador no s'hi anul·la; això basta per justificar localment la continuïtat del quocient.",
+        "pista": "Dibuixa $\\Omega$ i mira quins valors pren $x+y+1$ en les diferents zones de la regió."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió de diferenciabilitat és correcta, però el fragment 1 introdueix una cota inferior uniforme falsa i innecessària. Corregint-la per l'afirmació que $x+y+1$ és estrictament positiu —i, per tant, no nul— en cada punt de $\\Omega$, la justificació queda completa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $\\varepsilon>0$ tal que $x+y+1\\geq\\varepsilon$ a tot $\\Omega$",
+            "defensa": "La positivitat de $x+y+1$ garanteix una cota positiva local al voltant de cada punt de $\\Omega$, però no una cota positiva uniforme en tot l'obert. En efecte, els punts $(0,-1+1/n)\\in\\Omega$ satisfan $x+y+1=1/n\\to0$. Per tant, no existeix cap $\\varepsilon>0$ que serveixi a tot $\\Omega$ i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma falsament que l'argument del logaritme està uniformement separat de zero en tot $\\Omega$. Per justificar la continuïtat de $1/(x+y+1)$ no cal aquesta cota global: n'hi ha prou que el denominador no s'anul·li en $\\Omega$, o bé argumentar localment en cada punt. La conclusió posterior que les parcials són contínues i que $f\\in\\mathcal{C}^1(\\Omega)$ continua sent correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14895,
+              "input_tokens": 6030,
+              "output_tokens": 1713,
+              "cached_tokens": 5865
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6048,
+              "input_tokens": 4450,
+              "output_tokens": 592,
+              "cached_tokens": 3935
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix $\\varepsilon>0$ tal que $x+y+1\\geq\\varepsilon$ a tot $\\Omega$",
+                "defensa": "La positivitat de $x+y+1$ garanteix una cota positiva local al voltant de cada punt de $\\Omega$, però no una cota positiva uniforme en tot l'obert. En efecte, els punts $(0,-1+1/n)\\in\\Omega$ satisfan $x+y+1=1/n\\to0$. Per tant, no existeix cap $\\varepsilon>0$ que serveixi a tot $\\Omega$ i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma falsament que l'argument del logaritme està uniformement separat de zero en tot $\\Omega$. Per justificar la continuïtat de $1/(x+y+1)$ no cal aquesta cota global: n'hi ha prou que el denominador no s'anul·li en $\\Omega$, o bé argumentar localment en cada punt. La conclusió posterior que les parcials són contínues i que $f\\in\\mathcal{C}^1(\\Omega)$ continua sent correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3815,
+              "input_tokens": 1460,
+              "output_tokens": 309,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que el quocient de les derivades parcials és continu, i un alumne pot confondre la positivitat puntual de $x+y+1$ amb l'existència d'una cota inferior uniforme positiva a tot $\\Omega$. És una sobrejustificació força habitual, tot i que només cal comprovar que el denominador no s'anul·la.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14153,
+              "input_tokens": 6036,
+              "output_tokens": 1634,
+              "cached_tokens": 5865
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5819,
+              "input_tokens": 4436,
+              "output_tokens": 621,
+              "cached_tokens": 3935
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "A més, a $\\Omega$ es compleix $x+y+1>0$, de manera que existeix $\\varepsilon>0$ tal que el denominador de les dues derivades parcials és sempre més gran o igual que $\\varepsilon$.",
+                "defensa": "Es podria intentar interpretar $\\varepsilon$ localment, al voltant de cada punt de $\\Omega$; en aquest sentit sí que existeix una cota inferior positiva en un entorn prou petit. Però el text afirma una única cota vàlida sempre a tot $\\Omega$. Això és fals: per als punts $(x,y)=(-1+1/n,0)\\in\\Omega$, el denominador és $x+y+1=1/n$, que tendeix a zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La positivitat de $x+y+1$ en l'obert $\\Omega$ no implica que estigui uniformement separat de zero. No cal aquesta cota global per demostrar la continuïtat: com que $x+y+1$ no s'anul·la a $\\Omega$, la funció $1/(x+y+1)$ hi és contínua; equivalentment, es pot obtenir una cota inferior positiva local al voltant de cada punt. Amb aquesta correcció, la conclusió del fragment 2 és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3161,
+              "input_tokens": 1450,
+              "output_tokens": 273,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol garantir que el recíproc del denominador és continu a tot l'obert. És força habitual confondre que una funció sigui positiva en cada punt amb el fet que estigui uniformement separada de zero en tot el domini, encara que aquesta fita global no sigui necessària.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30383,
+              "input_tokens": 6038,
+              "output_tokens": 3172,
+              "cached_tokens": 5865
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5859,
+              "input_tokens": 4428,
+              "output_tokens": 657,
+              "cached_tokens": 3935
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\partial_xf$ i $\\partial_yf$ són contínues a l'obert $\\Omega$ i, per la condició suficient de diferenciabilitat, $f$ és diferenciable a tot $\\overline{\\Omega}$; de fet, $f\\in\\mathcal{C}^1(\\overline{\\Omega})$.",
+                "defensa": "La continuïtat de les parcials a l'obert $\\Omega$ permet aplicar la condició suficient punt per punt a $\\Omega$. Tanmateix, no permet ampliar la conclusió a $\\overline{\\Omega}$. En concret, la frontera conté els punts amb $x+y+1=0$, on $\\log(x+y+1)$ no està definit. A més, la definició de $\\mathcal C^1$ emprada requereix un domini obert, mentre que $\\overline{\\Omega}$ no ho és. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f$ és diferenciable a tot $\\Omega$ i que $f\\in\\mathcal C^1(\\Omega)$. No pot ser diferenciable ni de classe $\\mathcal C^1$ a tot $\\overline{\\Omega}$ perquè $f$ ni tan sols està definida als punts de la frontera $x+y+1=0$; a més, la condició suficient invocada només justifica la diferenciabilitat als punts de l'obert on les parcials són contínues."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4635,
+              "input_tokens": 1424,
+              "output_tokens": 390,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure la diferenciabilitat dins l'obert \\(\\Omega\\), on s'han provat contínues les derivades parcials. Introduir de cop \\(\\overline{\\Omega}\\), que inclou punts on la funció ni tan sols està definida, és un canvi de conjunt sense cap necessitat ni argument previ, poc versemblant seguint aquest fil.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$f$ és diferenciable a tot $\\overline{\\Omega}$») és artificial: El pas havia de concloure la diferenciabilitat dins l'obert \\(\\Omega\\), on s'han provat contínues les derivades parcials. Introduir de cop \\(\\overline{\\Omega}\\), que inclou punts on la funció ni tan sols està definida, és un canvi de conjunt sense cap necessitat ni argument previ, poc versemblant seguint aquest fil. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferencial a l'origen",
+      "pas": "diferencial",
+      "fragments": [
+        "Com que $G(0)=\\int_0^0\\cos(t^2)\\,dt=0$, tenim $\\partial_xf(0,0)=\\frac{1}{1}+0\\cos 0=1$ i $\\partial_yf(0,0)=\\frac{1}{1}+G(0)=1$.",
+        "La matriu de la diferencial és la jacobiana, de manera que $Jf(0,0)=\\begin{pmatrix}1&1\\end{pmatrix}$. Per tant, $Df(0,0)(h,k)=h+k$."
+      ]
+    },
+    {
+      "titol": "Aproximació lineal",
+      "pas": "aproximar",
+      "fragments": [
+        "Primer calculem $f(0,0)=\\log(1)+\\int_0^0 0\\cos(t^2)\\,dt=0$. Com que $f$ és diferenciable a l'origen, la seva aproximació afí és $f(x,y)\\approx f(0,0)+Df(0,0)(x,y)=x+y$.",
+        "Prenent $(x,y)=(0.03,0.02)$, obtenim $f(0.03,0.02)\\approx0+0.03+0.02$. Per tant, $f(0.03,0.02)\\approx0.05$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa: determina bé el domini, calcula correctament les derivades parcials, en justifica la continuïtat i la diferenciabilitat, obté la diferencial a l'origen i aplica adequadament l'aproximació afí per arribar a 0.05.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5245,
+          "input_tokens": 3554,
+          "output_tokens": 806,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1501,
+          "input_tokens": 4022,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431371.462027
+}

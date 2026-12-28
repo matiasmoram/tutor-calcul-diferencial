@@ -1,0 +1,353 @@
+{
+  "id": "17a613aca04f",
+  "exercici": "t2-10",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fora de la circumferència",
+      "pas": "fora_cercle",
+      "fragments": [
+        "Considerem $U=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2\\neq1\\}=\\{x^2+y^2<1\\}\\cup\\{x^2+y^2>1\\}$. Pel Corol·lari 18 del Tema 2, els dos conjunts de la unió són oberts i, per tant, $U$ és obert.",
+        "En $U$, la funció coincideix amb $f(x,y)=\\frac{x^3y}{x^2+y^2-1}$, que és un quocient de polinomis amb denominador no nul. Per la Proposició 20 del Tema 2, $f$ és contínua en cada punt de $U$; així, és contínua sempre que $x^2+y^2\\neq1$."
+      ],
+      "fragments_errats": [
+        "Considerem $U=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2\\neq1\\}=\\{x^2+y^2<1\\}\\cup\\{x^2+y^2>1\\}$. Pel Corol·lari 18 del Tema 2, els dos conjunts de la unió són oberts i, per tant, $U$ és obert.",
+        "En $U$, la funció coincideix amb $f(x,y)=\\frac{x^3y}{x^2+y^2-1}$. Com que $U$ és obert, existeix $\\delta>0$ tal que $|x^2+y^2-1|\\geq\\delta$ per a tot $(x,y)\\in U$. Per la Proposició 20 del Tema 2, $f$ és contínua en cada punt de $U$; així, és contínua sempre que $x^2+y^2\\neq1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "existeix $\\delta>0$ tal que $|x^2+y^2-1|\\geq\\delta$ per a tot $(x,y)\\in U$",
+        "inici": 88,
+        "fi": 162,
+        "tipus": "logica",
+        "explicacio": "Que $U$ sigui obert no implica que el denominador estigui uniformement separat de zero en tot $U$. En efecte, els punts $(\\sqrt{1+1/n},0)$ pertanyen a $U$, però en aquests punts $|x^2+y^2-1|=1/n\\to0$, de manera que aquest $\\delta$ no existeix.",
+        "correccio": "Cal dir que, per la definició de $U$, $x^2+y^2-1\\neq0$ en cada punt de $U$; aquesta és la hipòtesi que permet aplicar la Proposició 20 del Tema 2 al quocient.",
+        "pista": "Compara la condició sobre el denominador que demana la Proposició 20 amb la que es dedueix de la definició de $U$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2 hi ha una afirmació falsa sobre l'existència d'una cota inferior uniforme del denominador, però la conclusió de continuïtat fora de la circumferència és correcta perquè el denominador és no nul a tot $U$, que és la hipòtesi pertinent de la Proposició 20.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $U$ és obert, existeix $\\delta>0$ tal que $|x^2+y^2-1|\\geq\\delta$ per a tot $(x,y)\\in U$.",
+            "defensa": "Es podria intentar justificar la desigualtat dient que el denominador no s'anul·la en $U$, però això només dona una separació local respecte de zero al voltant de cada punt fix, no una cota uniforme en tot $U$. En efecte, els punts $(1+1/n,0)$ pertanyen a $U$ i $|(1+1/n)^2-1|=2/n+1/n^2\\to0$. Per tant, no existeix cap $\\delta>0$ amb la propietat afirmada. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que $U$ sigui obert no implica que el denominador estigui uniformement separat de zero en tot $U$. Tanmateix, aquesta cota global no és necessària: com que $x^2+y^2-1\\neq0$ en cada punt de $U$, la Proposició 20 sí que permet concloure directament que el quocient és continu en $U$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10472,
+              "input_tokens": 5389,
+              "output_tokens": 1201,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7023,
+              "input_tokens": 3418,
+              "output_tokens": 677,
+              "cached_tokens": 3146
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la Proposició 20 del Tema 2, $f$ és uniformement contínua a $U$",
+                "defensa": "La Proposició 20 permet concloure que el quocient és continu a $U$, perquè els polinomis són continus i el denominador no s'hi anul·la, però no afirma continuïtat uniforme. A més, aquesta propietat és falsa en aquest cas: prenent $(a,b)=(1/\\sqrt2,1/\\sqrt2)$ i els punts $p_t=(1+t)(a,b)$ i $q_t=(1+2t)(a,b)$, amb $t>0$, tenim $\\|p_t-q_t\\|=t\\to0$, mentre que els valors de $f$ són de l'ordre de $1/t$ i la seva diferència no tendeix a zero. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'atribueix a la Proposició 20 una conclusió de continuïtat uniforme que no proporciona i que, concretament, és falsa a $U$. La conclusió posterior que $f$ és contínua quan $x^2+y^2\\neq1$ sí que és correcta, però s'ha d'obtenir directament de la continuïtat del quocient, no d'una suposada continuïtat uniforme."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3970,
+              "input_tokens": 1247,
+              "output_tokens": 275,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol aplicar el teorema de continuïtat dels quocients per concloure que $f$ és contínua en cada punt de $U$. Un alumne que segueix aquest fil no necessita introduir la continuïtat uniforme, que és una propietat més forta i no es dedueix de la proposició citada; sembla un canvi gratuït de terme.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$f$ és uniformement contínua a $U$») és artificial: El pas vol aplicar el teorema de continuïtat dels quocients per concloure que $f$ és contínua en cada punt de $U$. Un alumne que segueix aquest fil no necessita introduir la continuïtat uniforme, que és una propietat més forta i no es dedueix de la proposició citada; sembla un canvi gratuït de terme. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11840,
+              "input_tokens": 5395,
+              "output_tokens": 1318,
+              "cached_tokens": 5222
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7234,
+              "input_tokens": 3418,
+              "output_tokens": 724,
+              "cached_tokens": 3146
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la Proposició 20 del Tema 2, $f$ és uniformement contínua en $U$",
+                "defensa": "La Proposició 20 permet concloure continuïtat, però no continuïtat uniforme. A més, l'afirmació concreta és falsa. Prenent $(a,b)=(1/\\sqrt2,1/\\sqrt2)$ i els punts $p_t=(1+t)(a,b)$ i $q_t=(1+2t)(a,b)$, amb $t>0$, tenim $\\|p_t-q_t\\|=t\\to0$. En canvi, sobre aquest raig, $f((1+s)(a,b))=\\frac{(1+s)^4a^3b}{s(2+s)}$, de manera que $|f(p_t)-f(q_t)|$ creix com una constant positiva dividida per $t$ i no tendeix a zero. Per tant, la defensa no aguanta: $f$ no és uniformement contínua en $U$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La proposició citada només estableix que un quocient de funcions contínues amb denominador no nul és continu; no n'estableix la continuïtat uniforme. De fet, $f$ no és uniformement contínua en $U$, perquè es fa no fitada en apropar-se a punts genèrics de la circumferència des de $U$. La conclusió posterior que $f$ és contínua quan $x^2+y^2\\neq1$ sí que és correcta i se segueix directament de la mateixa Proposició 20."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3493,
+              "input_tokens": 1247,
+              "output_tokens": 257,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia d'aplicar el resultat sobre continuïtat dels quocients amb denominador no nul. Afegir «uniformement» és una afirmació més forta i innecessària, que no segueix de la proposició invocada; sembla un simple canvi de terme més que un error natural del fil.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$f$ és uniformement contínua en $U$») és artificial: El pas només havia d'aplicar el resultat sobre continuïtat dels quocients amb denominador no nul. Afegir «uniformement» és una afirmació més forta i innecessària, que no segueix de la proposició invocada; sembla un simple canvi de terme més que un error natural del fil. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21069,
+              "input_tokens": 5390,
+              "output_tokens": 2144,
+              "cached_tokens": 5222
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6172,
+              "input_tokens": 3447,
+              "output_tokens": 595,
+              "cached_tokens": 3146
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $U$ és obert, existeix $\\delta>0$ tal que $|x^2+y^2-1|\\geq\\delta$ per a tot $(x,y)\\in U$.",
+                "defensa": "Es podria intentar justificar la desigualtat dient que el denominador no s'anul·la en $U$, però això només dona una separació local respecte de zero al voltant de cada punt fix, no una cota uniforme en tot $U$. En efecte, els punts $(1+1/n,0)$ pertanyen a $U$ i $|(1+1/n)^2-1|=2/n+1/n^2\\to0$. Per tant, no existeix cap $\\delta>0$ amb la propietat afirmada. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que $U$ sigui obert no implica que el denominador estigui uniformement separat de zero en tot $U$. Tanmateix, aquesta cota global no és necessària: com que $x^2+y^2-1\\neq0$ en cada punt de $U$, la Proposició 20 sí que permet concloure directament que el quocient és continu en $U$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3892,
+              "input_tokens": 1300,
+              "output_tokens": 302,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar la continuïtat del quocient controlant el denominador, però confon que aquest sigui no nul en cada punt amb l'existència d'una fita uniforme positiva en tot l'obert. És una confusió local-global força plausible, especialment perquè es pot creure erròniament que l'obertura de $U$ proporciona aquesta separació de la circumferència.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts de la circumferència amb numerador no nul",
+      "pas": "punts_generics",
+      "fragments": [
+        "Sigui $(a,b)$ un punt tal que $a^2+b^2=1$ i $ab\\neq0$. Pel camí radial $(x,y)=((1+t)a,(1+t)b)$, amb $t\\to0$ i $t\\neq0$, obtenim $x^2+y^2-1=(1+t)^2-1=t(2+t)$.",
+        "Sobre aquest camí, $f((1+t)a,(1+t)b)=\\frac{(1+t)^4a^3b}{t(2+t)}$. Com que el numerador tendeix a $a^3b\\neq0$ i el denominador tendeix a $0$, aquesta expressió no és fitada; per tant, $f$ no és contínua en cap punt de la circumferència amb $ab\\neq0$."
+      ]
+    },
+    {
+      "titol": "Els quatre punts on el numerador s'anul·la",
+      "pas": "punts_especials",
+      "fragments": [
+        "Els punts de $x^2+y^2=1$ on $x^3y=0$ són $(1,0)$, $(-1,0)$, $(0,1)$ i $(0,-1)$. A prop de $(1,0)$, prenent $x=1$ i $y\\neq0$, tenim $f(1,y)=\\frac{y}{y^2}=\\frac1y$, que no és fitada quan $y\\to0$; anàlogament, $f(-1,y)=-\\frac1y$, de manera que tampoc hi ha continuïtat a $(-1,0)$.",
+        "Per estudiar $(0,1)$ prenem el camí $y=\\sqrt{1-x^2+x^4}$, que satisfà $y\\to1$ quan $x\\to0$. En aquest camí, $x^2+y^2-1=x^4$ i, per a $x\\neq0$, $f(x,y)=\\frac{x^3y}{x^4}=\\frac{y}{x}$, que no és fitada.",
+        "De manera anàloga, per a $(0,-1)$ prenem $y=-\\sqrt{1-x^2+x^4}$ i tornem a obtenir $f(x,y)=\\frac{y}{x}$, que no és fitada quan $x\\to0$. Per tant, $f$ no és contínua en cap dels quatre punts especials."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "conclusio",
+      "fragments": [
+        "Hem vist que $f$ és contínua quan $x^2+y^2\\neq1$, mentre que en tots els punts de la circumferència unitat hem trobat un camí sobre el qual la funció no és fitada. Així, $f$ és contínua exactament a $\\mathbb{R}^2\\setminus S$, on $S=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$, i és discontínua en tots els punts de $S$."
+      ],
+      "fragments_errats": [
+        "Hem vist que $f$ és contínua quan $x^2+y^2\\neq1$, mentre que en tots els punts de la circumferència unitat hem trobat un camí sobre el qual la funció no és fitada. Així, $f$ és contínua exactament a $\\mathbb{R}^2\\setminus S$, on $S=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$, i, per a cada $(a,b)\\in S$ i cada $M>0$, existeix $\\delta>0$ tal que $0<\\sqrt{(x-a)^2+(y-b)^2}<\\delta$ implica $|f(x,y)|>M$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "per a cada $(a,b)\\in S$ i cada $M>0$, existeix $\\delta>0$ tal que $0<\\sqrt{(x-a)^2+(y-b)^2}<\\delta$ implica $|f(x,y)|>M$",
+        "inici": 272,
+        "fi": 392,
+        "tipus": "conclusio",
+        "explicacio": "Aquesta afirmació diu que $|f(x,y)|$ tendeix a infinit quan $(x,y)$ s'apropa a qualsevol punt de $S$, però haver trobat un camí on $f$ no és fitada només prova la discontinuïtat. En efecte, els punts $(a\\cos t-b\\sin t,a\\sin t+b\\cos t)$ pertanyen a $S$, tendeixen a $(a,b)$ quan $t\\to0$ i compleixen $f=0$, de manera que contradiuen la desigualtat per a $M=1$.",
+        "correccio": "La conclusió correcta és que $f$ és contínua exactament a $\\mathbb{R}^2\\setminus S$ i discontínua en tots els punts de $S$.",
+        "pista": "Què permet dir, sobre tots els punts propers a $(a,b)$, el comportament de la funció al llarg d'un sol camí?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La caracterització del conjunt de continuïtat és correcta, però l'afirmació quantitativa final és falsa i és molt més forta que la no-fitació demostrada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a cada $(a,b)\\in S$ i cada $M>0$, existeix $\\delta>0$ tal que $0<\\sqrt{(x-a)^2+(y-b)^2}<\\delta$ implica $|f(x,y)|>M$",
+            "defensa": "La no-fitació trobada sobre un camí només garanteix que, per a tot $M>0$ i tot $\\delta>0$, existeix algun punt a distància menor que $\\delta$ on $|f|>M$. No garanteix que tots els punts prou pròxims compleixin aquesta desigualtat. De fet, per a qualsevol $(a,b)\\in S$ i qualsevol $\\delta>0$, hi ha un altre punt $(x,y)\\in S$ a distància entre $0$ i $\\delta$ de $(a,b)$; en aquest punt, per definició, $f(x,y)=0$. Això contradiu $|f(x,y)|>M$ per a qualsevol $M>0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han intercanviat els quantificadors corresponents a la no-fitació. El que s'ha demostrat és $\\forall M>0\\,\\forall\\delta>0\\,\\exists(x,y)$ amb $0<\\|(x,y)-(a,b)\\|<\\delta$ i $|f(x,y)|>M$, no pas l'existència d'un $\\delta$ per al qual tots els punts de l'entorn puncturat satisfacin $|f|>M$. L'afirmació escrita és falsa perquè sobre la circumferència hi ha punts arbitràriament pròxims on $f=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14414,
+              "input_tokens": 5380,
+              "output_tokens": 1581,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6204,
+              "input_tokens": 4100,
+              "output_tokens": 657,
+              "cached_tokens": 3143
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per a cada $(a,b)\\in S$ i cada $M>0$, existeix $\\delta>0$ tal que $0<\\sqrt{(x-a)^2+(y-b)^2}<\\delta$ implica $|f(x,y)|>M$",
+                "defensa": "La no-fitació trobada sobre un camí només garanteix que, per a tot $M>0$ i tot $\\delta>0$, existeix algun punt a distància menor que $\\delta$ on $|f|>M$. No garanteix que tots els punts prou pròxims compleixin aquesta desigualtat. De fet, per a qualsevol $(a,b)\\in S$ i qualsevol $\\delta>0$, hi ha un altre punt $(x,y)\\in S$ a distància entre $0$ i $\\delta$ de $(a,b)$; en aquest punt, per definició, $f(x,y)=0$. Això contradiu $|f(x,y)|>M$ per a qualsevol $M>0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat els quantificadors corresponents a la no-fitació. El que s'ha demostrat és $\\forall M>0\\,\\forall\\delta>0\\,\\exists(x,y)$ amb $0<\\|(x,y)-(a,b)\\|<\\delta$ i $|f(x,y)|>M$, no pas l'existència d'un $\\delta$ per al qual tots els punts de l'entorn puncturat satisfacin $|f|>M$. L'afirmació escrita és falsa perquè sobre la circumferència hi ha punts arbitràriament pròxims on $f=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4264,
+              "input_tokens": 1909,
+              "output_tokens": 306,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol resumir el comportament als punts de la circumferència, però transforma l'existència d'un camí on la funció no és fitada en una divergència uniforme en tot entorn perforat. És una confusió força típica entre «no ser fitada» i tenir límit infinit, i encaixa naturalment en aquesta conclusió.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19741,
+              "input_tokens": 5387,
+              "output_tokens": 2267,
+              "cached_tokens": 5219
+            },
+            "validacio": [
+              "els canvis són massa grans (178 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10704,
+              "input_tokens": 5382,
+              "output_tokens": 1082,
+              "cached_tokens": 5219
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5805,
+              "input_tokens": 4068,
+              "output_tokens": 563,
+              "cached_tokens": 3143
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "i $f(x,y)\\to+\\infty$ quan $(x,y)$ s'apropa a qualsevol punt de $S$.",
+                "defensa": "Els camins anteriors només proven que $f$ no és fitada prop de cada punt de $S$, no que tendeixi a $+\\infty$. De fet, sobre la mateixa circumferència $S$ la definició dona $f=0$. A més, prop de $(1,0)$, pel camí $(1,y)$, es té $f(1,y)=1/y$, que tendeix a $+\\infty$ si $y\\to0^+$ i a $-\\infty$ si $y\\to0^-$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió sobre el límit és falsa. A cap punt de $S$ no es pot concloure que $f\\to+\\infty$: hi ha aproximacions sobre $S$ en què $f=0$, i els camins emprats mostren divergències amb signe dependent del costat. El que sí que s'ha demostrat és que $f$ no és fitada en cap entorn de cada punt de $S$ i, per tant, que és discontínua en tots aquests punts."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4036,
+              "input_tokens": 1846,
+              "output_tokens": 273,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de concloure només la discontinuïtat sobre $S$, però confon haver trobat camins on $f$ no és fitada amb l'existència d'un límit $+\\infty$ per qualsevol aproximació. És una sobreconclusió força típica, tot i que els mateixos camins admeten valors de signes diferents.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i justificada. Distingeix adequadament els punts de fora de la circumferència, els punts de la circumferència amb numerador no nul i els quatre punts especials, i conclou exactament el conjunt de continuïtat indicat a la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9185,
+          "input_tokens": 2770,
+          "output_tokens": 1129,
+          "cached_tokens": 2767
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2821,
+          "input_tokens": 3367,
+          "output_tokens": 203,
+          "cached_tokens": 2476
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433448.357563
+}

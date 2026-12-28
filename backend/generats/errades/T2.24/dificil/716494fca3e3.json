@@ -1,0 +1,526 @@
+{
+  "id": "716494fca3e3",
+  "exercici": "T2.24",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ contínua, sigui $K\\subseteq\\Omega$ connex i siguin $x,y\\in K$.",
+        "Per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, existeix $\\xi\\in K$ tal que $f(\\xi)=c$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ contínua, sigui $K\\subseteq\\Omega$ connex i siguin $x,y\\in K$.",
+        "Existeix $\\xi\\in K$ tal que, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, $f(\\xi)=c$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Existeix $\\xi\\in K$ tal que, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, $f(\\xi)=c$",
+        "inici": 0,
+        "fi": 89,
+        "tipus": "quantificador",
+        "explicacio": "S'ha intercanviat l'ordre dels quantificadors, de manera que ara s'exigeix un únic punt $\\xi$ que serveixi simultàniament per a tots els valors intermedis. Per exemple, amb $K=[0,1]$, $f(t)=t$, $x=0$ i $y=1$, aquest punt hauria de satisfer alhora $f(\\xi)=1/3$ i $f(\\xi)=2/3$, cosa impossible.",
+        "correccio": "Els apunts afirmen que, per a cada $c\\in\\mathbb{R}$ amb $f(x)<c<f(y)$, existeix un punt $\\xi\\in K$, que pot dependre de $c$, tal que $f(\\xi)=c$.",
+        "pista": "En el teorema, què es fixa primer i de què pot dependre el punt $\\xi$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 formula correctament les hipòtesis, però el fragment 2 altera l'ordre dels quantificadors i dona una conclusió falsa quan $f(x)<f(y)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Existeix $\\xi\\in K$ tal que, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, $f(\\xi)=c$.",
+            "defensa": "Si $f(x)\\geq f(y)$, no hi ha cap $c$ que compleixi $f(x)<c<f(y)$ i la condició universal és vacua; com que $x\\in K$, es pot triar algun $\\xi\\in K$. Però, quan $f(x)<f(y)$, hi ha diversos valors reals intermedis i un mateix nombre $f(\\xi)$ no pot ser igual a tots. Per exemple, amb $K=[0,1]$, $f(t)=t$, $x=0$ i $y=1$, caldria que un únic $\\xi$ satisfés simultàniament $f(\\xi)=1/3$ i $f(\\xi)=2/3$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han intercanviat els quantificadors. El teorema afirma que, per a cada $c$ amb $f(x)<c<f(y)$, existeix un punt $\\xi\\in K$ —que pot dependre de $c$— tal que $f(\\xi)=c$. El fragment afirma, en canvi, que existeix un únic $\\xi$ que serveix per a tots els valors intermedis, cosa falsa en general."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 23622,
+              "input_tokens": 3474,
+              "output_tokens": 2815,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5688,
+              "input_tokens": 1760,
+              "output_tokens": 578,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Existeix $\\xi\\in K$ tal que, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, $f(\\xi)=c$.",
+                "defensa": "Si $f(x)\\geq f(y)$, no hi ha cap $c$ que compleixi $f(x)<c<f(y)$ i la condició universal és vacua; com que $x\\in K$, es pot triar algun $\\xi\\in K$. Però, quan $f(x)<f(y)$, hi ha diversos valors reals intermedis i un mateix nombre $f(\\xi)$ no pot ser igual a tots. Per exemple, amb $K=[0,1]$, $f(t)=t$, $x=0$ i $y=1$, caldria que un únic $\\xi$ satisfés simultàniament $f(\\xi)=1/3$ i $f(\\xi)=2/3$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat els quantificadors. El teorema afirma que, per a cada $c$ amb $f(x)<c<f(y)$, existeix un punt $\\xi\\in K$ —que pot dependre de $c$— tal que $f(\\xi)=c$. El fragment afirma, en canvi, que existeix un únic $\\xi$ que serveix per a tots els valors intermedis, cosa falsa en general."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3227,
+              "input_tokens": 1075,
+              "output_tokens": 230,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la propietat del valor intermedi; és força típic que un alumne intercanviï l'ordre dels quantificadors i faci dependre incorrectament tots els valors de \\(c\\) d'un únic \\(\\xi\\). L'error segueix directament el fil de l'enunciat, tot i que exigeix una confusió lògica important.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15513,
+              "input_tokens": 3473,
+              "output_tokens": 1637,
+              "cached_tokens": 3309
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5892,
+              "input_tokens": 1763,
+              "output_tokens": 626,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per a tot $c\\in\\mathbb{R}$ tal que $f(x)^2<c^2<f(y)^2$, existeix $\\xi\\in K$ tal que $f(\\xi)=c$.",
+                "defensa": "La desigualtat només implica $|f(x)|<|c|<|f(y)|$, però no implica $f(x)<c<f(y)$. Per exemple, prenent $K=[1,3]$, $f(t)=t$, $x=1$, $y=3$ i $c=-2$, es compleix $f(x)^2=1<4=c^2<9=f(y)^2$, però no existeix cap $\\xi\\in[1,3]$ tal que $f(\\xi)=-2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han substituït incorrectament les desigualtats $f(x)<c<f(y)$ per desigualtats entre quadrats. Aquestes només comparen valors absoluts i permeten valors de $c$ que no són intermedis entre $f(x)$ i $f(y)$; per això la conclusió és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4752,
+              "input_tokens": 1051,
+              "output_tokens": 262,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la propietat del valor intermedi; un alumne podria quadrar la desigualtat pensant erròniament que és una condició equivalent o que els quadrats preserven l'ordre, tot i que després mantingui la conclusió $f(\\xi)=c$. És un error algebraic plausible, però no és el més natural en enunciar directament el teorema.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («tal que $f(x)^2<c^2<f(y)^2$») és artificial: El pas formula la propietat del valor intermedi; un alumne podria quadrar la desigualtat pensant erròniament que és una condició equivalent o que els quadrats preserven l'ordre, tot i que després mantingui la conclusió $f(\\xi)=c$. És un error algebraic plausible, però no és el més natural en enunciar directament el teorema. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13976,
+              "input_tokens": 3474,
+              "output_tokens": 1499,
+              "cached_tokens": 3309
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5156,
+              "input_tokens": 1759,
+              "output_tokens": 529,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per a tot $c\\in\\mathbb{R}$ si existeix $\\xi\\in K$ tal que $f(\\xi)=c$, aleshores $f(x)<c<f(y)$.",
+                "defensa": "Es podria intentar interpretar que només es parla de valors assolits entre $f(x)$ i $f(y)$, però aquesta restricció no està escrita. De fet, prenent $M=\\Omega=K=\\mathbb{R}$, $f(t)=t$, $x=0$, $y=1$ i $c=2$, existeix $\\xi=2\\in K$ amb $f(\\xi)=c$, però no es compleix $0<2<1$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La implicació del teorema del valor intermedi està invertida. La conclusió correcta és que, si $f(x)<c<f(y)$, aleshores existeix $\\xi\\in K$ tal que $f(\\xi)=c$. L'afirmació escrita pretén, falsament, que qualsevol valor assolit per $f$ sobre $K$ queda estrictament entre $f(x)$ i $f(y)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3939,
+              "input_tokens": 1060,
+              "output_tokens": 294,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'enunciar la propietat del valor intermedi, però s'hi ha invertit la implicació. Confondre un teorema amb el seu recíproc és un error força habitual, encara que aquí el recíproc inclou absurdament valors com $c=f(x)$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («si existeix $\\xi\\in K$ tal que $f(\\xi)=c$, aleshores $f(x)<c<f(y)$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imatge del conjunt",
+      "pas": "",
+      "fragments": [
+        "Com que $K$ és connex i $f$ és contínua, l'apartat (b) de la Proposició 21 implica que $f(K)$ és connex. Així, hem establert que la imatge $f(K)\\subseteq\\mathbb{R}$ és connexa."
+      ],
+      "fragments_errats": [
+        "Com que $K$ és connex i $f$ és contínua, l'apartat (b) de la Proposició 21 implica que $f(K)=[f(x),f(y)]$. Així, hem establert que la imatge $f(K)\\subseteq\\mathbb{R}$ és connexa."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "que $f(K)=[f(x),f(y)]$",
+        "inici": 83,
+        "fi": 105,
+        "tipus": "implicacio",
+        "explicacio": "La continuïtat i la connexitat només impliquen que $f(K)$ és connex, no que els valors de $f$ quedin limitats pels valors en $x$ i $y$. Per exemple, amb $K=[-1,2]$, $f(t)=t$, $x=0$ i $y=1$, tenim $f(K)=[-1,2]\\neq[0,1]=[f(x),f(y)]$.",
+        "correccio": "Els apunts conclouen que $f(K)$ és connex; en particular, conté tots els valors compresos entre $f(x)$ i $f(y)$, però pot contenir-ne d'altres.",
+        "pista": "Què afirma exactament la Proposició 21 sobre $f(K)$, i quin paper hi tenen els punts $x$ i $y$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment arriba correctament a la connexitat de $f(K)$, però introdueix una igualtat injustificada i, en general, falsa. Només es pot afirmar que $f(K)$ és connex i que conté l'interval entre $f(x)$ i $f(y)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "l'apartat (b) de la Proposició 21 implica que $f(K)=[f(x),f(y)]$",
+            "defensa": "De la continuïtat de $f$ i la connexitat de $K$ sí que es dedueix que $f(K)$ és connex. Com que conté $f(x)$ i $f(y)$, també conté tots els valors intermedis entre aquests dos nombres, però pot contenir-ne d'altres. Per exemple, amb $K=[0,2]$, $f(t)=t$, $x=0$ i $y=1$, es té $f(K)=[0,2]\\neq[0,1]=[f(x),f(y)]$. Per tant, la defensa de la igualtat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La imatge contínua d'un conjunt connex és connexa, però no ha de coincidir exactament amb l'interval determinat per les imatges de dos punts arbitraris. La conclusió posterior que $f(K)$ és connexa sí que és correcta i es dedueix directament de la Proposició 21."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 19331,
+              "input_tokens": 3471,
+              "output_tokens": 1823,
+              "cached_tokens": 3306
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7296,
+              "input_tokens": 1826,
+              "output_tokens": 709,
+              "cached_tokens": 1587
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "l'apartat (b) de la Proposició 21 implica que $f(K)=[f(x),f(y)]$",
+                "defensa": "De la continuïtat de $f$ i la connexitat de $K$ sí que es dedueix que $f(K)$ és connex. Com que conté $f(x)$ i $f(y)$, també conté tots els valors intermedis entre aquests dos nombres, però pot contenir-ne d'altres. Per exemple, amb $K=[0,2]$, $f(t)=t$, $x=0$ i $y=1$, es té $f(K)=[0,2]\\neq[0,1]=[f(x),f(y)]$. Per tant, la defensa de la igualtat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La imatge contínua d'un conjunt connex és connexa, però no ha de coincidir exactament amb l'interval determinat per les imatges de dos punts arbitraris. La conclusió posterior que $f(K)$ és connexa sí que és correcta i es dedueix directament de la Proposició 21."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4687,
+              "input_tokens": 1093,
+              "output_tokens": 356,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol aplicar que la imatge contínua d'un connex és connexa. És força plausible que un alumne confongui el fet que $f(K)$ conté l'interval entre $f(x)$ i $f(y)$ amb la igualtat $f(K)=[f(x),f(y)]$, tot i que aquesta afirmació és més forta del que cal.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15659,
+              "input_tokens": 3472,
+              "output_tokens": 1582,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (98 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 22247,
+              "input_tokens": 3472,
+              "output_tokens": 2336,
+              "cached_tokens": 3306
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7623,
+              "input_tokens": 1830,
+              "output_tokens": 784,
+              "cached_tokens": 1587
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "l'apartat (b) de la Proposició 21 implica que $f(K)=[\\inf f(K),\\sup f(K)]$",
+                "defensa": "La continuïtat de $f$ i la connexitat de $K$ sí que impliquen que $f(K)$ és connex, és a dir, un interval de $\\mathbb{R}$, però no que sigui un interval tancat ni que contingui els seus extrems. Per exemple, amb $K=(0,1)$ i $f(t)=t$, es compleixen les hipòtesis i $f(K)=(0,1)$, mentre que $[\\inf f(K),\\sup f(K)]=[0,1]$. A més, si $f(K)$ no és fitat, algun dels dos extrems pot no ser real. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La imatge contínua d'un connex és connexa, però això només permet afirmar que $f(K)$ és un interval; no permet afirmar que sigui exactament l'interval tancat determinat pel seu ínfim i el seu suprem. La conclusió posterior que $f(K)$ és connexa és correcta directament per la proposició citada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2902,
+              "input_tokens": 1103,
+              "output_tokens": 194,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol deduir que la imatge contínua d'un conjunt connex és connexa. És força habitual que un alumne confongui «subconjunt connex de \\mathbb{R}» amb «interval tancat» i hi inclogui indegudament l'ínfim i el suprem, tot i que no s'ha suposat que K sigui compacte.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Argument per contradicció",
+      "pas": "",
+      "fragments": [
+        "Suposem, per contradicció, que existeix $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$. Definim $V_1:=(-\\infty,c_0)$ i $V_2:=(c_0,+\\infty)$; aleshores $f(K)\\subseteq V_1\\cup V_2$.",
+        "A més, $f(x)\\in f(K)\\cap V_1$ i $f(y)\\in f(K)\\cap V_2$, de manera que aquestes dues interseccions són no buides, mentre que $f(K)\\cap V_1\\cap V_2=\\emptyset$. Per tant, $V_1$ i $V_2$ determinen una desconnexió de $f(K)$, en contradicció amb l'etapa anterior; així, hem establert que existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$, i el resultat queda demostrat."
+      ],
+      "fragments_errats": [
+        "Suposem, per contradicció, que existeix $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i $f(\\xi)\\neq c_0$ per a algun $\\xi\\in K$. Definim $V_1:=(-\\infty,c_0)$ i $V_2:=(c_0,+\\infty)$; aleshores $f(K)\\subseteq V_1\\cup V_2$.",
+        "A més, $f(x)\\in f(K)\\cap V_1$ i $f(y)\\in f(K)\\cap V_2$, de manera que aquestes dues interseccions són no buides, mentre que $f(K)\\cap V_1\\cap V_2=\\emptyset$. Per tant, $V_1$ i $V_2$ determinen una desconnexió de $f(K)$, en contradicció amb l'etapa anterior; així, hem establert que existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$, i el resultat queda demostrat."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 4,
+        "cita": "$f(\\xi)\\neq c_0$ per a algun $\\xi\\in K$",
+        "inici": 85,
+        "fi": 124,
+        "tipus": "quantificador",
+        "explicacio": "L'existència d'un sol punt on $f(\\xi)\\neq c_0$ no implica que tota la imatge eviti $c_0$ i, per tant, no permet deduir $f(K)\\subseteq V_1\\cup V_2$. Per exemple, amb $K=[0,1]$, $f(t)=t$ i $c_0=1/2$, el punt $0$ compleix $f(0)\\neq c_0$, però $c_0\\in f(K)$.",
+        "correccio": "Els apunts suposen que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$; aquesta és la negació correcta de l'existència d'un $\\xi\\in K$ tal que $f(\\xi)=c_0$ i permet obtenir la inclusió.",
+        "pista": "Escriu amb quantificadors l'afirmació que es vol demostrar i, després, la seva negació."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estructura topològica de la demostració és l'adequada, però hi ha un error essencial de quantificació en formular la contradicció: cal escriure $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$. Aquest error invalida la cobertura per $V_1$ i $V_2$ i, en conseqüència, el tancament de la prova tal com està redactat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Suposem, per contradicció, que existeix $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i $f(\\xi)\\neq c_0$ per a algun $\\xi\\in K$.",
+            "defensa": "Es podria intentar defensar que trobar algun $\\xi$ amb $f(\\xi)\\neq c_0$ significa que $c_0$ no pertany a $f(K)$, però això és fals: caldria que la desigualtat fos certa per a tot $\\xi\\in K$. De fet, com que $f(x)<c_0$, el mateix punt $x\\in K$ ja satisfà $f(x)\\neq c_0$, encara que hi pugui haver un altre punt amb imatge $c_0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La negació de la conclusió és que existeix $c_0$ entre $f(x)$ i $f(y)$ tal que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$, no només per a algun $\\xi$. Amb el quantificador escrit no se segueix que $c_0\\notin f(K)$ ni, per tant, la inclusió posterior $f(K)\\subseteq V_1\\cup V_2$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $V_1$ i $V_2$ determinen una desconnexió de $f(K)$, en contradicció amb l'etapa anterior; així, hem establert que existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$, i el resultat queda demostrat.",
+            "defensa": "Si s'acceptés la inclusió $f(K)\\subseteq V_1\\cup V_2$, les interseccions $f(K)\\cap V_1$ i $f(K)\\cap V_2$ serien obertes relatives, disjuntes, no buides i cobririen $f(K)$; per tant, sí que donarien una desconnexió. Amb la hipòtesi correcta que tots els punts eviten $c_0$, la contradicció també provaria l'existència d'un punt amb imatge $c_0$ i, en negar l'existència de qualsevol valor omès, provaria el resultat general. Però, tal com està escrit el fragment 1, la cobertura no ha estat justificada i la contradicció no refuta la suposició formulada. La defensa només aguanta condicionada al pas erroni anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La desconnexió i el tancament de la prova depenen de la inclusió injustificada del fragment 1. A més, la contradicció requerida hauria de partir de l'existència d'un $c_0$ que no és assolit per cap punt; la suposició escrita, amb «per a algun $\\xi$», no és la negació del teorema. Corregint aquest quantificador, la resta de l'argument és vàlida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 18800,
+              "input_tokens": 3476,
+              "output_tokens": 1902,
+              "cached_tokens": 3309
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 17679,
+              "input_tokens": 2079,
+              "output_tokens": 1883,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Suposem, per contradicció, que existeix $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i $f(\\xi)\\neq c_0$ per a tot $\\xi\\in \\operatorname{int}(K)$. Definim $V_1:=(-\\infty,c_0)$ i $V_2:=(c_0,+\\infty)$; aleshores $f(K)\\subseteq V_1\\cup V_2$.",
+                "defensa": "Per obtenir $f(K)\\subseteq V_1\\cup V_2$ caldria saber que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$. Tanmateix, només s'exclouen les preimatges situades a $\\operatorname{int}(K)$, de manera que un punt de $K\\setminus\\operatorname{int}(K)$ encara podria tenir imatge $c_0$. Per exemple, si $M=\\mathbb{R}^2$, $K=[0,1]\\times\\{0\\}$, $f(t,0)=t$, $x=(0,0)$, $y=(1,0)$ i $c_0=1/2$, aleshores $\\operatorname{int}(K)=\\emptyset$ i la condició formulada es compleix vacuament, però $c_0\\in f(K)$ i, per tant, $f(K)\\nsubseteq V_1\\cup V_2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La suposició no és la negació de la conclusió que es vol demostrar: cal suposar $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$, no només per als punts de $\\operatorname{int}(K)$. En conseqüència, tampoc se segueix la inclusió $f(K)\\subseteq V_1\\cup V_2$, perquè $c_0$ podria ser la imatge d'un punt de la frontera de $K$; fins i tot $\\operatorname{int}(K)$ podria ser buit."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $V_1$ i $V_2$ determinen una desconnexió de $f(K)$, en contradicció amb l'etapa anterior; així, hem establert que existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$, i el resultat queda demostrat.",
+                "defensa": "Si fos certa la inclusió $f(K)\\subseteq V_1\\cup V_2$, les interseccions $f(K)\\cap V_1$ i $f(K)\\cap V_2$ serien obertes relatives, disjuntes, no buides i cobririen $f(K)$; per tant, sí que donarien una desconnexió. Però la cobertura depèn de la inclusió injustificada del fragment 1. Amb la hipòtesi realment escrita, $c_0$ pot pertànyer a $f(K)$ i quedar fora de tots dos oberts. La defensa només aguanta condicionalment a l'afirmació errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La desconnexió i la contradicció depenen de la falsa inclusió del fragment 1. El fet que $V_1\\cap V_2=\\emptyset$ i que totes dues interseccions siguin no buides no basta: també cal que cobreixin $f(K)$. Per això, la conclusió final no queda demostrada mitjançant l'argument escrit."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6555,
+              "input_tokens": 1522,
+              "output_tokens": 477,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas nega l'existència del punt buscat per poder separar $f(K)$ amb els dos intervals. Restringir la negació a $\\operatorname{int}(K)$ és possible per confusió amb la versió unidimensional, però resulta força forçat i no permet deduir tot seguit que $f(K)\\subseteq V_1\\cup V_2$.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («per a tot $\\xi\\in \\operatorname{int}(K)$») és artificial: El pas nega l'existència del punt buscat per poder separar $f(K)$ amb els dos intervals. Restringir la negació a $\\operatorname{int}(K)$ és possible per confusió amb la versió unidimensional, però resulta força forçat i no permet deduir tot seguit que $f(K)\\subseteq V_1\\cup V_2$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16237,
+              "input_tokens": 3475,
+              "output_tokens": 1695,
+              "cached_tokens": 3309
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 18305,
+              "input_tokens": 2072,
+              "output_tokens": 1869,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Suposem, per contradicció, que existeix $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i $f(\\xi)\\neq c_0$ per a algun $\\xi\\in K$.",
+                "defensa": "Es podria intentar defensar que trobar algun $\\xi$ amb $f(\\xi)\\neq c_0$ significa que $c_0$ no pertany a $f(K)$, però això és fals: caldria que la desigualtat fos certa per a tot $\\xi\\in K$. De fet, com que $f(x)<c_0$, el mateix punt $x\\in K$ ja satisfà $f(x)\\neq c_0$, encara que hi pugui haver un altre punt amb imatge $c_0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La negació de la conclusió és que existeix $c_0$ entre $f(x)$ i $f(y)$ tal que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$, no només per a algun $\\xi$. Amb el quantificador escrit no se segueix que $c_0\\notin f(K)$ ni, per tant, la inclusió posterior $f(K)\\subseteq V_1\\cup V_2$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $V_1$ i $V_2$ determinen una desconnexió de $f(K)$, en contradicció amb l'etapa anterior; així, hem establert que existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$, i el resultat queda demostrat.",
+                "defensa": "Si s'acceptés la inclusió $f(K)\\subseteq V_1\\cup V_2$, les interseccions $f(K)\\cap V_1$ i $f(K)\\cap V_2$ serien obertes relatives, disjuntes, no buides i cobririen $f(K)$; per tant, sí que donarien una desconnexió. Amb la hipòtesi correcta que tots els punts eviten $c_0$, la contradicció també provaria l'existència d'un punt amb imatge $c_0$ i, en negar l'existència de qualsevol valor omès, provaria el resultat general. Però, tal com està escrit el fragment 1, la cobertura no ha estat justificada i la contradicció no refuta la suposició formulada. La defensa només aguanta condicionada al pas erroni anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La desconnexió i el tancament de la prova depenen de la inclusió injustificada del fragment 1. A més, la contradicció requerida hauria de partir de l'existència d'un $c_0$ que no és assolit per cap punt; la suposició escrita, amb «per a algun $\\xi$», no és la negació del teorema. Corregint aquest quantificador, la resta de l'argument és vàlida."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3324,
+              "input_tokens": 1519,
+              "output_tokens": 218,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas nega l'existència de \\(\\xi\\in K\\) amb \\(f(\\xi)=c_0\\), cosa que exigeix afirmar \\(f(\\xi)\\neq c_0\\) per a tot \\(\\xi\\in K\\). Confondre aquesta negació universal amb «per a algun» és un error de quantificadors molt típic i fa que ja no es pugui deduir \\(f(K)\\subseteq V_1\\cup V_2\\).",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 30936,
+              "input_tokens": 3477,
+              "output_tokens": 3169,
+              "cached_tokens": 3309
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6111,
+              "input_tokens": 2075,
+              "output_tokens": 624,
+              "cached_tokens": 1590
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "així, hem establert que existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c_0$",
+                "defensa": "L'argument per contradicció prova que no pot faltar cap preimatge de $c_0$, però no compara dos possibles punts amb la mateixa imatge ni disposa d'una hipòtesi d'injectivitat. De fet, amb $K=[-1,1]$, $f(t)=t^2$, $x=0$, $y=1$ i $c_0=1/4$, es compleix $f(x)<c_0<f(y)$, però $f(1/2)=f(-1/2)=c_0$. Per tant, la defensa de la unicitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La contradicció només estableix l'existència d'almenys un $\\xi\\in K$ amb $f(\\xi)=c_0$; no n'estableix la unicitat, que en general és falsa per a una funció contínua. Cal substituir «existeix un únic» per «existeix almenys un»."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3414,
+              "input_tokens": 1526,
+              "output_tokens": 236,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas per contradicció només prova l'existència d'algun punt de la fibra $f^{-1}(c_0)$; no compara punts ni usa cap hipòtesi, com la injectivitat, que permeti provar-ne la unicitat. Afegir «únic» és un reforç injustificat de la conclusió, no un error natural del raonament efectuat.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c_0$») és artificial: El pas per contradicció només prova l'existència d'algun punt de la fibra $f^{-1}(c_0)$; no compara punts ni usa cap hipòtesi, com la injectivitat, que permeti provar-ne la unicitat. Afegir «únic» és un reforç injustificat de la conclusió, no un error natural del raonament efectuat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració reprodueix correctament l'argument per contradicció basat en la connexitat de la imatge contínua de $K$. No hi ha diferències matemàtiques ni errors rellevants.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5375,
+          "input_tokens": 1178,
+          "output_tokens": 654,
+          "cached_tokens": 1175
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3495,
+          "input_tokens": 1475,
+          "output_tokens": 229,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433282.7599866
+}

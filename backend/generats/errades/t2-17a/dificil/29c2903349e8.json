@@ -1,0 +1,118 @@
+{
+  "id": "29c2903349e8",
+  "exercici": "t2-17a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la hipòtesi",
+      "pas": "hipotesi",
+      "fragments": [
+        "Com que $E$ té punts interiors, existeix un punt $p\\in E$ que és interior a $E$. Per la definició de punt interior, hi ha un radi $r>0$ tal que $B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}\\subseteq E$.",
+        "Per tant, existeixen $p\\in E$ i $r>0$ tals que $B(p,r)\\subseteq E$."
+      ]
+    },
+    {
+      "titol": "Traslladar la bola a l'origen",
+      "pas": "traslladar",
+      "fragments": [
+        "Prenem un punt qualsevol $x\\in B(0,r)$, de manera que $\\|x\\|<r$. Aleshores $\\|(p+x)-p\\|=\\|x\\|<r$, i per tant $p+x\\in B(p,r)\\subseteq E$.",
+        "Així, per a tot $x\\in B(0,r)$ es compleix que $p+x\\in E$."
+      ],
+      "fragments_errats": [
+        "Prenem un punt qualsevol $x\\in B(0,r)$, de manera que $\\|x\\|<r$. Aleshores $\\|p+x\\|\\leq\\|p\\|+\\|x\\|<\\|p\\|+r$, i per tant $p+x\\in B(p,r)\\subseteq E$.",
+        "Així, per a tot $x\\in B(0,r)$ es compleix que $p+x\\in E$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\|p+x\\|\\leq\\|p\\|+\\|x\\|<\\|p\\|+r$, i per tant $p+x\\in B(p,r)\\subseteq E$",
+        "inici": 75,
+        "fi": 146,
+        "tipus": "logica",
+        "explicacio": "La fita $\\|p+x\\|<\\|p\\|+r$ només diu que $p+x$ pertany a la bola $B(0,\\|p\\|+r)$, centrada a l'origen, i no que sigui a distància menor que $r$ de $p$. Per exemple, a $\\mathbb{R}^2$ amb $p=(1,0)$ i $r=1$, el punt $q=(-1,0)$ compleix $\\|q\\|=1<\\|p\\|+r=2$, però $\\|q-p\\|=2$ i $q\\notin B(p,r)$. És cert que $p+x\\in B(p,r)$, però no se segueix d'aquesta fita.",
+        "correccio": "Cal calcular la distància a $p$: $\\|(p+x)-p\\|=\\|x\\|<r$, i per tant $p+x\\in B(p,r)\\subseteq E$.",
+        "pista": "Què s'ha de comprovar, segons la definició, perquè un punt pertanyi a $B(p,r)$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\|p+x\\|\\leq\\|p\\|+\\|x\\|<\\|p\\|+r$, i per tant $p+x\\in B(p,r)\\subseteq E$",
+            "gravetat": "error",
+            "explicacio": "La fita $\\|p+x\\|<\\|p\\|+r$ només diu que $p+x$ pertany a la bola $B(0,\\|p\\|+r)$, centrada a l'origen, i no que sigui a distància menor que $r$ de $p$. Per exemple, a $\\mathbb{R}^2$ amb $p=(1,0)$ i $r=1$, el punt $q=(-1,0)$ compleix $\\|q\\|=1<\\|p\\|+r=2$, però $\\|q-p\\|=2$ i $q\\notin B(p,r)$. És cert que $p+x\\in B(p,r)$, però no se segueix d'aquesta fita."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Usar l'estructura de subespai",
+      "pas": "subespai",
+      "fragments": [
+        "Com que $p\\in E$ i $p+x\\in E$, i $E$ és un subespai vectorial, és tancat per diferències. Per això, $x=(p+x)-p\\in E$.",
+        "Com que això val per a qualsevol $x\\in B(0,r)$, concloem que $B(0,r)\\subseteq E$; per tant, existeix una bola oberta centrada a l'origen i continguda a $E$."
+      ],
+      "fragments_errats": [
+        "Com que $p+x\\in E$ i $E$ és un subespai vectorial, i per tant tancat per sumes, els sumands $p$ i $x$ també pertanyen a $E$. En particular, $x\\in E$.",
+        "Com que això val per a qualsevol $x\\in B(0,r)$, concloem que $B(0,r)\\subseteq E$; per tant, existeix una bola oberta centrada a l'origen i continguda a $E$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "els sumands $p$ i $x$ també pertanyen a $E$",
+        "inici": 80,
+        "fi": 123,
+        "tipus": "logica",
+        "explicacio": "Que $E$ sigui tancat per sumes vol dir que, si dos vectors són de $E$, la seva suma també ho és; la implicació contrària és falsa. Per exemple, si $E=\\{(s,s):s\\in\\mathbb{R}\\}\\subseteq\\mathbb{R}^2$, tenim $(1,0)+(0,1)=(1,1)\\in E$, però cap dels dos sumands no pertany a $E$. Aquí és cert que $x\\in E$, però perquè també se sap que $p\\in E$.",
+        "correccio": "Com que $p\\in E$ i $p+x\\in E$, i $E$ és un subespai vectorial, és tancat per diferències; per això, $x=(p+x)-p\\in E$.",
+        "pista": "Escriu què vol dir que un subespai sigui tancat per sumes: quina és la hipòtesi i quina la conclusió?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "els sumands $p$ i $x$ també pertanyen a $E$",
+            "gravetat": "error",
+            "explicacio": "Que $E$ sigui tancat per sumes vol dir que, si dos vectors són de $E$, la seva suma també ho és; la implicació contrària és falsa. Per exemple, si $E=\\{(s,s):s\\in\\mathbb{R}\\}\\subseteq\\mathbb{R}^2$, tenim $(1,0)+(0,1)=(1,1)\\in E$, però cap dels dos sumands no pertany a $E$. Aquí és cert que $x\\in E$, però perquè també se sap que $p\\in E$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Aplica adequadament la definició de punt interior, trasllada la bola mantenint el mateix radi i utilitza que el subespai és tancat per diferències per demostrar que $B(0,r)\\subseteq E$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2893,
+          "input_tokens": 2112,
+          "output_tokens": 348,
+          "cached_tokens": 2109
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1421,
+          "input_tokens": 2214,
+          "output_tokens": 82,
+          "cached_tokens": 1826
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433488.50609
+}

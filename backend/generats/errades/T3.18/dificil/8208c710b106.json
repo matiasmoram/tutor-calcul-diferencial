@@ -1,0 +1,163 @@
+{
+  "id": "8208c710b106",
+  "exercici": "T3.18",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,f_2,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Si totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$ existeixen en un entorn de $a$ i són contínues al punt $a$, aleshores $f$ és diferenciable al punt $a$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,f_2,\\ldots,f_m)$, i sigui $a\\in\\mathring{\\Omega}$. Aleshores $f$ és diferenciable al punt $a$ si i només si totes les derivades parcials $\\frac{\\partial f_i}{\\partial x_j}$ existeixen en un entorn de $a$ i són contínues al punt $a$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$f$ és diferenciable al punt $a$ si i només si",
+        "inici": 123,
+        "fi": 169,
+        "tipus": "implicacio",
+        "explicacio": "La continuïtat de les derivades parcials és una condició suficient, però no necessària. Per exemple, amb $n=m=1$ i $a=0$, la funció $f(t)=t^2\\sin\\frac1t$ per a $t\\neq0$, $f(0)=0$, és diferenciable en $0$, perquè $f'(0)=\\lim_{t\\to0}t\\sin\\frac1t=0$; en canvi, $f'(t)=2t\\sin\\frac1t-\\cos\\frac1t$ per a $t\\neq0$ no té límit quan $t\\to0$, de manera que $f'$ no és contínua en $0$.",
+        "correccio": "El teorema només dona una implicació: si les derivades parcials existeixen en un entorn de $a$ i són contínues al punt $a$, aleshores $f$ és diferenciable al punt $a$.",
+        "pista": "De quina informació parteix la demostració i què s'acaba provant? Compara-ho amb tot el que afirma l'enunciat."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f$ és diferenciable al punt $a$ si i només si",
+            "gravetat": "error",
+            "explicacio": "La continuïtat de les derivades parcials és una condició suficient, però no necessària. Per exemple, amb $n=m=1$ i $a=0$, la funció $f(t)=t^2\\sin\\frac1t$ per a $t\\neq0$, $f(0)=0$, és diferenciable en $0$, perquè $f'(0)=\\lim_{t\\to0}t\\sin\\frac1t=0$; en canvi, $f'(t)=2t\\sin\\frac1t-\\cos\\frac1t$ per a $t\\neq0$ no té límit quan $t\\to0$, de manera que $f'$ no és contínua en $0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Reducció al cas escalar",
+      "pas": "",
+      "fragments": [
+        "Per equivalència de normes a $\\mathbb{R}^m$, existeix $\\mu>0$ tal que $\\|y\\|\\leq\\mu\\|y\\|_1$ per a tot $y\\in\\mathbb{R}^m$. Considerem com a candidata a derivada la transformació lineal $Jf(a)$, les files de la qual són $Jf_i(a)=\\left(\\frac{\\partial f_i}{\\partial x_1}(a),\\ldots,\\frac{\\partial f_i}{\\partial x_n}(a)\\right)$.",
+        "Si cada $f_i$ és diferenciable a $a$, aleshores, escrivint $r_i(x)=f_i(x)-f_i(a)-Jf_i(a)(x-a)$, es té $r_i(x)=o(\\|x-a\\|)$ per a tot $i$. Com que $\\|f(x)-f(a)-Jf(a)(x-a)\\|\\leq\\mu\\sum_{i=1}^m|r_i(x)|$, n'hi ha prou de demostrar la diferenciabilitat de totes les components; queda establerta aquesta reducció."
+      ],
+      "fragments_errats": [
+        "Per equivalència de normes a $\\mathbb{R}^m$, existeix $\\mu>0$ tal que $\\|y\\|\\leq\\mu\\|y\\|_1$ per a tot $y\\in\\mathbb{R}^m$. Considerem com a candidata a derivada la transformació lineal $Jf(a)$, les files de la qual són $Jf_i(a)=\\left(\\frac{\\partial f_i}{\\partial x_1}(a),\\ldots,\\frac{\\partial f_i}{\\partial x_n}(a)\\right)$.",
+        "Si cada $f_i$ admet totes les derivades parcials a $a$, aleshores, escrivint $r_i(x)=f_i(x)-f_i(a)-Jf_i(a)(x-a)$, es té $r_i(x)=o(\\|x-a\\|)$ per a tot $i$. Com que $\\|f(x)-f(a)-Jf(a)(x-a)\\|\\leq\\mu\\sum_{i=1}^m|r_i(x)|$, n'hi ha prou de demostrar l'existència de totes les derivades parcials de totes les components; queda establerta aquesta reducció."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Si cada $f_i$ admet totes les derivades parcials a $a$, aleshores, escrivint $r_i(x)=f_i(x)-f_i(a)-Jf_i(a)(x-a)$, es té $r_i(x)=o(\\|x-a\\|)$ per a tot $i$",
+        "inici": 0,
+        "fi": 153,
+        "tipus": "hipotesi",
+        "explicacio": "L'existència de totes les derivades parcials en un punt no implica que el residu sigui $o(\\|x-a\\|)$. Per exemple, si $g(0,0)=0$ i $g(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ fora de l'origen, les dues derivades parcials a $(0,0)$ existeixen i valen zero, però $g(t,t)/\\|(t,t)\\|_2=1/2$, de manera que $g$ no és diferenciable a l'origen.",
+        "correccio": "Els apunts suposen en aquesta reducció que cada $f_i$ és diferenciable a $a$; d'aquí se'n dedueix $r_i(x)=o(\\|x-a\\|)$ i que n'hi ha prou de provar la diferenciabilitat de totes les components.",
+        "pista": "Què vol dir, per a la funció $f_i$, que el residu $r_i(x)$ sigui $o(\\|x-a\\|)$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si cada $f_i$ admet totes les derivades parcials a $a$, aleshores, escrivint $r_i(x)=f_i(x)-f_i(a)-Jf_i(a)(x-a)$, es té $r_i(x)=o(\\|x-a\\|)$ per a tot $i$",
+            "gravetat": "error",
+            "explicacio": "L'existència de totes les derivades parcials en un punt no implica que el residu sigui $o(\\|x-a\\|)$. Per exemple, si $g(0,0)=0$ i $g(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ fora de l'origen, les dues derivades parcials a $(0,0)$ existeixen i valen zero, però $g(t,t)/\\|(t,t)\\|_2=1/2$, de manera que $g$ no és diferenciable a l'origen."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descomposició per coordenades",
+      "pas": "",
+      "fragments": [
+        "Fixem $i\\in\\{1,\\ldots,m\\}$. Com que $a\\in\\mathring{\\Omega}$ i les derivades parcials existeixen en un entorn de $a$, existeix $\\delta_0>0$ tal que $R(a,\\delta_0)=\\prod_{j=1}^n(a_j-\\delta_0,a_j+\\delta_0)\\subseteq\\Omega$ i totes les parcials de $f_i$ existeixen en $R(a,\\delta_0)$.",
+        "Per a $x\\in R(a,\\delta_0)$, introduïm i restem successivament els punts obtinguts substituint les coordenades de $x$ per les d'$a$. Aplicant el teorema del valor mitjà a cada coordenada, obtenim $f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})(x_j-a_j)$, on $\\xi_j$ és entre $a_j$ i $x_j$, $a_{<j}=(a_1,\\ldots,a_{j-1})$ i $x_{>j}=(x_{j+1},\\ldots,x_n)$; si $x_j=a_j$, podem prendre $\\xi_j=a_j$.",
+        "En particular, quan $x\\to a$, els punts $(a_{<j},\\xi_j,x_{>j})$ també tendeixen a $a$. Així, queda establerta la descomposició de l'increment de $f_i$ mitjançant les seves derivades parcials."
+      ],
+      "fragments_errats": [
+        "Fixem $i\\in\\{1,\\ldots,m\\}$. Com que $a\\in\\mathring{\\Omega}$ i les derivades parcials existeixen en un entorn de $a$, existeix $\\delta_0>0$ tal que $R(a,\\delta_0)=\\prod_{j=1}^n(a_j-\\delta_0,a_j+\\delta_0)\\subseteq\\Omega$ i totes les parcials de $f_i$ existeixen en $R(a,\\delta_0)$.",
+        "Per a $x\\in R(a,\\delta_0)$, fem variar les coordenades d'una en una a partir del punt $a$. Per a un vector $y$, escrivim $y_{<j}=(y_1,\\ldots,y_{j-1})$ i $y_{>j}=(y_{j+1},\\ldots,y_n)$. Aplicant el teorema del valor mitjà a cada coordenada, obtenim $f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,a_{>j})(x_j-a_j)$, on $\\xi_j$ és entre $a_j$ i $x_j$; si $x_j=a_j$, podem prendre $\\xi_j=a_j$.",
+        "En particular, quan $x\\to a$, els punts $(a_{<j},\\xi_j,a_{>j})$ també tendeixen a $a$. Així, queda establerta la descomposició de l'increment de $f_i$ mitjançant les seves derivades parcials."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "$f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,a_{>j})(x_j-a_j)$",
+        "inici": 247,
+        "fi": 338,
+        "tipus": "pas_injustificat",
+        "explicacio": "Cada sumand és l'increment de $f_i$ quan només canvia la coordenada $j$ i les altres es queden a $a$. Aquests increments surten tots del mateix punt $a$, de manera que en sumar-los no hi ha termes intermedis que es cancel·lin i, en general, la suma no és $f_i(x)-f_i(a)$. Per exemple, per a $f(x_1,x_2)=x_1x_2$, $a=(0,0)$ i $x=(1,1)$, els dos sumands són $\\frac{\\partial f}{\\partial x_1}(\\xi_1,0)=0$ i $\\frac{\\partial f}{\\partial x_2}(0,\\xi_2)=0$, però $f(x)-f(a)=1$.",
+        "correccio": "Cal substituir les coordenades successivament, de manera que cada increment comenci on acaba l'anterior: les parcials s'avaluen en els punts $(a_{<j},\\xi_j,x_{>j})$, i la suma d'increments és telescòpica.",
+        "pista": "Per a $n=2$, escriu quin increment de $f_i$ representa cada sumand i suma'ls: què s'obté?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f_i(x)-f_i(a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,a_{>j})(x_j-a_j)$",
+            "gravetat": "error",
+            "explicacio": "Cada sumand és l'increment de $f_i$ quan només canvia la coordenada $j$ i les altres es queden a $a$. Aquests increments surten tots del mateix punt $a$, de manera que en sumar-los no hi ha termes intermedis que es cancel·lin i, en general, la suma no és $f_i(x)-f_i(a)$. Per exemple, per a $f(x_1,x_2)=x_1x_2$, $a=(0,0)$ i $x=(1,1)$, els dos sumands són $\\frac{\\partial f}{\\partial x_1}(\\xi_1,0)=0$ i $\\frac{\\partial f}{\\partial x_2}(0,\\xi_2)=0$, però $f(x)-f(a)=1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimació del residu",
+      "pas": "",
+      "fragments": [
+        "Restant $Jf_i(a)(x-a)=\\sum_{j=1}^n\\frac{\\partial f_i}{\\partial x_j}(a)(x_j-a_j)$ i aplicant la desigualtat triangular, resulta $\\left|f_i(x)-f_i(a)-Jf_i(a)(x-a)\\right|\\leq\\sum_{j=1}^n\\left|\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})-\\frac{\\partial f_i}{\\partial x_j}(a)\\right||x_j-a_j|$.",
+        "Fixat $\\varepsilon>0$, la continuïtat a $a$ de les derivades parcials i el fet que n'hi ha un nombre finit permeten triar $0<\\delta<\\delta_0$ de manera que, si $0<\\|x-a\\|_2<\\delta$, aleshores $\\left|\\frac{\\partial f_i}{\\partial x_j}(a_{<j},\\xi_j,x_{>j})-\\frac{\\partial f_i}{\\partial x_j}(a)\\right|<\\frac{\\varepsilon}{\\sqrt n}$ per a tot $j$. Per tant, $\\left|f_i(x)-f_i(a)-Jf_i(a)(x-a)\\right|<\\frac{\\varepsilon}{\\sqrt n}\\sum_{j=1}^n|x_j-a_j|\\leq\\varepsilon\\|x-a\\|_2$.",
+        "Aquesta estimació prova que $f_i$ és diferenciable a $a$ i que $Df_i(a)=Jf_i(a)$. Com que $i$ era arbitrari, queda establerta la diferenciabilitat de totes les funcions component."
+      ]
+    },
+    {
+      "titol": "Conclusió vectorial",
+      "pas": "",
+      "fragments": [
+        "Fixat $\\varepsilon>0$, per la diferenciabilitat de cada $f_i$ existeix $\\delta_i>0$ tal que, si $0<\\|x-a\\|<\\delta_i$, aleshores $|f_i(x)-f_i(a)-Jf_i(a)(x-a)|<\\frac{\\varepsilon}{\\mu m}\\|x-a\\|$. Prenent $\\delta=\\min_{1\\leq i\\leq m}\\delta_i$, aquesta desigualtat és vàlida simultàniament per a totes les components quan $0<\\|x-a\\|<\\delta$.",
+        "En aquest cas, $\\|f(x)-f(a)-Jf(a)(x-a)\\|\\leq\\mu\\sum_{i=1}^m|f_i(x)-f_i(a)-Jf_i(a)(x-a)|<\\mu\\sum_{i=1}^m\\frac{\\varepsilon}{\\mu m}\\|x-a\\|=\\varepsilon\\|x-a\\|$. Així, queda establert que $f$ és diferenciable al punt $a$, amb $Df(a)=Jf(a)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts i la demostració és completa. La reformulació explicita correctament la reducció a les components, l'aplicació coordenada a coordenada del teorema del valor mitjà, l'ús de la continuïtat de les derivades parcials i l'estimació final mitjançant l'equivalència de normes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 16608,
+          "input_tokens": 2888,
+          "output_tokens": 2258,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 9673,
+          "input_tokens": 4153,
+          "output_tokens": 920,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431195.9194021
+}

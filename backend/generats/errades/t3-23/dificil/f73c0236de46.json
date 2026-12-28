@@ -1,0 +1,112 @@
+{
+  "id": "f73c0236de46",
+  "exercici": "t3-23",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar $g$ i $h$",
+      "pas": "descomposicio",
+      "fragments": [
+        "L'expressió que es repeteix en les dues components de $f$ és $y\\log x$, de manera que definim $h:D\\to\\mathbb{R}$ per $h(x,y)=y\\log x$ i $g:\\mathbb{R}\\to\\mathbb{R}^2$ per $g(s)=(\\sin s,s^2)$.",
+        "En efecte, $g(h(x,y))=(\\sin(y\\log x),(y\\log x)^2)=f(x,y)$. Per tant, $f=g\\circ h$ amb $h(x,y)=y\\log x$ i $g(s)=(\\sin s,s^2)$."
+      ]
+    },
+    {
+      "titol": "Comprovar les hipòtesis",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "El conjunt $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$ és obert, i les derivades parcials de $h$ són $h_x(x,y)=\\frac{y}{x}$ i $h_y(x,y)=\\log x$, que són contínues a $D$. Per la condició suficient de diferenciabilitat, $h$ és diferenciable a $D$.",
+        "Les components de $g$ són derivables i tenen derivades contínues a tot $\\mathbb{R}$, ja que $(\\sin s)'=\\cos s$ i $(s^2)'=2s$. Així, $g$ és diferenciable a $\\mathbb{R}$ i es compleixen les hipòtesis de la regla de la cadena."
+      ],
+      "fragments_errats": [
+        "El conjunt $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$ és obert, i les derivades parcials de $h$ són $h_x(x,y)=\\frac{y}{x}$ i $h_y(x,y)=\\log x$. Com que totes dues existeixen en tots els punts de $D$, la condició suficient de diferenciabilitat garanteix que $h$ és diferenciable a $D$.",
+        "Les components de $g$ són derivables i tenen derivades contínues a tot $\\mathbb{R}$, ja que $(\\sin s)'=\\cos s$ i $(s^2)'=2s$. Així, $g$ és diferenciable a $\\mathbb{R}$ i es compleixen les hipòtesis de la regla de la cadena."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "Com que totes dues existeixen en tots els punts de $D$, la condició suficient de diferenciabilitat garanteix que $h$ és diferenciable a $D$",
+        "inici": 134,
+        "fi": 273,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La condició suficient de diferenciabilitat no demana només que les derivades parcials existeixin, sinó que siguin contínues. L'existència no basta: la funció $p(x,y)=\\frac{xy}{x^2+y^2}$, amb $p(0,0)=0$, té les dues parcials en tots els punts de $\\mathbb{R}^2$, però $p(x,x)=\\frac12$ per a $x\\neq0$, de manera que no és contínua a l'origen ni, per tant, diferenciable.",
+        "correccio": "Cal dir que $h_x(x,y)=\\frac{y}{x}$ i $h_y(x,y)=\\log x$ són contínues a $D$; aleshores la condició suficient de diferenciabilitat garanteix que $h$ és diferenciable a $D$.",
+        "pista": "Repassa l'enunciat de la condició suficient de diferenciabilitat i comprova, una per una, les hipòtesis que s'han verificat per a $h$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que totes dues existeixen en tots els punts de $D$, la condició suficient de diferenciabilitat garanteix que $h$ és diferenciable a $D$",
+            "gravetat": "error",
+            "explicacio": "La condició suficient de diferenciabilitat no demana només que les derivades parcials existeixin, sinó que siguin contínues. L'existència no basta: la funció $p(x,y)=\\frac{xy}{x^2+y^2}$, amb $p(0,0)=0$, té les dues parcials en tots els punts de $\\mathbb{R}^2$, però $p(x,x)=\\frac12$ per a $x\\neq0$, de manera que no és contínua a l'origen ni, per tant, diferenciable."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobianes de $g$ i $h$",
+      "pas": "jacobianes",
+      "fragments": [
+        "Com que $h:D\\to\\mathbb{R}$, amb $D\\subseteq\\mathbb{R}^2$, la seva jacobiana és una matriu $1\\times 2$ i val $Jh(x,y)=\\begin{pmatrix}\\frac{y}{x} & \\log x\\end{pmatrix}$.",
+        "Com que $g:\\mathbb{R}\\to\\mathbb{R}^2$, la seva jacobiana és una matriu $2\\times 1$. Per tant, $Jg(s)=\\begin{pmatrix}\\cos s\\\\2s\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "producte",
+      "fragments": [
+        "Per la regla de la cadena, cal multiplicar les jacobianes en l'ordre $Jf(x,y)=Jg(h(x,y))\\,Jh(x,y)$. Substituint $h(x,y)=y\\log x$, obtenim $Jg(h(x,y))=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}$.",
+        "Multiplicant la matriu $2\\times 1$ per la matriu $1\\times 2$, resulta $Jf(x,y)=\\begin{pmatrix}\\cos(y\\log x)\\\\2y\\log x\\end{pmatrix}\\begin{pmatrix}\\frac{y}{x} & \\log x\\end{pmatrix}$. Per tant, $Df(x,y)=Jf(x,y)=\\begin{pmatrix}\\frac{y}{x}\\cos(y\\log x) & \\log x\\cos(y\\log x)\\\\\\frac{2y^2\\log x}{x} & 2y(\\log x)^2\\end{pmatrix}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La descomposició, la justificació de la diferenciabilitat, les jacobianes i l'aplicació de la regla de la cadena són correctes. Només hi ha una imprecisió menor en indicar el domini de $h$ al fragment 5.",
+    "problemes": [
+      {
+        "fragment": 5,
+        "cita": "Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+        "gravetat": "imprecisio",
+        "explicacio": "El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$. Caldria escriure $h:D\\to\\mathbb{R}$. Això no afecta la mida $1\\times 2$ de la jacobiana ni els càlculs posteriors."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5653,
+          "input_tokens": 3611,
+          "output_tokens": 842,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3760,
+          "input_tokens": 4088,
+          "output_tokens": 377,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "Com que $h:\\mathbb{R}^2\\to\\mathbb{R}$",
+            "gravetat": "imprecisio",
+            "explicacio": "El domini de $h$ no és tot $\\mathbb{R}^2$, sinó $D=\\{(x,y)\\in\\mathbb{R}^2:x>0\\}$. Caldria escriure $h:D\\to\\mathbb{R}$. Això no afecta la mida $1\\times 2$ de la jacobiana ni els càlculs posteriors."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431558.690756
+}

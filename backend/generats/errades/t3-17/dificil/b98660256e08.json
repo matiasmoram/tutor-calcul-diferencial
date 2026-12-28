@@ -1,0 +1,270 @@
+{
+  "id": "b98660256e08",
+  "exercici": "t3-17",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat",
+      "pas": "continuitat",
+      "fragments": [
+        "L'aplicació $(x,y)\\mapsto xy$ és contínua i, com que el valor absolut també ho és, $(x,y)\\mapsto |xy|$ és contínua a $\\mathbb{R}^2$. A més, $t\\mapsto\\sqrt{t}$ és contínua a $[0,\\infty)$ i $r\\mapsto e^r$ és contínua a $\\mathbb{R}$.",
+        "Per la composició de funcions contínues, $f(x,y)=\\exp(\\sqrt{|xy|})$ és contínua en tot punt de $\\mathbb{R}^2$. Per tant, $f$ és contínua a tot $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "L'aplicació $(x,y)\\mapsto xy$ és contínua i, com que el valor absolut també ho és, $(x,y)\\mapsto |xy|$ és contínua a $\\mathbb{R}^2$. A més, $t\\mapsto\\sqrt{t}$ és derivable a $[0,\\infty)$ i $r\\mapsto e^r$ és derivable a $\\mathbb{R}$; per tant, totes dues són contínues.",
+        "Per la composició de funcions contínues, $f(x,y)=\\exp(\\sqrt{|xy|})$ és contínua en tot punt de $\\mathbb{R}^2$. Per tant, $f$ és contínua a tot $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$t\\mapsto\\sqrt{t}$ és derivable a $[0,\\infty)$",
+        "inici": 140,
+        "fi": 186,
+        "tipus": "hipotesi",
+        "explicacio": "L'arrel quadrada és contínua a $[0,\\infty)$, però no és derivable en $t=0$: el quocient $\\frac{\\sqrt t-\\sqrt0}{t}=\\frac{1}{\\sqrt t}$ tendeix a $+\\infty$ quan $t\\to0^+$. Per tant, la seva continuïtat en $0$ no es pot deduir de la derivabilitat, i el valor $0$ és justament el que pren $|xy|$ sobre els eixos.",
+        "correccio": "Cal dir directament que $t\\mapsto\\sqrt t$ és contínua a $[0,\\infty)$; només és derivable a $(0,\\infty)$.",
+        "pista": "Repassa, amb les definicions, les propietats que s'atribueixen a cada funció en tot el seu domini."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$t\\mapsto\\sqrt{t}$ és derivable a $[0,\\infty)$",
+            "gravetat": "error",
+            "explicacio": "L'arrel quadrada és contínua a $[0,\\infty)$, però no és derivable en $t=0$: el quocient $\\frac{\\sqrt t-\\sqrt0}{t}=\\frac{1}{\\sqrt t}$ tendeix a $+\\infty$ quan $t\\to0^+$. Per tant, la seva continuïtat en $0$ no es pot deduir de la derivabilitat, i el valor $0$ és justament el que pren $|xy|$ sobre els eixos."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fora dels eixos",
+      "pas": "fora_eixos",
+      "fragments": [
+        "Fixem un punt $(x_0,y_0)$ amb $x_0y_0\\neq0$. En un entorn prou petit d'aquest punt, el signe de $xy$ és constant; si $s=\\operatorname{sgn}(x_0y_0)$, aleshores $|xy|=sxy>0$ en aquest entorn.",
+        "En aquest entorn tenim $f(x,y)=e^{\\sqrt{sxy}}$ i, aplicant la regla de la cadena, $\\frac{\\partial f}{\\partial x}=e^{\\sqrt{|xy|}}\\frac{sy}{2\\sqrt{|xy|}}$ i $\\frac{\\partial f}{\\partial y}=e^{\\sqrt{|xy|}}\\frac{sx}{2\\sqrt{|xy|}}$. Com que $|xy|>0$, aquestes derivades parcials són contínues.",
+        "Pel Teorema 18 del Tema 3, $f$ és diferenciable en qualsevol punt amb $xy\\neq0$. Per la Proposició 9 del Tema 3, hi existeixen totes les derivades direccionals i $D_uf(x,y)=\\langle\\nabla f(x,y),u\\rangle$; així, $f$ és diferenciable fora dels eixos."
+      ]
+    },
+    {
+      "titol": "Punts dels eixos fora de l'origen",
+      "pas": "eixos_no_origen",
+      "fragments": [
+        "Siguin $(a,0)$ amb $a\\neq0$ i una direcció $u=(u_1,u_2)\\neq(0,0)$. Per la definició de derivada direccional, $\\frac{f(a+tu_1,tu_2)-f(a,0)}{t}=\\frac{e^{\\sqrt{|a+tu_1||u_2|}\\sqrt{|t|}}-1}{t}$.",
+        "Si $u_2\\neq0$, posant $q_t=\\sqrt{|a+tu_1||u_2|}\\sqrt{|t|}$, tenim $\\frac{e^{q_t}-1}{t}=\\frac{e^{q_t}-1}{q_t}\\sqrt{|a+tu_1||u_2|}\\frac{\\sqrt{|t|}}{t}$. El primer factor tendeix a $1$ i el segon factor sense $\\sqrt{|t|}/t$ tendeix a $\\sqrt{|a||u_2|}>0$, de manera que el quocient tendeix a $+\\infty$ per $t\\to0^+$ i a $-\\infty$ per $t\\to0^-$.",
+        "Si $u_2=0$, tota la recta considerada queda sobre l'eix horitzontal i $f(a+tu_1,0)=1$, de manera que $D_uf(a,0)=0$. Per tant, a $(a,0)$ amb $a\\neq0$ la derivada direccional només existeix per a $u=(u_1,0)$, i val $0$.",
+        "De manera simètrica, a $(0,b)$ amb $b\\neq0$ el mateix càlcul dona divergència quan $u_1\\neq0$, mentre que per $u_1=0$ es té $f(0,b+tu_2)=1$. Així, a $(0,b)$ la derivada direccional només existeix per a $u=(0,u_2)$, i val $0$."
+      ],
+      "fragments_errats": [
+        "Siguin $(a,0)$ amb $a\\neq0$ i una direcció $u=(u_1,u_2)\\neq(0,0)$. Per la definició de derivada direccional, $\\frac{f(a+tu_1,tu_2)-f(a,0)}{t}=\\frac{e^{\\sqrt{|a+tu_1||u_2|}\\sqrt{|t|}}-1}{t}$.",
+        "Si $u_2\\neq0$, posant $q_t=\\sqrt{|a+tu_1||u_2|}\\sqrt{|t|}$, pel teorema de Taylor, $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+o(1)$. En $\\frac{q_t}{t}=\\sqrt{|a+tu_1||u_2|}\\frac{\\sqrt{|t|}}{t}$, el factor que multiplica $\\sqrt{|t|}/t$ tendeix a $\\sqrt{|a||u_2|}>0$, de manera que el quocient tendeix a $+\\infty$ per $t\\to0^+$ i a $-\\infty$ per $t\\to0^-$.",
+        "Si $u_2=0$, tota la recta considerada queda sobre l'eix horitzontal i $f(a+tu_1,0)=1$, de manera que $D_uf(a,0)=0$. Per tant, a $(a,0)$ amb $a\\neq0$ la derivada direccional només existeix per a $u=(u_1,0)$, i val $0$.",
+        "De manera simètrica, a $(0,b)$ amb $b\\neq0$ el mateix càlcul dona divergència quan $u_1\\neq0$, mentre que per $u_1=0$ es té $f(0,b+tu_2)=1$. Així, a $(0,b)$ la derivada direccional només existeix per a $u=(0,u_2)$, i val $0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "pel teorema de Taylor, $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+o(1)$",
+        "inici": 60,
+        "fi": 123,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Taylor dona $e^{q_t}-1=q_t+\\frac12q_t^2+o(q_t^2)$, però aquí $q_t^2=|a+tu_1||u_2||t|$ no és $o(t)$. De fet, $(e^{q_t}-1-q_t)/t$ tendeix a $|a||u_2|/2$ per la dreta i a $-|a||u_2|/2$ per l'esquerra, no pas a zero.",
+        "correccio": "Cal escriure $\\frac{e^{q_t}-1}{t}=\\frac{e^{q_t}-1}{q_t}\\frac{q_t}{t}$, observar que el primer factor tendeix a $1$ i estudiar separadament els dos límits laterals de $q_t/t$.",
+        "pista": "Quin ordre té $e^q-1-q$ quan $q\\to0$, i com es compara $q_t^2$ amb $t$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estudi dels punts dels eixos fora de l'origen és correcte, incloent-hi la classificació de les direccions en què existeix la derivada direccional. Només és incorrecta la forma concreta del residu de Taylor al fragment 2; substituint $o(1)$ per $O(1)$, l'argument queda justificat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "pel teorema de Taylor, $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+o(1)$",
+            "defensa": "Com que $q_t\\to0$, Taylor dona $e^{q_t}-1=q_t+\\frac12q_t^2+o(q_t^2)$. Però $q_t^2=|a+tu_1||u_2||t|$, de manera que $q_t^2/t=|a+tu_1||u_2|\\,|t|/t$, que tendeix a $|a||u_2|$ per la dreta i a $-|a||u_2|$ per l'esquerra. Per tant, després de dividir per $t$, el terme quadràtic no és $o(1)$; la defensa no aguanta. Sí que es pot escriure $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+O(1)$, i això encara permet concloure la divergència indicada.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El desenvolupament de Taylor s'ha dividit incorrectament per $t$: el residu no és $o(1)$, perquè $q_t$ és de l'ordre de $\\sqrt{|t|}$ i, per tant, $q_t^2/t$ no tendeix a zero. Tot i això, la conclusió sobre els límits laterals infinits és correcta, ja que el terme principal és de l'ordre de $1/\\sqrt{|t|}$ i el terme restant és fitat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 34309,
+              "input_tokens": 7090,
+              "output_tokens": 3743,
+              "cached_tokens": 6921
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5746,
+              "input_tokens": 5264,
+              "output_tokens": 703,
+              "cached_tokens": 4293
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tenim $\\frac{e^{q_t}-1}{t}=\\frac{e^{q_t}-1}{q_t}\\sqrt{|a+tu_1||u_2|}\\frac{1}{\\sqrt{|t|}}$. [...] el quocient tendeix a $+\\infty$ per $t\\to0^+$ i a $+\\infty$ per $t\\to0^-$",
+                "defensa": "Calcular directament dona $\\frac{q_t}{t}=\\sqrt{|a+tu_1||u_2|}\\frac{\\sqrt{|t|}}{t}$. Si $t>0$, $\\frac{\\sqrt{|t|}}{t}=\\frac1{\\sqrt{|t|}}$, però si $t<0$, val $-\\frac1{\\sqrt{|t|}}$. Com que $\\frac{e^{q_t}-1}{q_t}\\to1$ i $\\sqrt{|a+tu_1||u_2|}\\to\\sqrt{|a||u_2|}>0$, el quocient tendeix a $+\\infty$ per la dreta i a $-\\infty$ per l'esquerra. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament $\\sqrt{|t|}/t$ per $1/\\sqrt{|t|}$ sense tenir en compte el signe de $t$. Per això també és fals que el límit lateral esquerre sigui $+\\infty$: és $-\\infty$. Malgrat aquest error de signe, la conclusió que no existeix una derivada direccional finita quan $u_2\\neq0$ continua sent correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2884,
+              "input_tokens": 2247,
+              "output_tokens": 264,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas reescriu el quocient per estudiar separadament els límits laterals, i és molt típic substituir erròniament $\\sqrt{|t|}/t$ per $1/\\sqrt{|t|}$, oblidant el factor $\\operatorname{sgn}(t)$. Un alumne que confon $t$ amb $|t|$ hi arribaria naturalment.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$\\frac{e^{q_t}-1}{t}=\\frac{e^{q_t}-1}{q_t}\\sqrt{|a+tu_1||u_2|}\\frac{1}{\\sqrt{|t|}}$») es veu sense entendre el pas: El pas reescriu el quocient per estudiar separadament els límits laterals, i és molt típic substituir erròniament $\\sqrt{|t|}/t$ per $1/\\sqrt{|t|}$, oblidant el factor $\\operatorname{sgn}(t)$. Un alumne que confon $t$ amb $|t|$ hi arribaria naturalment. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 35615,
+              "input_tokens": 7096,
+              "output_tokens": 4122,
+              "cached_tokens": 6921
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6244,
+              "input_tokens": 5271,
+              "output_tokens": 747,
+              "cached_tokens": 4293
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "pel teorema de Taylor, $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+o(1)$",
+                "defensa": "Com que $q_t\\to0$, Taylor dona $e^{q_t}-1=q_t+\\frac12q_t^2+o(q_t^2)$. Però $q_t^2=|a+tu_1||u_2||t|$, de manera que $q_t^2/t=|a+tu_1||u_2|\\,|t|/t$, que tendeix a $|a||u_2|$ per la dreta i a $-|a||u_2|$ per l'esquerra. Per tant, després de dividir per $t$, el terme quadràtic no és $o(1)$; la defensa no aguanta. Sí que es pot escriure $\\frac{e^{q_t}-1}{t}=\\frac{q_t}{t}+O(1)$, i això encara permet concloure la divergència indicada.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El desenvolupament de Taylor s'ha dividit incorrectament per $t$: el residu no és $o(1)$, perquè $q_t$ és de l'ordre de $\\sqrt{|t|}$ i, per tant, $q_t^2/t$ no tendeix a zero. Tot i això, la conclusió sobre els límits laterals infinits és correcta, ja que el terme principal és de l'ordre de $1/\\sqrt{|t|}$ i el terme restant és fitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3524,
+              "input_tokens": 2236,
+              "output_tokens": 293,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol usar Taylor per obtenir el terme dominant del quocient, però divideix incorrectament el residu: de $e^{q_t}-1=q_t+o(q_t)$ no se segueix que el residu dividit per $t$ sigui $o(1)$. És un error molt típic en manipular la notació $o(\\cdot)$, precisament en el càlcul que calia fer.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29826,
+              "input_tokens": 7090,
+              "output_tokens": 3456,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8740,
+              "input_tokens": 5282,
+              "output_tokens": 1049,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El primer factor compleix $0<\\frac{e^{q_t}-1}{q_t}\\le e^{q_t}$ i el segon factor sense $\\sqrt{|t|}/t$ tendeix a $\\sqrt{|a||u_2|}>0$, de manera que el quocient tendeix a $+\\infty$ per $t\\to0^+$ i a $-\\infty$ per $t\\to0^-$.",
+                "defensa": "Com que $u_2\\neq0$ i $a\\neq0$, per a $t\\neq0$ prou petit tenim $q_t>0$ i $q_t\\to0$. De fet, per $q_t>0$, $1\\le \\frac{e^{q_t}-1}{q_t}\\le e^{q_t}$, de manera que aquest factor tendeix a $1$. Això sí que justifica, juntament amb $\\sqrt{|a+tu_1||u_2|}\\to\\sqrt{|a||u_2|}>0$, les divergències laterals indicades. La conclusió és correcta, però la defensa escrita no acaba d'aguantar només amb la desigualtat $0<\\frac{e^{q_t}-1}{q_t}\\le e^{q_t}$, perquè aquesta no dona una cota inferior positiva uniforme ni, per si sola, el límit del factor.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "La desigualtat escrita és certa, però no basta per deduir la divergència: una quantitat compresa entre $0$ i una altra que tendeix a $1$ podria tendir a $0$. Cal indicar el límit estàndard $\\lim_{q\\to0}(e^q-1)/q=1$ o usar la cota més precisa $1\\le(e^q-1)/q\\le e^q$ per a $q>0$. El resultat final del fragment és correcte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3701,
+              "input_tokens": 2286,
+              "output_tokens": 274,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de controlar el primer factor i provar que tendeix a $1$ o, almenys, que queda fitat inferiorment lluny de zero. És força típic que un alumne cregui que $0<\\frac{e^{q_t}-1}{q_t}\\le e^{q_t}$ basta per concloure la divergència del producte, tot i que la fita inferior $0$ no ho permet.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («El primer factor compleix $0<\\frac{e^{q_t}-1}{q_t}\\le e^{q_t}$ i el segon factor sense $\\sqrt{|t|}/t$ tendeix a $\\sqrt{|a||u_2|}>0$, de manera que el quocient tendeix a $+\\infty$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "L'origen",
+      "pas": "origen",
+      "fragments": [
+        "Per a una direcció $u=(u_1,u_2)\\neq(0,0)$, tenim $f(tu_1,tu_2)=e^{\\sqrt{|t^2u_1u_2|}}=e^{|t|\\sqrt{|u_1u_2|}}$. Per tant, si $c=\\sqrt{|u_1u_2|}$, el quocient de la derivada direccional és $\\frac{f(tu)-f(0,0)}{t}=\\frac{e^{c|t|}-1}{t}$.",
+        "Com que $\\frac{e^{c|t|}-1}{c|t|}\\to1$ quan $c>0$, el límit per $t\\to0^+$ és $c$ i el límit per $t\\to0^-$ és $-c$. Així, si $c>0$ no existeix el límit bilateral.",
+        "El límit només existeix quan $c=0$, és a dir, quan $u_1u_2=0$; en aquest cas el quocient és idènticament zero. Per tant, a l'origen només existeixen les derivades direccionals en les direccions dels eixos, i totes valen $0$."
+      ]
+    },
+    {
+      "titol": "No diferenciabilitat als eixos",
+      "pas": "diferenciabilitat_eixos",
+      "fragments": [
+        "Si $f$ fos diferenciable en un punt, per la Proposició 9 del Tema 3 hi existirien totes les derivades direccionals en aquell punt. Tanmateix, a $(a,0)$ amb $a\\neq0$ no existeixen quan $u_2\\neq0$, a $(0,b)$ amb $b\\neq0$ no existeixen quan $u_1\\neq0$, i a l'origen no existeixen quan $u_1u_2\\neq0$.",
+        "Això impedeix la diferenciabilitat en qualsevol punt amb $xy=0$, mentre que ja s'ha provat la diferenciabilitat quan $xy\\neq0$. Per tant, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$ i no és diferenciable a cap punt dels eixos."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa, rigorosa i correcta. Justifica la continuïtat per composició, estudia adequadament la diferenciabilitat i les derivades direccionals fora dels eixos, tracta separadament els punts no nuls dels eixos i l'origen mitjançant límits bilaterals, i conclou correctament la no diferenciabilitat en tots els punts dels eixos.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 11127,
+          "input_tokens": 3922,
+          "output_tokens": 1720,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2613,
+          "input_tokens": 5079,
+          "output_tokens": 198,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431517.6475613
+}

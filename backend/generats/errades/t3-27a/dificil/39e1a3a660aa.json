@@ -1,0 +1,120 @@
+{
+  "id": "39e1a3a660aa",
+  "exercici": "t3-27a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts amb $y\\neq0$",
+      "pas": "fora_eix",
+      "fragments": [
+        "En l'obert $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$, la funció ve donada per $f(x,y)=xy^2\\sin\\left(\\frac1y\\right)$. Les seves derivades parcials són $f_x(x,y)=y^2\\sin\\left(\\frac1y\\right)$ i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)-x\\cos\\left(\\frac1y\\right)$.",
+        "Aquestes dues funcions són contínues quan $y\\neq0$, perquè són sumes, productes i composicions de funcions contínues. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tots els punts amb $y\\neq0$."
+      ],
+      "fragments_errats": [
+        "En l'obert $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$, la funció ve donada per $f(x,y)=xy^2\\sin\\left(\\frac1y\\right)$. Les seves derivades parcials són $f_x(x,y)=y^2\\sin\\left(\\frac1y\\right)$ i $f_y(x,y)=2xy\\sin\\left(\\frac1y\\right)-x\\cos\\left(\\frac1y\\right)$.",
+        "Com que aquestes dues derivades parcials existeixen en tots els punts de l'obert, la condició suficient de diferenciabilitat garanteix que $f$ és diferenciable en tots els punts amb $y\\neq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Com que aquestes dues derivades parcials existeixen en tots els punts de l'obert, la condició suficient de diferenciabilitat garanteix que $f$ és diferenciable",
+        "inici": 0,
+        "fi": 159,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La condició suficient de diferenciabilitat demana que les derivades parcials siguin contínues en el punt, no només que existeixin. Per exemple, $g(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $g(0,0)=0$, té les dues parcials en tots els punts de $\\mathbb{R}^2$, però $\\frac{g(t,t)}{t}=\\frac{|t|}{\\sqrt2\\,t}$ no té límit quan $t\\to0$, de manera que $g$ no és diferenciable a l'origen.",
+        "correccio": "Cal dir que $f_x$ i $f_y$ són contínues quan $y\\neq0$, perquè són sumes, productes i composicions de funcions contínues; aleshores la condició suficient dona que $f$ és diferenciable en aquests punts.",
+        "pista": "Escriu l'enunciat complet de la condició suficient de diferenciabilitat i comprova'n les hipòtesis una per una."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que aquestes dues derivades parcials existeixen en tots els punts de l'obert, la condició suficient de diferenciabilitat garanteix que $f$ és diferenciable",
+            "gravetat": "error",
+            "explicacio": "La condició suficient de diferenciabilitat demana que les derivades parcials siguin contínues en el punt, no només que existeixin. Per exemple, $g(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $g(0,0)=0$, té les dues parcials en tots els punts de $\\mathbb{R}^2$, però $\\frac{g(t,t)}{t}=\\frac{|t|}{\\sqrt2\\,t}$ no té límit quan $t\\to0$, de manera que $g$ no és diferenciable a l'origen."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials als punts de l'eix",
+      "pas": "parcials_eix",
+      "fragments": [
+        "Fixem un punt $(a,0)$, amb $a\\in\\mathbb{R}$. Com que $f(a+t,0)=f(a,0)=0$, tenim $f_x(a,0)=\\lim_{t\\to0}\\frac{f(a+t,0)-f(a,0)}{t}=0$.",
+        "Per a l'altra derivada parcial, $f_y(a,0)=\\lim_{k\\to0}\\frac{f(a,k)-f(a,0)}{k}=\\lim_{k\\to0}ak\\sin\\left(\\frac1k\\right)=0$, ja que $\\left|ak\\sin\\left(\\frac1k\\right)\\right|\\leq |a||k|\\to0$. Per tant, la candidata a diferencial és l'aplicació nul·la, és a dir, $Df(a,0)=0$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat a l'eix",
+      "pas": "diferenciable_eix",
+      "fragments": [
+        "Comprovem la definició de diferenciabilitat amb la candidata $Df(a,0)=0$. Si $k\\neq0$, aleshores $\\frac{|f(a+h,k)-f(a,0)-Df(a,0)(h,k)|}{\\|(h,k)\\|}=\\frac{|a+h|k^2\\left|\\sin\\left(\\frac1k\\right)\\right|}{\\|(h,k)\\|}$.",
+        "Usant $\\left|\\sin\\left(\\frac1k\\right)\\right|\\leq1$ i $|k|\\leq\\|(h,k)\\|$, obtenim $0\\leq\\frac{|f(a+h,k)|}{\\|(h,k)\\|}\\leq |a+h|\\frac{k^2}{\\|(h,k)\\|}\\leq |a+h||k|$. Si $k=0$, el quocient és directament $0$.",
+        "Quan $(h,k)\\to(0,0)$, es compleix $|a+h||k|\\to0$; pel teorema del sandvitx, el quocient de la definició tendeix a $0$. Així, $f$ és diferenciable en cada $(a,0)$ amb $Df(a,0)=0$ i, juntament amb el cas $y\\neq0$, és diferenciable a tot $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Comprovem la definició de diferenciabilitat amb la candidata $Df(a,0)=0$. Si $k\\neq0$, aleshores $\\frac{|f(a+h,k)-f(a,0)-Df(a,0)(h,k)|}{\\|(h,k)\\|}=\\frac{|a+h|k^2\\left|\\sin\\left(\\frac1k\\right)\\right|}{\\|(h,k)\\|}$.",
+        "Usant $\\left|\\sin\\left(\\frac1k\\right)\\right|\\leq1$ i $|k|\\leq\\|(h,k)\\|$, obtenim $0\\leq\\frac{|f(a+h,k)|}{\\|(h,k)\\|}\\leq |a+h|\\frac{k^2}{\\|(h,k)\\|}\\leq |a+h||k|$. Si $k=0$, el quocient és directament $0$.",
+        "Per a cada $h$, quan $k\\to0$, es compleix $|a+h||k|\\to0$; pel teorema del sandvitx, el quocient de la definició tendeix a $0$. Així, $f$ és diferenciable en cada $(a,0)$ amb $Df(a,0)=0$ i, juntament amb el cas $y\\neq0$, és diferenciable a tot $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Per a cada $h$, quan $k\\to0$, es compleix $|a+h||k|\\to0$; pel teorema del sandvitx, el quocient de la definició tendeix a $0$",
+        "inici": 0,
+        "fi": 125,
+        "tipus": "hipotesi",
+        "explicacio": "El teorema del sandvitx per al límit conjunt exigeix que la fita superior tendeixi a zero quan $(h,k)\\to(0,0)$, no només quan $k\\to0$ per a cada $h$ fix. Els límits verticals no determinen el límit conjunt: per exemple, $g(h,k)=hk/(h^2+k^2)$ tendeix a $0$ quan $k\\to0$ amb $h$ fix, però val $1/2$ al llarg de $k=h\\neq0$.",
+        "correccio": "Cal dir: «Quan $(h,k)\\to(0,0)$, es compleix $|a+h||k|\\to0$; pel teorema del sandvitx, el quocient de la definició tendeix a $0$».",
+        "pista": "Quin límit apareix en la definició de diferenciabilitat en $(a,0)$, i com s'hi mouen $h$ i $k$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per a cada $h$, quan $k\\to0$, es compleix $|a+h||k|\\to0$; pel teorema del sandvitx, el quocient de la definició tendeix a $0$",
+            "gravetat": "error",
+            "explicacio": "El teorema del sandvitx per al límit conjunt exigeix que la fita superior tendeixi a zero quan $(h,k)\\to(0,0)$, no només quan $k\\to0$ per a cada $h$ fix. Els límits verticals no determinen el límit conjunt: per exemple, $g(h,k)=hk/(h^2+k^2)$ tendeix a $0$ quan $k\\to0$ amb $h$ fix, però val $1/2$ al llarg de $k=h\\neq0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula bé les derivades parcials fora de l'eix, justifica la diferenciabilitat en l'obert on $y\\neq0$, estudia tots els punts $(a,0)$ i verifica directament la definició de diferenciabilitat, inclòs el cas $k=0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4783,
+          "input_tokens": 3453,
+          "output_tokens": 780,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1622,
+          "input_tokens": 3910,
+          "output_tokens": 93,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431609.9142942
+}

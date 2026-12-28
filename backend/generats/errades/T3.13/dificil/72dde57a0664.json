@@ -1,0 +1,564 @@
+{
+  "id": "72dde57a0664",
+  "exercici": "T3.13",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un punt $a\\in\\mathring{\\Omega}$. Aleshores $\\displaystyle\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$ i $\\displaystyle\\min_{\\|u\\|=1}D_uf(a)=-\\|\\nabla f(a)\\|$.",
+        "Si $\\nabla f(a)\\neq 0$, el màxim s'assoleix per a $u=\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ i el mínim per a $u=-\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$. Si $\\nabla f(a)=0$, totes les direccions unitàries assoleixen alhora el màxim i el mínim, que valen zero.",
+        "En el cas $n=2$, sigui $\\gamma=\\{(x,y)\\in\\mathbb{R}^2\\mid f(x,y)=f(a_1,a_2)\\}$ la corba de nivell que passa per $a=(a_1,a_2)$. Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en el punt $(a_1,a_2)$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un punt $a\\in\\mathring{\\Omega}$. Aleshores $\\displaystyle\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$ i $\\displaystyle\\min_{\\|u\\|=1}D_uf(a)=-\\|\\nabla f(a)\\|$.",
+        "Si $\\nabla f(a)\\neq 0$, el màxim s'assoleix per a $u=\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ i el mínim per a $u=-\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$. Si $\\nabla f(a)=0$, totes les direccions unitàries assoleixen alhora el màxim i el mínim, que valen zero.",
+        "En el cas $n=2$, sigui $\\gamma=\\{(x,y)\\in\\mathbb{R}^2\\mid f(x,y)=f(a_1,a_2)\\}$ la corba de nivell que passa per $a=(a_1,a_2)$. Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en tots els seus punts."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "és ortogonal a $\\gamma$ en tots els seus punts",
+        "inici": 157,
+        "fi": 203,
+        "tipus": "quantificador",
+        "explicacio": "Això afirma que el vector fix $\\nabla f(a_1,a_2)$ és ortogonal a la corba en qualsevol dels seus punts. Per exemple, si $f(x,y)=x^2+y^2$ i $a=(1,0)$, aleshores $\\gamma$ és la circumferència unitat i $\\nabla f(a)=(2,0)$, que no és ortogonal al vector tangent $(1,0)$ de $\\gamma$ en $(0,1)$.",
+        "correccio": "Els apunts afirmen únicament que $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en el punt $(a_1,a_2)$.",
+        "pista": "En quin punt es calcula el gradient, i què se'n sap en els altres punts de $\\gamma$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 són correctes i tracten adequadament el cas $\\nabla f(a)=0$. El fragment 3 reforça incorrectament la conclusió local en el punt $a$ fins a tots els punts de la corba de nivell.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en tots els seus punts.",
+            "defensa": "Es podria intentar interpretar que el gradient és normal a cada punt de la corba de nivell, però la fórmula manté fix el vector $\\nabla f(a_1,a_2)$ i, a més, només se suposa que $f$ és diferenciable en $a$. La conclusió és falsa fins i tot per a funcions suaus: si $f(x,y)=x^2+y^2$ i $a=(1,0)$, aleshores $\\gamma$ és la circumferència unitat i $\\nabla f(a)=(2,0)$. Al punt $(0,1)$, el vector tangent a $\\gamma$ és horitzontal, de manera que és paral·lel a $(2,0)$, no ortogonal. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La proposició només permet concloure que $\\nabla f(a_1,a_2)$ és ortogonal a la corba de nivell en el punt $a=(a_1,a_2)$, no en tots els seus punts. Per afirmar una normalitat punt per punt caldria considerar $\\nabla f(x,y)$ a cada punt corresponent i disposar de les hipòtesis de diferenciabilitat necessàries en aquests punts."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25621,
+              "input_tokens": 4781,
+              "output_tokens": 3088,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 36376,
+              "input_tokens": 2774,
+              "output_tokens": 4286,
+              "cached_tokens": 2367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Aleshores $f$ és diferenciable en $a$ si i només si $\\displaystyle\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$ i $\\displaystyle\\min_{\\|u\\|=1}D_uf(a)=-\\|\\nabla f(a)\\|$.",
+                "defensa": "La implicació directa aguanta: si $f$ és diferenciable, $D_uf(a)=\\langle\\nabla f(a),u\\rangle$ i les igualtats se segueixen de Cauchy–Schwarz. La recíproca, però, no aguanta. Per exemple, a l'origen, sigui $f(x,y)=x^3/(x^2+y^2)$ fora de l'origen i $f(0,0)=0$. Totes les derivades direccionals existeixen i, per a $\\|u\\|=1$, $D_uf(0)=u_1^3$. A més, $\\nabla f(0)=(1,0)$, de manera que el màxim és $1=\\|\\nabla f(0)\\|$ i el mínim és $-1=-\\|\\nabla f(0)\\|$. Tanmateix, $f$ no és diferenciable a l'origen: sobre $(t,t)$, $f(t,t)=t/2$, mentre que l'aproximació lineal donada pel gradient val $t$, i l'error dividit per $\\|(t,t)\\|$ no tendeix a zero. Per tant, la defensa de l'equivalència no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de totes les derivades direccionals, fins i tot juntament amb aquestes igualtats per al màxim i el mínim, no caracteritza la diferenciabilitat. Els apunts només afirmen la implicació des de la diferenciabilitat cap a les igualtats, no un «si i només si»."
+              },
+              {
+                "fragment": 2,
+                "cita": "Si $\\nabla f(a)\\neq 0$, el màxim s'assoleix per a $u=\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ i el mínim per a $u=-\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$. Si $\\nabla f(a)=0$, totes les direccions unitàries assoleixen alhora el màxim i el mínim, que valen zero.",
+                "defensa": "Aquestes conclusions són correctes si $f$ és diferenciable, però no sota la sola hipòtesi inicial d'existència de totes les derivades direccionals. Per al cas $\\nabla f(0)\\neq0$, prenguem $f(x,y)=x+x^2y/(x^2+y^2)$ fora de l'origen i $f(0,0)=0$. Aleshores $\\nabla f(0)=(1,0)$ i $D_uf(0)=u_1+u_1^2u_2$ per a $\\|u\\|=1$. En la direcció del gradient el valor és $1$, però per a $u=(\\sqrt{2/3},1/\\sqrt3)$ és $\\sqrt{2/3}+2/(3\\sqrt3)>1$; per tant, la direcció del gradient no maximitza. Per al cas de gradient nul, amb $g(x,y)=x^2y/(x^2+y^2)$ i $g(0,0)=0$ es té $\\nabla g(0)=0$, però $D_ug(0)=u_1^2u_2$, que no és zero en totes les direccions. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les direccions d'assoliment i l'afirmació relativa al gradient nul depenen de la identitat $D_uf(a)=\\langle\\nabla f(a),u\\rangle$, garantida per la diferenciabilitat. Aquesta hipòtesi no consta en l'enunciat i no es pot substituir per la mera existència de totes les derivades direccionals."
+              },
+              {
+                "fragment": 3,
+                "cita": "Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en el punt $(a_1,a_2)$.",
+                "defensa": "L'ortogonalitat és certa sota les hipòtesis adequades de diferenciabilitat, però no amb les hipòtesis escrites. Fixem $\\varepsilon=1/2$ i definim, fora de l'origen, $f(x,y)=(y-x)\\left(1+\\varepsilon\\frac{x^2-y^2}{x^2+y^2}\\right)$, amb $f(0,0)=0$. És homogènia de grau $1$, de manera que té totes les derivades direccionals a l'origen. Com que el factor entre parèntesis és sempre positiu, la corba de nivell zero és exactament la recta $y=x$, amb tangent $(1,1)$. En canvi, les derivades parcials donen $\\nabla f(0,0)=(-(1+\\varepsilon),1-\\varepsilon)$, i el seu producte escalar amb $(1,1)$ és $-2\\varepsilon\\neq0$. Per tant, no és ortogonal a la corba i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Sense diferenciabilitat no es pot deduir que la derivada en una direcció tangent sigui el producte escalar del gradient amb aquesta direcció. En conseqüència, el gradient format per les derivades parcials no ha de ser normal a la corba de nivell."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5111,
+              "input_tokens": 1524,
+              "output_tokens": 428,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas reformula una conseqüència de la diferenciabilitat com una caracterització recíproca. És possible que un alumne converteixi erròniament una implicació en un «si i només si», tot i que aquí resulta una mica forçat perquè les igualtats dels extrems són una condició massa específica per proposar espontàniament com a criteri de diferenciabilitat.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$f$ és diferenciable en $a$ si i només si $\\displaystyle\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$») és artificial: El pas reformula una conseqüència de la diferenciabilitat com una caracterització recíproca. És possible que un alumne converteixi erròniament una implicació en un «si i només si», tot i que aquí resulta una mica forçat perquè les igualtats dels extrems són una condició massa específica per proposar espontàniament com a criteri de diferenciabilitat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6441,
+              "input_tokens": 4779,
+              "output_tokens": 714,
+              "cached_tokens": 4616
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6609,
+              "input_tokens": 2744,
+              "output_tokens": 718,
+              "cached_tokens": 2367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en tots els seus punts.",
+                "defensa": "Es podria intentar interpretar que el gradient és normal a cada punt de la corba de nivell, però la fórmula manté fix el vector $\\nabla f(a_1,a_2)$ i, a més, només se suposa que $f$ és diferenciable en $a$. La conclusió és falsa fins i tot per a funcions suaus: si $f(x,y)=x^2+y^2$ i $a=(1,0)$, aleshores $\\gamma$ és la circumferència unitat i $\\nabla f(a)=(2,0)$. Al punt $(0,1)$, el vector tangent a $\\gamma$ és horitzontal, de manera que és paral·lel a $(2,0)$, no ortogonal. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La proposició només permet concloure que $\\nabla f(a_1,a_2)$ és ortogonal a la corba de nivell en el punt $a=(a_1,a_2)$, no en tots els seus punts. Per afirmar una normalitat punt per punt caldria considerar $\\nabla f(x,y)$ a cada punt corresponent i disposar de les hipòtesis de diferenciabilitat necessàries en aquests punts."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4459,
+              "input_tokens": 1466,
+              "output_tokens": 364,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas establia que el gradient en $a$ és normal a la corba de nivell precisament en $a$. És força plausible que un alumne confongui aquesta propietat puntual amb una propietat global i afirmi que el vector fix $\\nabla f(a)$ és ortogonal a la corba en tots els punts.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25177,
+              "input_tokens": 4777,
+              "output_tokens": 2597,
+              "cached_tokens": 4616
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6895,
+              "input_tokens": 2774,
+              "output_tokens": 715,
+              "cached_tokens": 2367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Aleshores, per a tot vector unitari $u_\\tau$ tangent a $\\gamma$ en el punt $(a_1,a_2)$, es compleix $\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle<0$.",
+                "defensa": "Com que $u_\\tau$ és tangent a la corba de nivell, avançar tangentment no varia $f$ en primer ordre, de manera que $D_{u_\\tau}f(a_1,a_2)=0$. Per diferenciabilitat, $D_{u_\\tau}f(a_1,a_2)=\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$. Per tant, el producte escalar és zero, no estrictament negatiu. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és $\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle=0$, és a dir, que el gradient és ortogonal a qualsevol vector tangent a la corba de nivell. La desigualtat estricta $<0$ és falsa; en particular, també contradiu immediatament el cas $\\nabla f(a)=0$, en què aquest producte escalar val zero per a qualsevol vector."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3144,
+              "input_tokens": 1508,
+              "output_tokens": 251,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d’expressar l’ortogonalitat entre el gradient i qualsevol vector tangent mitjançant un producte escalar nul. Escriure que és negatiu és possible per confusió amb una direcció de decreixement, però resulta força forçat perquè sobre una corba de nivell la derivada tangent és zero i també hi ha la direcció tangent oposada.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («es compleix $\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle<0$») és artificial: El pas havia d’expressar l’ortogonalitat entre el gradient i qualsevol vector tangent mitjançant un producte escalar nul. Escriure que és negatiu és possible per confusió amb una direcció de decreixement, però resulta força forçat perquè sobre una corba de nivell la derivada tangent és zero i també hi ha la direcció tangent oposada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Expressió direccional",
+      "pas": "",
+      "fragments": [
+        "Sigui $u\\in\\mathbb{R}^n$ un vector unitari. Com que $f$ és diferenciable en $a$, es té $D_uf(a)=\\langle\\nabla f(a),u\\rangle$.",
+        "Per la desigualtat de Cauchy-Schwarz, $|D_uf(a)|\\leq\\|\\nabla f(a)\\|\\,\\|u\\|=\\|\\nabla f(a)\\|$ i, per tant, $-\\|\\nabla f(a)\\|\\leq D_uf(a)\\leq\\|\\nabla f(a)\\|$. Així, han quedat establertes les fites per a totes les derivades direccionals unitàries."
+      ],
+      "fragments_errats": [
+        "Sigui $u\\in\\mathbb{R}^n$ un vector unitari. Com que $f$ és diferenciable en $a$, es té $D_uf(a)=\\langle\\nabla f(a),u\\rangle$.",
+        "Per la desigualtat de Cauchy-Schwarz, $|D_uf(a)|\\leq\\|\\nabla f(a)\\|\\,\\|u\\|=\\|\\nabla f(a)\\|$ i, per tant, $-\\|\\nabla f(a)\\|\\leq D_uf(a)\\leq\\|\\nabla f(a)\\|$. Així, han quedat establertes les fites per a totes les derivades direccionals unitàries. Com que l'esfera unitària és compacta, aquestes dues fites s'assoleixen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "Com que l'esfera unitària és compacta, aquestes dues fites s'assoleixen.",
+        "inici": 245,
+        "fi": 317,
+        "tipus": "pas_injustificat",
+        "explicacio": "La compactesa de l'esfera i la continuïtat de l'aplicació direccional només garanteixen l'existència d'un màxim i d'un mínim, però no que coincideixin amb les fites obtingudes. Per exemple, una funció constant zero sobre un compacte satisfà les fites $-1\\leq h\\leq1$ sense assolir-ne cap de les dues.",
+        "correccio": "Els apunts només estableixen aquí les fites; l'assoliment es demostra després prenent, si el gradient no és nul, $u=\\nabla f(a)/\\|\\nabla f(a)\\|$ i la direcció oposada, i tractant separadament el cas de gradient nul.",
+        "pista": "Què diu exactament el teorema sobre funcions contínues en un compacte, i de quins valors parla?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'expressió de la derivada direccional i les fites obtingudes amb Cauchy-Schwarz són correctes. L'únic problema és que l'assoliment concret de les dues fites no queda justificat per la compactesa; cal triar explícitament les direccions adequades.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que l'esfera unitària és compacta, aquestes dues fites s'assoleixen.",
+            "defensa": "La funció de la direcció és $u\\mapsto D_uf(a)=\\langle\\nabla f(a),u\\rangle$, que és contínua; per tant, sobre l'esfera unitària compacta assoleix un màxim i un mínim. A més, les fites indicades sí que s'assoleixen concretament: si $\\nabla f(a)\\neq0$, prenent $u=\\pm\\nabla f(a)/\\|\\nabla f(a)\\|$, i si $\\nabla f(a)=0$, prenent qualsevol vector unitari. Tanmateix, la compactesa per si sola només garanteix l'existència d'extrems, no que aquests coincideixin amb les dues fites obtingudes mitjançant Cauchy-Schwarz. La defensa de la justificació escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De la compactesa de l'esfera unitària i la continuïtat de $u\\mapsto D_uf(a)$ només es dedueix que aquesta funció assoleix algun màxim i algun mínim. No se'n dedueix que assoleixi precisament els valors $\\|\\nabla f(a)\\|$ i $-\\|\\nabla f(a)\\|$. Cal exhibir les direccions d'igualtat de Cauchy-Schwarz i separar el cas $\\nabla f(a)=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 32168,
+              "input_tokens": 4781,
+              "output_tokens": 3223,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7920,
+              "input_tokens": 2920,
+              "output_tokens": 814,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que l'esfera unitària és compacta, aquestes dues fites s'assoleixen.",
+                "defensa": "La funció de la direcció és $u\\mapsto D_uf(a)=\\langle\\nabla f(a),u\\rangle$, que és contínua; per tant, sobre l'esfera unitària compacta assoleix un màxim i un mínim. A més, les fites indicades sí que s'assoleixen concretament: si $\\nabla f(a)\\neq0$, prenent $u=\\pm\\nabla f(a)/\\|\\nabla f(a)\\|$, i si $\\nabla f(a)=0$, prenent qualsevol vector unitari. Tanmateix, la compactesa per si sola només garanteix l'existència d'extrems, no que aquests coincideixin amb les dues fites obtingudes mitjançant Cauchy-Schwarz. La defensa de la justificació escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De la compactesa de l'esfera unitària i la continuïtat de $u\\mapsto D_uf(a)$ només es dedueix que aquesta funció assoleix algun màxim i algun mínim. No se'n dedueix que assoleixi precisament els valors $\\|\\nabla f(a)\\|$ i $-\\|\\nabla f(a)\\|$. Cal exhibir les direccions d'igualtat de Cauchy-Schwarz i separar el cas $\\nabla f(a)=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2940,
+              "input_tokens": 1507,
+              "output_tokens": 224,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que les fites de Cauchy-Schwarz són realment el màxim i el mínim. És molt típic invocar la compacitat per afirmar-ne l’assoliment, tot i que aquesta només garanteix que existeixen extrems, no que coincideixin amb les dues fites obtingudes.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12985,
+              "input_tokens": 4779,
+              "output_tokens": 1349,
+              "cached_tokens": 4613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9211,
+              "input_tokens": 2900,
+              "output_tokens": 950,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, aquestes fites són el màxim i el mínim de les derivades direccionals unitàries.",
+                "defensa": "La conclusió és certa: si \\(\\nabla f(a)\\neq 0\\), els vectors unitaris \\(u=\\nabla f(a)/\\|\\nabla f(a)\\|\\) i \\(u=-\\nabla f(a)/\\|\\nabla f(a)\\|\\) donen respectivament els valors \\(\\|\\nabla f(a)\\|\\) i \\(-\\|\\nabla f(a)\\|\\). Si \\(\\nabla f(a)=0\\), la desigualtat obtinguda implica \\(D_uf(a)=0\\) per a tot vector unitari. Per tant, la defensa aguanta quant a la veritat de la conclusió, però aquests casos d'assoliment no s'han explicitat.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "La desigualtat de Cauchy-Schwarz només proporciona fites superior i inferior; per identificar-les com a màxim i mínim cal comprovar també que s'assoleixen. Aquesta comprovació rutinària s'ha omès, inclòs el tractament separat del cas \\(\\nabla f(a)=0\\)."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2666,
+              "input_tokens": 1488,
+              "output_tokens": 156,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas pretenia obtenir els valors màxim i mínim a partir de Cauchy-Schwarz, però només n’ha establert unes fites, sense comprovar que s’assoleixen. És molt típic que un alumne confongui una cota superior o inferior amb un màxim o mínim.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («aquestes fites són el màxim i el mínim de les derivades direccionals unitàries») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10943,
+              "input_tokens": 4777,
+              "output_tokens": 1073,
+              "cached_tokens": 4613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4428,
+              "input_tokens": 2904,
+              "output_tokens": 545,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, per a tota derivada direccional unitària, almenys una de les dues fites s'assoleix.",
+                "defensa": "La desigualtat anterior només garanteix que cada valor $D_uf(a)$ queda entre les dues fites, no que coincideixi amb una d'elles. Per exemple, si $f(x,y)=x$, $a=(0,0)$ i $u=(0,1)$, aleshores $\\nabla f(a)=(1,0)$ i $D_uf(a)=0$, mentre que les fites són $-1$ i $1$; no se n'assoleix cap. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no es dedueix de Cauchy-Schwarz i és falsa. Una fita només s'assoleix quan hi ha igualtat: si $\\nabla f(a)\\neq0$, això exigeix que $u$ sigui paral·lel o antiparal·lel al gradient; per a una direcció unitària arbitrària, la derivada pot quedar estrictament entre les dues fites."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3427,
+              "input_tokens": 1494,
+              "output_tokens": 253,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de deduir que totes les derivades direccionals queden entre les dues fites; després caldria estudiar separadament quan hi ha igualtat. Confondre una desigualtat amb l’assoliment d’una fita és possible, però afirmar que cada derivada assoleix almenys un dels dos extrems és una generalització força artificial.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («per a tota derivada direccional unitària, almenys una de les dues fites s'assoleix») és artificial: El pas només havia de deduir que totes les derivades direccionals queden entre les dues fites; després caldria estudiar separadament quan hi ha igualtat. Confondre una desigualtat amb l’assoliment d’una fita és possible, però afirmar que cada derivada assoleix almenys un dels dos extrems és una generalització força artificial. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Assoliment dels extrems",
+      "pas": "",
+      "fragments": [
+        "Si $\\nabla f(a)\\neq0$, prenent $u_+=\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ s'obté $D_{u_+}f(a)=\\displaystyle\\left\\langle\\nabla f(a),\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}\\right\\rangle=\\|\\nabla f(a)\\|$. Per tant, la fita superior s'assoleix.",
+        "Anàlogament, per a $u_-=-\\displaystyle\\frac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ resulta $D_{u_-}f(a)=-\\|\\nabla f(a)\\|$, de manera que la fita inferior també s'assoleix.",
+        "Si $\\nabla f(a)=0$, per a qualsevol $u$ amb $\\|u\\|=1$ tenim $D_uf(a)=\\langle0,u\\rangle=0$. Així, han quedat establerts el màxim, el mínim i les direccions en què s'assoleixen."
+      ]
+    },
+    {
+      "titol": "Cas bidimensional",
+      "pas": "",
+      "fragments": [
+        "Considerem $n=2$ i un vector unitari tangent $u_\\tau$ a $\\gamma$ en $(a_1,a_2)$. Si $c:(-\\varepsilon,\\varepsilon)\\to\\gamma$ és una parametrització diferenciable amb $c(0)=(a_1,a_2)$ i $c'(0)=u_\\tau$, aleshores $f(c(t))=f(a_1,a_2)$ per a tot $t$.",
+        "Derivant en $t=0$ i aplicant la regla de la cadena, obtenim $0=(f\\circ c)'(0)=D_{u_\\tau}f(a_1,a_2)=\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$. Per tant, $\\nabla f(a_1,a_2)\\perp u_\\tau$, i així ha quedat establert que el gradient és ortogonal a la corba de nivell en $(a_1,a_2)$."
+      ],
+      "fragments_errats": [
+        "Considerem $n=2$ i un vector unitari tangent $u_\\tau$ a $\\gamma$ en $(a_1,a_2)$. Si $c:(-\\varepsilon,\\varepsilon)\\to\\gamma$ és una parametrització diferenciable amb $c(0)=(a_1,a_2)$ i $c'(0)=u_\\tau$, aleshores $f(c(t))=f(a_1,a_2)$ per a tot $t$.",
+        "Derivant en $t=0$ i aplicant la regla de la cadena, obtenim $0=(f\\circ c)'(0)=D_{u_\\tau}f(a_1,a_2)=\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$. Per tant, $\\frac{\\nabla f(a_1,a_2)}{\\|\\nabla f(a_1,a_2)\\|}\\perp u_\\tau$, i així el gradient normalitzat és un vector normal unitari a $\\gamma$ en $(a_1,a_2)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "el gradient normalitzat és un vector normal unitari a $\\gamma$",
+        "inici": 220,
+        "fi": 282,
+        "tipus": "cas_oblidat",
+        "explicacio": "El pas divideix per $\\|\\nabla f(a_1,a_2)\\|$ sense haver establert que sigui no nul. Per exemple, per a $f(x,y)=x^2$ i $a=(0,0)$, la corba de nivell és la recta $x=0$ i té tangent $(0,1)$, però $\\nabla f(0,0)=0$ i el gradient normalitzat no està definit.",
+        "correccio": "Els apunts conclouen que $\\nabla f(a_1,a_2)\\perp u_\\tau$ i, per tant, que el gradient és ortogonal a la corba de nivell, sense normalitzar-lo.",
+        "pista": "Què diuen les hipòtesis de l'enunciat sobre el valor de $\\nabla f(a_1,a_2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'argument mitjançant la parametrització i la regla de la cadena és correcte fins a obtenir l'ortogonalitat del gradient amb el vector tangent. L'únic error és normalitzar el gradient sense garantir que no sigui nul.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\frac{\\nabla f(a_1,a_2)}{\\|\\nabla f(a_1,a_2)\\|}\\perp u_\\tau$, i així el gradient normalitzat és un vector normal unitari a $\\gamma$ en $(a_1,a_2)$.",
+            "defensa": "La igualtat $\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle=0$ sí que prova que el gradient és ortogonal al vector tangent. Tanmateix, no consta que $\\nabla f(a_1,a_2)\\neq0$. Per exemple, si $f\\equiv0$, aleshores $\\gamma=\\mathbb{R}^2$ i el gradient és nul, de manera que el quocient escrit no està definit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es normalitza el gradient sense haver suposat ni demostrat que sigui no nul. La conclusió correcta amb les hipòtesis disponibles és només $\\nabla f(a_1,a_2)\\perp u_\\tau$. Per afirmar que el gradient normalitzat és un vector normal unitari cal afegir $\\nabla f(a_1,a_2)\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 46063,
+              "input_tokens": 4779,
+              "output_tokens": 5101,
+              "cached_tokens": 4613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 14849,
+              "input_tokens": 3381,
+              "output_tokens": 1192,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\nabla f(a_1,a_2)\\perp u_\\tau$",
+                "defensa": "De $0=\\lambda\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$ es podria deduir l'ortogonalitat si $\\lambda\\neq0$. Ara bé, al fragment anterior només s'ha estipulat $\\lambda\\in\\mathbb{R}$, de manera que es permet $\\lambda=0$; per exemple, una parametrització constant compleix $c'(0)=0=0u_\\tau$. En aquest cas, la igualtat obtinguda és $0=0$ i no aporta informació sobre el producte escalar. La defensa no aguanta sense exigir que la parametrització sigui regular en $0$, és a dir, que $c'(0)\\neq0$ i, per tant, $\\lambda\\neq0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no se segueix del producte $\\lambda\\langle\\nabla f,u_\\tau\\rangle=0$ perquè no s'ha descartat $\\lambda=0$. Cal triar una parametrització amb velocitat no nul·la en $0$ o indicar explícitament que $\\lambda\\neq0$; aleshores es pot dividir per $\\lambda$ i concloure $\\langle\\nabla f,u_\\tau\\rangle=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3176,
+              "input_tokens": 2035,
+              "output_tokens": 283,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol representar la velocitat de la parametrització com un múltiple del vector tangent i deduir l’ortogonalitat dividint per \\(\\lambda\\). És molt típic oblidar exigir \\(\\lambda\\neq 0\\), ja que amb \\(\\lambda=0\\) l’equació obtinguda no dona cap informació sobre el producte escalar.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 1 («$c'(0)=\\lambda u_\\tau$ per a algun $\\lambda\\in\\mathbb{R}$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre.",
+              "l'error («$c'(0)=\\lambda u_\\tau$ per a algun $\\lambda\\in\\mathbb{R}$») es veu sense entendre el pas: El pas vol representar la velocitat de la parametrització com un múltiple del vector tangent i deduir l’ortogonalitat dividint per \\(\\lambda\\). És molt típic oblidar exigir \\(\\lambda\\neq 0\\), ja que amb \\(\\lambda=0\\) l’equació obtinguda no dona cap informació sobre el producte escalar. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 45621,
+              "input_tokens": 4777,
+              "output_tokens": 4980,
+              "cached_tokens": 4613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8805,
+              "input_tokens": 3378,
+              "output_tokens": 919,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "D_{u_\\tau}f(a_1,a_2)=\\left\\langle\\dfrac{\\nabla f(a_1,a_2)}{\\|\\nabla f(a_1,a_2)\\|},u_\\tau\\right\\rangle",
+                "defensa": "Com que abans s'ha obtingut $D_{u_\\tau}f(a_1,a_2)=0$, si $\\nabla f(a_1,a_2)\\neq0$ també seria cert que el producte escalar amb el gradient normalitzat val zero. Tanmateix, aquesta hipòtesi no s'ha imposat i, si el gradient és nul, el quocient escrit no està definit. A més, la fórmula general de la derivada direccional utilitza el gradient sense normalitzar. Per tant, la defensa no aguanta en tots els casos considerats.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de la cadena dona $D_{u_\\tau}f(a_1,a_2)=\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$, no el producte escalar amb el gradient normalitzat. L'expressió escrita és, a més, indefinida quan $\\nabla f(a_1,a_2)=0$, cas que l'enunciat permet. Cal escriure $0=\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle$; d'aquí sí que se'n dedueix directament l'ortogonalitat, també quan el gradient és nul."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3398,
+              "input_tokens": 2076,
+              "output_tokens": 279,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la regla de la cadena per expressar la derivada al llarg de la tangent; un alumne pot confondre el gradient amb el seu vector unitari associat i normalitzar-lo indegudament, sobretot després d'haver usat \\(\\nabla f/\\|\\nabla f\\|\\) en les direccions extremes. És un error força natural, encara que també introdueix una expressió indefinida quan \\(\\nabla f(a_1,a_2)=0\\).",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («obtenim $0=(f\\circ c)'(0)=D_{u_\\tau}f(a_1,a_2)=\\left\\langle\\dfrac{\\nabla f(a_1,a_2)}{\\|\\nabla f(a_1,a_2)\\|},u_\\tau\\right\\rangle$») es veu sense entendre el pas: El pas aplica la regla de la cadena per expressar la derivada al llarg de la tangent; un alumne pot confondre el gradient amb el seu vector unitari associat i normalitzar-lo indegudament, sobretot després d'haver usat \\(\\nabla f/\\|\\nabla f\\|\\) en les direccions extremes. És un error força natural, encara que també introdueix una expressió indefinida quan \\(\\nabla f(a_1,a_2)=0\\). Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 30133,
+              "input_tokens": 4775,
+              "output_tokens": 3481,
+              "cached_tokens": 4613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5594,
+              "input_tokens": 3369,
+              "output_tokens": 621,
+              "cached_tokens": 2364
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\frac{\\nabla f(a_1,a_2)}{\\|\\nabla f(a_1,a_2)\\|}\\perp u_\\tau$, i així el gradient normalitzat és un vector normal unitari a $\\gamma$ en $(a_1,a_2)$.",
+                "defensa": "La igualtat $\\langle\\nabla f(a_1,a_2),u_\\tau\\rangle=0$ sí que prova que el gradient és ortogonal al vector tangent. Tanmateix, no consta que $\\nabla f(a_1,a_2)\\neq0$. Per exemple, si $f\\equiv0$, aleshores $\\gamma=\\mathbb{R}^2$ i el gradient és nul, de manera que el quocient escrit no està definit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es normalitza el gradient sense haver suposat ni demostrat que sigui no nul. La conclusió correcta amb les hipòtesis disponibles és només $\\nabla f(a_1,a_2)\\perp u_\\tau$. Per afirmar que el gradient normalitzat és un vector normal unitari cal afegir $\\nabla f(a_1,a_2)\\neq0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3220,
+              "input_tokens": 2013,
+              "output_tokens": 263,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas dedueix l’ortogonalitat a partir del producte escalar nul, i és natural que un alumne intenti normalitzar el gradient per obtenir un vector normal unitari. És un descuit força típic no comprovar abans que \\(\\nabla f(a_1,a_2)\\neq 0\\), ja que si el gradient és nul aquesta normalització no està definida.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada prova correctament les fites, que són assolides, i tracta explícitament el cas \\(\\nabla f(a)=0\\), en què les expressions normalitzades dels apunts no estan definides. La demostració de l’ortogonalitat mitjançant una parametrització de la corba de nivell i la regla de la cadena és correcta.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8343,
+          "input_tokens": 1952,
+          "output_tokens": 1272,
+          "cached_tokens": 1949
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 6652,
+          "input_tokens": 2808,
+          "output_tokens": 599,
+          "cached_tokens": 1775
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431214.5637
+}

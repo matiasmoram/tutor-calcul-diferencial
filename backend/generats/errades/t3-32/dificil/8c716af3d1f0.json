@@ -1,0 +1,219 @@
+{
+  "id": "8c716af3d1f0",
+  "exercici": "t3-32",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Usar que $f$ s'anul·la a la diagonal",
+      "pas": "diagonal",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(t,t)$. Com que $g(t)=0$ per a tot $t$, tenim $g'(0)=0$.",
+        "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(t,t)$. Com que $g(t)=0$ per a tot $t$, tenim $g'(0)=0$.",
+        "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. Com que el mateix argument val per a tot $t$, el vector $\\nabla f(t,t)$ és constant al llarg de la diagonal."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$\\nabla f(t,t)$ és constant al llarg de la diagonal",
+        "inici": 178,
+        "fi": 229,
+        "tipus": "conclusio",
+        "explicacio": "La regla de la cadena només implica que $\\langle\\nabla f(t,t),(1,1)\\rangle=0$, no que el gradient mantingui el mateix mòdul al llarg de la diagonal. Per exemple, $f(x,y)=(x-y)(1+x)$ compleix totes les dades, però $\\nabla f(t,t)=(1+t,-1-t)$ no és constant.",
+        "correccio": "Cal concloure únicament que $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$.",
+        "pista": "Què diu exactament la regla de la cadena sobre les dues parcials en un punt $(t,t)$ qualsevol?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació de la regla de la cadena i la igualtat obtinguda a l'origen són correctes. L'únic error és la conclusió addicional que el gradient és constant al llarg de tota la diagonal.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que el mateix argument val per a tot $t$, el vector $\\nabla f(t,t)$ és constant al llarg de la diagonal.",
+            "defensa": "Aplicant el mateix argument en cada $t$ només s'obté $\\frac{\\partial f}{\\partial x}(t,t)+\\frac{\\partial f}{\\partial y}(t,t)=0$. Aquesta relació força $\\nabla f(t,t)$ a ser ortogonal a $(1,1)$, però no en fixa la magnitud. Per exemple, $f(x,y)=(x-y)(1+x)$ és de classe $\\mathcal C^1$, satisfà $f(t,t)=0$ i $\\frac{\\partial f}{\\partial x}(0,0)=1$, però $\\nabla f(t,t)=(1+t,-1-t)$, que no és constant. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $g'(t)=0$ per a tot $t$ només se segueix que les dues components del gradient sumen zero en cada punt de la diagonal. No se segueix que cadascuna sigui constant ni, per tant, que el gradient sigui constant al llarg de la diagonal."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29951,
+              "input_tokens": 5974,
+              "output_tokens": 3263,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4333,
+              "input_tokens": 4341,
+              "output_tokens": 553,
+              "cached_tokens": 4093
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 0+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 0$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$.",
+                "defensa": "Escrivint $g=f\\circ h$ amb $h(t)=(t,t)$, tenim $h'(0)=(1,1)$, perquè les derivades de les dues components $t$ són $1$, no $0$. Així, la regla de la cadena dona $g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. A més, de la igualtat escrita amb factors $0$ només s'obtindria $0=0$, que no implica cap relació entre les derivades parcials. La conclusió final és certa, però no se segueix del càlcul mostrat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han calculat incorrectament les derivades de les components de la parametrització $h(t)=(t,t)$: totes dues valen $1$. Per això, la fórmula correcta és $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)$. Amb els factors $0$ escrits al fragment, la conclusió posterior no està justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3947,
+              "input_tokens": 1229,
+              "output_tokens": 327,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de calcular $g'(0)$ amb la regla de la cadena, emprant les derivades de la corba $t\\mapsto(t,t)$, que són $(1,1)$. És força típic confondre els valors de la corba en $t=0$, és a dir, $(0,0)$, amb les seves derivades, tot i que aleshores la conclusió posterior ja no es dedueix de la igualtat escrita.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 0+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 0$») es veu sense entendre el pas: El pas havia de calcular $g'(0)$ amb la regla de la cadena, emprant les derivades de la corba $t\\mapsto(t,t)$, que són $(1,1)$. És força típic confondre els valors de la corba en $t=0$, és a dir, $(0,0)$, amb les seves derivades, tot i que aleshores la conclusió posterior ja no es dedueix de la igualtat escrita. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20951,
+              "input_tokens": 5978,
+              "output_tokens": 2176,
+              "cached_tokens": 5799
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3950,
+              "input_tokens": 4336,
+              "output_tokens": 479,
+              "cached_tokens": 4093
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que el mateix argument val per a tot $t$, el vector $\\nabla f(t,t)$ és constant al llarg de la diagonal.",
+                "defensa": "Aplicant el mateix argument en cada $t$ només s'obté $\\frac{\\partial f}{\\partial x}(t,t)+\\frac{\\partial f}{\\partial y}(t,t)=0$. Aquesta relació força $\\nabla f(t,t)$ a ser ortogonal a $(1,1)$, però no en fixa la magnitud. Per exemple, $f(x,y)=(x-y)(1+x)$ és de classe $\\mathcal C^1$, satisfà $f(t,t)=0$ i $\\frac{\\partial f}{\\partial x}(0,0)=1$, però $\\nabla f(t,t)=(1+t,-1-t)$, que no és constant. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $g'(t)=0$ per a tot $t$ només se segueix que les dues components del gradient sumen zero en cada punt de la diagonal. No se segueix que cadascuna sigui constant ni, per tant, que el gradient sigui constant al llarg de la diagonal."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4016,
+              "input_tokens": 1188,
+              "output_tokens": 357,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la regla de la cadena per deduir que la derivada direccional tangent a la diagonal és nul·la. És plausible que un alumne confongui aquesta anul·lació al llarg de tota la diagonal amb la constància del gradient, tot i que el que realment se'n dedueix és només \\(f_x(t,t)+f_y(t,t)=0\\).",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 34878,
+              "input_tokens": 5973,
+              "output_tokens": 3861,
+              "cached_tokens": 5799
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8399,
+              "input_tokens": 4394,
+              "output_tokens": 951,
+              "cached_tokens": 4093
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "amb $\\varphi'(0)=1$",
+                "defensa": "Cal comprovar aquesta derivada a partir de la definició. Com que $\\varphi(0)=0$, per a $t\\ne0$ el quocient incremental és $\\frac{\\varphi(t)-\\varphi(0)}{t}=1+\\frac12\\sin(\\log|t|)$. Aquest quocient no té límit quan $t\\to0$, de manera que $\\varphi'(0)$ no existeix. Per tant, la funció interior $t\\mapsto(\\varphi(t),\\varphi(t))$ no és diferenciable en $0$ i la regla de la cadena no es pot aplicar allí. És cert, independentment d'això, que $g(t)=0$ i, per tant, $g'(0)=0$, però això no valida el càlcul posterior mitjançant aquesta parametrització. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'afirmació $\\varphi'(0)=1$ és falsa: la derivada no existeix. En conseqüència, tampoc queda justificat aplicar en el fragment 2 la regla de la cadena a aquesta composició ni substituir les derivades de les dues components per $1$. La relació final entre les parcials és certa, però s'hauria d'obtenir amb la parametrització diferenciable usual $t\\mapsto(t,t)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2878,
+              "input_tokens": 1241,
+              "output_tokens": 237,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només necessitava parametritzar la diagonal amb $g(t)=f(t,t)$; introduir una reparametrització oscil·lant tan artificiosa no respon a cap necessitat del raonament. Un alumne difícilment triaria espontàniament aquesta $\\varphi$ i afirmaria que $\\varphi'(0)=1$, ja que el quocient incremental és $1+\\frac12\\sin(\\log|t|)$ i no té límit.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («amb $\\varphi'(0)=1$») és artificial: El pas només necessitava parametritzar la diagonal amb $g(t)=f(t,t)$; introduir una reparametrització oscil·lant tan artificiosa no respon a cap necessitat del raonament. Un alumne difícilment triaria espontàniament aquesta $\\varphi$ i afirmaria que $\\varphi'(0)=1$, ja que el quocient incremental és $1+\\frac12\\sin(\\log|t|)$ i no té límit. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Com que $\\frac{\\partial f}{\\partial x}(0,0)=1$, la relació anterior dona $\\frac{\\partial f}{\\partial y}(0,0)=-\\frac{\\partial f}{\\partial x}(0,0)=-1$. Per tant, $\\nabla f(0,0)=(1,-1)$."
+      ]
+    },
+    {
+      "titol": "Direcció de màxim creixement",
+      "pas": "maxim",
+      "fragments": [
+        "Per a qualsevol vector unitari $\\mathbf{v}$, la diferenciabilitat de $f$ implica $D_{\\mathbf{v}}f(0,0)=\\langle\\nabla f(0,0),\\mathbf{v}\\rangle$. Per la desigualtat de Cauchy-Schwarz, $D_{\\mathbf{v}}f(0,0)\\leq\\|\\nabla f(0,0)\\|\\,\\|\\mathbf{v}\\|=\\sqrt{1^2+(-1)^2}=\\sqrt2$.",
+        "La igualtat s'assoleix quan $\\mathbf{v}$ té el mateix sentit que el gradient, és a dir, $\\mathbf{v}=\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\frac{1}{\\sqrt2}(1,-1)$. Així, la direcció unitària demanada és $\\mathbf{v}=\\frac{1}{\\sqrt2}(1,-1)$ i la derivada direccional màxima val $\\sqrt2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Aplica adequadament la regla de la cadena, determina el gradient i utilitza la desigualtat de Cauchy-Schwarz per obtenir la direcció unitària de màxim creixement i el valor màxim de la derivada direccional.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3569,
+          "input_tokens": 3693,
+          "output_tokens": 520,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1394,
+          "input_tokens": 3948,
+          "output_tokens": 81,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431674.3510866
+}

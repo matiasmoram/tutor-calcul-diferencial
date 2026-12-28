@@ -1,0 +1,300 @@
+{
+  "id": "896ba6818bd8",
+  "exercici": "t3-7",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat fora de l'origen",
+      "pas": "continuitat_fora",
+      "fragments": [
+        "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són contínues. A més, $\\sqrt{x^2+y^2}>0$ sempre que $(x,y)\\neq(0,0)$.",
+        "Per l'àlgebra i la composició de funcions contínues, el quocient $f(x,y)=\\frac{x|y|}{\\sqrt{x^2+y^2}}$ és continu en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Per tant, $f$ és contínua fora de l'origen."
+      ],
+      "fragments_errats": [
+        "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són diferenciables a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i, per tant, contínues. A més, $\\sqrt{x^2+y^2}>0$ sempre que $(x,y)\\neq(0,0)$.",
+        "Per l'àlgebra i la composició de funcions contínues, el quocient $f(x,y)=\\frac{x|y|}{\\sqrt{x^2+y^2}}$ és continu en $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Per tant, $f$ és contínua fora de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són diferenciables a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$",
+        "inici": 0,
+        "fi": 135,
+        "tipus": "hipotesi",
+        "explicacio": "El conjunt $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ conté punts com $(1,0)$, on la funció $(x,y)\\mapsto |y|$ no és diferenciable. En efecte, la seva parcial respecte de $y$ exigiria el límit $\\lim_{t\\to0}|t|/t$, però els límits laterals són $1$ i $-1$.",
+        "correccio": "Cal dir que les tres funcions són contínues, no que siguin diferenciables en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+        "pista": "Repassa, per a cadascuna de les tres funcions, en quins punts té derivades parcials."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Les funcions $(x,y)\\mapsto x$, $(x,y)\\mapsto |y|$ i $(x,y)\\mapsto \\sqrt{x^2+y^2}$ són diferenciables a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$",
+            "gravetat": "error",
+            "explicacio": "El conjunt $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ conté punts com $(1,0)$, on la funció $(x,y)\\mapsto |y|$ no és diferenciable. En efecte, la seva parcial respecte de $y$ exigiria el límit $\\lim_{t\\to0}|t|/t$, però els límits laterals són $1$ i $-1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat a l'origen",
+      "pas": "continuitat_origen",
+      "fragments": [
+        "Per a $(x,y)\\neq(0,0)$, com que $|x|\\leq\\sqrt{x^2+y^2}$, tenim $|f(x,y)|=\\frac{|x||y|}{\\sqrt{x^2+y^2}}\\leq |y|$. Quan $(x,y)\\to(0,0)$, es compleix que $|y|\\to0$.",
+        "Pel teorema del sandvitx, $\\lim_{(x,y)\\to(0,0)}f(x,y)=0=f(0,0)$. Així, $f$ és contínua a l'origen i, juntament amb el cas anterior, és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat on y no és zero",
+      "pas": "diferenciable_fora_eix",
+      "fragments": [
+        "Si $y>0$, aleshores $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, mentre que si $y<0$, $f(x,y)=-\\frac{xy}{\\sqrt{x^2+y^2}}$. En cadascun d'aquests oberts el denominador és no nul i la funció és de classe $\\mathcal C^1$.",
+        "En efecte, escrivint $s=1$ si $y>0$ i $s=-1$ si $y<0$, s'obté $f_x=s\\frac{y^3}{(x^2+y^2)^{3/2}}$ i $f_y=s\\frac{x^3}{(x^2+y^2)^{3/2}}$, que són contínues en l'obert corresponent. Per la condició suficient de diferenciabilitat, $f$ és diferenciable en tot punt amb $y\\neq0$."
+      ]
+    },
+    {
+      "titol": "Punts de l'eix fora de l'origen",
+      "pas": "eix_sense_origen",
+      "fragments": [
+        "Fixem $(x_0,0)$ amb $x_0\\neq0$ i calculem la parcial respecte de $y$ mitjançant la definició: $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$. Si $t\\to0^+$, aquest quocient tendeix a $\\frac{x_0}{|x_0|}$, mentre que si $t\\to0^-$ tendeix a $-\\frac{x_0}{|x_0|}$.",
+        "Els dos límits laterals són diferents, de manera que $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix. Com que la diferenciabilitat implicaria l'existència de totes les derivades parcials, $f$ no és diferenciable en cap punt $(x_0,0)$ amb $x_0\\neq0$."
+      ],
+      "fragments_errats": [
+        "Fixem $(x_0,0)$ amb $x_0\\neq0$ i calculem la parcial respecte de $y$ mitjançant la definició: $\\frac{f(x_0,t)-f(x_0,0)}{t}=\\frac{x_0|t|}{t\\sqrt{x_0^2+t^2}}$. Si $t\\to0^+$, aquest quocient tendeix a $\\frac{x_0}{|x_0|}$, mentre que si $t\\to0^-$ tendeix a $-\\frac{x_0}{|x_0|}$.",
+        "Els dos límits laterals són diferents, de manera que $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix i, en particular, les parcials no són contínues en $(x_0,0)$. Per tant, no es compleixen les hipòtesis del Teorema 18 del Tema 3 i $f$ no és diferenciable en cap punt $(x_0,0)$ amb $x_0\\neq0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "no es compleixen les hipòtesis del Teorema 18 del Tema 3 i $f$ no és diferenciable",
+        "inici": 176,
+        "fi": 258,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El Teorema 18 del Tema 3 dona una condició suficient: si les seves hipòtesis fallen, no se'n pot deduir res. Per exemple, $g(x,y)=(x^2+y^2)\\sin\\frac{1}{\\sqrt{x^2+y^2}}$, amb $g(0,0)=0$, no té les parcials contínues a l'origen, però hi és diferenciable, perquè $\\frac{|g(x,y)|}{\\sqrt{x^2+y^2}}\\leq\\sqrt{x^2+y^2}\\to0$. Aquí $f$ no és diferenciable, però per una altra raó.",
+        "correccio": "La diferenciabilitat implica l'existència de totes les derivades parcials (Proposició 9 del Tema 3). Com que $\\frac{\\partial f}{\\partial y}(x_0,0)$ no existeix, $f$ no és diferenciable en $(x_0,0)$.",
+        "pista": "Quin sentit té la implicació del teorema que es cita?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "no es compleixen les hipòtesis del Teorema 18 del Tema 3 i $f$ no és diferenciable",
+            "gravetat": "error",
+            "explicacio": "El Teorema 18 del Tema 3 dona una condició suficient: si les seves hipòtesis fallen, no se'n pot deduir res. Per exemple, $g(x,y)=(x^2+y^2)\\sin\\frac{1}{\\sqrt{x^2+y^2}}$, amb $g(0,0)=0$, no té les parcials contínues a l'origen, però hi és diferenciable, perquè $\\frac{|g(x,y)|}{\\sqrt{x^2+y^2}}\\leq\\sqrt{x^2+y^2}\\to0$. Aquí $f$ no és diferenciable, però per una altra raó."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferenciabilitat a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "A l'origen, $f(t,0)=0$ i $f(0,t)=0$, de manera que $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$. Així, si $f$ fos diferenciable a l'origen, l'única candidata a diferencial seria l'aplicació nul·la $Df(0,0)=0$.",
+        "Amb aquesta candidata, la definició de diferenciabilitat exigiria $\\frac{|f(x,y)|}{\\sqrt{x^2+y^2}}=\\frac{|x||y|}{x^2+y^2}\\to0$. Tanmateix, sobre el camí $y=x$ aquest quocient val $\\frac{|x|^2}{2x^2}=\\frac12$ per a $x\\neq0$; equivalentment, el quocient sense valor absolut és $\\frac{x|x|}{2x^2}=\\pm\\frac12$.",
+        "Per tant, el límit requerit no és zero i $f$ no és diferenciable a $(0,0)$. En conclusió, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$."
+      ],
+      "fragments_errats": [
+        "A l'origen, $f(t,0)=0$ i $f(0,t)=0$, de manera que $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$. Així, si $f$ fos diferenciable a l'origen, l'única candidata a diferencial seria l'aplicació nul·la $Df(0,0)=0$.",
+        "Amb aquesta candidata, la definició de diferenciabilitat exigiria $\\frac{|f(x,y)|}{\\sqrt{x^2+y^2}}=\\frac{|x||y|}{x^2+y^2}\\to0$. Tanmateix, sobre el camí $y=x$ aquest quocient val $\\frac{|x|^2}{2x^2}=\\frac12$ per a $x\\neq0$; equivalentment, la derivada direccional en la direcció $(1,1)$ és $D_{(1,1)}f(0,0)=\\frac12$.",
+        "Per tant, el límit requerit no és zero i $f$ no és diferenciable a $(0,0)$. En conclusió, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "la derivada direccional en la direcció $(1,1)$ és $D_{(1,1)}f(0,0)=\\frac12$",
+        "inici": 240,
+        "fi": 315,
+        "tipus": "calcul",
+        "explicacio": "El valor $\\frac12$ correspon al quocient de la definició de diferenciabilitat sobre $y=x$, on es divideix per la norma $\\sqrt{2}|x|$, no a la derivada direccional en el vector $(1,1)$. En efecte, $f(t,t)=t/\\sqrt2$, de manera que $D_{(1,1)}f(0,0)=\\lim_{t\\to0}f(t,t)/t=1/\\sqrt2$.",
+        "correccio": "Sobre $y=x$, el que val $\\frac12$ és el quocient de la definició de diferenciabilitat; la derivada direccional és $D_{(1,1)}f(0,0)=\\frac{1}{\\sqrt2}$.",
+        "pista": "Quin valor obtens en substituir $(x,y)=t(1,1)$ a $f$, simplificar $f(t,t)$ i dividir després per $t$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La resolució és correcta excepte pel valor de la derivada direccional en la direcció $(1,1)$. La conclusió sobre la no diferenciabilitat a l'origen i el conjunt exacte de punts de diferenciabilitat és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "equivalentment, la derivada direccional en la direcció $(1,1)$ és $D_{(1,1)}f(0,0)=\\frac12$.",
+            "defensa": "El valor $\\frac12$ sí que s'obté per a la direcció unitària $u=(1,1)/\\sqrt2$. Tanmateix, per a la direcció escrita $(1,1)$, $f(t,t)=t/\\sqrt2$ i, per tant, $D_{(1,1)}f(0,0)=\\lim_{t\\to0}f(t,t)/t=1/\\sqrt2$. La defensa no aguanta perquè el vector indicat no és el vector unitari diagonal.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós la direcció $(1,1)$ amb la direcció unitària $(1,1)/\\sqrt2$. La derivada direccional en la direcció $(1,1)$ val $1/\\sqrt2$, no $1/2$. Això no invalida la prova principal: el quocient de la definició de diferenciabilitat val $1/2$ sobre $y=x$ i, per tant, no tendeix a zero."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17502,
+              "input_tokens": 6842,
+              "output_tokens": 1906,
+              "cached_tokens": 6669
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8038,
+              "input_tokens": 5537,
+              "output_tokens": 682,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que, a més, el quocient està acotat superiorment per $\\frac12$, se'n dedueix que el límit val $\\frac12$",
+                "defensa": "La fita és correcta, ja que $2|x||y|\\leq x^2+y^2$ implica $0\\leq \\frac{|x||y|}{x^2+y^2}\\leq\\frac12$, i sobre $y=x$ el quocient val $\\frac12$. Tanmateix, una fita superior assolida en un camí no determina el límit. De fet, sobre $y=0$ el quocient val $0$, mentre que sobre $y=x$ val $\\frac12$. Per tant, el límit no existeix i la defensa de l'afirmació que val $\\frac12$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals deduir que el límit bidimensional val $\\frac12$. La fita només dona un màxim global, no una convergència cap a aquest valor. Els camins $y=0$ i $y=x$ donen respectivament $0$ i $\\frac12$. Això no perjudica la conclusió final: el valor constant $\\frac12$ sobre $y=x$ ja demostra que el quocient no tendeix a $0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 8945,
+              "input_tokens": 2268,
+              "output_tokens": 855,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta determinar el límit global a partir del valor en un camí i d'una cota superior. És una confusió força habitual: un alumne pot creure que assolir la cota $\\frac12$ sobre $y=x$ obliga el quocient a tendir-hi, tot i que només calia provar que no tendia a zero.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28640,
+              "input_tokens": 6838,
+              "output_tokens": 3129,
+              "cached_tokens": 6669
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9558,
+              "input_tokens": 5534,
+              "output_tokens": 1027,
+              "cached_tokens": 4365
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Tanmateix, sobre la successió $(x_n,y_n)=(1+\\frac1n,1+\\frac1n)$ aquest quocient val $\\frac{(1+\\frac1n)^2}{2(1+\\frac1n)^2}=\\frac12$ per a $n\\geq1$",
+                "defensa": "El quocient val efectivament $1/2$ en tots els punts indicats. No obstant això, $(1+1/n,1+1/n)\\to(1,1)$, no pas a $(0,0)$. Per estudiar el límit a l'origen cal emprar punts que tendeixin a l'origen. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La successió triada no tendeix a l'origen i, per tant, no permet refutar que el quocient tendeixi a zero quan $(x,y)\\to(0,0)$. Es podria corregir, per exemple, prenent $(x_n,y_n)=(1/n,1/n)$, sobre la qual el quocient també val $1/2$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, el límit requerit no és zero i $f$ no és diferenciable a $(0,0)$. En conclusió, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$.",
+                "defensa": "Les dues afirmacions són matemàticament certes: sobre el camí $y=x$ el quocient val $1/2$ en valor absolut, i les parts anteriors ja han resolt tots els altres punts. Però aquest camí o una successió que tendeixi a l'origen no s'ha emprat correctament en el fragment anterior; la successió escrita tendeix a $(1,1)$. Així, amb el raonament presentat, la conclusió sobre l'origen no queda demostrada. La defensa no aguanta com a deducció del text.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La no-diferenciabilitat a l'origen i, en conseqüència, la caracterització final depenen del contraexemple seqüencial incorrecte del fragment 2. Les conclusions són certes, però no se segueixen de l'argument escrit."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4208,
+              "input_tokens": 2253,
+              "output_tokens": 362,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de trobar una successió que convergís a l'origen i sobre la qual el quocient no tendís a zero. Confondre \\(1+\\frac1n\\) amb una successió que tendeix a zero és possible, però força menys natural que triar directament \\(\\frac1n\\), de manera que l'error resulta una mica forçat.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («sobre la successió $(x_n,y_n)=(1+\\frac1n,1+\\frac1n)$») és artificial: El pas havia de trobar una successió que convergís a l'origen i sobre la qual el quocient no tendís a zero. Confondre \\(1+\\frac1n\\) amb una successió que tendeix a zero és possible, però força menys natural que triar directament \\(\\frac1n\\), de manera que l'error resulta una mica forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38053,
+              "input_tokens": 6837,
+              "output_tokens": 3920,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5840,
+              "input_tokens": 5509,
+              "output_tokens": 690,
+              "cached_tokens": 4365
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "equivalentment, la derivada direccional en la direcció $(1,1)$ és $D_{(1,1)}f(0,0)=\\frac12$.",
+                "defensa": "El valor $\\frac12$ sí que s'obté per a la direcció unitària $u=(1,1)/\\sqrt2$. Tanmateix, per a la direcció escrita $(1,1)$, $f(t,t)=t/\\sqrt2$ i, per tant, $D_{(1,1)}f(0,0)=\\lim_{t\\to0}f(t,t)/t=1/\\sqrt2$. La defensa no aguanta perquè el vector indicat no és el vector unitari diagonal.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la direcció $(1,1)$ amb la direcció unitària $(1,1)/\\sqrt2$. La derivada direccional en la direcció $(1,1)$ val $1/\\sqrt2$, no $1/2$. Això no invalida la prova principal: el quocient de la definició de diferenciabilitat val $1/2$ sobre $y=x$ i, per tant, no tendeix a zero."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5479,
+              "input_tokens": 2239,
+              "output_tokens": 573,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta reinterpretar el quocient de la definició de diferenciabilitat restringit al camí $y=x$ com una derivada direccional. És una confusió molt típica: l'alumne identifica directament el valor $\\frac12$ del quocient radial amb $D_{(1,1)}f(0,0)$, sense tenir en compte la parametrizació de la direcció.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica la continuïtat a tot el domini, la diferenciabilitat quan y és no nul i la manca de diferenciabilitat en tots els punts de l'eix y=0, inclòs l'origen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10373,
+          "input_tokens": 4009,
+          "output_tokens": 1510,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1937,
+          "input_tokens": 4805,
+          "output_tokens": 165,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431738.3958313
+}

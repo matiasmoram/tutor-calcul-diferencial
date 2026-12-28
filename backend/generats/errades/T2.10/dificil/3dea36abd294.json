@@ -1,0 +1,409 @@
+{
+  "id": "3dea36abd294",
+  "exercici": "T2.10",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i $(a,b)\\in D'$. Suposem que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$.",
+        "Aleshores, per a tota funció real i contínua $g$, definida en un entorn d'$a$ i tal que $g(a)=b$, es compleix $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "fragments_errats": [
+        "Siguin $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i $(a,b)\\in D'$. Suposem que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$.",
+        "Aleshores, per a tota funció real $g$, contínua en algun entorn perforat d'$a$, definida en un entorn d'$a$ i tal que $g(a)=b$, es compleix $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "funció real $g$, contínua en algun entorn perforat d'$a$",
+        "inici": 22,
+        "fi": 78,
+        "tipus": "hipotesi",
+        "explicacio": "Prenem $D=\\mathbb{R}^2$, $(a,b)=(0,0)$ i $F(x,y)=y$, de manera que $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$. La funció $g(0)=0$ i $g(x)=1$ si $x\\ne0$ és contínua en un entorn perforat de $0$, però $F(x,g(x))=1$ per a $x\\ne0$ i, per tant, el límit pel camí no és $0$.",
+        "correccio": "Els apunts exigeixen que $g$ sigui contínua en un entorn d'$a$ i que $g(a)=b$; en particular, ha de ser contínua en $a$.",
+        "pista": "En la demostració, quina relació cal entre els valors $g(x)$, per a $x$ proper a $a$, i el punt $b$? D'on surt?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè substitueix la continuïtat de $g$ en un entorn d'$a$ per la continuïtat només en un entorn perforat. Cal exigir continuïtat també en $a$ o, equivalentment per a la prova, imposar explícitament que $\\lim_{x\\to a}g(x)=b$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "contínua en algun entorn perforat d'$a$",
+            "defensa": "Que $g$ sigui contínua en un entorn perforat d'$a$ i que $g(a)=b$ no garanteix que $g(x)\\to b$ quan $x\\to a$. Per exemple, prenent $a=b=0$, es pot definir $g(0)=0$ i $g(x)=1$ per a $x\\ne0$. Aquesta funció és contínua en qualsevol entorn perforat de $0$, però no tendeix a $0$. Si $D=\\mathbb{R}^2$ i $F(x,y)=y$, aleshores $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$, mentre que $F(x,g(x))=1$ per a $x\\ne0$ i, per tant, $\\lim_{x\\to0}F(x,g(x))=1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha afeblit la hipòtesi dels apunts: cal que $g$ sigui contínua en un entorn d'$a$, inclòs el punt $a$, de manera que $g(x)\\to g(a)=b$. La continuïtat només en un entorn perforat, fins i tot juntament amb $g(a)=b$, no assegura aquesta convergència i fa fals l'enunciat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12522,
+              "input_tokens": 4143,
+              "output_tokens": 1340,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6603,
+              "input_tokens": 2241,
+              "output_tokens": 691,
+              "cached_tokens": 2036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tal que $g(a)\\leq b$",
+                "defensa": "La desigualtat $g(a)\\leq b$ no garanteix que el camí passi per $(a,b)$. Per exemple, prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$, $F(x,y)=y$ i $g(x)=-1$, tenim $g(0)=-1\\leq0$ i $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$, però $\\lim_{x\\to0}F(x,g(x))=-1\\neq0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Cal exigir $g(a)=b$, no pas $g(a)\\leq b$. Amb la desigualtat, el camí pot no aproximar-se a $(a,b)$ i, per tant, el límit de $F$ en aquest punt no permet deduir el límit de la composició."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2919,
+              "input_tokens": 1112,
+              "output_tokens": 231,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas restringeix el límit a una corba que ha d'apropar-se a $(a,b)$, de manera que cal imposar $g(a)=b$. Substituir aquesta igualtat per $g(a)\\leq b$ és una debilitació poc motivada i sembla més un canvi arbitrari de símbol que un error típic del raonament.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («tal que $g(a)\\leq b$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («tal que $g(a)\\leq b$») és artificial: El pas restringeix el límit a una corba que ha d'apropar-se a $(a,b)$, de manera que cal imposar $g(a)=b$. Substituir aquesta igualtat per $g(a)\\leq b$ és una debilitació poc motivada i sembla més un canvi arbitrari de símbol que un error típic del raonament. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16609,
+              "input_tokens": 4142,
+              "output_tokens": 1842,
+              "cached_tokens": 3978
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8554,
+              "input_tokens": 2248,
+              "output_tokens": 927,
+              "cached_tokens": 2036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La hipòtesi anterior es compleix si i només si per a tota funció real i contínua $g$, definida en un entorn d'$a$ i tal que $g(a)=b$, es compleix $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$.",
+                "defensa": "La implicació directa sí que és certa: l'existència del límit de $F$ implica el mateix límit sobre qualsevol camí admissible. Tanmateix, la implicació recíproca no es pot defensar, perquè aquests camins són gràfiques respecte de $x$ i no detecten l'aproximació vertical amb $x=a$. Per exemple, amb $D=\\mathbb{R}^2$, $(a,b)=(0,0)$ i $F(x,y)=1$ si $x=0$ i $y\\neq0$, i $F(x,y)=0$ altrament, per a tota $g$ contínua amb $g(0)=0$ es té $F(x,g(x))=0$ quan $x\\neq0$ i, per tant, $\\lim_{x\\to0}F(x,g(x))=0$. En canvi, sobre la recta vertical, $F(0,y)=1$ per a $y\\neq0$, de manera que el límit bidimensional no és $0$ ni existeix. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la implicació de la proposició per una equivalència. Comprovar el límit sobre totes les gràfiques contínues $y=g(x)$ amb $g(a)=b$ és una condició necessària, però no suficient, perquè no controla aproximacions verticals amb $x=a$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4445,
+              "input_tokens": 1128,
+              "output_tokens": 309,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el criteri de restricció del límit a gràfiques contínues, però l'alumne converteix una condició necessària en una equivalència. És una confusió molt típica en límits de diverses variables: creure que comprovar totes aquestes trajectòries és suficient per garantir el límit.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («es compleix si i només si per a tota funció real i contínua $g$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10710,
+              "input_tokens": 4142,
+              "output_tokens": 1343,
+              "cached_tokens": 3978
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8003,
+              "input_tokens": 2248,
+              "output_tokens": 855,
+              "cached_tokens": 2036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "contínua en algun entorn perforat d'$a$",
+                "defensa": "Que $g$ sigui contínua en un entorn perforat d'$a$ i que $g(a)=b$ no garanteix que $g(x)\\to b$ quan $x\\to a$. Per exemple, prenent $a=b=0$, es pot definir $g(0)=0$ i $g(x)=1$ per a $x\\ne0$. Aquesta funció és contínua en qualsevol entorn perforat de $0$, però no tendeix a $0$. Si $D=\\mathbb{R}^2$ i $F(x,y)=y$, aleshores $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$, mentre que $F(x,g(x))=1$ per a $x\\ne0$ i, per tant, $\\lim_{x\\to0}F(x,g(x))=1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha afeblit la hipòtesi dels apunts: cal que $g$ sigui contínua en un entorn d'$a$, inclòs el punt $a$, de manera que $g(x)\\to g(a)=b$. La continuïtat només en un entorn perforat, fins i tot juntament amb $g(a)=b$, no assegura aquesta convergència i fa fals l'enunciat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3062,
+              "input_tokens": 1127,
+              "output_tokens": 232,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ha de garantir que $(x,g(x))\\to(a,b)$ quan $x\\to a$, cosa que exigeix que $g(x)\\to b$; la continuïtat només en un entorn perforat no ho assegura. És una confusió força habitual entre ser contínua prop d'$a$ i ser contínua en $a$, especialment perquè també s'imposa $g(a)=b$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació de les estimacions",
+      "pas": "",
+      "fragments": [
+        "Com que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, per a tot $\\varepsilon>0$ existeix $\\delta_1(\\varepsilon)>0$ tal que, si $0<\\|(x,y)-(a,b)\\|<\\delta_1(\\varepsilon)$, aleshores $\\|F(x,y)-L\\|<\\varepsilon$.",
+        "Com que $g$ és contínua en $a$ i $g(a)=b$, tenim $\\displaystyle\\lim_{x\\to a}g(x)=b$; per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$. Així, han quedat establertes les dues estimacions que utilitzarem."
+      ],
+      "fragments_errats": [
+        "Com que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, per a tot $\\varepsilon>0$ existeix $\\delta_1(\\varepsilon)>0$ tal que, si $0<\\|(x,y)-(a,b)\\|<\\delta_1(\\varepsilon)$, aleshores $\\|F(x,y)-L\\|<\\varepsilon$.",
+        "Com que $g$ és contínua en $a$ i $g(a)=b$, tenim $\\displaystyle\\lim_{x\\to a}g(x)=b$; per tant, per a tot $\\eta>0$ podem prendre $\\delta_2(\\eta)=\\eta$ de manera que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$. Així, han quedat establertes les dues estimacions que utilitzarem."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "podem prendre $\\delta_2(\\eta)=\\eta$",
+        "inici": 114,
+        "fi": 149,
+        "tipus": "pas_injustificat",
+        "explicacio": "La continuïtat només assegura l'existència d'algun radi $\\delta_2(\\eta)$, no que es pugui triar igual a $\\eta$. Per exemple, si $a=b=0$ i $g(x)=\\sqrt{|x|}$, amb $\\eta=1/4$ i $x=1/16$ tenim $0<|x|<\\eta$, però $|g(x)|=\\eta$, de manera que l'estimació estricta no es compleix.",
+        "correccio": "Els apunts afirmen que, per a tot $\\eta>0$, existeix un radi $\\delta_2(\\eta)>0$ tal que $0<|x-a|<\\delta_2(\\eta)$ implica $|g(x)-b|<\\eta$; aquest radi depèn del comportament de $g$ i no ha de coincidir amb $\\eta$.",
+        "pista": "Què assegura la definició de continuïtat sobre el radi $\\delta_2(\\eta)$, i de què pot dependre aquest radi?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La primera estimació i l'ús de la continuïtat per obtenir $\\lim_{x\\to a}g(x)=b$ són correctes. L'únic error de fons és imposar injustificadament $\\delta_2(\\eta)=\\eta$ en lloc de prendre algun radi proporcionat per la continuïtat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a tot $\\eta>0$ podem prendre $\\delta_2(\\eta)=\\eta$",
+            "defensa": "La continuïtat només garanteix l'existència d'algun $\\delta_2(\\eta)>0$, que pot ser més petit que $\\eta$. La tria proposada no funciona en general: si $a=b=0$ i $g(x)=2x$, per a $\\eta=1$ podem prendre $x=3/4$; aleshores $0<|x-a|<\\delta_2(1)=1$, però $|g(x)-b|=3/2\\not<1$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De la continuïtat de $g$ en $a$ no es dedueix que es pugui triar $\\delta_2(\\eta)=\\eta$. Només es pot afirmar que, per a cada $\\eta>0$, existeix algun $\\delta_2(\\eta)>0$ amb la implicació indicada."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, han quedat establertes les dues estimacions que utilitzarem.",
+            "defensa": "La primera estimació sí que ha quedat establerta. La segona també ho estaria si s'hagués triat un radi $\\delta_2(\\eta)$ proporcionat per la continuïtat, però no queda justificada amb la tria concreta $\\delta_2(\\eta)=\\eta$. Per tant, la defensa no aguanta amb el text escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error anterior: la segona estimació no ha quedat establerta amb el radi que s'ha proposat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 21262,
+              "input_tokens": 4147,
+              "output_tokens": 2195,
+              "cached_tokens": 3978
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9676,
+              "input_tokens": 2440,
+              "output_tokens": 933,
+              "cached_tokens": 2036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per a tot $\\eta>0$ podem prendre $\\delta_2(\\eta)=\\eta$",
+                "defensa": "La continuïtat només garanteix l'existència d'algun $\\delta_2(\\eta)>0$, que pot ser més petit que $\\eta$. La tria proposada no funciona en general: si $a=b=0$ i $g(x)=2x$, per a $\\eta=1$ podem prendre $x=3/4$; aleshores $0<|x-a|<\\delta_2(1)=1$, però $|g(x)-b|=3/2\\not<1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De la continuïtat de $g$ en $a$ no es dedueix que es pugui triar $\\delta_2(\\eta)=\\eta$. Només es pot afirmar que, per a cada $\\eta>0$, existeix algun $\\delta_2(\\eta)>0$ amb la implicació indicada."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, han quedat establertes les dues estimacions que utilitzarem.",
+                "defensa": "La primera estimació sí que ha quedat establerta. La segona també ho estaria si s'hagués triat un radi $\\delta_2(\\eta)$ proporcionat per la continuïtat, però no queda justificada amb la tria concreta $\\delta_2(\\eta)=\\eta$. Per tant, la defensa no aguanta amb el text escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error anterior: la segona estimació no ha quedat establerta amb el radi que s'ha proposat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2666,
+              "input_tokens": 1390,
+              "output_tokens": 195,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar la definició de continuïtat per obtenir algun \\(\\delta_2\\) dependent de \\(\\eta\\), no pas identificar-los. És molt típic que un alumne confongui els dos paràmetres i prengui \\(\\delta_2=\\eta\\) sense que la continuïtat ho garanteixi.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 26451,
+              "input_tokens": 4146,
+              "output_tokens": 2627,
+              "cached_tokens": 3978
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6974,
+              "input_tokens": 2433,
+              "output_tokens": 883,
+              "cached_tokens": 2430
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "existeix $\\delta_2>0$ tal que, per a tot $\\eta>0$, si $0<|x-a|<\\delta_2$, aleshores $|g(x)-b|<\\eta$",
+                "defensa": "La continuïtat de $g$ en $a$ permet afirmar que, per a cada $\\eta>0$, existeix un radi $\\delta_2(\\eta)>0$ amb la propietat indicada. No permet escollir un únic $\\delta_2$ que funcioni simultàniament per a tot $\\eta>0$. Per exemple, si $g(x)=b+|x-a|$ i es fixa qualsevol $\\delta_2>0$, prenent $x$ amb $0<|x-a|<\\delta_2$ i després $\\eta<|x-a|$, la desigualtat $|g(x)-b|<\\eta$ falla. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat incorrectament els quantificadors. La formulació correcta és: per a tot $\\eta>0$, existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$. Tal com està escrit, s'exigeix una propietat molt més forta, que en general només podria complir-se si $g(x)=b$ en un entorn perforat d'$a$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, han quedat establertes les dues estimacions que utilitzarem.",
+                "defensa": "La primera estimació sí que ha quedat establerta, però la segona no, perquè conté l'ordre incorrecte dels quantificadors. Per tant, no es pot afirmar que totes dues estimacions necessàries hagin quedat demostrades tal com estan escrites. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Aquesta conclusió hereta l'error anterior: la segona estimació només queda establerta després d'escriure correctament la dependència $\\delta_2=\\delta_2(\\eta)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2017,
+              "input_tokens": 1391,
+              "output_tokens": 161,
+              "cached_tokens": 1388
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar la definició de continuïtat de $g$ en $a$, fent dependre $\\delta_2$ de la tolerància $\\eta$. Intercanviar els quantificadors i pretendre un únic $\\delta_2$ vàlid per a tot $\\eta>0$ és un error molt típic en aquest pas.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10811,
+              "input_tokens": 4145,
+              "output_tokens": 1407,
+              "cached_tokens": 3978
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6934,
+              "input_tokens": 2433,
+              "output_tokens": 732,
+              "cached_tokens": 2036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "existeix $\\delta_2>0$ tal que, per a tot $\\eta>0$, si $0<|x-a|<\\delta_2$, aleshores $|g(x)-b|<\\eta$",
+                "defensa": "Es podria defensar si $g(x)=b$ en algun entorn perforat d'$a$, perquè aleshores una mateixa $\\delta_2$ serviria per a qualsevol $\\eta>0$. Però això no se segueix de la continuïtat. Per exemple, $g(x)=b+(x-a)$ és contínua en $a$ i compleix $g(a)=b$, però cap $\\delta_2>0$ serveix simultàniament per a tot $\\eta>0$: triant $x$ amb $0<|x-a|<\\delta_2$ i després $0<\\eta<|x-a|$, resulta $|g(x)-b|=|x-a|>\\eta$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat els quantificadors i s'ha fet $\\delta_2$ independent de $\\eta$. De $\\lim_{x\\to a}g(x)=b$ només es dedueix que, per a tot $\\eta>0$, existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2910,
+              "input_tokens": 1391,
+              "output_tokens": 190,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas tradueix la continuïtat de $g$ en una estimació $\\eta$-$\\delta$. Intercanviar l'ordre dels quantificadors i triar un únic $\\delta_2$ per a tot $\\eta>0$ és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («existeix $\\delta_2>0$ tal que, per a tot $\\eta>0$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció del radi",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\varepsilon>0$ i definim $\\displaystyle\\delta=\\min\\left\\{\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}},\\ \\delta_2\\left(\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}}\\right)\\right\\}$.",
+        "Si $0<|x-a|<\\delta$, aleshores $|x-a|<\\delta_1(\\varepsilon)/\\sqrt{2}$ i, per la continuïtat de $g$, també $|g(x)-b|<\\delta_1(\\varepsilon)/\\sqrt{2}$. En conseqüència, $\\displaystyle 0<\\|(x,g(x))-(a,b)\\|=\\sqrt{(x-a)^2+(g(x)-b)^2}<\\delta_1(\\varepsilon)$, i així hem establert que el punt del camí pertany a l'entorn requerit."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Aplicant la definició del límit de $F$ al punt $(x,g(x))$, obtenim que, si $0<|x-a|<\\delta$, aleshores $\\|F(x,g(x))-L\\|<\\varepsilon$.",
+        "Per tant, $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$, que és el que volíem establir."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració reprodueix correctament l'argument epsilon-delta, sense diferències matemàtiques ni errors.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8135,
+          "input_tokens": 1624,
+          "output_tokens": 932,
+          "cached_tokens": 1621
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3456,
+          "input_tokens": 2159,
+          "output_tokens": 239,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798433306.4305274
+}

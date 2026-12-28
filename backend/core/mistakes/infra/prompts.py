@@ -294,11 +294,11 @@ def verification_user(source: MistakeSource, fragments: list[str], statement_fra
 
 def grading_user(text: GradableText, annotations: list[LocatedAnnotation]) -> str:
     mistakes = "\n".join(
-        f"[{e.id}] fragment {e.fragment}, «{e.quote}»: {e.explanation} (correcció: {e.correction})"
+        f"[{e.id}] paràgraf {e.fragment}, «{e.quote}»: {e.explanation} (correcció: {e.correction})"
         for e in text.mistakes
     )
     notes = "\n".join(
-        f"[{a.key}] fragment {a.fragment}, subratllat «{a.text}» — "
+        f"[{a.key}] paràgraf {a.fragment}, subratllat «{a.text}» — "
         f"comentari: {quoted(a.comment) if a.comment else '(sense comentari)'} — candidats: {a.candidates or 'cap'}"
         for a in annotations
     )

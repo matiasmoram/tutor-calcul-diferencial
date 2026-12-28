@@ -116,10 +116,10 @@ class MistakePartAlreadyGradedException(MistakesException):
 
 
 class MistakePartsUnavailableException(MistakesException):
-    """A source that cannot be split into at least 2 parts: only the whole-document layout is offered."""
+    """A source that cannot be split into at least 2 parts, so it has no step-by-step document."""
 
     def __init__(self, source_id: str) -> None:
-        super().__init__("Aquest exercici no es pot fer pas a pas: només té una part. Fes-lo en document sencer.", 422)
+        super().__init__("Aquest exercici no es pot fer pas a pas: només té una part. Tria'n un altre.", 422)
         self.source_id = source_id
 
 

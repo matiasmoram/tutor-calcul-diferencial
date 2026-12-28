@@ -1,5 +1,7 @@
 import asyncio
 import random
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 
 from loguru import logger
@@ -31,6 +33,7 @@ from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_source import MistakeSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
 from core.shared.domain.clock import Clock
+from core.shared.llm.client import LLMError, LLMQuotaExhaustedError, LLMUsageLimitError
 
 PROPOSALS = 3  # errors proposed at once for a part: the most plausible one is kept
 
@@ -49,13 +52,21 @@ class _Proposal:
 
 
 @dataclass(frozen=True)
-class _Chain:
-    """One of the k parts after its swaps: its error, or the verified one that the judge would rather not see (`spare`),
-    or why it has none."""
+class _Kept:
+    """The best verified error of a round, on its part."""
 
     part: int
-    flawed: FlawedPart | None
-    spare: FlawedPart | None
+    flawed: FlawedPart
+    plausibility: int
+
+
+@dataclass(frozen=True)
+class _Chain:
+    """One of the k parts after its swaps: its error, or the best verified one that the judge would rather not see
+    (`spare`), or why it has none."""
+
+    error: _Kept | None
+    spare: _Kept | None
     failures: list[str]
 
 
@@ -105,7 +116,7 @@ class PartedMistakeExerciseGenerator:
         # Decided before the chains run in parallel: each corrupter prefers a distinct kind.
         theory = isinstance(source, TheorySource)
         plans = [plan_corruptions(self._rng, chosen, theory) for _ in range(PROPOSALS)]
-        try:
+        with _raising_the_first_failure():
             async with asyncio.TaskGroup() as group:
                 tasks = [
                     group.create_task(
@@ -121,16 +132,14 @@ class PartedMistakeExerciseGenerator:
                     )
                     for part in chosen
                 ]
-        except ExceptionGroup as e:
-            # One chain failed and the others were cancelled: its exception is the generation's.
-            raise e.exceptions[0] from None
         chains = [t.result() for t in tasks]
-        flawed = {c.part: c.flawed for c in chains if c.flawed is not None}
+        flawed = {c.error.part: c.error.flawed for c in chains if c.error}
         # Better a dull error than no exercise, or than a theory item whose statement has none.
-        for c in chains:
-            if c.spare is not None and (not flawed or _is_statement(source, c.part)):
-                flawed.setdefault(c.part, c.spare)
-        failures = [reason for c in chains if c.flawed is None for reason in c.failures]
+        spares = [c.spare for c in chains if c.spare]
+        statement = [s for s in spares if _is_statement(source, s.part)]
+        best = sorted(spares, key=lambda s: -s.plausibility)[:1]
+        flawed |= {s.part: s.flawed for s in statement or ([] if flawed else best)}
+        failures = [reason for c in chains if c.error is None for reason in c.failures]
         if not flawed or (theory and 1 not in flawed):
             raise MistakeGenerationFailedException(MAX_ATTEMPTS, failures)
         if failures:
@@ -203,24 +212,26 @@ class PartedMistakeExerciseGenerator:
         """Rounds of proposals until one is good: each on another part of the reserve, which the k chains share, or on
         the statement again while it has no verified one."""
         failures: list[str] = []
-        spare: tuple[int, FlawedPart] | None = None
+        spare: _Kept | None = None
         rounds = 0
         while True:
             rounds += 1
             proposals = await self._proposals(source, resolution, difficulty, part, plans)
-            attempts = [p.attempt for p in proposals]
-            verified = sorted((p for p in proposals if not p.problems), key=lambda p: (bool(p.weak), -p.plausibility))
-            if verified and not verified[0].weak:
-                return _Chain(part, _flawed(verified[0], attempts), None, failures)
+            best = min(
+                (p for p in proposals if not p.problems), key=lambda p: (bool(p.weak), -p.plausibility), default=None
+            )
+            kept = best and _Kept(part, _flawed(best, [p.attempt for p in proposals]), best.plausibility)
+            if best and not best.weak:
+                return _Chain(kept, None, failures)
             for p in proposals:
                 failures += _reasons(f"part {part}", p.attempt.attempt, p.problems + p.weak)
-            if verified and spare is None:
-                spare = part, _flawed(verified[0], attempts)
+            if kept and (spare is None or kept.plausibility > spare.plausibility):
+                spare = kept
             if swappable and reserve:
                 logger.info("mistakes: part {} of {} failed, trying part {}", part, source.id, reserve[0])
                 part = reserve.pop(0)
             elif swappable or spare is not None or rounds == MAX_ATTEMPTS:
-                return _Chain(spare[0] if spare else part, None, spare[1] if spare else None, failures)
+                return _Chain(None, spare, failures)
 
     async def _proposals(
         self,
@@ -230,12 +241,25 @@ class PartedMistakeExerciseGenerator:
         part: int,
         plans: list[CorruptionPlan],
     ) -> list[_Proposal]:
-        async with asyncio.TaskGroup() as group:
-            tasks = [
-                group.create_task(self._proposal(source, resolution, difficulty, part, plan, k))
-                for k, plan in enumerate(plans, 1)
-            ]
-        return [t.result() for t in tasks]
+        """One round. A proposal whose model call fails is lost, and only a round that loses them all fails."""
+
+        async def attempted(plan: CorruptionPlan, number: int) -> _Proposal | LLMError:
+            try:
+                return await self._proposal(source, resolution, difficulty, part, plan, number)
+            except (LLMQuotaExhaustedError, LLMUsageLimitError):
+                raise  # the other calls would fail too
+            except LLMError as e:
+                logger.warning("mistakes: proposal {} for part {} of {} lost: {}", number, part, source.id, e)
+                return e
+
+        with _raising_the_first_failure():
+            async with asyncio.TaskGroup() as group:
+                tasks = [group.create_task(attempted(plan, k)) for k, plan in enumerate(plans, 1)]
+        outcomes = [t.result() for t in tasks]
+        proposals = [o for o in outcomes if isinstance(o, _Proposal)]
+        if not proposals:
+            raise next(o for o in outcomes if isinstance(o, LLMError))
+        return proposals
 
     async def _proposal(
         self,
@@ -257,10 +281,13 @@ class PartedMistakeExerciseGenerator:
             attempt = GenerationAttempt(attempt=number, generation=generation_call, validation=check.problems)
             return _Proposal(attempt, check.problems, [], check.flawed_fragments)
         shown = clean.model_copy(update={"fragments": check.flawed_fragments})
-        (report, verification_call), (judgement, judgement_call) = await asyncio.gather(
-            self._part_verifier.verify(source, earlier, shown),
-            self._judge.judge(earlier, clean, check.flawed_fragments, check.mistake.quote),
-        )
+        with _raising_the_first_failure():
+            async with asyncio.TaskGroup() as group:
+                checked = group.create_task(self._part_verifier.verify(source, earlier, shown))
+                judged = group.create_task(
+                    self._judge.judge(earlier, clean, check.flawed_fragments, check.mistake.quote)
+                )
+        (report, verification_call), (judgement, judgement_call) = checked.result(), judged.result()
         problems, by_recall = (
             part_verification_problems(
                 check.mistake,
@@ -287,6 +314,16 @@ class PartedMistakeExerciseGenerator:
             discrepancies=problems + weak,
         )
         return _Proposal(attempt, problems, weak, check.flawed_fragments, check.mistake, report, judgement.plausibility)
+
+
+@contextmanager
+def _raising_the_first_failure() -> Iterator[None]:
+    """Around a task group: once a task fails and the others are cancelled, its exception is raised as it was, so that
+    whoever handles it does not need to know what ran in parallel."""
+    try:
+        yield
+    except ExceptionGroup as e:
+        raise e.exceptions[0] from None
 
 
 def _flawed(proposal: _Proposal, attempts: list[GenerationAttempt]) -> FlawedPart:

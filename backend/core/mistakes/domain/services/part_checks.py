@@ -314,7 +314,7 @@ MIN_PLAUSIBILITY = 4  # of 5: below, most errors read as artificial to the revie
 
 
 def judgement_problems(judgement: MistakeJudgement, quote: str, needs_reasoning: bool) -> list[str]:
-    """Why a real error is not worth looking for. The reasons go back to stage B, so they say what to change."""
+    """Why a real error is not worth looking for."""
     reason = judgement.reason.strip()
     if judgement.plausibility < MIN_PLAUSIBILITY:
         return [
@@ -339,7 +339,7 @@ def part_verification_problems(
     it, and the earlier parts are judged correct. The verifier numbers the part's fragments from 1; imprecisions are
     ignored. `statement`: theory's statement, whose error is found against the notes and not against earlier text.
     `needs_reasoning`: an error seen by recalling a definition or a theorem is not enough.
-    The reasons go back to stage B, so they say what to change."""
+    """
     local = mistake.model_copy(update={"fragment": mistake.fragment - first_fragment + 1})
     errors = [p for p in report.findings if p.severity == SEVERITY_ERROR]
     found = [p for p in errors if same_problem(local, p, flawed)]

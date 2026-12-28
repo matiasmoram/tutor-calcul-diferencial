@@ -12,7 +12,15 @@ from core.mistakes.domain.exceptions import (
     MistakePartsUnavailableException,
 )
 from core.mistakes.domain.values.mistake_source import ProblemSource
-from core.shared.llm.client import CallMeta, JsonObject, LLMError, LLMRequest, Stage
+from core.shared.llm.client import (
+    CallMeta,
+    JsonObject,
+    LLMError,
+    LLMProviderError,
+    LLMQuotaExhaustedError,
+    LLMRequest,
+    Stage,
+)
 from tests.core.mistakes.builders import (
     PART1_ERROR,
     PART2_ERROR,
@@ -219,6 +227,33 @@ async def test_with_no_part_left_to_try_the_generation_fails_with_the_reasons() 
     assert "part 2, intent 3" in str(e.value) and "part 3, intent 3" in str(e.value)
 
 
+@pytest.mark.parametrize("stage", [Stage.MISTAKES_GENERATION, Stage.MISTAKES_VERIFICATION])
+async def test_a_failed_model_call_loses_its_proposal_and_a_lost_round_is_that_failure(stage: Stage) -> None:
+    down = LLMProviderError("El servei no respon.")
+    script = chain((PART2_ERROR, PART2_FOUND))
+    script[stage][0] = down
+    llm = PartRouter(stage_a(), {2: script})
+    doc = await parted_generator(llm, seed=seed_choosing(2, 1)).generate(problem_source(), "facil")
+    assert doc.flawed_parts == [2]
+    attempts = (doc.parts[1].verification and doc.parts[1].verification.attempts) or []
+    assert [a.attempt for a in attempts] == [2, 3]
+
+    script[stage] = [down] * PROPOSALS
+    with pytest.raises(LLMProviderError) as e:
+        await parted_generator(PartRouter(stage_a(), {2: script}), seed=seed_choosing(2, 1)).generate(
+            problem_source(), "facil"
+        )
+    assert e.value is down
+
+
+async def test_a_spent_quota_ends_the_generation_with_its_own_error() -> None:
+    script = chain((PART2_ERROR, PART2_FOUND))
+    script[Stage.MISTAKES_VERIFICATION][1] = LLMQuotaExhaustedError("insufficient_quota")
+    llm = PartRouter(stage_a(), {2: script, 3: chain((PART3_ERROR, PART3_FOUND))})
+    with pytest.raises(LLMQuotaExhaustedError):
+        await parted_generator(llm, seed=seed_choosing(2, 3)).generate(problem_source(), "normal")
+
+
 async def test_the_parts_are_corrupted_in_parallel_and_independently() -> None:
     llm = PartRouter(
         stage_a(), {2: chain((PART2_ERROR, PART2_FOUND)), 3: chain((PART3_ERROR, PART3_FOUND))}, delay=0.01
@@ -286,6 +321,21 @@ async def test_a_dull_error_leaves_its_place_to_another_part_and_goes_out_only_w
     llm = PartRouter(stage_a(), {2: chain(*errors), 1: chain((UNFIT, None)), 3: chain((UNFIT, None))})
     doc = await parted_generator(llm, seed=seed_choosing(2, 1, 3), judge=dull).generate(problem_source(), "facil")
     assert doc.flawed_parts == [2] and doc.mistakes[0].hint == "segona"
+
+
+async def test_of_several_dull_errors_the_most_plausible_part_goes_out() -> None:
+    parts = {
+        1: chain((PART1_ERROR, PART1_FOUND)),
+        2: chain((PART2_ERROR, PART2_FOUND)),
+        3: chain((PART3_ERROR, PART3_FOUND)),
+    }
+    marks = {PART2_ERROR["cita"]: 1, PART1_ERROR["cita"]: 3, PART3_ERROR["cita"]: 2}
+    # By swaps of one chain («facil»: one part) and between chains («dificil»: every part).
+    for difficulty in ("facil", "dificil"):
+        judge = ScriptedJudge({quote: [(m, False)] * PROPOSALS for quote, m in marks.items()})
+        llm = PartRouter(stage_a(), parts)
+        generator = parted_generator(llm, seed=seed_choosing(2, 1, 3), judge=judge)
+        assert (await generator.generate(problem_source(), difficulty)).flawed_parts == [1]
 
 
 async def test_a_dull_statement_goes_out_after_one_round_because_theory_needs_it() -> None:

@@ -146,8 +146,9 @@ would have none, or if it is the one of a theory statement. The statement is nev
 proposals while none is sound. With no sound error at all the generation fails (503).
 
 The k parts are corrupted in parallel, each from the correct text, so their errors never compound. The whole generation
-runs under the same deadline as above. Every stage's attempts, with all the proposals of a part, are stored with the
-resolution (stage A) and with each flawed part (B and C).
+runs under the same deadline as above. A proposal whose model call fails is lost and the others go on; the generation
+fails only when a whole round is lost, or at once when the quota is spent. The attempts are stored with the resolution
+(stage A) and, with each flawed part, the proposals of the round its error comes from (B and C).
 
 ### Measurements
 
@@ -308,7 +309,7 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   `uv run python scripts/pregenerate_errades.py t3-10:normal t2-4c:facil T3.21:dificil` and
   `uv run python scripts/pregenerate_errades.py --format per_parts t3-10:normal T3.21:dificil`.
   It prints each document's attempts per stage, calls, tokens and cost, and continues past a failed one.
-- **Offline**, with the same gates and no live call: `uv run python scripts/errades_offline.py <command> …`. The
+- **Offline**, with the same gates but no judge (the reviewer decides) and no live call: `uv run python scripts/errades_offline.py <command> …`. The
   script's docstring has the file formats.
   - Document sencer: `brief <font> <id> <dificultat> <out.md>` writes the writer's instructions; `validate <batch.json>`
     runs the code validation; `blind <batch.json>` writes `<batch>.blind.md` for an independent reviewer, with the

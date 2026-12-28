@@ -272,6 +272,8 @@ def mixed_partials(ctx: Ctx) -> tuple[VerdictStatus, str]:
     # d/dy (df/dx) at the origin: df/dx on the axis x = 0 (k != 0), then a quotient in k. Symmetrically the other.
     fx_axis = limit((at(ctx.g, H, K) - at(ctx.g, 0, K)) / H, H)
     fy_axis = limit((at(ctx.g, HK, H) - at(ctx.g, HK, 0)) / H, H)
+    if fx_axis.exists is False or fy_axis.exists is False:
+        return "falla", "Alguna derivada parcial no existeix sobre un dels eixos, a prop de l'origen."
     if fx_axis.value is None or fy_axis.value is None:
         raise Undecided("El verificador no ha pogut calcular les derivades parcials sobre els eixos.")
     fyx = limit((fx_axis.value - px.value) / K, K)

@@ -134,8 +134,9 @@ def _check_jumps(g: sp.Expr, inner_var: sp.Symbol, outer_var: sp.Symbol) -> None
     """The inner limit is computed for a generic value of the outer variable, and it may not exist where a sign(u) or a
     floor(u) jumps: Undecided unless there is no such value near 0."""
     for jump in g.atoms(sp.sign, sp.floor):
-        u = limit(jump.args[0], inner_var).value  # type: ignore[arg-type]
-        if u is not None and outer_var not in u.free_symbols:
+        settled = limit(jump.args[0], inner_var)  # type: ignore[arg-type]
+        u = settled.value
+        if settled.towards is not None or (u is not None and outer_var not in u.free_symbols):
             continue
         if u is None or not all(_never_jumps(jump.func, u.subs(outer_var, s * outer_var), outer_var) for s in (1, -1)):
             raise Undecided(

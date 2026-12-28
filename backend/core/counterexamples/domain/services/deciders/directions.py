@@ -100,8 +100,8 @@ def generic_limit(expr: sp.Expr) -> Limit:
     """The limit in h of an expression with the direction left as a parameter. Not tried when a floor(u) has a u that
     tends to a different value for each direction: sympy can take minutes, and the answer would change at every integer."""
     for u in (f.args[0] for f in expr.atoms(sp.floor) if f.free_symbols - {H}):
-        settled = limit(u, H).value
-        if settled is None or settled.free_symbols:
+        settled = limit(u, H)
+        if settled.exists is None or (settled.value is not None and settled.value.free_symbols):
             return Limit(None)
     return limit(expr, H)
 

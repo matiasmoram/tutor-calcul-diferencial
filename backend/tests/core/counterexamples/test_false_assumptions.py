@@ -2,8 +2,11 @@
 it. The true answers were worked out by hand."""
 
 import pytest
+import sympy as sp
 
 from core.counterexamples.domain.services.deciders import check_property
+from core.counterexamples.domain.services.deciders.context import T
+from core.counterexamples.domain.services.deciders.one_variable import limit, sign_near_zero
 from core.counterexamples.domain.values.properties import PropertyKind
 from core.counterexamples.domain.values.submission import Certificate, Path, PropertyCheck
 
@@ -60,11 +63,28 @@ CORNERS_FALSE: list[Case] = [
     ("hessiana_lagrange_nulla", "x**2*sign(x)**2+y**2", "0", {}),
 ]
 
+# An infinite limit has a sign, and +oo stood for both: a sum was positive near 0 when its largest term far from 0 was.
+INFINITE_TRUE: list[Case] = [
+    ("maxim_condicionat", "10**6*Abs(x)**(5/3)-Abs(x)**(3/2)/10**6", "0", {}),
+    ("maxim_condicionat", "10**5*Abs(y)-Abs(x)**(7/4)/10**3", "0", {}),
+    ("minim_condicionat", "Abs(x)**(3/2)/10**4-10**4*Abs(x)**(5/3)", "0", {}),
+]
+_COMPLEX = "sqrt(10**6*t**(13/6)-t**2/100)"
+INFINITE_FALSE: list[Case] = [
+    ("minim_condicionat", "10**4*Abs(x)**(5/3)-Abs(x)**(3/2)/10**4", "0", {}),
+    ("minim_condicionat", "10**5*Abs(y)-Abs(x)**(7/4)/10**3", "0", {}),
+    ("no_extrem_lliure", "x**2+y**2", "0", paths(("t", "0"), ("t/100", _COMPLEX))),
+    ("no_extrem_lliure", "x**2+y**2", "0", paths(("t", "0"), ("t/100", "sqrt(10**6*t**(5/2)-t**2/1000)"))),
+    ("discontinua", "10*Abs(x)**(13/6)/(x**2+y**2)", "0", paths(("t/10", _COMPLEX))),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
+    *INFINITE_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
+    *INFINITE_FALSE,
 ]
 
 
@@ -80,3 +100,21 @@ def test_what_does_not_hold_never_passes(
     kind: PropertyKind, function: str, value: str, certificate: dict[str, object]
 ) -> None:
     assert status(kind, function, value, **certificate) in ("falla", "indeterminat")
+
+
+def test_a_path_that_is_not_real_refutes_nothing() -> None:
+    not_real = Path(x="t/10", y=_COMPLEX)
+    g = {"fita": "10**6*r**(1/6)"}
+    assert status("continua", "10**6*Abs(x)**(13/6)/(x**2+y**2)", "0", not_real, **g) == "plausible"
+
+
+def test_the_sign_near_zero_is_that_of_the_leading_term() -> None:
+    assert sign_near_zero(10**6 * T ** sp.Rational(13, 6) - T**2 / 100, T) == -1
+    assert sign_near_zero(10**6 * T ** sp.Rational(9, 7) - T ** sp.Rational(6, 5) / 10**6, T) == -1
+    assert sign_near_zero(1 / sp.log(T), T) == -1
+
+
+def test_a_limit_that_does_not_exist_has_no_value() -> None:
+    for e in (1 / T, -1 / T, 1 / T**2, sp.sin(1 / T), sp.sign(T), sp.log(T**2)):
+        found = limit(e, T)
+        assert found.exists is not True and found.value is None, e

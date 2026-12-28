@@ -18,10 +18,11 @@ from core.counterexamples.domain.services.deciders.signs import value_range
 @dataclass(frozen=True)
 class Limit:
     """`exists`: True finite limit, False no finite limit (different side limits, oscillation, infinite), None
-    sympy could not tell."""
+    sympy could not tell. `value` is there only for a finite limit; `towards` is oo or -oo when the limit is that one."""
 
     exists: bool | None
     value: sp.Expr | None = None
+    towards: sp.Expr | None = None
 
 
 class _DoesNotExist:
@@ -105,7 +106,7 @@ def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
 
 
 def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
-    if (exact := _rational_limit(expr, var)) is not None:
+    if (exact := _rational_limit(expr, var, side)) is not None:
         return exact
     if (value := _by_continuity(expr, var)) is not None:
         return Limit(True, sp.simplify(value))
@@ -126,16 +127,34 @@ def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
                 if not numerically_elsewhere(expr, var, side, value):
                     return Limit(True, value)
         # sympy's "no limit" is a proof only if f visibly keeps oscillating (or jumping, or growing) at every scale.
-        return Limit(False, lim) if numerically_unsettled(expr, var, side) else Limit(None)
+        infinite = lim if lim in (sp.oo, -sp.oo) else None
+        return Limit(False, towards=infinite) if numerically_unsettled(expr, var, side) else Limit(None)
     value = sp.simplify(lim)
     if numerically_elsewhere(expr, var, side, value):
         return Limit(None)
     return Limit(True, value)
 
 
-def _rational_limit(expr: sp.Expr, var: sp.Symbol) -> Limit | None:
-    """The limit of a rational function with rational coefficients (and parameters, taken generic), read from the
-    lowest powers of numerator and denominator: exact, and far cheaper than sympy's limit. None if expr is not one."""
+def _rational_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
+    """The limit of a rational function with rational coefficients (and parameters, taken generic), exact, and far cheaper
+    than sympy's. None if expr is not one."""
+    if (term := _first_term(expr, var)) is None:
+        return None
+    order, coefficient = term
+    if coefficient.is_zero or order > 0:
+        return Limit(True, sp.Integer(0))
+    if _may_be_zero(coefficient):
+        return Limit(None)
+    if order == 0:
+        return Limit(True, coefficient)
+    sides = {_sign(coefficient * s**order) for s in signs(side)}
+    sign = sides.pop()
+    return Limit(False, towards=sign * sp.oo if sign and not sides else None)
+
+
+def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
+    """(n, c) when expr is a rational function that behaves as c var^n near 0, read from the lowest powers of its numerator
+    and denominator."""
     if (
         expr.atoms(sp.NumberSymbol, sp.Float, sp.Function)
         or expr.has(sp.I, sp.zoo, sp.oo, -sp.oo, sp.nan)
@@ -148,12 +167,20 @@ def _rational_limit(expr: sp.Expr, var: sp.Symbol) -> Limit | None:
     except (sp.PolynomialError, NotImplementedError):
         return None
     if num.is_zero:
-        return Limit(True, sp.Integer(0))
+        return 0, sp.Integer(0)
     (top_power,), top = num.terms()[-1]
     (bottom_power,), bottom = den.terms()[-1]
-    if top_power < bottom_power:
-        return Limit(False, sp.oo)
-    return Limit(True, sp.simplify(top / bottom) if top_power == bottom_power else sp.Integer(0))
+    return top_power - bottom_power, sp.simplify(top / bottom)
+
+
+def _may_be_zero(number: sp.Expr) -> bool:
+    """A combination of radicals so close to 0 that it may be 0 without sympy seeing it."""
+    return bool(number.is_number and not number.is_Rational and abs(sp.N(number, 60)) < sp.Float("1e-50"))
+
+
+def _sign(number: sp.Expr) -> int | None:
+    """None for 0, and for an expression with parameters."""
+    return 1 if number.is_extended_positive else -1 if number.is_extended_negative else None
 
 
 _CONTINUOUS = (sp.Add, sp.Mul, sp.Abs, sp.sin, sp.cos, sp.exp, sp.atan, sp.sinh, sp.cosh, sp.tanh, sp.Max, sp.Min)
@@ -209,7 +236,8 @@ _MAX_ORDER = 1000
 
 
 def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
-    """The sign of e for every small t > 0: 1, -1, or 0 when e is identically 0 there; None when it is not decided."""
+    """The sign of e for every small enough t > 0: 1, -1, or 0 when e is identically 0 there. None when it is not decided:
+    it may change sign as near 0 as one likes, or the first term of e is not found."""
     # t = s^6 covers the same points, and makes sqrt(t) and cbrt(t) powers of s.
     in_s = sp.powdenest(sp.sympify(e.subs(t, _S**6)))
     assert isinstance(in_s, sp.Expr)
@@ -224,20 +252,40 @@ def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
         return 1
     if highest.is_negative:
         return -1
-    return _sign_of_first_term(in_s)
+    if (lowest_power := _lowest_power(in_s)) is not None:
+        return _sign(lowest_power)
+    if (term := _first_term(in_s, _S)) is not None:
+        return None if _may_be_zero(term[1]) else _sign(term[1])
+    return _sign_from_a_limit(in_s)
 
 
-def _sign_of_first_term(e: sp.Expr) -> int | None:
-    """The numbers say which power of s the first term has, and an exact limit confirms it."""
+def _lowest_power(e: sp.Expr) -> sp.Expr | None:
+    """The coefficient of the lowest power of s in a sum of terms c s^q, q rational; None if e is not one. That term is the
+    largest near 0 whatever the coefficients: s^(3/2)/10^6 against 10^6 s^(5/3)."""
+    coefficients: dict[sp.Expr, sp.Expr] = {}
+    for term in sp.Add.make_args(e):
+        c, power = term.as_independent(_S, as_Add=False)
+        base, q = power.as_base_exp()
+        if c.free_symbols or (power != 1 and (base != _S or not q.is_Rational)):
+            return None
+        q = sp.Integer(0) if power == 1 else q
+        coefficients[q] = coefficients.get(q, sp.Integer(0)) + c
+    return next((c for _, c in sorted(coefficients.items()) if not c.is_zero), None)
+
+
+def _sign_from_a_limit(e: sp.Expr) -> int | None:
+    """The numbers suggest which power of s the first term has. The proof is an exact limit: e/s^n has the sign of its limit
+    when that is not 0. For what is no power of s, such as 1/log(s) and exp(-1/s), 1/e tends to oo or to -oo."""
     far, near = (value_at(e, {_S: s}) for s in _CLOSE)
     if not far or not near or sp.sign(far) != sp.sign(near):
         return None
     order = sp.Integer(round(sp.log(far / near) / sp.log(_CLOSE[0] / _CLOSE[1])))
-    # 1/e for what is no power of s, such as 1/log(s) and exp(-1/s).
     for scaled in (e / _S**order, 1 / e) if abs(order) <= _MAX_ORDER else (1 / e,):
-        first = limit(scaled, _S, "+").value
-        if first is not None and first.is_extended_nonzero and sp.sign(first) == sp.sign(near):
-            return int(sp.sign(near))
+        found = limit(scaled, _S, "+")
+        if found.value is not None and found.value.is_nonzero and not _may_be_zero(found.value):
+            return _sign(found.value)
+        if found.towards is not None and _sign(found.towards) == sp.sign(near):
+            return _sign(found.towards)
     return None
 
 

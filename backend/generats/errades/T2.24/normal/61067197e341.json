@@ -1,0 +1,181 @@
+{
+  "id": "61067197e341",
+  "exercici": "T2.24",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ contínua, sigui $K\\subseteq\\Omega$ connex i siguin $x,y\\in K$. Aleshores, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, existeix $\\xi\\in K$ tal que $f(\\xi)=c$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ contínua, sigui $K\\subseteq\\Omega$ connex i siguin $x,y\\in K$. Aleshores, per a tot $c\\in\\mathbb{R}$ tal que $f(x)<c<f(y)$, existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c$",
+        "inici": 165,
+        "fi": 211,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat sobre un conjunt connex assegura l'existència d'una preimatge del valor intermedi, però no la seva unicitat. Per exemple, amb $K=[-1,1]$, $f(t)=t^2$, $x=0$, $y=1$ i $c=1/4$, es compleix $f(x)<c<f(y)$, però tant $\\xi=1/2$ com $\\xi=-1/2$ satisfan $f(\\xi)=c$.",
+        "correccio": "Els apunts afirmen només que existeix $\\xi\\in K$ tal que $f(\\xi)=c$, sense assegurar que sigui únic.",
+        "pista": "Per a $f(t)=t^2$ sobre $[-1,1]$, quants punts tenen imatge $1/4$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és incorrecte perquè afegeix una unicitat que no es dedueix de la continuïtat i la connexitat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c$",
+            "defensa": "La continuïtat de $f$ i la connexitat de $K$ garanteixen l'existència d'almenys un punt amb valor $c$, però no la unicitat. Per exemple, amb $K=[-1,1]$, $f(t)=t^2$, $x=0$, $y=1$ i $c=1/4$, es compleix $f(x)<c<f(y)$, però tant $\\xi=-1/2$ com $\\xi=1/2$ pertanyen a $K$ i satisfan $f(\\xi)=c$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha reforçat falsament la conclusió del teorema: només es pot afirmar que existeix algun $\\xi\\in K$, no que sigui únic. La unicitat requeriria hipòtesis addicionals, com ara la injectivitat de $f$ sobre $K$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 4241,
+              "input_tokens": 3486,
+              "output_tokens": 567,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 2972,
+              "input_tokens": 1759,
+              "output_tokens": 302,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix un únic $\\xi\\in K$ tal que $f(\\xi)=c$",
+                "defensa": "La continuïtat de $f$ i la connexitat de $K$ garanteixen l'existència d'almenys un punt amb valor $c$, però no la unicitat. Per exemple, amb $K=[-1,1]$, $f(t)=t^2$, $x=0$, $y=1$ i $c=1/4$, es compleix $f(x)<c<f(y)$, però tant $\\xi=-1/2$ com $\\xi=1/2$ pertanyen a $K$ i satisfan $f(\\xi)=c$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha reforçat falsament la conclusió del teorema: només es pot afirmar que existeix algun $\\xi\\in K$, no que sigui únic. La unicitat requeriria hipòtesis addicionals, com ara la injectivitat de $f$ sobre $K$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas inicial",
+      "pas": "",
+      "fragments": [
+        "Com que $K$ és connex i $f$ és contínua, per l'apartat (ii) de la Proposició 21, la imatge $f(K)$ és connexa. Així, hem establert que $f(K)$ és un subconjunt connex de $\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Anàlisi del supòsit",
+      "pas": "",
+      "fragments": [
+        "Fixem $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i suposem, per reducció a l'absurd, que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$. Si definim $V_1:=(-\\infty,c_0)$ i $V_2:=(c_0,+\\infty)$, aleshores $f(K)\\subseteq V_1\\cup V_2$.",
+        "A més, $f(x)\\in f(K)\\cap V_1$, $f(y)\\in f(K)\\cap V_2$ i $f(K)\\cap V_1\\cap V_2=\\emptyset$. Per tant, $f(K)\\cap V_1$ i $f(K)\\cap V_2$ formen una separació de $f(K)$, en contradicció amb la seva connexitat.",
+        "En conseqüència, la suposició és falsa i existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$. Així, hem establert el resultat per a tot valor intermedi $c_0$ entre $f(x)$ i $f(y)$."
+      ],
+      "fragments_errats": [
+        "Fixem $c_0\\in\\mathbb{R}$ tal que $f(x)<c_0<f(y)$ i suposem, per reducció a l'absurd, que $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$. Si definim $V_1:=(-\\infty,c_0)$ i $V_2:=(c_0,+\\infty)$, aleshores $V_1\\cup V_2\\subseteq f(K)$.",
+        "A més, $f(x)\\in f(K)\\cap V_1$, $f(y)\\in f(K)\\cap V_2$ i $f(K)\\cap V_1\\cap V_2=\\emptyset$. Per tant, $f(K)\\cap V_1$ i $f(K)\\cap V_2$ formen una separació de $f(K)$, en contradicció amb la seva connexitat.",
+        "En conseqüència, la suposició és falsa i existeix $\\xi\\in K$ tal que $f(\\xi)=c_0$. Així, hem establert el resultat per a tot valor intermedi $c_0$ entre $f(x)$ i $f(y)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "aleshores $V_1\\cup V_2\\subseteq f(K)$",
+        "inici": 184,
+        "fi": 221,
+        "tipus": "implicacio",
+        "explicacio": "Aquesta inclusió afirma que tots els reals diferents de $c_0$ pertanyen a la imatge de $f$, cosa que el supòsit no implica. De $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$ només es dedueix que tots els valors de $f(K)$ pertanyen a $V_1\\cup V_2$, és a dir, la inclusió contrària.",
+        "correccio": "Els apunts diuen $f(K)\\subseteq V_1\\cup V_2$.",
+        "pista": "Suposa que $f(K)=\\{0,1\\}$ i $c_0=\\frac12$: mira si $2$ pertany a $V_1\\cup V_2$ i si pertany a $f(K)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Hi ha una inclusió invertida al fragment 1. Malgrat això, el fragment 2 es pot justificar directament a partir de la suposició $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$: aquesta suposició dona la inclusió correcta i, juntament amb la no-buidor i la disjunció indicades, permet obtenir la separació. La conclusió final és correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "aleshores $V_1\\cup V_2\\subseteq f(K)$",
+            "defensa": "De la hipòtesi $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$ només es dedueix que cada element de $f(K)$ és menor o major que $c_0$, és a dir, $f(K)\\subseteq V_1\\cup V_2$. No hi ha cap motiu perquè tots els reals diferents de $c_0$ pertanyin a $f(K)$. La defensa no aguanta: la inclusió està invertida.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió correcta és $f(K)\\subseteq V_1\\cup V_2$, no pas $V_1\\cup V_2\\subseteq f(K)$. Aquesta última afirmació exigiria que la imatge contingués tots els nombres reals diferents de $c_0$, cosa que no se segueix de les hipòtesis."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 36097,
+              "input_tokens": 3497,
+              "output_tokens": 3891,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6843,
+              "input_tokens": 2104,
+              "output_tokens": 808,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "aleshores $V_1\\cup V_2\\subseteq f(K)$",
+                "defensa": "De la hipòtesi $f(\\xi)\\neq c_0$ per a tot $\\xi\\in K$ només es dedueix que cada element de $f(K)$ és menor o major que $c_0$, és a dir, $f(K)\\subseteq V_1\\cup V_2$. No hi ha cap motiu perquè tots els reals diferents de $c_0$ pertanyin a $f(K)$. La defensa no aguanta: la inclusió està invertida.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió correcta és $f(K)\\subseteq V_1\\cup V_2$, no pas $V_1\\cup V_2\\subseteq f(K)$. Aquesta última afirmació exigiria que la imatge contingués tots els nombres reals diferents de $c_0$, cosa que no se segueix de les hipòtesis."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. La imatge contínua del connex $K$ és connexa, i la hipòtesi que un valor intermedi $c_0$ no pertany a $f(K)$ produeix una separació no trivial de $f(K)$ mitjançant els oberts $V_1$ i $V_2$, cosa que dona la contradicció requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 4408,
+          "input_tokens": 1178,
+          "output_tokens": 595,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1530,
+          "input_tokens": 1501,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411950.7152514
+}

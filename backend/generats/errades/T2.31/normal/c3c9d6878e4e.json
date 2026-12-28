@@ -1,0 +1,278 @@
+{
+  "id": "c3c9d6878e4e",
+  "exercici": "T2.31",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció contractiva. Aleshores existeix un únic punt $x^*\\in M$ tal que $f(x^*)=x^*$.",
+        "Per a qualsevol punt inicial $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a $x^*$."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció contractiva. Aleshores existeix un únic punt $x^*\\in M$ tal que $f(x^*)=x^*$.",
+        "Per a qualsevol punt inicial $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ assoleix $x^*$ en alguna iteració."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "assoleix $x^*$ en alguna iteració",
+        "inici": 84,
+        "fi": 117,
+        "tipus": "conclusio",
+        "explicacio": "Això afirma que existeix una iteració finita en què s'arriba exactament al punt fix, cosa que la contractivitat no assegura. Per exemple, a $M=\\mathbb{R}$, amb $f(x)=x/2$ i $x_0=1$, el punt fix és $0$ i $x_n=2^{-n}\\neq 0$ per a tot $n$, tot i que $x_n\\to 0$.",
+        "correccio": "Els apunts afirmen que, per a qualsevol $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a $x^*$, no que l'assoleixi en una iteració finita.",
+        "pista": "Quins són el punt fix i els termes $x_n$ de la iteració si $M=\\mathbb{R}$, $f(x)=x/2$ i $x_0=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El primer fragment enuncia correctament l'existència i la unicitat del punt fix. El segon substitueix erròniament la convergència asimptòtica per l'assoliment del punt fix en un nombre finit d'iteracions.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la successió definida per $x_{n+1}=f(x_n)$ assoleix $x^*$ en alguna iteració.",
+            "defensa": "Es podria assolir $x^*$ en una iteració finita per a algunes funcions i alguns punts inicials, però les hipòtesis no ho garanteixen. Per exemple, a l'espai mètric complet $M=\\mathbb{R}$, la funció $f(x)=x/2$ és contractiva, té com a únic punt fix $x^*=0$ i, començant per $x_0=1$, s'obté $x_n=2^{-n}\\neq 0$ per a tot $n$. La successió convergeix a $0$, però no l'assoleix en cap iteració. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema només afirma que, per a qualsevol $x_0\\in M$, la successió d'iterats convergeix cap a l'únic punt fix. Afirmar que l'assoleix en alguna iteració és una conclusió estrictament més forta i, en general, falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6139,
+              "input_tokens": 4469,
+              "output_tokens": 704,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3557,
+              "input_tokens": 2452,
+              "output_tokens": 361,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per a un únic punt inicial $x_0\\in M$",
+                "defensa": "Es podria intentar interpretar que simplement es fixa un punt inicial concret. Tanmateix, l'expressió «un únic punt inicial» afirma que només hi ha un $x_0\\in M$ per al qual la iteració convergeix. Això no és cert: sota les hipòtesis donades, la successió convergeix cap a $x^*$ per a qualsevol $x_0\\in M$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat el quantificador del teorema: cal dir «per a qualsevol punt inicial $x_0\\in M$», no «per a un únic punt inicial». La versió escrita afirma una unicitat del punt inicial que el teorema no estableix i que, en general, és falsa."
+              }
+            ],
+            "discrepancies": [
+              "l'error («un únic punt inicial») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8512,
+              "input_tokens": 4570,
+              "output_tokens": 1057,
+              "cached_tokens": 4314
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4019,
+              "input_tokens": 2453,
+              "output_tokens": 422,
+              "cached_tokens": 2272
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la successió definida per $x_{n+1}=f(x_n)$ assoleix $x^*$ en alguna iteració.",
+                "defensa": "Es podria assolir $x^*$ en una iteració finita per a algunes funcions i alguns punts inicials, però les hipòtesis no ho garanteixen. Per exemple, a l'espai mètric complet $M=\\mathbb{R}$, la funció $f(x)=x/2$ és contractiva, té com a únic punt fix $x^*=0$ i, començant per $x_0=1$, s'obté $x_n=2^{-n}\\neq 0$ per a tot $n$. La successió convergeix a $0$, però no l'assoleix en cap iteració. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema només afirma que, per a qualsevol $x_0\\in M$, la successió d'iterats convergeix cap a l'únic punt fix. Afirmar que l'assoleix en alguna iteració és una conclusió estrictament més forta i, en general, falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció iterativa",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és contractiva, existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$ per a tots $x,y\\in M$. Fixem $x_0\\in M$ i definim $x_{n+1}=f(x_n)$ per a tot $n\\geq 0$.",
+        "Per a tot $i\\geq 0$, aplicant repetidament la desigualtat contractiva obtenim $d(x_{i+1},x_i)\\leq k^i d(x_1,x_0)$. Així, si $m>n$, la desigualtat triangular dona $\\displaystyle d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)\\leq d(x_1,x_0)\\sum_{i=n}^{m-1}k^i\\leq\\frac{k^n}{1-k}d(x_1,x_0)$.",
+        "Com que $k^n\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$. Per tant, hem establert que $(x_n)$ és una successió de Cauchy."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és contractiva, existeix una constant $0<k<1$ tal que $d(f(x),f(y))\\leq k\\,d(x,y)$ per a tots $x,y\\in M$. Fixem $x_0\\in M$ i definim $x_{n+1}=f(x_n)$ per a tot $n\\geq 0$.",
+        "Per a tot $i\\geq 0$, aplicant repetidament la desigualtat contractiva obtenim $d(x_{i+1},x_i)\\leq k^i d(x_1,x_0)$. Així, si $m>n$, la desigualtat triangular dona $\\displaystyle d(x_m,x_n)\\leq d(x_m,x_{m-1})\\leq k^{m-1}d(x_1,x_0)$.",
+        "Com que $k^n\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$. Per tant, hem establert que $(x_n)$ és una successió de Cauchy."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la desigualtat triangular dona $\\displaystyle d(x_m,x_n)\\leq d(x_m,x_{m-1})\\leq k^{m-1}d(x_1,x_0)$",
+        "inici": 131,
+        "fi": 229,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat triangular no permet acotar la distància entre $x_n$ i $x_m$ només amb l'últim increment. Per exemple, a $M=\\mathbb{R}$, amb $f(x)=x/2$ i $x_0=1$, si $n=0$ i $m=2$ s'obté $d(x_2,x_0)=3/4>1/4=d(x_2,x_1)$.",
+        "correccio": "Cal aplicar la desigualtat triangular a tots els increments intermedis: $d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)\\leq\\frac{k^n}{1-k}d(x_1,x_0)$.",
+        "pista": "Amb $f(x)=x/2$ i $x_0=1$, quins valors prenen $d(x_2,x_0)$ i $d(x_2,x_1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció iterativa i la fita dels increments consecutius són correctes. L'error és substituir, en estimar la distància entre dos iterats no consecutius, la suma proporcionada per la desigualtat triangular per un únic increment. La conclusió de Cauchy és correcta, però la justificació escrita hereta aquest error.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, si $m>n$, la desigualtat triangular dona $\\displaystyle d(x_m,x_n)\\leq d(x_m,x_{m-1})\\leq k^{m-1}d(x_1,x_0)$.",
+            "defensa": "La desigualtat triangular només permet obtenir $d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)$, no pas eliminar tots els termes menys l'últim. De fet, en $\\mathbb R$, prenent $f(x)=x/2$ i $x_0=1$, tenim $x_1=1/2$ i $x_2=1/4$, de manera que $d(x_2,x_0)=3/4>d(x_2,x_1)=1/4$. La desigualtat escrita només és certa automàticament quan $m=n+1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha aplicat incorrectament la desigualtat triangular. La fita correcta és $d(x_m,x_n)\\leq d(x_1,x_0)\\sum_{i=n}^{m-1}k^i$, que inclou tots els increments entre $x_n$ i $x_m$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Com que $k^n\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$.",
+            "defensa": "Si s'acceptés la fita anterior, aleshores, com que $m>n$ i $0<k<1$, tindríem $d(x_m,x_n)\\leq k^{m-1}d(x_1,x_0)\\leq k^n d(x_1,x_0)$, que tendeix uniformement a zero quan $n\\to\\infty$; si $d(x_1,x_0)=0$, la successió és constant. Per tant, la deducció aguanta condicionada a la fita anterior, però aquesta fita és falsa.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió que la successió és de Cauchy és vertadera, però aquí es justifica mitjançant la desigualtat falsa del fragment 2. Cal emprar la suma geomètrica $\\sum_{i=n}^{m-1}k^i$, que queda fitada per $k^n/(1-k)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 20482,
+              "input_tokens": 4473,
+              "output_tokens": 2562,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7493,
+              "input_tokens": 2756,
+              "output_tokens": 1029,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "\\displaystyle d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)\\leq d(x_1,x_0)\\sum_{i=n}^{m-1}k^i\\leq\\frac{k^{m-n}}{1-k}d(x_1,x_0)",
+                "defensa": "Les dues primeres desigualtats són correctes. Ara bé, \\(\\sum_{i=n}^{m-1}k^i=\\frac{k^n(1-k^{m-n})}{1-k}\\leq\\frac{k^n}{1-k}\\), no pas necessàriament \\(\\frac{k^{m-n}}{1-k}\\). Per exemple, amb \\(k=1/2\\), \\(n=1\\) i \\(m=11\\), la suma és gairebé \\(1\\), mentre que \\(k^{m-n}/(1-k)=1/512\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La darrera fita de la suma geomètrica és falsa. La fita adequada és \\(\\sum_{i=n}^{m-1}k^i\\leq k^n/(1-k)\\), que depèn de \\(n\\), no de \\(m-n\\)."
+              },
+              {
+                "fragment": 3,
+                "cita": "Com que $k^{m-n}\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$.",
+                "defensa": "Encara que s'acceptés la fita anterior, la condició \\(m>n\\geq n_0\\) no força \\(m-n\\to\\infty\\): es pot prendre sempre \\(m=n+1\\), cas en què \\(k^{m-n}=k\\), independentment de \\(n\\). Per tant, no es pot triar \\(n_0\\) perquè aquesta expressió sigui arbitràriament petita uniformement per a tots els \\(m>n\\geq n_0\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La convergència invocada no és vàlida sota els quantificadors de la condició de Cauchy. Aquest és un defecte lògic addicional, no només una conseqüència de la fita errònia anterior. Amb la fita correcta \\(d(x_m,x_n)\\leq \\frac{k^n}{1-k}d(x_1,x_0)\\), sí que es pot escollir \\(n_0\\) independentment de \\(m\\)."
+              }
+            ],
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 3: «Com que $k^{m-n}\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$.» — La convergència invocada no és vàlida sota els quantificadors de la condició de Cauchy. Aquest és un defecte lògic addicional, no només una conseqüència de la fita errònia anterior. Amb la fita correcta \\(d(x_m,x_n)\\leq \\frac{k^n}{1-k}d(x_1,x_0)\\), sí que es pot escollir \\(n_0\\) independentment de \\(m\\). Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15788,
+              "input_tokens": 4701,
+              "output_tokens": 1955,
+              "cached_tokens": 4317
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7129,
+              "input_tokens": 2717,
+              "output_tokens": 984,
+              "cached_tokens": 2275
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, si $m>n$, la desigualtat triangular dona $\\displaystyle d(x_m,x_n)\\leq d(x_m,x_{m-1})\\leq k^{m-1}d(x_1,x_0)$.",
+                "defensa": "La desigualtat triangular només permet obtenir $d(x_m,x_n)\\leq\\sum_{i=n}^{m-1}d(x_{i+1},x_i)$, no pas eliminar tots els termes menys l'últim. De fet, en $\\mathbb R$, prenent $f(x)=x/2$ i $x_0=1$, tenim $x_1=1/2$ i $x_2=1/4$, de manera que $d(x_2,x_0)=3/4>d(x_2,x_1)=1/4$. La desigualtat escrita només és certa automàticament quan $m=n+1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha aplicat incorrectament la desigualtat triangular. La fita correcta és $d(x_m,x_n)\\leq d(x_1,x_0)\\sum_{i=n}^{m-1}k^i$, que inclou tots els increments entre $x_n$ i $x_m$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Com que $k^n\\to 0$, per a tot $\\varepsilon>0$ existeix $n_0$ tal que $d(x_m,x_n)<\\varepsilon$ sempre que $m>n\\geq n_0$.",
+                "defensa": "Si s'acceptés la fita anterior, aleshores, com que $m>n$ i $0<k<1$, tindríem $d(x_m,x_n)\\leq k^{m-1}d(x_1,x_0)\\leq k^n d(x_1,x_0)$, que tendeix uniformement a zero quan $n\\to\\infty$; si $d(x_1,x_0)=0$, la successió és constant. Per tant, la deducció aguanta condicionada a la fita anterior, però aquesta fita és falsa.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que la successió és de Cauchy és vertadera, però aquí es justifica mitjançant la desigualtat falsa del fragment 2. Cal emprar la suma geomètrica $\\sum_{i=n}^{m-1}k^i$, que queda fitada per $k^n/(1-k)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas al límit",
+      "pas": "",
+      "fragments": [
+        "Com que $M$ és complet i $(x_n)$ és de Cauchy, existeix un punt $x^*\\in M$ tal que $x_n\\to x^*$. En particular, també $x_{n+1}\\to x^*$.",
+        "D'altra banda, la contractivitat implica $d(f(x_n),f(x^*))\\leq k\\,d(x_n,x^*)\\to 0$, de manera que $f(x_n)\\to f(x^*)$. Com que $f(x_n)=x_{n+1}\\to x^*$ i els límits són únics, resulta que $f(x^*)=x^*$; per tant, hem establert que la iteració convergeix a un punt fix de $f$."
+      ]
+    },
+    {
+      "titol": "Comparació final",
+      "pas": "",
+      "fragments": [
+        "Suposem que $x^*,y^*\\in M$ són punts fixos de $f$. Aleshores $d(x^*,y^*)=d(f(x^*),f(y^*))\\leq k\\,d(x^*,y^*)$, i per tant $(1-k)d(x^*,y^*)\\leq 0$.",
+        "Com que $1-k>0$ i $d(x^*,y^*)\\geq 0$, necessàriament $d(x^*,y^*)=0$, és a dir, $x^*=y^*$. Per tant, hem establert la unicitat del punt fix."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració és correcta. S’estableixen la propietat de Cauchy de la successió iterada, l’existència del límit per completitud, el fet que aquest límit és un punt fix i la seva unicitat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8666,
+          "input_tokens": 1860,
+          "output_tokens": 1217,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2245,
+          "input_tokens": 2505,
+          "output_tokens": 185,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412002.09994
+}

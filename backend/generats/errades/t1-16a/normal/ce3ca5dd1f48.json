@@ -1,0 +1,199 @@
+{
+  "id": "ce3ca5dd1f48",
+  "exercici": "t1-16a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Com pot perdre frontera un conjunt més gran",
+      "pas": "mecanisme",
+      "fragments": [
+        "Si $B$ és obert i $p\\in B$, existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$. En definir $A=B\\setminus\\{p\\}$, tota bola centrada en $p$ conté el punt $p\\notin A$ i també punts de $A$, de manera que $p\\in\\mathrm{Fr}(A)$.",
+        "En canvi, com que $p$ és interior a $B$, tenim $p\\notin\\mathrm{Fr}(B)$. Així, en ampliar $A$ fins a $B$ omplint el forat $p$, aquest punt deixa de pertànyer a la frontera."
+      ],
+      "fragments_errats": [
+        "Si $B$ és obert i $p\\in\\overline{B}$, existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$. En definir $A=B\\setminus\\{p\\}$, tota bola centrada en $p$ conté el punt $p\\notin A$ i també punts de $A$, de manera que $p\\in\\mathrm{Fr}(A)$.",
+        "En canvi, com que $p$ és interior a $B$, tenim $p\\notin\\mathrm{Fr}(B)$. Així, en ampliar $A$ fins a $B$ omplint el forat $p$, aquest punt deixa de pertànyer a la frontera."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Si $B$ és obert i $p\\in\\overline{B}$, existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$.",
+        "inici": 0,
+        "fi": 87,
+        "tipus": "hipotesi",
+        "explicacio": "Pertànyer a la clausura d'un obert no implica ser-ne un punt interior. Per exemple, si $B=(0,1)$ i $p=0$, aleshores $p\\in\\overline{B}$, però cap bola $B_\\rho(p)$ està continguda en $B$; de fet, $p\\in\\mathrm{Fr}(B)$ i $B\\setminus\\{p\\}=B$.",
+        "correccio": "Cal mantenir la hipòtesi $p\\in B$: com que $B$ és obert, això sí que implica que existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$.",
+        "pista": "Comprova la primera afirmació prenent l'obert $B=(0,1)$ i el punt $p=0$ de la seva clausura, i examina les boles centrades en $p$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El mecanisme descrit és correcte si es canvia la hipòtesi $p\\in\\overline B$ per $p\\in B$. Amb la hipòtesi escrita, $p$ pot ser un punt fronterer de $B$ i, per tant, no necessàriament deixa de pertànyer a la frontera en passar d'$A$ a $B$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $B$ és obert i $p\\in\\overline{B}$, existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$.",
+            "defensa": "Que $B$ sigui obert només proporciona una bola continguda en $B$ quan $p\\in B$, no quan $p$ pertany merament a $\\overline B$. Per exemple, si $B=(0,1)$ i $p=0$, aleshores $B$ és obert i $p\\in\\overline B$, però cap bola centrada en $0$ està continguda en $B$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït indegudament la hipòtesi necessària $p\\in B$ per $p\\in\\overline B$. Un punt de la clausura d'un obert pot ser un punt fronterer que no pertanyi al conjunt. Encara que la conclusió posterior $p\\in\\mathrm{Fr}(A)$ sí que es pot justificar sota les hipòtesis escrites, no se segueix mitjançant l'existència afirmada d'aquesta bola."
+          },
+          {
+            "fragment": 2,
+            "cita": "En canvi, com que $p$ és interior a $B$, tenim $p\\notin\\mathrm{Fr}(B)$.",
+            "defensa": "Si s'acceptés l'afirmació anterior que existeix $\\rho>0$ amb $B_\\rho(p)\\subseteq B$, aleshores $p$ seria interior a $B$ i no pertanyeria a $\\mathrm{Fr}(B)$. Tanmateix, aquesta afirmació anterior és falsa sota la hipòtesi real $p\\in\\overline B$. En l'exemple $B=(0,1)$ i $p=0$, es té $p\\in\\mathrm{Fr}(B)$. La defensa només aguanta assumint l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error del fragment 1: no està justificat que $p$ sigui interior a $B$. Per garantir que omplir el forat elimina $p$ de la frontera cal imposar $p\\in B$; com que $B$ és obert, això sí que implica que $p$ és interior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18067,
+              "input_tokens": 4586,
+              "output_tokens": 2112,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8379,
+              "input_tokens": 2964,
+              "output_tokens": 1070,
+              "cached_tokens": 2719
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $B$ és obert i $p\\in\\overline{B}$, existeix $\\rho>0$ tal que $B_\\rho(p)\\subseteq B$.",
+                "defensa": "Que $B$ sigui obert només proporciona una bola continguda en $B$ quan $p\\in B$, no quan $p$ pertany merament a $\\overline B$. Per exemple, si $B=(0,1)$ i $p=0$, aleshores $B$ és obert i $p\\in\\overline B$, però cap bola centrada en $0$ està continguda en $B$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït indegudament la hipòtesi necessària $p\\in B$ per $p\\in\\overline B$. Un punt de la clausura d'un obert pot ser un punt fronterer que no pertanyi al conjunt. Encara que la conclusió posterior $p\\in\\mathrm{Fr}(A)$ sí que es pot justificar sota les hipòtesis escrites, no se segueix mitjançant l'existència afirmada d'aquesta bola."
+              },
+              {
+                "fragment": 2,
+                "cita": "En canvi, com que $p$ és interior a $B$, tenim $p\\notin\\mathrm{Fr}(B)$.",
+                "defensa": "Si s'acceptés l'afirmació anterior que existeix $\\rho>0$ amb $B_\\rho(p)\\subseteq B$, aleshores $p$ seria interior a $B$ i no pertanyeria a $\\mathrm{Fr}(B)$. Tanmateix, aquesta afirmació anterior és falsa sota la hipòtesi real $p\\in\\overline B$. En l'exemple $B=(0,1)$ i $p=0$, es té $p\\in\\mathrm{Fr}(B)$. La defensa només aguanta assumint l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 1: no està justificat que $p$ sigui interior a $B$. Per garantir que omplir el forat elimina $p$ de la frontera cal imposar $p\\in B$; com que $B$ és obert, això sí que implica que $p$ és interior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Proposar un exemple concret",
+      "pas": "exemple",
+      "fragments": [
+        "Prenem, a $\\mathbb{R}$, els conjunts $A=(0,1)\\cup(1,2)$ i $B=(0,2)$. Es compleix $A\\subseteq B$ i, com que $1\\in B\\setminus A$, també $A\\neq B$.",
+        "Per tant, aquests conjunts satisfan les dues primeres condicions de l'enunciat."
+      ],
+      "fragments_errats": [
+        "Prenem, a $\\mathbb{R}$, els conjunts $A=(0,1)\\cup(1,2)$ i $B=(0,2)$. Es compleix $A\\subseteq B$ i, com que $1\\in B\\setminus A$, també $\\mathrm{Fr}(B)\\subseteq\\mathrm{Fr}(A)$.",
+        "Per tant, aquests conjunts satisfan totes les condicions de l'enunciat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "com que $1\\in B\\setminus A$, també $\\mathrm{Fr}(B)\\subseteq\\mathrm{Fr}(A)$",
+        "inici": 99,
+        "fi": 173,
+        "tipus": "logica",
+        "explicacio": "L'existència d'un punt de $B\\setminus A$ només permet concloure que $A\\neq B$, no estableix cap inclusió entre les fronteres. Per exemple, si $C=(0,1)$ i $D=(0,2)$, aleshores $3/2\\in D\\setminus C$, però $\\mathrm{Fr}(D)=\\{0,2\\}$ no està continguda en $\\mathrm{Fr}(C)=\\{0,1\\}$.",
+        "correccio": "Cal dir que, com que $1\\in B\\setminus A$, tenim $A\\neq B$; en aquest punt només s'han comprovat les dues primeres condicions de l'enunciat.",
+        "pista": "Què obtens en calcular i comparar les fronteres de $C=(0,1)$ i $D=(0,2)$, sabent que $3/2\\in D\\setminus C$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'exemple proposat és correcte i satisfà totes les condicions, però la inclusió de fronteres es justifica amb una implicació falsa. Cal substituir-la pel càlcul $\\mathrm{Fr}(B)=\\{0,2\\}$ i $\\mathrm{Fr}(A)=\\{0,1,2\\}$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com que $1\\in B\\setminus A$, també $\\mathrm{Fr}(B)\\subseteq\\mathrm{Fr}(A)$",
+            "defensa": "Per als conjunts concrets, la inclusió és certa: $\\mathrm{Fr}(B)=\\{0,2\\}$ i $\\mathrm{Fr}(A)=\\{0,1,2\\}$. Tanmateix, el sol fet que $1\\in B\\setminus A$ només prova que $A\\neq B$ i no implica, en general, cap inclusió entre les fronteres. La defensa del resultat concret aguanta, però no aguanta la justificació introduïda per «com que».",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió de fronteres no se segueix de $1\\in B\\setminus A$. Cal calcular o justificar les fronteres dels conjunts concrets. En aquest cas la inclusió és efectivament certa, però el raonament escrit per deduir-la és invàlid."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17474,
+              "input_tokens": 4583,
+              "output_tokens": 2136,
+              "cached_tokens": 4424
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7482,
+              "input_tokens": 3060,
+              "output_tokens": 799,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "com que $1\\in B\\setminus A$, també $\\mathrm{Fr}(B)\\subseteq\\mathrm{Fr}(A)$",
+                "defensa": "Per als conjunts concrets, la inclusió és certa: $\\mathrm{Fr}(B)=\\{0,2\\}$ i $\\mathrm{Fr}(A)=\\{0,1,2\\}$. Tanmateix, el sol fet que $1\\in B\\setminus A$ només prova que $A\\neq B$ i no implica, en general, cap inclusió entre les fronteres. La defensa del resultat concret aguanta, però no aguanta la justificació introduïda per «com que».",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió de fronteres no se segueix de $1\\in B\\setminus A$. Cal calcular o justificar les fronteres dels conjunts concrets. En aquest cas la inclusió és efectivament certa, però el raonament escrit per deduir-la és invàlid."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular les fronteres",
+      "pas": "verificar",
+      "fragments": [
+        "Tota bola centrada en $0$ o en $2$ talla tant $B=(0,2)$ com $B^c$, mentre que qualsevol altre punt és interior a $B$ o interior a $B^c$. Per tant, $\\mathrm{Fr}(B)=\\{0,2\\}$.",
+        "Per a $A$, els punts $0$ i $2$ continuen sent de frontera, i $1$ també ho és perquè, per a tot $r>0$, l'interval $(1-r,1+r)$ conté $1\\notin A$ i punts de $A$. Qualsevol altre punt és interior a $A$ o exterior a $A$, de manera que $\\mathrm{Fr}(A)=\\{0,1,2\\}$.",
+        "En conseqüència, $\\mathrm{Fr}(B)=\\{0,2\\}\\subsetneq\\{0,1,2\\}=\\mathrm{Fr}(A)$, i l'exemple compleix totes les condicions demanades."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. L'exemple proposat compleix $A\\subseteq B$, $A\\neq B$ i $\\mathrm{Fr}(B)\\subsetneq\\mathrm{Fr}(A)$, i els càlculs de les fronteres estan justificats adequadament.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8622,
+          "input_tokens": 2322,
+          "output_tokens": 935,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2069,
+          "input_tokens": 2585,
+          "output_tokens": 189,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412404.94403
+}

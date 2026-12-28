@@ -1,0 +1,150 @@
+{
+  "id": "f63ead64ef99",
+  "exercici": "t1-4c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Llei del paral·lelogram",
+      "pas": "paralelogram",
+      "fragments": [
+        "Desenvolupem els quadrats mitjançant el producte escalar: $\\|x+y\\|^2=\\langle x+y,x+y\\rangle=\\|x\\|^2+2\\langle x,y\\rangle+\\|y\\|^2$ i $\\|x-y\\|^2=\\|x\\|^2-2\\langle x,y\\rangle+\\|y\\|^2$.",
+        "En sumar les dues igualtats, els termes creuats es cancel·len. Per tant, $\\|x+y\\|^2+\\|x-y\\|^2=2\\|x\\|^2+2\\|y\\|^2$."
+      ]
+    },
+    {
+      "titol": "Fitar un producte per quadrats",
+      "pas": "desigualtat_producte",
+      "fragments": [
+        "Per a qualssevol $a,b\\in\\mathbb{R}$, tenim $0\\leq(a-b)^2=a^2-2ab+b^2$.",
+        "Aïllant el producte en aquesta desigualtat, obtenim $2ab\\leq a^2+b^2$. Així, $ab\\leq\\frac{a^2+b^2}{2}$."
+      ],
+      "fragments_errats": [
+        "Per a qualssevol $a,b\\in\\mathbb{R}$, tenim $0\\leq(a-b)^2=a^2-2ab+b^2$.",
+        "Aïllant el producte en aquesta desigualtat, obtenim $2ab\\leq a^2+b^2$. Així, $ab\\leq\\frac{a^2+b^2}{2}$, amb igualtat si $|a|=|b|$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "amb igualtat si $|a|=|b|$",
+        "inici": 104,
+        "fi": 129,
+        "tipus": "conclusio",
+        "explicacio": "La igualtat en la fita exigeix que $(a-b)^2=0$, és a dir, que $a=b$, no només que tinguin el mateix valor absolut. Per exemple, amb $a=1$ i $b=-1$ tenim $|a|=|b|$, però $ab=-1<1=\\frac{a^2+b^2}{2}$.",
+        "correccio": "Cal dir: $ab\\leq\\frac{a^2+b^2}{2}$, amb igualtat si i només si $a=b$.",
+        "pista": "Quins valors prenen els dos membres de la desigualtat quan $a=1$ i $b=-1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La deducció de la desigualtat $ab\\leq\\frac{a^2+b^2}{2}$ és correcta, però la caracterització indicada per al cas d'igualtat és falsa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "amb igualtat si $|a|=|b|$.",
+            "defensa": "La igualtat es dona exactament quan $(a-b)^2=0$, és a dir, quan $a=b$. La condició $|a|=|b|$ també permet $a=-b$; per exemple, si $a=1$ i $b=-1$, aleshores $|a|=|b|$, però $ab=-1<1=\\frac{a^2+b^2}{2}$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició d'igualtat és incorrecta: cal que $a=b$, no només que $|a|=|b|$. La desigualtat obtinguda abans d'aquesta afirmació sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16146,
+              "input_tokens": 5070,
+              "output_tokens": 1748,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3278,
+              "input_tokens": 3382,
+              "output_tokens": 388,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb igualtat si $|a|=|b|$.",
+                "defensa": "La igualtat es dona exactament quan $(a-b)^2=0$, és a dir, quan $a=b$. La condició $|a|=|b|$ també permet $a=-b$; per exemple, si $a=1$ i $b=-1$, aleshores $|a|=|b|$, però $ab=-1<1=\\frac{a^2+b^2}{2}$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició d'igualtat és incorrecta: cal que $a=b$, no només que $|a|=|b|$. La desigualtat obtinguda abans d'aquesta afirmació sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Combinar",
+      "pas": "combinar",
+      "fragments": [
+        "Apliquem la desigualtat anterior amb $a=\\|x+y\\|$ i $b=\\|x-y\\|$: $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}$.",
+        "Substituint-hi la llei del paral·lelogram, resulta $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{2\\|x\\|^2+2\\|y\\|^2}{2}=\\|x\\|^2+\\|y\\|^2$. Per tant, $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$."
+      ],
+      "fragments_errats": [
+        "Apliquem la desigualtat anterior amb $a=\\|x+y\\|$ i $b=\\|x-y\\|$: $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}$.",
+        "Per la desigualtat triangular, $\\|x+y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$ i $\\|x-y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$. Per tant, $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{2\\|x\\|^2+2\\|y\\|^2}{2}=\\|x\\|^2+\\|y\\|^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Per la desigualtat triangular, $\\|x+y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$ i $\\|x-y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$",
+        "inici": 0,
+        "fi": 94,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La desigualtat triangular dona $\\|x+y\\|^2\\leq(\\|x\\|+\\|y\\|)^2=\\|x\\|^2+2\\|x\\|\\,\\|y\\|+\\|y\\|^2$, i el terme creuat no es pot suprimir. Per exemple, si $x=y\\neq0$, aleshores $\\|x+y\\|^2=4\\|x\\|^2$, mentre que $\\|x\\|^2+\\|y\\|^2=2\\|x\\|^2$.",
+        "correccio": "Cal substituir-hi la llei del paral·lelogram, que controla la suma dels dos quadrats i no cadascun per separat: $\\|x+y\\|^2+\\|x-y\\|^2=2\\|x\\|^2+2\\|y\\|^2$.",
+        "pista": "Calcula $\\|x+y\\|^2$, $\\|x-y\\|^2$ i $\\|x\\|^2+\\|y\\|^2$ quan $x=y=e_1$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per la desigualtat triangular, $\\|x+y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$ i $\\|x-y\\|^2\\leq\\|x\\|^2+\\|y\\|^2$",
+            "gravetat": "error",
+            "explicacio": "La desigualtat triangular dona $\\|x+y\\|^2\\leq(\\|x\\|+\\|y\\|)^2=\\|x\\|^2+2\\|x\\|\\,\\|y\\|+\\|y\\|^2$, i el terme creuat no es pot suprimir. Per exemple, si $x=y\\neq0$, aleshores $\\|x+y\\|^2=4\\|x\\|^2$, mentre que $\\|x\\|^2+\\|y\\|^2=2\\|x\\|^2$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Desenvolupa adequadament les normes al quadrat, obté la llei del paral·lelogram, demostra la desigualtat producte-quadrats i l'aplica als dos factors per arribar a la desigualtat requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3272,
+          "input_tokens": 2647,
+          "output_tokens": 470,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1804,
+          "input_tokens": 2845,
+          "output_tokens": 73,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412481.8908448
+}

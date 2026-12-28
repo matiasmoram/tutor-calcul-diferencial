@@ -1,0 +1,204 @@
+{
+  "id": "054eb4c5f0fb",
+  "exercici": "t1-19c",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat i simetria",
+      "pas": "positivitat_simetria",
+      "fragments": [
+        "Si $a\\neq b$, el conjunt $\\{k\\in\\mathbb{N}\\mid a_k\\neq b_k\\}$ és no buit i, pel bon ordre de $\\mathbb{N}$, té mínim; denotem-lo per $k(a,b)$. Aleshores $d(a,b)=1/k(a,b)>0$, mentre que si $a=b$ tenim $d(a,b)=0$.",
+        "Com que la condició $a_k\\neq b_k$ és simètrica, $k(a,b)=k(b,a)$ i, per tant, $d(a,b)=d(b,a)$. Així, $d$ està ben definida, és no negativa, compleix $d(a,b)=0\\iff a=b$ i és simètrica."
+      ],
+      "fragments_errats": [
+        "Si $a\\neq b$, el conjunt $\\{k\\in\\mathbb{N}\\mid a_k\\neq b_k\\}$ és no buit i, pel bon ordre de $\\mathbb{N}$, té mínim; denotem-lo per $k(a,b)$. Com que $k(a,b)\\geq 1$, tenim $d(a,b)=1/k(a,b)\\geq 1$, mentre que si $a=b$ tenim $d(a,b)=0$.",
+        "Com que la condició $a_k\\neq b_k$ és simètrica, $k(a,b)=k(b,a)$ i, per tant, $d(a,b)=d(b,a)$. Així, $d$ està ben definida, és no negativa, compleix $d(a,b)=0\\iff a=b$ i és simètrica."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$k(a,b)\\geq 1$, tenim $d(a,b)=1/k(a,b)\\geq 1$",
+        "inici": 150,
+        "fi": 195,
+        "tipus": "desigualtat",
+        "explicacio": "En prendre inversos, la desigualtat canvia de sentit: de $k(a,b)\\geq 1$ se segueix $1/k(a,b)\\leq 1$, no pas $1/k(a,b)\\geq 1$. Per exemple, si $a=(0,0,\\ldots)$ i $b=(0,1,0,\\ldots)$, aleshores $k(a,b)=2$ i $d(a,b)=1/2<1$.",
+        "correccio": "Hauria de dir: «Aleshores $d(a,b)=1/k(a,b)>0$»; més concretament, $0<d(a,b)\\leq 1$ quan $a\\neq b$.",
+        "pista": "Quin valor tenen $k(a,b)$ i $d(a,b)$ per a $a=(0,0,\\ldots)$ i $b=(0,1,0,\\ldots)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció del mínim i la demostració de la simetria són correctes. Hi ha una única desigualtat incorrecta en prendre l'invers de $k(a,b)\\geq 1$; les conclusions finals sobre no-negativitat, separació dels punts i simetria continuen essent certes.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $k(a,b)\\geq 1$, tenim $d(a,b)=1/k(a,b)\\geq 1$",
+            "defensa": "Per a $k(a,b)\\geq 1$, en prendre inversos s'obté $0<1/k(a,b)\\leq 1$. Per exemple, si el primer índex on difereixen és $k(a,b)=2$, aleshores $d(a,b)=1/2<1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat està invertida: cal escriure $0<d(a,b)=1/k(a,b)\\leq 1$, no pas $d(a,b)\\geq 1$. Malgrat això, la positivitat estricta per a $a\\neq b$, que és la propietat necessària, sí que és certa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15939,
+              "input_tokens": 4857,
+              "output_tokens": 1528,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 1700,
+              "input_tokens": 3099,
+              "output_tokens": 123,
+              "cached_tokens": 2841
+            },
+            "problemes_verificador": [],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («Aleshores $d(a,b)=1/k(a,b)\\geq 0$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17954,
+              "input_tokens": 4957,
+              "output_tokens": 1871,
+              "cached_tokens": 4697
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4351,
+              "input_tokens": 3109,
+              "output_tokens": 500,
+              "cached_tokens": 2841
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $k(a,b)\\geq 1$, tenim $d(a,b)=1/k(a,b)\\geq 1$",
+                "defensa": "Per a $k(a,b)\\geq 1$, en prendre inversos s'obté $0<1/k(a,b)\\leq 1$. Per exemple, si el primer índex on difereixen és $k(a,b)=2$, aleshores $d(a,b)=1/2<1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat està invertida: cal escriure $0<d(a,b)=1/k(a,b)\\leq 1$, no pas $d(a,b)\\geq 1$. Malgrat això, la positivitat estricta per a $a\\neq b$, que és la propietat necessària, sí que és certa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Desigualtat triangular",
+      "pas": "triangular",
+      "fragments": [
+        "Si alguna parella entre $a,b,c$ coincideix, la desigualtat $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}$ és immediata. Suposem, doncs, que són diferents dos a dos i considerem els índexs $k(a,b)$, $k(a,c)$ i $k(c,b)$.",
+        "Per a tot $j<\\min\\{k(a,c),k(c,b)\\}$ tenim $a_j=c_j=b_j$, de manera que $k(a,b)\\geq\\min\\{k(a,c),k(c,b)\\}$. En conseqüència, $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}\\leq d(a,c)+d(c,b)$; per tant, $d$ compleix la desigualtat triangular i $(\\{0,1\\}^{\\mathbb{N}},d)$ és un espai mètric."
+      ],
+      "fragments_errats": [
+        "Si alguna parella entre $a,b,c$ coincideix, la desigualtat $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}$ és immediata. Suposem, doncs, que són diferents dos a dos i considerem els índexs $k(a,b)$, $k(a,c)$ i $k(c,b)$.",
+        "Per a tot $j<\\min\\{k(a,c),k(c,b)\\}$ tenim $a_j=c_j=b_j$, de manera que $k(a,b)\\geq\\min\\{k(a,c),k(c,b)\\}$. En conseqüència, $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}\\leq d(a,c)+d(c,b)$; per tant, $d$ compleix la desigualtat triangular i $(\\{0,1\\}^{\\mathbb{N}},d)$ és un espai mètric amb la topologia discreta."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "és un espai mètric amb la topologia discreta",
+        "inici": 254,
+        "fi": 298,
+        "tipus": "conclusio",
+        "explicacio": "Prenent $a=\\mathbf{0}$ i una successió $b^{(n)}$ que només val $1$ a la posició $n$, tenim $d(a,b^{(n)})=1/n$. Així, qualsevol bola de radi positiu centrada en $a$ conté punts diferents de $a$, de manera que el conjunt unitari $\\{a\\}$ no és obert i la topologia no és discreta.",
+        "correccio": "Cal dir que $d$ compleix la desigualtat triangular i que $(\\{0,1\\}^{\\mathbb{N}},d)$ és un espai mètric, sense concloure que la topologia sigui discreta.",
+        "pista": "Quina distància hi ha entre la successió nul·la i la successió que només té un $1$ a la posició $n$, i què passa quan $n$ creix?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració de la desigualtat ultramètrica i, en conseqüència, de la desigualtat triangular és correcta. L'únic error és afirmar al final que la topologia induïda és discreta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$(\\{0,1\\}^{\\mathbb{N}},d)$ és un espai mètric amb la topologia discreta.",
+            "defensa": "La part «és un espai mètric» queda demostrada correctament. Tanmateix, la topologia induïda no és discreta: per a qualsevol successió $a$ i qualsevol radi $r>0$, podem triar $n$ prou gran perquè $1/n<r$ i construir $b\\neq a$ que coincideixi amb $a$ fins a l'índex $n-1$ i difereixi a l'índex $n$. Aleshores $d(a,b)=1/n<r$, de manera que cap bola oberta centrada en $a$ és el singleton $\\{a\\}$. La defensa de la topologia discreta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La topologia mètrica no és discreta, perquè cap punt és aïllat. La demostració anterior només permet concloure que $d$ és una distància i, per tant, que el conjunt és un espai mètric; no justifica la conclusió addicional sobre la topologia, que a més és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13368,
+              "input_tokens": 4854,
+              "output_tokens": 1349,
+              "cached_tokens": 4697
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4605,
+              "input_tokens": 3306,
+              "output_tokens": 498,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$(\\{0,1\\}^{\\mathbb{N}},d)$ és un espai mètric amb la topologia discreta.",
+                "defensa": "La part «és un espai mètric» queda demostrada correctament. Tanmateix, la topologia induïda no és discreta: per a qualsevol successió $a$ i qualsevol radi $r>0$, podem triar $n$ prou gran perquè $1/n<r$ i construir $b\\neq a$ que coincideixi amb $a$ fins a l'índex $n-1$ i difereixi a l'índex $n$. Aleshores $d(a,b)=1/n<r$, de manera que cap bola oberta centrada en $a$ és el singleton $\\{a\\}$. La defensa de la topologia discreta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La topologia mètrica no és discreta, perquè cap punt és aïllat. La demostració anterior només permet concloure que $d$ és una distància i, per tant, que el conjunt és un espai mètric; no justifica la conclusió addicional sobre la topologia, que a més és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descriure la bola",
+      "pas": "bola",
+      "fragments": [
+        "Sigui $\\mathbf{0}$ la successió nul·la. Si $b\\neq\\mathbf{0}$, aleshores $d(\\mathbf{0},b)<\\epsilon\\iff 1/k(\\mathbf{0},b)<\\epsilon\\iff k(\\mathbf{0},b)>1/\\epsilon$, i aquesta condició també inclou $b=\\mathbf{0}$ si l'escrivim com $b_k=0$ per a tot $k\\leq 1/\\epsilon$.",
+        "Posant $N=\\lfloor 1/\\epsilon\\rfloor$, obtenim $B(\\mathbf{0},\\epsilon)=\\{b\\in\\{0,1\\}^{\\mathbb{N}}\\mid b_k=0\\text{ per a tot }k\\leq 1/\\epsilon\\}=\\{b\\mid b_1=\\cdots=b_N=0\\}$. Si $\\epsilon>1$, aleshores $N=0$ i no hi ha cap restricció; per tant, $B(\\mathbf{0},\\epsilon)=\\{0,1\\}^{\\mathbb{N}}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova la bona definició, la positivitat, la separació de punts i la simetria; demostra fins i tot la desigualtat ultramètrica tractant adequadament els casos de coincidència; i descriu correctament la bola oberta, inclòs el cas \\(\\epsilon>1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8868,
+          "input_tokens": 2449,
+          "output_tokens": 1064,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2657,
+          "input_tokens": 2858,
+          "output_tokens": 237,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412446.0223694
+}

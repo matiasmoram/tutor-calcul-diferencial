@@ -1,0 +1,200 @@
+{
+  "id": "5c8dac8ce0c7",
+  "exercici": "t1-20a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $E$ com una unió",
+      "pas": "descomposar",
+      "fragments": [
+        "Per a cada $y\\in B$, definim $yA=\\{xy\\mid x\\in A\\}$. Fixant el segon factor, obtenim $E=\\bigcup_{y\\in B}yA$.",
+        "En efecte, un nombre pertany a aquesta unió si i només si és de la forma $xy$ per a algun $x\\in A$ i algun $y\\in B$. Per tant, $E=\\bigcup_{y\\in B}yA$."
+      ]
+    },
+    {
+      "titol": "Cada dilatació és oberta",
+      "pas": "dilatacio_oberta",
+      "fragments": [
+        "Fixem $y\\in B$ i $z=ya\\in yA$, amb $a\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$.",
+        "Com que $y>0$, el nombre $yr$ és positiu. Si $|w-ya|<yr$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$, de manera que $\\frac{w}{y}\\in A$ i $w=y\\frac{w}{y}\\in yA$.",
+        "Així, $(ya-yr,ya+yr)\\subseteq yA$; per la definició d'obert, $yA$ és obert per a tot $y\\in B$."
+      ],
+      "fragments_errats": [
+        "Fixem $y\\in B$ i $z=ya\\in yA$, amb $a\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$.",
+        "Com que $y>0$, el nombre $\\frac{r}{y}$ és positiu. Si $|w-ya|<\\frac{r}{y}$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$, de manera que $\\frac{w}{y}\\in A$ i $w=y\\frac{w}{y}\\in yA$.",
+        "Així, $(ya-\\frac{r}{y},ya+\\frac{r}{y})\\subseteq yA$; per la definició d'obert, $yA$ és obert per a tot $y\\in B$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Si $|w-ya|<\\frac{r}{y}$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$",
+        "inici": 51,
+        "fi": 133,
+        "tipus": "desigualtat",
+        "explicacio": "En dividir la primera desigualtat per $y>0$, només s'obté $\\left|\\frac{w}{y}-a\\right|<\\frac{r}{y^2}$, que no implica que sigui menor que $r$ quan $0<y<1$. Per exemple, amb $y=\\frac12$, $r=1$, $a=0$ i $w=\\frac32$, es compleix $|w-ya|<\\frac r y$, però $\\left|\\frac wy-a\\right|=3>1$.",
+        "correccio": "Cal imposar $|w-ya|<yr$ i concloure que $(ya-yr,ya+yr)\\subseteq yA$.",
+        "pista": "Pren $y=\\frac12$, $r=1$ i calcula quina fita per a $\\left|\\frac wy-a\\right|$ s'obté en dividir $|w-ya|<\\frac r y$ per $y$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estratègia és adequada, però s'ha emprat el radi $r/y$ en lloc de $yr$. Això invalida la inclusió escrita quan $0<y<1$, tot i que el resultat que cada $yA$ és obert és cert.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $|w-ya|<\\frac{r}{y}$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$",
+            "defensa": "Dividint la hipòtesi per $y>0$ només s'obté $\\left|\\frac{w}{y}-a\\right|<\\frac{r}{y^2}$. Això implica que és menor que $r$ si $y\\geq 1$, però no per a tot $y>0$. Per exemple, amb $A=(-1,1)$, $a=0$, $r=1$, $y=\\frac12$ i $w=1$, es compleix $|w-ya|=1<2=\\frac{r}{y}$, però $\\frac{w}{y}=2\\notin A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El radi s'ha escalat incorrectament: al voltant de $ya$ cal usar $yr$, no $\\frac{r}{y}$. En efecte, de $|w-ya|<yr$ sí que resulta $\\left|\\frac{w}{y}-a\\right|<r$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, $(ya-\\frac{r}{y},ya+\\frac{r}{y})\\subseteq yA$",
+            "defensa": "La inclusió seria suficient per demostrar que $yA$ és obert, perquè $\\frac{r}{y}>0$. Tanmateix, no és certa en general: amb $A=(-1,1)$, $a=0$, $r=1$ i $y=\\frac12$, l'interval afirmat és $(-2,2)$, mentre que $yA=(-\\frac12,\\frac12)$. La defensa de la inclusió no aguanta, encara que la conclusió final que $yA$ és obert sigui certa amb el radi correcte $yr$.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La inclusió hereta l'error de radi del fragment 2. Substituint $\\frac{r}{y}$ per $yr$, l'aplicació de la definició d'obert i la conclusió serien correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11886,
+              "input_tokens": 4466,
+              "output_tokens": 1408,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8132,
+              "input_tokens": 2847,
+              "output_tokens": 976,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $|w-ya|<\\frac{r}{y}$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$",
+                "defensa": "Dividint la hipòtesi per $y>0$ només s'obté $\\left|\\frac{w}{y}-a\\right|<\\frac{r}{y^2}$. Això implica que és menor que $r$ si $y\\geq 1$, però no per a tot $y>0$. Per exemple, amb $A=(-1,1)$, $a=0$, $r=1$, $y=\\frac12$ i $w=1$, es compleix $|w-ya|=1<2=\\frac{r}{y}$, però $\\frac{w}{y}=2\\notin A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El radi s'ha escalat incorrectament: al voltant de $ya$ cal usar $yr$, no $\\frac{r}{y}$. En efecte, de $|w-ya|<yr$ sí que resulta $\\left|\\frac{w}{y}-a\\right|<r$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, $(ya-\\frac{r}{y},ya+\\frac{r}{y})\\subseteq yA$",
+                "defensa": "La inclusió seria suficient per demostrar que $yA$ és obert, perquè $\\frac{r}{y}>0$. Tanmateix, no és certa en general: amb $A=(-1,1)$, $a=0$, $r=1$ i $y=\\frac12$, l'interval afirmat és $(-2,2)$, mentre que $yA=(-\\frac12,\\frac12)$. La defensa de la inclusió no aguanta, encara que la conclusió final que $yA$ és obert sigui certa amb el radi correcte $yr$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La inclusió hereta l'error de radi del fragment 2. Substituint $\\frac{r}{y}$ per $yr$, l'aplicació de la definició d'obert i la conclusió serien correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "unio",
+      "fragments": [
+        "Si $B\\neq\\varnothing$, el conjunt $E=\\bigcup_{y\\in B}yA$ és una unió arbitrària de conjunts oberts i, per la Proposició 12 del Tema 1, és obert.",
+        "Si $B=\\varnothing$, aleshores $E=\\bigcup_{y\\in\\varnothing}yA=\\varnothing$, que també és obert. Per tant, en tots els casos, $E$ és obert."
+      ],
+      "fragments_errats": [
+        "Si $B\\neq\\varnothing$, el conjunt $E=\\bigcup_{y\\in B}yA$ és una unió arbitrària de conjunts oberts i, per la Proposició 12 del Tema 1, és un interval obert.",
+        "Si $B=\\varnothing$, aleshores $E=\\bigcup_{y\\in\\varnothing}yA=\\varnothing$, que també és obert. Per tant, en tots els casos, $E$ és obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "és un interval obert",
+        "inici": 135,
+        "fi": 155,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 12 només permet concloure que una unió arbitrària d'oberts és oberta, no que sigui un interval. Per exemple, si $A=(-2,-1)\\cup(1,2)$ i $B=\\{1\\}$, aleshores $E=A$, que no és un interval.",
+        "correccio": "Cal dir que $E$ és obert, sense afirmar que sigui un interval.",
+        "pista": "Quin conjunt $E$ s'obté prenent $A=(-2,-1)\\cup(1,2)$ i $B=\\{1\\}$, i quina forma té?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final que $E$ és obert és correcta en tots dos casos. L'únic error és afirmar en el fragment 1 que $E$ és un interval obert, una propietat més forta que no es dedueix i que en general és falsa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $B\\neq\\varnothing$, el conjunt $E=\\bigcup_{y\\in B}yA$ és una unió arbitrària de conjunts oberts i, per la Proposició 12 del Tema 1, és un interval obert.",
+            "defensa": "La Proposició 12 sí que permet deduir que $E$ és obert, però no que sigui un interval. En efecte, prenent $A=(-2,-1)\\cup(1,2)$ i $B=\\{1\\}$, es compleixen les hipòtesis i $E=A$, que és obert però no és un interval. Per tant, la defensa de l'expressió «interval obert» no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Una unió arbitrària de conjunts oberts és un conjunt obert, però no necessàriament un interval. Cal substituir «és un interval obert» per «és un conjunt obert» o simplement «és obert»."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22700,
+              "input_tokens": 4460,
+              "output_tokens": 2544,
+              "cached_tokens": 4305
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6212,
+              "input_tokens": 2936,
+              "output_tokens": 660,
+              "cached_tokens": 2442
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $B\\neq\\varnothing$, el conjunt $E=\\bigcup_{y\\in B}yA$ és una unió arbitrària de conjunts oberts i, per la Proposició 12 del Tema 1, és un interval obert.",
+                "defensa": "La Proposició 12 sí que permet deduir que $E$ és obert, però no que sigui un interval. En efecte, prenent $A=(-2,-1)\\cup(1,2)$ i $B=\\{1\\}$, es compleixen les hipòtesis i $E=A$, que és obert però no és un interval. Per tant, la defensa de l'expressió «interval obert» no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Una unió arbitrària de conjunts oberts és un conjunt obert, però no necessàriament un interval. Cal substituir «és un interval obert» per «és un conjunt obert» o simplement «és obert»."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Descompon $E$ com la unió dels conjunts $yA$, prova que cadascun és obert emprant adequadament el radi escalat $yr>0$, aplica la propietat de la unió arbitrària d'oberts i tracta explícitament el cas $B=\\varnothing$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3418,
+          "input_tokens": 2056,
+          "output_tokens": 444,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1971,
+          "input_tokens": 2246,
+          "output_tokens": 96,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412502.5547366
+}

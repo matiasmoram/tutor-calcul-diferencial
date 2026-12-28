@@ -1,0 +1,154 @@
+{
+  "id": "4971dfeee68a",
+  "exercici": "T1.30",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores, per a tot $\\varepsilon>0$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$, és a dir, $A$ està recobert per una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "fragments_errats": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores, per a tot $\\varepsilon>0$, existeix $r\\geq 1$ tal que, per a tot $y_1,\\ldots,y_r\\in A$, $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$, és a dir, $A$ està recobert per una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeix $r\\geq 1$ tal que, per a tot $y_1,\\ldots,y_r\\in A$,",
+        "inici": 82,
+        "fi": 142,
+        "tipus": "quantificador",
+        "explicacio": "El nou enunciat afirma que, per a cada radi, es pot fixar un nombre de centres de manera que qualsevol elecció d'aquests centres recobreixi $A$. Per exemple, $A=\\{0,2\\}\\subset\\mathbb{R}$ és seqüencialment compacte, però per a $\\varepsilon=1$ i qualsevol $r\\geq1$, prenent $y_1=\\cdots=y_r=0$ la unió de les boles no conté el punt $2$.",
+        "correccio": "Els apunts afirmen que, per a tot $\\varepsilon>0$, existeix una família finita concreta de punts $y_1,\\ldots,y_r\\in A$ les boles dels quals recobreixen $A$.",
+        "pista": "Per a $A=\\{0,2\\}$ i $\\varepsilon=1$, què cobreix la unió quan tots els centres escollits són $0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat conté un canvi essencial de quantificadors que el fa fals: cal escriure que existeixen $r\\geq1$ i $y_1,\\ldots,y_r\\in A$ tals que es compleix el recobriment.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $r\\geq 1$ tal que, per a tot $y_1,\\ldots,y_r\\in A$, $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+            "defensa": "Es podria intentar defensar que $r$ és prou gran perquè qualsevol elecció de centres recobreixi $A$, però això és fals, ja que els centres es poden repetir. Per exemple, $A=\\{0,1\\}\\subset\\mathbb{R}$ és seqüencialment compacte. Amb $\\varepsilon=1/2$, per a qualsevol $r\\geq1$ podem prendre $y_1=\\cdots=y_r=0$; aleshores la unió és només $B_{1/2}(0)$ i no conté $1$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït el quantificador existencial sobre els centres per un quantificador universal. L'enunciat correcte afirma que, per a cada $\\varepsilon>0$, existeixen un nombre finit de punts $y_1,\\ldots,y_r\\in A$ que proporcionen el recobriment, no pas que qualsevol elecció de $r$ punts el proporcioni. La versió escrita és, en general, falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6800,
+              "input_tokens": 3762,
+              "output_tokens": 816,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5621,
+              "input_tokens": 1888,
+              "output_tokens": 656,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix $r\\geq 1$ tal que, per a tot $y_1,\\ldots,y_r\\in A$, $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+                "defensa": "Es podria intentar defensar que $r$ és prou gran perquè qualsevol elecció de centres recobreixi $A$, però això és fals, ja que els centres es poden repetir. Per exemple, $A=\\{0,1\\}\\subset\\mathbb{R}$ és seqüencialment compacte. Amb $\\varepsilon=1/2$, per a qualsevol $r\\geq1$ podem prendre $y_1=\\cdots=y_r=0$; aleshores la unió és només $B_{1/2}(0)$ i no conté $1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït el quantificador existencial sobre els centres per un quantificador universal. L'enunciat correcte afirma que, per a cada $\\varepsilon>0$, existeixen un nombre finit de punts $y_1,\\ldots,y_r\\in A$ que proporcionen el recobriment, no pas que qualsevol elecció de $r$ punts el proporcioni. La versió escrita és, en general, falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer pas",
+      "pas": "",
+      "fragments": [
+        "Si $A=\\varnothing$, el resultat és immediat prenent la família buida. Suposem, doncs, que $A\\neq\\varnothing$ i, per reducció a l'absurd, que existeix $\\varepsilon_0>0$ tal que $A$ no està recobert per cap unió finita de boles de radi $\\varepsilon_0$ centrades en punts d'$A$.",
+        "Triem $y_1\\in A$ i, recursivament, un cop triats $y_1,\\ldots,y_{k-1}$, prenem $\\displaystyle y_k\\in A\\setminus\\bigcup_{j=1}^{k-1}B_{\\varepsilon_0}(y_j)$. Aquesta elecció sempre és possible perquè cap unió finita d'aquestes boles recobreix $A$; així, hem establert l'existència d'una successió $(y_n)_n$ amb aquesta propietat."
+      ]
+    },
+    {
+      "titol": "Segon pas",
+      "pas": "",
+      "fragments": [
+        "Si $k>j$, per construcció tenim $y_k\\notin B_{\\varepsilon_0}(y_j)$ i, per tant, $d(y_k,y_j)\\geq\\varepsilon_0$. Així, hem establert que els termes de $(y_n)_n$ estan separats dos a dos per una distància almenys $\\varepsilon_0$."
+      ],
+      "fragments_errats": [
+        "Si $k>j$, per construcció tenim $y_k\\notin B_{\\varepsilon_0}(y_j)$ i, per tant, $d(y_k,y_j)\\geq\\varepsilon_0$. Així, hem establert que els termes de $(y_n)_n$ estan separats dos a dos per una distància almenys $\\varepsilon_0$ i, per tant, que la successió no és fitada."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "estan separats dos a dos per una distància almenys $\\varepsilon_0$ i, per tant, que la successió no és fitada",
+        "inici": 159,
+        "fi": 268,
+        "tipus": "conclusio",
+        "explicacio": "En un espai mètric general, que els termes estiguin separats dos a dos no implica que s'allunyin. Per exemple, en un conjunt infinit amb la distància discreta, una successió de termes diferents compleix $d(y_k,y_j)=1$ si $k\\neq j$, i és fitada.",
+        "correccio": "Només s'ha de concloure que els termes de $(y_n)_n$ estan separats dos a dos per una distància almenys $\\varepsilon_0$; això és el que impedeix que tingui parcials convergents.",
+        "pista": "En un conjunt infinit amb la distància discreta, pren una successió de termes diferents: quant val $d(y_k,y_1)$ per a $k>1$, i què en resulta per a la bola $B_2(y_1)$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "estan separats dos a dos per una distància almenys $\\varepsilon_0$ i, per tant, que la successió no és fitada",
+            "gravetat": "error",
+            "explicacio": "En un espai mètric general, que els termes estiguin separats dos a dos no implica que s'allunyin. Per exemple, en un conjunt infinit amb la distància discreta, una successió de termes diferents compleix $d(y_k,y_j)=1$ si $k\\neq j$, i és fitada."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas final",
+      "pas": "",
+      "fragments": [
+        "Cap parcial $(y_{n_\\ell})_\\ell$ pot convergir: si convergís a un punt $y$, per a índexs prou grans $p\\neq q$ tindríem $d(y_{n_p},y)<\\varepsilon_0/2$ i $d(y_{n_q},y)<\\varepsilon_0/2$, d'on $d(y_{n_p},y_{n_q})<\\varepsilon_0$, en contradicció amb la separació anterior.",
+        "Però $(y_n)_n$ és una successió de punts d'$A$ i, com que $A$ és seqüencialment compacte, ha d'admetre una parcial convergent. Així, hem establert una contradicció i, per tant, el recobriment finit existeix per a tot $\\varepsilon>0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració és completa. El tractament explícit del cas $A=\\varnothing$ és correcte. Al fragment 4 s’escriu correctament $d(y_k,y_j)\\geq\\varepsilon_0$, ja que quedar fora de la bola oberta $B_{\\varepsilon_0}(y_j)$ només implica aquesta desigualtat, i això és suficient per obtenir la contradicció del fragment 5.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11982,
+          "input_tokens": 1283,
+          "output_tokens": 1456,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3734,
+          "input_tokens": 1782,
+          "output_tokens": 296,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412313.0323455
+}

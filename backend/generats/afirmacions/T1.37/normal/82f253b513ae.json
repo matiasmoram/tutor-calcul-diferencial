@@ -1,0 +1,286 @@
+{
+  "id": "82f253b513ae",
+  "font": "T1.37",
+  "tema": 1,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $(M,d)$ un espai mètric. Tot subconjunt $A\\subseteq M$ que sigui tancat i fitat és compacte.",
+      "veredicte": "fals",
+      "concepte": "Compacitat en espais mètrics",
+      "trampa": "generalitzacio",
+      "contraexemple": "Prenem $M=\\mathbb{N}$ amb la distància discreta i $A=M$. El conjunt $A$ és tancat i fitat, però el recobriment obert format pels singletons $\\{n\\}$ no admet cap subrecobriment finit.",
+      "resolucio": "En $M=\\mathbb{N}$ definim $d(m,n)=0$ si $m=n$ i $d(m,n)=1$ si $m\\neq n$. Prenem $A=M$, que és tancat. També és fitat, ja que $A\\subseteq B_2(1)$. Cada singleton $\\{n\\}=B_{1/2}(n)$ és obert, i la família $\\{\\{n\\}:n\\in\\mathbb{N}\\}$ recobreix $A$. Cap subfamília finita pot recobrir l'infinit conjunt $\\mathbb{N}$. Per tant, $A$ no és compacte, malgrat ser tancat i fitat.",
+      "idees_clau": [
+        "Usar un espai mètric discret infinit.",
+        "Comprovar que tot l'espai és tancat i està contingut en una bola de radi $2$.",
+        "Exhibir el recobriment per singletons i justificar que no té subrecobriment finit."
+      ],
+      "pista": "En quins espais està enunciat el teorema de Heine-Borel? Què passa amb una distància molt senzilla?",
+      "teoria": [
+        "T1.10",
+        "T1.11",
+        "T1.24",
+        "T1.33",
+        "T1.34"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem \\(M=\\mathbb{N}\\) amb la distància discreta. El conjunt \\(A=M\\) és tancat i fitat, però no és compacte, ja que el recobriment pels oberts \\(\\{n\\}\\), \\(n\\in\\mathbb{N}\\), no admet cap subrecobriment finit.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $(M,d)$ un espai mètric connex. Tot subconjunt obert $A\\subseteq M$ és connex amb la distància restringida a $A$.",
+      "veredicte": "fals",
+      "concepte": "Connexió dels oberts",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Preneu $M=[0,1]$ amb la distància euclidiana i $A=[0,\\frac13)\\cup(\\frac23,1]$. L'espai $M$ és connex i $A$ és obert a $M$, però $A$ és disconnex.",
+      "resolucio": "L'interval $M=[0,1]$ és connex. El conjunt $A$ és obert en la topologia relativa de $M$, ja que $A=M\\cap\\bigl(( -1,\\frac13)\\cup(\\frac23,2)\\bigr)$. Considerem els oberts relatius $U=[0,\\frac12)$ i $V=(\\frac12,1]$ de $M$. Són disjunts, $A\\subseteq U\\cup V$, i $A\\cap U=[0,\\frac13)\\neq\\varnothing$, mentre que $A\\cap V=(\\frac23,1]\\neq\\varnothing$. Per tant, $A$ és disconnex.",
+      "idees_clau": [
+        "$[0,1]$ és connex.",
+        "$A$ és obert en la topologia relativa de $[0,1]$.",
+        "Dos oberts relatius disjunts separen $A$ en dues parts no buides."
+      ],
+      "pista": "Com són els subconjunts oberts d'un interval?",
+      "teoria": [
+        "T1.11",
+        "T1.35",
+        "T1.36"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: \\(M=\\mathbb{R}\\) és connex, però l'obert \\(A=(-2,-1)\\cup(1,2)\\) no ho és, perquè els seus dos intervals formen una separació en oberts disjunts i no buits de \\(A\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $(M,d)$ un espai mètric connex. Si $A\\subseteq M$ és no buit i $A\\neq M$, aleshores la frontera $\\mathrm{Fr}A$ és no buida.",
+      "veredicte": "cert",
+      "concepte": "Frontera i connexió",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Suposem que $\\mathrm{Fr}A=\\varnothing$. Si $x\\in A$, com que $x$ no és de frontera i tota bola centrada en $x$ talla $A$, existeix una bola centrada en $x$ que no talla $A^c$; per tant, $A$ és obert. Aplicant el mateix argument als punts de $A^c$, veiem que $A^c$ és obert i, doncs, $A$ és tancat. Pel Teorema 37, $A=\\varnothing$ o $A=M$, en contradicció amb les hipòtesis. Així, $\\mathrm{Fr}A\\neq\\varnothing$.",
+      "idees_clau": [
+        "Suposar que la frontera és buida.",
+        "Deduir que tant $A$ com $A^c$ són oberts.",
+        "Aplicar el Teorema 37 i usar que $A$ és no buit i propi."
+      ],
+      "pista": "Què implica l'absència de punts de frontera sobre els punts d'$A$ i els del seu complement?",
+      "teoria": [
+        "T1.14",
+        "T1.16",
+        "T1.37"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si \\(\\mathrm{Fr}A=\\varnothing\\), tot punt d'\\(A\\) és interior a \\(A\\) i tot punt d'\\(A^c\\) és interior a \\(A^c\\); per tant, \\(A\\) és alhora obert i tancat. Com que \\(M\\) és connex, això força \\(A=\\varnothing\\) o \\(A=M\\), contradient les hipòtesis.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $(M,d)$ un espai mètric connex i siguin $F,G\\subseteq M$ dos conjunts tancats tals que $M=F\\cup G$ i $F\\cap G=\\varnothing$. Aleshores $F=\\varnothing$ o $G=\\varnothing$.",
+      "veredicte": "cert",
+      "concepte": "Separació per tancats",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $M=F\\cup G$ i $F\\cap G=\\varnothing$, tenim $F=M\\setminus G$ i $G=M\\setminus F$. Com que $F$ i $G$ són tancats, els seus complementaris són oberts; per tant, $F$ i $G$ són també oberts. Així, $F$ és simultàniament obert i tancat a l'espai connex $M$. Pel Teorema 37, $F=\\varnothing$ o $F=M$. En el segon cas, $G=\\varnothing$.",
+      "idees_clau": [
+        "De la unió i la disjunció es dedueix que $F=M\\setminus G$ i $G=M\\setminus F$.",
+        "Cada conjunt és obert perquè l'altre és tancat.",
+        "Aplicació del Teorema 37."
+      ],
+      "pista": "Com es relacionen $F$ i $G$ amb els seus complementaris quan són disjunts i recobreixen tot $M$?",
+      "teoria": [
+        "T1.11",
+        "T1.37"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que \\(M=F\\cup G\\) i \\(F\\cap G=\\varnothing\\), tenim \\(F=M\\setminus G\\) i \\(G=M\\setminus F\\). Així, tots dos són també oberts; la connexió de \\(M\\) implica que el conjunt obert i tancat \\(F\\) és buit o és tot \\(M\\), i per tant \\(F=\\varnothing\\) o \\(G=\\varnothing\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $(M,d)$ un espai mètric i sigui $A\\subseteq M$. Si la clausura $\\overline{A}$ és connexa, aleshores $A$ és connex.",
+      "veredicte": "fals",
+      "concepte": "Connexió i clausura",
+      "trampa": "reciproc",
+      "contraexemple": "A $M=\\mathbb{R}$, preneu $A=[0,\\frac12)\\cup(\\frac12,1]$. Aleshores $\\overline{A}=[0,1]$ és connex, però $A$ és disconnex.",
+      "resolucio": "El conjunt $A$ conté tots els punts de $[0,1]$ excepte $\\frac12$. Aquest punt pertany a $\\overline A$, perquè tota bola centrada en $\\frac12$ talla $A$; per tant, $\\overline A=[0,1]$, que és connex. En canvi, els oberts $U=(-\\infty,\\frac12)$ i $V=(\\frac12,+\\infty)$ són disjunts, recobreixen $A$ i satisfan $A\\cap U=[0,\\frac12)\\neq\\varnothing$ i $A\\cap V=(\\frac12,1]\\neq\\varnothing$. Així, $A$ és disconnex.",
+      "idees_clau": [
+        "El punt eliminat $\\frac12$ pertany a la clausura de $A$.",
+        "La clausura és l'interval connex $[0,1]$.",
+        "Els dos costats de $\\frac12$ constitueixen una separació de $A$."
+      ],
+      "pista": "Quins punts té $\\overline{A}$ que no té $A$, i quin paper poden fer en una separació?",
+      "teoria": [
+        "T1.14",
+        "T1.16",
+        "T1.35",
+        "T1.36"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: a \\(M=\\mathbb{R}\\), sigui \\(A=[0,1)\\cup(1,2]\\). La seva clausura és \\(\\overline A=[0,2]\\), que és connexa, però \\(A\\) és disconnex perquè queda separat pels oberts \\(( -\\infty,1)\\) i \\((1,+\\infty)\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $(M,d)$ un espai mètric i sigui $A\\subseteq M$. Si $A$ és simultàniament obert i tancat a $M$, aleshores $A=\\varnothing$ o $A=M$.",
+      "veredicte": "fals",
+      "concepte": "Hipòtesi de connexió",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $M=[0,1]\\cup[2,3]$ amb la distància euclidiana restringida i $A=[0,1]$. El conjunt $A$ és obert i tancat a $M$, però no és ni buit ni tot $M$.",
+      "resolucio": "Siguin $M=[0,1]\\cup[2,3]$ i $A=[0,1]$. Per a cada $x\\in A$, la bola de $M$ de radi $1/2$ centrada en $x$ no talla $[2,3]$; per tant, $A$ és obert a $M$. Anàlogament, per a cada $x\\in M\\setminus A=[2,3]$, la bola de radi $1/2$ no talla $A$, de manera que $M\\setminus A$ és obert. Així, $A$ també és tancat. Tanmateix, $A\\neq\\varnothing$ i $A\\neq M$. La hipòtesi de connexió del Teorema 37 és essencial.",
+      "idees_clau": [
+        "Triar un espai mètric disconnex.",
+        "Comprovar que $[0,1]$ i el seu complement són oberts en la mètrica restringida.",
+        "Observar que $A$ és no buit i propi."
+      ],
+      "pista": "Què pot passar si l'espai està format per dues components separades per una distància positiva?",
+      "teoria": [
+        "T1.11",
+        "T1.35",
+        "T1.36",
+        "T1.37"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui \\(M=\\{0,1\\}\\) amb la distància discreta i \\(A=\\{0\\}\\). Tot subconjunt de \\(M\\) és obert i tancat, però \\(A\\neq\\varnothing\\) i \\(A\\neq M\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $(M,d)$ un espai mètric i sigui $(K_n)_{n\\in\\mathbb{N}}$ una successió de subconjunts no buits i compactes de $M$ tal que $K_{n+1}\\subseteq K_n$ per a tot $n$. Aleshores $\\bigcap_{n=1}^{\\infty}K_n\\neq\\varnothing$.",
+      "veredicte": "cert",
+      "concepte": "Compactes encaixats",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Considerem $K_1$ com a espai mètric amb la distància restringida; és compacte. Per a cada $n$, el conjunt $K_n$ és compacte i, per tant, tancat a $M$; com que $K_n\\subseteq K_1$, també és tancat a $K_1$. Així, $(K_n)$ és una cadena descendent de tancats no buits de l'espai compacte $K_1$. Per la propietat de l'encaixament, $\\bigcap_{n=1}^{\\infty}K_n\\neq\\varnothing$.",
+      "idees_clau": [
+        "Treballar dins del compacte $K_1$.",
+        "Cada $K_n$ és tancat perquè és compacte.",
+        "Concloure amb la propietat de l'encaixament, o amb el límit d'una subsuccessió de punts $x_n\\in K_n$."
+      ],
+      "pista": "Què passa si es considera $K_1$, en lloc de $M$, com a espai ambient?",
+      "teoria": [
+        "T1.27",
+        "T1.31"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "El compacte \\(K_1\\) conté tots els \\(K_n\\), i cada \\(K_n\\) és tancat perquè tot compacte d'un espai mètric és tancat. La propietat d'encaixament aplicada dins del compacte \\(K_1\\) dona \\(\\bigcap_{n=1}^{\\infty}K_n\\neq\\varnothing\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $(M,d)$ un espai mètric. Si els únics subconjunts de $M$ que són simultàniament oberts i tancats són $\\varnothing$ i $M$, aleshores $M$ és connex.",
+      "veredicte": "cert",
+      "concepte": "Connexió i cloberts",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Ho demostrem per contraposició. Si $M$ fos disconnex, existirien oberts disjunts no buits $U,V\\subseteq M$ tals que $M=U\\cup V$. Aleshores $M\\setminus U=V$ és obert, de manera que $U$ també és tancat. Per tant, $U$ seria simultàniament obert i tancat, però $U\\neq\\varnothing$ i $U\\neq M$. Això contradiu la hipòtesi i, per tant, $M$ és connex.",
+      "idees_clau": [
+        "Usar la contraposició.",
+        "Una desconnexió proporciona dos oberts disjunts no buits que recobreixen $M$.",
+        "Un dels dos oberts té complement obert i, per tant, també és tancat."
+      ],
+      "pista": "Quin subconjunt obert i tancat apareixeria si $M$ admetés una desconnexió?",
+      "teoria": [
+        "T1.11",
+        "T1.35",
+        "T1.37"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si \\(M\\) fos disconnex, existiria una separació \\(M=U\\cup V\\) en dos oberts disjunts i no buits. Aleshores \\(U=M\\setminus V\\) seria també tancat, de manera que seria un subconjunt simultàniament obert i tancat diferent de \\(\\varnothing\\) i de \\(M\\), contradicció.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 27850,
+          "input_tokens": 11166,
+          "output_tokens": 3605,
+          "cached_tokens": 0
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $(M,d)$ un espai mètric connex i sigui $A\\subseteq M$ un conjunt tancat. Aleshores $A=\\varnothing$ o $A=M$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutral: indica explícitament que un punt d'un espai connex pot ser un subconjunt tancat propi, cosa que revela tant la falsedat de l'afirmació com l'estructura del contraexemple emprat."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7604,
+          "input_tokens": 9721,
+          "output_tokens": 853,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 8849,
+          "input_tokens": 10997,
+          "output_tokens": 841,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 26304,
+          "input_tokens": 11536,
+          "output_tokens": 3601,
+          "cached_tokens": 11004
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 5224,
+          "input_tokens": 9727,
+          "output_tokens": 587,
+          "cached_tokens": 9421
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 7453,
+          "input_tokens": 10686,
+          "output_tokens": 625,
+          "cached_tokens": 9449
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798426907.6771808
+}

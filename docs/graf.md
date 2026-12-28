@@ -153,8 +153,9 @@ and 3 ties. The turns are all of Tema 6 and of simulated students. **The tutor h
 
 ### Other uses
 
-- **Gaps in the practice material: yes.** Of the notions that the 126 statements of Cert o fals touch, half of the mentions
-  are of Tema 6, and four sections have none (2.1, 2.7, 2.7.1 and 4.3). It costs nothing and says what to write next.
+- **Gaps in the practice material: yes.** Of the notions that the 126 statements of Cert o fals touched, half of the
+  mentions were of Tema 6, and four sections had none (2.1, 2.7, 2.7.1 and 4.3). It costs nothing and says what to write
+  next: the quizzes about T2.4, T2.33, T2.36 and T4.18 were written for those sections, and 15 more for Temes 1 to 5.
 - **Choosing the next exercise: promising, not proved.** The first five exercises of a topic, in the order of the
   collection, touch 27 % of its notions; the first part of five problems 43 %, five at random 56 % and five chosen by what
   they add 94 %. The last figure is what the rule optimises, so it only shows that there is room. Whether a student

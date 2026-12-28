@@ -1,0 +1,307 @@
+{
+  "id": "0b1613a32745",
+  "font": "T5.14",
+  "tema": 5,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $r\\geq1$ un enter, $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f\\in\\mathcal{C}^{r+1}(\\Omega)$, $\\mathbf{a}\\in\\Omega$ i $\\mathbf{v}\\in\\mathbb{R}^n$. Sigui $I$ un interval obert que conté $0$ i tal que $\\mathbf{a}+t\\mathbf{v}\\in\\Omega$ per a tot $t\\in I$. Si $P_r$ és el polinomi de Taylor de grau $r$ de $f$ en $\\mathbf{a}$ i $g(t)=f(\\mathbf{a}+t\\mathbf{v})$, aleshores $P_r(\\mathbf{a}+t\\mathbf{v})$ és el polinomi de Taylor de grau $r$ de $g$ en $t=0$.",
+      "veredicte": "cert",
+      "concepte": "Taylor sobre rectes",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Per la regla de la cadena iterada, per a $1\\leq k\\leq r$ tenim $g^{(k)}(0)=\\sum_{i_1,\\ldots,i_k=1}^nD_{i_1,\\ldots,i_k}f(\\mathbf{a})v_{i_1}\\cdots v_{i_k}$. En substituir $\\mathbf{x}=\\mathbf{a}+t\\mathbf{v}$ en la fórmula de $P_r$, el terme homogeni d'ordre $k$ es transforma en $\\frac{t^k}{k!}\\sum D_{i_1,\\ldots,i_k}f(\\mathbf{a})v_{i_1}\\cdots v_{i_k}=g^{(k)}(0)t^k/k!$. Sumant des de $k=0$ fins a $r$, obtenim exactament el polinomi de Taylor de $g$ en $0$.",
+      "idees_clau": [
+        "Substituir $\\mathbf{x}-\\mathbf{a}=t\\mathbf{v}$ en $P_r$: surt un polinomi en $t$ de grau menor o igual que $r$.",
+        "Relacionar-lo amb $g$: calcular $g^{(k)}(0)$ amb la regla de la cadena, o veure que el residu dividit per $t^r$ tendeix a zero.",
+        "Concloure comparant coeficients, o per la unicitat del polinomi de Taylor."
+      ],
+      "pista": "Quina expressió té $g^{(k)}(0)$ en funció de les derivades parcials de $f$ i de les components de $\\mathbf{v}$?",
+      "teoria": [
+        "T5.1",
+        "T5.14"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la regla de la cadena, $g^{(k)}(0)=\\sum_{i_1,\\ldots,i_k}D_{i_1,\\ldots,i_k}f(\\mathbf a)v_{i_1}\\cdots v_{i_k}$. Substituint $\\mathbf x=\\mathbf a+t\\mathbf v$ en $P_r$, s'obté exactament $\\sum_{k=0}^r g^{(k)}(0)t^k/k!$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Siguin $f,g:\\mathbb{R}^2\\to\\mathbb{R}$ de classe $\\mathcal{C}^3$ i siguin $P$ i $Q$ els seus polinomis de Taylor de grau $2$ en $(0,0)$. Aleshores el polinomi de Taylor de grau $2$ de $fg$ en $(0,0)$ és $PQ$.",
+      "veredicte": "fals",
+      "concepte": "Taylor d'un producte",
+      "trampa": "generalitzacio",
+      "contraexemple": "Preneu $f(x,y)=g(x,y)=x^2$. Aleshores $P=Q=x^2$ i $PQ=x^4$, però el polinomi de Taylor de grau $2$ de $fg=x^4$ en l'origen és $0$.",
+      "resolucio": "La funció $f(x,y)=x^2$ és un polinomi de grau $2$ i, per la unicitat del polinomi de Taylor, coincideix amb el seu polinomi de Taylor de grau $2$ en l'origen. Amb $g=f$ tenim $P=Q=x^2$ i $PQ=x^4$. D'altra banda, $(fg)(x,y)=x^4$ té nul·les en l'origen totes les derivades d'ordre menor o igual que $2$, de manera que el seu polinomi de Taylor de grau $2$ és $0$. Com que $0\\neq x^4$, la conclusió falla. En general, cal eliminar del producte $PQ$ els termes de grau més gran que $2$.",
+      "idees_clau": [
+        "Escollir $f$ i $g$ concretes i calcular-ne els polinomis de Taylor de grau $2$.",
+        "Calcular el polinomi de Taylor de grau $2$ de $fg$, o observar que $PQ$ té termes de grau més gran que $2$.",
+        "Comprovar que no coincideix amb $PQ$."
+      ],
+      "pista": "Quins graus poden aparèixer en el producte $PQ$, i quins en un polinomi de Taylor de grau $2$?",
+      "teoria": [
+        "T5.14",
+        "T5.16"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada segona de $x^4$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**4,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "12*x**2",
+          "estat": "ok",
+          "calculat": "12*x**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $f(x,y)=g(x,y)=1+x^2$. Aleshores $P=Q=1+x^2$, però $PQ=1+2x^2+x^4$, mentre que el polinomi de Taylor de grau 2 de $fg=(1+x^2)^2$ és $1+2x^2$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert no necessàriament convex, $f\\in\\mathcal{C}^2(\\Omega)$ i $\\mathbf{a},\\mathbf{x}\\in\\Omega$. Aleshores existeix $\\boldsymbol{\\xi}\\in(\\mathbf{a},\\mathbf{x})\\cap\\Omega$ tal que $f(\\mathbf{x})=f(\\mathbf{a})+Df(\\mathbf{a})(\\mathbf{x}-\\mathbf{a})+\\frac12(\\mathbf{x}-\\mathbf{a})^THf(\\boldsymbol{\\xi})(\\mathbf{x}-\\mathbf{a})$.",
+      "veredicte": "fals",
+      "concepte": "Segment del Taylor",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $\\Omega=B((0,0),1/4)\\cup B((2,0),1/4)$ i definim $f=0$ a la primera bola i $f=1$ a la segona. Amb $\\mathbf{a}=(0,0)$ i $\\mathbf{x}=(2,0)$, totes les derivades són nul·les, però $f(\\mathbf{x})-f(\\mathbf{a})=1$.",
+      "resolucio": "El conjunt $\\Omega$ és obert i $f$ és constant en cadascuna de les seves dues components, de manera que $f\\in\\mathcal{C}^{\\infty}(\\Omega)$, $Df=0$ i $Hf=0$ en tot $\\Omega$. Per a $\\mathbf{a}=(0,0)$ i $\\mathbf{x}=(2,0)$ tenim $f(\\mathbf{a})=0$ i $f(\\mathbf{x})=1$. Així, per a qualsevol $\\boldsymbol{\\xi}\\in(\\mathbf{a},\\mathbf{x})\\cap\\Omega$, el membre dret de la igualtat proposada val $0+0+0=0$, mentre que el membre esquerre val $1$. La hipòtesi $[\\mathbf{a},\\mathbf{x}]\\subseteq\\Omega$ evita precisament aquest salt entre components.",
+      "idees_clau": [
+        "$\\Omega$ té dues components obertes",
+        "$f$ és de classe $\\mathcal{C}^{\\infty}$ i totes les seves derivades són nul·les",
+        "els valors de $f$ a les dues components són diferents",
+        "el segment complet no està contingut en el domini"
+      ],
+      "pista": "En quins punts s'avaluen les derivades de $f$ en la demostració de la fórmula de Taylor?",
+      "teoria": [
+        "T5.14"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "gradient i derivades segones del tros constant igual a zero",
+          "tipus": "igualtat",
+          "expressio": "diff(0,x)**2+diff(0,y)**2+diff(0,x,2)**2+diff(0,x,y)**2+diff(0,y,2)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "gradient i derivades segones del tros constant igual a u",
+          "tipus": "igualtat",
+          "expressio": "diff(1,x)**2+diff(1,y)**2+diff(1,x,2)**2+diff(1,x,y)**2+diff(1,y,2)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "diferència entre els valors de les dues components",
+          "tipus": "igualtat",
+          "expressio": "1-0",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple en dimensió 1: sigui $\\Omega=(-2,-1)\\cup(1,2)$, $a=-3/2$, $x=3/2$, i definim $f=0$ al primer component i $f=1$ al segon. És $\\mathcal C^2$ i $f'=f''=0$ a tot $\\Omega$, de manera que el membre dret val 0 per a qualsevol $\\xi\\in(a,x)\\cap\\Omega$, però $f(x)=1$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ una funció i $P$ un polinomi de grau menor o igual que $2$. Si $\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-P(x,y)}{x^2+y^2}=0$, aleshores $f$ és de classe $\\mathcal{C}^2$ en un entorn de $(0,0)$ i $P$ és el seu polinomi de Taylor de grau $2$ en aquest punt.",
+      "veredicte": "fals",
+      "concepte": "Recíproc de Taylor",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $P=0$ i $f(0,0)=0$, mentre que $f(x,y)=(x^2+y^2)^{3/2}\\sin\\!\\left(1/(x^2+y^2)\\right)$ si $(x,y)\\neq(0,0)$. El quocient tendeix a zero, però $f_{xx}(0,0)$ no existeix.",
+      "resolucio": "Si $\\rho=\\sqrt{x^2+y^2}>0$, aleshores $|f(x,y)|/(x^2+y^2)\\leq\\rho$, i per tant el límit de l'enunciat és zero amb $P=0$. D'altra banda, $f_x(0,0)=\\lim_{h\\to0}f(h,0)/h=0$. Per a $h>0$, $f(h,0)=h^3\\sin(1/h^2)$ i $f_x(h,0)=3h^2\\sin(1/h^2)-2\\cos(1/h^2)$. Així, el quocient $[f_x(h,0)-f_x(0,0)]/h$ no té límit quan $h\\to0^+$; en particular, $f_{xx}(0,0)$ no existeix. Per tant, l'aproximació amb residu $o(\\|(x,y)\\|^2)$ no garanteix regularitat $\\mathcal{C}^2$.",
+      "idees_clau": [
+        "el residu dividit per $x^2+y^2$ queda fitat per $\\sqrt{x^2+y^2}$",
+        "$f_x(0,0)=0$",
+        "el quocient que definiria $f_{xx}(0,0)$ oscil·la i no té límit"
+      ],
+      "pista": "Què diu el límit sobre els valors de $f$, i què diu sobre les seves derivades prop de l'origen?",
+      "teoria": [
+        "T5.3",
+        "T5.15",
+        "T5.16"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "límit radial del residu dividit per la norma al quadrat",
+          "tipus": "limit",
+          "expressio": "Abs(t)*sin(1/t**2)",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial respecte de x a l'origen calculada per definició",
+          "tipus": "limit",
+          "expressio": "Abs(x)**3*sin(1/x**2)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "inexistència del quocient que definiria la segona derivada parcial",
+          "tipus": "no_limit",
+          "expressio": "diff(x**3*sin(1/x**2),x)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "",
+          "estat": "ok",
+          "calculat": "no existeix",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Prenent $P=0$ i $f(0,0)=0$, $f(x,y)=(x^2+y^2)^{3/2}\\sin\\!\\bigl(1/(x^2+y^2)\\bigr)$ fora de l'origen, el quocient de l'enunciat tendeix a 0. Tanmateix, per $x>0$, la derivada de $f(x,0)=x^3\\sin(1/x^2)$ conté el terme $-2\\cos(1/x^2)$ i no és contínua a 0; per tant, $f$ ni tan sols és $\\mathcal C^1$ en un entorn de l'origen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $r\\geq1$ un enter, $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f\\in\\mathcal{C}^{r+1}(\\Omega)$ i $\\mathbf{a}\\in\\Omega$. Si $D_{i_1,\\ldots,i_k}f(\\mathbf{a})=0$ per a tot $k\\in\\{1,\\ldots,r\\}$ i tots els índexs $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$, aleshores $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-f(\\mathbf{a})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$.",
+      "veredicte": "cert",
+      "concepte": "Jet de Taylor nul",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $\\Omega$ és obert, existeix $\\delta>0$ tal que $B(\\mathbf{a},\\delta)\\subseteq\\Omega$; per tant, els segments entre $\\mathbf{a}$ i punts d'aquesta bola són dins d'$\\Omega$. Les hipòtesis d'anul·lació impliquen que el polinomi de Taylor de grau $r$ és $P_r(\\mathbf{x})=f(\\mathbf{a})$. Pel teorema de Taylor, $f(\\mathbf{x})=P_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})$ i $R_{r+1}(\\mathbf{x})/\\|\\mathbf{x}-\\mathbf{a}\\|^r\\to0$. Substituint $P_r=f(\\mathbf{a})$ s'obté el límit afirmat.",
+      "idees_clau": [
+        "L'obertura de $\\Omega$ permet treballar en una bola convexa centrada en $\\mathbf{a}$.",
+        "Tots els termes no constants de $P_r$ s'anul·len.",
+        "El residu dividit per $\\|\\mathbf{x}-\\mathbf{a}\\|^r$ tendeix a zero."
+      ],
+      "pista": "Quina forma té el polinomi de Taylor quan totes les derivades d'ordres entre $1$ i $r$ s'anul·len al punt?",
+      "teoria": [
+        "T5.14"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Les hipòtesis fan que tots els termes no constants de $P_r$ siguin nuls, és a dir, $P_r(\\mathbf x)=f(\\mathbf a)$. Pel teorema de Taylor, $f(\\mathbf x)-P_r(\\mathbf x)=o(\\|\\mathbf x-\\mathbf a\\|^r)$, que dona el límit afirmat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $r\\geq 0$ un enter, $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f\\in\\mathcal{C}^{r+1}(\\Omega)$ i $\\mathbf{a}\\in\\Omega$. Si $P_r$ és el polinomi de Taylor de grau $r$ de $f$ en $\\mathbf{a}$, aleshores existeixen $\\delta>0$ i $C>0$ tals que $B(\\mathbf{a},\\delta)\\subseteq\\Omega$ i $|f(\\mathbf{x})-P_r(\\mathbf{x})|\\leq C\\|\\mathbf{x}-\\mathbf{a}\\|^{r+1}$ per a tot $\\mathbf{x}\\in B(\\mathbf{a},\\delta)$.",
+      "veredicte": "cert",
+      "concepte": "Fita del residu",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Triem $\\delta>0$ tal que $\\overline{B(\\mathbf{a},\\delta)}\\subseteq\\Omega$. Les derivades parcials d'ordre $r+1$ són contínues i, per compacitat, hi ha $M>0$ que les fita en aquesta bola. Per a cada $\\mathbf{x}\\in B(\\mathbf{a},\\delta)$, el segment $[\\mathbf{a},\\mathbf{x}]$ és dins la bola. La fórmula del residu dona $|f(\\mathbf{x})-P_r(\\mathbf{x})|\\leq \\frac{M}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n\\prod_{j=1}^{r+1}|x_{i_j}-a_{i_j}|$. Com que cada factor és menor o igual que $\\|\\mathbf{x}-\\mathbf{a}\\|$, basta prendre $C=Mn^{r+1}/(r+1)!$.",
+      "idees_clau": [
+        "triar una bola tancada continguda en $\\Omega$",
+        "fitar uniformement les derivades d'ordre $r+1$ per continuïtat i compacitat",
+        "aplicar la fórmula explícita del residu",
+        "usar $|x_i-a_i|\\leq\\|\\mathbf{x}-\\mathbf{a}\\|$"
+      ],
+      "pista": "Com es poden fitar simultàniament totes les derivades d'ordre $r+1$ en una bola petita al voltant de $\\mathbf{a}$?",
+      "teoria": [
+        "T5.3",
+        "T5.14"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Es pot triar una bola tancada prou petita continguda en $\\Omega$; per continuïtat, totes les derivades d'ordre $r+1$ hi són uniformement acotades. La fórmula del residu de Taylor sobre cada segment dins la bola proporciona aleshores $|f(\\mathbf x)-P_r(\\mathbf x)|\\leq C\\|\\mathbf x-\\mathbf a\\|^{r+1}$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 47122,
+          "input_tokens": 16648,
+          "output_tokens": 6487,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 14795,
+          "input_tokens": 14916,
+          "output_tokens": 1734,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 16023,
+          "input_tokens": 16518,
+          "output_tokens": 1728,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 30921,
+          "input_tokens": 17415,
+          "output_tokens": 4315,
+          "cached_tokens": 16486
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7490,
+          "input_tokens": 14552,
+          "output_tokens": 826,
+          "cached_tokens": 14123
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 12870,
+          "input_tokens": 15411,
+          "output_tokens": 1335,
+          "cached_tokens": 14151
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427281.9023724
+}

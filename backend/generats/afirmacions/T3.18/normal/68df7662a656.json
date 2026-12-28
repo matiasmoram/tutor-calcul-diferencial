@@ -1,0 +1,415 @@
+{
+  "id": "68df7662a656",
+  "font": "T3.18",
+  "tema": 3,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}$, amb $\\Omega$ obert, i sigui $a\\in\\Omega$. Si $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$ existeixen en un entorn de $a$ i són contínues en $a$, aleshores existeixen $r>0$ i $L>0$ tals que $B(a,r)\\subseteq\\Omega$ i $|f(p)-f(q)|\\leq L\\|p-q\\|_2$ per a tots $p,q\\in B(a,r)$.",
+      "veredicte": "cert",
+      "concepte": "Lipschitz local",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "La continuïtat en $a$ de les dues parcials permet triar un rectangle $R$ al voltant d'$a$ i $M>0$ tals que $|f_x|,|f_y|\\leq M$ a $R$. Prenem una bola $B(a,r)\\subseteq R$. Per a $p=(p_1,p_2)$ i $q=(q_1,q_2)$ de la bola, introduïm $s=(q_1,p_2)$ i apliquem el teorema del valor mitjà als dos segments coordenats. Així, $|f(p)-f(q)|\\leq M|p_1-q_1|+M|p_2-q_2|\\leq \\sqrt2M\\|p-q\\|_2$. Per tant, podem prendre $L=\\sqrt2M$.",
+      "idees_clau": [
+        "la continuïtat en $a$ implica que les parcials estan acotades prop d'$a$",
+        "connectar dos punts amb segments paral·lels als eixos",
+        "aplicar el teorema del valor mitjà en una variable",
+        "usar $\\|v\\|_1\\leq\\sqrt2\\|v\\|_2$"
+      ],
+      "pista": "Si les parcials estan acotades prop d'$a$, com pots comparar els valors de $f$ en dos punts canviant una coordenada cada vegada?",
+      "teoria": [
+        "T3.18",
+        "T3.24",
+        "T3.25"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La continuïtat de les parcials en $a$ permet acotar-les per un mateix $M$ en una bola prou petita. Aplicant el teorema del valor mitjà successivament en cada coordenada s'obté $|f(p)-f(q)|\\leq M(|p_1-q_1|+|p_2-q_2|)\\leq \\sqrt{2}M\\|p-q\\|_2$ després de reduir, si cal, el radi de la bola.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Suposem que existeixen totes les derivades direccionals de $f$ en $(0,0)$ i que existeix una aplicació lineal $L:\\mathbb{R}^2\\to\\mathbb{R}$ tal que $D_uf(0,0)=L(u)$ per a tot $u\\neq(0,0)$. Aleshores $f$ és diferenciable en $(0,0)$ i $Df(0,0)=L$.",
+      "veredicte": "fals",
+      "concepte": "Direccionals i diferencial",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Preneu $f(0,0)=0$ i $f(x,y)=\\frac{x^6y}{x^{12}+y^2}$ si $(x,y)\\neq(0,0)$. Totes les derivades direccionals són zero, però $f(x,x^6)=1/2$.",
+      "resolucio": "Fixem $u=(u_1,u_2)\\neq0$. Si $u_2=0$, llavors $f(tu_1,0)=0$ i $D_uf(0,0)=0$. Si $u_2\\neq0$, aleshores $\\frac{f(tu_1,tu_2)}{t}=\\frac{t^4u_1^6u_2}{t^{10}u_1^{12}+u_2^2}\\to0$. Per tant, totes les direccionals existeixen i coincideixen amb l'aplicació lineal nul·la $L=0$. Tanmateix, per $x\\neq0$, $f(x,x^6)=\\frac{x^{12}}{2x^{12}}=\\frac12$, mentre que $f(0,0)=0$. La funció no és contínua a l'origen i, per tant, no hi és diferenciable.",
+      "idees_clau": [
+        "Separar els casos $u_2=0$ i $u_2\\neq0$.",
+        "Totes les derivades direccionals valen zero.",
+        "L'aplicació $u\\mapsto D_uf(0,0)$ és lineal.",
+        "Sobre $y=x^6$ la funció val $1/2$."
+      ],
+      "pista": "Sobre quins camins cap a l'origen donen informació les derivades direccionals, i sobre quins en demana la definició de diferenciabilitat?",
+      "teoria": [
+        "T3.1",
+        "T3.9",
+        "T3.14",
+        "T3.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Quocient de la derivada direccional en una direcció general",
+          "tipus": "limit",
+          "expressio": "(t*u)**6*(t*v)/(t*((t*u)**12+(t*v)**2))",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor límit sobre l'eix $y=0$",
+          "tipus": "limit",
+          "expressio": "0/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la funció sobre el camí $y=x^6$",
+          "tipus": "limit",
+          "expressio": "x**6*(x**6)/(x**12+(x**6)**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1/2",
+          "estat": "ok",
+          "calculat": "1/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: definiu $f(0,0)=0$ i $f(x,y)=\\frac{x^4y}{x^8+y^2}$ fora de l'origen. Per a tota direcció $u$, $D_uf(0,0)=0$, de manera que $L=0$ és lineal, però $f(x,x^4)=\\frac12$; per tant, $f$ ni tan sols és contínua a l'origen i no hi és diferenciable.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ diferenciable en $(0,0)$ i suposem que les dues derivades parcials de $f$ existeixen en tot $\\mathbb{R}^2$. Aleshores les funcions $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$ són contínues en $(0,0)$.",
+      "veredicte": "fals",
+      "concepte": "Parcials i diferenciabilitat",
+      "trampa": "reciproc",
+      "contraexemple": "Preneu $f(0,0)=0$ i $f(x,y)=(x^2+y^2)\\sin\\!\\left(1/\\sqrt{x^2+y^2}\\right)$ si $(x,y)\\neq(0,0)$. És diferenciable a l'origen, però les seves derivades parcials no hi són contínues.",
+      "resolucio": "Posem $r=\\sqrt{x^2+y^2}$. Com que $|f(x,y)|\\leq r^2$, es té $|f(x,y)|/r\\leq r\\to0$; per tant, $f$ és diferenciable a $(0,0)$ amb diferencial nul·la. Les dues parcials a l'origen valen $0$. Per a $x>0$, però, $f(x,0)=x^2\\sin(1/x)$ i $\\frac{\\partial f}{\\partial x}(x,0)=2x\\sin(1/x)-\\cos(1/x)$. Aquesta expressió no té límit quan $x\\to0^+$ a causa del terme oscil·lant $\\cos(1/x)$. Així, $\\frac{\\partial f}{\\partial x}$ no és contínua en $(0,0)$.",
+      "idees_clau": [
+        "acotar $|f(x,y)|/\\sqrt{x^2+y^2}$ per $\\sqrt{x^2+y^2}$",
+        "la diferencial a l'origen és nul·la",
+        "calcular la parcial sobre l'eix $y=0$",
+        "detectar l'oscil·lació de $\\cos(1/x)$"
+      ],
+      "pista": "Quin límit demana la diferenciabilitat en $(0,0)$, i quin demana la continuïtat de $\\frac{\\partial f}{\\partial x}$ en $(0,0)$?",
+      "teoria": [
+        "T3.8",
+        "T3.18",
+        "T3.19"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La derivada parcial respecte de $x$ a l'origen val zero",
+          "tipus": "limit",
+          "expressio": "x*sin(1/Abs(x))",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de la restricció a l'eix positiu $y=0$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2*sin(1/x),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x*sin(1/x)-cos(1/x)",
+          "estat": "ok",
+          "calculat": "2*x*sin(1/x) - cos(1/x)",
+          "detall": ""
+        },
+        {
+          "descripcio": "La parcial respecte de $x$ no té límit sobre el semieix positiu",
+          "tipus": "no_limit",
+          "expressio": "2*x*sin(1/x)-cos(1/x)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "",
+          "estat": "ok",
+          "calculat": "no existeix",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(0,0)=0$ i $f(x,y)=(x^2+y^2)\\sin(1/\\sqrt{x^2+y^2})$ fora de l'origen. És diferenciable a l'origen perquè $|f(x,y)|\\leq x^2+y^2$, però, per exemple, $\\frac{\\partial f}{\\partial x}(x,0)=2x\\sin(1/|x|)-\\operatorname{sgn}(x)\\cos(1/|x|)$ no tendeix a $0=\\frac{\\partial f}{\\partial x}(0,0)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Si les dues derivades parcials de $f$ existeixen en un entorn de $(0,0)$ i són acotades en aquest entorn, aleshores $f$ és diferenciable en $(0,0)$.",
+      "veredicte": "fals",
+      "concepte": "Parcials acotades",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ si $(x,y)\\neq(0,0)$. Les seves parcials existeixen i són acotades, però $D_{(1,1)}f(0,0)=\\frac12$ no coincideix amb el valor que imposarien les parcials.",
+      "resolucio": "Per a $(x,y)\\neq(0,0)$, $\\frac{\\partial f}{\\partial x}=\\frac{x^2(x^2+3y^2)}{(x^2+y^2)^2}$ i $\\frac{\\partial f}{\\partial y}=\\frac{-2x^3y}{(x^2+y^2)^2}$. Són acotades perquè $\\left|\\frac{\\partial f}{\\partial x}\\right|\\leq3$ i $\\left|\\frac{\\partial f}{\\partial y}\\right|\\leq1$. A l'origen, $\\frac{\\partial f}{\\partial x}(0,0)=1$ i $\\frac{\\partial f}{\\partial y}(0,0)=0$, de manera que, si $f$ fos diferenciable, tindríem $Df(0,0)(u_1,u_2)=u_1$. Tanmateix, $D_{(1,1)}f(0,0)=\\lim_{t\\to0}\\frac{f(t,t)}t=\\frac12$, mentre que $Df(0,0)(1,1)=1$. Això contradiu la relació entre diferencial i derivades direccionals.",
+      "idees_clau": [
+        "calcular i acotar les derivades parcials",
+        "les parcials a l'origen valen $1$ i $0$",
+        "la direcció $(1,1)$ dona derivada direccional $\\frac12$"
+      ],
+      "pista": "Si $f$ fos diferenciable en $(0,0)$, com es calcularien totes les derivades direccionals a partir de les dues parcials?",
+      "teoria": [
+        "T3.2",
+        "T3.9",
+        "T3.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "fórmules de les dues derivades parcials fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(x**3/(x**2+y**2),x)+a*diff(x**3/(x**2+y**2),y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "x**2*(x**2+3*y**2)/(x**2+y**2)**2+a*(-2*x**3*y/(x**2+y**2)**2)",
+          "estat": "ok",
+          "calculat": "x**2*(3*x**2 - 2*x*(a*y + x) + 3*y**2)/(x**2 + y**2)**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial respecte de x a l'origen",
+          "tipus": "limit",
+          "expressio": "(t**3/(t**2+0**2))/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial respecte de y a l'origen",
+          "tipus": "limit",
+          "expressio": "0/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada direccional en la direcció (1,1)",
+          "tipus": "limit",
+          "expressio": "(t**3/(t**2+t**2))/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1/2",
+          "estat": "ok",
+          "calculat": "1/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ fora de l'origen. Les parcials existeixen i són acotades prop de l'origen, però allí valen $(1,0)$, mentre que $D_{(1,1)}f(0,0)=\\frac12\\neq1$; per tant, $f$ no és diferenciable.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Suposem que $\\frac{\\partial f}{\\partial x}$ existeix en un entorn de $(0,0)$ i és contínua en $(0,0)$, i que $\\frac{\\partial f}{\\partial y}(0,0)$ existeix. Aleshores $f$ és diferenciable en $(0,0)$.",
+      "veredicte": "cert",
+      "concepte": "Continuïtat d'una parcial",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per a $(x,y)$ prou proper a $(0,0)$, escrivim $f(x,y)-f(0,0)=[f(x,y)-f(0,y)]+[f(0,y)-f(0,0)]$. Pel teorema del valor mitjà aplicat a la primera variable, existeix $\\xi$ entre $0$ i $x$ tal que $f(x,y)-f(0,y)=\\frac{\\partial f}{\\partial x}(\\xi,y)x$. Com que $(\\xi,y)\\to(0,0)$, la continuïtat de la parcial dona $\\frac{\\partial f}{\\partial x}(\\xi,y)=\\frac{\\partial f}{\\partial x}(0,0)+o(1)$. D'altra banda, l'existència de $\\frac{\\partial f}{\\partial y}(0,0)$ implica $f(0,y)-f(0,0)=\\frac{\\partial f}{\\partial y}(0,0)y+o(|y|)$. Per tant, $f(x,y)-f(0,0)=\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y+o(\\sqrt{x^2+y^2})$, i $f$ és diferenciable en $(0,0)$.",
+      "idees_clau": [
+        "descompondre l'increment variant una coordenada cada vegada",
+        "aplicar el teorema del valor mitjà en la variable $x$",
+        "usar la definició de $\\frac{\\partial f}{\\partial y}(0,0)$ per controlar l'altre increment",
+        "obtenir un error $o(\\|(x,y)\\|_2)$"
+      ],
+      "pista": "Què s'obté si se separa $f(x,y)-f(0,0)$ passant pel punt intermedi $(0,y)$?",
+      "teoria": [
+        "T3.2",
+        "T3.8",
+        "T3.18",
+        "T3.26"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Escrivint $f(x,y)-f(0,0)=[f(x,y)-f(0,y)]+[f(0,y)-f(0,0)]$, el TVM dóna el primer terme com $\\frac{\\partial f}{\\partial x}(\\xi,y)x$, que és $\\frac{\\partial f}{\\partial x}(0,0)x+o(\\|(x,y)\\|)$ per continuïtat. L'existència de $\\frac{\\partial f}{\\partial y}(0,0)$ dóna anàlogament el desenvolupament del segon terme, i això prova la diferenciabilitat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Si existeixen $\\frac{\\partial f}{\\partial x}(0,0)$ i $\\frac{\\partial f}{\\partial y}(0,0)$, aleshores $f$ és diferenciable en $(0,0)$.",
+      "veredicte": "fals",
+      "concepte": "Existència de parcials",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $f(0,0)=0$ i $f(x,y)=\\frac{x^2y}{x^4+y^2}$ si $(x,y)\\neq(0,0)$. Les dues parcials a l'origen existeixen i valen $0$, però $f(x,x^2)=1/2$.",
+      "resolucio": "Sobre els eixos, $f(t,0)=f(0,t)=0$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$. En canvi, per $x\\neq0$, $f(x,x^2)=\\frac{x^4}{x^4+x^4}=\\frac12$. Així, $f(x,x^2)$ no tendeix a $f(0,0)=0$ quan $x\\to0$, de manera que $f$ no és contínua en $(0,0)$. Com que tota funció diferenciable en un punt hi és contínua, $f$ no és diferenciable en $(0,0)$.",
+      "idees_clau": [
+        "calcular les dues parcials sobre els eixos",
+        "estudiar el camí parabòlic $y=x^2$",
+        "la funció no és contínua a l'origen",
+        "diferenciabilitat implica continuïtat"
+      ],
+      "pista": "Quina informació donen les derivades parcials sobre camins que no siguin els dos eixos coordenats?",
+      "teoria": [
+        "T3.2",
+        "T3.14",
+        "T3.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Quocient incremental de la parcial respecte de $x$",
+          "tipus": "limit",
+          "expressio": "0/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Quocient incremental de la parcial respecte de $y$",
+          "tipus": "limit",
+          "expressio": "0/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Límit de la funció sobre el camí $y=x^2$",
+          "tipus": "limit",
+          "expressio": "x**2*(x**2)/(x**4+(x**2)**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1/2",
+          "estat": "ok",
+          "calculat": "1/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(0,0)=0$ i $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ fora de l'origen. Les dues parcials a l'origen són zero, però sobre $y=x$ el quocient $|f(x,x)|/\\|(x,x)\\|$ val $1/2$, de manera que no és diferenciable a l'origen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, amb $\\Omega$ obert, i sigui $a\\in\\Omega$. Suposem que totes les derivades parcials de les components de $f$ existeixen en un entorn de $a$ i són contínues en $a$, encara que no siguin contínues en cap altre punt. Aleshores $f$ és diferenciable en $a$.",
+      "veredicte": "cert",
+      "concepte": "Continuïtat de parcials",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per a cada component $f_i$, escrivim $f_i(a+h)-f_i(a)$ com una suma d'increments, un per coordenada. Aplicant el teorema del valor mitjà a cada increment, obtenim $f_i(a+h)-f_i(a)=\\sum_j \\frac{\\partial f_i}{\\partial x_j}(\\xi_j)(h_j)$, on $\\xi_j\\to a$ quan $h\\to0$. La continuïtat de les derivades parcials només en $a$ implica $\\frac{\\partial f_i}{\\partial x_j}(\\xi_j)=\\frac{\\partial f_i}{\\partial x_j}(a)+o(1)$. Per tant, $f_i(a+h)-f_i(a)=Jf_i(a)h+o(\\|h\\|)$. Agrupant les components, $f(a+h)-f(a)=Jf(a)h+o(\\|h\\|)$, i $f$ és diferenciable en $a$.",
+      "idees_clau": [
+        "Aplicar la condició suficient de diferenciabilitat, o refer-ne la demostració coordenada a coordenada.",
+        "La continuïtat de les parcials només es necessita en el punt $a$."
+      ],
+      "pista": "En la demostració coordenada a coordenada, a quins punts s'avaluen les derivades parcials i cap a quin punt tendeixen aquests punts?",
+      "teoria": [
+        "T3.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "És precisament la condició suficient de diferenciabilitat: la continuïtat de cada parcial només és necessària en $a$, sempre que la parcial estigui definida en un entorn. Aplicant el TVM coordenada a coordenada, els errors dels coeficients tendeixen a zero i s'obté el desenvolupament lineal amb jacobiana $Jf(a)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 42934,
+          "input_tokens": 17358,
+          "output_tokens": 5860,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 17971,
+          "input_tokens": 15776,
+          "output_tokens": 2012,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 17285,
+          "input_tokens": 17329,
+          "output_tokens": 1773,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 40127,
+          "input_tokens": 17939,
+          "output_tokens": 5428,
+          "cached_tokens": 17196
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7704,
+          "input_tokens": 15468,
+          "output_tokens": 870,
+          "cached_tokens": 15169
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6455,
+          "input_tokens": 16544,
+          "output_tokens": 617,
+          "cached_tokens": 15197
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427075.953269
+}

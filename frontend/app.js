@@ -763,18 +763,8 @@ async function viewExercicisInici() {
     }, ultim?.llista === l.id ? String(ultim.problema) : null)));
 }
 
-async function documentsPreparats() {
-  // {exercise id: {difficulty: n}} of «Resolucions», counting both layouts.
-  const perFormat = await Promise.all(["per_parts", "sencer"].map((f) => api(`/api/errades/disponibles?format=${f}`)));
-  const out = {};
-  for (const d of perFormat) {
-    for (const [id, disp] of Object.entries(d)) {
-      out[id] ??= {};
-      for (const [k, n] of Object.entries(disp)) out[id][k] = (out[id][k] || 0) + n;
-    }
-  }
-  return out;
-}
+// {exercise id: {difficulty: n}} of «Resolucions».
+const documentsPreparats = () => api("/api/errades/disponibles?format=per_parts");
 
 function dificultatsPreparades(disp) {
   return DIFICULTATS.filter((d) => disp?.[d.id]).map((d) => d.label).join(", ");

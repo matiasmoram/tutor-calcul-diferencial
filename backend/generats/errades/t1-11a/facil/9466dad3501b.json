@@ -1,0 +1,235 @@
+{
+  "id": "9466dad3501b",
+  "exercici": "t1-11a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Caracteritzar la pertinença",
+      "pas": "pertinenca",
+      "fragments": [
+        "Fixem $y\\in\\mathbb{R}^n$. Per definició de suma de conjunts, $z\\in A+\\{y\\}$ si i només si existeix $a\\in A$ tal que $z=a+y$, equivalentment, si i només si $z-y\\in A$.",
+        "Per tant, $z\\in A+\\{y\\}\\iff z-y\\in A$."
+      ],
+      "fragments_errats": [
+        "Fixem $y\\in\\mathbb{R}^n$. Per definició de suma de conjunts, $z\\in A+\\{y\\}$ si i només si existeix $a\\in A$ tal que $z=a+y$, equivalentment, si i només si $y-z\\in A$.",
+        "Per tant, $z\\in A+\\{y\\}\\iff y-z\\in A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "equivalentment, si i només si $y-z\\in A$",
+        "inici": 125,
+        "fi": 165,
+        "tipus": "calcul",
+        "explicacio": "De l'equació $z=a+y$, en restar $y$ als dos membres s'obté $a=z-y$, no pas $a=y-z$. Per exemple, amb $A=(0,1)$, $y=2$ i $z=5/2$, tenim $z\\in A+\\{y\\}$ però $y-z=-1/2\\notin A$.",
+        "correccio": "Cal dir que $z\\in A+\\{y\\}$ si i només si $z-y\\in A$.",
+        "pista": "Quan aïlles $a$ en l'equació $z=a+y$, quina expressió obtens per a $a$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La definició de suma de conjunts s'aplica correctament fins a $z=a+y$, però en aïllar $a$ s'inverteix indegudament el signe. Això fa falsa la caracterització final de la pertinença.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "equivalentment, si i només si $y-z\\in A$",
+            "defensa": "De $z=a+y$ s'obté, restant $y$ als dos membres, $a=z-y$, no pas $a=y-z$. La conclusió proposada tampoc no és accidentalment certa per a tot obert $A$: si $n=1$, $A=(0,1)$, $y=0$ i $z=1/2$, aleshores $z\\in A+\\{y\\}$ però $y-z=-1/2\\notin A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit el signe en aïllar $a$. La caracterització correcta és $z\\in A+\\{y\\}\\iff z-y\\in A$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $z\\in A+\\{y\\}\\iff y-z\\in A$.",
+            "defensa": "Aquesta equivalència coincideix amb la conclusió incorrecta del fragment anterior, de manera que formalment se'n deriva. Tanmateix, és falsa en general; per exemple, amb $A=(0,1)$, $y=0$ i $z=1/2$, el membre esquerre és cert i el dret és fals. La defensa només aguanta com a reproducció del resultat anterior, no com a afirmació matemàtica correcta.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "El fragment repeteix i hereta la caracterització errònia obtinguda al fragment 1. Cal escriure $z-y\\in A$ en lloc de $y-z\\in A$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21161,
+              "input_tokens": 3978,
+              "output_tokens": 2356,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4670,
+              "input_tokens": 2521,
+              "output_tokens": 468,
+              "cached_tokens": 2322
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "fet que demostra l'equivalència amb $z-y\\in A$, ja que de $z=a+y$ se segueix $z-y=a\\in A$",
+                "defensa": "La implicació escrita és correcta: si $z\\in A+\\{y\\}$, existeix $a\\in A$ amb $z=a+y$, i per tant $z-y=a\\in A$. La implicació recíproca també és certa i immediata: si $z-y\\in A$, prenent $a=z-y$ obtenim $z=a+y\\in A+\\{y\\}$. Tanmateix, aquesta segona implicació no s'explicita, de manera que la defensa de l'equivalència escrita queda formalment incompleta, tot i que es pot completar amb un sol pas elemental.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "Per justificar un «si i només si» calen les dues implicacions, però el text només desenvolupa explícitament $z\\in A+\\{y\\}\\Rightarrow z-y\\in A$. La recíproca és correcta i rutinària, així que es tracta d'una omissió menor de rigor, no d'un error matemàtic."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2486,
+              "input_tokens": 1103,
+              "output_tokens": 157,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar les dues implicacions de l'equivalència, però només desenvolupa que $z=a+y$ implica $z-y=a\\in A$ i omet la conversa. És molt típic que un alumne consideri demostrada una equivalència després de verificar-ne només un sentit.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 1 («fet que demostra l'equivalència amb $z-y\\in A$, ja que de $z=a+y$ se segueix $z-y=a\\in A$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 5777,
+              "input_tokens": 3978,
+              "output_tokens": 622,
+              "cached_tokens": 3851
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6813,
+              "input_tokens": 2499,
+              "output_tokens": 612,
+              "cached_tokens": 2322
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "equivalentment, si i només si $y-z\\in A$",
+                "defensa": "De $z=a+y$ s'obté, restant $y$ als dos membres, $a=z-y$, no pas $a=y-z$. La conclusió proposada tampoc no és accidentalment certa per a tot obert $A$: si $n=1$, $A=(0,1)$, $y=0$ i $z=1/2$, aleshores $z\\in A+\\{y\\}$ però $y-z=-1/2\\notin A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit el signe en aïllar $a$. La caracterització correcta és $z\\in A+\\{y\\}\\iff z-y\\in A$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $z\\in A+\\{y\\}\\iff y-z\\in A$.",
+                "defensa": "Aquesta equivalència coincideix amb la conclusió incorrecta del fragment anterior, de manera que formalment se'n deriva. Tanmateix, és falsa en general; per exemple, amb $A=(0,1)$, $y=0$ i $z=1/2$, el membre esquerre és cert i el dret és fals. La defensa només aguanta com a reproducció del resultat anterior, no com a afirmació matemàtica correcta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "El fragment repeteix i hereta la caracterització errònia obtinguda al fragment 1. Cal escriure $z-y\\in A$ en lloc de $y-z\\in A$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2165,
+              "input_tokens": 1060,
+              "output_tokens": 135,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aïlla $a$ en l'equació $z=a+y$ per caracteritzar la pertinença al conjunt traslladat. Confondre $z-y$ amb $y-z$ en transposar els termes és un error de signe molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6074,
+              "input_tokens": 3977,
+              "output_tokens": 625,
+              "cached_tokens": 3851
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6021,
+              "input_tokens": 2499,
+              "output_tokens": 589,
+              "cached_tokens": 2322
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$z=a+y$, equivalentment, si i només si $z+y\\in A$.",
+                "defensa": "De $z=a+y$ es pot aïllar $a$ restant $y$ als dos membres: $a=z-y$. Per tant, l'existència d'un $a\\in A$ amb $z=a+y$ equival a $z-y\\in A$, no pas a $z+y\\in A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat incorrectament el signe en aïllar $a$. La caracterització correcta és $z\\in A+\\{y\\}\\iff z-y\\in A$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $z\\in A+\\{y\\}\\iff z+y\\in A$.",
+                "defensa": "Aquesta afirmació reprodueix fidelment la conclusió obtinguda al fragment 1, de manera que el \"Per tant\" és formalment coherent amb aquell pas. Tanmateix, la conclusió hereta el signe incorrecte: en general cal que $z-y\\in A$. La defensa només aguanta com a conseqüència del pas anterior, no com a afirmació matemàtica correcta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La caracterització és falsa en general perquè arrossega l'error de signe del fragment 1. La forma correcta és $z\\in A+\\{y\\}\\iff z-y\\in A$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2144,
+              "input_tokens": 1060,
+              "output_tokens": 136,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aïlla $a$ en l'equació $z=a+y$ per reformular la pertinença; confondre $z-y$ amb $z+y$ és un error de signe molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Trobar una bola",
+      "pas": "bola_traslladada",
+      "fragments": [
+        "Sigui $z\\in A+\\{y\\}$ i posem $a=z-y\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $B_r(a)\\subseteq A$.",
+        "Si $w\\in B_r(z)$, aleshores $\\|w-z\\|<r$ i, com que $a=z-y$, tenim $\\|(w-y)-a\\|=\\|(w-y)-(z-y)\\|=\\|w-z\\|<r$. Així, $w-y\\in B_r(a)\\subseteq A$ i, per tant, $w=(w-y)+y\\in A+\\{y\\}$.",
+        "D'aquesta manera, $B_r(z)\\subseteq A+\\{y\\}$. Com que això és cert per a tot $z\\in A+\\{y\\}$, per la definició de conjunt obert concloem que $A+\\{y\\}$ és obert."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Caracteritza adequadament la pertinença a $A+\\{y\\}$, aplica l'obertura d'$A$ al punt $a=z-y$, usa correctament la invariància de la distància per translacions i verifica que cada punt de $A+\\{y\\}$ té una bola oberta continguda en aquest conjunt.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3353,
+          "input_tokens": 1928,
+          "output_tokens": 343,
+          "cached_tokens": 1925
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1669,
+          "input_tokens": 2020,
+          "output_tokens": 100,
+          "cached_tokens": 1643
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446320.9740746
+}

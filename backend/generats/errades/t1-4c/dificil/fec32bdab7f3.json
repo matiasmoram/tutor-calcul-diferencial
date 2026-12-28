@@ -1,0 +1,190 @@
+{
+  "id": "fec32bdab7f3",
+  "exercici": "t1-4c",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Llei del paral·lelogram",
+      "pas": "paralelogram",
+      "fragments": [
+        "Com que $\\|u\\|^2=\\langle u,u\\rangle$, desenvolupem $\\|x+y\\|^2=\\|x\\|^2+2\\langle x,y\\rangle+\\|y\\|^2$ i $\\|x-y\\|^2=\\|x\\|^2-2\\langle x,y\\rangle+\\|y\\|^2$.",
+        "En sumar les dues igualtats, els termes creuats es cancel·len. Per tant, $\\|x+y\\|^2+\\|x-y\\|^2=2\\|x\\|^2+2\\|y\\|^2$."
+      ]
+    },
+    {
+      "titol": "Fitar un producte per quadrats",
+      "pas": "desigualtat_producte",
+      "fragments": [
+        "Per a qualssevol $a,b\\in\\mathbb{R}$, tenim $0\\leq(a-b)^2=a^2-2ab+b^2$.",
+        "Aïllant el producte en aquesta desigualtat, obtenim $2ab\\leq a^2+b^2$ i, per tant, $ab\\leq\\frac{a^2+b^2}{2}$."
+      ],
+      "fragments_errats": [
+        "Per a qualssevol $a,b\\in\\mathbb{R}$, tenim $0\\leq(a-b)^2=a^2-2ab+b^2$.",
+        "Dividint per $2ab$ en aquesta desigualtat, obtenim $\\frac{a^2+b^2}{2ab}\\geq 1$ i, per tant, $ab\\leq\\frac{a^2+b^2}{2}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Dividint per $2ab$ en aquesta desigualtat",
+        "inici": 0,
+        "fi": 41,
+        "tipus": "hipotesi",
+        "explicacio": "Es divideix per $2ab$ sense saber si és positiu. Si $ab<0$, cal invertir el sentit de la desigualtat, i si $ab=0$, no es pot dividir; per exemple, amb $a=1$ i $b=-1$ s'obtindria $\\frac{a^2+b^2}{2ab}=-1\\geq1$, que és fals. La desigualtat final $ab\\leq\\frac{a^2+b^2}{2}$ és certa per a tots $a,b\\in\\mathbb{R}$, però aquest pas només la prova quan $ab>0$.",
+        "correccio": "Cal aïllar el producte sense dividir per una expressió de signe desconegut: de $0\\leq a^2-2ab+b^2$ se segueix $2ab\\leq a^2+b^2$ i, dividint per $2>0$, $ab\\leq\\frac{a^2+b^2}{2}$.",
+        "pista": "Què s'ha de complir per poder dividir els dos membres d'una desigualtat per un mateix nombre sense canviar-ne el sentit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte i la desigualtat final també ho és, però el fragment 2 introdueix una divisió no justificada que produeix una afirmació intermèdia falsa en alguns casos.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Dividint per $2ab$ en aquesta desigualtat, obtenim $\\frac{a^2+b^2}{2ab}\\geq 1$ i, per tant, $ab\\leq\\frac{a^2+b^2}{2}$.",
+            "defensa": "Si $ab>0$, es pot dividir per $2ab$ sense canviar el sentit i s'obté correctament $\\frac{a^2+b^2}{2ab}\\geq 1$. Però, si $ab=0$, la divisió no està definida; i, si $ab<0$, cal invertir el sentit de la desigualtat. Per exemple, amb $a=1$ i $b=-1$, el quocient és $-1$, de manera que l'afirmació $-1\\geq 1$ és falsa. La conclusió final sí que és certa per a tots els reals, però s'obté directament reordenant $0\\leq a^2-2ab+b^2$ com $2ab\\leq a^2+b^2$, sense dividir. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La divisió per $2ab$ no és vàlida per a qualssevol $a,b\\in\\mathbb{R}$: és impossible quan $ab=0$ i inverteix la desigualtat quan $ab<0$. Per tant, la desigualtat intermèdia afirmada és falsa en general. Tot i això, la conclusió $ab\\leq\\frac{a^2+b^2}{2}$ és correcta i es dedueix directament del fragment 1 sense efectuar aquesta divisió."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11641,
+              "input_tokens": 4855,
+              "output_tokens": 1354,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7502,
+              "input_tokens": 3369,
+              "output_tokens": 816,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Dividint per $2ab$ en aquesta desigualtat, obtenim $\\frac{a^2+b^2}{2ab}\\geq 1$ i, per tant, $ab\\leq\\frac{a^2+b^2}{2}$.",
+                "defensa": "Si $ab>0$, es pot dividir per $2ab$ sense canviar el sentit i s'obté correctament $\\frac{a^2+b^2}{2ab}\\geq 1$. Però, si $ab=0$, la divisió no està definida; i, si $ab<0$, cal invertir el sentit de la desigualtat. Per exemple, amb $a=1$ i $b=-1$, el quocient és $-1$, de manera que l'afirmació $-1\\geq 1$ és falsa. La conclusió final sí que és certa per a tots els reals, però s'obté directament reordenant $0\\leq a^2-2ab+b^2$ com $2ab\\leq a^2+b^2$, sense dividir. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La divisió per $2ab$ no és vàlida per a qualssevol $a,b\\in\\mathbb{R}$: és impossible quan $ab=0$ i inverteix la desigualtat quan $ab<0$. Per tant, la desigualtat intermèdia afirmada és falsa en general. Tot i això, la conclusió $ab\\leq\\frac{a^2+b^2}{2}$ és correcta i es dedueix directament del fragment 1 sense efectuar aquesta divisió."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3257,
+              "input_tokens": 1212,
+              "output_tokens": 199,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol deduir la fita per a $ab$, però un alumne pot intentar normalitzar la desigualtat dividint per $2ab$ sense comprovar si és positiu, negatiu o zero. És un error força habitual en manipular desigualtats, tot i que la divisió no era necessària.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26378,
+              "input_tokens": 4855,
+              "output_tokens": 2919,
+              "cached_tokens": 4682
+            },
+            "validacio": [
+              "els canvis són massa grans (101 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17116,
+              "input_tokens": 4854,
+              "output_tokens": 1808,
+              "cached_tokens": 4682
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3572,
+              "input_tokens": 3378,
+              "output_tokens": 346,
+              "cached_tokens": 3036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb igualtat exactament quan $a^2=b^2$",
+                "defensa": "La igualtat en $ab\\leq\\frac{a^2+b^2}{2}$ equival a $(a-b)^2=0$, és a dir, a $a=b$. La condició $a^2=b^2$ també permet $a=-b$; per exemple, amb $a=1$ i $b=-1$ tenim $a^2=b^2$, però $ab=-1<1=\\frac{a^2+b^2}{2}$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La caracterització del cas d'igualtat és falsa. La igualtat es dona exactament quan $a=b$, no quan $a^2=b^2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5733,
+              "input_tokens": 1223,
+              "output_tokens": 307,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aïlla el producte i és natural que l'alumne n'intenti determinar el cas d'igualtat; confondre $a=b$ amb $a^2=b^2$ és un error típic en aquest punt. Es detecta directament observant que la igualtat exigeix $(a-b)^2=0$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («amb igualtat exactament quan $a^2=b^2$») es veu sense entendre el pas: El pas aïlla el producte i és natural que l'alumne n'intenti determinar el cas d'igualtat; confondre $a=b$ amb $a^2=b^2$ és un error típic en aquest punt. Es detecta directament observant que la igualtat exigeix $(a-b)^2=0$. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Combinar",
+      "pas": "combinar",
+      "fragments": [
+        "Apliquem la desigualtat anterior amb $a=\\|x+y\\|$ i $b=\\|x-y\\|$: $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}$.",
+        "Substituint-hi la llei del paral·lelogram, resulta $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{2\\|x\\|^2+2\\|y\\|^2}{2}=\\|x\\|^2+\\|y\\|^2$. Per tant, $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Desenvolupa adequadament les normes mitjançant el producte escalar, obté la llei del paral·lelogram, demostra la desigualtat producte-quadrats i l'aplica a les normes corresponents per arribar a la desigualtat demanada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3813,
+          "input_tokens": 2647,
+          "output_tokens": 468,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1494,
+          "input_tokens": 2841,
+          "output_tokens": 85,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446112.3264432
+}

@@ -1,0 +1,256 @@
+{
+  "id": "a65ce88f185f",
+  "exercici": "T1.37",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric connex i sigui $A\\subseteq M$.",
+        "Si $A$ és obert i tancat alhora, aleshores $A=M$ o bé $A=\\varnothing$."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric i sigui $A\\subseteq M$ un conjunt connex.",
+        "Si $A$ és obert i tancat alhora, aleshores $A=M$ o bé $A=\\varnothing$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "sigui $A\\subseteq M$ un conjunt connex",
+        "inici": 32,
+        "fi": 70,
+        "tipus": "hipotesi",
+        "explicacio": "La connexió s'ha de demanar a l'espai $M$, no al subconjunt $A$. Per exemple, si $M=[0,1]\\cup[3,4]$ amb la distància usual i $A=[0,1]$, el conjunt $A$ és connex i és alhora obert i tancat en $M$, però no és ni $M$ ni $\\varnothing$.",
+        "correccio": "Els apunts exigeixen que $(M,d)$ sigui un espai mètric connex; d'$A$ només es demana que sigui un subconjunt de $M$ obert i tancat alhora.",
+        "pista": "En quin pas de la demostració es fa servir la connexió, i de quin conjunt?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "sigui $A\\subseteq M$ un conjunt connex",
+            "gravetat": "error",
+            "explicacio": "La connexió s'ha de demanar a l'espai $M$, no al subconjunt $A$. Per exemple, si $M=[0,1]\\cup[3,4]$ amb la distància usual i $A=[0,1]$, el conjunt $A$ és connex i és alhora obert i tancat en $M$, però no és ni $M$ ni $\\varnothing$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descomposició de l'espai",
+      "pas": "",
+      "fragments": [
+        "Com que $A$ és tancat, el seu complementari $A^c=M\\setminus A$ és obert; a més, $A$ també és obert per hipòtesi.",
+        "Es compleix que $A\\cap A^c=\\varnothing$ i $M=A\\cup A^c$. Així, hem establert que $M$ és la unió de dos oberts disjunts, $A$ i $A^c$."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és tancat, el seu complementari $A^c=M\\setminus A$ és obert; a més, $A$ també és obert per hipòtesi.",
+        "Es compleix que $A\\cap A^c=\\varnothing$ i $M=A\\cup A^c$. Així, hem establert que $M$ és la unió de dos oberts disjunts i no buits, $A$ i $A^c$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "dos oberts disjunts i no buits",
+        "inici": 99,
+        "fi": 129,
+        "tipus": "pas_injustificat",
+        "explicacio": "No s'ha demostrat que $A$ i $A^c$ siguin tots dos no buits; de fet, això és precisament el que la connexió impedirà. Per exemple, amb $M=\\mathbb{R}$ i $A=\\varnothing$, totes les hipòtesis anteriors es compleixen, però $A$ és buit.",
+        "correccio": "Els apunts només conclouen que $M$ és la unió dels dos oberts disjunts $A$ i $A^c$, sense afirmar que siguin no buits.",
+        "pista": "Fes una llista de les propietats de $A$ i $A^c$ que s'han comprovat fins ara i compara-la amb les que diu la conclusió d'aquesta part."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La descomposició en dos oberts disjunts amb unió $M$ és correcta, però s'hi afegeix erròniament que tots dos són no buits. Aquesta propietat només es pot introduir com a supòsit que conduirà a una contradicció.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, hem establert que $M$ és la unió de dos oberts disjunts i no buits, $A$ i $A^c$.",
+            "defensa": "Que $A$ i $A^c$ siguin oberts, disjunts i tinguin unió $M$ sí que s'ha establert. Tanmateix, no s'ha provat que tots dos siguin no buits. De fet, les hipòtesis permeten $A=\\varnothing$, cas en què $A$ és buit, i $A=M$, cas en què $A^c$ és buit. Per tant, la defensa de l'afirmació «no buits» no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma injustificadament que $A$ i $A^c$ són no buits. Precisament, la connexitat exclou que tots dos siguin no buits i permet concloure que un dels dos és buit. Caldria dir que, si tots dos fossin no buits, formarien una desconnexió de $M$, contradient que $M$ és connex."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 22547,
+              "input_tokens": 3207,
+              "output_tokens": 2295,
+              "cached_tokens": 3040
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3947,
+              "input_tokens": 1701,
+              "output_tokens": 425,
+              "cached_tokens": 1452
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, hem establert que $M$ és la unió de dos oberts disjunts i no buits, $A$ i $A^c$.",
+                "defensa": "Que $A$ i $A^c$ siguin oberts, disjunts i tinguin unió $M$ sí que s'ha establert. Tanmateix, no s'ha provat que tots dos siguin no buits. De fet, les hipòtesis permeten $A=\\varnothing$, cas en què $A$ és buit, i $A=M$, cas en què $A^c$ és buit. Per tant, la defensa de l'afirmació «no buits» no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma injustificadament que $A$ i $A^c$ són no buits. Precisament, la connexitat exclou que tots dos siguin no buits i permet concloure que un dels dos és buit. Caldria dir que, si tots dos fossin no buits, formarien una desconnexió de $M$, contradient que $M$ és connex."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3101,
+              "input_tokens": 1140,
+              "output_tokens": 217,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol construir una separació de $M$ mitjançant $A$ i $A^c$ per aplicar la connexitat. És força habitual que un alumne incorpori automàticament la condició de no-buidor de la definició de separació sense haver-la justificat ni haver plantejat abans una contradicció.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 27890,
+              "input_tokens": 3207,
+              "output_tokens": 2403,
+              "cached_tokens": 3040
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8711,
+              "input_tokens": 1696,
+              "output_tokens": 940,
+              "cached_tokens": 1452
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$M=A\\cup \\partial A$",
+                "defensa": "Com que $A$ és obert i tancat, es té $\\partial A=\\overline A\\setminus A^\\circ=A\\setminus A=\\varnothing$. Per tant, $A\\cup\\partial A=A$, que només coincideix amb $M$ si $A=M$; això és precisament una de les conclusions que encara s'ha de demostrar. La identitat garantida per la definició de complementari és $M=A\\cup A^c$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament el complementari $A^c$ per la frontera $\\partial A$. En general, i també sota les hipòtesis actuals abans de conèixer si $A=M$, no està justificat que $M=A\\cup\\partial A$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, hem establert que $M$ és la unió de dos oberts disjunts, $A$ i $\\partial A$.",
+                "defensa": "Sota les hipòtesis, $\\partial A=\\varnothing$, de manera que $A$ i $\\partial A$ sí que són oberts i disjunts. Tanmateix, la seva unió és $A$, no necessàriament $M$. La conclusió seria correcta si la igualtat anterior $M=A\\cup\\partial A$ fos certa, però aquesta igualtat és l'error precedent. La defensa només aguanta condicionada a aquest error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació que aquests dos oberts tenen unió igual a $M$ hereta la igualtat errònia anterior. Els dos oberts que cal emprar són $A$ i $A^c$, no $A$ i $\\partial A$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3494,
+              "input_tokens": 1134,
+              "output_tokens": 244,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'expressar la descomposició tautològica $M=A\\cup A^c$ per aplicar la connexitat. Substituir sobtadament $A^c$ per $\\partial A$ no segueix el fil anterior i sembla un canvi arbitrari de símbol, no un error natural en aquest pas.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$M=A\\cup \\partial A$») és artificial: El pas havia d'expressar la descomposició tautològica $M=A\\cup A^c$ per aplicar la connexitat. Substituir sobtadament $A^c$ per $\\partial A$ no segueix el fil anterior i sembla un canvi arbitrari de símbol, no un error natural en aquest pas. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8214,
+              "input_tokens": 3209,
+              "output_tokens": 796,
+              "cached_tokens": 3040
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6833,
+              "input_tokens": 1690,
+              "output_tokens": 571,
+              "cached_tokens": 1452
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, hem establert que $A$ i $A^c$ formen una separació de $M$.",
+                "defensa": "S'ha comprovat que $A$ i $A^c$ són oberts, disjunts i que la seva unió és $M$. Tanmateix, perquè formin una separació de $M$, també cal que tots dos siguin no buits. No s'ha establert això i, de fet, els casos $A=\\varnothing$ i $A=M$ són precisament les possibilitats que cal obtenir. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'afirma prematurament que $A$ i $A^c$ formen una separació de $M$ sense haver provat que tots dos conjunts siguin no buits. Només s'ha establert una descomposició en dos oberts disjunts. Caldria argumentar per contradicció suposant que $A\\neq\\varnothing$ i $A^c\\neq\\varnothing$; aleshores sí que formarien una separació, contradient la connexitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2680,
+              "input_tokens": 1136,
+              "output_tokens": 172,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas prepara l'aplicació de la connexitat descomponent $M$ en dos oberts disjunts, però per anomenar-ho una separació caldria haver comprovat també que $A$ i $A^c$ són no buits. És molt típic que un alumne ometi aquesta condició just en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$A$ i $A^c$ formen una separació de $M$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicació de la connexió",
+      "pas": "",
+      "fragments": [
+        "Com que $M$ és connex, no pot expressar-se com la unió de dos oberts disjunts i no buits. Per tant, $A=\\varnothing$ o bé $A^c=\\varnothing$.",
+        "Si $A^c=\\varnothing$, aleshores $A=M$; en conseqüència, $A=\\varnothing$ o bé $A=M$. Així, hem establert la conclusió del teorema."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta i completa. S'utilitza adequadament que el complementari d'un tancat és obert, que $A$ i $A^c$ són disjunts i cobreixen $M$, i que la connexitat impedeix que tots dos siguin no buits.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 4708,
+          "input_tokens": 1040,
+          "output_tokens": 466,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1686,
+          "input_tokens": 1209,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445906.7089744
+}

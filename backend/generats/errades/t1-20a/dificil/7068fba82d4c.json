@@ -1,0 +1,146 @@
+{
+  "id": "7068fba82d4c",
+  "exercici": "t1-20a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $E$ com una unió",
+      "pas": "descomposar",
+      "fragments": [
+        "Per a cada $y\\in B$, definim $yA=\\{xy\\mid x\\in A\\}$. Fixant el factor $y$ i fent variar $x$ en $A$, obtenim $E=\\bigcup_{y\\in B}yA$."
+      ],
+      "fragments_errats": [
+        "Per a cada $y\\in B$, definim $yA=\\{xy\\mid x\\in A\\}$. Com que podem fixar qualsevol factor $y\\in B$ i fer variar $x$ en $A$, obtenim $E=\\bigcap_{y\\in B}yA$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "obtenim $E=\\bigcap_{y\\in B}yA$",
+        "inici": 124,
+        "fi": 154,
+        "tipus": "logica",
+        "explicacio": "Un punt d'$E$ és de la forma $xy$ per a algun $y\\in B$, de manera que pertany a algun dels conjunts $yA$, no necessàriament a tots. Per exemple, si $A=(1,2)$ i $B=\\{1,2\\}$, aleshores $3/2\\in 1A\\subseteq E$, però $3/2\\notin 2A=(2,4)$; de fet, $1A\\cap2A=\\varnothing$.",
+        "correccio": "Cal escriure $E=\\bigcup_{y\\in B}yA$, ja que pertànyer a $E$ equival a pertànyer a $yA$ per a almenys un $y\\in B$.",
+        "pista": "Escriu amb quantificadors què vol dir que un nombre pertanyi a $E$ i compara-ho amb el conjunt que s'ha obtingut."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "obtenim $E=\\bigcap_{y\\in B}yA$",
+            "gravetat": "error",
+            "explicacio": "Un punt d'$E$ és de la forma $xy$ per a algun $y\\in B$, de manera que pertany a algun dels conjunts $yA$, no necessàriament a tots. Per exemple, si $A=(1,2)$ i $B=\\{1,2\\}$, aleshores $3/2\\in 1A\\subseteq E$, però $3/2\\notin 2A=(2,4)$; de fet, $1A\\cap2A=\\varnothing$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cada dilatació és oberta",
+      "pas": "dilatacio_oberta",
+      "fragments": [
+        "Fixem $y\\in B$ i un punt $z=ya\\in yA$, amb $a\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$.",
+        "Com que $y>0$, tenim $yr>0$. Si $|w-ya|<yr$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$, de manera que $\\frac{w}{y}\\in A$ i $w=y\\frac{w}{y}\\in yA$.",
+        "Per tant, $(ya-yr,ya+yr)\\subseteq yA$ i, per la Definició 11 del Tema 1, $yA$ és obert."
+      ],
+      "fragments_errats": [
+        "Fixem $y\\in B$. Com que $A$ és obert, existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$ per a tot $a\\in A$. Considerem un punt $z=ya\\in yA$, amb $a\\in A$.",
+        "Com que $y>0$, tenim $yr>0$. Si $|w-ya|<yr$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$, de manera que $\\frac{w}{y}\\in A$ i $w=y\\frac{w}{y}\\in yA$.",
+        "Per tant, $(ya-yr,ya+yr)\\subseteq yA$ i, per la Definició 11 del Tema 1, $yA$ és obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$ per a tot $a\\in A$",
+        "inici": 38,
+        "fi": 102,
+        "tipus": "logica",
+        "explicacio": "La definició d'obert dona un radi per a cada punt $a$, i aquest radi pot dependre de $a$. Per exemple, si $A=(0,1)$, cap $r>0$ serveix per a tots els punts: si $a\\in(0,1)$ i $a<r$, aleshores $a-r<0$ i l'interval surt d'$A$. És cert que $yA$ és obert, però cal triar el radi després de fixar el punt.",
+        "correccio": "Cal fixar primer el punt $z=ya\\in yA$ i després prendre un $r>0$, que depèn de $a$, tal que $(a-r,a+r)\\subseteq A$.",
+        "pista": "Escriu la definició de conjunt obert i fixa't en l'ordre en què s'hi trien el punt i el radi."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$ per a tot $a\\in A$",
+            "gravetat": "error",
+            "explicacio": "La definició d'obert dona un radi per a cada punt $a$, i aquest radi pot dependre de $a$. Per exemple, si $A=(0,1)$, cap $r>0$ serveix per a tots els punts: si $a\\in(0,1)$ i $a<r$, aleshores $a-r<0$ i l'interval surt d'$A$. És cert que $yA$ és obert, però cal triar el radi després de fixar el punt."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "unio",
+      "fragments": [
+        "Si $B\\neq\\varnothing$, cada conjunt $yA$ és obert i la Proposició 12 del Tema 1 estableix que una unió arbitrària d'oberts és oberta. Així, $E=\\bigcup_{y\\in B}yA$ és obert.",
+        "Si $B=\\varnothing$, aleshores $E=\\bigcup_{y\\in\\varnothing}yA=\\varnothing$, que també és obert. Per tant, en tots els casos, $E$ és obert."
+      ],
+      "fragments_errats": [
+        "Si $B\\neq\\varnothing$, cada conjunt $yA$ és obert i, fixat $y_0\\in B$, la inclusió $y_0A\\subseteq E$ implica que $E$ és obert. Així, $E=\\bigcup_{y\\in B}yA$ és obert.",
+        "Si $B=\\varnothing$, aleshores $E=\\bigcup_{y\\in\\varnothing}yA=\\varnothing$, que també és obert. Per tant, en tots els casos, $E$ és obert."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "la inclusió $y_0A\\subseteq E$ implica que $E$ és obert",
+        "inici": 71,
+        "fi": 125,
+        "tipus": "logica",
+        "explicacio": "Que un conjunt en contingui un d'obert no implica que sigui obert, perquè això no diu res dels punts que queden fora del subconjunt. Per exemple, $(0,1)\\subseteq[0,1]$ i $(0,1)$ és obert, però $[0,1]$ no ho és. És cert que $E$ és obert, però perquè és una unió d'oberts.",
+        "correccio": "Cal dir que $E=\\bigcup_{y\\in B}yA$ és una unió arbitrària de conjunts oberts i aplicar la Proposició 12 del Tema 1.",
+        "pista": "Quina propietat dels conjunts oberts es fa servir per passar dels conjunts $yA$ a $E$? Busca-la a la Proposició 12 del Tema 1."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "la inclusió $y_0A\\subseteq E$ implica que $E$ és obert",
+            "gravetat": "error",
+            "explicacio": "Que un conjunt en contingui un d'obert no implica que sigui obert, perquè això no diu res dels punts que queden fora del subconjunt. Per exemple, $(0,1)\\subseteq[0,1]$ i $(0,1)$ és obert, però $[0,1]$ no ho és. És cert que $E$ és obert, però perquè és una unió d'oberts."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Expressa $E$ com una unió de dilatacions $yA$, demostra rigorosament que cadascuna és oberta utilitzant que $y>0$ i el radi escalat $yr$, aplica correctament la propietat de la unió arbitrària d'oberts i tracta explícitament el cas $B=\\varnothing$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3160,
+          "input_tokens": 2056,
+          "output_tokens": 402,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1721,
+          "input_tokens": 2199,
+          "output_tokens": 103,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446098.4480484
+}

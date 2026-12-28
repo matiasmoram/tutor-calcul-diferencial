@@ -1,0 +1,214 @@
+{
+  "id": "b40a745b083d",
+  "exercici": "t1-20a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $E$ com una unió",
+      "pas": "descomposar",
+      "fragments": [
+        "Per a cada $y\\in B$, definim $yA=\\{xy\\mid x\\in A\\}$. Fixant el factor $y$ i fent variar $x$ en $A$, obtenim $E=\\bigcup_{y\\in B}yA$."
+      ]
+    },
+    {
+      "titol": "Cada dilatació és oberta",
+      "pas": "dilatacio_oberta",
+      "fragments": [
+        "Fixem $y\\in B$ i $z=ya\\in yA$, amb $a\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $(a-r,a+r)\\subseteq A$.",
+        "Com que $y>0$, el nombre $yr$ és positiu. Si $|w-ya|<yr$, aleshores $\\left|\\frac{w}{y}-a\\right|=\\frac{|w-ya|}{y}<r$, de manera que $\\frac{w}{y}\\in A$ i $w=y\\frac{w}{y}\\in yA$.",
+        "Per tant, $(ya-yr,ya+yr)\\subseteq yA$ i, per la definició d'obert, $yA$ és obert."
+      ]
+    },
+    {
+      "titol": "Concloure",
+      "pas": "unio",
+      "fragments": [
+        "Si $B\\neq\\varnothing$, l'expressió $E=\\bigcup_{y\\in B}yA$ mostra que $E$ és una unió arbitrària de conjunts oberts. Per la Proposició 12 del Tema 1, aquesta unió és oberta.",
+        "Si $B=\\varnothing$, aleshores $E=\\varnothing$, que també és obert. Així, en tots els casos, $E$ és obert."
+      ],
+      "fragments_errats": [
+        "Si $B\\neq\\varnothing$, l'expressió $E=\\bigcup_{y\\in B}yA$ mostra que $E$ és una unió arbitrària de conjunts oberts. Per la Proposició 12 del Tema 1, aquesta unió és oberta.",
+        "Si $B=\\varnothing$, aleshores $E=\\varnothing$, que no és obert. Així, si $B\\neq\\varnothing$, $E$ és obert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "que no és obert",
+        "inici": 47,
+        "fi": 62,
+        "tipus": "conclusio",
+        "explicacio": "La definició d'obert exigeix una condició per a cada punt del conjunt. Com que $\\varnothing$ no té cap punt, aquesta condició es compleix vacuament i $\\varnothing$ és obert.",
+        "correccio": "Ha de dir que, si $B=\\varnothing$, aleshores $E=\\varnothing$, que també és obert; per tant, $E$ és obert en tots els casos.",
+        "pista": "Aplica la definició de conjunt obert a $E$ en cadascun dels dos casos: què cal comprovar, i per a quins punts?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El cas $B\\neq\\varnothing$ està ben resolt, però el cas buit es tracta incorrectament. La conclusió correcta és que $E$ és obert tant si $B$ és buit com si no ho és.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $B=\\varnothing$, aleshores $E=\\varnothing$, que no és obert.",
+            "defensa": "De $B=\\varnothing$ sí que se segueix $E=\\varnothing$, perquè no hi ha cap parell de factors amb $y\\in B$. Tanmateix, en qualsevol espai mètric, i en particular a $\\mathbb{R}$, el conjunt buit és obert; de fet, això consta explícitament a la Proposició 12(iv). Per tant, la defensa de l'afirmació «que no és obert» no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "És fals que $\\varnothing$ no sigui obert. El conjunt buit és obert, de manera que el cas $B=\\varnothing$ també satisfà la conclusió de l'exercici."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, si $B\\neq\\varnothing$, $E$ és obert.",
+            "defensa": "La implicació escrita és certa i ja ha estat demostrada al fragment 1. No obstant això, com a conclusió de l'exercici és incompleta: cal concloure que $E$ és obert per a tot $B\\subseteq(0,+\\infty)$, inclòs $B=\\varnothing$. Aquesta restricció final prové de l'afirmació falsa immediatament anterior; per tant, la defensa aguanta quant a la veritat literal de la implicació, però no com a conclusió completa de la demostració demanada.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió queda indegudament restringida al cas $B\\neq\\varnothing$ com a conseqüència de l'error anterior. L'enunciat no pressuposa que $B$ sigui no buit, i quan $B=\\varnothing$ també resulta $E=\\varnothing$, que és obert."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8851,
+              "input_tokens": 4148,
+              "output_tokens": 982,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6145,
+              "input_tokens": 2877,
+              "output_tokens": 742,
+              "cached_tokens": 2442
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la Proposició 12 del Tema 1, aquesta unió és tancada.",
+                "defensa": "Les parts anteriors han provat que cada conjunt $yA$ és obert, i la Proposició 12 permet deduir que la seva unió arbitrària és oberta, no tancada. La conclusió de tancament tampoc no és certa amb les dades concretes de l'enunciat: si $A=(0,1)$ i $B=\\{1\\}$, aleshores $E=(0,1)$, que no és tancat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la propietat de les unions arbitràries d'oberts: aquestes unions són obertes, però no necessàriament tancades. Aquí cal concloure que $E$ és obert."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, en tots els casos, $E$ és tancat.",
+                "defensa": "Quan $B=\\varnothing$, és cert que $E=\\varnothing$ és tancat; també és obert. Si s'acceptés la conclusió errònia del fragment 1 per al cas $B\\neq\\varnothing$, la divisió en casos conduiria formalment a la conclusió escrita. Tanmateix, aquesta és falsa en general, com mostra $A=(0,1)$ i $B=\\{1\\}$, per als quals $E=(0,1)$ no és tancat. La defensa només aguanta com a deducció condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió general que $E$ és tancat hereta l'error del fragment 1. En el cas buit, l'afirmació sobre el tancament és certa, però la conclusió requerida és que $E$ és obert; de fet, $\\varnothing$ també és obert."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5313,
+              "input_tokens": 1333,
+              "output_tokens": 398,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar l'estabilitat dels oberts per unions arbitràries per concloure que $E$ és obert. Un alumne podria confondre les propietats dels oberts i dels tancats, però escriure sistemàticament \\\"tancada\\\" desvia sense motiu el mateix objectiu de la demostració.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Per la Proposició 12 del Tema 1, aquesta unió és tancada.») és artificial: El pas havia d'aplicar l'estabilitat dels oberts per unions arbitràries per concloure que $E$ és obert. Un alumne podria confondre les propietats dels oberts i dels tancats, però escriure sistemàticament \\\"tancada\\\" desvia sense motiu el mateix objectiu de la demostració. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11710,
+              "input_tokens": 4148,
+              "output_tokens": 1204,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6823,
+              "input_tokens": 2878,
+              "output_tokens": 729,
+              "cached_tokens": 2442
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $B=\\varnothing$, aleshores $E=\\varnothing$, que no és obert.",
+                "defensa": "De $B=\\varnothing$ sí que se segueix $E=\\varnothing$, perquè no hi ha cap parell de factors amb $y\\in B$. Tanmateix, en qualsevol espai mètric, i en particular a $\\mathbb{R}$, el conjunt buit és obert; de fet, això consta explícitament a la Proposició 12(iv). Per tant, la defensa de l'afirmació «que no és obert» no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "És fals que $\\varnothing$ no sigui obert. El conjunt buit és obert, de manera que el cas $B=\\varnothing$ també satisfà la conclusió de l'exercici."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, si $B\\neq\\varnothing$, $E$ és obert.",
+                "defensa": "La implicació escrita és certa i ja ha estat demostrada al fragment 1. No obstant això, com a conclusió de l'exercici és incompleta: cal concloure que $E$ és obert per a tot $B\\subseteq(0,+\\infty)$, inclòs $B=\\varnothing$. Aquesta restricció final prové de l'afirmació falsa immediatament anterior; per tant, la defensa aguanta quant a la veritat literal de la implicació, però no com a conclusió completa de la demostració demanada.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió queda indegudament restringida al cas $B\\neq\\varnothing$ com a conseqüència de l'error anterior. L'enunciat no pressuposa que $B$ sigui no buit, i quan $B=\\varnothing$ també resulta $E=\\varnothing$, que és obert."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2683,
+              "input_tokens": 1319,
+              "output_tokens": 170,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas tracta explícitament el cas degenerat $B=\\varnothing$ i necessita decidir si $E=\\varnothing$ és obert. És molt típic que un alumne pensi erròniament que el conjunt buit no és obert, de manera que l'error encaixa plenament amb el fil de la resolució.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12760,
+              "input_tokens": 4149,
+              "output_tokens": 1336,
+              "cached_tokens": 4024
+            },
+            "validacio": [
+              "els canvis són massa grans (146 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Expressa $E$ com la unió dels conjunts $yA$, demostra rigorosament que cada $yA$ és obert emprant el radi positiu $yr$, aplica correctament que una unió arbitrària d'oberts és oberta i tracta separadament el cas $B=\\varnothing$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3206,
+          "input_tokens": 2056,
+          "output_tokens": 383,
+          "cached_tokens": 2053
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2654,
+          "input_tokens": 2181,
+          "output_tokens": 96,
+          "cached_tokens": 1766
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446408.2902408
+}

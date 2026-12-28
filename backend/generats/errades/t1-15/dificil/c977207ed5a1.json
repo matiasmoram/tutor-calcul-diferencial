@@ -1,0 +1,240 @@
+{
+  "id": "c977207ed5a1",
+  "exercici": "t1-15",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Partir d'un recobriment arbitrari",
+      "pas": "recobriment",
+      "fragments": [
+        "Sigui $K=\\{x_n\\mid n\\in\\mathbb{N}\\}\\cup\\{x_0\\}$ i considerem un recobriment per oberts arbitrari $K\\subseteq\\bigcup_{i\\in I}U_i$. Com que $x_0\\in K$, existeix $i_0\\in I$ tal que $x_0\\in U_{i_0}$.",
+        "Com que $U_{i_0}$ és obert, existeix $r>0$ tal que $B_r(x_0)\\subseteq U_{i_0}$. Per tant, $x_0\\in B_r(x_0)\\subseteq U_{i_0}$."
+      ],
+      "fragments_errats": [
+        "Sigui $K=\\{x_n\\mid n\\in\\mathbb{N}\\}\\cup\\{x_0\\}$. Per provar que $K$ és compacte, n'hi ha prou de trobar un recobriment per oberts que admeti un subrecobriment finit. Considerem, doncs, un recobriment per oberts $K\\subseteq\\bigcup_{i\\in I}U_i$. Com que $x_0\\in K$, existeix $i_0\\in I$ tal que $x_0\\in U_{i_0}$.",
+        "Com que $U_{i_0}$ és obert, existeix $r>0$ tal que $B_r(x_0)\\subseteq U_{i_0}$. Per tant, $x_0\\in B_r(x_0)\\subseteq U_{i_0}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "n'hi ha prou de trobar un recobriment per oberts que admeti un subrecobriment finit",
+        "inici": 81,
+        "fi": 164,
+        "tipus": "logica",
+        "explicacio": "La definició de compacte demana que tot recobriment per oberts admeti un subrecobriment finit; trobar-ne un que en tingui no prova res. Per exemple, $(0,1)\\subset\\mathbb{R}$ no és compacte, però el recobriment format només per l'obert $(0,1)$ ja és finit. És cert que $K$ és compacte, però cal partir d'un recobriment arbitrari.",
+        "correccio": "Cal considerar un recobriment per oberts arbitrari $K\\subseteq\\bigcup_{i\\in I}U_i$ i demostrar que admet un subrecobriment finit.",
+        "pista": "Escriu la definició de conjunt compacte: quin quantificador porten els recobriments?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "n'hi ha prou de trobar un recobriment per oberts que admeti un subrecobriment finit",
+            "gravetat": "error",
+            "explicacio": "La definició de compacte demana que tot recobriment per oberts admeti un subrecobriment finit; trobar-ne un que en tingui no prova res. Per exemple, $(0,1)\\subset\\mathbb{R}$ no és compacte, però el recobriment format només per l'obert $(0,1)$ ja és finit. És cert que $K$ és compacte, però cal partir d'un recobriment arbitrari."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Un sol obert conté la cua",
+      "pas": "cua",
+      "fragments": [
+        "Com que $x_n\\to x_0$, aplicant la definició de convergència amb $\\varepsilon=r>0$, existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r$ per a tot $n\\geq n_0$.",
+        "Aquesta desigualtat equival a $x_n\\in B_r(x_0)$; per tant, $x_n\\in B_r(x_0)\\subseteq U_{i_0}$ per a tot $n\\geq n_0$."
+      ]
+    },
+    {
+      "titol": "Cobrir la resta i concloure",
+      "pas": "finits",
+      "fragments": [
+        "Només resten els termes $x_1,\\ldots,x_{n_0-1}$. Per a cada $n=1,\\ldots,n_0-1$, com que $x_n\\in K\\subseteq\\bigcup_{i\\in I}U_i$, podem triar $i_n\\in I$ tal que $x_n\\in U_{i_n}$.",
+        "Així, $K\\subseteq U_{i_0}\\cup U_{i_1}\\cup\\cdots\\cup U_{i_{n_0-1}}$, que és un subrecobriment finit del recobriment inicial. Com que aquest era arbitrari, per la definició de compacitat, $K$ és compacte."
+      ],
+      "fragments_errats": [
+        "Només resten els termes $x_1,\\ldots,x_{n_0-1}$. Per a cada $n=1,\\ldots,n_0-1$, com que $x_n\\in K\\subseteq\\bigcup_{i\\in I}U_i$, podem triar $i_*\\in I$ tal que $x_n\\in U_{i_*}$ per a tot $n=1,\\ldots,n_0-1$.",
+        "Així, $K\\subseteq U_{i_0}\\cup U_{i_*}$, que és un subrecobriment finit del recobriment inicial. Com que aquest era arbitrari, per la definició de compacitat, $K$ és compacte."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "podem triar $i_*\\in I$ tal que $x_n\\in U_{i_*}$ per a tot $n=1,\\ldots,n_0-1$",
+        "inici": 127,
+        "fi": 203,
+        "tipus": "logica",
+        "explicacio": "Que cada $x_n$ pertanyi a algun obert del recobriment només permet triar un índex $i_n$ que pot dependre de $n$, no un de sol per a tots els termes que resten. Per exemple, si $x_n=1/n$ i $x_0=0$, els oberts $U_0=(-\\frac25,\\frac25)$, $U_1=(\\frac45,\\frac65)$ i $U_2=(\\frac25,\\frac35)$ recobreixen $K$; fora de $U_0$ queden $x_1=1$ i $x_2=\\frac12$, i cap dels oberts no els conté tots dos. És cert que hi ha un subrecobriment finit, però pot necessitar un obert per a cada terme.",
+        "correccio": "Cal triar, per a cada $n=1,\\ldots,n_0-1$, un índex $i_n\\in I$ amb $x_n\\in U_{i_n}$, i concloure que $K\\subseteq U_{i_0}\\cup U_{i_1}\\cup\\cdots\\cup U_{i_{n_0-1}}$.",
+        "pista": "De què depèn l'obert del recobriment que conté cada terme $x_n$? Fes un dibuix amb uns quants termes que quedin fora de $U_{i_0}$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea de cobrir individualment els termes inicials és correcta, però s'ha substituït injustificadament la família finita d'índexs $i_n$ per un sol índex $i_*$. Això invalida el subrecobriment concret proposat, encara que la conclusió de compacitat és certa i es repara triant un obert per a cada terme inicial.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "podem triar $i_*\\in I$ tal que $x_n\\in U_{i_*}$ per a tot $n=1,\\ldots,n_0-1$",
+            "defensa": "Del fet que cada $x_n$ pertany a la unió del recobriment només es dedueix que per a cada $n$ existeix algun índex $i_n$, possiblement diferent. No es pot assegurar un únic $i_*$ per a tots els termes. Per exemple, a $\\mathbb{R}$, per a $x_n=1/n$, $x_0=0$ i $n_0=3$, els oberts $U_{i_0}=(-0.1,0.4)$, $U_1=(0.9,1.1)$ i $U_2=(0.45,0.55)$ cobreixen $K$, però cap d'ells conté alhora $x_1=1$ i $x_2=1/2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha intercanviat incorrectament l'ordre dels quantificadors: de «per a cada $n$ existeix un $i_n$» no se segueix «existeix un $i_*$ que serveix per a tot $n$». Cal triar, per a cada $n=1,\\ldots,n_0-1$, un índex possiblement diferent $i_n\\in I$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, $K\\subseteq U_{i_0}\\cup U_{i_*}$, que és un subrecobriment finit del recobriment inicial.",
+            "defensa": "Si realment existís un únic $U_{i_*}$ que contingués tots els termes $x_1,\\ldots,x_{n_0-1}$, aleshores, juntament amb $U_{i_0}$, que conté tota la cua i $x_0$, la inclusió seria correcta. Per tant, el pas és vàlid sota l'afirmació anterior, però aquesta afirmació no està justificada. La defensa aguanta només condicionadament a l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La inclusió i el subrecobriment de dos oberts depenen de l'índex comú $i_*$ triat incorrectament al fragment 1. La conclusió correcta s'obté amb el subrecobriment finit $U_{i_0},U_{i_1},\\ldots,U_{i_{n_0-1}}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20993,
+              "input_tokens": 4873,
+              "output_tokens": 2152,
+              "cached_tokens": 4707
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9129,
+              "input_tokens": 3559,
+              "output_tokens": 1092,
+              "cached_tokens": 3021
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "podem triar $i_n=i_0$ tal que $x_n\\in U_{i_0}$.",
+                "defensa": "Del recobriment només se segueix que, per a cada $x_n$, existeix algun índex $i_n\\in I$ amb $x_n\\in U_{i_n}$; no que es pugui prendre precisament $i_n=i_0$. La informació anterior garanteix que $U_{i_0}$ conté la cua $n\\ge n_0$, però no els termes inicials. Per exemple, a $\\mathbb{R}$ es pot tenir $x_1=1$, $x_n=0$ per a $n\\ge2$, $x_0=0$ i un $U_{i_0}$ petit al voltant de $0$ que no contingui $1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha de triar, per a cada $n=1,\\ldots,n_0-1$, algun índex $i_n\\in I$ que pot dependre de $n$. No està justificat que tots aquests termes pertanyin a l'obert $U_{i_0}$ que conté la cua."
+              },
+              {
+                "fragment": 2,
+                "cita": "que és un subrecobriment finit del recobriment inicial.",
+                "defensa": "Si fos certa l'afirmació anterior que tots els termes inicials pertanyen a $U_{i_0}$, aleshores, juntament amb el fet que $U_{i_0}$ conté la cua i $x_0$, fins i tot $U_{i_0}$ tot sol recobriria $K$. Per tant, la conclusió d'aquest fragment se segueix formalment de l'afirmació anterior. La defensa aguanta només sota aquella afirmació errònia.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La família indicada seria efectivament un subrecobriment finit si les tries del fragment 1 fossin vàlides. Com que no s'ha justificat que els termes inicials siguin a $U_{i_0}$, la propietat de recobrir $K$ queda sense justificar i hereta l'error anterior. Triant correctament un obert possiblement diferent per a cada terme inicial, la conclusió sí que seria vàlida."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3717,
+              "input_tokens": 1498,
+              "output_tokens": 274,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ha de cobrir individualment els finitament molts termes inicials triant, per a cadascun, algun obert del recobriment. És força versemblant que un alumne confongui l'existència d'un índex adequat amb la possibilitat de reutilitzar sempre $i_0$, sobretot després d'haver provat que $U_{i_0}$ conté tota la cua.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17142,
+              "input_tokens": 4879,
+              "output_tokens": 1995,
+              "cached_tokens": 4707
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11163,
+              "input_tokens": 3557,
+              "output_tokens": 1222,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "podem triar $i_*\\in I$ tal que $x_n\\in U_{i_*}$ per a tot $n=1,\\ldots,n_0-1$",
+                "defensa": "Del fet que cada $x_n$ pertany a la unió del recobriment només es dedueix que per a cada $n$ existeix algun índex $i_n$, possiblement diferent. No es pot assegurar un únic $i_*$ per a tots els termes. Per exemple, a $\\mathbb{R}$, per a $x_n=1/n$, $x_0=0$ i $n_0=3$, els oberts $U_{i_0}=(-0.1,0.4)$, $U_1=(0.9,1.1)$ i $U_2=(0.45,0.55)$ cobreixen $K$, però cap d'ells conté alhora $x_1=1$ i $x_2=1/2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha intercanviat incorrectament l'ordre dels quantificadors: de «per a cada $n$ existeix un $i_n$» no se segueix «existeix un $i_*$ que serveix per a tot $n$». Cal triar, per a cada $n=1,\\ldots,n_0-1$, un índex possiblement diferent $i_n\\in I$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $K\\subseteq U_{i_0}\\cup U_{i_*}$, que és un subrecobriment finit del recobriment inicial.",
+                "defensa": "Si realment existís un únic $U_{i_*}$ que contingués tots els termes $x_1,\\ldots,x_{n_0-1}$, aleshores, juntament amb $U_{i_0}$, que conté tota la cua i $x_0$, la inclusió seria correcta. Per tant, el pas és vàlid sota l'afirmació anterior, però aquesta afirmació no està justificada. La defensa aguanta només condicionadament a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La inclusió i el subrecobriment de dos oberts depenen de l'índex comú $i_*$ triat incorrectament al fragment 1. La conclusió correcta s'obté amb el subrecobriment finit $U_{i_0},U_{i_1},\\ldots,U_{i_{n_0-1}}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2663,
+              "input_tokens": 1511,
+              "output_tokens": 175,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de triar, per a cada punt restant, un obert del recobriment que el contingués; és força típic intercanviar els quantificadors i suposar que es pot triar un únic obert per a tots els punts. L'error segueix directament el fil de la construcció del subrecobriment finit.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25950,
+              "input_tokens": 4879,
+              "output_tokens": 3016,
+              "cached_tokens": 4707
+            },
+            "validacio": [
+              "els canvis són massa grans (215 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: parteix d'un recobriment obert arbitrari, usa l'obert que conté el límit per cobrir tota una cua de la successió i cobreix individualment els termes inicials, que són finits. Així obté justificadament un subrecobriment finit.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3645,
+          "input_tokens": 2626,
+          "output_tokens": 479,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1697,
+          "input_tokens": 2860,
+          "output_tokens": 88,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446005.4633238
+}

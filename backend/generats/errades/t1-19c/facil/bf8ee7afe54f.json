@@ -1,0 +1,93 @@
+{
+  "id": "bf8ee7afe54f",
+  "exercici": "t1-19c",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat i simetria",
+      "pas": "positivitat_simetria",
+      "fragments": [
+        "Si $a\\neq b$, el conjunt $\\{k\\in\\mathbb{N}\\mid a_k\\neq b_k\\}$ és no buit i, pel bon ordre de $\\mathbb{N}$, té mínim; denotem-lo per $k(a,b)$. Així, $d(a,b)=1/k(a,b)>0$, mentre que si $a=b$ tenim $d(a,b)=0$, i per tant $d(a,b)\\geq 0$ i $d(a,b)=0\\iff a=b$.",
+        "La condició $a_k\\neq b_k$ és simètrica, de manera que $k(a,b)=k(b,a)$ quan $a\\neq b$. Per tant, $d(a,b)=d(b,a)$ i queden comprovades la positivitat, la separació de punts i la simetria."
+      ]
+    },
+    {
+      "titol": "Desigualtat triangular",
+      "pas": "triangular",
+      "fragments": [
+        "Siguin $a,b,c\\in\\{0,1\\}^{\\mathbb{N}}$. Si $a=b$, la desigualtat és immediata perquè $d(a,b)=0$; si $a=c$ o $b=c$, un dels termes del membre dret coincideix amb $d(a,b)$, i també és immediata.",
+        "Suposem ara que les tres successions són diferents entre elles. Per a tot $j<k(a,c)$ tenim $a_j=c_j$, i per a tot $j<k(c,b)$ tenim $c_j=b_j$; per tant, $a_j=b_j$ per a tot $j<\\min\\{k(a,c),k(c,b)\\}$.",
+        "D'aquí obtenim $k(a,b)\\geq\\min\\{k(a,c),k(c,b)\\}$ i, en invertir aquests enters positius, $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}$. Com que el màxim de dos nombres no negatius és menor o igual que la seva suma, resulta $d(a,b)\\leq d(a,c)+d(c,b)$; per tant, $d$ és una distància i l'espai és mètric."
+      ],
+      "fragments_errats": [
+        "Siguin $a,b,c\\in\\{0,1\\}^{\\mathbb{N}}$. Si $a=b$, la desigualtat és immediata perquè $d(a,b)=0$; si $a=c$ o $b=c$, un dels termes del membre dret coincideix amb $d(a,b)$, i també és immediata.",
+        "Suposem ara que les tres successions són diferents entre elles. Per a tot $j<k(a,c)$ tenim $a_j=c_j$, i per a tot $j<k(c,b)$ tenim $c_j=b_j$; per tant, $a_j=b_j$ per a tot $j<\\min\\{k(a,c),k(c,b)\\}$.",
+        "D'aquí obtenim $k(a,b)\\geq\\min\\{k(a,c),k(c,b)\\}$ i, en invertir aquests enters positius, $d(a,b)\\leq\\min\\{d(a,c),d(c,b)\\}$. Com que el mínim de dos nombres no negatius és menor o igual que la seva suma, resulta $d(a,b)\\leq d(a,c)+d(c,b)$; per tant, $d$ és una distància i l'espai és mètric."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$d(a,b)\\leq\\min\\{d(a,c),d(c,b)\\}$",
+        "inici": 89,
+        "fi": 122,
+        "tipus": "desigualtat",
+        "explicacio": "En invertir, l'enter més petit dona la distància més gran: el recíproc del mínim dels índexs és el màxim de les distàncies, no el mínim. Per exemple, amb $c=(0,0,0,\\ldots)$, $a=(0,1,0,\\ldots)$ i $b=(0,0,1,0,\\ldots)$, tenim $d(a,b)=1/2$, $d(a,c)=1/2$ i $d(c,b)=1/3$, i la desigualtat escrita no es compleix. La desigualtat triangular sí que és certa, però s'obté a partir del màxim.",
+        "correccio": "Cal escriure $d(a,b)\\leq\\max\\{d(a,c),d(c,b)\\}$; d'aquí se segueix la desigualtat triangular perquè aquest màxim és menor o igual que la suma.",
+        "pista": "Si $p$ i $q$ són enters positius, a quina expressió amb $\\frac1p$ i $\\frac1q$ és igual $\\frac{1}{\\min\\{p,q\\}}$? Prova-ho amb nombres concrets."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "$d(a,b)\\leq\\min\\{d(a,c),d(c,b)\\}$",
+            "gravetat": "error",
+            "explicacio": "En invertir, l'enter més petit dona la distància més gran: el recíproc del mínim dels índexs és el màxim de les distàncies, no el mínim. Per exemple, amb $c=(0,0,0,\\ldots)$, $a=(0,1,0,\\ldots)$ i $b=(0,0,1,0,\\ldots)$, tenim $d(a,b)=1/2$, $d(a,c)=1/2$ i $d(c,b)=1/3$, i la desigualtat escrita no es compleix. La desigualtat triangular sí que és certa, però s'obté a partir del màxim."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descriure la bola",
+      "pas": "bola",
+      "fragments": [
+        "Per la definició de bola oberta, $b\\in B(\\mathbf 0,\\epsilon)$ si i només si $d(\\mathbf 0,b)<\\epsilon$. Si $b\\neq\\mathbf 0$ i $k(\\mathbf 0,b)$ és el primer índex amb $b_k\\neq 0$, aquesta condició equival a $1/k(\\mathbf 0,b)<\\epsilon$, és a dir, $k(\\mathbf 0,b)>1/\\epsilon$.",
+        "Incloent-hi també $b=\\mathbf 0$, això equival a exigir $b_k=0$ per a tots els enters $k\\leq 1/\\epsilon$. Si $N=\\lfloor 1/\\epsilon\\rfloor$, obtenim $B(\\mathbf 0,\\epsilon)=\\{b\\in\\{0,1\\}^{\\mathbb{N}}\\mid b_1=\\cdots=b_N=0\\}$.",
+        "Si $\\epsilon>1$, aleshores $N=0$ i la condició és buida; a més, totes les distàncies són com a màxim $1<\\epsilon$. Per tant, en aquest cas $B(\\mathbf 0,\\epsilon)=\\{0,1\\}^{\\mathbb{N}}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova la positivitat, la separació de punts, la simetria i la desigualtat triangular, incloent-hi els casos de successions coincidents. També descriu correctament la bola oberta i tracta adequadament el cas \\(\\epsilon>1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6454,
+          "input_tokens": 2449,
+          "output_tokens": 946,
+          "cached_tokens": 2446
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2262,
+          "input_tokens": 2975,
+          "output_tokens": 168,
+          "cached_tokens": 2171
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446403.092434
+}

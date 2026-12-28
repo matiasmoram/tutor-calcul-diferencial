@@ -1,0 +1,220 @@
+{
+  "id": "25e8f313e339",
+  "exercici": "t1-9a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Construir les successions",
+      "pas": "directa_construir",
+      "fragments": [
+        "Suposem que $x\\in \\mathrm{Fr}(A)$. Per la definició de punt frontera, per a cada $n\\geq 1$ tenim $B_{1/n}(x)\\cap A\\neq\\varnothing$ i $B_{1/n}(x)\\cap A^c\\neq\\varnothing$.",
+        "Triem $x_n\\in B_{1/n}(x)\\cap A$ i $y_n\\in B_{1/n}(x)\\cap A^c$. Així, $x_n\\in A$, $y_n\\notin A$ i $d(x_n,x)<\\frac1n$, $d(y_n,x)<\\frac1n$."
+      ]
+    },
+    {
+      "titol": "Comprovar la convergència",
+      "pas": "directa_convergencia",
+      "fragments": [
+        "Sigui $\\varepsilon>0$ i triem $n_0\\in\\mathbb N$ tal que $n_0>\\frac1\\varepsilon$. Si $n\\geq n_0$, aleshores $d(x_n,x)<\\frac1n\\leq\\frac1{n_0}<\\varepsilon$.",
+        "De la mateixa manera, per a tot $n\\geq n_0$ tenim $d(y_n,x)<\\frac1n\\leq\\frac1{n_0}<\\varepsilon$. Per tant, $x_n\\to x$ i $y_n\\to x$."
+      ]
+    },
+    {
+      "titol": "Implicació recíproca",
+      "pas": "reciproca",
+      "fragments": [
+        "Recíprocament, suposem que existeixen successions $(x_n)$ i $(y_n)$ convergents a $x$ tals que $x_n\\in A$ i $y_n\\notin A$ per a tot $n$. Fixem un radi qualsevol $r>0$.",
+        "Com que $x_n\\to x$, existeix un índex $n$ tal que $d(x_n,x)<r$, de manera que $x_n\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$. Igualment, com que $y_n\\to x$, existeix un índex $m$ tal que $y_m\\in B_r(x)\\cap A^c$, i així $B_r(x)\\cap A^c\\neq\\varnothing$.",
+        "Com que aquestes dues interseccions són no buides per a tot $r>0$, la definició de punt frontera implica que $x\\in\\mathrm{Fr}(A)$. Per tant, queda demostrada la implicació recíproca."
+      ],
+      "fragments_errats": [
+        "Recíprocament, suposem que existeixen successions $(x_n)$ i $(y_n)$ convergents a $x$ tals que $x_n\\in A$ i $y_n\\notin A$ per a tot $n$. Fixem un radi qualsevol $r>0$.",
+        "Com que $x_n\\to x$, existeix un índex $n$ tal que $x_n=x$, de manera que $x_n\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$. Igualment, com que $y_n\\to x$, existeix un índex $m$ tal que $y_m\\in B_r(x)\\cap A^c$, i així $B_r(x)\\cap A^c\\neq\\varnothing$.",
+        "Com que aquestes dues interseccions són no buides per a tot $r>0$, la definició de punt frontera implica que $x\\in\\mathrm{Fr}(A)$. Per tant, queda demostrada la implicació recíproca."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "existeix un índex $n$ tal que $x_n=x$",
+        "inici": 20,
+        "fi": 57,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La convergència a $x$ no implica que cap terme de la successió sigui igual a $x$. Per exemple, a $\\mathbb R$, la successió $x_n=x+1/n$ convergeix a $x$, però $x_n\\neq x$ per a tot $n$. És cert que $B_r(x)\\cap A\\neq\\varnothing$, però perquè hi ha termes a distància més petita que $r$ de $x$.",
+        "correccio": "Cal dir que, com que $x_n\\to x$, existeix un índex $n$ tal que $d(x_n,x)<r$.",
+        "pista": "Escriu què diu la definició de $x_n\\to x$ quan es pren com a $\\varepsilon$ el radi $r$ fixat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La implicació recíproca està ben plantejada i la conclusió final és correcta, però la prova conté un error en afirmar que una successió convergent ha d'assolir el seu límit. Substituint aquesta afirmació per l'existència d'un terme dins de $B_r(x)$, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $x_n\\to x$, existeix un índex $n$ tal que $x_n=x$",
+            "defensa": "La convergència només garanteix que els termes acaben arbitràriament a prop de $x$, no que cap terme sigui exactament $x$. Per exemple, a $\\mathbb R$, amb $x=0$, $A=(0,\\infty)$, $x_n=1/n$ i $y_n=-1/n$, les dues successions compleixen totes les hipòtesis, però $x_n\\neq x$ per a tot $n$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $x_n\\to x$ no se segueix que existeixi un índex $n$ amb $x_n=x$. El pas correcte és usar el radi fixat: per convergència, existeix $n$ tal que $d(x_n,x)<r$, és a dir, $x_n\\in B_r(x)$; com que també $x_n\\in A$, resulta $x_n\\in B_r(x)\\cap A$. La conclusió que aquesta intersecció és no buida és certa, però la justificació escrita és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7941,
+              "input_tokens": 4990,
+              "output_tokens": 761,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8531,
+              "input_tokens": 3714,
+              "output_tokens": 862,
+              "cached_tokens": 3092
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $x_n\\to x$, existeix un índex $n$ tal que $d(x_n,x)\\leq r$, de manera que $x_n\\in B_r(x)\\cap A$",
+                "defensa": "De $x_n\\to x$, aplicant la definició de convergència amb $\\varepsilon=r>0$, es pot triar un índex $n$ tal que $d(x_n,x)<r$. Aquest mateix índex satisfà també $d(x_n,x)\\leq r$ i, gràcies a la desigualtat estricta disponible, $x_n\\in B_r(x)$. Per tant, la conclusió és certa i es dedueix de la convergència, però no de la desigualtat no estricta que s'ha escrit. La defensa aguanta com una omissió menor de la desigualtat estricta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "En una bola oberta, $x_n\\in B_r(x)$ equival a $d(x_n,x)<r$; la condició $d(x_n,x)\\leq r$ no basta, perquè permet que el punt sigui a la esfera de radi $r$. Cal escriure que la convergència proporciona $d(x_n,x)<r$. Com que aquesta desigualtat estricta se segueix immediatament de la convergència i justifica la conclusió, és una imprecisió i no invalida la demostració."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3235,
+              "input_tokens": 1661,
+              "output_tokens": 236,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'usar la convergència per trobar un terme dins de la bola oberta $B_r(x)$. Confondre la condició estricta $d(x_n,x)<r$ amb $d(x_n,x)\\leq r$ i concloure igualment la pertinença a la bola oberta és un error molt típic.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («$d(x_n,x)\\leq r$, de manera que $x_n\\in B_r(x)\\cap A$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10088,
+              "input_tokens": 4996,
+              "output_tokens": 1123,
+              "cached_tokens": 4862
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5713,
+              "input_tokens": 3709,
+              "output_tokens": 630,
+              "cached_tokens": 3092
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $x_n\\to x$, existeix un índex $n$ tal que $x_n=x$",
+                "defensa": "La convergència només garanteix que els termes acaben arbitràriament a prop de $x$, no que cap terme sigui exactament $x$. Per exemple, a $\\mathbb R$, amb $x=0$, $A=(0,\\infty)$, $x_n=1/n$ i $y_n=-1/n$, les dues successions compleixen totes les hipòtesis, però $x_n\\neq x$ per a tot $n$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $x_n\\to x$ no se segueix que existeixi un índex $n$ amb $x_n=x$. El pas correcte és usar el radi fixat: per convergència, existeix $n$ tal que $d(x_n,x)<r$, és a dir, $x_n\\in B_r(x)$; com que també $x_n\\in A$, resulta $x_n\\in B_r(x)\\cap A$. La conclusió que aquesta intersecció és no buida és certa, però la justificació escrita és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2015,
+              "input_tokens": 1647,
+              "output_tokens": 136,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'usar la convergència per trobar un terme dins de $B_r(x)$; confondre aproximar-se al límit amb arribar-hi exactament és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12632,
+              "input_tokens": 4996,
+              "output_tokens": 1337,
+              "cached_tokens": 4993
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6702,
+              "input_tokens": 3712,
+              "output_tokens": 696,
+              "cached_tokens": 3092
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que aquestes dues interseccions són no buides per a algun $r>0$, la definició de punt frontera implica que $x\\in\\mathrm{Fr}(A)$.",
+                "defensa": "El radi $r>0$ s'havia fixat arbitràriament al fragment 1, i el fragment 2 demostra que les dues interseccions són no buides per a aquest radi. Per tant, aprofitant l'arbitrarietat de $r$, sí que s'ha provat la condició per a tot $r>0$ i la conclusió final és certa. Tanmateix, la frase citada invoca explícitament només l'existència d'algun radi; aquesta condició no basta per aplicar la definició de frontera. La defensa no aguanta per a la justificació tal com està escrita.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La definició de punt frontera exigeix que $B_r(x)\\cap A$ i $B_r(x)\\cap A^c$ siguin no buides per a tot $r>0$, no només per a algun $r>0$. Cal escriure: «Com que $r>0$ era arbitrari, aquestes dues interseccions són no buides per a tot $r>0$». Amb aquesta correcció, la conclusió se segueix correctament."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3809,
+              "input_tokens": 1660,
+              "output_tokens": 308,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de resumir que, com que el radi $r>0$ s'havia fixat arbitràriament, les dues interseccions són no buides per a tot radi i aplicar així la definició de frontera. Confondre «per a tot» amb «per a algun» és un error de quantificadors força habitual, encara que el fil anterior ja havia establert la propietat correcta.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Demostra les dues implicacions: construeix les successions emprant boles de radi $1/n$, en verifica la convergència a $x$ i, recíprocament, comprova per a tot $r>0$ que la bola $B_r(x)$ talla tant $A$ com $A^c$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4127,
+          "input_tokens": 2704,
+          "output_tokens": 569,
+          "cached_tokens": 2701
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1976,
+          "input_tokens": 3020,
+          "output_tokens": 98,
+          "cached_tokens": 2416
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446475.892496
+}

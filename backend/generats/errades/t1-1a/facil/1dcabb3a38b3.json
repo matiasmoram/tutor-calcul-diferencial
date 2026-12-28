@@ -1,0 +1,97 @@
+{
+  "id": "1dcabb3a38b3",
+  "exercici": "t1-1a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat",
+      "pas": "positivitat",
+      "fragments": [
+        "Per a tot $i$, tenim $(x_i-y_i)^2\\geq 0$, de manera que $\\sum_{i=1}^n(x_i-y_i)^2\\geq 0$ i, per tant, $d_2(x,y)\\geq 0$.",
+        "Si $d_2(x,y)=0$, aleshores $\\sum_{i=1}^n(x_i-y_i)^2=0$; com que tots els sumands són no negatius, necessàriament $(x_i-y_i)^2=0$ per a tot $i$, és a dir, $x=y$. Recíprocament, si $x=y$, tots els sumands són nuls i $d_2(x,y)=0$; per tant, $d_2(x,y)=0$ si i només si $x=y$."
+      ]
+    },
+    {
+      "titol": "Simetria",
+      "pas": "simetria",
+      "fragments": [
+        "Per a cada $i$ es compleix $(x_i-y_i)^2=(-(y_i-x_i))^2=(y_i-x_i)^2$. Així, $d_2(x,y)=\\sqrt{\\sum_{i=1}^n(x_i-y_i)^2}=\\sqrt{\\sum_{i=1}^n(y_i-x_i)^2}=d_2(y,x)$."
+      ]
+    },
+    {
+      "titol": "Reduir la desigualtat triangular",
+      "pas": "reduir_triangular",
+      "fragments": [
+        "Siguin $u=x-z$ i $v=z-y$; aleshores $u+v=x-y$, i la desigualtat triangular equival a $\\sqrt{\\sum_{i=1}^n(u_i+v_i)^2}\\leq\\sqrt{\\sum_{i=1}^n u_i^2}+\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Com que ambdós membres són no negatius, podem elevar-los al quadrat. Desenvolupant i cancel·lant $\\sum_i u_i^2$ i $\\sum_i v_i^2$, obtenim que n'hi ha prou de provar $\\sum_{i=1}^n u_iv_i\\leq\\sqrt{\\sum_{i=1}^n u_i^2}\\,\\sqrt{\\sum_{i=1}^n v_i^2}$; per tant, la desigualtat triangular queda reduïda a aquesta desigualtat."
+      ],
+      "fragments_errats": [
+        "Siguin $u=x-z$ i $v=z-y$; aleshores $u+v=x-y$, i la desigualtat triangular equival a $\\sqrt{\\sum_{i=1}^n(u_i+v_i)^2}\\leq\\sqrt{\\sum_{i=1}^n u_i^2}+\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Com que ambdós membres són no negatius, podem elevar-los al quadrat, i obtenim la desigualtat equivalent $\\sum_{i=1}^n(u_i+v_i)^2\\leq\\sum_{i=1}^n u_i^2+\\sum_{i=1}^n v_i^2$. Desenvolupant i cancel·lant $\\sum_i u_i^2$ i $\\sum_i v_i^2$, la desigualtat triangular queda reduïda a $\\sum_{i=1}^n u_iv_i\\leq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "la desigualtat equivalent $\\sum_{i=1}^n(u_i+v_i)^2\\leq\\sum_{i=1}^n u_i^2+\\sum_{i=1}^n v_i^2$",
+        "inici": 79,
+        "fi": 171,
+        "tipus": "calcul",
+        "explicacio": "El quadrat d'una suma no és la suma dels quadrats: en elevar al quadrat el membre dret apareix també el terme $2\\sqrt{\\sum_i u_i^2}\\,\\sqrt{\\sum_i v_i^2}$. Per exemple, si $u=v=(1,0,\\ldots,0)$, la desigualtat triangular diu $2\\leq1+1$, que és certa, però la desigualtat escrita diria $4\\leq2$.",
+        "correccio": "En elevar al quadrat s'obté $\\sum_i(u_i+v_i)^2\\leq\\sum_i u_i^2+2\\sqrt{\\sum_i u_i^2}\\,\\sqrt{\\sum_i v_i^2}+\\sum_i v_i^2$ i, cancel·lant, n'hi ha prou de provar $\\sum_i u_iv_i\\leq\\sqrt{\\sum_i u_i^2}\\,\\sqrt{\\sum_i v_i^2}$.",
+        "pista": "Torna a elevar al quadrat, pas a pas, cada un dels dos membres de la desigualtat de partida."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la desigualtat equivalent $\\sum_{i=1}^n(u_i+v_i)^2\\leq\\sum_{i=1}^n u_i^2+\\sum_{i=1}^n v_i^2$",
+            "gravetat": "error",
+            "explicacio": "El quadrat d'una suma no és la suma dels quadrats: en elevar al quadrat el membre dret apareix també el terme $2\\sqrt{\\sum_i u_i^2}\\,\\sqrt{\\sum_i v_i^2}$. Per exemple, si $u=v=(1,0,\\ldots,0)$, la desigualtat triangular diu $2\\leq1+1$, que és certa, però la desigualtat escrita diria $4\\leq2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar Cauchy-Schwarz",
+      "pas": "cauchy_schwarz",
+      "fragments": [
+        "Considerem el producte escalar ordinari $\\langle u,v\\rangle=\\sum_{i=1}^n u_iv_i$ i la norma associada $\\|u\\|=\\sqrt{\\sum_{i=1}^n u_i^2}$. Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n u_iv_i=\\langle u,v\\rangle\\leq|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|=\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Desfent el canvi $u=x-z$ i $v=z-y$, resulta $d_2(x,y)\\leq d_2(x,z)+d_2(z,y)$. Així, $d_2$ compleix la positivitat definida, la simetria i la desigualtat triangular i, per tant, és una distància a $\\mathbb{R}^n$ i $(\\mathbb{R}^n,d_2)$ és un espai mètric."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Comprova rigorosament la no-negativitat i la separació, la simetria i la desigualtat triangular mitjançant una reducció vàlida i l'aplicació de Cauchy-Schwarz. La conclusió que $d_2$ és una distància i que $(\\mathbb{R}^n,d_2)$ és un espai mètric està plenament justificada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5507,
+          "input_tokens": 3747,
+          "output_tokens": 804,
+          "cached_tokens": 3744
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1818,
+          "input_tokens": 4249,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446408.538237
+}

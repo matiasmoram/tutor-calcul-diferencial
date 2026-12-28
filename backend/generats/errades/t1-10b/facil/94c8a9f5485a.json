@@ -1,0 +1,245 @@
+{
+  "id": "94c8a9f5485a",
+  "exercici": "t1-10b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "A està contingut a la clausura",
+      "pas": "conte_A",
+      "fragments": [
+        "Sigui $x\\in A$. Per a tot $r>0$, el centre pertany a la seva bola, de manera que $x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$.",
+        "Per la definició de clausura, això implica que $x\\in\\overline{A}$. Així, $A\\subseteq\\overline{A}$."
+      ]
+    },
+    {
+      "titol": "La clausura és tancada",
+      "pas": "clausura_tancada",
+      "fragments": [
+        "Sigui $x\\notin\\overline{A}$. Negant la definició de clausura, existeix $r>0$ tal que $B_r(x)\\cap A=\\varnothing$.",
+        "Per a qualsevol $y\\in B_r(x)$, prenem $s=r-d(x,y)>0$. Si $z\\in B_s(y)$, per la desigualtat triangular tenim $d(x,z)\\leq d(x,y)+d(y,z)<d(x,y)+s=r$, i per tant $B_s(y)\\subseteq B_r(x)$.",
+        "Aleshores $B_s(y)\\cap A=\\varnothing$, de manera que $y\\notin\\overline{A}$. Per tant, $B_r(x)\\subseteq(\\overline{A})^c$, així $(\\overline{A})^c$ és obert i, en conseqüència, $\\overline{A}$ és tancat."
+      ]
+    },
+    {
+      "titol": "Minimalitat",
+      "pas": "minimalitat",
+      "fragments": [
+        "Sigui $C$ un conjunt tancat tal que $A\\subseteq C$, i sigui $x\\notin C$. Com que $C^c$ és obert, existeix $r>0$ tal que $B_r(x)\\subseteq C^c$.",
+        "De $A\\subseteq C$ se segueix que $C^c\\subseteq A^c$, i per això $B_r(x)\\subseteq A^c$, és a dir, $B_r(x)\\cap A=\\varnothing$. Per la definició de clausura, $x\\notin\\overline{A}$.",
+        "Hem provat que $C^c\\subseteq(\\overline{A})^c$, inclusió que, prenent complementaris, equival a $\\overline{A}\\subseteq C$. Així, $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+      ],
+      "fragments_errats": [
+        "Sigui $C$ un conjunt tancat tal que $A\\subseteq C$, i sigui $x\\notin C$. Com que $C^c$ és obert, existeix $r>0$ tal que $B_r(x)\\subseteq C^c$.",
+        "De $A\\subseteq C$ se segueix que $C^c\\subseteq A^c$, i per això $B_r(x)\\subseteq A^c$, és a dir, $B_r(x)\\cap A=\\varnothing$. Per la definició de clausura, $x\\notin\\overline{A}$.",
+        "Hem provat que $C^c\\subseteq(\\overline{A})^c$, inclusió que, prenent complementaris, equival a $C\\subseteq\\overline{A}$. Així, $\\overline{A}$ és el conjunt tancat més gran que conté $A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "prenent complementaris, equival a $C\\subseteq\\overline{A}$",
+        "inici": 61,
+        "fi": 119,
+        "tipus": "logica",
+        "explicacio": "Prendre complementaris inverteix el sentit de la inclusió: de $C^c\\subseteq(\\overline{A})^c$ se segueix $\\overline{A}\\subseteq C$, no pas $C\\subseteq\\overline{A}$. Per exemple, amb $A=\\{0\\}$ i $C=\\mathbb{R}^m$, la inclusió afirmada exigiria $\\mathbb{R}^m\\subseteq\\{0\\}$.",
+        "correccio": "Ha de dir que, prenent complementaris, s'obté $\\overline{A}\\subseteq C$ i que, per tant, $\\overline{A}$ és el conjunt tancat més petit que conté $A$.",
+        "pista": "Dibuixa dos conjunts, un dins de l'altre, i els seus complementaris: com es relacionen les dues inclusions?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 demostren correctament que qualsevol punt exterior a $C$ és exterior a $\\overline{A}$. Al fragment 3, però, es pren malament el complementari de la inclusió obtinguda i això porta a concloure erròniament maximalitat en lloc de minimalitat.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Hem provat que $C^c\\subseteq(\\overline{A})^c$, inclusió que, prenent complementaris, equival a $C\\subseteq\\overline{A}$.",
+            "defensa": "En prendre complementaris, la inclusió s'inverteix: de $C^c\\subseteq(\\overline{A})^c$ s'obté $\\overline{A}\\subseteq C$, no pas $C\\subseteq\\overline{A}$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit incorrectament la inclusió en prendre complementaris. La inclusió demostrada és precisament equivalent a $\\overline{A}\\subseteq C$, que estableix la minimalitat buscada."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, $\\overline{A}$ és el conjunt tancat més gran que conté $A$.",
+            "defensa": "Aquesta conclusió se seguiria de l'afirmació anterior que tot tancat $C$ amb $A\\subseteq C$ satisfà $C\\subseteq\\overline{A}$, i les parts anteriors ja han provat que $\\overline{A}$ és tancat i conté $A$. Així, és coherent amb l'error anterior, però en general és falsa: per exemple, si $A=\\{0\\}\\subset\\mathbb{R}$, aleshores $\\overline{A}=\\{0\\}$ mentre que $\\mathbb{R}$ és un tancat més gran que també conté $A$. La defensa només aguanta assumint la inclusió errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta la inversió incorrecta de la inclusió. El resultat correcte és que $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10837,
+              "input_tokens": 4864,
+              "output_tokens": 1073,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8494,
+              "input_tokens": 3591,
+              "output_tokens": 1020,
+              "cached_tokens": 2996
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Hem provat que $C^c\\subseteq(\\overline{A})^c$, inclusió que, prenent complementaris, equival a $C\\subseteq\\overline{A}$.",
+                "defensa": "En prendre complementaris, la inclusió s'inverteix: de $C^c\\subseteq(\\overline{A})^c$ s'obté $\\overline{A}\\subseteq C$, no pas $C\\subseteq\\overline{A}$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit incorrectament la inclusió en prendre complementaris. La inclusió demostrada és precisament equivalent a $\\overline{A}\\subseteq C$, que estableix la minimalitat buscada."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, $\\overline{A}$ és el conjunt tancat més gran que conté $A$.",
+                "defensa": "Aquesta conclusió se seguiria de l'afirmació anterior que tot tancat $C$ amb $A\\subseteq C$ satisfà $C\\subseteq\\overline{A}$, i les parts anteriors ja han provat que $\\overline{A}$ és tancat i conté $A$. Així, és coherent amb l'error anterior, però en general és falsa: per exemple, si $A=\\{0\\}\\subset\\mathbb{R}$, aleshores $\\overline{A}=\\{0\\}$ mentre que $\\mathbb{R}$ és un tancat més gran que també conté $A$. La defensa només aguanta assumint la inclusió errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta la inversió incorrecta de la inclusió. El resultat correcte és que $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3932,
+              "input_tokens": 1592,
+              "output_tokens": 227,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de prendre complementaris per obtenir la inclusió de minimalitat, i és molt típic oblidar que en prendre complementaris el sentit de la inclusió s'inverteix. A més, la conclusió posterior sobre el conjunt tancat més gran segueix coherentment aquesta confusió.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6151,
+              "input_tokens": 4865,
+              "output_tokens": 605,
+              "cached_tokens": 4742
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5777,
+              "input_tokens": 3587,
+              "output_tokens": 584,
+              "cached_tokens": 2996
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Hem provat que $C^c\\subseteq(\\overline{A})^c$, inclusió que, prenent complementaris, equival a $\\overline{A}=C$.",
+                "defensa": "En prendre complementaris, la inclusió s'inverteix: de $C^c\\subseteq(\\overline{A})^c$ se segueix $\\overline{A}\\subseteq C$, però no necessàriament la igualtat. Per exemple, si $A=\\{0\\}$ i $C=[-1,1]$, aleshores $C$ és tancat i conté $A$, però $\\overline{A}=\\{0\\}\\neq C$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió entre els complementaris equival a $\\overline{A}\\subseteq C$, no a $\\overline{A}=C$. Amb aquesta correcció, la conclusió final sí que queda justificada: les parts anteriors proven que $\\overline{A}$ és tancat i conté $A$, i aquí es prova que està contingut en qualsevol tancat $C$ que contingui $A$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4963,
+              "input_tokens": 1585,
+              "output_tokens": 371,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de prendre complementaris i invertir la inclusió, obtenint \\(\\overline{A}\\subseteq C\\). Escriure una igualtat és poc natural perquè no s'ha provat la inclusió contrària; sembla més un canvi arbitrari de símbol que un error típic en prendre complementaris.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («prenent complementaris, equival a $\\overline{A}=C$») és artificial: El pas havia de prendre complementaris i invertir la inclusió, obtenint \\(\\overline{A}\\subseteq C\\). Escriure una igualtat és poc natural perquè no s'ha provat la inclusió contrària; sembla més un canvi arbitrari de símbol que un error típic en prendre complementaris. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12845,
+              "input_tokens": 4871,
+              "output_tokens": 1303,
+              "cached_tokens": 4742
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11954,
+              "input_tokens": 3591,
+              "output_tokens": 1309,
+              "cached_tokens": 2996
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $C^c$ és obert, per a tot $r>0$ es té que $B_r(x)\\subseteq C^c$.",
+                "defensa": "Com que $x\\notin C$, tenim $x\\in C^c$, i l'obertura de $C^c$ garanteix que existeix algun $r>0$ tal que $B_r(x)\\subseteq C^c$. No ho garanteix per a tot radi: per exemple, si $C=\\{0\\}\\subset\\mathbb R$ i $x=1$, aleshores $x\\notin C$, però $B_2(1)$ conté $0$ i no està inclosa en $C^c$. La defensa de la quantificació universal no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat incorrectament el quantificador de la definició d'obert: cal escriure «existeix $r>0$», no «per a tot $r>0$»."
+              },
+              {
+                "fragment": 2,
+                "cita": "i per això $B_r(x)\\subseteq A^c$, és a dir, $B_r(x)\\cap A=\\varnothing$.",
+                "defensa": "Acceptant l'afirmació anterior que $B_r(x)\\subseteq C^c$ per a tot $r>0$, la inclusió $C^c\\subseteq A^c$ permet deduir correctament $B_r(x)\\subseteq A^c$. Tanmateix, aquesta afirmació sobre la bola hereta la quantificació universal injustificada del fragment 1. Amb el radi particular que realment proporciona l'obertura, la deducció seria correcta i bastaria per concloure que $x\\notin\\overline A$. La defensa aguanta només sota l'afirmació errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La inclusió de la bola en $A^c$, entesa per al radi arbitrari introduït al fragment 1, depèn de l'error de quantificació anterior. Cal treballar amb un radi concret l'existència del qual proporciona l'obertura de $C^c$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2528,
+              "input_tokens": 1596,
+              "output_tokens": 192,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar la definició de conjunt obert per obtenir l'existència d'algun radi $r>0$ amb $B_r(x)\\subseteq C^c$. Confondre «existeix $r>0$» amb «per a tot $r>0$» és un error de quantificadors molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Demostra que $A\\subseteq\\overline{A}$, que $\\overline{A}$ és tancat i que està contingut en qualsevol conjunt tancat que contingui $A$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3989,
+          "input_tokens": 2604,
+          "output_tokens": 552,
+          "cached_tokens": 2601
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1954,
+          "input_tokens": 2905,
+          "output_tokens": 130,
+          "cached_tokens": 2323
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446317.3438687
+}

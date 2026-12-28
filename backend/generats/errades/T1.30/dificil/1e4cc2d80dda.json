@@ -1,0 +1,284 @@
+{
+  "id": "1e4cc2d80dda",
+  "exercici": "T1.30",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores, per a tot $\\varepsilon>0$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$.",
+        "Per tant, $A$ es pot recobrir amb una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "fragments_errats": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores existeixen $y_1,\\ldots,y_r\\in A$ tals que, per a tot $\\varepsilon>0$, es compleix $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$.",
+        "Per tant, $A$ es pot recobrir amb una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeixen $y_1,\\ldots,y_r\\in A$ tals que, per a tot $\\varepsilon>0$, es compleix $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+        "inici": 54,
+        "fi": 182,
+        "tipus": "quantificador",
+        "explicacio": "L'enunciat afirma que una mateixa família finita de centres serveix per a tots els radis, i això és fals. Si $A=[0,1]$, qualsevol família finita de centres deixa algun $x\\in A$ que no és cap dels centres; si $\\varepsilon$ és menor que la distància de $x$ a tots ells, $x$ no pertany a cap de les boles.",
+        "correccio": "Els apunts afirmen que, per a cada $\\varepsilon>0$, existeix una família finita de centres $y_1,\\ldots,y_r\\in A$, que pot dependre de $\\varepsilon$, tal que $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$.",
+        "pista": "Quines de les dades de l'enunciat es fixen primer i quines poden dependre de les altres? Compara-ho amb el que es nega a la Part 2."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeixen $y_1,\\ldots,y_r\\in A$ tals que, per a tot $\\varepsilon>0$, es compleix $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+            "gravetat": "error",
+            "explicacio": "L'enunciat afirma que una mateixa família finita de centres serveix per a tots els radis, i això és fals. Si $A=[0,1]$, qualsevol família finita de centres deixa algun $x\\in A$ que no és cap dels centres; si $\\varepsilon$ és menor que la distància de $x$ a tots ells, $x$ no pertany a cap de les boles."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Hipòtesi de contradicció",
+      "pas": "",
+      "fragments": [
+        "Suposem, per reducció a l'absurd, que existeix $\\varepsilon_0>0$ tal que $A$ no està recobert per cap unió finita de boles de radi $\\varepsilon_0$ centrades en punts d'$A$. En particular, per a qualsevol conjunt finit $\\{y_1,\\ldots,y_m\\}\\subseteq A$, es compleix $A\\setminus\\bigcup_{j=1}^m B_{\\varepsilon_0}(y_j)\\neq\\varnothing$.",
+        "Així, hem establert que després d'escollir un nombre finit de punts d'$A$ sempre en queda algun fora de totes les boles corresponents."
+      ]
+    },
+    {
+      "titol": "Construcció de la successió",
+      "pas": "",
+      "fragments": [
+        "Escollim $y_1\\in A$ i, recursivament, un cop definits $y_1,\\ldots,y_{k-1}$, prenem $y_k\\in A\\setminus\\bigcup_{j=1}^{k-1}B_{\\varepsilon_0}(y_j)$, cosa que és possible per la hipòtesi anterior.",
+        "Si $k>j$, aleshores $y_k\\notin B_{\\varepsilon_0}(y_j)$ i, per tant, $d(y_k,y_j)\\geq\\varepsilon_0$. Així, hem establert l'existència d'una successió $(y_n)_n$ d'elements d'$A$ amb els termes separats dos a dos per una distància almenys $\\varepsilon_0$."
+      ],
+      "fragments_errats": [
+        "Escollim $y_1\\in A$ i, recursivament, un cop definit $y_{k-1}$, prenem $y_k\\in A\\setminus B_{\\varepsilon_0}(y_{k-1})$, cosa que és possible per la hipòtesi anterior.",
+        "Per construcció, si $k>j$, aleshores $y_k\\notin B_{\\varepsilon_0}(y_j)$ i, per tant, $d(y_k,y_j)\\geq\\varepsilon_0$. Així, hem establert l'existència d'una successió $(y_n)_n$ d'elements d'$A$ amb els termes separats dos a dos per una distància almenys $\\varepsilon_0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Per construcció, si $k>j$, aleshores $y_k\\notin B_{\\varepsilon_0}(y_j)$",
+        "inici": 0,
+        "fi": 71,
+        "tipus": "pas_injustificat",
+        "explicacio": "Cada $y_k$ s'ha triat només fora de la bola centrada en el terme anterior, de manera que la construcció només assegura $d(y_k,y_{k-1})\\geq\\varepsilon_0$. Per exemple, a $\\mathbb{R}$ amb $\\varepsilon_0=1$, la successió $0,1,0,1,\\ldots$ compleix aquesta condició, però $d(y_3,y_1)=0$. La successió que es busca sí que existeix, però s'ha de construir evitant totes les boles anteriors.",
+        "correccio": "Cal prendre $y_k\\in A\\setminus\\bigcup_{j=1}^{k-1}B_{\\varepsilon_0}(y_j)$; aleshores, si $k>j$, sí que es té $y_k\\notin B_{\\varepsilon_0}(y_j)$.",
+        "pista": "Escriu les condicions que compleixen $y_2$, $y_3$ i $y_4$ segons la construcció: què se sap de la distància entre cada parella de termes?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per construcció, si $k>j$, aleshores $y_k\\notin B_{\\varepsilon_0}(y_j)$",
+            "gravetat": "error",
+            "explicacio": "Cada $y_k$ s'ha triat només fora de la bola centrada en el terme anterior, de manera que la construcció només assegura $d(y_k,y_{k-1})\\geq\\varepsilon_0$. Per exemple, a $\\mathbb{R}$ amb $\\varepsilon_0=1$, la successió $0,1,0,1,\\ldots$ compleix aquesta condició, però $d(y_3,y_1)=0$. La successió que es busca sí que existeix, però s'ha de construir evitant totes les boles anteriors."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Contradicció final",
+      "pas": "",
+      "fragments": [
+        "Cap parcial $(y_{n_\\ell})_\\ell$ no pot ser convergent: si ho fos, seria de Cauchy i existiria $N$ tal que, per a $p,q\\geq N$, tindríem $d(y_{n_p},y_{n_q})<\\varepsilon_0$, en contradicció amb $d(y_{n_p},y_{n_q})\\geq\\varepsilon_0$ quan $p\\neq q$.",
+        "Però la compacitat seqüencial d'$A$ implica que tota successió d'elements d'$A$ admet una parcial convergent. Aquesta contradicció estableix que, per a tot $\\varepsilon>0$, $A$ queda recobert per una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "fragments_errats": [
+        "Cap parcial $(y_{n_\\ell})_\\ell$ no pot ser convergent: si ho fos, seria de Cauchy i existiria $N$ tal que, per a $p\\geq N$, tindríem $d(y_{n_p},y_{n_1})<\\varepsilon_0$, en contradicció amb $d(y_{n_p},y_{n_1})\\geq\\varepsilon_0$ quan $p\\neq 1$.",
+        "Però la compacitat seqüencial d'$A$ implica que tota successió d'elements d'$A$ admet una parcial convergent. Aquesta contradicció estableix que, per a tot $\\varepsilon>0$, $A$ queda recobert per una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "seria de Cauchy i existiria $N$ tal que, per a $p\\geq N$, tindríem $d(y_{n_p},y_{n_1})<\\varepsilon_0$",
+        "inici": 66,
+        "fi": 167,
+        "tipus": "pas_injustificat",
+        "explicacio": "La propietat de Cauchy controla la distància entre dos termes prou avançats, però no la distància entre un terme avançat i el primer terme. Per exemple, $x_n=1/n$ és de Cauchy, però $|x_n-x_1|=1-1/n\\geq1/2$ per a tot $n\\geq2$. És cert que cap parcial no pot ser convergent, però la contradicció s'ha de buscar entre dos termes amb índexs a partir de $N$.",
+        "correccio": "Els apunts prenen dos índexs $p,q\\geq N$ i obtenen $d(y_{n_p},y_{n_q})<\\varepsilon_0$, cosa que contradiu la separació $d(y_{n_p},y_{n_q})\\geq\\varepsilon_0$ per a $p\\neq q$.",
+        "pista": "Escriu la definició de successió de Cauchy per a la parcial $(y_{n_\\ell})_\\ell$ amb el valor $\\varepsilon_0$: a quins parells d'índexs s'aplica?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió és correcta i el fragment 2 aplica adequadament la compacitat seqüencial. L'únic problema és l'elecció d'un índex fix igual a $1$ en aplicar el criteri de Cauchy; substituint-lo per dos índexs diferents prou grans, la demostració queda completada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existiria $N$ tal que, per a $p\\geq N$, tindríem $d(y_{n_p},y_{n_1})<\\varepsilon_0$",
+            "defensa": "Si la parcial fos convergent, seria de Cauchy. Això permet afirmar que existeix $N$ tal que $d(y_{n_p},y_{n_q})<\\varepsilon_0$ quan $p,q\\geq N$. Tanmateix, no permet fixar $q=1$, perquè l'índex $1$ pot no ser almenys $N$; de fet, una successió convergent no ha d'acostar-se al seu primer terme. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament la propietat de Cauchy comparant els termes de la cua amb el primer terme. La contradicció es pot obtenir escollint dos índexs diferents $p,q\\geq N$: aleshores la propietat de Cauchy dona $d(y_{n_p},y_{n_q})<\\varepsilon_0$, mentre que la separació dos a dos dona $d(y_{n_p},y_{n_q})\\geq\\varepsilon_0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13583,
+              "input_tokens": 3825,
+              "output_tokens": 1511,
+              "cached_tokens": 3661
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7884,
+              "input_tokens": 2417,
+              "output_tokens": 701,
+              "cached_tokens": 1695
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existiria $N$ tal que, per a tot $p\\geq N$ i tot $q$, tindríem $d(y_{n_p},y_{n_q})<\\varepsilon_0$",
+                "defensa": "Si la parcial fos convergent, seria de Cauchy. Això permetria trobar $N$ tal que $d(y_{n_p},y_{n_q})<\\varepsilon_0$ sempre que $p,q\\geq N$. No permet afirmar-ho per a tot $q$ sense exigir $q\\geq N$: els primers termes poden estar lluny dels termes de la cua. Per tant, la defensa no aguanta amb els quantificadors escrits.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La condició de Cauchy exigeix que tots dos índexs siguin almenys $N$. Cal escriure «per a tot $p,q\\geq N$». Amb aquesta correcció, prenent dos índexs diferents $p,q\\geq N$, s'obté immediatament la contradicció amb $d(y_{n_p},y_{n_q})\\geq\\varepsilon_0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3513,
+              "input_tokens": 1697,
+              "output_tokens": 245,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica la definició de successió de Cauchy per obtenir que dos termes prou avançats són pròxims. És molt típic que un alumne quantifiqui només $p\\geq N$ i deixi $q$ arbitrari en lloc d'exigir també $q\\geq N$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («per a tot $p\\geq N$ i tot $q$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 20276,
+              "input_tokens": 3825,
+              "output_tokens": 2083,
+              "cached_tokens": 3661
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6870,
+              "input_tokens": 2414,
+              "output_tokens": 686,
+              "cached_tokens": 1695
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existiria $N$ tal que, per a $p\\geq N$, tindríem $d(y_{n_p},y_{n_1})<\\varepsilon_0$",
+                "defensa": "Si la parcial fos convergent, seria de Cauchy. Això permet afirmar que existeix $N$ tal que $d(y_{n_p},y_{n_q})<\\varepsilon_0$ quan $p,q\\geq N$. Tanmateix, no permet fixar $q=1$, perquè l'índex $1$ pot no ser almenys $N$; de fet, una successió convergent no ha d'acostar-se al seu primer terme. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la propietat de Cauchy comparant els termes de la cua amb el primer terme. La contradicció es pot obtenir escollint dos índexs diferents $p,q\\geq N$: aleshores la propietat de Cauchy dona $d(y_{n_p},y_{n_q})<\\varepsilon_0$, mentre que la separació dos a dos dona $d(y_{n_p},y_{n_q})\\geq\\varepsilon_0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3386,
+              "input_tokens": 1726,
+              "output_tokens": 234,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar la condició de Cauchy a dos termes prou avançats de la parcial. Fixar el segon terme en $y_{n_1}$ és una confusió típica dels quantificadors de la definició de successió de Cauchy, perfectament plausible en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 21040,
+              "input_tokens": 3824,
+              "output_tokens": 2409,
+              "cached_tokens": 3661
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6671,
+              "input_tokens": 2440,
+              "output_tokens": 697,
+              "cached_tokens": 1695
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tindríem $d(y_{n_p},y_{n_q})\\leq \\lvert d(y_{n_p},y)-d(y_{n_q},y)\\rvert<\\varepsilon_0$",
+                "defensa": "De la convergència a $y$ es pot escollir $N$ perquè $d(y_{n_p},y)<\\varepsilon_0/2$ i $d(y_{n_q},y)<\\varepsilon_0/2$ quan $p,q\\geq N$. Això permet demostrar $d(y_{n_p},y_{n_q})<\\varepsilon_0$ mitjançant la desigualtat triangular. Tanmateix, la desigualtat escrita no és vàlida: la desigualtat triangular inversa dona $\\lvert d(y_{n_p},y)-d(y_{n_q},y)\\rvert\\leq d(y_{n_p},y_{n_q})$, justament en el sentit contrari. Per tant, la defensa de la desigualtat escrita no aguanta, encara que la conclusió es pugui obtenir amb una correcció local.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit la desigualtat triangular inversa. Cal escriure $d(y_{n_p},y_{n_q})\\leq d(y_{n_p},y)+d(y_{n_q},y)<\\varepsilon_0$, després d'escollir $N$ perquè cadascun dels dos darrers termes sigui menor que $\\varepsilon_0/2$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2828,
+              "input_tokens": 1752,
+              "output_tokens": 214,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de deduir de la convergència que els termes de la parcial són pròxims entre si; és molt típic que un alumne intenti fer-ho amb la desigualtat triangular però en confongui el sentit amb el de la desigualtat triangular inversa. L'expressió escrita respon exactament al càlcul necessari en aquest punt.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («tindríem $d(y_{n_p},y_{n_q})\\leq \\lvert d(y_{n_p},y)-d(y_{n_q},y)\\rvert<\\varepsilon_0$») es veu sense entendre el pas: El pas havia de deduir de la convergència que els termes de la parcial són pròxims entre si; és molt típic que un alumne intenti fer-ho amb la desigualtat triangular però en confongui el sentit amb el de la desigualtat triangular inversa. L'expressió escrita respon exactament al càlcul necessari en aquest punt. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. Al fragment 6 s'obté adequadament $d(y_k,y_j)\\geq\\varepsilon_0$ perquè les boles són obertes; aquesta desigualtat és suficient per excloure qualsevol parcial convergent. La desigualtat estricta $>\\varepsilon_0$ escrita als apunts no se segueix de la construcció, però això no constitueix cap error del document revisat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8818,
+          "input_tokens": 1283,
+          "output_tokens": 972,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 6905,
+          "input_tokens": 1837,
+          "output_tokens": 580,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445897.8530655
+}

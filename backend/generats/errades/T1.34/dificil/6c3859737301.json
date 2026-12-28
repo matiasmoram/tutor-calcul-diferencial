@@ -1,0 +1,446 @@
+{
+  "id": "6c3859737301",
+  "exercici": "T1.34",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $A\\subseteq\\mathbb{R}^n$, amb $n>1$. Aleshores, $A$ és compacte si, i només si, $A$ és tancat i fitat."
+      ],
+      "fragments_errats": [
+        "Per a tot subconjunt $A$ d'un espai mètric $(M,d)$, $A$ és compacte si, i només si, $A$ és tancat i fitat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Per a tot subconjunt $A$ d'un espai mètric $(M,d)$",
+        "inici": 0,
+        "fi": 50,
+        "tipus": "hipotesi",
+        "explicacio": "L'equivalència val a $\\mathbb{R}^n$, però no en un espai mètric qualsevol: allà, tancat i fitat no implica compacte. Per exemple, si $M=\\mathbb{N}$ amb la distància discreta i $A=M$, aleshores $A$ és tancat i $A=B_2(0)$ és fitat, però el recobriment per les boles $B_{1/2}(n)=\\{n\\}$ no té cap subrecobriment finit.",
+        "correccio": "Els apunts enuncien el teorema per a $A\\subseteq\\mathbb{R}^n$: aleshores, $A$ és compacte si, i només si, és tancat i fitat.",
+        "pista": "En quin espai es treballa a les parts 4 i 5, i quina propietat d'aquest espai s'hi fa servir?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per a tot subconjunt $A$ d'un espai mètric $(M,d)$",
+            "gravetat": "error",
+            "explicacio": "L'equivalència val a $\\mathbb{R}^n$, però no en un espai mètric qualsevol: allà, tancat i fitat no implica compacte. Per exemple, si $M=\\mathbb{N}$ amb la distància discreta i $A=M$, aleshores $A$ és tancat i $A=B_2(0)$ és fitat, però el recobriment per les boles $B_{1/2}(n)=\\{n\\}$ no té cap subrecobriment finit."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera etapa",
+      "pas": "",
+      "fragments": [
+        "Si $A=\\varnothing$, el resultat és immediat; suposem, doncs, que $A\\neq\\varnothing$. Si $A$ és compacte, pel teorema de Bolzano-Weierstrass és seqüencialment compacte i, aplicant el Lema 30 del Tema 1 amb $\\varepsilon=1$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A\\subseteq\\bigcup_{i=1}^r B(y_i,1)$.",
+        "Definim $L=\\max_{1\\leq i\\leq r}d(y_1,y_i)$, que existeix perquè el conjunt és finit. Per a cada $a\\in A$, hi ha algun $i$ tal que $d(a,y_i)<1$ i, per la desigualtat triangular, $d(a,y_1)\\leq d(a,y_i)+d(y_i,y_1)<1+L$.",
+        "Per tant, $A\\subseteq B(y_1,L+1)$. Així, hem establert que $A$ és fitat."
+      ]
+    },
+    {
+      "titol": "Segona etapa",
+      "pas": "",
+      "fragments": [
+        "Pel Lema 27 del Tema 1, de $A$ compacte es dedueix directament que $A$ és tancat. Juntament amb l'etapa anterior, això estableix que si $A$ és compacte, aleshores és tancat i fitat."
+      ],
+      "fragments_errats": [
+        "Pel Lema 27 del Tema 1, de $A$ compacte es dedueix directament que $A$ és tancat. Juntament amb l'etapa anterior, això estableix que $A$ és compacte si, i només si, és tancat i fitat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$A$ és compacte si, i només si, és tancat i fitat",
+        "inici": 133,
+        "fi": 182,
+        "tipus": "implicacio",
+        "explicacio": "El Lema 27 i l'etapa anterior només proven una implicació: si $A$ és compacte, aleshores és tancat i fitat. La implicació recíproca, que un conjunt tancat i fitat de $\\mathbb{R}^n$ és compacte, és certa, però encara no s'ha demostrat en aquest punt; es prova a les etapes següents.",
+        "correccio": "Els apunts conclouen únicament que si $A$ és compacte, aleshores és tancat i fitat.",
+        "pista": "Quina direcció de l'equivalència aporta el Lema 27 i quina direcció aporta l'etapa anterior?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La deducció que un conjunt compacte és tancat és correcta, però el fragment conclou indegudament tot el bicondicional sense haver-ne demostrat la implicació recíproca.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Juntament amb l'etapa anterior, això estableix que $A$ és compacte si, i només si, és tancat i fitat.",
+            "defensa": "L'etapa anterior demostra que, si $A$ és compacte, aleshores és fitat, i la primera frase d'aquest fragment demostra que també és tancat. Per tant, només queda establerta la implicació $A$ compacte $\\Rightarrow$ $A$ tancat i fitat. No s'ha demostrat encara la implicació recíproca. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió bicondicional és prematura: fins aquí només s'ha provat una de les dues implicacions. Encara cal demostrar que tot subconjunt tancat i fitat de $\\mathbb{R}^n$ és compacte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 26576,
+              "input_tokens": 5034,
+              "output_tokens": 2912,
+              "cached_tokens": 4871
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5692,
+              "input_tokens": 3076,
+              "output_tokens": 665,
+              "cached_tokens": 2625
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel Lema 27 del Tema 1, de $A$ compacte es dedueix directament que $\\operatorname{int}(A)$ és tancat.",
+                "defensa": "El Lema 27 permet deduir que $A$ mateix és tancat, no que el seu interior ho sigui. La conclusió tampoc no és certa en general: si $A=[0,1]\\subset\\mathbb{R}$, aleshores $A$ és compacte però $\\operatorname{int}(A)=(0,1)$ no és tancat. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el Lema 27 i se n'extreu una conclusió falsa. El pas correcte és: de $A$ compacte es dedueix que $A$ és tancat."
+              },
+              {
+                "fragment": 1,
+                "cita": "Juntament amb l'etapa anterior, això estableix que si $A$ és compacte, aleshores $\\operatorname{int}(A)$ és tancat i $A$ és fitat.",
+                "defensa": "L'etapa anterior sí que demostra que $A$ és fitat. Si s'acceptés la conclusió precedent, la conjunció indicada se'n seguiria formalment; tanmateix, la part que afirma que $\\operatorname{int}(A)$ és tancat hereta l'error anterior i és falsa, per exemple per a $A=[0,1]$. La defensa només aguanta per a l'afirmació que $A$ és fitat.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error anterior i, a més, no estableix la conclusió requerida del teorema, que és que $A$ és tancat i fitat, sinó una afirmació diferent i generalment falsa sobre $\\operatorname{int}(A)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2880,
+              "input_tokens": 1310,
+              "output_tokens": 176,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar el lema que afirma que tot compacte és tancat, directament al conjunt $A$. Substituir $A$ per $\\operatorname{int}(A)$ no respon a cap necessitat del raonament i sembla un canvi arbitrari de símbol.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («de $A$ compacte es dedueix directament que $\\operatorname{int}(A)$ és tancat») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («de $A$ compacte es dedueix directament que $\\operatorname{int}(A)$ és tancat») és artificial: El pas havia d'aplicar el lema que afirma que tot compacte és tancat, directament al conjunt $A$. Substituir $A$ per $\\operatorname{int}(A)$ no respon a cap necessitat del raonament i sembla un canvi arbitrari de símbol. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14933,
+              "input_tokens": 5035,
+              "output_tokens": 1486,
+              "cached_tokens": 4871
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3413,
+              "input_tokens": 3061,
+              "output_tokens": 331,
+              "cached_tokens": 2625
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Juntament amb l'etapa anterior, això estableix que $A$ és compacte si, i només si, és tancat i fitat.",
+                "defensa": "L'etapa anterior demostra que, si $A$ és compacte, aleshores és fitat, i la primera frase d'aquest fragment demostra que també és tancat. Per tant, només queda establerta la implicació $A$ compacte $\\Rightarrow$ $A$ tancat i fitat. No s'ha demostrat encara la implicació recíproca. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió bicondicional és prematura: fins aquí només s'ha provat una de les dues implicacions. Encara cal demostrar que tot subconjunt tancat i fitat de $\\mathbb{R}^n$ és compacte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6693,
+              "input_tokens": 1289,
+              "output_tokens": 516,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només tanca la implicació «compacte \\(\\Rightarrow\\) tancat i fitat», però l'alumne pot confondre haver provat una direcció amb haver completat tota l'equivalència i ometre la recíproca. És una conclusió prematura força habitual en demostracions de «si, i només si».",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15409,
+              "input_tokens": 5037,
+              "output_tokens": 1639,
+              "cached_tokens": 4871
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4845,
+              "input_tokens": 3078,
+              "output_tokens": 509,
+              "cached_tokens": 2625
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel Lema 27 del Tema 1, de $A$ compacte es dedueix directament que $A$ és tancat i que tota successió de punts de $A$ convergeix a un punt de $A$.",
+                "defensa": "El Lema 27 sí que permet deduir que $A$ és tancat, però no afirma que tota successió de punts de $A$ sigui convergent. La compacitat només garanteix que tota successió en $A$ té una subsuccessió convergent amb límit en $A$. Per exemple, el conjunt compacte $A=\\{0,1\\}\\subset\\mathbb{R}^n$ (identificant aquests valors amb dos punts diferents) conté la successió alternada $0,1,0,1,\\ldots$, que no convergeix. Per tant, la defensa de l'afirmació completa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "És fals que, si $A$ és compacte, tota successió de punts de $A$ convergeixi a un punt de $A$; només se'n pot assegurar l'existència d'una subsuccessió convergent. A més, aquesta afirmació no es dedueix del Lema 27, que únicament estableix que compacte implica tancat. L'error no afecta la conclusió final d'aquesta etapa, perquè per provar que $A$ és tancat i fitat només cal la primera conseqüència i el resultat de l'etapa anterior."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4941,
+              "input_tokens": 1307,
+              "output_tokens": 337,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia d'invocar el lema per deduir que $A$ és tancat; l'afirmació sobre totes les successions no intervé en la conclusió. Tot i que confondre convergència amb existència d'una subsuccessió convergent és possible, aquí queda afegit de manera poc motivada.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («tota successió de punts de $A$ convergeix a un punt de $A$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («tota successió de punts de $A$ convergeix a un punt de $A$») és artificial: El pas només havia d'invocar el lema per deduir que $A$ és tancat; l'afirmació sobre totes les successions no intervé en la conclusió. Tot i que confondre convergència amb existència d'una subsuccessió convergent és possible, aquí queda afegit de manera poc motivada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tercera etapa",
+      "pas": "",
+      "fragments": [
+        "Suposem ara que $A$ és tancat i fitat. Com que és fitat, existeix $L>0$ tal que $A\\subseteq B(0,L)$ i, si $x=(x_1,\\ldots,x_n)\\in A$, aleshores $|x_i|\\leq\\|x\\|<L$ per a tot $i$.",
+        "Així, $A\\subseteq Q=[-L,L]^n$. Com que $A$ és tancat, pel Lema 28 del Tema 1 serà compacte tan bon punt provem que $Q$ és compacte; per tant, hem establert la reducció al compacte $Q$."
+      ]
+    },
+    {
+      "titol": "Quarta etapa",
+      "pas": "",
+      "fragments": [
+        "Considerem primer $n=2$ i una successió $((a_m,b_m))_m\\subseteq[-L,L]^2$. Com que $(a_m)_m$ és fitada, admet una subsuccessió $(a_{m_k})_k$ convergent a algun $a^*\\in[-L,L]$; al seu torn, $(b_{m_k})_k$ admet una subsuccessió $(b_{m_{k_s}})_s$ convergent a algun $b^*\\in[-L,L]$.",
+        "La successió $(a_{m_{k_s}})_s$ continua convergint a $a^*$ i, per tant, $\\|(a_{m_{k_s}},b_{m_{k_s}})-(a^*,b^*)\\|^2=|a_{m_{k_s}}-a^*|^2+|b_{m_{k_s}}-b^*|^2\\longrightarrow0$. Així, $[-L,L]^2$ és seqüencialment compacte.",
+        "Per a $n>2$, repetim successivament aquest argument amb cadascuna de les coordenades, prenent cada vegada una subsuccessió de l'anterior. Després de $n$ extraccions obtenim una subsuccessió convergent a un punt de $[-L,L]^n$, de manera que $Q$ és seqüencialment compacte.",
+        "Pel teorema de Bolzano-Weierstrass, $Q$ és compacte; com que $A$ és un subconjunt tancat de $Q$, el Lema 28 del Tema 1 implica que $A$ és compacte. Així, hem establert que si $A$ és tancat i fitat, aleshores és compacte, i queda demostrada l'equivalència."
+      ],
+      "fragments_errats": [
+        "Considerem primer $n=2$ i una successió $((a_m,b_m))_m\\subseteq[-L,L]^2$. Com que $(a_m)_m$ és fitada, admet una subsuccessió $(a_{m_k})_k$ convergent a algun $a^*\\in[-L,L]$; al seu torn, $(b_{m_k})_k$ admet una subsuccessió $(b_{m_{k_s}})_s$ convergent a algun $b^*\\in[-L,L]$.",
+        "La successió $(a_{m_{k_s}})_s$ continua convergint a $a^*$ i, per tant, $\\|(a_{m_{k_s}},b_{m_{k_s}})-(a^*,b^*)\\|^2=|a_{m_{k_s}}-a^*|^2+|b_{m_{k_s}}-b^*|^2\\longrightarrow0$. Així, $[-L,L]^2$ és seqüencialment compacte.",
+        "Per a $n>2$, repetim successivament aquest argument amb cadascuna de les coordenades, prenent cada vegada una subsuccessió de la successió original. Després de $n$ extraccions obtenim una subsuccessió convergent a un punt de $[-L,L]^n$, de manera que $Q$ és seqüencialment compacte.",
+        "Pel teorema de Bolzano-Weierstrass, $Q$ és compacte; com que $A$ és un subconjunt tancat de $Q$, el Lema 28 del Tema 1 implica que $A$ és compacte. Així, hem establert que si $A$ és tancat i fitat, aleshores és compacte, i queda demostrada l'equivalència."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "prenent cada vegada una subsuccessió de la successió original",
+        "inici": 86,
+        "fi": 147,
+        "tipus": "pas_injustificat",
+        "explicacio": "Si la subsuccessió de cada coordenada s'extreu separadament de la successió original, no s'obté necessàriament una única subsuccessió en què convergeixin totes les coordenades. Per exemple, per a $\\left((-1)^m,(-1)^m,0\\right)_m$ es poden triar els índexs parells per a la primera coordenada i els senars per a la segona, dues extraccions que no tenen cap índex comú. És cert que $Q$ és seqüencialment compacte, però les extraccions s'han d'encadenar.",
+        "correccio": "Els apunts prenen cada vegada una subsuccessió de l'anterior; així, les convergències de les coordenades ja tractades es conserven i, després de $n$ extraccions, totes les coordenades convergeixen sobre una mateixa subsuccessió.",
+        "pista": "Després de la segona extracció, què cal que continuï passant amb la primera coordenada? Compara-ho amb com es trien els índexs en el cas $n=2$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'argument per a $n=2$ és correcte. La generalització a dimensions superiors conté un error en la selecció de subsuccessions: han de ser encaixades. Corregit aquest punt, la conclusió final és vàlida.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per a $n>2$, repetim successivament aquest argument amb cadascuna de les coordenades, prenent cada vegada una subsuccessió de la successió original.",
+            "defensa": "Es podria intentar entendre «successió original» com la subsuccessió obtinguda en l'extracció immediatament anterior. Amb aquesta interpretació, les subsuccessions serien encaixades i cada extracció conservaria la convergència de les coordenades ja tractades. Tanmateix, el text diu explícitament que cada vegada es pren una subsuccessió de la successió original. Això no garanteix que es conservin les convergències anteriors: per exemple, si la primera coordenada alterna entre $0$ i $1$ i les altres són constants, una primera extracció pot fer convergir la primera coordenada, però una extracció posterior feta novament de la successió original pot tornar a fer-la alternar. Per tant, la defensa no aguanta amb la redacció escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Les extraccions han de ser successivament encaixades: a cada coordenada cal prendre una subsuccessió de la subsuccessió obtinguda al pas anterior, no una subsuccessió nova de la successió original. Tal com està escrit, la darrera subsuccessió només té garantida la convergència de l'última coordenada tractada, de manera que no se segueix que convergeixi a $[-L,L]^n$."
+          },
+          {
+            "fragment": 4,
+            "cita": "Pel teorema de Bolzano-Weierstrass, $Q$ és compacte; com que $A$ és un subconjunt tancat de $Q$, el Lema 28 del Tema 1 implica que $A$ és compacte.",
+            "defensa": "Si ja s'hagués demostrat correctament que $Q$ és seqüencialment compacte, el pas a la compacitat mitjançant l'equivalència corresponent de Bolzano-Weierstrass seria vàlid. També és correcte que $A$, tancat en $\\mathbb{R}^n$ i contingut en $Q$, sigui tancat relativament en $Q$, i que un subconjunt tancat d'un compacte sigui compacte. La defensa dels passos condicionals aguanta, però la premissa sobre $Q$ no ha quedat justificada per a $n>2$ a causa de l'error del fragment anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és correcta si $Q$ és seqüencialment compacte, però aquesta propietat no ha estat demostrada vàlidament per a $n>2$ perquè les extraccions del fragment 3 no s'han pres de manera encaixada. El pas hereta, doncs, la manca de justificació anterior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 18547,
+              "input_tokens": 5043,
+              "output_tokens": 1908,
+              "cached_tokens": 4880
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8908,
+              "input_tokens": 3629,
+              "output_tokens": 865,
+              "cached_tokens": 2634
+            },
+            "problemes_verificador": [],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4650,
+              "input_tokens": 2186,
+              "output_tokens": 172,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix una subsuccessió que ha de convergir simultàniament en totes les coordenades; per preservar les convergències ja obtingudes, cada nova subsuccessió s'ha d'extreure de l'anterior. Extreure-les totes de la successió original és un error molt típic, perquè les subsuccessions triades per a coordenades diferents poden no coincidir.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 3 («prenent per a cada coordenada una subsuccessió de la successió original») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11225,
+              "input_tokens": 5044,
+              "output_tokens": 1081,
+              "cached_tokens": 4880
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12647,
+              "input_tokens": 3626,
+              "output_tokens": 1433,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per a $n>2$, repetim successivament aquest argument amb cadascuna de les coordenades, prenent cada vegada una subsuccessió de la successió original.",
+                "defensa": "Es podria intentar entendre «successió original» com la subsuccessió obtinguda en l'extracció immediatament anterior. Amb aquesta interpretació, les subsuccessions serien encaixades i cada extracció conservaria la convergència de les coordenades ja tractades. Tanmateix, el text diu explícitament que cada vegada es pren una subsuccessió de la successió original. Això no garanteix que es conservin les convergències anteriors: per exemple, si la primera coordenada alterna entre $0$ i $1$ i les altres són constants, una primera extracció pot fer convergir la primera coordenada, però una extracció posterior feta novament de la successió original pot tornar a fer-la alternar. Per tant, la defensa no aguanta amb la redacció escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Les extraccions han de ser successivament encaixades: a cada coordenada cal prendre una subsuccessió de la subsuccessió obtinguda al pas anterior, no una subsuccessió nova de la successió original. Tal com està escrit, la darrera subsuccessió només té garantida la convergència de l'última coordenada tractada, de manera que no se segueix que convergeixi a $[-L,L]^n$."
+              },
+              {
+                "fragment": 4,
+                "cita": "Pel teorema de Bolzano-Weierstrass, $Q$ és compacte; com que $A$ és un subconjunt tancat de $Q$, el Lema 28 del Tema 1 implica que $A$ és compacte.",
+                "defensa": "Si ja s'hagués demostrat correctament que $Q$ és seqüencialment compacte, el pas a la compacitat mitjançant l'equivalència corresponent de Bolzano-Weierstrass seria vàlid. També és correcte que $A$, tancat en $\\mathbb{R}^n$ i contingut en $Q$, sigui tancat relativament en $Q$, i que un subconjunt tancat d'un compacte sigui compacte. La defensa dels passos condicionals aguanta, però la premissa sobre $Q$ no ha quedat justificada per a $n>2$ a causa de l'error del fragment anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és correcta si $Q$ és seqüencialment compacte, però aquesta propietat no ha estat demostrada vàlidament per a $n>2$ perquè les extraccions del fragment 3 no s'han pres de manera encaixada. El pas hereta, doncs, la manca de justificació anterior."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2537,
+              "input_tokens": 2180,
+              "output_tokens": 170,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas construeix una subsuccessió en què totes les coordenades convergeixin, cosa que exigeix extreure cada nova subsuccessió de l'anterior. Prendre-les sempre de la successió original és una confusió molt típica, perquè no preserva necessàriament la convergència de les coordenades ja tractades.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12769,
+              "input_tokens": 5046,
+              "output_tokens": 1304,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 15324,
+              "input_tokens": 3630,
+              "output_tokens": 1745,
+              "cached_tokens": 2634
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per a $n>2$, repetim successivament aquest argument amb les primeres $n-1$ coordenades, prenent cada vegada una subsuccessió de l'anterior. Després de $n-1$ extraccions obtenim una subsuccessió convergent a un punt de $[-L,L]^n$",
+                "defensa": "Les extraccions successives conserven la convergència de les coordenades tractades anteriorment. Tanmateix, si només es fan extraccions per a les primeres $n-1$ coordenades, no s'ha garantit la convergència de la coordenada $n$-èsima. Per exemple, una successió amb les primeres $n-1$ coordenades constantment iguals a zero i l'última coordenada igual a $(-1)^m$ mostra que la convergència de les primeres coordenades no força la de l'última. Cal fer una extracció per cadascuna de les $n$ coordenades, o bé una primera extracció i després $n-1$ extraccions addicionals. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'omet el tractament de l'última coordenada. Després d'extreure subsuccessions només per a les primeres $n-1$ coordenades, no se segueix que la subsuccessió de vectors convergeixi a $\\mathbb{R}^n$. Per concloure-ho cal garantir també la convergència de la coordenada $n$-èsima."
+              },
+              {
+                "fragment": 4,
+                "cita": "Pel teorema de Bolzano-Weierstrass, $Q$ és compacte; com que $A$ és un subconjunt tancat de $Q$, el Lema 28 del Tema 1 implica que $A$ és compacte.",
+                "defensa": "Si ja s'hagués demostrat correctament que $Q$ és seqüencialment compacte, el teorema citat permetria concloure que $Q$ és compacte; a més, com que $A$ és tancat a $\\mathbb{R}^n$ i $A\\subseteq Q$, també és tancat en $Q$, i el lema sobre subconjunts tancats d'un compacte seria aplicable. Per tant, el pas és correcte condicionalment, però parteix d'una compacitat seqüencial que el fragment anterior no ha arribat a justificar. La defensa aguanta només sota aquesta premissa no establerta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió final hereta la llacuna del fragment 3: no s'ha demostrat que $Q$ sigui seqüencialment compacte perquè no s'ha controlat l'última coordenada. Un cop corregida aquella extracció, aquest fragment és correcte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4054,
+              "input_tokens": 2182,
+              "output_tokens": 285,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas pretén construir una subsuccessió convergent extraient successivament per cada coordenada, però s'atura a la coordenada $n-1$ i deixa la darrera sense controlar. És un error típic de recompte en aquest argument iteratiu.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és matemàticament correcta. Tracta explícitament el cas buit, prova que la compacitat implica que el conjunt és tancat i fitat, i demostra la implicació recíproca mitjançant l'extracció successiva de subsuccessions coordenada a coordenada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 16805,
+          "input_tokens": 2216,
+          "output_tokens": 1994,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3844,
+          "input_tokens": 3075,
+          "output_tokens": 319,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445906.007842
+}

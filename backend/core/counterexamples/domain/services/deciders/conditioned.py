@@ -295,41 +295,42 @@ def lagrangian_indefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
     """The signs of phi(t) for t -> 0- and t -> 0+, 0 on a side where phi is 0; None if phi is identically 0."""
-    if sp.simplify(phi) == 0:
-        ctx.log(f"{name} = 0")
+    if _is_the_zero_function(ctx, phi, name):
         return None
-    shown = sp.factor(sp.expand(phi)) if phi.is_polynomial(T) else sp.simplify(phi)
+    return _sign_beside(ctx, phi, -1, name), _sign_beside(ctx, phi, 1, name)
+
+
+def _is_the_zero_function(ctx: Ctx, phi: sp.Expr, name: str) -> bool:
+    zero = sp.simplify(phi) == 0
+    shown = _ZERO if zero else sp.factor(sp.expand(phi)) if phi.is_polynomial(T) else sp.simplify(phi)
     ctx.log(f"{name} = {sp.latex(shown)}")
-    if phi.is_polynomial(T):  # the lowest power decides, whatever its order
-        (order,), lowest = sp.Poly(phi, T).terms()[-1]
-        sign = _sign(lowest)
-        if sign is not None:
-            return sign * (-1) ** order, sign
-    on_each_side = phi.subs(T, -_AFTER), phi.subs(T, _AFTER)
-    before, after = (sign_by_shape(side) for side in on_each_side)  # type: ignore[arg-type]
-    if before is not None and after is not None:
-        return before, after
+    return zero
+
+
+def _sign_beside(ctx: Ctx, phi: sp.Expr, side: int, name: str) -> int:
+    """The sign of phi(t) for t -> 0+ (side 1) or t -> 0- (side -1), by its first nonzero coefficient."""
+    after = phi.subs(T, side * _AFTER)
+    assert isinstance(after, sp.Expr)
+    if (sign := sign_by_shape(after)) is not None:
+        return sign
     for order in range(1, MAX_ORDER + 1):
-        right = _coefficient(phi, order, "+")
-        if right is None:
+        found = limit(after / _AFTER**order, _AFTER, "+")
+        if found.exists is False and found.towards is None:  # it oscillates, and the lower orders are 0
+            raise Undecided(
+                "A prop de l'origen, el terme que mana oscil·la i el verificador no en pot trobar el signe."
+            )
+        if (coefficient := found.value) is None:
             break
-        if compare(right, _ZERO) is True:
+        if compare(coefficient, _ZERO) is True:
             continue
-        left = _coefficient(phi, order, "-")
-        after, before = _sign(right), None if left is None else _sign(left)
-        if after is None or before is None:
+        if (sign := _sign(coefficient)) is None:
             break
-        ctx.log(f"\\lim_{{t\\to0}} \\frac{{{name}}}{{t^{{{order}}}}} = {tex(right)}")
-        return before * (-1) ** order, after
-    before, after = (sign_near_zero(side, _AFTER) for side in on_each_side)  # type: ignore[arg-type]
-    if before is not None and after is not None:
-        return before, after
-    raise Undecided("El verificador no ha pogut trobar el signe a prop de l'origen.")
-
-
-def _coefficient(phi: sp.Expr, order: int, side: str) -> sp.Expr | None:
-    found = limit(phi / T**order, T, side)
-    return found.value if found.exists is True else None
+        direction = "0^+" if side == 1 else "0^-"
+        ctx.log(f"\\lim_{{t\\to{direction}}} \\frac{{{name}}}{{t^{{{order}}}}} = {tex(coefficient * side**order)}")
+        return sign
+    if (sign := sign_near_zero(after, _AFTER)) is None:
+        raise Undecided("El verificador no ha pogut trobar el signe a prop de l'origen.")
+    return sign
 
 
 def _on_variety(ctx: Ctx) -> tuple[int, int] | None:
@@ -374,16 +375,13 @@ def no_free_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
         raise Undecided(MISSING_CERTIFICATE)
     signs: set[int] = set()
     for i, px, py in paths(ctx):
-        # t = s^6 covers the same points for t > 0, and makes sqrt(t) and cbrt(t) powers of s.
-        half = sp.Dummy("s", positive=True)
-        in_s: sp.Expr = sp.powdenest((at(ctx.g, px, py) - ctx.c).subs(T, half**6))  # type: ignore[assignment]
-        phi = in_s.subs(half, T)
+        phi, name = at(ctx.g, px, py) - ctx.c, f"f({sp.latex(px)},{sp.latex(py)})-f(0,0)"
+        if _is_the_zero_function(ctx, phi, name):
+            continue
         try:
-            sides = _sides(ctx, phi, f"f({sp.latex(px)},{sp.latex(py)})-f(0,0)")
+            signs.add(_sign_beside(ctx, phi, 1, name))
         except Undecided as e:
             raise BadCertificate(f"No s'ha pogut trobar el signe de $f-f(0,0)$ pel camí {i}.") from e
-        if sides is not None:
-            signs.add(sides[1])
     if signs >= {1, -1}:
         return "ok", "Tan a prop de l'origen com es vulgui hi ha valors de $f$ més grans i més petits que $f(0,0)$."
     return "indeterminat", (

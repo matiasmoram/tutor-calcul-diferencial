@@ -54,6 +54,26 @@ The dark theme follows the system and only redefines the colours.
   below 900 px). Its marks are the one exception to `--hit`: the nearest one takes the tap, and the list under the drawing has
   the same links.
 
+## Citations
+
+Wherever the course names a result or an exercise («Definició 3», «teorema de Weierstrass», «exercici 5(b)») it is a link, with
+the same look and behaviour on every page. All of it is in `cites.js`.
+
+- **Look**: `.cita`, blue with a dotted underline. A name without number is a link only the first time in each text.
+- **Press or tap**: the result opens beside the work, in the dock, or in a dialog on the pages without one. The place is not lost.
+- **The quick look**: 350 ms with the mouse on it, or reaching it with Tab, shows its statement in a panel. The mouse can go into
+  the panel; Esc closes it and nothing else; there is none on a touch screen. A long statement is cut, and says so. Any element
+  with `data-cita="T6.3"` has it, like the buttons that name one result.
+- **To paint a text of the course**: `linkCitations(node, tema)` after `math()`, once the page has waited for `ensureCites()`.
+  Never on what the student wrote.
+- **What stays as text**: the title of the page itself, the text of a row or button that is already a link, an item inside its own
+  text, and `resultatReservat`, the result that is the answer key of the work on screen (Troba l'error of a result, Ordena).
+- **In a paragraph to be marked** (`citaMarcable`) it has no address, so that a long press selects its words. Dragging over it
+  selects, and Enter opens it.
+
+`node --test scripts/frontend/cites.test.mjs` reads the whole course and fails if a citation leads nowhere. If it is a mistake of
+the text, correct the text; if it is not a citation, add it to `AVISOS` in `contingut.mjs` with its reason.
+
 ## Mathematics
 
 - Course text at 18 px with 1.55 of leading and at most `--measure` wide.

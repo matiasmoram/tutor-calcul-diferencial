@@ -162,7 +162,13 @@ function enllacCita(cita, text) {
 function citaMarcable(cita) {
   // In a text to be marked (errades.js), whose words go inside. With no address: a long press selects its words, as in the
   // rest of the text, instead of opening the browser's menu for links.
-  return el("a", { class: "cita", "data-cita": cita.id, role: "link", tabindex: "0" });
+  const a = el("a", { class: "cita", "data-cita": cita.id, role: "link", tabindex: "0" });
+  a.addEventListener("pointerdown", () => {
+    // Taking the focus would undo a selection that starts on its first letter: the press goes to the paragraph.
+    a.removeAttribute("tabindex");
+    setTimeout(() => { a.tabIndex = 0; });
+  });
+  return a;
 }
 
 function linkCitations(node, tema, propi = null) {

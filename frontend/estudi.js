@@ -3,9 +3,10 @@
 /* The study dock: the plot of the exercise and the notes, beside the work (the tutor, Troba l'error, Cert o fals). It is
    built on createDock() (dock.js) and shares el(), math(), api(), getTeoria(), theoryCard() and resultatTeoria() with app.js.
 
-   One at a time, in `estudi`: openTheory() and the citations of the notes open in it; on the pages without one, in a dialog.
+   One at a time, in `estudi`: openTheory() and the citations (cites.js) open in it; on the pages without one, in a dialog.
    Nothing here answers the exercise. While the work is not finished the plot is mounted with reveal: "work" (visual.js),
-   and `reservat` is a result of the notes that is itself the answer key: it is neither listed nor linked. */
+   and `reservat` is a result of the notes that is itself the answer key: while it is `resultatReservat` (cites.js) it is neither
+   listed nor linked. */
 
 let estudi = null;
 

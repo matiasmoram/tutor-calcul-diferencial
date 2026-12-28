@@ -546,6 +546,7 @@ function theoryPopup(title, items) {
   if (!dlg) {
     dlg = el("dialog", { id: "theory-dialog", class: "dialog", "aria-labelledby": "theory-dialog-title" });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    window.addEventListener("hashchange", () => dlg.close());  // «Enrere»: the page under it is another one
     document.body.append(dlg);
   }
   const close = el("button", { type: "button", class: "icon-btn", "aria-label": "Tanca", text: "×" });

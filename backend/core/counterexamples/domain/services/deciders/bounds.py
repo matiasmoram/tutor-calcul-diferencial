@@ -203,11 +203,11 @@ def _extreme_points(expr: sp.Expr) -> Iterator[tuple[sp.Expr, sp.Expr]]:
 
 
 def critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
-    if on_line.atoms(sp.Function) or 2 * expanded_degree(on_line) > MAX_EXPANDED_DEGREE:
+    if 2 * expanded_degree(on_line) > MAX_EXPANDED_DEGREE:
         return []
     try:
         for form in (on_line, sp.expand(on_line**2)):
-            if form.is_rational_function(var):
+            if form.is_rational_function(var) and not form.atoms(sp.Function):
                 slope = sp.fraction(sp.cancel(sp.diff(sp.cancel(form), var)))[0]
                 return real_roots(slope, var) if sp.Poly(slope, var).degree() <= MAX_EXTREME_DEGREE else []
     except Exception:  # no roots found: the grid is all there is, and the verdict only says "plausible"

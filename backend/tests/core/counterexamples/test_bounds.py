@@ -35,3 +35,7 @@ def test_a_function_with_no_value_beside_a_curve_is_not_zero_there() -> None:
 def test_the_square_of_a_high_power_is_not_expanded() -> None:
     assert critical_points((1 + Y) ** 900 + sp.sqrt(1 + Y), Y) == []
     assert critical_points((1 + X + Y) ** 900 * sp.sqrt(1 + Y), Y) == []
+
+
+def test_the_square_of_an_absolute_value_is_rational() -> None:
+    assert critical_points(sp.Abs(Y - TENTH) / (1 + Y**2), Y)

@@ -127,7 +127,7 @@ const entradaCitada = (id) => indexCites?.items.get(id) || (EXERCICI.test(id) ? 
 async function textCitat(it, sencer) {
   // What a citation shows: the statement and, `sencer`, also what goes with it (the proof, the way to the exercise).
   if (!it.href) {
-    const item = await llegeixResultat(it.id);
+    const item = await llegeixUnCop(`/api/teoria/${it.id}`);
     return sencer ? theoryContent(item) : theoryText(item.enunciat);
   }
   const { exercicis } = await getLlista(`tema-${it.tema}`);
@@ -135,15 +135,16 @@ async function textCitat(it, sencer) {
   return [problemaCitat(parts), sencer ? el("a", { class: "theory-src", href: it.href, target: "_blank", text: "Obre l'exercici" }) : null].filter(Boolean);
 }
 
-const resultatsLlegits = new Map();
+const lectures = new Map();
 
-function llegeixResultat(id) {
-  if (!resultatsLlegits.has(id)) {
-    const lectura = api(`/api/teoria/${id}`);
-    resultatsLlegits.set(id, lectura);
-    lectura.catch(() => resultatsLlegits.delete(id));  // the next time it is asked for again
+function llegeixUnCop(path) {
+  // What does not change while the page is open.
+  if (!lectures.has(path)) {
+    const lectura = api(path);
+    lectures.set(path, lectura);
+    lectura.catch(() => lectures.delete(path));  // the next time it is asked for again
   }
-  return resultatsLlegits.get(id);
+  return lectures.get(path);
 }
 
 function citesEnllacables(text, tema, propi) {

@@ -4,7 +4,7 @@
    belong. The server marks the order (no model is called) and never says which lines are wrong or what each one uses.
    A line goes to the end with a press, or before the line whose «Insereix» was pressed; with a mouse it can be dragged.
    Shares el(), math(), prose(), api(), crumbs(), show(), workspace(), desaEsborrany(), desaAcabat() and etiquetaCurta() with
-   app.js, linkCitations() with cites.js, and fila(), icona() and verdicte() with errades.js. */
+   app.js, linkCitations() with cites.js, iAra() with connexions.js, and fila(), icona() and verdicte() with errades.js. */
 
 const OR_FALLES = { salt: "Aquí hi ha un salt", falsa: "Aquesta línia no és vàlida", parts: "Parts barrejades" };
 const OR_ICONES = {
@@ -348,7 +348,8 @@ function orTancament() {
     el("div", { class: "or-paper" },
       el("p", { text: "Ara tanca aquesta pàgina i escriu-la sencera en paper, sense mirar." }),
       el("p", { class: "muted" }, "Després, compara-la amb la dels ", el("a", { href: demo.apunts.pdf, target: "_blank", rel: "noopener", text: `apunts del Tema ${demo.apunts.tema}, pàg. ${demo.apunts.pagina}` }),
-        ". La redacció d'aquí n'és una adaptació.")));
+        ". La redacció d'aquí n'és una adaptació.")),
+    ...[iAra(resultat.passos)].filter(Boolean));
   titol.focus({ preventScroll: true });
   titol.scrollIntoView({ block: "start" });
   orDiu("Demostració ordenada.");

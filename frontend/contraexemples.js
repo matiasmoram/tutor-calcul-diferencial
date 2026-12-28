@@ -4,8 +4,8 @@
    (paths, a radial bound, a direction). Every verdict comes from sympy on the server; no model is called.
    A challenge is a workspace: the sheet with the statement and the properties, and beside it the plot of the f being
    written (mountVisual of visual.js), with the paths, the direction or the bound drawn as they are typed.
-   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton() and etiquetaDificultat() with
-   app.js, linkCitations() with cites.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
+   Shares el(), math(), api(), crumbs(), show(), workspace(), and etiquetaDificultat() with app.js,
+   linkCitations() with cites.js, xipsTeoria() and iAra() with connexions.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
 
 const CE_ESTATS = {
   ok: ["ok", "Demostrat", ""],
@@ -119,13 +119,6 @@ function ceCertificate(prop) {
   return body;
 }
 
-function ceTheoryChips(items, prefix = "") {
-  if (!items?.length) return null;
-  return el("div", { class: "ce-teoria" },
-    prefix ? el("span", { class: "ce-help", text: prefix }) : null,
-    ...items.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it], "link-btn")));
-}
-
 function ceVerdict(v, prop) {
   if (!v) return null;
   const [cls, label, title] = CE_ESTATS[v.estat] || CE_ESTATS.indeterminat;
@@ -133,7 +126,7 @@ function ceVerdict(v, prop) {
   if (title) word.title = title;
   return el("div", { class: `ce-verdict ${cls}` }, word,
     math(el("span", { class: "ce-detail", text: v.detall })),
-    ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(prop.teoria, "Repassa:"),
+    ["ok", "plausible"].includes(v.estat) ? null : xipsTeoria("Repassa:", prop.teoria),
     v.calculs.length ? el("details", { class: "ce-calculs" },
       el("summary", { text: "Càlculs" }),
       ...v.calculs.map((c) => math(el("div", { text: `$${c}$` })))) : null);
@@ -169,10 +162,11 @@ function ceRender() {
         el("header", { class: "ce-head" },
           el("div", { class: "ce-title-row" }, math(el("h1", { class: "title ce-title", text: r.titol })), el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) })),
           math(el("p", { class: "ce-enunciat course", text: r.enunciat })),
-          ceTheoryChips(r.teoria, "Teoria:")),
+          xipsTeoria("Teoria:", r.teoria)),
         el("section", { class: "ce-form" }, funcio, el("p", { class: "ce-error", id: "ce-error", role: "alert" }), sintaxi),
         el("div", { class: "ce-props" }, ...props),
         res ? ceResum(res) : null,
+        iAra(res?.passos),
         pista,
         ceExemple(res?.exemple || r.exemple, !!res?.superat))),
     el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));
@@ -274,7 +268,7 @@ function ceExemple(ex, superat) {
     el("p", {}, el("code", { text: `f(x,y) = ${ex.funcio}` }), el("span", { text: ", " }), el("code", { text: `f(0,0) = ${ex.valor}` })),
     certs.length ? el("ul", { class: "ce-help" }, ...certs) : null,
     math(el("p", { text: ex.explicacio })),
-    ceTheoryChips(ex.teoria_reservada, "Exemple semblant:"));
+    xipsTeoria("Exemple semblant:", ex.teoria_reservada));
 }
 
 /* ---------- check ---------- */

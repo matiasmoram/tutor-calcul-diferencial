@@ -72,6 +72,10 @@ class CourseMap:
         }
         return Neighbourhood(needs=self._items(direct, behind, "target"), needed_by=[], exercises=[])
 
+    def exercises_naming(self, item: str) -> list[str]:
+        """In the order of the collection."""
+        return [n.id for n in _grouped(self._told(item), "source", self._course.exercises)]
+
     def _told(self, item: str) -> list[Edge]:
         """The exercises that name the item, but not those it solves."""
         solved = {ex.id for ex in self._course.exercises.values() if item in self._course.reserved_ids(ex)}

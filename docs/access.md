@@ -64,6 +64,33 @@ The course content (statements, notes, PDFs) is public either way. The rate limi
 a class behind the campus' address does not share one budget, and whoever may not practise is refused before any limit
 counts them.
 
+## How much a student may use in a day
+
+Off unless set: without them nothing is counted or asked of the database. They come on top of the limits per minute.
+
+| Variable | One use is | Counted from |
+|---|---|---|
+| `TUTOR_GENERATIONS_PER_DAY` | An exercise generated for the student, of Troba l'error or Cert o fals (about thirty calls) | Their sessions whose id has generation calls in `llm_calls` |
+| `TUTOR_ANSWERS_PER_DAY` | A turn of the tutor, a transcribed photo or a grading (a part, in the step-by-step review) | `tutor_turns`, `transcriptions`, `mistake_gradings`, `mistake_part_gradings`, `quiz_gradings` |
+
+Two kinds, because a generation costs far more than an answer, and the answers are of one order among them (3,500 to
+17,000 tokens). There is no limit per week: seven days of the daily one bound it.
+
+- **No table of its own.** Every finished use already leaves a row with its student and its time, so the count survives
+  a restart, and a use that fails costs the student nothing. The uses in progress are counted in memory: two at once cannot both take
+  the last one, as long as there is one server process.
+- **Not a use**: a ready exercise, a hint, Contraexemples, Ordena, and waiting for the generation another student
+  started. A grading counts even when nothing was marked or justified and no model was needed.
+- **The day** changes at midnight in Barcelona. A student counts by participant, in all their activities together.
+- **Professors and whoever runs the tool** have no limit.
+- **Visitors who did not enter from a platform** cannot be told apart without keeping their address, so together they
+  have the allowance of one student. The sessions opened with the professor key have no owner either, and count there. With
+  `TUTOR_ACCES=obert`, then, a class that does not enter from the platform shares one allowance: use `lti`.
+- **The refusal** is a 429 with `Retry-After`, the seconds until midnight, and a message that says when they can go on.
+  The ready exercises still open.
+
+The rule is `AllowanceKeeper` (`application/allowance_keeper.py`).
+
 ## What a professor sees
 
 | | Student | Professor of the activity | Whoever runs the tool (professor key, demo mode) |
@@ -74,6 +101,7 @@ counts them.
 | Statistics of the group ([statistics.md](statistics.md)) | None | Those of their activity | Every activity together, the anonymous sessions included |
 | The model setup | No | No | Yes |
 | Starting a live generation (`TUTOR_GENERACIO=professor`) | No | No | Yes |
+| Limits per day, if set | Yes | None | None |
 | A key to export their activity from a program ([export.md](export.md)) | No | Yes | No: theirs exports everything |
 
 The scope is a value of the domain (`ReviewScope`), and the repository applies it in the query. Professors see each

@@ -113,14 +113,14 @@ Behaviour of the service:
 - **Deploys** happen only after the CI checks on `main` pass (`autoDeployTrigger: checksPass`). The `buildFilter`
   skips pushes that touch only documentation or tests.
 - **Health check** `/health`. It answers once start-up (course, database, seeding) has finished.
-- **One worker.** The rate limiter, the generation single-flights and the start-up import of pre-generated content
+- **One worker.** The rate limiter, the uses in progress of the daily limits, the generation single-flights and the start-up import of pre-generated content
   live in process memory and assume one process. Scale with a bigger instance, or move them out before adding
   workers.
 - **Start-up guard.** In production (`TUTOR_PRODUCCIO=1`, which the image sets, or `RENDER`, which Render sets), the
   server refuses to start if the provider key,
   `DATABASE_URL` or `TUTOR_CLAU_PROFESSOR` is missing, or if `TUTOR_DEMO=1`. It logs one line with the effective
-  configuration (provider, model per stage, database host, demo, professor key set or not, generation policy), never
-  a secret.
+  configuration (provider, model per stage, database host, demo, professor key set or not, generation policy, daily limits),
+  never a secret.
 - `LLM_PROVIDER` defaults to `openai`. `GET /api/config` returns the provider and models only with the professor key
   (and in demo mode); everyone else gets only their permissions.
 - **Client addresses.** The rate limits key on the rightmost `X-Forwarded-For` hop, the one Render's proxy appends.
@@ -216,6 +216,8 @@ and the previous version goes on serving. Columns the code does not know are no 
 | `TUTOR_GENERACIO` | `professor` | Who may start a live generation: `professor` or `tothom` |
 | `TUTOR_MODEL_REQUESTS_PER_MINUTE` | 20 | Per client, on the endpoints that call a model |
 | `TUTOR_MODEL_REQUESTS_PER_MINUTE_GLOBAL` | 150 | All clients together, on the same endpoints |
+| `TUTOR_GENERATIONS_PER_DAY` | — (no limit) | Exercises each student may generate in a day ([access.md](access.md#how-much-a-student-may-use-in-a-day)) |
+| `TUTOR_ANSWERS_PER_DAY` | — (no limit) | Turns, photos and gradings of each student in a day. Whoever does not enter from a platform shares one allowance |
 | `TUTOR_QUIZ_GENERATION_DEADLINE_S` | 420 | Deadline of one quiz generation |
 | `TUTOR_MISTAKES_GENERATION_DEADLINE_S` | 300 | Deadline of one "Troba l'error" generation |
 | `TUTOR_LOG_PROMPTS` | `0` | `1` also stores full prompts in `llm_calls` (large) |

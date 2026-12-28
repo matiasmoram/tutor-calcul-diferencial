@@ -1,0 +1,89 @@
+{
+  "id": "6f2988c2b9b1",
+  "exercici": "t4-19a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts del sistema",
+      "pas": "punts_solucio",
+      "fragments": [
+        "Les tres equacions permeten aïllar directament les primeres variables: $x=u+v$, $y=u^2+v^2$ i $z=u^3+v^3$. Per tant, els punts que satisfan el sistema són $p=(u_0+v_0,\\,u_0^2+v_0^2,\\,u_0^3+v_0^3,\\,u_0,\\,v_0)$, amb $(u_0,v_0)\\in\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Les tres equacions permeten aïllar directament les primeres variables: $x=u+v$, $y=u^2+v^2$ i $z=u^3+v^3=(u+v)(u^2+v^2)=xy$. Per tant, els punts que satisfan el sistema són $p=(u_0+v_0,\\,u_0^2+v_0^2,\\,(u_0+v_0)(u_0^2+v_0^2),\\,u_0,\\,v_0)$, amb $(u_0,v_0)\\in\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$z=u^3+v^3=(u+v)(u^2+v^2)=xy$",
+        "inici": 94,
+        "fi": 123,
+        "tipus": "calcul",
+        "explicacio": "El producte $(u+v)(u^2+v^2)$ és $u^3+v^3+uv(u+v)$, no $u^3+v^3$. Per exemple, si $u=v=1$, l'equació dona $z=2$, mentre que $xy=2\\cdot2=4$. La factorització correcta és $u^3+v^3=(u+v)(u^2-uv+v^2)$.",
+        "correccio": "Ha de dir $z=u^3+v^3$ i, per tant, $p=(u_0+v_0,\\,u_0^2+v_0^2,\\,u_0^3+v_0^3,\\,u_0,\\,v_0)$.",
+        "pista": "Comprova si els punts que s'obtenen satisfan les tres equacions originals, provant uns quants valors de $u_0$ i $v_0$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$z=u^3+v^3=(u+v)(u^2+v^2)=xy$",
+            "gravetat": "error",
+            "explicacio": "El producte $(u+v)(u^2+v^2)$ és $u^3+v^3+uv(u+v)$, no $u^3+v^3$. Per exemple, si $u=v=1$, l'equació dona $z=2$, mentre que $xy=2\\cdot2=4$. La factorització correcta és $u^3+v^3=(u+v)(u^2-uv+v^2)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Menor respecte de $(z,u,v)$",
+      "pas": "menor",
+      "fragments": [
+        "Definim $\\Phi(x,y,z,u,v)=(x-u-v,\\,y-u^2-v^2,\\,z-u^3-v^3)$. Com que volem expressar $(z,u,v)$ en funció de $(x,y)$, considerem la matriu $\\frac{\\partial\\Phi}{\\partial(z,u,v)}=\\begin{pmatrix}0&-1&-1\\\\0&-2u&-2v\\\\1&-3u^2&-3v^2\\end{pmatrix}$.",
+        "Desenvolupant el determinant per la primera columna, obtenim $\\det\\frac{\\partial\\Phi}{\\partial(z,u,v)}=\\begin{vmatrix}-1&-1\\\\-2u&-2v\\end{vmatrix}=2v-2u$. Així, el menor que controla la resolució implícita és $2(v-u)$."
+      ]
+    },
+    {
+      "titol": "Condició sobre $p$",
+      "pas": "concloure",
+      "fragments": [
+        "La funció $\\Phi$ és polinòmica i, per tant, és de classe $\\mathcal{C}^{\\infty}$. Si $u_0\\neq v_0$, aleshores $2(v_0-u_0)\\neq0$ i el teorema de la funció implícita garanteix que, en un entorn de $p$, existeixen funcions $z=f_1(x,y)$, $u=f_2(x,y)$ i $v=f_3(x,y)$ de classe $\\mathcal{C}^{\\infty}$.",
+        "Cal comprovar que la condició també és necessària. Si $u_0=v_0$ i existissin $f_2$ i $f_3$ diferenciables, les identitats $x=f_2(x,y)+f_3(x,y)$ i $y=f_2(x,y)^2+f_3(x,y)^2$, derivades respecte de $y$ al punt $(x_0,y_0)$, donarien $0=\\frac{\\partial f_2}{\\partial y}+\\frac{\\partial f_3}{\\partial y}$ i $1=2u_0\\left(\\frac{\\partial f_2}{\\partial y}+\\frac{\\partial f_3}{\\partial y}\\right)=0$, una contradicció.",
+        "Per tant, els punts buscats són exactament $p=(u_0+v_0,\\,u_0^2+v_0^2,\\,u_0^3+v_0^3,\\,u_0,\\,v_0)$ amb $u_0\\neq v_0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: descriu tots els punts del sistema, calcula el menor adequat respecte de $(z,u,v)$, aplica correctament el teorema de la funció implícita quan $u_0\\neq v_0$ i demostra mitjançant la regla de la cadena que aquesta condició també és necessària.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6099,
+          "input_tokens": 4890,
+          "output_tokens": 867,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1579,
+          "input_tokens": 5362,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447265.9834127
+}

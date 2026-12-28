@@ -1,0 +1,215 @@
+{
+  "id": "e0baf38a22a7",
+  "exercici": "t2-21a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "L'adherència d'$A$ és compacta",
+      "pas": "clausura_compacta",
+      "fragments": [
+        "Com que $A$ és fitat, existeixen $x\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B(x,L)\\subseteq\\overline{B}(x,L)$. Com que la bola tancada és un conjunt tancat que conté $A$, tenim $\\overline A\\subseteq\\overline{B}(x,L)\\subseteq B(x,L+1)$, de manera que $\\overline A$ és fitat.",
+        "A més, per definició, $\\overline A$ és tancat. Per tant, com que és tancat i fitat, el teorema de Heine-Borel implica que $\\overline A$ és compacte."
+      ]
+    },
+    {
+      "titol": "La imatge és tancada",
+      "pas": "imatge",
+      "fragments": [
+        "Com que $F$ és contínua i $\\overline A$ és compacte, la imatge contínua d'un compacte també és compacta; així, $F(\\overline A)$ és compacte.",
+        "Tot subconjunt compacte de $\\mathbb{R}^n$ és tancat. Per tant, $F(\\overline A)$ és tancat."
+      ]
+    },
+    {
+      "titol": "Concloure la inclusió",
+      "pas": "concloure",
+      "fragments": [
+        "De la inclusió $A\\subseteq\\overline A$ es dedueix que $F(A)\\subseteq F(\\overline A)$. Prenent adherències, obtenim $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$.",
+        "Com que $F(\\overline A)$ és tancat, es compleix $\\overline{F(\\overline A)}=F(\\overline A)$. Per tant, $\\overline{F(A)}\\subseteq F(\\overline A)$."
+      ],
+      "fragments_errats": [
+        "De la inclusió $A\\subseteq\\overline A$ es dedueix que $F(A)\\subseteq F(\\overline A)$. Prenent adherències, obtenim $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$.",
+        "Com que $F(\\overline A)$ és tancat i $F(A)\\subseteq F(\\overline A)$, $F(A)$ també és tancat. Per tant, $\\overline{F(A)}=F(A)\\subseteq F(\\overline A)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$F(A)$ també és tancat",
+        "inici": 69,
+        "fi": 91,
+        "tipus": "logica",
+        "explicacio": "Un subconjunt d'un conjunt tancat no ha de ser tancat. Per exemple, amb $F(x)=x$ i $A=(0,1)$, tenim $F(\\overline A)=[0,1]$ tancat, però $F(A)=(0,1)$ no és tancat. La inclusió $\\overline{F(A)}\\subseteq F(\\overline A)$ és certa, però no per aquesta raó.",
+        "correccio": "Cal dir que, com que $F(\\overline A)$ és tancat, $\\overline{F(\\overline A)}=F(\\overline A)$; combinant-ho amb la inclusió $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$ s'obté $\\overline{F(A)}\\subseteq F(\\overline A)$.",
+        "pista": "Subratlla en el darrer paràgraf cada conjunt del qual s'afirma que és tancat i escriu, en cada cas, quina hipòtesi o quin teorema ho justifica. Compara després aquestes justificacions amb la definició de conjunt tancat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 arriba a la inclusió correcta, però ho fa mitjançant l'afirmació falsa que qualsevol subconjunt d'un tancat és tancat i, en conseqüència, mitjançant una igualtat que no és vàlida en general.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $F(\\overline A)$ és tancat i $F(A)\\subseteq F(\\overline A)$, $F(A)$ també és tancat.",
+            "defensa": "La inclusió en un conjunt tancat no garanteix que el subconjunt sigui tancat. Per exemple, amb $A=(0,1)\\subseteq\\mathbb{R}$ i $F=\\operatorname{id}_{\\mathbb{R}}$, es té $F(\\overline A)=[0,1]$, que és tancat, però $F(A)=(0,1)$ no és tancat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica una propietat falsa: un subconjunt d'un conjunt tancat no ha de ser tancat. La inclusió buscada s'ha d'obtenir usant que $F(\\overline A)$ és tancat juntament amb $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}=F(\\overline A)$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\overline{F(A)}=F(A)\\subseteq F(\\overline A)$.",
+            "defensa": "La igualtat $\\overline{F(A)}=F(A)$ seria correcta si $F(A)$ fos tancat, tal com s'ha afirmat immediatament abans. Tanmateix, aquesta premissa prové de l'error anterior i pot fallar: per a $A=(0,1)$ i $F=\\operatorname{id}_{\\mathbb{R}}$, $\\overline{F(A)}=[0,1]\\neq(0,1)=F(A)$. La defensa no aguanta amb les hipòtesis reals.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La igualtat $\\overline{F(A)}=F(A)$ hereta l'afirmació errònia que $F(A)$ és tancat. La inclusió final sí que és certa i ja es pot concloure del fragment 1 perquè $F(\\overline A)$ és tancat, però la cadena escrita conté aquesta igualtat injustificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11820,
+              "input_tokens": 4838,
+              "output_tokens": 1418,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7794,
+              "input_tokens": 3566,
+              "output_tokens": 991,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $F(\\overline A)$ és tancat i $F(A)\\subseteq F(\\overline A)$, $F(A)$ també és tancat.",
+                "defensa": "La inclusió en un conjunt tancat no garanteix que el subconjunt sigui tancat. Per exemple, amb $A=(0,1)\\subseteq\\mathbb{R}$ i $F=\\operatorname{id}_{\\mathbb{R}}$, es té $F(\\overline A)=[0,1]$, que és tancat, però $F(A)=(0,1)$ no és tancat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica una propietat falsa: un subconjunt d'un conjunt tancat no ha de ser tancat. La inclusió buscada s'ha d'obtenir usant que $F(\\overline A)$ és tancat juntament amb $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}=F(\\overline A)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\overline{F(A)}=F(A)\\subseteq F(\\overline A)$.",
+                "defensa": "La igualtat $\\overline{F(A)}=F(A)$ seria correcta si $F(A)$ fos tancat, tal com s'ha afirmat immediatament abans. Tanmateix, aquesta premissa prové de l'error anterior i pot fallar: per a $A=(0,1)$ i $F=\\operatorname{id}_{\\mathbb{R}}$, $\\overline{F(A)}=[0,1]\\neq(0,1)=F(A)$. La defensa no aguanta amb les hipòtesis reals.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La igualtat $\\overline{F(A)}=F(A)$ hereta l'afirmació errònia que $F(A)$ és tancat. La inclusió final sí que és certa i ja es pot concloure del fragment 1 perquè $F(\\overline A)$ és tancat, però la cadena escrita conté aquesta igualtat injustificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2714,
+              "input_tokens": 1368,
+              "output_tokens": 158,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol usar que el conjunt que conté $F(A)$ és tancat per controlar-ne l'adherència. És molt típic que un alumne confongui l'herència de ser tancat amb la inclusió i conclogui que qualsevol subconjunt d'un tancat també és tancat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19203,
+              "input_tokens": 4839,
+              "output_tokens": 2191,
+              "cached_tokens": 4711
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9545,
+              "input_tokens": 3548,
+              "output_tokens": 1081,
+              "cached_tokens": 3102
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $F(A)$ és tancat, es compleix $\\overline{F(A)}=F(A)$.",
+                "defensa": "Les parts anteriors només han demostrat que $F(\\overline A)$ és tancat, no que ho sigui $F(A)$. A més, l'afirmació no es dedueix de les hipòtesis: si $m=n=1$, $F$ és la identitat i $A=(0,1)$, aleshores $A$ és fitat però $F(A)=(0,1)$ no és tancat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'atribueix erròniament a $F(A)$ la propietat de ser tancat. El conjunt que s'ha provat que és tancat és $F(\\overline A)$. Cal usar $\\overline{F(\\overline A)}=F(\\overline A)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $F(A)\\subseteq F(\\overline A)$.",
+                "defensa": "La inclusió escrita és certa i ja s'havia demostrat directament a partir de $A\\subseteq\\overline A$. Tanmateix, és més feble que la inclusió que cal concloure, $\\overline{F(A)}\\subseteq F(\\overline A)$, i no la implica en general. La defensa de la frase com a conclusió de l'exercici no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No es conclou la inclusió demanada, sinó que es repeteix una inclusió anterior. A partir del fragment 1 i del fet ja provat que $F(\\overline A)$ és tancat, cal escriure $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}=F(\\overline A)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3536,
+              "input_tokens": 1349,
+              "output_tokens": 276,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'utilitzar que $F(\\overline A)$ és tancat per eliminar-ne l'adherència i obtenir la inclusió desitjada. Un alumne difícilment substituiria aquí $F(\\overline A)$ per $F(A)$, perquè així només recupera la inclusió ja demostrada i no conclou res sobre $\\overline{F(A)}$.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 2: «Per tant, $F(A)\\subseteq F(\\overline A)$.» — No es conclou la inclusió demanada, sinó que es repeteix una inclusió anterior. A partir del fragment 1 i del fet ja provat que $F(\\overline A)$ és tancat, cal escriure $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}=F(\\overline A)$. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error.",
+              "l'error («$F(A)$ és tancat») és artificial: El pas havia d'utilitzar que $F(\\overline A)$ és tancat per eliminar-ne l'adherència i obtenir la inclusió desitjada. Un alumne difícilment substituiria aquí $F(\\overline A)$ per $F(A)$, perquè així només recupera la inclusió ja demostrada i no conclou res sobre $\\overline{F(A)}$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15793,
+              "input_tokens": 4844,
+              "output_tokens": 1775,
+              "cached_tokens": 4711
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$\\overline{F(A)}=F(A)$»"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica que \\overline A és fitat i tancat, aplica Heine-Borel per obtenir-ne la compacitat, usa la continuïtat de F per concloure que F(\\overline A) és compacte i, per tant, tancat, i finalment aplica la monotonia de l'adherència per demostrar la inclusió requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3265,
+          "input_tokens": 2714,
+          "output_tokens": 416,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1843,
+          "input_tokens": 2864,
+          "output_tokens": 106,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446646.4597445
+}

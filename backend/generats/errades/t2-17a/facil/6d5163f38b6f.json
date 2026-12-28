@@ -1,0 +1,218 @@
+{
+  "id": "6d5163f38b6f",
+  "exercici": "t2-17a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la hipòtesi",
+      "pas": "hipotesi",
+      "fragments": [
+        "Com que $E$ té punts interiors, existeix un punt $p\\in E$ que és interior a $E$. Per la definició de punt interior, hi ha un radi $r>0$ tal que $B(p,r)=\\{y\\in\\mathbb{R}^m:\\|y-p\\|<r\\}\\subseteq E$.",
+        "Per tant, existeixen $p\\in E$ i $r>0$ tals que $B(p,r)\\subseteq E$."
+      ]
+    },
+    {
+      "titol": "Traslladar la bola a l'origen",
+      "pas": "traslladar",
+      "fragments": [
+        "Sigui $x\\in B(0,r)$. Aleshores $\\|x\\|<r$ i $\\|(p+x)-p\\|=\\|x\\|<r$, de manera que $p+x\\in B(p,r)\\subseteq E$.",
+        "Així, per a tot $x\\in B(0,r)$, tenim $p+x\\in E$."
+      ]
+    },
+    {
+      "titol": "Usar l'estructura de subespai",
+      "pas": "subespai",
+      "fragments": [
+        "Com que $p\\in E$ i $p+x\\in E$, i $E$ és un subespai vectorial, és tancat per diferències. Per tant, $x=(p+x)-p\\in E$.",
+        "Això és cert per a tot $x\\in B(0,r)$; per tant, $B(0,r)\\subseteq E$, que és una bola oberta centrada a l'origen amb el mateix radi $r>0$."
+      ],
+      "fragments_errats": [
+        "Com que $p\\in E$ i $p+x\\in E$, i $E$ és un subespai vectorial, és tancat per diferències. Per tant, $x=(p+x)-p\\in E$.",
+        "Això és cert per a tot $x\\in B(0,r)$; per tant, $E\\subseteq B(0,r)$, que és una bola oberta centrada a l'origen amb el mateix radi $r>0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "per tant, $E\\subseteq B(0,r)$",
+        "inici": 38,
+        "fi": 67,
+        "tipus": "logica",
+        "explicacio": "S'ha demostrat que, si $x\\in B(0,r)$, aleshores $x\\in E$; aquesta implicació correspon a la inclusió $B(0,r)\\subseteq E$, no a la inclusió inversa. De fet, com que $E$ conté una bola i és subespai, conté múltiples escalars de vectors no nuls d'aquesta bola, els quals poden quedar fora de $B(0,r)$.",
+        "correccio": "Ha de dir: «per tant, $B(0,r)\\subseteq E$».",
+        "pista": "Reescriu la conclusió obtinguda per a cada element en forma d'implicació entre pertinences i compara-la amb la definició d'inclusió de conjunts."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 aplica correctament que un subespai vectorial és tancat per diferències. El fragment 2 inverteix la inclusió final; corregint-la per $B(0,r)\\subseteq E$, la demostració queda completada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Això és cert per a tot $x\\in B(0,r)$; per tant, $E\\subseteq B(0,r)$, que és una bola oberta centrada a l'origen amb el mateix radi $r>0$.",
+            "defensa": "Del fragment anterior se sap que, per a tot $x\\in B(0,r)$, es compleix $x\\in E$. Això significa exactament que tots els elements de $B(0,r)$ pertanyen a $E$, no que tots els elements d'$E$ pertanyin a la bola. Per tant, la defensa de la inclusió escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió està invertida. La conclusió correcta és $B(0,r)\\subseteq E$. No hi ha cap justificació per afirmar $E\\subseteq B(0,r)$, que en general és fals; per exemple, si $E=\\mathbb{R}^m$, no està contingut en cap bola de radi finit."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10608,
+              "input_tokens": 4185,
+              "output_tokens": 986,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4206,
+              "input_tokens": 2906,
+              "output_tokens": 438,
+              "cached_tokens": 2502
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Això és cert per a tot $x\\in B(0,r)$; per tant, $E\\subseteq B(0,r)$, que és una bola oberta centrada a l'origen amb el mateix radi $r>0$.",
+                "defensa": "Del fragment anterior se sap que, per a tot $x\\in B(0,r)$, es compleix $x\\in E$. Això significa exactament que tots els elements de $B(0,r)$ pertanyen a $E$, no que tots els elements d'$E$ pertanyin a la bola. Per tant, la defensa de la inclusió escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió està invertida. La conclusió correcta és $B(0,r)\\subseteq E$. No hi ha cap justificació per afirmar $E\\subseteq B(0,r)$, que en general és fals; per exemple, si $E=\\mathbb{R}^m$, no està contingut en cap bola de radi finit."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2603,
+              "input_tokens": 1299,
+              "output_tokens": 156,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas transforma l'afirmació «per a tot $x\\in B(0,r)$, $x\\in E$» en una inclusió de conjunts. Invertir el sentit de la inclusió en aquesta traducció és un error típic i plenament versemblant.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9854,
+              "input_tokens": 4185,
+              "output_tokens": 1006,
+              "cached_tokens": 4054
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8266,
+              "input_tokens": 2905,
+              "output_tokens": 934,
+              "cached_tokens": 2502
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $p\\in E$ i $p+x\\in E$, i $E$ és un subespai vectorial, és tancat per diferències. Per tant, $p=(p+x)-x\\in E$.",
+                "defensa": "La igualtat $p=(p+x)-x$ és certa, i ja se sabia que $p\\in E$. Tanmateix, per aplicar el tancament per diferències a $(p+x)-x$ caldria saber prèviament que $x\\in E$, que és precisament el que s'ha de demostrar. Dels dos elements coneguts d'$E$, $p+x$ i $p$, cal restar-los per obtenir $x=(p+x)-p\\in E$. Per tant, la defensa no aguanta com a deducció destinada a provar la inclusió.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament el tancament per diferències perquè no s'ha establert que $x\\in E$. El pas només torna a concloure el fet ja conegut $p\\in E$ i no demostra que els punts $x\\in B(0,r)$ pertanyin a $E$. En conseqüència, la inclusió afirmada al fragment 2 no queda justificada. El pas correcte és $x=(p+x)-p\\in E$, ja que tant $p+x$ com $p$ pertanyen a $E$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4384,
+              "input_tokens": 1299,
+              "output_tokens": 346,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de restar dos vectors que ja se sabia que pertanyien a $E$ per demostrar que $x\\in E$. Escriure $(p+x)-x=p$ exigeix precisament saber abans que $x\\in E$ i només recupera el fet ja conegut que $p\\in E$; és una confusió possible, però força circular i poc natural.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Per tant, $p=(p+x)-x\\in E$.») és artificial: El pas havia de restar dos vectors que ja se sabia que pertanyien a $E$ per demostrar que $x\\in E$. Escriure $(p+x)-x=p$ exigeix precisament saber abans que $x\\in E$ i només recupera el fet ja conegut que $p\\in E$; és una confusió possible, però força circular i poc natural. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6126,
+              "input_tokens": 4185,
+              "output_tokens": 639,
+              "cached_tokens": 4054
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5109,
+              "input_tokens": 2903,
+              "output_tokens": 513,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per tant, $B(0,r)=E$",
+                "defensa": "Del fet que tot $x\\in B(0,r)$ pertany a $E$ només es dedueix $B(0,r)\\subseteq E$. La igualtat tampoc no pot ser certa: $E$ conté algun vector no nul i, com que és subespai, en conté múltiples escalars de norma arbitràriament gran, mentre que $B(0,r)$ només conté vectors de norma menor que $r$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha convertit incorrectament una inclusió en una igualtat. La conclusió correcta és $B(0,r)\\subseteq E$, és a dir, que existeix una bola oberta centrada a l'origen i continguda en $E$; no que $E$ sigui aquesta bola."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3698,
+              "input_tokens": 1303,
+              "output_tokens": 238,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de traduir «tot $x\\in B(0,r)$ pertany a $E$» en la inclusió $B(0,r)\\subseteq E$. Confondre aquesta inclusió amb una igualtat és un error molt típic en manipular conjunts, just en la conclusió que calia escriure.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Parteix d'un punt interior, trasllada la bola al voltant de l'origen i utilitza adequadament que el subespai és tancat per diferències per demostrar que $B(0,r)\\subseteq E$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2829,
+          "input_tokens": 2112,
+          "output_tokens": 339,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1730,
+          "input_tokens": 2204,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446607.208062
+}

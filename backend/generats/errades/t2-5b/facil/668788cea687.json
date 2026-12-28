@@ -1,0 +1,220 @@
+{
+  "id": "668788cea687",
+  "exercici": "t2-5b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Domini i simplificació",
+      "pas": "domini",
+      "fragments": [
+        "Factoritzem el denominador: $x^2y+xy^2=xy(x+y)$. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:xy(x+y)\\neq0\\}$, és a dir, cal que $x\\neq0$, $y\\neq0$ i $y\\neq-x$.",
+        "En aquest domini podem simplificar $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{y}{x+y}$, però mantenint les exclusions del domini original. Així, les rectes $x=0$, $y=0$ i $y=-x$ no hi estan contingudes, ni tan sols llevat de l'origen."
+      ],
+      "fragments_errats": [
+        "Factoritzem el denominador: $x^2y+xy^2=xy(x+y)$. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:xy(x+y)\\neq0\\}$, és a dir, cal que $x\\neq0$, $y\\neq0$ i $y\\neq-x$.",
+        "En aquest domini podem simplificar $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{1}{x+y}$, però mantenint les exclusions del domini original. Així, les rectes $x=0$, $y=0$ i $y=-x$ no hi estan contingudes, ni tan sols llevat de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "podem simplificar $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{1}{x+y}$",
+        "inici": 17,
+        "fi": 78,
+        "tipus": "calcul",
+        "explicacio": "En cancel·lar el factor $xy$, al numerador encara queda un factor $y$, ja que $xy^2/(xy)=y$. Per exemple, en $(1,2)$ la funció original val $2/3$, mentre que l'expressió obtinguda val $1/3$.",
+        "correccio": "La simplificació correcta és $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{y}{x+y}$ dins del domini original.",
+        "pista": "Refés la cancel·lació factor per factor i escriu explícitament què queda al numerador i al denominador després de dividir-los pel factor comú."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El domini i les rectes excloses estan determinats correctament, però la simplificació de la funció conté un error algebraic essencial.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{1}{x+y}$",
+            "defensa": "Com que en el domini $x\\neq0$ i $y\\neq0$, es pot cancel·lar el factor comú $xy$. Però $xy^2=(xy)y$, de manera que queda $\\frac{y}{x+y}$, no $\\frac{1}{x+y}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La simplificació és incorrecta: només es cancel·la un factor $xy$, i al numerador encara queda un factor $y$. La forma correcta en el domini original és $f(x,y)=\\frac{y}{x+y}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10787,
+              "input_tokens": 4514,
+              "output_tokens": 1205,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4725,
+              "input_tokens": 2933,
+              "output_tokens": 556,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, totes les rectes que passen per l'origen no hi estan contingudes, ni tan sols llevat de l'origen, perquè l'origen no pertany al domini.",
+                "defensa": "És cert que cap recta completa que passi per l'origen està continguda en $D$, ja que $(0,0)\\notin D$. Tanmateix, la frase afirma també que no hi estan contingudes ni tan sols després d'excloure l'origen. Per exemple, a la recta $y=x$, qualsevol punt $(x,x)$ amb $x\\neq0$ compleix $xy(x+y)=x^2(2x)=2x^3\\neq0$; per tant, aquesta recta llevat de l'origen sí que està continguda en $D$. En general, per a $y=mx$, la recta punxada està continguda en $D$ quan $m\\neq0,-1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que l'origen no pertanyi al domini només impedeix que una recta completa per l'origen estigui continguda en $D$; no impedeix que ho estigui la recta llevat de l'origen. Les rectes $y=mx$ amb $m\\neq0,-1$ sí que estan contingudes en el domini després d'excloure l'origen. En canvi, $x=0$, $y=0$ i $y=-x$ queden completament fora del domini."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4702,
+              "input_tokens": 1212,
+              "output_tokens": 364,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas identificava quines rectes queden excloses pel domini original. Un alumne podria generalitzar erròniament que cap recta per l'origen està continguda perquè l'origen no pertany al domini, però afegir «ni tan sols llevat de l'origen» contradiu precisament aquest raonament i resulta força forçat.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («totes les rectes que passen per l'origen no hi estan contingudes, ni tan sols llevat de l'origen») és artificial: El pas identificava quines rectes queden excloses pel domini original. Un alumne podria generalitzar erròniament que cap recta per l'origen està continguda perquè l'origen no pertany al domini, però afegir «ni tan sols llevat de l'origen» contradiu precisament aquest raonament i resulta força forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28258,
+              "input_tokens": 4520,
+              "output_tokens": 2921,
+              "cached_tokens": 4387
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3435,
+              "input_tokens": 2932,
+              "output_tokens": 345,
+              "cached_tokens": 2685
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{1}{x+y}$",
+                "defensa": "Com que en el domini $x\\neq0$ i $y\\neq0$, es pot cancel·lar el factor comú $xy$. Però $xy^2=(xy)y$, de manera que queda $\\frac{y}{x+y}$, no $\\frac{1}{x+y}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La simplificació és incorrecta: només es cancel·la un factor $xy$, i al numerador encara queda un factor $y$. La forma correcta en el domini original és $f(x,y)=\\frac{y}{x+y}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4504,
+              "input_tokens": 1213,
+              "output_tokens": 162,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas simplifica factors comuns del numerador i del denominador; és força plausible que un alumne cancel·li erròniament tot $xy^2$ amb $xy$ i perdi el factor $y$ que hauria de quedar al numerador.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16895,
+              "input_tokens": 4514,
+              "output_tokens": 1796,
+              "cached_tokens": 4511
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6264,
+              "input_tokens": 2943,
+              "output_tokens": 612,
+              "cached_tokens": 2685
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, les rectes $x=0$, $y=0$ i $y=-x$ no hi estan contingudes, ni tan sols llevat de l'origen; per tant, el límit global no existeix.",
+                "defensa": "És cert que cap punt d'aquestes tres rectes pertany al domini. Tanmateix, que certes rectes quedin excloses del domini no impedeix l'existència d'un límit respecte dels punts del domini. Per exemple, la funció $g(x,y)=x^2+y^2$ restringida al mateix domini tindria límit $0$ a l'origen. En el cas concret de $f$, el límit global efectivament no existeix, però cal demostrar-ho comparant camins admissibles, com ara $y=x$ i $y=2x$, que donen respectivament $1/2$ i $2/3$. Per tant, la defensa de la deducció escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inexistència del límit no se segueix del fet que tres rectes estiguin fora del domini. Els límits es consideren només a través de punts del domini, i l'origen continua sent-ne un punt d'acumulació. La conclusió és certa per a aquesta funció, però encara no està justificada: cal trobar dos camins continguts en el domini amb límits diferents."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3041,
+              "input_tokens": 1206,
+              "output_tokens": 212,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només determinava el domini i simplificava la funció; encara no s'hi estava estudiant cap límit. La conclusió sobre el «límit global» és un afegit injustificat i poc natural, ja que l'exclusió d'unes rectes del domini no implica per si sola que un límit no existeixi.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («per tant, el límit global no existeix») és artificial: El pas només determinava el domini i simplificava la funció; encara no s'hi estava estudiant cap límit. La conclusió sobre el «límit global» és un afegit injustificat i poc natural, ja que l'exclusió d'unes rectes del domini no implica per si sola que un límit no existeixi. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Restringir a les rectes",
+      "pas": "restriccio",
+      "fragments": [
+        "Considerem una recta admissible per l'origen, $y=mx$, amb $m\\neq0,-1$. Per a $x\\neq0$, tenim $f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m}$.",
+        "La restricció és constant per a cada pendent admissible. Per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m}$ per a $m\\neq0,-1$."
+      ]
+    },
+    {
+      "titol": "Concloure sobre el límit",
+      "pas": "concloure",
+      "fragments": [
+        "Prenent $m=1$ obtenim $\\lim_{x\\to0}f(x,x)=\\frac12$, mentre que amb $m=2$ obtenim $\\lim_{x\\to0}f(x,2x)=\\frac23$. Aquests dos camins pertanyen al domini llevat de l'origen, i aquest és un punt d'acumulació del domini.",
+        "Si el límit global existís, per la Proposició 10 del Tema 2 sobre el límit per camins totes dues restriccions haurien de tenir el mateix límit, però $\\frac12\\neq\\frac23$. Per tant, $\\lim_{(x,y)\\to(0,0)}f(x,y)$ no existeix."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Determina adequadament el domini, conserva les exclusions després de simplificar, calcula les restriccions a totes les rectes admissibles i exhibeix dues rectes amb límits diferents, cosa que justifica que el límit global no existeix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5611,
+          "input_tokens": 2291,
+          "output_tokens": 668,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2598,
+          "input_tokens": 2544,
+          "output_tokens": 147,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446709.4915528
+}

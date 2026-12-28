@@ -1,0 +1,90 @@
+{
+  "id": "7fa58f7b66f0",
+  "exercici": "t4-17a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,t)=(x-2y-z,\\,x+yt)$, de manera que el sistema equival a $\\Phi(x,y,z,t)=(0,0)$.",
+        "Respectant l'ordre de les coordenades $(x,y,z,t)$, tenim $\\Phi(1,1,-1,-1)=(1-2+1,\\,1-1)=(0,0)$. Per tant, $(1,1,-1,-1)$ és una solució del sistema."
+      ]
+    },
+    {
+      "titol": "Menor respecte de $(z,t)$",
+      "pas": "menor",
+      "fragments": [
+        "Com que volem expressar $(z,t)$ en funció de $(x,y)$, calculem la matriu de derivades respecte de les variables $(z,t)$: $\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&y\\end{pmatrix}$.",
+        "El seu determinant és $-y$ i, en el punt donat, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=-1\\neq0$. Així, el menor corresponent a $(z,t)$ és no nul en aquest punt."
+      ],
+      "fragments_errats": [
+        "Com que volem expressar $(z,t)$ en funció de $(x,y)$, calculem la matriu de derivades respecte de les variables $(z,t)$: $\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&t\\end{pmatrix}$.",
+        "El seu determinant és $-t$ i, en el punt donat, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=1\\neq0$. Així, el menor corresponent a $(z,t)$ és no nul en aquest punt."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&t\\end{pmatrix}$",
+        "inici": 121,
+        "fi": 204,
+        "tipus": "calcul",
+        "explicacio": "La segona component de $\\Phi$ és $x+yt$, i la seva derivada parcial respecte de $t$ és $y$, ja que $x$ i $y$ es mantenen constants. Per tant, l'entrada inferior dreta no és $t$, i el determinant correcte és $-y$, que al punt donat val $-1$. El menor és no nul igualment, però no val $1$.",
+        "correccio": "Cal escriure $\\frac{\\partial\\Phi}{\\partial(z,t)}=\\begin{pmatrix}-1&0\\\\0&y\\end{pmatrix}$ i, en conseqüència, $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)=-1\\neq0$.",
+        "pista": "Refés, entrada per entrada, la matriu jacobiana respecte de $(z,t)$, mantenint fixes les altres variables. Després torna a calcular-ne el determinant i avalua'l en el punt donat."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial\\Phi}{\\partial(z,t)}(x,y,z,t)=\\begin{pmatrix}-1&0\\\\0&t\\end{pmatrix}$",
+            "gravetat": "error",
+            "explicacio": "La segona component de $\\Phi$ és $x+yt$, i la seva derivada parcial respecte de $t$ és $y$, ja que $x$ i $y$ es mantenen constants. Per tant, l'entrada inferior dreta no és $t$, i el determinant correcte és $-y$, que al punt donat val $-1$. El menor és no nul igualment, però no val $1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Les components de $\\Phi$ són polinomis i, per tant, $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. Com que també es compleixen $\\Phi(1,1,-1,-1)=(0,0)$ i $\\det\\frac{\\partial\\Phi}{\\partial(z,t)}(1,1,-1,-1)\\neq0$, podem aplicar el teorema de la funció implícita.",
+        "Existeixen un entorn $\\Omega$ de $(1,1)$ i unes funcions $(g_1,g_2)\\in\\mathcal{C}^{\\infty}(\\Omega)$ tals que $g_1(1,1)=-1$, $g_2(1,1)=-1$ i $\\Phi(x,y,g_1(x,y),g_2(x,y))=(0,0)$ per a tot $(x,y)\\in\\Omega$. Per tant, a prop del punt donat el sistema defineix de manera única les funcions diferenciables $z=g_1(x,y)$ i $t=g_2(x,y)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova que el punt satisfà el sistema, calcula el menor jacobià respecte de les variables que es volen aïllar, verifica que és no nul, comprova la regularitat de \\Phi i aplica correctament el teorema de la funció implícita. També conclou adequadament l'existència, la regularitat i la unicitat local de g_1 i g_2.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4350,
+          "input_tokens": 4790,
+          "output_tokens": 573,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1793,
+          "input_tokens": 5096,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447242.626049
+}

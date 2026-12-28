@@ -1,0 +1,221 @@
+{
+  "id": "55e274376066",
+  "exercici": "t4-25",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Forma y=g(x)",
+      "pas": "y_de_x",
+      "fragments": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$ i, per tant, $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq 0$.",
+        "Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que $F(x,g(x))=0$. Així, prop de l'origen la corba és exactament la gràfica $y=g(x)$."
+      ],
+      "fragments_errats": [
+        "Definim $F(x,y)=x^2+y+\\cos(xy)-1$, que és de classe $\\mathcal{C}^\\infty$, i observem que $F(0,0)=0$. A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-\\sin(xy)$ i, per tant, $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq 0$.",
+        "Pel teorema de la funció implícita, existeix una funció $g\\in\\mathcal{C}^\\infty$ definida en un entorn de $0$, amb $g(0)=0$, tal que $F(x,g(x))=0$. Així, prop de l'origen la corba és exactament la gràfica $y=g(x)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "A més, $\\frac{\\partial F}{\\partial y}(x,y)=1-\\sin(xy)$",
+        "inici": 101,
+        "fi": 155,
+        "tipus": "calcul",
+        "explicacio": "En derivar $\\cos(xy)$ respecte de $y$, la regla de la cadena dona $-\\sin(xy)\\,\\frac{\\partial(xy)}{\\partial y}=-x\\sin(xy)$. Per tant, a la fórmula escrita hi falta el factor $x$, encara que casualment totes dues expressions valguin $1$ a l'origen.",
+        "correccio": "Hauria de dir $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$.",
+        "pista": "Refés, terme a terme, el càlcul de la derivada parcial que s'utilitza abans d'aplicar el teorema, tractant l'altra variable com una constant, i compara'l amb l'expressió escrita."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió és correcta: el teorema de la funció implícita permet expressar localment la corba exactament com $y=g(x)$, amb $g\\in\\mathcal{C}^\\infty$ i $g(0)=0$. L'únic error és la fórmula general de la derivada parcial, que hauria de ser $1-x\\sin(xy)$; el seu valor a l'origen, però, està ben calculat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial F}{\\partial y}(x,y)=1-\\sin(xy)$",
+            "defensa": "En derivar respecte de $y$, $x$ és constant i la regla de la cadena dona $\\frac{\\partial}{\\partial y}\\cos(xy)=-\\sin(xy)\\,x$. Per tant, la derivada correcta és $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$. La fórmula escrita només coincideix accidentalment amb el valor correcte en $(0,0)$, on totes dues valen $1$. La defensa no aguanta per a la fórmula general, encara que sí que és correcte el valor obtingut a l'origen.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el factor $x$ procedent de la regla de la cadena. Això no invalida l'aplicació posterior del teorema, perquè el valor concret $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq0$ és correcte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20941,
+              "input_tokens": 4962,
+              "output_tokens": 2151,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8310,
+              "input_tokens": 3190,
+              "output_tokens": 668,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $g$ és una funció, també és la gràfica $x=g^{-1}(y)$.",
+                "defensa": "El fet que $g$ sigui una funció no implica que sigui invertible. En aquest cas concret, $F(-x,y)=F(x,y)$ i la unicitat local proporcionada pel teorema implica que $g(-x)=g(x)$ per a tot $x$ prou petit. Per tant, en qualsevol entorn de $0$, els punts diferents $x$ i $-x$ tenen la mateixa imatge, de manera que $g$ no és injectiva i no té inversa local en un entorn de $0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió que existeix $g^{-1}$ no se segueix del fet que $g$ sigui una funció, i aquí és falsa: $g$ és parella i no és localment injectiva al voltant de $0$. En conseqüència, la corba no es pot representar prop de l'origen com una única gràfica $x=h(y)$; de fet, per a ordenades positives prou petites no conté cap punt i, per a ordenades negatives prou petites, presenta dues abscisses oposades."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2920,
+              "input_tokens": 1266,
+              "output_tokens": 194,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de justificar que la corba es pot expressar localment com $y=g(x)$, i això ja estava conclòs. L'afirmació sobre $g^{-1}$ és un afegit innecessari: cap part del fil exigeix invertir $g$, ni s'ha comprovat que sigui localment invertible.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («com que $g$ és una funció, també és la gràfica $x=g^{-1}(y)$») és artificial: El pas només havia de justificar que la corba es pot expressar localment com $y=g(x)$, i això ja estava conclòs. L'afirmació sobre $g^{-1}$ és un afegit innecessari: cap part del fil exigeix invertir $g$, ni s'ha comprovat que sigui localment invertible. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28072,
+              "input_tokens": 4961,
+              "output_tokens": 2632,
+              "cached_tokens": 4836
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4376,
+              "input_tokens": 3165,
+              "output_tokens": 482,
+              "cached_tokens": 2903
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{\\partial F}{\\partial y}(x,y)=1-\\sin(xy)$",
+                "defensa": "En derivar respecte de $y$, $x$ és constant i la regla de la cadena dona $\\frac{\\partial}{\\partial y}\\cos(xy)=-\\sin(xy)\\,x$. Per tant, la derivada correcta és $\\frac{\\partial F}{\\partial y}(x,y)=1-x\\sin(xy)$. La fórmula escrita només coincideix accidentalment amb el valor correcte en $(0,0)$, on totes dues valen $1$. La defensa no aguanta per a la fórmula general, encara que sí que és correcte el valor obtingut a l'origen.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el factor $x$ procedent de la regla de la cadena. Això no invalida l'aplicació posterior del teorema, perquè el valor concret $\\frac{\\partial F}{\\partial y}(0,0)=1\\neq0$ és correcte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2590,
+              "input_tokens": 1240,
+              "output_tokens": 178,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calcula \\(F_y\\) per comprovar la hipòtesi del teorema de la funció implícita. És molt típic oblidar el factor \\(x\\) de la regla de la cadena en derivar \\(\\cos(xy)\\) respecte de \\(y\\), encara que en aquest cas el valor a l'origen continuï sent correcte.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15904,
+              "input_tokens": 4961,
+              "output_tokens": 1522,
+              "cached_tokens": 4958
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3568,
+              "input_tokens": 3174,
+              "output_tokens": 394,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$g'(0)=1$",
+                "defensa": "Derivant implícitament $F(x,g(x))=0$, s'obté $F_x(x,g(x))+F_y(x,g(x))g'(x)=0$. Com que $F_x(x,y)=2x-y\\sin(xy)$, tenim $F_x(0,0)=0$, mentre que $F_y(0,0)=1$. Per tant, $g'(0)=-F_x(0,0)/F_y(0,0)=0$, no pas $1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El valor de la derivada és incorrecte: el teorema de la funció implícita dona $g'(0)=-\\frac{F_x(0,0)}{F_y(0,0)}=0$. L'existència de $g$ i la conclusió que la corba és localment exactament la seva gràfica sí que són correctes."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3846,
+              "input_tokens": 1243,
+              "output_tokens": 354,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia d'aplicar el teorema de la funció implícita per obtenir l'existència de $g$; calcular $g'(0)$ no era necessari. Un alumne podria confondre $F_y(0,0)=1$ amb $g'(0)=1$, però és una afirmació afegida i poc motivada en aquest punt.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («amb $g(0)=0$ i $g'(0)=1$») és artificial: El pas només havia d'aplicar el teorema de la funció implícita per obtenir l'existència de $g$; calcular $g'(0)$ no era necessari. Un alumne podria confondre $F_y(0,0)=1$ amb $g'(0)=1$, però és una afirmació afegida i poc motivada en aquest punt. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "El teorema no decideix x=h(y)",
+      "pas": "x_de_y_tfi",
+      "fragments": [
+        "Per aïllar $x$ hauríem de comprovar la derivada respecte d'aquesta variable: $\\frac{\\partial F}{\\partial x}(x,y)=2x-y\\sin(xy)$. Com que $\\frac{\\partial F}{\\partial x}(0,0)=0$, no es compleix la hipòtesi corresponent del teorema de la funció implícita; per tant, el teorema no decideix si es pot escriure $x=h(y)$, ja que la seva condició és suficient però no necessària."
+      ]
+    },
+    {
+      "titol": "Estudi directe",
+      "pas": "x_de_y_directe",
+      "fragments": [
+        "Si $(x,y)$ pertany a la corba, aleshores $y=1-\\cos(xy)-x^2$. Utilitzant $1-\\cos u\\leq \\frac{u^2}{2}$, obtenim $y\\leq \\frac{x^2y^2}{2}-x^2=x^2\\left(\\frac{y^2}{2}-1\\right)$.",
+        "Quan $|y|<\\sqrt{2}$, es compleix $\\frac{y^2}{2}-1<0$, de manera que la desigualtat anterior implica $y\\leq 0$. Per tant, per a qualsevol $y$ amb $0<y<\\sqrt{2}$ no existeix cap $x$ tal que $(x,y)$ sigui un punt de la corba.",
+        "Això ja impedeix que hi hagi una funció $h$ definida en un entorn de $y=0$ que descrigui la corba com $x=h(y)$, perquè qualsevol entorn de $0$ conté valors positius de $y$. A més, derivant $F(x,g(x))=0$ s'obté $g'(0)=0$ i $g''(0)=-2$, de manera que $g(x)<0$ per a $x\\neq0$ prou petit.",
+        "Com que $F(-x,y)=F(x,y)$, la unicitat de $g$ dona $g(-x)=g(x)$; així, per a $x\\neq0$ petit, els punts $(x,g(x))$ i $(-x,g(x))$ són diferents i tenen la mateixa ordenada negativa. Per tant, la corba no es pot escriure de la forma $x=h(y)$ en cap entorn de l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Aplica adequadament el teorema de la funció implícita per obtenir $y=g(x)$, assenyala correctament que l'anul·lació de la derivada respecte de $x$ no permet concloure directament, i després demostra que no pot existir $x=h(y)$ mitjançant l'absència de punts de la corba amb ordenada positiva prou petita. L'argument addicional de simetria i manca d'unicitat també és correcte.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10386,
+          "input_tokens": 2521,
+          "output_tokens": 1262,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3057,
+          "input_tokens": 2999,
+          "output_tokens": 225,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447338.8738322
+}

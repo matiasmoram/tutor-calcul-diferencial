@@ -1,0 +1,206 @@
+{
+  "id": "44d44f4d9f69",
+  "exercici": "t3-30",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Primera derivada",
+      "pas": "derivada_primera",
+      "fragments": [
+        "Considerem $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$. Aplicant la regla de Leibniz, obtenim $\\varphi'(x)=g(x,x)\\cdot 1+\\int_0^x\\frac{\\partial g}{\\partial x}(\\xi,x)\\,d\\xi$.",
+        "Com que $g(x,x)=f(x)\\sin 0=0$ i $\\frac{\\partial g}{\\partial x}(\\xi,x)=f(\\xi)\\cos(x-\\xi)$, resulta $\\varphi'(x)=\\int_0^x f(\\xi)\\cos(x-\\xi)\\,d\\xi$. Així, aquesta és la primera derivada de $\\varphi$."
+      ]
+    },
+    {
+      "titol": "Segona derivada",
+      "pas": "derivada_segona",
+      "fragments": [
+        "Tornem a aplicar la regla de Leibniz a l'expressió de $\\varphi'$. Com que la derivada respecte de $x$ de $f(\\xi)\\cos(x-\\xi)$ és $-f(\\xi)\\sin(x-\\xi)$, tenim $\\varphi''(x)=f(x)\\cos 0-\\int_0^x f(\\xi)\\sin(x-\\xi)\\,d\\xi$.",
+        "Ara bé, $\\cos 0=1$ i la integral és precisament $\\varphi(x)$, de manera que $\\varphi''(x)=f(x)-\\varphi(x)$. Per tant, $\\varphi''(x)+\\varphi(x)=f(x)$ per a tot $x\\in\\mathbb{R}$."
+      ]
+    },
+    {
+      "titol": "Justificar les hipòtesis",
+      "pas": "hipotesis",
+      "fragments": [
+        "Com que $f$ només és contínua, $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ no ha de ser de classe $\\mathcal{C}^1$ respecte de totes dues variables. Per justificar rigorosament els càlculs, usem $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$ i escrivim $\\varphi(x)=\\sin x\\,A(x)-\\cos x\\,B(x)$, on $A(x)=\\int_0^x f(\\xi)\\cos\\xi\\,d\\xi$ i $B(x)=\\int_0^x f(\\xi)\\sin\\xi\\,d\\xi$.",
+        "Pel teorema fonamental del càlcul, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$. Derivant, els termes que contenen $f(x)\\sin x\\cos x$ es cancel·len i queda $\\varphi'(x)=\\cos x\\,A(x)+\\sin x\\,B(x)$.",
+        "Derivant una altra vegada, $\\varphi''(x)=-\\sin x\\,A(x)+\\cos x\\,B(x)+f(x)(\\cos^2x+\\sin^2x)=f(x)-\\varphi(x)$. Així, la continuïtat de $f$ és suficient i queda rigorosament provat que $\\varphi''+\\varphi=f$ a tot $\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ només és contínua, $g(\\xi,x)=f(\\xi)\\sin(x-\\xi)$ no ha de ser de classe $\\mathcal{C}^1$ respecte de totes dues variables. Per justificar rigorosament els càlculs, usem $\\sin(x-\\xi)=\\sin x\\cos\\xi-\\cos x\\sin\\xi$ i escrivim $\\varphi(x)=\\sin x\\,A(x)-\\cos x\\,B(x)$, on $A(x)=\\int_0^x f(\\xi)\\cos\\xi\\,d\\xi$ i $B(x)=\\int_0^x f(\\xi)\\sin\\xi\\,d\\xi$.",
+        "Com que el límit superior ha de ser més gran o igual que l'inferior, el teorema fonamental del càlcul només s'aplica per a $x\\geq 0$; en aquest cas, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$. Derivant, els termes que contenen $f(x)\\sin x\\cos x$ es cancel·len i queda $\\varphi'(x)=\\cos x\\,A(x)+\\sin x\\,B(x)$.",
+        "Per a $x\\geq 0$, derivant una altra vegada, $\\varphi''(x)=-\\sin x\\,A(x)+\\cos x\\,B(x)+f(x)(\\cos^2x+\\sin^2x)=f(x)-\\varphi(x)$. Així, la continuïtat de $f$ és suficient i queda rigorosament provat que $\\varphi''+\\varphi=f$ a $[0,\\infty)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "el límit superior ha de ser més gran o igual que l'inferior",
+        "inici": 8,
+        "fi": 67,
+        "tipus": "hipotesi",
+        "explicacio": "Una integral amb límits orientats també està definida quan el límit superior és menor que l'inferior: per exemple, $\\int_0^{-1}h(\\xi)\\,d\\xi=-\\int_{-1}^0h(\\xi)\\,d\\xi$. Com que els integrands que defineixen $A$ i $B$ són continus a tot $\\mathbb{R}$, el teorema fonamental del càlcul dona les derivades per a qualsevol $x\\in\\mathbb{R}$, no només per a $x\\geq0$.",
+        "correccio": "Cal dir que el teorema fonamental del càlcul s'aplica a tot $x\\in\\mathbb{R}$ i concloure que $\\varphi''+\\varphi=f$ a tot $\\mathbb{R}$.",
+        "pista": "Per a quins valors de $x$ està definida $A(x)$? Compara'ls amb els valors de $x$ per als quals el pas en calcula la derivada."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La descomposició trigonomètrica i les dues derivacions són correctes, però s'introdueix una restricció falsa a $x\\geq0$. Les integrals orientades permeten aplicar el teorema fonamental també quan $x<0$, de manera que la mateixa prova estableix el resultat en tot $\\mathbb R$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que el límit superior ha de ser més gran o igual que l'inferior, el teorema fonamental del càlcul només s'aplica per a $x\\geq 0$",
+            "defensa": "Es podria intentar defensar la restricció adoptant una definició inicial de la integral només per a límits ordenats. Tanmateix, la integral amb orientació satisfà $\\int_0^x h(\\xi)\\,d\\xi=-\\int_x^0 h(\\xi)\\,d\\xi$ quan $x<0$. Per tant, si $h$ és contínua, també per a $x<0$ es té $\\frac{d}{dx}\\int_0^x h(\\xi)\\,d\\xi=h(x)$. En concret, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$ per a tot $x\\in\\mathbb R$. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "És fals que el teorema fonamental del càlcul només es pugui aplicar quan $x\\geq0$. Les integrals amb límits invertits estan definides canviant-ne el signe, i la fórmula de derivació continua essent vàlida. Així, no cal restringir els càlculs al semieix positiu."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, la continuïtat de $f$ és suficient i queda rigorosament provat que $\\varphi''+\\varphi=f$ a $[0,\\infty)$.",
+            "defensa": "Els càlculs d'aquest fragment són correctes per a $x\\geq0$: els termes integrals donen $-\\sin x\\,A(x)+\\cos x\\,B(x)=-\\varphi(x)$ i $f(x)(\\cos^2x+\\sin^2x)=f(x)$. Per tant, la conclusió en $[0,\\infty)$ és certa. No obstant això, l'enunciat exigeix la identitat per a tot $x\\in\\mathbb R$, i la restricció prové exclusivament de l'afirmació falsa del fragment anterior; el mateix càlcul és vàlid també per a $x<0$. La defensa aguanta només per a la conclusió restringida, no com a resolució de l'enunciat complet.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "A causa de la restricció incorrecta introduïda al fragment 2, només es conclou la identitat a $[0,\\infty)$ i queda sense provar el cas $x<0$ requerit per l'enunciat. Aplicant correctament el teorema fonamental, tot el càlcul val per a qualsevol $x\\in\\mathbb R$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23877,
+              "input_tokens": 4635,
+              "output_tokens": 2495,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11071,
+              "input_tokens": 3406,
+              "output_tokens": 1274,
+              "cached_tokens": 2623
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que el límit superior ha de ser més gran o igual que l'inferior, el teorema fonamental del càlcul només s'aplica per a $x\\geq 0$",
+                "defensa": "Es podria intentar defensar la restricció adoptant una definició inicial de la integral només per a límits ordenats. Tanmateix, la integral amb orientació satisfà $\\int_0^x h(\\xi)\\,d\\xi=-\\int_x^0 h(\\xi)\\,d\\xi$ quan $x<0$. Per tant, si $h$ és contínua, també per a $x<0$ es té $\\frac{d}{dx}\\int_0^x h(\\xi)\\,d\\xi=h(x)$. En concret, $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$ per a tot $x\\in\\mathbb R$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "És fals que el teorema fonamental del càlcul només es pugui aplicar quan $x\\geq0$. Les integrals amb límits invertits estan definides canviant-ne el signe, i la fórmula de derivació continua essent vàlida. Així, no cal restringir els càlculs al semieix positiu."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, la continuïtat de $f$ és suficient i queda rigorosament provat que $\\varphi''+\\varphi=f$ a $[0,\\infty)$.",
+                "defensa": "Els càlculs d'aquest fragment són correctes per a $x\\geq0$: els termes integrals donen $-\\sin x\\,A(x)+\\cos x\\,B(x)=-\\varphi(x)$ i $f(x)(\\cos^2x+\\sin^2x)=f(x)$. Per tant, la conclusió en $[0,\\infty)$ és certa. No obstant això, l'enunciat exigeix la identitat per a tot $x\\in\\mathbb R$, i la restricció prové exclusivament de l'afirmació falsa del fragment anterior; el mateix càlcul és vàlid també per a $x<0$. La defensa aguanta només per a la conclusió restringida, no com a resolució de l'enunciat complet.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "A causa de la restricció incorrecta introduïda al fragment 2, només es conclou la identitat a $[0,\\infty)$ i queda sense provar el cas $x<0$ requerit per l'enunciat. Aplicant correctament el teorema fonamental, tot el càlcul val per a qualsevol $x\\in\\mathbb R$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3129,
+              "input_tokens": 1902,
+              "output_tokens": 214,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar l'aplicació del teorema fonamental del càlcul per a tot $x\\in\\mathbb{R}$. És molt típic que un alumne interpreti erròniament els límits d'integració com si haguessin d'estar ordenats i restringeixi per això l'argument a $x\\geq 0$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23443,
+              "input_tokens": 4634,
+              "output_tokens": 2522,
+              "cached_tokens": 4507
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 3 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «queda $\\varphi''+\\varphi=2f(x)\\sin x\\cos x$ a tot $\\mathbb{R}$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21552,
+              "input_tokens": 4635,
+              "output_tokens": 2352,
+              "cached_tokens": 4632
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9867,
+              "input_tokens": 3359,
+              "output_tokens": 1029,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, la integrabilitat de $f$ és suficient i queda rigorosament provat que $\\varphi''+\\varphi=f$ a tot $\\mathbb{R}$.",
+                "defensa": "Amb la hipòtesi original que $f$ és contínua, el teorema fonamental dona efectivament $A'(x)=f(x)\\cos x$ i $B'(x)=f(x)\\sin x$ en tot punt, i la conclusió és correcta. Tanmateix, la mera integrabilitat no garanteix aquestes igualtats en tot punt ni que $\\varphi$ sigui dues vegades derivable. Per exemple, si $f(x)=0$ per a $x<0$ i $f(x)=1$ per a $x\\geq 0$, aleshores $f$ és integrable localment, però la funció resultant té $\\varphi'(x)=0$ per a $x<0$ i $\\varphi'(x)=\\sin x$ per a $x>0$, de manera que $\\varphi''(0)$ no existeix. La defensa de la suficiència de la integrabilitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afebleix indegudament la hipòtesi de continuïtat a mera integrabilitat. Si $f$ només és integrable, el teorema fonamental del càlcul només permet, segons el marc d'integració, conclusions en punts de continuïtat o gairebé pertot; no assegura $A'=f\\cos$ i $B'=f\\sin$ en tot punt. Per tant, tampoc assegura que $\\varphi''+\\varphi=f$ puntualment a tot $\\mathbb{R}$. La demostració sí que és rigorosa sota la hipòtesi original que $f$ és contínua."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2932,
+              "input_tokens": 1850,
+              "output_tokens": 220,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas determina la regularitat mínima de $f$ necessària per aplicar puntualment el teorema fonamental del càlcul i obtenir una identitat de segones derivades a tot punt. És força plausible que un alumne confongui integrabilitat amb continuïtat i afirmi que la primera ja garanteix $A'(x)=f(x)$ i $B'(x)=f(x)$ a tot arreu.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Calcula adequadament les dues derivades, inclou els termes de frontera de la regla de Leibniz, obté \\(\\varphi''(x)=f(x)-\\varphi(x)\\) i justifica rigorosament el cas en què \\(f\\) només és contínua mitjançant la identitat trigonomètrica i el teorema fonamental del càlcul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7469,
+          "input_tokens": 2238,
+          "output_tokens": 1058,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1626,
+          "input_tokens": 2671,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447046.4308429
+}

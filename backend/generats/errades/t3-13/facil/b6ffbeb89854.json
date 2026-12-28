@@ -1,0 +1,99 @@
+{
+  "id": "b6ffbeb89854",
+  "exercici": "t3-13",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar la funció i el punt base",
+      "pas": "triar_funcio",
+      "fragments": [
+        "Considerem la funció $f(x,y)=\\sqrt{3+e^x\\cos y+5\\sin y}$, de manera que el nombre que volem aproximar és $f(-0.1,0.05)$.",
+        "Com que $(-0.1,0.05)$ és proper a $(0,0)$ i $f(0,0)=\\sqrt{3+1\\cdot1+5\\cdot0}=2$, prenem $(0,0)$ com a punt base. Per tant, volem aproximar $f(-0.1,0.05)$ al voltant de $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Justificar la diferenciabilitat",
+      "pas": "diferenciable",
+      "fragments": [
+        "L'argument de l'arrel, $g(x,y)=3+e^x\\cos y+5\\sin y$, és una funció contínua i compleix $g(0,0)=4>0$. Per continuïtat, $g(x,y)>0$ en algun entorn de $(0,0)$.",
+        "En aquest entorn, $f=\\sqrt{g}$ és una composició de funcions de classe $\\mathcal{C}^1$, de manera que les seves derivades parcials existeixen i són contínues. Així, pel Teorema 18 del Tema 3, $f$ és diferenciable a $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Aplicant la regla de la cadena respecte de $x$, obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{e^x\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{e^x\\cos y}{2f(x,y)}$.",
+        "Anàlogament, $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{-e^x\\sin y+5\\cos y}{2\\sqrt{3+e^x\\cos y+5\\sin y}}=\\frac{-e^x\\sin y+5\\cos y}{2f(x,y)}$.",
+        "Com que $f(0,0)=2$, resulta $\\frac{\\partial f}{\\partial x}(0,0)=\\frac14$ i $\\frac{\\partial f}{\\partial y}(0,0)=\\frac54$. Per tant, $\\nabla f(0,0)=\\left(\\frac14,\\frac54\\right)$."
+      ]
+    },
+    {
+      "titol": "Aproximar",
+      "pas": "aproximar",
+      "fragments": [
+        "Com que $f$ és diferenciable a l'origen, fem servir l'aproximació afí $f(x,y)\\approx f(0,0)+\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y$.",
+        "Substituint $(x,y)=(-0.1,0.05)$, obtenim $f(-0.1,0.05)\\approx2+\\frac14(-0.1)+\\frac54(0.05)=2-0.025+0.0625$. Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2.0375$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable a l'origen, fem servir l'aproximació $f(x,y)\\approx Df(0,0)(x,y)=\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y$.",
+        "Substituint $(x,y)=(-0.1,0.05)$, obtenim $f(-0.1,0.05)\\approx\\frac14(-0.1)+\\frac54(0.05)=-0.025+0.0625$. Per tant, $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx0.0375$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "$f(x,y)\\approx Df(0,0)(x,y)=\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y$",
+        "inici": 66,
+        "fi": 166,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La diferencial aproxima l'increment $f(x,y)-f(0,0)$, no el valor $f(x,y)$: falta sumar-hi $f(0,0)=2$. Per exemple, a l'origen la fórmula escrita donaria $f(0,0)\\approx0$. El valor $0.0375$ és molt lluny del valor real, que és aproximadament $2.0380$.",
+        "correccio": "Cal escriure $f(x,y)\\approx f(0,0)+\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y$, que dona $\\sqrt{3+e^{-0.1}\\cos0.05+5\\sin0.05}\\approx2-0.025+0.0625=2.0375$.",
+        "pista": "Quina mida tenen els valors de $f$ a prop de l'origen? Torna a deduir la fórmula de l'aproximació a partir de la definició de diferenciabilitat."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,y)\\approx Df(0,0)(x,y)=\\frac{\\partial f}{\\partial x}(0,0)x+\\frac{\\partial f}{\\partial y}(0,0)y$",
+            "gravetat": "error",
+            "explicacio": "La diferencial aproxima l'increment $f(x,y)-f(0,0)$, no el valor $f(x,y)$: falta sumar-hi $f(0,0)=2$. Per exemple, a l'origen la fórmula escrita donaria $f(0,0)\\approx0$. El valor $0.0375$ és molt lluny del valor real, que és aproximadament $2.0380$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: tria adequadament la funció i el punt base, justifica la diferenciabilitat, calcula correctament el gradient i aplica l'aproximació afí per obtenir el valor de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4638,
+          "input_tokens": 2839,
+          "output_tokens": 731,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1384,
+          "input_tokens": 3305,
+          "output_tokens": 69,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446866.819772
+}

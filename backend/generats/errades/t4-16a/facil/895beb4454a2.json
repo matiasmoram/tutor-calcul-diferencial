@@ -1,0 +1,90 @@
+{
+  "id": "895beb4454a2",
+  "exercici": "t4-16a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Jacobiana i determinant",
+      "pas": "jacobia",
+      "fragments": [
+        "Escrivim $f=(f_1,f_2)$, amb $f_1(u,v)=u^3-3uv^2$ i $f_2(u,v)=3u^2v-v^3$. Derivant les dues components obtenim $Jf(u,v)=\\begin{pmatrix}3u^2-3v^2&-6uv\\\\6uv&3u^2-3v^2\\end{pmatrix}$.",
+        "El determinant és $\\det Jf(u,v)=(3u^2-3v^2)^2-(-6uv)(6uv)=(3u^2-3v^2)^2+36u^2v^2$. Desenvolupant i simplificant, resulta $\\det Jf(u,v)=9(u^4+2u^2v^2+v^4)=9(u^2+v^2)^2$; per tant, aquesta és l'expressió del determinant jacobià."
+      ],
+      "fragments_errats": [
+        "Escrivim $f=(f_1,f_2)$, amb $f_1(u,v)=u^3-3uv^2$ i $f_2(u,v)=3u^2v-v^3$. Derivant les dues components obtenim $Jf(u,v)=\\begin{pmatrix}3u^2-3v^2&-6uv\\\\6uv&3u^2-3v^2\\end{pmatrix}$.",
+        "El determinant és $\\det Jf(u,v)=(3u^2-3v^2)^2+(-6uv)(6uv)=(3u^2-3v^2)^2-36u^2v^2$. Desenvolupant i simplificant, resulta $\\det Jf(u,v)=9(u^4-6u^2v^2+v^4)$; per tant, aquesta és l'expressió del determinant jacobià."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$\\det Jf(u,v)=(3u^2-3v^2)^2+(-6uv)(6uv)=(3u^2-3v^2)^2-36u^2v^2$",
+        "inici": 18,
+        "fi": 81,
+        "tipus": "calcul",
+        "explicacio": "El determinant d'una matriu $2\\times2$ és el producte de la diagonal principal menys el de la secundària. Aquí cal restar $(-6uv)(6uv)$, de manera que aquest terme aporta $+36u^2v^2$, no pas $-36u^2v^2$. Per exemple, en $(1,1)$ la matriu és $\\begin{pmatrix}0&-6\\\\6&0\\end{pmatrix}$, amb determinant $36$, mentre que l'expressió escrita dona $-36$.",
+        "correccio": "Cal escriure $\\det Jf(u,v)=(3u^2-3v^2)^2-(-6uv)(6uv)=(3u^2-3v^2)^2+36u^2v^2=9(u^2+v^2)^2$.",
+        "pista": "Avalua la matriu jacobiana en un punt concret amb $u$ i $v$ no nuls, calcula'n el determinant amb nombres i compara'l amb l'expressió final d'aquest pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\det Jf(u,v)=(3u^2-3v^2)^2+(-6uv)(6uv)=(3u^2-3v^2)^2-36u^2v^2$",
+            "gravetat": "error",
+            "explicacio": "El determinant d'una matriu $2\\times2$ és el producte de la diagonal principal menys el de la secundària. Aquí cal restar $(-6uv)(6uv)$, de manera que aquest terme aporta $+36u^2v^2$, no pas $-36u^2v^2$. Per exemple, en $(1,1)$ la matriu és $\\begin{pmatrix}0&-6\\\\6&0\\end{pmatrix}$, amb determinant $36$, mentre que l'expressió escrita dona $-36$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts on s'aplica el TFI",
+      "pas": "aplicar_tfi",
+      "fragments": [
+        "Com que les components de $f$ són polinomials, tenim $f\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^2)$. A més, $\\det Jf(u,v)=9(u^2+v^2)^2=0$ si i només si $(u,v)=(0,0)$.",
+        "Per a qualsevol $(u,v)\\neq(0,0)$, el determinant jacobià és no nul i el teorema de la funció inversa proporciona entorns en què $f$ és bijectiva i la seva inversa és de classe $\\mathcal{C}^{\\infty}$. Per tant, $f$ té inversa local diferenciable en tots els punts $(u,v)\\neq(0,0)$."
+      ]
+    },
+    {
+      "titol": "Què passa a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "A l'origen tenim $f(0,0)=(0,0)$ i $Df(0,0)=Jf(0,0)=0$. Si existís una inversa local diferenciable $h$ tal que $h\\circ f=\\operatorname{Id}$ prop de l'origen, la regla de la cadena donaria $Dh(0,0)Df(0,0)=D\\operatorname{Id}(0,0)=I$, però el membre esquerre és la matriu nul·la.",
+        "De fet, en coordenades polars, $f(r\\cos\\theta,r\\sin\\theta)=(r^3\\cos 3\\theta,r^3\\sin 3\\theta)$, de manera que $(r,0)$ i $(r\\cos\\frac{2\\pi}{3},r\\sin\\frac{2\\pi}{3})$ tenen la mateixa imatge per a tot $r>0$. Així, $f$ ni tan sols és localment injectiva a l'origen i, per tant, no hi té cap inversa local diferenciable."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Calcula adequadament la jacobiana i el determinant, aplica el teorema de la funció inversa en tots els punts no nuls i justifica rigorosament que a l'origen no pot existir una inversa local diferenciable. L'argument addicional en coordenades polars confirma també la manca d'injectivitat local a l'origen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5166,
+          "input_tokens": 3328,
+          "output_tokens": 740,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2053,
+          "input_tokens": 3742,
+          "output_tokens": 161,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447233.1357307
+}

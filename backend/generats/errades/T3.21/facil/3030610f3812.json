@@ -1,0 +1,108 @@
+{
+  "id": "3030610f3812",
+  "exercici": "T3.21",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ i $g:\\Theta\\subseteq\\mathbb{R}^m\\to\\mathbb{R}^p$, amb $f(\\Omega)\\subseteq\\Theta$. Sigui $a\\in\\mathring{\\Omega}$ tal que $f(a)\\in\\mathring{\\Theta}$; si $f$ és diferenciable en $a$ i $g$ és diferenciable en $f(a)$, aleshores $g\\circ f$ és diferenciable en $a$.",
+        "A més, $J(g\\circ f)(a)=Jg(f(a))\\,Jf(a)$; és a dir, per a tot $i=1,\\ldots,p$ i tot $j=1,\\ldots,n$, $\\displaystyle \\frac{\\partial(g\\circ f)_i}{\\partial x_j}(a)=\\sum_{\\ell=1}^m\\frac{\\partial g_i}{\\partial x_\\ell}(f(a))\\frac{\\partial f_\\ell}{\\partial x_j}(a)$."
+      ],
+      "fragments_errats": [
+        "Siguin $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ i $g:\\Theta\\subseteq\\mathbb{R}^m\\to\\mathbb{R}^p$, amb $f(\\Omega)\\subseteq\\Theta$. Sigui $a\\in\\mathring{\\Omega}$ tal que $f(a)\\in\\mathring{\\Theta}$; si $f$ és diferenciable en $a$ i $g$ és diferenciable en $f(a)$, aleshores $g\\circ f$ és diferenciable en $a$.",
+        "A més, $J(g\\circ f)(a)=Jg(a)\\,Jf(a)$; és a dir, per a tot $i=1,\\ldots,p$ i tot $j=1,\\ldots,n$, $\\displaystyle \\frac{\\partial(g\\circ f)_i}{\\partial x_j}(a)=\\sum_{\\ell=1}^m\\frac{\\partial g_i}{\\partial x_\\ell}(a)\\frac{\\partial f_\\ell}{\\partial x_j}(a)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$J(g\\circ f)(a)=Jg(a)\\,Jf(a)$",
+        "inici": 7,
+        "fi": 36,
+        "tipus": "conclusio",
+        "explicacio": "La funció $g$ s'aplica al punt $f(a)$, i és en aquest punt on s'han d'avaluar les seves derivades; $g$ ni tan sols ha d'estar definida en $a$. Per exemple, amb $f(x)=x+1$, $g(y)=y^2$ i $a=0$, tenim $(g\\circ f)(x)=(x+1)^2$ i $(g\\circ f)'(0)=2$, mentre que $g'(0)f'(0)=0$.",
+        "correccio": "Els apunts diuen que $J(g\\circ f)(a)=Jg(f(a))\\,Jf(a)$, amb les derivades parcials de $g$ avaluades en $f(a)$.",
+        "pista": "Escriu de quin espai és cada punt que apareix a la fórmula i quina funció s'hi avalua. Comprova-ho després amb dues funcions senzilles d'una variable."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$J(g\\circ f)(a)=Jg(a)\\,Jf(a)$",
+            "gravetat": "error",
+            "explicacio": "La funció $g$ s'aplica al punt $f(a)$, i és en aquest punt on s'han d'avaluar les seves derivades; $g$ ni tan sols ha d'estar definida en $a$. Per exemple, amb $f(x)=x+1$, $g(y)=y^2$ i $a=0$, tenim $(g\\circ f)(x)=(x+1)^2$ i $(g\\circ f)'(0)=2$, mentre que $g'(0)f'(0)=0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Escrivim $A=Jf(a)$ i $B=Jg(f(a))$. Per la diferenciabilitat, per a tot $\\eta>0$ existeixen $\\rho_1(\\eta),\\rho_2(\\eta)>0$ tals que $\\|f(x)-f(a)-A(x-a)\\|\\leq\\eta\\|x-a\\|$ si $\\|x-a\\|<\\rho_1(\\eta)$, i $\\|g(y)-g(f(a))-B(y-f(a))\\|\\leq\\eta\\|y-f(a)\\|$ si $\\|y-f(a)\\|<\\rho_2(\\eta)$.",
+        "Definim l'aplicació lineal $L:\\mathbb{R}^n\\to\\mathbb{R}^p$ per $L(h)=BAh$. Així, hem establert les estimacions de diferenciabilitat que utilitzarem i l'aplicació lineal candidata a $D(g\\circ f)(a)$."
+      ]
+    },
+    {
+      "titol": "Descomposició",
+      "pas": "",
+      "fragments": [
+        "Sumant i restant $B(f(x)-f(a))$ i aplicant la desigualtat triangular, obtenim $\\begin{aligned}\\|g(f(x))-g(f(a))-BA(x-a)\\|&\\leq\\|g(f(x))-g(f(a))-B(f(x)-f(a))\\|\\\\&\\quad+\\|B(f(x)-f(a)-A(x-a))\\|.\\end{aligned}$",
+        "Així, hem establert que el residu de $g\\circ f$ queda fitat per la suma dels residus associats a $g$ i a $f$."
+      ]
+    },
+    {
+      "titol": "Primera estimació",
+      "pas": "",
+      "fragments": [
+        "Prenent $\\eta=1$ en la diferenciabilitat de $f$, existeix $\\rho_3>0$ tal que, si $\\|x-a\\|<\\rho_3$, aleshores $\\|f(x)-f(a)\\|\\leq(\\|A\\|+1)\\|x-a\\|$. Posem $M=\\|A\\|+1>0$.",
+        "Fixat $\\varepsilon>0$, apliquem la diferenciabilitat de $g$ amb $\\eta=\\varepsilon/(2M)$. Si $\\|x-a\\|<\\min\\{\\rho_3,\\rho_2(\\varepsilon/(2M))/M\\}$, llavors $\\|f(x)-f(a)\\|<\\rho_2(\\varepsilon/(2M))$ i $\\|g(f(x))-g(f(a))-B(f(x)-f(a))\\|\\leq\\frac{\\varepsilon}{2M}\\|f(x)-f(a)\\|\\leq\\frac{\\varepsilon}{2}\\|x-a\\|$.",
+        "Així, hem establert que el primer terme de la descomposició és menor o igual que $\\frac{\\varepsilon}{2}\\|x-a\\|$."
+      ]
+    },
+    {
+      "titol": "Estimació final",
+      "pas": "",
+      "fragments": [
+        "Per consistència de la norma matricial, $\\|B(f(x)-f(a)-A(x-a))\\|\\leq\\|B\\|\\,\\|f(x)-f(a)-A(x-a)\\|$. Aplicant la diferenciabilitat de $f$ amb $\\eta=\\varepsilon/(2(\\|B\\|+1))$, si $\\|x-a\\|<\\rho_1(\\varepsilon/(2(\\|B\\|+1)))$, obtenim $\\|B(f(x)-f(a)-A(x-a))\\|\\leq\\frac{\\varepsilon\\|B\\|}{2(\\|B\\|+1)}\\|x-a\\|\\leq\\frac{\\varepsilon}{2}\\|x-a\\|$.",
+        "Triem $0<\\delta<\\min\\{\\rho_3,\\rho_2(\\varepsilon/(2M))/M,\\rho_1(\\varepsilon/(2(\\|B\\|+1)))\\}$. Per a $x\\in\\Omega$ amb $\\|x-a\\|<\\delta$, les dues estimacions anteriors donen $\\|(g\\circ f)(x)-(g\\circ f)(a)-L(x-a)\\|\\leq\\varepsilon\\|x-a\\|$.",
+        "Per tant, $g\\circ f$ és diferenciable en $a$ i $J(g\\circ f)(a)=BA=Jg(f(a))Jf(a)$. Multiplicant les matrius, $\\displaystyle \\frac{\\partial(g\\circ f)_i}{\\partial x_j}(a)=\\sum_{\\ell=1}^m\\frac{\\partial g_i}{\\partial x_\\ell}(f(a))\\frac{\\partial f_\\ell}{\\partial x_j}(a)$, i així hem establert tant la diferenciabilitat de la composició com la fórmula de la seva jacobiana."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. La tria del radi \\(\\rho_2(\\varepsilon/(2M))/M\\) garanteix adequadament que \\(f(x)\\) pertanyi a l'entorn on es pot aplicar l'estimació de diferenciabilitat de \\(g\\). Les dues estimacions del residu permeten concloure la diferenciabilitat amb derivada \\(L=BA\\), i la multiplicació matricial dona la fórmula component a component.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 17139,
+          "input_tokens": 2804,
+          "output_tokens": 2434,
+          "cached_tokens": 2801
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 6854,
+          "input_tokens": 4033,
+          "output_tokens": 601,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446766.0472028
+}

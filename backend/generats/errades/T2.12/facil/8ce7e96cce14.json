@@ -1,0 +1,244 @@
+{
+  "id": "8ce7e96cce14",
+  "exercici": "T2.12",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}^m$ i sigui $(a,b)\\in\\Omega$ tal que $(a-\\eta,a+\\eta)\\times(b-\\eta,b+\\eta)\\subseteq\\Omega$ per a algun $\\eta>0$. Suposem que $\\lim_{(x,y)\\to(a,b)}f(x,y)=L$, que per a tot $x\\in(a-\\eta,a+\\eta)$ existeix $\\lim_{y\\to b}f(x,y)$ i que per a tot $y\\in(b-\\eta,b+\\eta)$ existeix $\\lim_{x\\to a}f(x,y)$.",
+        "Aleshores, $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}^m$ i sigui $(a,b)\\in\\Omega$ tal que $(a-\\eta,a+\\eta)\\times(b-\\eta,b+\\eta)\\subseteq\\Omega$ per a algun $\\eta\\geq 0$. Suposem que $\\lim_{(x,y)\\to(a,b)}f(x,y)=L$, que per a tot $x\\in(a-\\eta,a+\\eta)$ existeix $\\lim_{y\\to b}f(x,y)$ i que per a tot $y\\in(b-\\eta,b+\\eta)$ existeix $\\lim_{x\\to a}f(x,y)$.",
+        "Aleshores, $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "per a algun $\\eta\\geq 0$",
+        "inici": 140,
+        "fi": 164,
+        "tipus": "desigualtat",
+        "explicacio": "Prenem $\\Omega=\\mathbb{R}^2$, $(a,b)=(0,0)$ i $f(x,y)=x^2\\sin(1/y)$ si $y\\neq0$, i $f(x,0)=0$. Amb $\\eta=0$, les hipòtesis sobre els límits unidimensionals són vacues i el límit doble és $0$ perquè $|f(x,y)|\\leq x^2$, però, per a cada $x\\neq0$, no existeix $\\lim_{y\\to0}f(x,y)$; per tant, el límit iterat de la conclusió no està definit.",
+        "correccio": "Els apunts exigeixen que existeixi algun $\\eta>0$, de manera que les hipòtesis sobre els límits unidimensionals siguin vàlides en un entorn no buit de $a$ i de $b$.",
+        "pista": "Desplega la definició de cadascun dels dos límits iterats i anota en quin entorn han d'estar definits els límits interiors. Compara aquest requisit amb els intervals sobre els quals s'han formulat les hipòtesis."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és correcte si se substitueix $\\eta\\geq0$ per $\\eta>0$; tal com està escrit, inclou un cas degenerat que fa falsa la proposició.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a algun $\\eta\\geq 0$",
+            "defensa": "Si $\\eta>0$, les hipòtesis garanteixen els límits interiors en un entorn de $a$ i de $b$, tal com cal. Però s'admet també $\\eta=0$; aleshores els intervals $(a-\\eta,a+\\eta)$ i $(b-\\eta,b+\\eta)$ són buits, de manera que les hipòtesis sobre els límits interiors són vacuament certes i no en garanteixen cap. Per exemple, amb $(a,b)=(0,0)$, $\\Omega=\\mathbb R^2$ i $f(x,y)=x\\sin(1/y)$ si $y\\neq0$ i $f(x,0)=0$, el límit conjunt és $0$, però per a cada $x\\neq0$ no existeix $\\lim_{y\\to0}f(x,y)$. Per tant, el primer límit iterat ni tan sols queda definit. La defensa no aguanta per a $\\eta=0$.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "Cal exigir $\\eta>0$, no $\\eta\\geq0$. En permetre $\\eta=0$, les hipòtesis relatives als límits interiors esdevenen vacuoses i la conclusió del fragment 2 no està garantida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16829,
+              "input_tokens": 4452,
+              "output_tokens": 1776,
+              "cached_tokens": 4328
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5322,
+              "input_tokens": 2339,
+              "output_tokens": 624,
+              "cached_tokens": 2051
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Les hipòtesis anteriors són equivalents a afirmar que $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$.",
+                "defensa": "De les hipòtesis sí que se segueix la igualtat dels límits iterats, però cal comprovar també el sentit recíproc exigit per «són equivalents». Aquest sentit és fals. Per exemple, per a $f(x,y)=\\frac{xy}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$, amb $a=b=0$ i $L=0$, existeixen tots els límits de les seccions i els dos límits iterats valen $0$. Tanmateix, el límit conjunt no existeix: sobre $y=x$ la funció val $1/2$, mentre que sobre $y=0$ val $0$. Per tant, la defensa de l'equivalència no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La proposició dels apunts estableix només que les hipòtesis impliquen que ambdós límits iterats són iguals a $L$; no afirma l'equivalència. El recíproc és fals, perquè l'existència i la coincidència dels límits iterats no garanteixen l'existència del límit conjunt."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5018,
+              "input_tokens": 1315,
+              "output_tokens": 410,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'enunciar només la conseqüència de les hipòtesis, però s'hi afirma també el recíproc. Confondre una implicació amb una equivalència és possible en formular un teorema, tot i que aquí resulta una sobreafirmació una mica forçada.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Les hipòtesis anteriors són equivalents a afirmar que $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L=\\lim_{y\\to b}\\lim_{x\\to a}f(x,y)$») és artificial: El pas havia d'enunciar només la conseqüència de les hipòtesis, però s'hi afirma també el recíproc. Confondre una implicació amb una equivalència és possible en formular un teorema, tot i que aquí resulta una sobreafirmació una mica forçada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7811,
+              "input_tokens": 4452,
+              "output_tokens": 828,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8720,
+              "input_tokens": 2335,
+              "output_tokens": 855,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per a algun $\\eta\\geq 0$",
+                "defensa": "Si $\\eta>0$, les hipòtesis garanteixen els límits interiors en un entorn de $a$ i de $b$, tal com cal. Però s'admet també $\\eta=0$; aleshores els intervals $(a-\\eta,a+\\eta)$ i $(b-\\eta,b+\\eta)$ són buits, de manera que les hipòtesis sobre els límits interiors són vacuament certes i no en garanteixen cap. Per exemple, amb $(a,b)=(0,0)$, $\\Omega=\\mathbb R^2$ i $f(x,y)=x\\sin(1/y)$ si $y\\neq0$ i $f(x,0)=0$, el límit conjunt és $0$, però per a cada $x\\neq0$ no existeix $\\lim_{y\\to0}f(x,y)$. Per tant, el primer límit iterat ni tan sols queda definit. La defensa no aguanta per a $\\eta=0$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Cal exigir $\\eta>0$, no $\\eta\\geq0$. En permetre $\\eta=0$, les hipòtesis relatives als límits interiors esdevenen vacuoses i la conclusió del fragment 2 no està garantida."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4187,
+              "input_tokens": 1270,
+              "output_tokens": 235,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas fixa un radi per garantir un entorn rectangular de $(a,b)$ on existeixen els límits parcials; és força típic que un alumne escrigui \\(\\eta\\geq 0\\) per descuit, sense advertir que \\(\\eta=0\\) fa buits els intervals i torna vacuoses les hipòtesis corresponents.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8951,
+              "input_tokens": 4452,
+              "output_tokens": 957,
+              "cached_tokens": 4328
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10763,
+              "input_tokens": 2333,
+              "output_tokens": 1201,
+              "cached_tokens": 2051
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "que existeix $x\\in(a-\\eta,a+\\eta)$ tal que existeix $\\lim_{y\\to b}f(x,y)$",
+                "defensa": "Es podria intentar defensar que l'existència del límit doble força els límits verticals, però això no és cert per a cada $x$ fix diferent de $a$. Per exemple, prenent $a=b=0$, $L=0$ i $f(x,y)=x\\sin(1/y)$ si $y\\neq0$, i $f(x,0)=0$, es té $|f(x,y)|\\leq |x|$ i, per tant, $\\lim_{(x,y)\\to(0,0)}f(x,y)=0$. El límit vertical existeix per a $x=0$, però no existeix per a cap $x\\neq0$. En canvi, per a tot $y$, $\\lim_{x\\to0}f(x,y)=0$. Així, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi necessària «per a tot $x\\in(a-\\eta,a+\\eta)$» per «existeix $x\\in(a-\\eta,a+\\eta)$». Amb aquesta hipòtesi afeblida, la funció $g(x)=\\lim_{y\\to b}f(x,y)$ pot no estar definida en cap entorn de $a$, de manera que el primer límit iterat ni tan sols ha d'estar definit."
+              },
+              {
+                "fragment": 2,
+                "cita": "$\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L$",
+                "defensa": "En l'exemple $f(x,y)=x\\sin(1/y)$ per a $y\\neq0$ i $f(x,0)=0$, totes les hipòtesis escrites al fragment 1 es compleixen, però $\\lim_{y\\to0}f(x,y)$ no existeix quan $x\\neq0$. Per tant, no es pot formar en un entorn de $0$ la funció interior necessària per calcular $\\lim_{x\\to0}\\lim_{y\\to0}f(x,y)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió sobre el primer límit iterat deixa d'estar justificada —i aquest límit pot no estar definit— com a conseqüència de l'afebliment erroni de la hipòtesi del fragment 1. El segon límit iterat sí que queda cobert per la hipòtesi universal sobre $y$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3864,
+              "input_tokens": 1287,
+              "output_tokens": 298,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "L'enunciat havia de garantir l'existència del límit interior per a cada $x$ proper a $a$, perquè després se'n pugui prendre el límit quan $x\\to a$. Canviar $\\forall x$ per $\\exists x$ és una confusió de quantificadors possible, però força poc natural, ja que ni tan sols permet definir el primer límit iterat en un entorn de $a$.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («existeix $x\\in(a-\\eta,a+\\eta)$ tal que existeix $\\lim_{y\\to b}f(x,y)$») és artificial: L'enunciat havia de garantir l'existència del límit interior per a cada $x$ proper a $a$, perquè després se'n pugui prendre el límit quan $x\\to a$. Canviar $\\forall x$ per $\\exists x$ és una confusió de quantificadors possible, però força poc natural, ja que ni tan sols permet definir el primer límit iterat en un entorn de $a$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Reducció inicial",
+      "pas": "",
+      "fragments": [
+        "N'hi ha prou de demostrar la primera igualtat en el cas $m=1$. En efecte, la segona s'obté intercanviant $x$ amb $y$, i, si $f=(f_1,\\ldots,f_m)$, el resultat vectorial se segueix aplicant el cas escalar a cada coordenada: $\\lim g_j(x)=L_j$ per a $j=1,\\ldots,m$ implica $\\lim g(x)=L$.",
+        "Així, ha quedat establert que és suficient provar $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L$ per a una funció escalar."
+      ]
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Definim $g(x):=\\lim_{y\\to b}f(x,y)$ per a $x\\in(a-\\eta,a+\\eta)$. Donat $\\epsilon>0$, de $\\lim_{(x,y)\\to(a,b)}f(x,y)=L$ es dedueix que existeix $\\delta_1=\\delta_1(\\epsilon/2)>0$, que podem prendre menor o igual que $\\eta$, tal que $0<\\|(x,y)-(a,b)\\|<\\delta_1$ implica $|f(x,y)-L|<\\epsilon/2$.",
+        "D'altra banda, per a cada $x\\in(a-\\eta,a+\\eta)$, l'existència de $g(x)$ proporciona un $\\delta_2=\\delta_2(\\epsilon/2,x)>0$ tal que $0<|y-b|<\\delta_2$ implica $|f(x,y)-g(x)|<\\epsilon/2$. Per tant, han quedat establertes les dues estimacions que s'utilitzaran."
+      ]
+    },
+    {
+      "titol": "Elecció dels paràmetres",
+      "pas": "",
+      "fragments": [
+        "Prenem $\\displaystyle \\delta=\\frac{\\delta_1}{\\sqrt{2}}$. Si $|x-a|<\\delta$, aleshores $x\\in(a-\\eta,a+\\eta)$ i podem escollir $y\\neq b$ de manera que $\\displaystyle |y-b|<\\min\\left\\{\\delta_2(\\epsilon/2,x),\\frac{\\delta_1}{\\sqrt{2}}\\right\\}$.",
+        "Amb aquesta elecció, $\\displaystyle \\|(x,y)-(a,b)\\|=\\sqrt{(x-a)^2+(y-b)^2}<\\sqrt{\\frac{\\delta_1^2}{2}+\\frac{\\delta_1^2}{2}}=\\delta_1$. Així, ha quedat establert que les dues estimacions anteriors són simultàniament aplicables."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Per la desigualtat triangular, $\\displaystyle |g(x)-L|\\leq |g(x)-f(x,y)|+|f(x,y)-L|<\\frac{\\epsilon}{2}+\\frac{\\epsilon}{2}=\\epsilon$. Per tant, $\\lim_{x\\to a}g(x)=L$, és a dir, $\\displaystyle \\lim_{x\\to a}\\lim_{y\\to b}f(x,y)=L$.",
+        "Intercanviant els papers de $x$ i $y$ s'obté igualment $\\displaystyle \\lim_{y\\to b}\\lim_{x\\to a}f(x,y)=L$, i l'argument coordenada a coordenada dona el resultat per a $m\\geq1$. Així, han quedat establertes les dues igualtats afirmades."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. La tria de \\(y\\neq b\\) permet aplicar rigorosament el límit unidimensional, i les reduccions per simetria i coordenades justifiquen els dos límits iterats per a \\(m\\geq 1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 14773,
+          "input_tokens": 1639,
+          "output_tokens": 1954,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 6089,
+          "input_tokens": 2517,
+          "output_tokens": 497,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446496.760699
+}

@@ -1,0 +1,99 @@
+{
+  "id": "db8ef1d39ed1",
+  "exercici": "t3-25a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat i jacobiana de $G$",
+      "pas": "jacobiana_G",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable, i les components de $G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$ tenen derivades parcials contínues en $\\mathbb{R}^+\\times(0,2\\pi)$, el Teorema 18 del Tema 3 garanteix que $G$ també és diferenciable.",
+        "Calculant les derivades de les dues components respecte de $r$ i $\\varphi$, obtenim $JG(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$. Per tant, $f$ i $G$ són diferenciables i es pot aplicar la regla de la cadena a $F=f\\circ G$."
+      ]
+    },
+    {
+      "titol": "Primeres fórmules",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$, és a dir, $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$, on les parcials de $f$ s'avaluen a $(x,y)=(r\\cos\\varphi,r\\sin\\varphi)$.",
+        "Multiplicant les matrius, resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Així, queden demostrades les dues primeres relacions, amb les parcials de $F$ avaluades a $(r,\\varphi)$."
+      ],
+      "fragments_errats": [
+        "Per la regla de la cadena, $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$, és a dir, $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$, on les parcials de $f$ s'avaluen a $(x,y)=(r\\cos\\varphi,r\\sin\\varphi)$.",
+        "Multiplicant les matrius, resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Així, queden demostrades les dues primeres relacions, amb les parcials de $F$ avaluades a $(r,\\varphi)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$\\frac{\\partial F}{\\partial\\varphi}=-\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$",
+        "inici": 150,
+        "fi": 270,
+        "tipus": "calcul",
+        "explicacio": "En multiplicar la fila de $Jf$ per la segona columna de $JG$, el primer terme és $\\frac{\\partial f}{\\partial x}(-r\\sin\\varphi)$ i conserva el factor $r$. Per exemple, si $f(x,y)=x$, aleshores $F(r,\\varphi)=r\\cos\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\sin\\varphi$, no $-\\sin\\varphi$.",
+        "correccio": "Cal escriure $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$.",
+        "pista": "Refés la multiplicació de la fila de $Jf$ per cadascuna de les columnes de $JG$, escrivint explícitament els dos productes de cada component. Compara després els factors que apareixen amb les dues fórmules obtingudes."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\frac{\\partial F}{\\partial\\varphi}=-\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$",
+            "gravetat": "error",
+            "explicacio": "En multiplicar la fila de $Jf$ per la segona columna de $JG$, el primer terme és $\\frac{\\partial f}{\\partial x}(-r\\sin\\varphi)$ i conserva el factor $r$. Per exemple, si $f(x,y)=x$, aleshores $F(r,\\varphi)=r\\cos\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\sin\\varphi$, no $-\\sin\\varphi$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aïllar les parcials de $f$",
+      "pas": "invertir",
+      "fragments": [
+        "Aquestes dues igualtats formen un sistema lineal en $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$, i la seva matriu té determinant $r\\cos^2\\varphi+r\\sin^2\\varphi=r$. Com que $r>0$ en el domini de $G$, el sistema és invertible.",
+        "Multiplicant la primera equació per $r\\cos\\varphi$, la segona per $\\sin\\varphi$ i restant, s'obté $r\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\sin\\varphi\\frac{\\partial F}{\\partial\\varphi}=r\\frac{\\partial f}{\\partial x}$. De manera anàloga, multiplicant la primera per $r\\sin\\varphi$, la segona per $\\cos\\varphi$ i sumant, obtenim $r\\sin\\varphi\\frac{\\partial F}{\\partial r}+\\cos\\varphi\\frac{\\partial F}{\\partial\\varphi}=r\\frac{\\partial f}{\\partial y}$.",
+        "Per tant, $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$ i $\\frac{\\partial f}{\\partial y}=\\sin\\varphi\\frac{\\partial F}{\\partial r}+\\frac{\\cos\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$."
+      ]
+    },
+    {
+      "titol": "Passar a $x$, $y$",
+      "pas": "cartesianes",
+      "fragments": [
+        "De $x=r\\cos\\varphi$ i $y=r\\sin\\varphi$ se segueix que $r=\\sqrt{x^2+y^2}$, $\\cos\\varphi=\\frac{x}{\\sqrt{x^2+y^2}}$ i $\\sin\\varphi=\\frac{y}{\\sqrt{x^2+y^2}}$. A més, $\\frac{\\sin\\varphi}{r}=\\frac{y}{x^2+y^2}$ i $\\frac{\\cos\\varphi}{r}=\\frac{x}{x^2+y^2}$.",
+        "Substituint aquestes expressions en les fórmules anteriors, obtenim $\\frac{\\partial f}{\\partial x}=\\frac{\\partial F}{\\partial r}\\frac{x}{\\sqrt{x^2+y^2}}-\\frac{\\partial F}{\\partial\\varphi}\\frac{y}{x^2+y^2}$ i $\\frac{\\partial f}{\\partial y}=\\frac{\\partial F}{\\partial r}\\frac{y}{\\sqrt{x^2+y^2}}+\\frac{\\partial F}{\\partial\\varphi}\\frac{x}{x^2+y^2}$. Per tant, aquestes són les relacions demanades en coordenades cartesianes."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica la diferenciabilitat de les funcions, aplica la regla de la cadena amb l'ordre correcte de les jacobianes, especifica els punts d'avaluació, comprova la invertibilitat mitjançant el determinant i obté correctament totes les relacions demanades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8156,
+          "input_tokens": 4290,
+          "output_tokens": 1311,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1483,
+          "input_tokens": 5181,
+          "output_tokens": 91,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446977.2507482
+}

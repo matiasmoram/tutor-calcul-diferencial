@@ -1,0 +1,97 @@
+{
+  "id": "1afd740043e0",
+  "exercici": "t2-10",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fora de la circumferència",
+      "pas": "fora_cercle",
+      "fragments": [
+        "Considerem $U=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2\\neq1\\}=\\{x^2+y^2<1\\}\\cup\\{x^2+y^2>1\\}$. Pel Corol·lari 18 del Tema 2, aquests dos conjunts són oberts i, per tant, $U$ també és obert.",
+        "En $U$, la funció coincideix amb el quocient dels polinomis $x^3y$ i $x^2+y^2-1$, i el denominador no s'hi anul·la. Per la Proposició 20 del Tema 2, $f$ és contínua a cada punt de $U$; així, $f$ és contínua a $\\{x^2+y^2\\neq1\\}$."
+      ]
+    },
+    {
+      "titol": "Punts de la circumferència amb numerador no nul",
+      "pas": "punts_generics",
+      "fragments": [
+        "Sigui $(a,b)$ un punt tal que $a^2+b^2=1$ i $ab\\neq0$, i acostem-nos-hi pel camí $(x,y)=((1+t)a,(1+t)b)$, amb $t\\to0$ i $t\\neq0$. Aleshores $x^2+y^2-1=(1+t)^2(a^2+b^2)-1=t(2+t)$ i $x^3y=(1+t)^4a^3b$.",
+        "Sobre aquest camí obtenim $f((1+t)a,(1+t)b)=\\frac{(1+t)^4a^3b}{t(2+t)}$. Com que $a^3b\\neq0$, aquesta expressió no és fitada quan $t\\to0$ i, pel criteri de límits per camins, $f$ no és contínua en cap punt de la circumferència amb $ab\\neq0$."
+      ],
+      "fragments_errats": [
+        "Sigui $(a,b)$ un punt tal que $a^2+b^2=1$ i $ab\\neq0$, i acostem-nos-hi pel camí $(x,y)=((1+t)a,(1+t)b)$, amb $t\\to0$ i $t\\neq0$. Aleshores $x^2+y^2-1=(1+t)^2(a^2+b^2)-1=t(2+t)$ i $x^3y=(1+t)^3a^3b$.",
+        "Sobre aquest camí obtenim $f((1+t)a,(1+t)b)=\\frac{(1+t)^3a^3b}{t(2+t)}$. Com que $a^3b\\neq0$, aquesta expressió no és fitada quan $t\\to0$ i, pel criteri de límits per camins, $f$ no és contínua en cap punt de la circumferència amb $ab\\neq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$x^3y=(1+t)^3a^3b$",
+        "inici": 180,
+        "fi": 198,
+        "tipus": "calcul",
+        "explicacio": "El factor $1+t$ també apareix en $y=(1+t)b$: $x^3y=(1+t)^3a^3\\cdot(1+t)b=(1+t)^4a^3b$. Per exemple, amb $a=b=\\frac{1}{\\sqrt2}$ i $t=1$, el punt és $(\\sqrt2,\\sqrt2)$ i $x^3y=4$, mentre que la fórmula escrita dona $8\\cdot\\frac14=2$. La conclusió que $f$ no és contínua en aquests punts és certa, però el càlcul no.",
+        "correccio": "Cal escriure $x^3y=(1+t)^4a^3b$ i, per tant, $f((1+t)a,(1+t)b)=\\frac{(1+t)^4a^3b}{t(2+t)}$.",
+        "pista": "Substitueix el camí en el numerador i en el denominador de $f$ per separat, sense saltar-te cap factor. Pots comprovar-ho donant un valor concret a $a$, $b$ i $t$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$x^3y=(1+t)^3a^3b$",
+            "gravetat": "error",
+            "explicacio": "El factor $1+t$ també apareix en $y=(1+t)b$: $x^3y=(1+t)^3a^3\\cdot(1+t)b=(1+t)^4a^3b$. Per exemple, amb $a=b=\\frac{1}{\\sqrt2}$ i $t=1$, el punt és $(\\sqrt2,\\sqrt2)$ i $x^3y=4$, mentre que la fórmula escrita dona $8\\cdot\\frac14=2$. La conclusió que $f$ no és contínua en aquests punts és certa, però el càlcul no."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els quatre punts on el numerador s'anul·la",
+      "pas": "punts_especials",
+      "fragments": [
+        "Els punts de $x^2+y^2=1$ on $x^3y=0$ són $(1,0)$, $(-1,0)$, $(0,1)$ i $(0,-1)$. Per a $y\\neq0$ tenim $f(1,y)=\\frac{y}{y^2}=\\frac1y$ i $f(-1,y)=\\frac{-y}{y^2}=-\\frac1y$, de manera que $f$ no és fitada quan ens acostem a $(1,0)$ o a $(-1,0)$.",
+        "Per acostar-nos a $(0,1)$ prenem $y=\\sqrt{1-x^2+x^4}$; llavors $x^2+y^2-1=x^4$ i $f(x,y)=\\frac{x^3y}{x^4}=\\frac{y}{x}$, que no és fitada quan $x\\to0$. Anàlogament, amb $y=-\\sqrt{1-x^2+x^4}$ obtenim el mateix comportament en valor absolut prop de $(0,-1)$; per tant, $f$ no és contínua en cap dels quatre punts especials."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "conclusio",
+      "fragments": [
+        "Hem provat que $f$ és contínua quan $x^2+y^2\\neq1$, mentre que és discontínua tant als punts de la circumferència amb $ab\\neq0$ com als quatre punts on el numerador s'anul·la. Així, $f$ és contínua exactament a $\\mathbb{R}^2\\setminus S$, on $S=\\{(x,y):x^2+y^2=1\\}$, i és discontínua a tots els punts de $S$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica la continuïtat fora de la circumferència mitjançant l'àlgebra de funcions contínues i demostra la discontinuïtat en tots els punts de la circumferència amb camins adequats, inclosos els quatre punts on també s'anul·la el numerador.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8896,
+          "input_tokens": 2770,
+          "output_tokens": 1138,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2353,
+          "input_tokens": 3330,
+          "output_tokens": 194,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446584.550115
+}

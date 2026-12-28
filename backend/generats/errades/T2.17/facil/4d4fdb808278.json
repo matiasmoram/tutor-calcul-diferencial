@@ -1,0 +1,108 @@
+{
+  "id": "4d4fdb808278",
+  "exercici": "T2.17",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq M\\to N$.",
+        "Són equivalents: (a) $f$ és contínua en $\\Omega$; (b) per a tota successió convergent $(x_n)_n\\subseteq\\Omega$ tal que $\\lim_{n\\to\\infty}x_n=x_0\\in\\Omega$, es té $\\lim_{n\\to\\infty}f(x_n)=f(x_0)$; (c) per a tot obert $V\\subseteq N$, existeix un obert $U\\subseteq M$ tal que $f^{-1}(V)=U\\cap\\Omega$; (d) per a tot tancat $E\\subseteq N$, existeix un tancat $D\\subseteq M$ tal que $f^{-1}(E)=D\\cap\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq M\\to N$.",
+        "Són equivalents: (a) $f$ és contínua en $\\Omega$; (b) per a tota successió convergent $(x_n)_n\\subseteq\\Omega$ tal que $\\lim_{n\\to\\infty}x_n=x_0\\in\\Omega$, es té $\\lim_{n\\to\\infty}f(x_n)=f(x_0)$; (c) per a tot obert $U\\subseteq M$, la imatge $f(U\\cap\\Omega)$ és un obert de $N$; (d) per a tot tancat $E\\subseteq N$, existeix un tancat $D\\subseteq M$ tal que $f^{-1}(E)=D\\cap\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per a tot obert $U\\subseteq M$, la imatge $f(U\\cap\\Omega)$ és un obert de $N$",
+        "inici": 200,
+        "fi": 277,
+        "tipus": "implicacio",
+        "explicacio": "La continuïtat es caracteritza amb antiimatges d'oberts, no amb imatges. Per exemple, $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$, és contínua i compleix (b) i (d), però $f((-1,1))=[0,1)$ no és un obert de $\\mathbb{R}$. Per tant, (c) no és equivalent a les altres condicions.",
+        "correccio": "Els apunts diuen a (c) que, per a tot obert $V\\subseteq N$, existeix un obert $U\\subseteq M$ tal que $f^{-1}(V)=U\\cap\\Omega$.",
+        "pista": "Tria un parell de funcions contínues de $\\mathbb{R}$ en $\\mathbb{R}$, una de monòtona i una que no ho sigui, i comprova quines de les quatre condicions compleix cadascuna."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a tot obert $U\\subseteq M$, la imatge $f(U\\cap\\Omega)$ és un obert de $N$",
+            "gravetat": "error",
+            "explicacio": "La continuïtat es caracteritza amb antiimatges d'oberts, no amb imatges. Per exemple, $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$, és contínua i compleix (b) i (d), però $f((-1,1))=[0,1)$ no és un obert de $\\mathbb{R}$. Per tant, (c) no és equivalent a les altres condicions."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem (a) i sigui $(x_n)_n\\subseteq\\Omega$ una successió tal que $x_n\\to x_0\\in\\Omega$. Si $x_0$ és aïllat en $\\Omega$, existeix $r>0$ tal que $B(x_0,r)\\cap\\Omega=\\{x_0\\}$; com que $x_n\\to x_0$, per a $n$ prou gran tenim $x_n=x_0$ i, per tant, $f(x_n)=f(x_0)$.",
+        "Si $x_0$ no és aïllat, la continuïtat de $f$ en $x_0$ implica que, per a tot $\\epsilon>0$, existeix $\\delta>0$ tal que $x\\in\\Omega$ i $d(x,x_0)<\\delta$ comporten $d(f(x),f(x_0))<\\epsilon$. Com que $x_n\\to x_0$, existeix $n_0$ tal que $d(x_n,x_0)<\\delta$ per a tot $n\\geq n_0$, i així $d(f(x_n),f(x_0))<\\epsilon$; per tant, $f(x_n)\\to f(x_0)$ i queda establerta (a)$\\Rightarrow$(b)."
+      ]
+    },
+    {
+      "titol": "Segona implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem (b) i sigui $E\\subseteq N$ tancat. Prenem $D=\\overline{f^{-1}(E)}$, que és tancat en $M$, i observem immediatament que $f^{-1}(E)\\subseteq D\\cap\\Omega$.",
+        "Per a la inclusió inversa, sigui $x_0\\in D\\cap\\Omega=\\overline{f^{-1}(E)}\\cap\\Omega$. Per la caracterització seqüencial de l'adherència, existeix una successió $(x_n)_n\\subseteq f^{-1}(E)$ tal que $x_n\\to x_0$.",
+        "Per (b), $f(x_n)\\to f(x_0)$; com que $f(x_n)\\in E$ per a tot $n$ i $E$ és tancat, resulta $f(x_0)\\in E$, és a dir, $x_0\\in f^{-1}(E)$. Així, $f^{-1}(E)=D\\cap\\Omega$, i queda establerta (b)$\\Rightarrow$(d)."
+      ]
+    },
+    {
+      "titol": "Tercera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem (d) i sigui $V\\subseteq N$ obert. Aleshores $V^c=N\\setminus V$ és tancat i existeix un tancat $D\\subseteq M$ tal que $f^{-1}(V^c)=D\\cap\\Omega$.",
+        "Prenent complements relatius a $\\Omega$, obtenim $f^{-1}(V)=\\Omega\\setminus f^{-1}(V^c)=\\Omega\\setminus(D\\cap\\Omega)=D^c\\cap\\Omega$. Com que $U:=D^c$ és obert en $M$, queda establerta (d)$\\Rightarrow$(c)."
+      ]
+    },
+    {
+      "titol": "Quarta implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem (c) i fixem $x_0\\in\\Omega$. Si $x_0$ és aïllat en $\\Omega$, existeix $\\delta>0$ tal que $B(x_0,\\delta)\\cap\\Omega=\\{x_0\\}$, de manera que $d(f(x),f(x_0))=0$ sempre que $x\\in\\Omega$ i $d(x,x_0)<\\delta$.",
+        "Si $x_0$ no és aïllat, donat $\\epsilon>0$, prenem l'obert $V=B(f(x_0),\\epsilon)\\subseteq N$. Per (c), existeix un obert $U\\subseteq M$ tal que $f^{-1}(V)=U\\cap\\Omega$; com que $x_0\\in f^{-1}(V)$, tenim $x_0\\in U$ i existeix $\\delta>0$ tal que $B(x_0,\\delta)\\subseteq U$.",
+        "Si $x\\in\\Omega$ i $d(x,x_0)<\\delta$, aleshores $x\\in U\\cap\\Omega=f^{-1}(V)$ i, per tant, $d(f(x),f(x_0))<\\epsilon$. Així, $f$ és contínua en tot punt de $\\Omega$, i queda establerta (c)$\\Rightarrow$(a), cosa que completa l'equivalència."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts i la demostració estableix correctament totes les implicacions. Les petites diferències de redacció són reformulacions equivalents; en particular, en el cas d'un punt aïllat s'indica correctament que la successió és eventualment constant.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 10760,
+          "input_tokens": 2520,
+          "output_tokens": 1725,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2501,
+          "input_tokens": 3683,
+          "output_tokens": 162,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446480.5451918
+}

@@ -1,0 +1,90 @@
+{
+  "id": "38ce3271bc11",
+  "exercici": "t2-16a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Successió minimitzant",
+      "pas": "successio_minimitzant",
+      "fragments": [
+        "Suposem que $A$ i $B$ són no buits i posem $\\delta=d(A,B)=\\inf\\{d(a,b)\\mid a\\in A,\\ b\\in B\\}$. Per a cada $k\\geq 1$, el nombre $\\delta+\\frac{1}{k}$ no és una fita inferior del conjunt de distàncies, i per això existeixen $a_k\\in A$ i $b_k\\in B$ tals que $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$.",
+        "Com que $0\\leq d(a_k,b_k)-\\delta<\\frac{1}{k}$ i $\\frac{1}{k}\\to0$, pel teorema del sandvitx tenim $d(a_k,b_k)\\to\\delta$. Per tant, hem construït una successió de parelles $(a_k,b_k)\\in A\\times B$ tal que $d(a_k,b_k)\\to d(A,B)$."
+      ]
+    },
+    {
+      "titol": "Extreure parcials convergents",
+      "pas": "parcials",
+      "fragments": [
+        "Com que $A$ és compacte, pel teorema de Bolzano-Weierstrass és seqüencialment compacte; així, existeix una parcial $(a_{k_j})_j$ i un punt $a_0\\in A$ tals que $a_{k_j}\\to a_0$. Considerem ara la successió corresponent $(b_{k_j})_j\\subseteq B$.",
+        "Com que $B$ també és compacte, podem extreure una nova parcial $(b_{k_{j_l}})_l$ que convergeix a algun $b_0\\in B$. Alhora, $(a_{k_{j_l}})_l$, com a parcial d'una successió que convergeix a $a_0$, també satisfà $a_{k_{j_l}}\\to a_0$; per tant, reanomenant els índexs, tenim una parcial comuna amb $a_{k_j}\\to a_0$ i $b_{k_j}\\to b_0$."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és compacte, pel teorema de Bolzano-Weierstrass és seqüencialment compacte; així, existeix una parcial $(a_{k_j})_j$ i un punt $a_0\\in A$ tals que $a_{k_j}\\to a_0$.",
+        "Com que $B$ també és compacte, existeix una parcial $(b_{l_j})_j$ de $(b_k)_k$ i un punt $b_0\\in B$ tals que $b_{l_j}\\to b_0$. Amb aquestes dues parcials, reanomenant els índexs, tenim una parcial comuna amb $a_{k_j}\\to a_0$ i $b_{k_j}\\to b_0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Amb aquestes dues parcials, reanomenant els índexs, tenim una parcial comuna",
+        "inici": 127,
+        "fi": 203,
+        "tipus": "logica",
+        "explicacio": "Les dues parcials s'han triat per separat i els índexs $k_j$ i $l_j$ poden no coincidir mai. Per exemple, si $A=B=\\{0,1\\}$ i $a_k=b_k$ val $1$ quan $k$ és parell i $0$ quan és senar, els termes parells donen $a_{k_j}\\to1$ i els senars donen $b_{l_j}\\to0$, però no hi ha cap parcial comuna amb aquests dos límits. Que existeix una parcial comuna on convergeixen totes dues successions és cert, però s'ha d'obtenir d'una altra manera.",
+        "correccio": "Cal extreure la segona parcial de $(b_{k_j})_j$, és a dir, dels mateixos índexs: s'obté $b_{k_{j_l}}\\to b_0$ i, com que $(a_{k_{j_l}})_l$ és una parcial de $(a_{k_j})_j$, també $a_{k_{j_l}}\\to a_0$.",
+        "pista": "Escriu els primers índexs de cadascuna de les parcials en un cas concret, amb $A=B=\\{0,1\\}$. De quina successió s'ha extret cada parcial?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Amb aquestes dues parcials, reanomenant els índexs, tenim una parcial comuna",
+            "gravetat": "error",
+            "explicacio": "Les dues parcials s'han triat per separat i els índexs $k_j$ i $l_j$ poden no coincidir mai. Per exemple, si $A=B=\\{0,1\\}$ i $a_k=b_k$ val $1$ quan $k$ és parell i $0$ quan és senar, els termes parells donen $a_{k_j}\\to1$ i els senars donen $b_{l_j}\\to0$, però no hi ha cap parcial comuna amb aquests dos límits. Que existeix una parcial comuna on convergeixen totes dues successions és cert, però s'ha d'obtenir d'una altra manera."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Passar al límit",
+      "pas": "pas_al_limit",
+      "fragments": [
+        "Per la desigualtat triangular, per a qualssevol $a,a',b,b'\\in\\mathbb{R}^n$ es compleix $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Aplicant-la a les parelles $(a_{k_j},b_{k_j})$ i $(a_0,b_0)$, obtenim $|d(a_{k_j},b_{k_j})-d(a_0,b_0)|\\leq d(a_{k_j},a_0)+d(b_{k_j},b_0)\\to0$.",
+        "Així, $d(a_{k_j},b_{k_j})\\to d(a_0,b_0)$; però aquesta successió també tendeix a $\\delta$, perquè és una parcial de $(d(a_k,b_k))_k$. Per la unicitat del límit, $d(a_0,b_0)=\\delta=d(A,B)$ i, per tant, existeixen $a_0\\in A$ i $b_0\\in B$ en què s'assoleix la distància entre els dos compactes."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Construeix una successió minimitzant mitjançant la propietat de l'ínfim, extreu adequadament una subsuccessió comuna emprant la compacitat seqüencial de tots dos conjunts, justifica la continuïtat de la distància amb la desigualtat triangular i conclou per unicitat del límit que la distància s'assoleix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5246,
+          "input_tokens": 2452,
+          "output_tokens": 810,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2040,
+          "input_tokens": 2929,
+          "output_tokens": 111,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446625.693131
+}

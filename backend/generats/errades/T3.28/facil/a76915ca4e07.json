@@ -1,0 +1,232 @@
+{
+  "id": "a76915ca4e07",
+  "exercici": "T3.28",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert pre-convex $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert pre-convex $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és nul·la a $\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f$ és nul·la a $\\Omega$",
+        "inici": 47,
+        "fi": 71,
+        "tipus": "conclusio",
+        "explicacio": "La nul·litat de la jacobiana només força que la funció sigui constant, no que aquesta constant sigui zero. Per exemple, amb $n=m=1$, $\\Omega=\\mathbb{R}$ i $f(x)=1$, tenim $Jf(x)=0$ per a tot $x$, però $f$ no és nul·la.",
+        "correccio": "Els apunts conclouen que $f$ és constant a $\\Omega$.",
+        "pista": "Aplica el teorema del valor mitjà a un segment contingut en $\\Omega$ i escriu què en resulta quan $Jf=0$. Quines funcions compleixen la igualtat que has obtingut?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat conserva correctament les hipòtesis, però substitueix la conclusió de constància per la conclusió estrictament més forta i falsa que $f$ és nul·la.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "aleshores $f$ és nul·la a $\\Omega$.",
+            "defensa": "De la hipòtesi $Jf(a)=0$ per a tot $a\\in\\Omega$ només es pot deduir que $f$ és constant en cada component connectada adequadament; com que $\\Omega$ és pre-convex, se'n dedueix que és constant a tot $\\Omega$. No es pot deduir que aquesta constant sigui zero: per exemple, qualsevol funció constant $f(x)=c$ amb $c\\neq 0$ té jacobiana nul·la. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió correcta és que $f$ és constant a $\\Omega$, no que sigui nul·la. La nul·litat exigiria una hipòtesi addicional, com ara $f(a_0)=0$ en algun punt $a_0\\in\\Omega$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 4570,
+              "input_tokens": 3841,
+              "output_tokens": 406,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 2537,
+              "input_tokens": 1984,
+              "output_tokens": 285,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aleshores $f$ és nul·la a $\\Omega$.",
+                "defensa": "De la hipòtesi $Jf(a)=0$ per a tot $a\\in\\Omega$ només es pot deduir que $f$ és constant en cada component connectada adequadament; com que $\\Omega$ és pre-convex, se'n dedueix que és constant a tot $\\Omega$. No es pot deduir que aquesta constant sigui zero: per exemple, qualsevol funció constant $f(x)=c$ amb $c\\neq 0$ té jacobiana nul·la. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f$ és constant a $\\Omega$, no que sigui nul·la. La nul·litat exigiria una hipòtesi addicional, com ara $f(a_0)=0$ en algun punt $a_0\\in\\Omega$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2926,
+              "input_tokens": 1033,
+              "output_tokens": 194,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas extreu la conclusió de la hipòtesi $Jf=0$; confondre «derivada nul·la» amb «funció nul·la», en lloc de «funció constant», és un error molt típic i coherent amb el fil de l'enunciat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7795,
+              "input_tokens": 3841,
+              "output_tokens": 788,
+              "cached_tokens": 3717
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 2770,
+              "input_tokens": 1982,
+              "output_tokens": 292,
+              "cached_tokens": 1819
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $Jf(a)=0$ per a algun $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$.",
+                "defensa": "La hipòtesi només imposa que la jacobiana s'anul·li en un punt. Això no força la constància: per exemple, amb $n=m=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^2$, tenim $Jf(0)=f'(0)=0$, però $f$ no és constant. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït el quantificador universal de la hipòtesi correcta, $Jf(a)=0$ per a tot $a\\in\\Omega$, per l'existencial «per a algun $a\\in\\Omega$». Amb aquesta hipòtesi afeblida, la conclusió és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2459,
+              "input_tokens": 1037,
+              "output_tokens": 174,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la hipòtesi necessària per deduir que la funció és constant. Confondre que el jacobià s'anul·li en un punt amb el fet que s'anul·li a tot el domini és un error conceptual força habitual.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6371,
+              "input_tokens": 3842,
+              "output_tokens": 708,
+              "cached_tokens": 3717
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5607,
+              "input_tokens": 1978,
+              "output_tokens": 694,
+              "cached_tokens": 1819
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+                "defensa": "Es podria intentar que el fet que $\\Omega$ sigui obert fos suficient per connectar dos punts mitjançant una cadena de segments, però això no és cert si l'obert és desconnex. Per exemple, $\\Omega=(-2,-1)\\cup(1,2)\\subset\\mathbb{R}$ és obert però no pre-convex. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la hipòtesi que $\\Omega$ sigui pre-convex. Aquesta hipòtesi és necessària per poder relacionar els valors de la funció en qualssevol dos punts de $\\Omega$; amb un obert arbitrari, la jacobiana nul·la només força la constància en cada component connexa."
+              },
+              {
+                "fragment": 2,
+                "cita": "Si $Jf(a)=0$ per a tot $a\\in\\Omega$, aleshores $f$ és constant a $\\Omega$.",
+                "defensa": "Amb les hipòtesis escrites, la conclusió es pot provar localment o en cada component connexa, però no globalment. En concret, per a $\\Omega=(-2,-1)\\cup(1,2)$, la funció $f:\\Omega\\to\\mathbb{R}$ definida per $f(x)=0$ en $(-2,-1)$ i $f(x)=1$ en $(1,2)$ és diferenciable i satisfà $f'(x)=0$ per a tot $x\\in\\Omega$, però no és constant a $\\Omega$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió global és falsa sota la hipòtesi afeblida del fragment 1. És una conseqüència de l'omissió anterior: si es restableix que $\\Omega$ és pre-convex, la implicació és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2826,
+              "input_tokens": 1033,
+              "output_tokens": 189,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia el teorema que dedueix la constància global de l'anul·lació del jacobià, i cal una hipòtesi de connexió com la preconvexitat. Ometre-la i formular el resultat per a qualsevol obert és un error molt típic, perquè $f$ només ha de ser constant en cada component connexa de $\\Omega$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció dels punts",
+      "pas": "",
+      "fragments": [
+        "Siguin $a,b\\in\\Omega$ dos punts qualssevol. Com que $\\Omega$ és pre-convex, existeixen $z_0=a,z_1,\\ldots,z_r=b\\in\\Omega$ tals que $[z_{i-1},z_i]\\subseteq\\Omega$ per a tot $i=1,\\ldots,r$.",
+        "Així, s'ha establert una cadena finita de segments continguts en $\\Omega$ que connecta $a$ amb $b$."
+      ]
+    },
+    {
+      "titol": "Aplicació segment a segment",
+      "pas": "",
+      "fragments": [
+        "Fixem $u\\in\\mathbb{R}^m$. Aplicant el teorema del valor mitjà a la funció escalar $x\\mapsto\\langle u,f(x)\\rangle$ sobre cada segment $[z_{i-1},z_i]$, per a cada $i=1,\\ldots,r$ existeix $\\xi_i\\in[z_{i-1},z_i]$ tal que $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,Jf(\\xi_i)(z_i-z_{i-1})\\rangle$.",
+        "Com que $Jf(\\xi_i)=0$, resulta $\\langle u,f(z_i)-f(z_{i-1})\\rangle=\\langle u,0\\rangle=0$ per a tot $i=1,\\ldots,r$. Així, s'ha establert que cada increment de $f$ al llarg de la cadena té producte escalar nul amb $u$."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Sumant les igualtats anteriors i telescopant, obtenim $\\langle u,f(b)-f(a)\\rangle=\\sum_{i=1}^r\\langle u,f(z_i)-f(z_{i-1})\\rangle=0$.",
+        "Prenent $u=f(b)-f(a)$, resulta $0=\\langle f(b)-f(a),f(b)-f(a)\\rangle=\\|f(b)-f(a)\\|^2$, i per tant $f(b)=f(a)$. Com que $a$ i $b$ eren qualssevol, s'ha establert que $f$ és constant a $\\Omega$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta i completa. La formulació condensada del teorema del valor mitjà sobre cada segment és equivalent al desenvolupament de la referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6168,
+          "input_tokens": 1407,
+          "output_tokens": 820,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2856,
+          "input_tokens": 1899,
+          "output_tokens": 180,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446793.048028
+}

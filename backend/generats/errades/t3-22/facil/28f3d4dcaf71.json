@@ -1,0 +1,99 @@
+{
+  "id": "28f3d4dcaf71",
+  "exercici": "t3-22",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure la composició",
+      "pas": "composicio",
+      "fragments": [
+        "Si $t\\neq 0$, substituïm $x=t$ i $y=t$ i obtenim $(f\\circ\\gamma)(t)=f(t,t)=\\frac{t^2t}{t^2+t^2}=\\frac{t}{2}$.",
+        "Si $t=0$, tenim $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{2}$. Per tant, $(f\\circ\\gamma)(t)=\\frac{t}{2}$ per a tot $t\\in\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Si $t\\neq 0$, substituïm $x=t$ i $y=t$. Com que $t^2+t^2=(2t)^2=4t^2$, obtenim $(f\\circ\\gamma)(t)=f(t,t)=\\frac{t^2t}{t^2+t^2}=\\frac{t}{4}$.",
+        "Si $t=0$, tenim $(f\\circ\\gamma)(0)=f(0,0)=0=\\frac{0}{4}$. Per tant, $(f\\circ\\gamma)(t)=\\frac{t}{4}$ per a tot $t\\in\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$t^2+t^2=(2t)^2=4t^2$",
+        "inici": 48,
+        "fi": 69,
+        "tipus": "calcul",
+        "explicacio": "La suma de dos quadrats no és el quadrat de la suma: $t^2+t^2=2t^2$, mentre que $(t+t)^2=4t^2$. Per exemple, amb $t=1$ el denominador és $1+1=2$, no $4$, i $f(1,1)=\\frac12$.",
+        "correccio": "Cal escriure $t^2+t^2=2t^2$ i, per tant, $(f\\circ\\gamma)(t)=\\frac{t^3}{2t^2}=\\frac{t}{2}$ per a tot $t\\in\\mathbb{R}$.",
+        "pista": "Calcula $f(1,1)$ i $f(2,2)$ directament amb la definició de $f$ i compara'ls amb la fórmula final del pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$t^2+t^2=(2t)^2=4t^2$",
+            "gravetat": "error",
+            "explicacio": "La suma de dos quadrats no és el quadrat de la suma: $t^2+t^2=2t^2$, mentre que $(t+t)^2=4t^2$. Per exemple, amb $t=1$ el denominador és $1+1=2$, no $4$, i $f(1,1)=\\frac12$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivar a zero",
+      "pas": "derivada",
+      "fragments": [
+        "Per la definició de derivada en una variable, $(f\\circ\\gamma)'(0)=\\lim_{t\\to 0}\\frac{(f\\circ\\gamma)(t)-(f\\circ\\gamma)(0)}{t}=\\lim_{t\\to 0}\\frac{t/2}{t}$.",
+        "Aquest quocient val $\\frac12$ per a $t\\neq0$. Així, la derivada existeix i $(f\\circ\\gamma)'(0)=\\frac12$."
+      ]
+    },
+    {
+      "titol": "Parcials de $f$ a l'origen",
+      "pas": "parcials",
+      "fragments": [
+        "Com que $f(t,0)=0$ per a tot $t$, per la definició de derivada parcial tenim $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=0$.",
+        "Anàlogament, $f(0,t)=0$ per a tot $t$ i, per tant, $\\frac{\\partial f}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{f(0,t)-f(0,0)}{t}=0$. Així, $\\nabla f(0,0)=(0,0)$."
+      ]
+    },
+    {
+      "titol": "Per què falla la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Com que $\\gamma'(0)=(1,1)$, si apliquéssim formalment la fórmula de la regla de la cadena obtindríem $\\nabla f(0,0)\\cdot\\gamma'(0)=(0,0)\\cdot(1,1)=0$, però el càlcul directe dona $(f\\circ\\gamma)'(0)=\\frac12$.",
+        "No hi ha contradicció, perquè la regla de la cadena exigeix que $f$ sigui diferenciable a $\\gamma(0)=(0,0)$. En efecte, per la definició de derivada direccional, $D_{(1,1)}f(0,0)=(f\\circ\\gamma)'(0)=\\frac12$.",
+        "Si $f$ fos diferenciable a l'origen, la Proposició 9 del Tema 3 implicaria $D_{(1,1)}f(0,0)=\\nabla f(0,0)\\cdot(1,1)=0$, cosa que contradiu el valor anterior. Per tant, $f$ no és diferenciable a l'origen i el resultat no es pot obtenir aplicant la regla de la cadena."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula la composició també en el cas $t=0$, obté correctament $(f\\circ\\gamma)'(0)=\\frac12$, calcula les dues derivades parcials a l'origen i justifica que la regla de la cadena no és aplicable perquè $f$ no hi és diferenciable.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4463,
+          "input_tokens": 3781,
+          "output_tokens": 704,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1578,
+          "input_tokens": 4236,
+          "output_tokens": 96,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446958.012655
+}

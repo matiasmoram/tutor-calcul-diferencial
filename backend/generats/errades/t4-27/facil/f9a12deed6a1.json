@@ -1,0 +1,216 @@
+{
+  "id": "f9a12deed6a1",
+  "exercici": "t4-27",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar el punt de la corba",
+      "pas": "punt",
+      "fragments": [
+        "Com que $x=\\sqrt e>0$ i cal que $x/y>0$ perquè el logaritme estigui definit, necessàriament $y>0$. Substituint $x=\\sqrt e$, l'equació queda $\\sqrt e\\,y=\\frac12-\\log y$.",
+        "La funció $y\\mapsto\\sqrt e\\,y$ és estrictament creixent, mentre que $y\\mapsto\\frac12-\\log y$ és estrictament decreixent, de manera que hi pot haver com a màxim una solució. Com que per a $y_0=1/\\sqrt e$ els dos membres valen $1$, aquesta és una solució i, per tant, l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$."
+      ],
+      "fragments_errats": [
+        "Com que $x=\\sqrt e>0$ i cal que $x/y>0$ perquè el logaritme estigui definit, necessàriament $y>0$. Substituint $x=\\sqrt e$, l'equació queda $\\sqrt e\\,y=\\frac12-\\log y$.",
+        "Les funcions $y\\mapsto\\sqrt e\\,y$ i $y\\mapsto\\frac12-\\log y$ són injectives, de manera que hi pot haver com a màxim una solució. Com que per a $y_0=1/\\sqrt e$ els dos membres valen $1$, aquesta és una solució i, per tant, l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Les funcions $y\\mapsto\\sqrt e\\,y$ i $y\\mapsto\\frac12-\\log y$ són injectives, de manera que hi pot haver com a màxim una solució.",
+        "inici": 0,
+        "fi": 128,
+        "tipus": "logica",
+        "explicacio": "Que dues funcions siguin injectives no implica que les seves gràfiques es tallin com a màxim una vegada: $y\\mapsto y$ i $y\\mapsto y^3$ són injectives i coincideixen en $y=-1,0,1$. Aquí la unicitat se segueix del fet que el primer membre és estrictament creixent i el segon és estrictament decreixent.",
+        "correccio": "Cal dir que $y\\mapsto\\sqrt e\\,y$ és estrictament creixent i que $y\\mapsto\\frac12-\\log y$ és estrictament decreixent; per això poden coincidir com a màxim en un valor de $y$.",
+        "pista": "Suposa que hi ha dues solucions $y_1<y_2$ i intenta arribar a una contradicció fent servir només el que aquí es diu de les dues funcions."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El domini, la substitució i la comprovació de $y_0=1/\\sqrt e$ són correctes. Cal substituir l'argument d'injectivitat per l'argument que el membre esquerre és estrictament creixent i el dret estrictament decreixent en $y>0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Les funcions $y\\mapsto\\sqrt e\\,y$ i $y\\mapsto\\frac12-\\log y$ són injectives, de manera que hi pot haver com a màxim una solució.",
+            "defensa": "En aquest cas concret, $y\\mapsto\\sqrt e\\,y$ és estrictament creixent i $y\\mapsto\\frac12-\\log y$ és estrictament decreixent per a $y>0$; per tant, les seves gràfiques es poden tallar com a màxim una vegada. Així, la conclusió és certa, però no se segueix de la injectivitat per si sola: dues funcions injectives poden coincidir en més d'un punt. La defensa no aguanta tal com està escrit el raonament.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La injectivitat de cadascuna de dues funcions no implica que l'equació que les iguala tingui com a màxim una solució. Cal justificar que una és estrictament creixent i l'altra estrictament decreixent."
+          },
+          {
+            "fragment": 2,
+            "cita": "aquesta és una solució i, per tant, l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$.",
+            "defensa": "Substituint $y_0=1/\\sqrt e$, el membre esquerre val $\\sqrt e/\\sqrt e=1$ i el dret val $\\frac12-\\log(1/\\sqrt e)=\\frac12+\\frac12=1$. A més, la unicitat és realment certa per les monotonies oposades de tots dos membres. Tanmateix, dins del text, la unicitat es recolza en la justificació incorrecta immediatament anterior; per això la defensa del valor aguanta, però la justificació escrita de la unicitat hereta aquell error.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'existència de la solució està ben comprovada, i la unicitat és certa, però la conclusió d'unicitat depèn en el text de la inferència incorrecta basada només en la injectivitat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13125,
+              "input_tokens": 6742,
+              "output_tokens": 1367,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6997,
+              "input_tokens": 4715,
+              "output_tokens": 687,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aquesta és una solució i, per tant, la corba és la gràfica d'una funció de classe $\\mathcal C^\\infty$ en un entorn de $x=\\sqrt e$",
+                "defensa": "Amb les dades concretes es podria definir $F(x,y)=xy-\\log x+\\log y$ en l'obert $x,y>0$ i comprovar que $F_y(\\sqrt e,1/\\sqrt e)=2\\sqrt e\\neq0$; aleshores el teorema de la funció implícita sí que donaria la conclusió. Tanmateix, el text només ha provat que sobre la recta $x=\\sqrt e$ hi ha un únic punt de la corba. Això no garanteix ni que la corba sigui localment una gràfica respecte de $x$ ni que la funció obtinguda sigui de classe $\\mathcal C^\\infty$. La defensa no aguanta amb el raonament escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no se segueix de l'existència i unicitat de $y$ només per a $x=\\sqrt e$. Cal aplicar el teorema de la funció implícita en un obert on $F$ sigui $\\mathcal C^\\infty$, després de comprovar que $F(\\sqrt e,1/\\sqrt e)=0$ i que la derivada parcial respecte de $y$ no s'anul·la en aquest punt."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6098,
+              "input_tokens": 1268,
+              "output_tokens": 477,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas establia l'existència i la unicitat del punt de la corba amb $x=\\sqrt e$, de manera que tocava concloure quin era aquest punt. Afirmar aquí regularitat $\\mathcal C^\\infty$ és una conclusió nova que requeriria aplicar el teorema de la funció implícita i comprovar-ne les hipòtesis; és poc natural que aparegui sense aquest càlcul.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («la corba és la gràfica d'una funció de classe $\\mathcal C^\\infty$ en un entorn de $x=\\sqrt e$») és artificial: El pas establia l'existència i la unicitat del punt de la corba amb $x=\\sqrt e$, de manera que tocava concloure quin era aquest punt. Afirmar aquí regularitat $\\mathcal C^\\infty$ és una conclusió nova que requeriria aplicar el teorema de la funció implícita i comprovar-ne les hipòtesis; és poc natural que aparegui sense aquest càlcul. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18530,
+              "input_tokens": 6742,
+              "output_tokens": 1887,
+              "cached_tokens": 6613
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «la funció $y\\mapsto\\frac12-\\log y$ és estrictament creixent»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16705,
+              "input_tokens": 6748,
+              "output_tokens": 1847,
+              "cached_tokens": 6613
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8325,
+              "input_tokens": 4699,
+              "output_tokens": 925,
+              "cached_tokens": 4439
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Les funcions $y\\mapsto\\sqrt e\\,y$ i $y\\mapsto\\frac12-\\log y$ són injectives, de manera que hi pot haver com a màxim una solució.",
+                "defensa": "En aquest cas concret, $y\\mapsto\\sqrt e\\,y$ és estrictament creixent i $y\\mapsto\\frac12-\\log y$ és estrictament decreixent per a $y>0$; per tant, les seves gràfiques es poden tallar com a màxim una vegada. Així, la conclusió és certa, però no se segueix de la injectivitat per si sola: dues funcions injectives poden coincidir en més d'un punt. La defensa no aguanta tal com està escrit el raonament.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La injectivitat de cadascuna de dues funcions no implica que l'equació que les iguala tingui com a màxim una solució. Cal justificar que una és estrictament creixent i l'altra estrictament decreixent."
+              },
+              {
+                "fragment": 2,
+                "cita": "aquesta és una solució i, per tant, l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$.",
+                "defensa": "Substituint $y_0=1/\\sqrt e$, el membre esquerre val $\\sqrt e/\\sqrt e=1$ i el dret val $\\frac12-\\log(1/\\sqrt e)=\\frac12+\\frac12=1$. A més, la unicitat és realment certa per les monotonies oposades de tots dos membres. Tanmateix, dins del text, la unicitat es recolza en la justificació incorrecta immediatament anterior; per això la defensa del valor aguanta, però la justificació escrita de la unicitat hereta aquell error.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'existència de la solució està ben comprovada, i la unicitat és certa, però la conclusió d'unicitat depèn en el text de la inferència incorrecta basada només en la injectivitat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2785,
+              "input_tokens": 1265,
+              "output_tokens": 174,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar la unicitat de la solució comparant les dues funcions. És molt plausible que un alumne confongui la injectivitat de cadascuna amb el fet que les seves gràfiques només es poden tallar una vegada, tot i que cal usar que una és creixent i l'altra decreixent.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "tfi",
+      "fragments": [
+        "Considerem l'obert $G=\\{(x,y)\\in\\mathbb R^2:x>0,\\ y>0\\}$ i la funció $F(x,y)=xy-\\log x+\\log y$. Aquesta funció és de classe $\\mathcal C^\\infty$ a $G$ i compleix $F(\\sqrt e,1/\\sqrt e)=0$.",
+        "La derivada parcial respecte de $y$ és $F_y(x,y)=x+\\frac1y$, i en el punt trobat val $F_y(\\sqrt e,1/\\sqrt e)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$. Per tant, es compleix la hipòtesi del teorema de la funció implícita.",
+        "Pel teorema de la funció implícita, existeix un interval obert $I$ que conté $\\sqrt e$ i una funció $f\\in\\mathcal C^\\infty(I)$ tal que $f(\\sqrt e)=1/\\sqrt e$ i $F(x,f(x))=0$ per a tot $x\\in I$. Així, en un entorn de $(\\sqrt e,1/\\sqrt e)$, la corba és exactament la gràfica de la funció $y=f(x)$ de classe $\\mathcal C^\\infty$."
+      ]
+    },
+    {
+      "titol": "Derivada primera",
+      "pas": "punt_critic",
+      "fragments": [
+        "Derivem respecte de $x$ la identitat $F(x,f(x))=xf(x)-\\log x+\\log f(x)=0$. Aplicant la regla del producte i la regla de la cadena obtenim $f(x)+xf'(x)-\\frac1x+\\frac{f'(x)}{f(x)}=0$.",
+        "En $x=\\sqrt e$, com que $f(\\sqrt e)=1/\\sqrt e$, resulta $\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)-\\frac1{\\sqrt e}+\\sqrt e\\,f'(\\sqrt e)=0$. Per tant, $2\\sqrt e\\,f'(\\sqrt e)=0$ i $f'(\\sqrt e)=0$, de manera que $x=\\sqrt e$ és un punt crític de $f$."
+      ]
+    },
+    {
+      "titol": "Classificar amb la derivada segona",
+      "pas": "segona_derivada",
+      "fragments": [
+        "Derivant novament l'equació $f+xf'-\\frac1x+\\frac{f'}f=0$, obtenim $2f'+xf''+\\frac1{x^2}+\\frac{f''}{f}-\\frac{(f')^2}{f^2}=0$. En particular, s'han derivat tant el terme $xf'$ com el quocient $f'/f$.",
+        "Avaluant en $x=\\sqrt e$ i fent servir $f(\\sqrt e)=1/\\sqrt e$ i $f'(\\sqrt e)=0$, queda $\\left(\\sqrt e+\\sqrt e\\right)f''(\\sqrt e)+\\frac1e=0$. Així, $f''(\\sqrt e)=-\\frac1{2e^{3/2}}<0$.",
+        "Com que $f'(\\sqrt e)=0$ i $f''(\\sqrt e)<0$, el criteri de la derivada segona implica que $f(x)<f(\\sqrt e)$ per a tot $x\\neq\\sqrt e$ prou proper. Per tant, $f$ té un màxim local estricte en $x=\\sqrt e$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova el domini i la unicitat del punt, aplica adequadament el teorema de la funció implícita, calcula correctament les dues primeres derivades i justifica el màxim local estricte mitjançant el criteri de la derivada segona.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10005,
+          "input_tokens": 4056,
+          "output_tokens": 1375,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3042,
+          "input_tokens": 4764,
+          "output_tokens": 229,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447347.1976972
+}

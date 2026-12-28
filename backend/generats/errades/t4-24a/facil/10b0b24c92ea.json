@@ -1,0 +1,84 @@
+{
+  "id": "10b0b24c92ea",
+  "exercici": "t4-24a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts solució",
+      "pas": "punts_solucio",
+      "fragments": [
+        "Substituïm $x=1$ i $y=0$ en la primera equació i obtenim $t_0-\\frac{25}{4}t_0^3=t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$, de manera que $t_0\\in\\left\\{0,\\pm\\frac25\\right\\}$.",
+        "En la segona equació, la mateixa substitució dona $-3(t_0+1)-t_0+3=-4t_0=0$, i per tant necessàriament $t_0=0$. Així, l'únic punt solució de la forma indicada és $(1,0,0)$."
+      ],
+      "fragments_errats": [
+        "Substituïm $x=1$ i $y=0$ en la primera equació i obtenim $t_0-\\frac{25}{4}t_0^3=t_0\\left(1-\\frac{25}{4}t_0^2\\right)=0$, de manera que $t_0=0$ o bé $t_0^2=\\frac{4}{25}$, és a dir, $t_0=\\frac25$.",
+        "En la segona equació, la mateixa substitució dona $-3(t_0+1)-t_0+3=-4t_0=0$, i per tant necessàriament $t_0=0$. Així, l'únic punt solució de la forma indicada és $(1,0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$t_0^2=\\frac{4}{25}$, és a dir, $t_0=\\frac25$",
+        "inici": 147,
+        "fi": 192,
+        "tipus": "calcul",
+        "explicacio": "L'equació $t_0^2=\\frac{4}{25}$ té dues solucions, $\\frac25$ i $-\\frac25$. En efecte, $t_0=-\\frac25$ també anul·la $1-\\frac{25}{4}t_0^2$ i, per tant, compleix la primera equació. L'únic punt solució continua sent $(1,0,0)$, perquè la segona equació obliga que $t_0=0$, però la llista de solucions de la primera és incompleta.",
+        "correccio": "De $t_0^2=\\frac{4}{25}$ resulta $t_0=\\pm\\frac25$ i, per tant, la primera equació dona $t_0\\in\\left\\{0,\\pm\\frac25\\right\\}$.",
+        "pista": "Quantes solucions reals pot tenir una equació de tercer grau en $t_0$? Resol tu la primera equació i compara la teva llista amb la del pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$t_0^2=\\frac{4}{25}$, és a dir, $t_0=\\frac25$",
+            "gravetat": "error",
+            "explicacio": "L'equació $t_0^2=\\frac{4}{25}$ té dues solucions, $\\frac25$ i $-\\frac25$. En efecte, $t_0=-\\frac25$ també anul·la $1-\\frac{25}{4}t_0^2$ i, per tant, compleix la primera equació. L'únic punt solució continua sent $(1,0,0)$, perquè la segona equació obliga que $t_0=0$, però la llista de solucions de la primera és incompleta."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Hipòtesi del teorema de la funció implícita",
+      "pas": "jacobiana",
+      "fragments": [
+        "Definim $\\Phi_1(x,y,t)=tx^3+xy^2+y-\\frac{25}{4}t^3$ i $\\Phi_2(x,y,t)=3xy+t^2y^3-3x^2(t+1)-t+3$. Com que són funcions polinòmiques, són de classe $\\mathcal{C}^\\infty$.",
+        "La matriu jacobiana respecte de les variables que volem aïllar, $(x,y)$, és $\\frac{\\partial(\\Phi_1,\\Phi_2)}{\\partial(x,y)}=\\begin{pmatrix}3tx^2+y^2&2xy+1\\\\3y-6x(t+1)&3x+3t^2y^2\\end{pmatrix}$.",
+        "En el punt $(1,0,0)$ aquesta matriu val $\\begin{pmatrix}0&1\\\\-6&3\\end{pmatrix}$, i el seu determinant és $0\\cdot3-1\\cdot(-6)=6\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen funcions $x(t)$ i $y(t)$ de classe $\\mathcal{C}^\\infty$ en un entorn de $t=0$ que satisfan el sistema, amb $x(0)=1$ i $y(0)=0$. Per tant, el sistema defineix localment $x$ i $y$ com a funcions derivables de $t$ al voltant de $(1,0,0)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina que l'únic punt solució de la forma indicada és $(1,0,0)$, calcula correctament la jacobiana respecte de $(x,y)$ i comprova que el seu determinant val $6\\neq 0$. L'aplicació del teorema de la funció implícita i la conclusió sobre l'existència de funcions $x(t),y(t)$ de classe $\\mathcal{C}^\\infty$ estan justificades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3527,
+          "input_tokens": 2283,
+          "output_tokens": 548,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1604,
+          "input_tokens": 2585,
+          "output_tokens": 129,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447330.590903
+}

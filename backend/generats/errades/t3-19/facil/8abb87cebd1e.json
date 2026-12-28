@@ -1,0 +1,101 @@
+{
+  "id": "8abb87cebd1e",
+  "exercici": "t3-19",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades parcials a l'origen",
+      "pas": "parcials",
+      "fragments": [
+        "Com que els eixos no pertanyen a $A$ prop de l'origen, tenim $f(t,0)=f(0,t)=1$ i, en particular, $g(0,0)=f(0,0)=1$.",
+        "Per la definició de derivada parcial, $\\frac{\\partial g}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{g(t,0)-g(0,0)}{t}=\\lim_{t\\to0}\\frac{1+t-1}{t}=1$.",
+        "Anàlogament, $\\frac{\\partial g}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{g(0,t)-g(0,0)}{t}=\\lim_{t\\to0}\\frac{1+2t-1}{t}=2$. Per tant, $g(0,0)=1$, $\\frac{\\partial g}{\\partial x}(0,0)=1$ i $\\frac{\\partial g}{\\partial y}(0,0)=2$."
+      ],
+      "fragments_errats": [
+        "L'origen no pertany a $A$ i, per tant, $f(0,0)=1$ i $g(0,0)=f(0,0)=1$. Com que $f(0,0)=1$ és un valor constant, les dues derivades parcials de $f$ a l'origen són nul·les.",
+        "Com que $g(x,y)=f(x,y)+x+2y$, resulta $\\frac{\\partial g}{\\partial x}(0,0)=0+1=1$.",
+        "Anàlogament, $\\frac{\\partial g}{\\partial y}(0,0)=0+2=2$. Per tant, $g(0,0)=1$, $\\frac{\\partial g}{\\partial x}(0,0)=1$ i $\\frac{\\partial g}{\\partial y}(0,0)=2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Com que $f(0,0)=1$ és un valor constant, les dues derivades parcials de $f$ a l'origen són nul·les",
+        "inici": 71,
+        "fi": 169,
+        "tipus": "logica",
+        "explicacio": "El valor d'una funció en un punt no diu res de les seves derivades: la derivada parcial depèn dels valors de la funció sobre l'eix, a prop del punt. Per exemple, $g(0,0)=1$ també és un nombre, i en canvi $\\frac{\\partial g}{\\partial x}(0,0)=1\\neq0$. Les parcials de $f$ a l'origen sí que són nul·les, però perquè $f(t,0)=f(0,t)=1$ per a tot $t$; el que falla és la raó.",
+        "correccio": "Cal dir que els eixos no tallen $A$, de manera que $f(t,0)=f(0,t)=1$ per a tot $t$, i aplicar la definició: $\\frac{\\partial g}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{1+t-1}{t}=1$ i $\\frac{\\partial g}{\\partial y}(0,0)=\\lim_{t\\to0}\\frac{1+2t-1}{t}=2$.",
+        "pista": "Escriu la definició de cada derivada parcial que apareix al pas com un límit. Quins valors de la funció hi intervenen?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f(0,0)=1$ és un valor constant, les dues derivades parcials de $f$ a l'origen són nul·les",
+            "gravetat": "error",
+            "explicacio": "El valor d'una funció en un punt no diu res de les seves derivades: la derivada parcial depèn dels valors de la funció sobre l'eix, a prop del punt. Per exemple, $g(0,0)=1$ també és un nombre, i en canvi $\\frac{\\partial g}{\\partial x}(0,0)=1\\neq0$. Les parcials de $f$ a l'origen sí que són nul·les, però perquè $f(t,0)=f(0,t)=1$ per a tot $t$; el que falla és la raó."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Plantejar la condició de diferenciabilitat",
+      "pas": "quocient",
+      "fragments": [
+        "Si $g$ fos diferenciable a l'origen, la seva diferencial hauria de tenir la matriu jacobiana $Jg(0,0)=(1\\ \\ 2)$, de manera que $Dg(0,0)(x,y)=x+2y$.",
+        "Així, el quocient de la definició de diferenciabilitat és $\\frac{|g(x,y)-g(0,0)-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)+x+2y-1-x-2y|}{\\|(x,y)\\|}=\\frac{|f(x,y)-1|}{\\|(x,y)\\|}$. Per tant, aquest quocient hauria de tendir a $0$ si $g$ fos diferenciable a l'origen."
+      ]
+    },
+    {
+      "titol": "El quocient no tendeix a 0",
+      "pas": "no_diferenciable",
+      "fragments": [
+        "Considerem el camí $y=x^2/2$ amb $x\\neq0$. Com que $0<x^2/2<x^2$, els punts $(x,x^2/2)$ pertanyen a $A$ i, per tant, $f(x,x^2/2)=0$.",
+        "Sobre aquest camí, el quocient val $\\frac{|0-1|}{\\|(x,x^2/2)\\|}=\\frac{1}{\\sqrt{x^2+x^4/4}}$, que tendeix a $+\\infty$ quan $x\\to0$. Així, el quocient no tendeix a $0$ i $g$ no és diferenciable a l'origen."
+      ]
+    },
+    {
+      "titol": "És el pla tangent?",
+      "pas": "pla_tangent",
+      "fragments": [
+        "La fórmula que proporcionaria la matriu de les derivades parcials és $z=g(0,0)+Jg(0,0)(x,y)=1+x+2y$. Tanmateix, aquesta fórmula defineix el pla tangent a la gràfica només quan la funció és diferenciable en el punt, i acabem de comprovar que $g$ no ho és.",
+        "De fet, per a qualsevol direcció $u=(u_1,u_2)\\neq(0,0)$, prop de l'origen la recta $tu$ queda fora de $A$ i $D_ug(0,0)=\\lim_{t\\to0}\\frac{1+t u_1+2t u_2-1}{t}=u_1+2u_2$. Per això el pla $z=x+2y+1$ conté les rectes tangents de totes les seccions direccionals, però no aproxima la gràfica en general.",
+        "A més, sobre $y=x^2/2$ es té $g(x,x^2/2)\\to0$, mentre que $g(0,0)=1$, de manera que $g$ ni tan sols és contínua a l'origen. Per tant, $z=x+2y+1$ no és el pla tangent i la gràfica de $g$ no té pla tangent a l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Calcula adequadament les derivades parcials, aplica la condició necessària de diferenciabilitat amb la jacobiana, mostra mitjançant el camí dins d'A que el quocient divergeix, i conclou correctament que g no és diferenciable ni contínua a l'origen i que z=x+2y+1 no és un pla tangent, tot i contenir les rectes tangents direccionals.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7897,
+          "input_tokens": 4534,
+          "output_tokens": 1100,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2701,
+          "input_tokens": 5199,
+          "output_tokens": 247,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446920.8252888
+}

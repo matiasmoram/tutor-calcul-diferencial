@@ -1,0 +1,206 @@
+{
+  "id": "6d1a0e080f0c",
+  "exercici": "t3-29",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parcial respecte de $x$ amb Leibniz",
+      "pas": "leibniz_x",
+      "fragments": [
+        "Fixem $y$ i considerem $g(t,x)=e^{xyt}$, que és de classe $\\mathcal{C}^1$; el límit inferior és constant i el superior és $x$. A més, $\\frac{\\partial g}{\\partial x}(t,x)=yt\\,e^{xyt}$.",
+        "Aplicant la regla de Leibniz, obtenim $\\frac{\\partial f}{\\partial x}=g(x,x)\\cdot 1-g(y,x)\\cdot 0+\\int_y^x\\frac{\\partial g}{\\partial x}(t,x)\\,dt$. Per tant, $\\frac{\\partial f}{\\partial x}=e^{x^2y}+\\int_y^x yt\\,e^{xyt}\\,dt$."
+      ]
+    },
+    {
+      "titol": "Parcial respecte de $y$ amb Leibniz",
+      "pas": "leibniz_y",
+      "fragments": [
+        "Ara fixem $x$; el límit inferior és $y$, el superior és constant i $\\frac{\\partial}{\\partial y}e^{xyt}=xt\\,e^{xyt}$. La regla de Leibniz dona $\\frac{\\partial f}{\\partial y}=0-e^{xy\\cdot y}\\cdot 1+\\int_y^x xt\\,e^{xyt}\\,dt$.",
+        "Per tant, $\\frac{\\partial f}{\\partial y}=-e^{xy^2}+\\int_y^x xt\\,e^{xyt}\\,dt$."
+      ]
+    },
+    {
+      "titol": "Calcular la integral",
+      "pas": "integral_explicita",
+      "fragments": [
+        "Si $xy\\neq0$, integrem respecte de $t$ considerant $xy$ constant: $f(x,y)=\\left[\\frac{e^{xyt}}{xy}\\right]_{t=y}^{t=x}=\\frac{e^{x^2y}-e^{xy^2}}{xy}$.",
+        "Si $xy=0$, l'integrand és $e^0=1$ i $f(x,y)=\\int_y^x1\\,dt=x-y$. Així, $f(x,y)=\\frac{e^{x^2y}-e^{xy^2}}{xy}$ quan $xy\\neq0$, mentre que $f(x,y)=x-y$ quan $xy=0$."
+      ],
+      "fragments_errats": [
+        "Si $xy\\neq0$, integrem respecte de $t$ considerant $xy$ constant: $f(x,y)=\\left[\\frac{e^{xyt}}{xy}\\right]_{t=y}^{t=x}=\\frac{e^{x^2y}-e^{xy^2}}{xy}$.",
+        "Si $xy=0$, tenim $x=y=0$ i, per tant, $f(x,y)=0$. Així, $f(x,y)=\\frac{e^{x^2y}-e^{xy^2}}{xy}$ quan $xy\\neq0$, mentre que $f(x,y)=0$ quan $xy=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "Si $xy=0$, tenim $x=y=0$",
+        "inici": 0,
+        "fi": 24,
+        "tipus": "logica",
+        "explicacio": "De $xy=0$ només se segueix que almenys un dels dos factors és zero, no que tots dos ho siguin. Per exemple, si $(x,y)=(1,0)$, aleshores $xy=0$ però $f(1,0)=\\int_0^1 1\\,dt=1$, no pas $0$.",
+        "correccio": "Si $xy=0$, l'integrand és $1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$.",
+        "pista": "Dibuixa el conjunt de punts del pla on la fórmula amb $xy$ al denominador no serveix i calcula la integral original en uns quants d'aquests punts."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del fragment 1 és correcte. El tractament del cas $xy=0$ és incorrecte perquè oblida els punts no nuls dels dos eixos coordenats.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $xy=0$, tenim $x=y=0$ i, per tant, $f(x,y)=0$. Així, $f(x,y)=\\frac{e^{x^2y}-e^{xy^2}}{xy}$ quan $xy\\neq0$, mentre que $f(x,y)=0$ quan $xy=0$.",
+            "defensa": "De $xy=0$ només se segueix que $x=0$ o $y=0$, no que tots dos siguin zero. En aquest cas l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$. Per exemple, si $(x,y)=(1,0)$, aleshores $xy=0$ però $f(1,0)=1$, no $0$. La defensa no aguanta, excepte en el punt concret $(0,0)$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha reduït incorrectament tot el cas $xy=0$ al punt $(0,0)$. Als eixos coordenats, la fórmula correcta és $f(x,y)=x-y$, que només val $0$ quan $x=y=0$. Per tant, també és falsa la definició final que assigna el valor $0$ a tots els punts amb $xy=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9113,
+              "input_tokens": 5455,
+              "output_tokens": 1046,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$xy$ constant: $f(x,y)=\\left[\\frac{e^{xyt}}{(xy)^2}\\right]_{t=y}^{t=x}$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8227,
+              "input_tokens": 5456,
+              "output_tokens": 942,
+              "cached_tokens": 5331
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5005,
+              "input_tokens": 3682,
+              "output_tokens": 543,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $xy=0$, tenim $x=y=0$ i, per tant, $f(x,y)=0$. Així, $f(x,y)=\\frac{e^{x^2y}-e^{xy^2}}{xy}$ quan $xy\\neq0$, mentre que $f(x,y)=0$ quan $xy=0$.",
+                "defensa": "De $xy=0$ només se segueix que $x=0$ o $y=0$, no que tots dos siguin zero. En aquest cas l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$. Per exemple, si $(x,y)=(1,0)$, aleshores $xy=0$ però $f(1,0)=1$, no $0$. La defensa no aguanta, excepte en el punt concret $(0,0)$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha reduït incorrectament tot el cas $xy=0$ al punt $(0,0)$. Als eixos coordenats, la fórmula correcta és $f(x,y)=x-y$, que només val $0$ quan $x=y=0$. Per tant, també és falsa la definició final que assigna el valor $0$ a tots els punts amb $xy=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2760,
+              "input_tokens": 1485,
+              "output_tokens": 208,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de tractar separadament el cas exclòs per la divisió entre $xy$, i és molt típic confondre $xy=0$ amb l'anul·lació simultània dels dos factors. Un alumne pot escriure-ho de manera natural en aquest punt i, així, ometre els casos amb exactament una coordenada nul·la.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11320,
+              "input_tokens": 5462,
+              "output_tokens": 1217,
+              "cached_tokens": 5331
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6741,
+              "input_tokens": 3675,
+              "output_tokens": 813,
+              "cached_tokens": 3143
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f(x,y)=\\left[e^{xyt}\\right]_{t=y}^{t=x}=e^{x^2y}-e^{xy^2}$",
+                "defensa": "Com que $xy$ és una constant no nul·la respecte de $t$, una primitiva de $e^{xyt}$ és $\\frac{e^{xyt}}{xy}$, ja que $\\frac{d}{dt}e^{xyt}=xy e^{xyt}$. Per tant, $f(x,y)=\\left[\\frac{e^{xyt}}{xy}\\right]_{t=y}^{t=x}=\\frac{e^{x^2y}-e^{xy^2}}{xy}$. La defensa no aguanta: falta el factor $\\frac1{xy}$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha integrat $e^{xyt}$ com si la derivada de l'exponent respecte de $t$ fos $1$. Com que és $xy$, cal dividir per $xy$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, $f(x,y)=e^{x^2y}-e^{xy^2}$ quan $xy\\neq0$, mentre que $f(x,y)=x-y$ quan $xy=0$.",
+                "defensa": "La branca $xy=0$ és correcta, perquè aleshores l'integrand és identicament $1$. La branca $xy\\neq0$ reprodueix fidelment el resultat obtingut al fragment 1, de manera que el pas és coherent si s'accepta aquell càlcul; tanmateix, hereta l'absència del divisor $xy$. La defensa aguanta només com a conseqüència del resultat anterior, no com a fórmula correcta de $f$.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La fórmula final per al cas $xy\\neq0$ hereta l'error del fragment 1: hauria de ser $f(x,y)=\\frac{e^{x^2y}-e^{xy^2}}{xy}$. La branca $xy=0$ és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2205,
+              "input_tokens": 1515,
+              "output_tokens": 138,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas busca una primitiva de $e^{xyt}$ respecte de $t$, i és molt típic oblidar el factor $\\frac{1}{xy}$ de la regla de la cadena. Un alumne que integra l'exponencial mecànicament pot escriure exactament aquesta expressió.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparar els dos càlculs",
+      "pas": "comprovar",
+      "fragments": [
+        "Posem $a=xy\\neq0$ i integrem per parts: $\\int t e^{at}\\,dt=e^{at}\\left(\\frac{t}{a}-\\frac{1}{a^2}\\right)$. Així, $\\int_y^x yt\\,e^{xyt}\\,dt=e^{x^2y}\\left(1-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$.",
+        "Substituint-ho en la fórmula de Leibniz resulta $\\frac{\\partial f}{\\partial x}=e^{x^2y}\\left(2-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$. D'altra banda, la regla del quocient aplicada a $\\frac{e^{x^2y}-e^{xy^2}}{xy}$ dona exactament la mateixa expressió.",
+        "De manera anàloga, $\\int_y^x xt\\,e^{xyt}\\,dt=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(1-\\frac{1}{xy^2}\\right)$. En afegir el terme de frontera $-e^{xy^2}$, obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$.",
+        "Derivant directament respecte de $y$, la regla del quocient dona $\\frac{(x^2e^{x^2y}-2xye^{xy^2})xy-x(e^{x^2y}-e^{xy^2})}{x^2y^2}$, que se simplifica a l'expressió anterior. Per tant, per $xy\\neq0$, els dos procediments donen les mateixes derivades parcials."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Aplica adequadament la regla de Leibniz, tracta separadament el cas $xy=0$, calcula correctament la integral explícita i comprova, per a $xy\\neq0$, que la derivació directa dona les mateixes derivades parcials.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 12221,
+          "input_tokens": 2772,
+          "output_tokens": 1770,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2706,
+          "input_tokens": 3481,
+          "output_tokens": 205,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447032.7194583
+}

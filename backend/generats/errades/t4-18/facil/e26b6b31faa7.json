@@ -1,0 +1,230 @@
+{
+  "id": "e26b6b31faa7",
+  "exercici": "t4-18",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,u)=(xz^3+y^2u^3-1,\\,2xy^3+u^2z)$. Avaluant-la en el punt, obtenim $\\Phi(0,1,0,1)=(0+1-1,\\,0+0)=(0,0)$; per tant, $(0,1,0,1)$ és solució del sistema."
+      ]
+    },
+    {
+      "titol": "Menor respecte de $(x,y)$",
+      "pas": "menor_xy",
+      "fragments": [
+        "La submatriu jacobiana corresponent a les variables que volem definir, $x$ i $y$, és $\\frac{\\partial\\Phi}{\\partial(x,y)}(x,y,z,u)=\\begin{pmatrix}z^3&2yu^3\\\\2y^3&6xy^2\\end{pmatrix}$. En el punt donat val $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$ i el seu determinant és $-4\\neq0$; així, el menor respecte de $(x,y)$ és invertible."
+      ]
+    },
+    {
+      "titol": "Existència de $g$",
+      "pas": "implicita",
+      "fragments": [
+        "Com que les components de $\\Phi$ són polinomis, tenim $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. A més, $\\Phi(0,1,0,1)=0$ i la matriu $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)$ és invertible, de manera que es compleixen les hipòtesis del teorema de la funció implícita.",
+        "Per tant, existeixen un entorn obert $\\Omega$ de $(0,1)$ i una funció $g=(g_1,g_2):\\Omega\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^{\\infty}$ tal que $g(0,1)=(0,1)$ i $\\Phi(g_1(z,u),g_2(z,u),z,u)=0$ per a tot $(z,u)\\in\\Omega$. Així, localment, el sistema defineix $x=g_1(z,u)$ i $y=g_2(z,u)$ com a funcions diferenciables de $(z,u)$."
+      ]
+    },
+    {
+      "titol": "Diferencial de $g$ al punt",
+      "pas": "diferencial_g",
+      "fragments": [
+        "La matriu de derivades de $\\Phi$ respecte de les variables independents $(z,u)$ és $\\frac{\\partial\\Phi}{\\partial(z,u)}(x,y,z,u)=\\begin{pmatrix}3xz^2&3y^2u^2\\\\u^2&2uz\\end{pmatrix}$. En el punt considerat resulta $\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)=\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}$.",
+        "Aplicant la regla de la cadena a $\\Phi(g(z,u),z,u)=0$, obtenim $Dg(0,1)=-\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)$. Com que $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$, resulta $Dg(0,1)=-\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$; per tant, aquesta és la diferencial de $g$ en $(0,1)$."
+      ]
+    },
+    {
+      "titol": "Inversa local de $g$",
+      "pas": "inversa_g",
+      "fragments": [
+        "Com que $g\\in\\mathcal{C}^{\\infty}(\\Omega)$ i $\\Omega$ és obert, podem aplicar el teorema de la funció inversa si la seva diferencial és invertible. En efecte, $\\det Dg(0,1)=\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\frac34\\neq0$.",
+        "Pel teorema de la funció inversa, existeix un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ tal que $g|_U$ és injectiva, $g(U)$ és un obert que conté $g(0,1)=(0,1)$ i $(g|_U)^{-1}:g(U)\\to U$ és de classe $\\mathcal{C}^{\\infty}$. Per tant, $g$ té una inversa local diferenciable al voltant de $(0,1)$."
+      ],
+      "fragments_errats": [
+        "Com que $g\\in\\mathcal{C}^{\\infty}(\\Omega)$ i $\\Omega$ és obert, podem aplicar el teorema de la funció inversa si la seva diferencial és invertible. En efecte, $\\det Dg(0,1)=\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\frac34\\neq0$.",
+        "Pel teorema de la funció inversa, $g$ és injectiva en tot $\\Omega$, $g(\\Omega)$ és un obert que conté $g(0,1)=(0,1)$ i $g^{-1}:g(\\Omega)\\to\\Omega$ és de classe $\\mathcal{C}^{\\infty}$. Per tant, $g$ té una inversa local diferenciable al voltant de $(0,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "$g$ és injectiva en tot $\\Omega$",
+        "inici": 34,
+        "fi": 66,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només permet concloure la injectivitat en algun entorn del punt, no necessàriament en tot el domini $\\Omega$. Per exemple, $f(t)=t^3-t$ compleix $f'(0)=-1\\neq0$, però no és injectiva en $\\mathbb{R}$ perquè $f(-1)=f(0)=f(1)=0$.",
+        "correccio": "Cal dir que existeix un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ tal que $g|_U$ és injectiva, $g(U)$ és obert i $(g|_U)^{-1}:g(U)\\to U$ és de classe $\\mathcal{C}^{\\infty}$.",
+        "pista": "Rellegeix l'enunciat del teorema de la funció inversa i identifica amb precisió en quins entorns queden definides la restricció de la funció i la seva inversa. Compara aquests entorns amb els dominis que apareixen en el pas."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del determinant i l'aplicabilitat local del teorema de la funció inversa són correctes. L'únic problema és l'extrapolació injustificada de les conclusions locals a tot el domini $\\Omega$; restringint $g$ a un entorn adequat de $(0,1)$, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel teorema de la funció inversa, $g$ és injectiva en tot $\\Omega$, $g(\\Omega)$ és un obert que conté $g(0,1)=(0,1)$ i $g^{-1}:g(\\Omega)\\to\\Omega$ és de classe $\\mathcal{C}^{\\infty}$.",
+            "defensa": "Les dades del fragment anterior donen que $g\\in\\mathcal{C}^{\\infty}(\\Omega)$, que $\\Omega$ és obert i que $\\det Dg(0,1)=3/4\\neq0$. Això permet aplicar el teorema de la funció inversa en $(0,1)$, però només garanteix l'existència d'un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ tal que $g|_U$ és injectiva, $g(U)$ és obert i $(g|_U)^{-1}:g(U)\\to U$ és $\\mathcal{C}^{\\infty}$. No hi ha cap dada que permeti estendre aquestes propietats a tot $\\Omega$. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha aplicat globalment un teorema que només dona una conclusió local. No es pot concloure que $g$ sigui injectiva en tot $\\Omega$, ni que $g(\\Omega)$ sigui obert, ni que existeixi la inversa global indicada. Cal substituir $\\Omega$ per un entorn prou petit $U$ de $(0,1)$. La conclusió final que $g$ té una inversa local diferenciable sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8342,
+              "input_tokens": 8830,
+              "output_tokens": 1085,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9788,
+              "input_tokens": 7516,
+              "output_tokens": 961,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de la funció inversa, $g$ és injectiva en tot $\\Omega$, $g(\\Omega)$ és un obert que conté $g(0,1)=(0,1)$ i $g^{-1}:g(\\Omega)\\to\\Omega$ és de classe $\\mathcal{C}^{\\infty}$.",
+                "defensa": "Les dades del fragment anterior donen que $g\\in\\mathcal{C}^{\\infty}(\\Omega)$, que $\\Omega$ és obert i que $\\det Dg(0,1)=3/4\\neq0$. Això permet aplicar el teorema de la funció inversa en $(0,1)$, però només garanteix l'existència d'un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ tal que $g|_U$ és injectiva, $g(U)$ és obert i $(g|_U)^{-1}:g(U)\\to U$ és $\\mathcal{C}^{\\infty}$. No hi ha cap dada que permeti estendre aquestes propietats a tot $\\Omega$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha aplicat globalment un teorema que només dona una conclusió local. No es pot concloure que $g$ sigui injectiva en tot $\\Omega$, ni que $g(\\Omega)$ sigui obert, ni que existeixi la inversa global indicada. Cal substituir $\\Omega$ per un entorn prou petit $U$ de $(0,1)$. La conclusió final que $g$ té una inversa local diferenciable sí que és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2490,
+              "input_tokens": 2140,
+              "output_tokens": 167,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció inversa per deduir una inversa local, i és molt típic que un alumne confongui aquesta conclusió local amb la injectivitat en tot el domini \\(\\Omega\\). L'afirmació segueix directament una aplicació excessivament global del teorema.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12287,
+              "input_tokens": 8830,
+              "output_tokens": 1430,
+              "cached_tokens": 8827
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6515,
+              "input_tokens": 7520,
+              "output_tokens": 716,
+              "cached_tokens": 6371
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de la funció inversa, $g$ és injectiva en tot $\\Omega$, $g(\\Omega)$ és un obert que conté $g(0,1)=(0,1)$ i $(g|_\\Omega)^{-1}:g(\\Omega)\\to\\Omega$ és de classe $\\mathcal{C}^{\\infty}$.",
+                "defensa": "Amb $g\\in\\mathcal{C}^{\\infty}(\\Omega)$ i $\\det Dg(0,1)\\neq0$, el teorema garanteix que existeix un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ on $g|_U$ és injectiva, $g(U)$ és obert i la inversa és $\\mathcal{C}^{\\infty}$. No garanteix aquestes propietats en tot l'entorn $\\Omega$ obtingut anteriorment. Es podria salvar el text redefinint explícitament $\\Omega$ com aquest entorn més petit, però això no s'ha fet. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció inversa només dona injectivitat i inversa diferenciable en algun entorn possiblement més petit $U$ de $(0,1)$, no necessàriament en tot $\\Omega$. Per tant, tampoc queden justificats que $g(\\Omega)$ sigui obert ni que existeixi la inversa global $(g|_\\Omega)^{-1}$. Cal substituir $\\Omega$ per un entorn adequat $U\\subseteq\\Omega$. La conclusió final sobre l'existència d'una inversa local sí que és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2324,
+              "input_tokens": 2144,
+              "output_tokens": 162,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció inversa per deduir invertibilitat local, però estén indegudament la injectivitat a tot \\(\\Omega\\). És una confusió molt típica entre una conclusió local i una de global.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8862,
+              "input_tokens": 8830,
+              "output_tokens": 989,
+              "cached_tokens": 8827
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9143,
+              "input_tokens": 7532,
+              "output_tokens": 790,
+              "cached_tokens": 6371
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En efecte, $\\operatorname{tr}Dg(0,1)=-\\frac12-\\frac32=-2\\neq0$.",
+                "defensa": "De la part anterior sabem que $Dg(0,1)=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$, que efectivament és invertible perquè $\\det Dg(0,1)=\\frac34\\neq0$. Tanmateix, el fet concret que se cita, $\\operatorname{tr}Dg(0,1)\\neq0$, no implica la invertibilitat: una matriu com $\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ té traça no nul·la i no és invertible. Per tant, la conclusió és certa per a aquesta matriu, però la justificació escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'utilitza incorrectament la traça no nul·la com a criteri d'invertibilitat. Cal comprovar el determinant, que en aquest cas és $\\det Dg(0,1)=(-\\frac12)(-\\frac32)=\\frac34\\neq0$. Amb aquesta correcció, l'aplicació posterior del teorema de la funció inversa és vàlida."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2539,
+              "input_tokens": 2171,
+              "output_tokens": 182,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de comprovar que $Dg(0,1)$ és invertible per poder aplicar el teorema de la funció inversa, i l'alumne confon la condició determinant no nul amb traça no nul·la. És una confusió conceptual típica i segueix directament el fil necessari de la resolució.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova que el punt pertany al conjunt de nivell, verifica la invertibilitat del menor respecte de $(x,y)$, aplica adequadament el teorema de la funció implícita, calcula correctament $Dg(0,1)$ i comprova que el seu determinant és no nul abans d'aplicar el teorema de la funció inversa.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7907,
+          "input_tokens": 6000,
+          "output_tokens": 1234,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1609,
+          "input_tokens": 6843,
+          "output_tokens": 109,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447255.8591077
+}

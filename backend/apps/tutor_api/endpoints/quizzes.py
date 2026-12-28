@@ -106,6 +106,7 @@ def _get_grader(
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
     pool: SympyCheckPool = Depends(get_sympy_pool),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> AnswersGrader:
     return AnswersGrader(
         course,
@@ -115,6 +116,7 @@ def _get_grader(
         LLMClaimExtractor(llm),
         SympyCheckEvaluator(pool),
         SystemClock(),
+        use,
     )
 
 
@@ -182,15 +184,13 @@ async def grade_answers(
     course: Course = Depends(get_course),
     grader: AnswersGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
-    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> QuizGradingResponse:
     sid = _session_id(session_id)
     if any(a.verdict for a in body.respostes):
         ensure_api_key(config)
     with domain_errors("La correcció"):
-        async with use:
-            grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
+        grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
         quiz_items = await grader.cited_theory(sid, requester)
     return QuizGradingResponse.from_entity(grading, _cited(course, quiz_items))
 

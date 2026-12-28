@@ -106,6 +106,7 @@ def _get_grader(
     course: Course = Depends(get_course),
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> AnnotationsGrader:
     return AnnotationsGrader(
         course,
@@ -113,6 +114,7 @@ def _get_grader(
         SQLModelMistakeExerciseRepository(sessions),
         LLMAnnotationGrader(llm),
         SystemClock(),
+        use,
     )
 
 
@@ -120,6 +122,7 @@ def _get_part_grader(
     course: Course = Depends(get_course),
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> PartAnnotationsGrader:
     return PartAnnotationsGrader(
         course,
@@ -127,6 +130,7 @@ def _get_part_grader(
         SQLModelMistakeExerciseRepository(sessions),
         LLMAnnotationGrader(llm),
         SystemClock(),
+        use,
     )
 
 
@@ -206,7 +210,6 @@ async def grade_annotations(
     body: GradingRequest,
     grader: AnnotationsGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
-    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> MistakeGradingResponse:
     """Grades the whole document once. A document with nothing marked needs no model."""
@@ -214,8 +217,7 @@ async def grade_annotations(
         ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        async with use:
-            outcome = await grader.grade(sid, body.anotacions, requester)
+        outcome = await grader.grade(sid, body.anotacions, requester)
     return MistakeGradingResponse.from_entity(outcome)
 
 
@@ -240,7 +242,6 @@ async def grade_part(
     body: GradingRequest,
     grader: PartAnnotationsGrader = Depends(_get_part_grader),
     config: Config = Depends(get_config),
-    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> PartGradingResponse:
     """Per parts: grades the flawed part under review once (fragment numbers are document-wide), then reveals the
@@ -249,8 +250,7 @@ async def grade_part(
         ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        async with use:
-            outcome = await grader.grade(sid, part, body.anotacions, requester)
+        outcome = await grader.grade(sid, part, body.anotacions, requester)
     return PartGradingResponse.from_entity(outcome)
 
 

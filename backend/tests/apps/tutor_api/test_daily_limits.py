@@ -70,6 +70,30 @@ def test_professors_and_the_professor_key_have_no_limit(limited: TestClient, scr
         assert [_generate(limited, scripted_llm, headers).status_code for _ in range(2)] == [200, 200]
 
 
+def test_a_stored_grading_is_read_again_with_the_day_spent(limited: TestClient) -> None:
+    student = entered(limited)
+
+    def post(url: str, body: JsonObject) -> Response:
+        return limited.post(url, json=body, headers=student)
+
+    whole = post("/api/errades/sessions", {"teoria_id": "T2.12"}).json()["session_id"]
+    parts = post("/api/errades/sessions", {"exercici_id": "t3-3", "format": "per_parts"}).json()
+    quiz = post("/api/afirmacions/sessions", {"font": "T2.12", "dificultat": "facil"}).json()["session_id"]
+    part = parts["solucio"]["actual"]["part"]
+    gradings: list[tuple[str, JsonObject]] = [
+        (f"/api/errades/sessions/{whole}/correccio", {"anotacions": []}),
+        (f"/api/errades/sessions/{parts['session_id']}/parts/{part}/correccio", {"anotacions": []}),
+        (f"/api/afirmacions/sessions/{quiz}/correccio", {"respostes": []}),
+    ]
+    first = [post(*grading) for grading in gradings]
+    assert [r.status_code for r in first] == [200, 200, 200]
+    assert [post(*grading).text for grading in gradings] == [r.text for r in first]
+
+    other = post("/api/errades/sessions", {"teoria_id": "T2.12"}).json()["session_id"]
+    for _ in range(2):  # the refusal releases the session: not "being graded" the second time
+        assert post(f"/api/errades/sessions/{other}/correccio", {"anotacions": []}).status_code == 429
+
+
 def test_turns_and_gradings_spend_the_same_allowance(limited: TestClient, scripted_llm: ScriptedLLMClient) -> None:
     student = entered(limited)
 

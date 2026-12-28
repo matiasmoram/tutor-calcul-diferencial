@@ -287,6 +287,7 @@ async function api(path, options = {}) {
     }
     const err = new Error(missatgeError(res.status, data.detail));
     err.status = res.status;  // callers tell a refusal (403/409) from a failure
+    err.camp = data.camp;  // the field of the form it is about, if the server says so
     throw err;
   }
   return data;

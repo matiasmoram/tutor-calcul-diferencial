@@ -60,7 +60,7 @@ const Vis = (() => {
           if (vars.includes(ch)) out.push({ t: "var", v: ch, p: start + k });
           else if (ch === "e" || (ch === "E" && !params)) out.push({ t: "con", v: "e", p: start + k });  // sympy writes e as E
           else if (params) out.push({ t: "par", v: ch, p: start + k });
-          else throw new ParseError(`«${rest}» no és cap variable. Fes servir ${listText(vars)}.`, start + k);
+          else throw new ParseError(`«${rest}» no és cap variable. ${vars.length ? `Fes servir ${listText(vars)}` : "Aquí hi va un nombre"}.`, start + k);
           k++;
         }
         i += w.length;
@@ -206,18 +206,25 @@ const Vis = (() => {
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 
   function ratio(a) {
-    // A constant exponent as a reduced fraction p/q, or null.
-    if (a.k === "num") return Number.isInteger(a.v) ? [a.v, 1] : null;
-    if (a.k === "neg") { const r = ratio(a.a); return r && [-r[0], r[1]]; }
-    if (a.k === "bin" && a.op === "/") {
-      const u = ratio(a.a), v = ratio(a.b);
-      if (!u || !v) return null;
-      const p = u[0] * v[1], q = u[1] * v[0];
-      if (!q) return null;
-      const g = gcd(Math.abs(p), Math.abs(q)) || 1;
-      return [(p / g) * Math.sign(q), Math.abs(q) / g];
+    // A constant exponent as a reduced fraction p/q, or null: x^0.2 is a fifth root, like x^(1/5).
+    if (a.k === "num") {
+      const [, decimals = ""] = String(a.v).split("."), q = 10 ** decimals.length;
+      return reduced(Math.round(a.v * q), q);
     }
-    return null;
+    if (a.k === "neg") { const r = ratio(a.a); return r && [-r[0], r[1]]; }
+    if (a.k !== "bin") return null;
+    const u = ratio(a.a), v = ratio(a.b);
+    if (!u || !v) return null;
+    if (a.op === "+") return reduced(u[0] * v[1] + v[0] * u[1], u[1] * v[1]);
+    if (a.op === "-") return reduced(u[0] * v[1] - v[0] * u[1], u[1] * v[1]);
+    if (a.op === "*") return reduced(u[0] * v[0], u[1] * v[1]);
+    return a.op === "/" ? reduced(u[0] * v[1], u[1] * v[0]) : null;
+  }
+
+  function reduced(p, q) {
+    if (!q || !Number.isSafeInteger(p) || !Number.isSafeInteger(q)) return null;
+    const g = gcd(Math.abs(p), Math.abs(q)) || 1;
+    return [(p / g) * Math.sign(q), Math.abs(q) / g];
   }
 
   function oddRootPow(p, q) {

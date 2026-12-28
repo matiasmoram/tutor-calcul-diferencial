@@ -227,3 +227,10 @@ test("piecewise functions: the value on a set", () => {
   assert.equal(g.f(1, 2), 1);
   assert.equal(g.f(1, -1), 1);
 });
+
+test("an exponent with an odd denominator is a real root, however it is written", () => {
+  for (const e of ["1/5", "0.2", "0.1*2", "1-0.8", "0.1+1/10"]) close(f(`x^(${e})`).f(-32, 0), -2);
+  close(f("x^0.4").f(-32, 0), 4);
+  close(f("(x^(2/3))^(3/2)").f(-8, 0), 8);
+  assert.ok(Number.isNaN(f("x^0.5").f(-4, 0)));
+});

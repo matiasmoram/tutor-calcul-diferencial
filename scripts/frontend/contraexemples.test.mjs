@@ -39,6 +39,21 @@ test("an error says what to change, and in which field", () => {
   }
 });
 
+test("where a number goes, a variable is refused with a whole sentence", () => {
+  assert.throws(() => f("x", []), (e) => { assert.match(e.message, /«x» no és cap variable\. Aquí hi va un nombre\.$/); return true; });
+});
+
+test("a blank path is sent blank, so that the server numbers the paths as the form does", () => {
+  const blank = { x: "", y: "" };
+  Object.assign(vm.runInThisContext("CE"), {
+    repte: { id: "x", propietats: [{ id: "discontinua", certificat: "camins" }, { id: "no_diferenciable", certificat: "camins_opcionals" }] },
+    entrada: { funcio: "x", valor: "0", certificats: { discontinua: { camins: [blank, { x: "t", y: "t²" }] }, no_diferenciable: { camins: [blank, blank] } } },
+  });
+  const { certificats } = globalThis.cePayload();
+  assert.deepEqual({ ...certificats.discontinua.camins }, { 0: blank, 1: { x: "t", y: "t**2" } });
+  assert.deepEqual(Object.keys(certificats.no_diferenciable), []);
+});
+
 /* ---------- a verdict is about the text that was sent ---------- */
 
 const CE = vm.runInThisContext("CE");

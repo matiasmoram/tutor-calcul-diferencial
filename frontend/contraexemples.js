@@ -161,7 +161,7 @@ function ceCertificate(prop) {
       ceInput("$,$", cert.direccio.w, (v) => { cert.direccio.w = v; }, { class: "field ce-input short", "aria-label": "Segona component de v", "data-prop": prop.id, "data-camp": `${prop.id}.w` }),
       math(el("span", { text: "$)$" }))));
   } else if (prop.certificat === "parcial_cami") {
-    const select = el("select", { class: "field ce-input mid", "data-prop": prop.id },
+    const select = el("select", { class: "field ce-input mid", "data-prop": prop.id, "data-camp": `${prop.id}.parcial` },
       ...["x", "y"].map((v) => el("option", { value: v, text: `∂f/∂${v}` })));
     select.value = cert.parcial;
     select.addEventListener("change", () => { cert.parcial = select.value; ceCanvi(); });
@@ -436,10 +436,12 @@ function ceError(err) {
   const lloc = cert ? el("p", { class: "ce-error", id: "ce-error-cert", role: "alert" }) : $("#ce-error");
   if (cert) cert.append(lloc);
   lloc.textContent = err.message;
-  if (!camp) { lloc.scrollIntoView({ block: "nearest" }); return; }
+  // In the middle: at the bottom, where focus() leaves the field, the bar of «Comprova» covers the message.
+  lloc.scrollIntoView({ block: "center" });
+  if (!camp) return;
   camp.setAttribute("aria-invalid", "true");
   camp.setAttribute("aria-describedby", lloc.id);
-  camp.focus();
+  camp.focus({ preventScroll: true });
 }
 
 function cePayload() {
@@ -448,10 +450,11 @@ function cePayload() {
   for (const p of r.propietats) {
     if (p.certificat === "cap") continue;
     const c = ceCert(p.id);
-    const camins = c.camins.flatMap((cm, i) => (cm.x.trim() || cm.y.trim())
-      ? [{ x: ceSympy(cm.x, ["t"], `Camí ${i + 1}, x(t)`, `${p.id}.${i}.x`), y: ceSympy(cm.y, ["t"], `Camí ${i + 1}, y(t)`, `${p.id}.${i}.y`) }] : []);
+    // A blank path is sent blank, so that the server numbers the others as the form does.
+    const camins = c.camins.map((cm, i) => (cm.x.trim() || cm.y.trim())
+      ? { x: ceSympy(cm.x, ["t"], `Camí ${i + 1}, x(t)`, `${p.id}.${i}.x`), y: ceSympy(cm.y, ["t"], `Camí ${i + 1}, y(t)`, `${p.id}.${i}.y`) } : { x: "", y: "" });
     const cert = {};
-    if (["camins", "camins_opcionals", "parcial_cami"].includes(p.certificat) && camins.length) cert.camins = camins;
+    if (["camins", "camins_opcionals", "parcial_cami"].includes(p.certificat) && camins.some((cm) => cm.x)) cert.camins = camins;
     if (p.certificat === "parcial_cami") cert.parcial = c.parcial;
     if (p.certificat === "fita" && c.fita.trim()) cert.fita = ceSympy(c.fita, ["r"], "La fita G(r)", `${p.id}.fita`);
     if (p.certificat === "direccio" && (c.direccio.u.trim() || c.direccio.w.trim())) {

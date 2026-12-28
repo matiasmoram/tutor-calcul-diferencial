@@ -46,6 +46,15 @@ def test_unreadable_input_is_a_422_with_the_reason(student: TestClient) -> None:
     assert student.post(f"{SPEC}/comprova", json={"funcio": "x" * 400}).status_code == 422
 
 
+def test_a_422_says_which_field_it_is_about(student: TestClient) -> None:
+    path = {"discontinua": {"camins": [{"x": "t^2000", "y": "t"}]}}
+    res = student.post(f"{SPEC}/comprova", json={**GOOD, "certificats": path})
+    assert res.status_code == 422 and res.json()["camp"] == "discontinua.0.x"
+    for function in ("x,y", "sin", "()", "floor(exp(999))*x"):
+        res = student.post(f"{SPEC}/comprova", json={**GOOD, "funcio": function})
+        assert res.status_code == 422 and res.json()["camp"] == "funcio", function
+
+
 def test_a_challenge_about_a_variety_says_which_one_the_plot_draws(student: TestClient) -> None:
     assert student.get("/api/contraexemples/hessiana-enganyosa").json()["varietat"] == {"x": "t", "y": "t**2"}
     assert student.get("/api/contraexemples/rectes-enganyoses").json()["varietat"] is None

@@ -99,10 +99,11 @@ async def test_a_generation_counts_for_the_student_who_started_it(session_provid
     script = ScriptedLLMClient(verified_script()).then(Stage.MISTAKES_GENERATION, *[gen([])] * 3)
     llm = LoggedLLMClient(script, SQLModelLLMCallRepository(session_provider))
     sessions, clock = SQLModelMistakeSessionRepository(session_provider), FixedClock()
+    running: MistakeGenerations = FullFlight(callers=2)
     documents = MistakeExerciseProvider(
         SQLModelMistakeExerciseRepository(session_provider),
         exercise_generator(llm, clock),
-        generations=FullFlight(callers=2),
+        generations=running,
     )
     starter = MistakeSessionStarter(COURSE, documents, sessions, clock)
 
@@ -114,7 +115,13 @@ async def test_a_generation_counts_for_the_student_who_started_it(session_provid
     async def generations(owner: SessionOwner | None, since: float) -> int:
         return await sessions.generations_since(owner.participant_id if owner else None, since)
 
-    await asyncio.wait_for(asyncio.gather(start(ANNA), start(BERNAT)), 30)  # Bernat waits for Anna's
+    anna = asyncio.create_task(start(ANNA, fresh=True))
+    await asyncio.sleep(0)  # a fresh one asks the database nothing first
+    assert running.in_flight(("problema", "t2-4c", "facil", "sencer"))
+    joining = MistakeSessionStarterInput(exercise_id="t2-4c", difficulty="facil", fresh=True)
+    assert not await starter.needs_generation(joining)  # Bernat waits for Anna's: not one more
+    await asyncio.wait_for(asyncio.gather(anna, start(BERNAT)), 30)
+    assert await starter.needs_generation(joining)
     await start(None)  # opens the stored one
     with pytest.raises(MistakeGenerationFailedException):
         await start(BERNAT, fresh=True)

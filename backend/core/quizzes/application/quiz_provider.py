@@ -55,10 +55,12 @@ class QuizProvider:
         return ProvidedQuiz(quiz=quiz, generated_now=True)
 
     async def needs_generation(self, source: QuizSource, difficulty: Difficulty, fresh: bool = False) -> bool:
-        """Whether `get_or_generate` will call the model."""
+        """Whether `get_or_generate` will call the model: not when it opens a stored quiz or waits for the generation
+        another request started."""
         if not self._may_generate:
             return False
-        return fresh or not await self.is_ready(source, difficulty)
+        wanted = fresh or not await self.is_ready(source, difficulty)
+        return wanted and not self._generations.in_flight((source.id, difficulty))
 
     async def is_ready(self, source: QuizSource, difficulty: Difficulty) -> bool:
         """Whether a quiz can be served without calling the model."""

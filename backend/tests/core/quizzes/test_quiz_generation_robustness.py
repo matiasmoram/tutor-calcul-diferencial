@@ -150,6 +150,18 @@ async def test_concurrent_requests_share_one_generation(session_provider: SQLMod
     assert not generations.in_flight((source().id, "facil"))
 
 
+async def test_waiting_for_a_running_generation_is_not_one_more(session_provider: SQLModelSessionProvider) -> None:
+    running = FullFlight(callers=2)
+    llm = ScriptedLLMClient(surplus_script())
+    provider = QuizProvider(SQLModelQuizRepository(session_provider), generator(llm), Random(0), generations=running)
+    first = asyncio.create_task(provider.get_or_generate(source(), "facil", fresh=True))
+    await asyncio.sleep(0)  # a fresh one asks the database nothing first
+    assert running.in_flight((source().id, "facil"))
+    assert not await provider.needs_generation(source(), "facil", fresh=True)
+    await asyncio.wait_for(asyncio.gather(first, provider.get_or_generate(source(), "facil", fresh=True)), 30)
+    assert await provider.needs_generation(source(), "facil", fresh=True)
+
+
 async def test_a_generation_counts_for_the_student_who_started_it(session_provider: SQLModelSessionProvider) -> None:
     llm = LoggedLLMClient(ScriptedLLMClient(surplus_script()), SQLModelLLMCallRepository(session_provider))
     sessions, now = SQLModelQuizSessionRepository(session_provider), FixedClock().now()

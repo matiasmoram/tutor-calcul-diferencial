@@ -291,7 +291,9 @@ async function api(path, options = {}) {
       CONFIG = null;  // the next page asks again what this viewer may do
     }
     const err = new Error(missatgeError(res.status, data.detail));
-    err.status = res.status;  // callers tell a refusal (403/409) from a failure
+    err.status = res.status;
+    // A refusal, not a failure: trying again at once changes nothing. Of the 429, only the day's limit says until when.
+    err.refusal = res.status === 403 || res.status === 409 || (res.status === 429 && res.headers.has("Retry-After"));
     throw err;
   }
   return data;
@@ -1372,10 +1374,10 @@ async function send(text) {
       state.photo = photo;
       renderAttachment(photo.dataUrl, [el("strong", { text: "Revisa la transcripció abans d'enviar-la." })], "ok");
     }
-    // 0: no connection; 429 and 5xx: the same message may go through later. The rest (403, 422…) would fail again.
+    // 0: no connection; 429 and 5xx: the same message may go through in a while. The rest (403, 422…) would fail again.
     const again = el("button", { type: "button", class: "link-btn", text: "Torna-ho a provar" });
     again.addEventListener("click", () => send($("#input").value));
-    addMessage("error", err.message, !err.status || err.status === 429 || err.status >= 500 ? again : null);
+    addMessage("error", err.message, !err.refusal && (!err.status || err.status === 429 || err.status >= 500) ? again : null);
   } finally {
     sess.sending = false;
     if (state.session === sess) {

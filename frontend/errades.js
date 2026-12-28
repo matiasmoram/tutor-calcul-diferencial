@@ -472,17 +472,16 @@ async function carregar({ nova = false, repren = false } = {}) {
   } catch (err) {
     if (erStale(req, hash)) return;
     const ready = DIFICULTATS.filter((d) => E.disp[d.id]).map((d) => d.label);
-    // 403/409: the server refuses to generate (not allowed, or one already being generated): its message, as is.
-    const refusal = err.status === 403 || err.status === 409;
     const torna = el("button", { type: "button", class: "btn", text: "Torna-ho a provar" });
     torna.addEventListener("click", () => { if (!E.busy) carregar({ nova, repren }); });
     // A document that does not open again must not close the exercise in this tab.
     const deNou = oberta && E.disp[E.dificultat] ? boto("Comença'n un altre", () => { if (!E.busy) carregar(); }) : null;
+    const preparats = nova && E.disp[E.dificultat] ? boto("Torna als que ja hi ha", () => { if (!E.busy) carregar({ repren: true }); }) : null;
     paper.replaceChildren(el("div", { class: "empty", role: "alert" },
-      el("p", { text: refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el document.` }),
-      refusal ? null : el("p", { class: "muted", text: err.message }),
+      el("p", { text: err.refusal ? err.message : `No s'ha pogut ${nova ? "generar" : "obrir"} el document.` }),
+      err.refusal ? null : el("p", { class: "muted", text: err.message }),
       ready.length && nova ? el("p", { text: `Dificultats disponibles: ${ready.join(", ")}.` }) : null,
-      refusal ? null : torna, deNou));
+      err.refusal ? null : torna, deNou, preparats));
   } finally {
     atura();
     if (req === E.req) erBusy(false);

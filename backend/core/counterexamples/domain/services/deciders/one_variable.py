@@ -54,9 +54,9 @@ _CORNERS = (sp.Abs, sp.sign, sp.floor, sp.Max, sp.Min)
 
 
 def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
-    """The limit as var -> 0. With |u|, sign(u) or floor(u) each side is taken on its own, where most of them are u, -u or
-    a constant. The other variables are generic, except SMALL: it is as near 0 as one likes, and var nearer."""
-    if not expr.has(*_CORNERS):
+    """The limit as var -> 0. With |u|, sign(u), floor(u) or 0^u each side is taken on its own, where most of them are u,
+    -u or a constant. The other variables are generic, except SMALL: it is as near 0 as one likes, and var nearer."""
+    if not expr.has(*_CORNERS) and not any(p.base.is_zero for p in expr.atoms(sp.Pow)):
         return _limit(expr, var, side)
     return joined([_limit(_without_jumps(expr.subs(var, s * _T)), _T, "+") for s in signs(side)])
 

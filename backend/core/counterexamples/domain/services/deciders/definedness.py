@@ -52,8 +52,11 @@ _TOTAL_FUNCTIONS = (
 
 
 class _Condition(NamedTuple):
-    kind: Literal["not_zero", "not_negative"]
+    """`expr` is not 0, or is not negative; for a "power", expr is not 0 where `exponent` is not positive."""
+
+    kind: Literal["not_zero", "not_negative", "power"]
     expr: sp.Expr
+    exponent: sp.Expr = sp.Integer(0)
 
 
 def check_defined(g: sp.Expr, typed: sp.Expr) -> bool:
@@ -81,8 +84,11 @@ def _conditions(e: sp.Basic) -> Iterator[_Condition]:
     for radicand in must_not_be_negative(e):
         yield _Condition("not_negative", radicand)
     if isinstance(e, sp.Pow):
-        if computed(e.exp).is_positive is not True:  # 0**u is 0 for u > 0, and has no value for u < 0
+        exponent = computed(e.exp)
+        if exponent.is_number and exponent.is_positive is not True:
             yield from _factors(computed(e.base))
+        elif not exponent.is_number:
+            yield _Condition("power", computed(e.base), exponent)
     elif isinstance(e, sp.log):
         yield from _factors(computed(e.args[0]))
     elif isinstance(e, sp.tan):
@@ -162,6 +168,8 @@ def _holds(c: _Condition) -> bool:
             x, y = negative
             raise InvalidFunction(f"$f$ no és real a $(x,y)\\approx{shown_point(x, y)}$: {_NOT_REAL}")
         return False
+    if c.kind == "power":
+        return _power_holds(c.expr, c.exponent)
     if positive_off_origin(c.expr) or positive_off_origin(-c.expr):
         return True
     shown = sp.latex(c.expr)
@@ -197,6 +205,26 @@ def _holds(c: _Condition) -> bool:
         raise Undecided(
             f"El denominador de $f$, ${shown}$, sembla que s'anul·la a prop de ${shown_point(*touched)}$. "
             "Fes-ne servir un que només pugui valer 0 a l'origen."
+        )
+    return False
+
+
+def _power_holds(base: sp.Expr, exponent: sp.Expr) -> bool:
+    """0^u is 0 for u > 0, and has no value for any other u."""
+    if positive_off_origin(base) or positive_off_origin(exponent) or never_zero_off_origin(base).holds:
+        return True
+    where = None
+    if never_negative(exponent):
+        found = common_zero(sp.Abs(base) + exponent)
+        if positive_off_origin(sp.Abs(base) + exponent) or found.holds:
+            return True
+        where = found.where
+    points = ((x, y) for x in _LATTICE for y in _LATTICE if x or y)
+    where = where or next((p for p in points if at(base, *p).is_zero and at(exponent, *p).is_nonpositive), None)
+    if where is not None:
+        raise InvalidFunction(
+            f"A {_shown(where)} la base de ${sp.latex(sp.Pow(base, exponent))}$ és 0 i l'exponent no és positiu, i la "
+            f"potència no està definida: $f$ {_HOLE}"
         )
     return False
 

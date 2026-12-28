@@ -127,12 +127,20 @@ AXIS_FALSE: list[Case] = [
     ("creuades_diferents", f"{SCHWARZ}+y**5*acos(cos(x)*cos(1/(x**2+y**2)))", "0", {}),
 ]
 
+# 0 to a positive power is 0.
+ZERO_BASE_TRUE: list[Case] = [
+    ("limit_no_existeix", "Abs(x)**Abs(y)", "0", paths(("t", "0"), ("0", "t"))),
+    ("limit_no_existeix", "(x**2)**(y**2)", "0", paths(("t", "0"), ("0", "t"))),
+    ("limit_no_existeix", "Abs(y)**(x**2)", "0", paths(("t", "0"), ("0", "t"))),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
     *SLOPES_TRUE,
     *NEAR_0_TRUE,
     *AXIS_TRUE,
+    *ZERO_BASE_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
@@ -161,6 +169,17 @@ def test_a_path_that_is_not_real_refutes_nothing() -> None:
     not_real = Path(x="t/10", y=_COMPLEX)
     g = {"fita": "10**6*r**(1/6)"}
     assert status("continua", "10**6*Abs(x)**(13/6)/(x**2+y**2)", "0", not_real, **g) == "plausible"
+
+
+@pytest.mark.parametrize("function", ["Abs(x)**y", "Abs(x)**(x**2)", "(x**2)**(x*y)"])
+def test_zero_to_a_power_that_is_not_positive_is_a_hole(function: str) -> None:
+    assert status("parcials_existeixen", function) == "falla"
+
+
+def test_a_power_that_may_be_defined_is_not_called_undefined() -> None:
+    # On x = 0 it is 0^(y^2) = 0.
+    f = "Abs(x)**(y**2-x**2)"
+    assert status("limit_no_existeix", f, **paths(("t", "t"), ("0", "t"))) != "falla"
 
 
 def test_the_sign_near_zero_is_that_of_the_leading_term() -> None:

@@ -89,23 +89,23 @@ def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
         if isinstance(e, sp.Add):
             # The leading terms of the summands can cancel: sin(m h) - sin(7 h) for m = 7. Not when none is negative;
             # and, outside a denominator, not when each summand has its own finite limit.
+            found_all = all([visit(a, matters) for a in e.args])
             alone = all(never_negative(a) for a in e.args)
-            if not alone and (matters or not all(limit(a, H).exists for a in e.args)):
-                return False
-            return all([visit(a, matters) for a in e.args])
+            return found_all and (alone or (not matters and all(limit(a, H).exists for a in e.args)))
         if isinstance(e, sp.exp):  # never 0
             return visit(e.args[0], True)
         if isinstance(e, sp.Abs):
             return visit(e.args[0], matters)
+        if isinstance(e, (sp.Max, sp.Min)) and len(e.args) == 2:  # max(a, b) = (a + b + |a - b|)/2
+            return visit(e.rewrite(sp.Abs), matters)
         if isinstance(e, sp.floor):
             # It jumps where its argument reaches an integer: for the slopes near a value that moves with m, anywhere.
             settled = limit(e.args[0], H).value
             return settled is not None and not settled.has(M) and visit(e.args[0] - sp.floor(settled), True)
         if isinstance(e, sp.sign) or (isinstance(e, sp.Function) and e.has(H)):
             # In a denominator, sin(u) is 0 where u is a multiple of pi: u(m) must not settle on a value that moves.
-            return (not matters or isinstance(e, sp.sign) or _settles_on_zero(e.args)) and all(
-                [visit(a, True) for a in e.args]
-            )
+            found_all = all([visit(a, True) for a in e.args])
+            return found_all and (not matters or isinstance(e, sp.sign) or _settles_on_zero(e.args))
         return False  # sin(m), h**m...: zeros or singular values in m that no coefficient shows
 
     try:

@@ -129,6 +129,8 @@ def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
         return exact
     if (value := _by_continuity(expr, var)) is not None:
         return Limit(True, sp.simplify(value))
+    if _squeezed_to_zero(expr, var, side):
+        return Limit(True, sp.Integer(0))
     lim = _sympy_limit(expr, var, side)
     if lim is None:
         return Limit(None)
@@ -171,6 +173,12 @@ def _rational_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
     return Limit(False, towards=sign * sp.oo if sign and not sides else None)
 
 
+def _squeezed_to_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> bool:
+    """A bounded factor, such as sin(1/t), times one that tends to 0."""
+    bounded = [a for a in sp.Mul.make_args(expr) if a.has(var) and all(v.is_finite for v in value_range(a))]
+    return bool(bounded) and _limit(expr / sp.Mul(*bounded), var, side).value == 0
+
+
 def _exponential(u: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
     """The limit of exp(u) from that of a rational u; None when that one is not known."""
     inside = _rational_limit(u, var, side)
@@ -183,11 +191,11 @@ def _exponential(u: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
 
 def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
     """(n, c) when expr is a rational function that behaves as c var^n near 0, read from the lowest powers of its numerator
-    and denominator."""
+    and denominator. Its coefficients may have roots; not when it is unclear whether one of them is 0."""
     if (
         expr.atoms(sp.NumberSymbol, sp.Float, sp.Function)
         or expr.has(sp.I, sp.zoo, sp.oo, -sp.oo, sp.nan)
-        or any(not p.exp.is_Integer for p in expr.atoms(sp.Pow))
+        or any(p.free_symbols and not p.exp.is_Integer for p in expr.atoms(sp.Pow))
         or expanded_degree(expr) > MAX_EXPANDED_DEGREE
     ):
         return None
@@ -195,11 +203,22 @@ def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
         num, den = (sp.Poly(part, var) for part in sp.fraction(sp.cancel(sp.together(expr))))
     except (sp.PolynomialError, NotImplementedError):
         return None
-    if num.is_zero:
+    if num.is_zero or all(sp.simplify(c) == 0 for c in num.coeffs()):
         return 0, sp.Integer(0)
-    (top_power,), top = num.terms()[-1]
-    (bottom_power,), bottom = den.terms()[-1]
+    lowest = [_lowest_term(part) for part in (num, den)]
+    if None in lowest:
+        return None
+    (top_power, top), (bottom_power, bottom) = (term for term in lowest if term is not None)
     return top_power - bottom_power, sp.simplify(top / bottom)
+
+
+def _lowest_term(p: sp.Poly) -> tuple[int, sp.Expr] | None:
+    for (power,), coefficient in reversed(p.terms()):
+        value = coefficient if coefficient.is_Rational else sp.simplify(coefficient)
+        if value.is_zero:
+            continue
+        return None if _may_be_zero(value) else (power, value)
+    return None
 
 
 def _may_be_zero(number: sp.Expr) -> bool:

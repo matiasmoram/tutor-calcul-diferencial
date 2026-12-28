@@ -148,6 +148,9 @@ SECTOR_FALSE: list[Case] = [
     # The same sector against a bound that hardly decreases.
     ("continua", f"(Abs({SECTOR})-{SECTOR})/(x**2+y**2)", "0", bound("r**(1/20)")),
     ("continua", f"(Abs({NARROW})-{NARROW})/(x**2+y**2)", "0", bound("r**(1/20)")),
+    ("continua", "Max(0,(y-10*x)*(11*x-y))/(x**2+y**2)", "0", bound("r**(1/50)")),
+    ("continua", "Min(1,Max(0,(y-10*x)*(11*x-y))/(x**2+y**2))/1000", "0", bound("r**(1/50)")),
+    ("rectes_mateix_limit", "Max(0,y-10*x)*Max(0,11*x-y)/(x**2+y**2)", "0", {}),
     ("diferenciable", f"x*(Abs({STEEP})-{STEEP})/(x**2+y**2)", "0", bound("5*r**(1/100)")),
 ]
 
@@ -280,6 +283,17 @@ def test_the_limit_of_an_exponential_is_read_from_its_exponent() -> None:
     assert limit(sp.exp(-((m * T - T**2) ** 2) / T**8), T).value == 0
     assert limit(sp.exp(1 / T), T).exists is False
     assert limit(sp.exp((m - 1) / T**2), T).exists is None
+
+
+def test_a_bounded_factor_times_one_that_tends_to_zero() -> None:
+    m = sp.Dummy("m", real=True)
+    assert limit(m * T * sp.sin(1 / (T**2 * (1 + m**2))), T).value == 0
+    assert limit(sp.sin(1 / T) * sp.cos(T), T).exists is not True
+
+
+def test_a_coefficient_that_is_zero_with_roots_in_it_is_seen_to_be_zero() -> None:
+    slope = (5000 + sp.sqrt(25999)) / 999  # a root of 1000 (m - 5)^2 = 1 + m^2
+    assert limit((1 + slope**2 - 1000 * (slope - 5) ** 2) / T + sp.sqrt(2), T).value == sp.sqrt(2)
 
 
 def test_the_sides_are_compared_for_a_parameter_near_zero() -> None:

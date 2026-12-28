@@ -172,7 +172,7 @@ def _exceeded_on_a_ridge(expr: sp.Expr, exceeded: Callable[[sp.Expr, sp.Expr], s
                 return message
         # G may be so slow that every point fits below it: 2 r^(1/100) is still 1.5 at r = 1e-12.
         (high_near, _), (high_nearest, (x, y)) = tops[-2:]
-        if high_nearest > high_near * _DECREASES:
+        if high_nearest > max(_BELOW_EVERY_CONSTANT, high_near * _DECREASES):
             raise Undecided(
                 f"A $(x,y)\\approx{shown_point(x, y)}$ la funció encara val ${decimal(high_nearest)}$ i no sembla que tendeixi a 0: la "
                 "fita, que baixa molt a poc a poc, no ho deixa decidir."

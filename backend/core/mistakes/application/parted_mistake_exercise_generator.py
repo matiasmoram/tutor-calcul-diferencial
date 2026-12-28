@@ -32,42 +32,41 @@ from core.mistakes.domain.values.mistake_source import MistakeSource, TheorySour
 from core.mistakes.domain.values.resolution import Resolution
 from core.shared.domain.clock import Clock
 
+PROPOSALS = 3  # errors proposed at once for a part: the most plausible one is kept
+
+
+@dataclass(frozen=True)
+class _Proposal:
+    """One error proposed for a part, and what was said of it."""
+
+    attempt: GenerationAttempt
+    problems: list[str]  # why it is not a sound error of this part; none: it is verified
+    weak: list[str]  # why it is not worth looking for
+    fragments: list[str]
+    mistake: DeclaredMistake | None = None
+    report: PartReport | None = None
+    plausibility: int = 0
+
 
 @dataclass(frozen=True)
 class _Chain:
-    """What became of one chosen part: its error, or why neither it nor the unused parts gave one."""
+    """One of the k parts after its swaps: its error, or the verified one that the judge would rather not see (`spare`),
+    or why it has none."""
 
-    part: int  # the one chosen, or the last it was swapped for
+    part: int
     flawed: FlawedPart | None
+    spare: FlawedPart | None
     failures: list[str]
-
-
-@dataclass(frozen=True)
-class _Candidate:
-    """A verified error that the judge would rather not see: better than none."""
-
-    fragments: list[str]
-    mistake: DeclaredMistake
-    report: PartReport
-    plausibility: int
-
-    def flawed_part(self, attempts: list[GenerationAttempt]) -> FlawedPart:
-        return FlawedPart(
-            fragments=self.fragments,
-            mistake=self.mistake,
-            verification=Verification(
-                origin="llm", assessment=self.report.assessment, findings=self.report.findings, attempts=attempts
-            ),
-        )
 
 
 class PartedMistakeExerciseGenerator:
     """A "per_parts" document: the correct resolution first (stage A: write, code gates, blind check), then k parts
     chosen by code, each given one local error (stage B: edits, code gates) checked blind and judged for plausibility
-    (stage C). The k parts are corrupted in parallel, each from the correct text, so their errors never compound. A part
-    that gives no verified error is swapped for an unused one; theory's statement (part 1) is always one of the k and is never swapped. When no unused
-    part is left the document goes out with the errors that were verified, at least one (theory: the statement's): every
-    part says what it has, and a student is waiting."""
+    (stage C). The k parts are corrupted in parallel, each from the correct text, so their errors never compound. Each
+    gets several proposals at once and keeps the best: asking again with the reasons gives worse errors
+    (docs/troba-l-error.md). A part with no good one is swapped for an unused part; theory's statement (part 1) is always
+    one of the k and is never swapped. When no unused part is left the document goes out with fewer errors, at least one
+    (theory: the statement's): every part says what it has, and a student is waiting."""
 
     def __init__(
         self,
@@ -104,7 +103,8 @@ class PartedMistakeExerciseGenerator:
         resolution, verification = await self._resolution(source)
         chosen, reserve = choose_parts(source, len(resolution.parts), difficulty, self._rng)
         # Decided before the chains run in parallel: each corrupter prefers a distinct kind.
-        plans = plan_corruptions(self._rng, chosen, isinstance(source, TheorySource))
+        theory = isinstance(source, TheorySource)
+        plans = [plan_corruptions(self._rng, chosen, theory) for _ in range(PROPOSALS)]
         try:
             async with asyncio.TaskGroup() as group:
                 tasks = [
@@ -116,7 +116,7 @@ class PartedMistakeExerciseGenerator:
                             part,
                             reserve,
                             swappable=not _is_statement(source, part),
-                            plan=plans[part],
+                            plans=[p[part] for p in plans],
                         )
                     )
                     for part in chosen
@@ -126,8 +126,12 @@ class PartedMistakeExerciseGenerator:
             raise e.exceptions[0] from None
         chains = [t.result() for t in tasks]
         flawed = {c.part: c.flawed for c in chains if c.flawed is not None}
+        # Better a dull error than no exercise, or than a theory item whose statement has none.
+        for c in chains:
+            if c.spare is not None and (not flawed or _is_statement(source, c.part)):
+                flawed.setdefault(c.part, c.spare)
         failures = [reason for c in chains if c.flawed is None for reason in c.failures]
-        if not flawed or (isinstance(source, TheorySource) and 1 not in flawed):
+        if not flawed or (theory and 1 not in flawed):
             raise MistakeGenerationFailedException(MAX_ATTEMPTS, failures)
         if failures:
             logger.warning(
@@ -194,92 +198,106 @@ class PartedMistakeExerciseGenerator:
         part: int,
         reserve: list[int],
         swappable: bool,
-        plan: CorruptionPlan,
+        plans: list[CorruptionPlan],
     ) -> _Chain:
-        """`reserve` is shared by the k chains."""
+        """Rounds of proposals until one is good: each on another part of the reserve, which the k chains share, or on
+        the statement again while it has no verified one."""
         failures: list[str] = []
+        spare: tuple[int, FlawedPart] | None = None
+        rounds = 0
         while True:
-            flawed = await self._corrupt(source, resolution, difficulty, part, reserve, swappable, plan, failures)
-            if flawed is not None or not swappable or not reserve:
-                return _Chain(part, flawed, failures)
-            logger.info("mistakes: part {} of {} failed, trying part {}", part, source.id, reserve[0])
-            part = reserve.pop(0)
+            rounds += 1
+            proposals = await self._proposals(source, resolution, difficulty, part, plans)
+            attempts = [p.attempt for p in proposals]
+            verified = sorted((p for p in proposals if not p.problems), key=lambda p: (bool(p.weak), -p.plausibility))
+            if verified and not verified[0].weak:
+                return _Chain(part, _flawed(verified[0], attempts), None, failures)
+            for p in proposals:
+                failures += _reasons(f"part {part}", p.attempt.attempt, p.problems + p.weak)
+            if verified and spare is None:
+                spare = part, _flawed(verified[0], attempts)
+            if swappable and reserve:
+                logger.info("mistakes: part {} of {} failed, trying part {}", part, source.id, reserve[0])
+                part = reserve.pop(0)
+            elif swappable or spare is not None or rounds == MAX_ATTEMPTS:
+                return _Chain(spare[0] if spare else part, None, spare[1] if spare else None, failures)
 
-    async def _corrupt(
+    async def _proposals(
         self,
         source: MistakeSource,
         resolution: Resolution,
         difficulty: Difficulty,
         part: int,
-        reserve: list[int],
-        swappable: bool,
+        plans: list[CorruptionPlan],
+    ) -> list[_Proposal]:
+        async with asyncio.TaskGroup() as group:
+            tasks = [
+                group.create_task(self._proposal(source, resolution, difficulty, part, plan, k))
+                for k, plan in enumerate(plans, 1)
+            ]
+        return [t.result() for t in tasks]
+
+    async def _proposal(
+        self,
+        source: MistakeSource,
+        resolution: Resolution,
+        difficulty: Difficulty,
+        part: int,
         plan: CorruptionPlan,
-        failures: list[str],
-    ) -> FlawedPart | None:
-        """Stages B and C on one part, retried with the reasons; None when the part gives no verified error. A part
-        answered unfit is given up at once only when it can be swapped; otherwise that answer is a rejected attempt."""
+        number: int,
+    ) -> _Proposal:
+        """Stages B and C, once."""
         clean = resolution.parts[part - 1]
+        earlier = resolution.parts[: part - 1]
         first = resolution.first_fragment(part)
         theory = isinstance(source, TheorySource)
-        rejections: list[str] = []
-        attempts: list[GenerationAttempt] = []
-        best: _Candidate | None = None
-        for attempt in range(1, MAX_ATTEMPTS + 1):
-            draft, generation_call = await self._corrupter.corrupt(
-                source, resolution, part, difficulty, rejections, plan
-            )
-            # Read after the call: the other chains may have used the reserve up meanwhile.
-            required = not (swappable and reserve)
-            check = check_corruption(clean.fragments, draft, first, "e1", theory, required)
-            if check.unfit:
-                failures.append(f"part {part}: la part no és apta per a un error")
-                break
-            if check.mistake is None:
-                attempts.append(
-                    GenerationAttempt(attempt=attempt, generation=generation_call, validation=check.problems)
-                )
-                rejections = check.problems
-                failures += _reasons(f"part {part}", attempt, rejections)
-                continue
-            shown = clean.model_copy(update={"fragments": check.flawed_fragments})
-            earlier = resolution.parts[: part - 1]
-            (report, verification_call), (judgement, judgement_call) = await asyncio.gather(
-                self._part_verifier.verify(source, earlier, shown),
-                self._judge.judge(earlier, clean, check.flawed_fragments, check.mistake.quote),
-            )
-            # A sound error found by recall is still an exercise: on the last attempt it is better than none.
-            needs_reasoning = difficulty != "facil" and attempt < MAX_ATTEMPTS
-            issues = part_verification_problems(
+        draft, generation_call = await self._corrupter.corrupt(source, resolution, part, difficulty, [], plan)
+        check = check_corruption(clean.fragments, draft, first, "e1", theory, required=True)
+        if check.mistake is None:
+            attempt = GenerationAttempt(attempt=number, generation=generation_call, validation=check.problems)
+            return _Proposal(attempt, check.problems, [], check.flawed_fragments)
+        shown = clean.model_copy(update={"fragments": check.flawed_fragments})
+        (report, verification_call), (judgement, judgement_call) = await asyncio.gather(
+            self._part_verifier.verify(source, earlier, shown),
+            self._judge.judge(earlier, clean, check.flawed_fragments, check.mistake.quote),
+        )
+        problems, by_recall = (
+            part_verification_problems(
                 check.mistake,
                 first,
                 clean.fragments,
                 check.flawed_fragments,
                 report,
-                statement=theory and part == 1,
+                statement=_is_statement(source, part),
                 needs_reasoning=needs_reasoning,
             )
-            weak = judgement_problems(judgement, check.mistake.quote, needs_reasoning)
-            attempts.append(
-                GenerationAttempt(
-                    attempt=attempt,
-                    generation=generation_call,
-                    validation=check.problems,
-                    verification=verification_call,
-                    verifier_findings=report.findings,
-                    judgement_call=judgement_call,
-                    judgement=judgement,
-                    discrepancies=issues + weak,
-                )
-            )
-            if not issues:
-                candidate = _Candidate(check.flawed_fragments, check.mistake, report, judgement.plausibility)
-                if not weak:
-                    return candidate.flawed_part(attempts)
-                if best is None or candidate.plausibility > best.plausibility:
-                    best = candidate
-            rejections = issues + weak
-            failures += _reasons(f"part {part}", attempt, rejections)
-        return best.flawed_part(attempts) if best else None
+            for needs_reasoning in (False, difficulty != "facil")
+        )
+        # A sound error found by recall is weak, not wrong.
+        weak = [p for p in by_recall if p not in problems]
+        weak += judgement_problems(judgement, check.mistake.quote, difficulty != "facil")
+        attempt = GenerationAttempt(
+            attempt=number,
+            generation=generation_call,
+            validation=check.problems,
+            verification=verification_call,
+            verifier_findings=report.findings,
+            judgement_call=judgement_call,
+            judgement=judgement,
+            discrepancies=problems + weak,
+        )
+        return _Proposal(attempt, problems, weak, check.flawed_fragments, check.mistake, report, judgement.plausibility)
+
+
+def _flawed(proposal: _Proposal, attempts: list[GenerationAttempt]) -> FlawedPart:
+    assert proposal.mistake is not None and proposal.report is not None  # verified
+    return FlawedPart(
+        fragments=proposal.fragments,
+        mistake=proposal.mistake,
+        verification=Verification(
+            origin="llm", assessment=proposal.report.assessment, findings=proposal.report.findings, attempts=attempts
+        ),
+    )
 
 
 def _reasons(stage: str, attempt: int, rejections: list[str]) -> list[str]:

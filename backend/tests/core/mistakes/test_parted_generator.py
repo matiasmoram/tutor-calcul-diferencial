@@ -20,6 +20,7 @@ from tests.core.mistakes.builders import (
     PART3_ERROR,
     PARTS,
     THEORY_PARTS,
+    ScriptedJudge,
     corruption,
     edit,
     finding,
@@ -299,6 +300,40 @@ async def test_an_error_found_by_recall_is_only_taken_when_no_better_one_came() 
     llm = PartRouter(stage_a(), {2: chain((PART2_ERROR, recalled))})
     doc = await parted_generator(llm, seed=seed_choosing(2, 1)).generate(problem_source(), "facil")
     assert doc.flawed_parts == [2]
+
+
+async def test_an_artificial_error_is_asked_again_with_the_reason() -> None:
+    llm = PartRouter(stage_a(), {2: chain(*[(PART2_ERROR, PART2_FOUND)] * 2), 3: chain((PART3_ERROR, PART3_FOUND))})
+    judge = ScriptedJudge({PART2_ERROR["cita"]: [(3, False), (4, False)]})
+    doc = await parted_generator(llm, seed=seed_choosing(2, 3), judge=judge).generate(problem_source(), "normal")
+    assert doc.flawed_parts == [2, 3]
+    asked = [r.user for r in llm.by_part[2] if r.user.startswith("Introdueix")]
+    assert len(asked) == 2 and "és artificial: Ningú ho escriuria." in asked[1]
+    verification = doc.parts[1].verification
+    assert verification is not None and verification.attempts is not None
+    marks = [a.judgement.plausibility for a in verification.attempts if a.judgement]
+    assert marks == [3, 4] and "artificial" in (verification.attempts[0].discrepancies or [""])[0]
+
+
+async def test_with_no_natural_error_the_most_natural_of_the_verified_ones_goes_out() -> None:
+    refused = part_checked()  # the last one is not even found: it can never go out, however natural
+    errors = [PART2_ERROR | {"pista": p} for p in ("primera", "segona", "tercera")]
+    steps = list(zip(errors, (PART2_FOUND, PART2_FOUND, refused), strict=True))
+    llm = PartRouter(stage_a(), {2: chain(*steps), 3: chain((PART3_ERROR, PART3_FOUND))})
+    judge = ScriptedJudge({PART2_ERROR["cita"]: [(2, False), (3, False), (5, False)]})
+    doc = await parted_generator(llm, seed=seed_choosing(2, 3), judge=judge).generate(problem_source(), "normal")
+    assert doc.flawed_parts == [2, 3] and doc.mistakes[0].hint == "segona"
+
+
+async def test_an_evident_error_is_only_for_the_easy_level() -> None:
+    marks = {PART2_ERROR["cita"]: [(5, True)]}
+    llm = PartRouter(stage_a(), {2: chain((PART2_ERROR, PART2_FOUND))})
+    easy = parted_generator(llm, seed=seed_choosing(2, 1), judge=ScriptedJudge(marks))
+    assert (await easy.generate(problem_source(), "facil")).flawed_parts == [2]
+    llm = PartRouter(stage_a(), {2: chain(*[(PART2_ERROR, PART2_FOUND)] * 2), 3: chain((PART3_ERROR, PART3_FOUND))})
+    normal = parted_generator(llm, seed=seed_choosing(2, 3), judge=ScriptedJudge(marks))
+    assert (await normal.generate(problem_source(), "normal")).flawed_parts == [2, 3]
+    assert [part for stage, part in llm.log if stage == Stage.MISTAKES_GENERATION].count(2) == 2
 
 
 async def test_a_source_without_two_parts_is_refused_before_any_call() -> None:

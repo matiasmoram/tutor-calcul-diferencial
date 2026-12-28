@@ -9,11 +9,12 @@ from core.mistakes.domain.values.llm_outputs import ResolutionDraft
 from core.mistakes.domain.values.resolution import ResolutionPart
 from core.mistakes.infra import prompts
 from core.mistakes.infra.llm_annotation_grader import LLMAnnotationGrader
+from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
 from core.mistakes.infra.llm_part_corrupter import LLMPartCorrupter
 from core.mistakes.infra.llm_part_verifier import LLMPartVerifier
 from core.mistakes.infra.llm_resolution_verifier import LLMResolutionVerifier
 from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
-from core.shared.llm.client import Stage
+from core.shared.llm.client import JsonObject, Stage
 from tests.core.mistakes.builders import (
     PART2_ERROR,
     PARTS,
@@ -98,6 +99,21 @@ async def test_a_theory_corruption_uses_the_theory_kinds() -> None:
     assert request.system == prompts.THEORY_PART_CORRUPTION_SYSTEM and "«Enunciat»" in request.user
     assert "<document_correcte>\nPart 1 — Enunciat\n[1]" in str(request.context)
     assert '"quantificador"' in json.dumps(request.schema)
+
+
+async def test_the_judge_compares_the_part_with_and_without_the_error() -> None:
+    clean = resolution()
+    answer: JsonObject = {"motiu": "Afegit.", "versemblanca": 2, "evident": False}
+    llm = ScriptedLLMClient({Stage.MISTAKES_JUDGEMENT: [answer]})
+    flawed = ["Com que $x^4 \\ge x^4+y^2$.", *clean.parts[1].fragments[1:]]
+    judgement, usage = await LLMMistakeJudge(llm).judge(clean.parts[:1], clean.parts[1], flawed, "x^4 \\ge")
+    assert (judgement.reason, judgement.plausibility, judgement.evident) == ("Afegit.", 2, False)
+    assert usage.model == "scripted"
+    request = llm.requests[Stage.MISTAKES_JUDGEMENT][0]
+    assert request.system == prompts.JUDGEMENT_SYSTEM and request.user.endswith("L'error és a: «x^4 \\ge».")
+    before, rest = request.user.split("<part_correcta>")
+    correct, wrong = rest.split("<part_amb_error>")
+    assert PARTS[0][1][0] in before and PARTS[1][1][0] in correct and flawed[0] in wrong and flawed[0] not in correct
 
 
 async def test_the_part_check_sees_the_earlier_parts_as_context_and_never_the_clean_part_or_later_ones() -> None:

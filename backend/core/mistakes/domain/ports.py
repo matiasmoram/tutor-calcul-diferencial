@@ -8,6 +8,7 @@ from core.mistakes.domain.values.llm_outputs import (
     CorruptionDraft,
     GenerationDraft,
     GraderReport,
+    MistakeJudgement,
     PartReport,
     ResolutionDraft,
     ResolutionReport,
@@ -69,6 +70,15 @@ class PartVerifier(Protocol):
     ) -> tuple[PartReport, ModelUsage]:
         """Every problem found in `part` (its flawed text), with the earlier parts, correct, as context. Never sees
         the declared error, the part's correct text nor the parts after it."""
+        ...
+
+
+class MistakeJudge(Protocol):
+    async def judge(
+        self, earlier: list[ResolutionPart], clean: ResolutionPart, flawed: list[str], quote: str
+    ) -> tuple[MistakeJudgement, ModelUsage]:
+        """How likely it is that a student makes the planted error while writing `clean`: `flawed` is the part with the
+        error and `quote` its words. It is not asked whether it is an error: the PartVerifier says that."""
         ...
 
 

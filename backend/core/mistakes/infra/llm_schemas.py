@@ -191,6 +191,19 @@ _FOR_STUDENT: JsonObject = {
 }
 
 
+def judgement_schema() -> JsonObject:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["motiu", "versemblanca", "evident"],
+        "properties": {
+            "motiu": {"type": "string"},
+            "versemblanca": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
+            "evident": {"type": "boolean"},
+        },
+    }
+
+
 def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObject:
     return {
         "type": "object",

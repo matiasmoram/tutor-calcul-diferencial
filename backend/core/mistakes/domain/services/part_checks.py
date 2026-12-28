@@ -31,6 +31,7 @@ from core.mistakes.domain.values.llm_outputs import (
     SEVERITY_CONSEQUENCE,
     SEVERITY_ERROR,
     CorruptionDraft,
+    MistakeJudgement,
     PartReport,
     ResolutionDraft,
     ResolutionReport,
@@ -325,6 +326,22 @@ def _inherited(finding: VerifierFinding, mistake: DeclaredMistake, clean: list[s
     if not quote or locate(flawed[fragment - 1], quote) is None or locate(clean[fragment - 1], quote) is None:
         return False
     return not located_before(finding, mistake, flawed)
+
+
+MIN_PLAUSIBILITY = 4  # of 5: below, most errors read as artificial to the reviewers (docs/troba-l-error.md)
+
+
+def judgement_problems(judgement: MistakeJudgement, quote: str, needs_reasoning: bool) -> list[str]:
+    """Why a real error is not worth looking for. The reasons go back to stage B, so they say what to change."""
+    reason = judgement.reason.strip()
+    if judgement.plausibility < MIN_PLAUSIBILITY:
+        return [
+            f"l'error («{quote}») és artificial: {reason} Tria l'error que faria un alumne en el pas que fa aquesta "
+            "part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+        ]
+    if needs_reasoning and judgement.evident:
+        return [f"l'error («{quote}») es veu sense entendre el pas: {reason} Tria'n un que demani entendre'l."]
+    return []
 
 
 def part_verification_problems(

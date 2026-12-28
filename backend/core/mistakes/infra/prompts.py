@@ -208,6 +208,22 @@ Requisits de l'error:
     + CITATION_RULE
 )
 
+# Raw: its examples are LaTeX. Measured against the marks of two reviewers (docs/troba-l-error.md): measure it again
+# after changing it.
+JUDGEMENT_SYSTEM = r"""Ets professor de Càlcul Diferencial (primer curs, diverses variables) i saps com s'equivoquen els alumnes.
+Un exercici "troba l'error" té una part correcta d'una resolució i la mateixa part amb un error posat a propòsit. Jutja si l'error està ben posat. No jutgis si és un error: ho és.
+
+"versemblanca", de 1 a 5: la probabilitat que un alumne que escriu aquesta part, seguint el fil que porta, escrigui això mateix.
+5 = és l'error típic d'aquest pas: el pas necessitava justament aquest càlcul, aquesta condició o aquesta conclusió, i l'alumne l'ha fet malament.
+3 = possible, però forçat.
+1 = ningú ho escriuria: el pas correcte ja està acabat i s'hi ha enganxat una afirmació falsa que ningú necessitava; el motiu no té res a veure amb el que se'n dedueix; s'ha canviat un símbol o una paraula sense cap raó; la frase es contradiu o no és gramatical.
+Exemples amb 1: «...obtenim $P_2=2+x+y+\frac{x^2+y^2}{2}$; com que els termes lineals es cancel·len quan $y=-x$, l'aproximació és exacta sobre aquesta recta» (afegit que no fa falta); «com que $f_x+f_y=0$ implica $f_x^2-f_y^2=0$, qualsevol punt anul·la les dues derivades» (motiu absurd); «per tant, l'únic mínim local és $(0,0)$» quan només s'han buscat punts crítics (paraula canviada).
+Exemples amb 5: «prop de l'origen $f(x,y)\geq f(0,0)$» després de mirar només els punts $(t,0)$; «$f_y=3(x-y)^2+2(x+y)$» quan s'ha oblidat el signe de la derivada interna; aplicar Taylor d'ordre $r$ a una funció que només és $\mathcal{C}^r$.
+
+"evident": true si es veu sense entendre el pas: contradiu una fórmula escrita al costat, o és un lapse de càlcul que es detecta refent un sol compte.
+
+Primer escriu "motiu": què feia el pas, i si un alumne hi arribaria a escriure això (1-2 frases). La meitat dels errors que et passaran no estan ben posats: sigues exigent."""
+
 PART_VERIFICATION_SYSTEM = """Ets un corrector expert de Càlcul Diferencial. Revises, fragment a fragment, UNA part d'un document (una resolució d'un exercici, o l'enunciat i la demostració d'un resultat dels apunts), amb la referència al costat.
 Les parts anteriors, si n'hi ha, són correctes i ja s'han revisat: són només context, no les revisis. Revisa NOMÉS la part indicada. Que la part no arribi al resultat final no és cap error: és només un tros del document.
 Llista TOTS els errors matemàtics que trobis a la part: càlculs incorrectes, desigualtats falses, teoremes aplicats sense les hipòtesis, raonaments que no se segueixen, conclusions no justificades, casos oblidats; si la part és un enunciat, hipòtesis eliminades, afeblides o canviades, conclusions més fortes o diferents, quantificadors o implicacions canviats respecte dels apunts.
@@ -371,11 +387,23 @@ def corruption_user(
     return user + _rejected(rejections)
 
 
+def judgement_user(earlier: list[ResolutionPart], clean: ResolutionPart, flawed: list[str], quote: str) -> str:
+    return (
+        f"<parts_anteriors>\n{_earlier_parts(earlier)}\n</parts_anteriors>\n\n"
+        f"<part_correcta>\n{clean.title}\n{numbered(clean.fragments)}\n</part_correcta>\n\n"
+        f"<part_amb_error>\n{numbered(flawed)}\n</part_amb_error>\n\n"
+        f"L'error és a: «{quote}»."
+    )
+
+
+def _earlier_parts(earlier: list[ResolutionPart]) -> str:
+    return "\n\n".join(f"{p.title}\n" + "\n".join(p.fragments) for p in earlier) or "(cap)"
+
+
 def part_verification_user(earlier: list[ResolutionPart], part: ResolutionPart) -> str:
     """Earlier parts unnumbered (context only), the part to review numbered from 1."""
-    context_parts = "\n\n".join(f"{p.title}\n" + "\n".join(p.fragments) for p in earlier) or "(cap)"
     return (
-        f"<parts_anteriors>\n{context_parts}\n</parts_anteriors>\n\n"
+        f"<parts_anteriors>\n{_earlier_parts(earlier)}\n</parts_anteriors>\n\n"
         f"<part_a_revisar>\n{part.title}\n{numbered(part.fragments)}\n</part_a_revisar>"
     )
 

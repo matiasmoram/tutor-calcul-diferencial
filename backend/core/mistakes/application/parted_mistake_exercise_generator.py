@@ -5,20 +5,28 @@ from dataclasses import dataclass
 from loguru import logger
 
 from core.mistakes.application.mistake_exercise_generator import GENERATION_DEADLINE_S, MAX_ATTEMPTS
-from core.mistakes.domain.entities.mistake_exercise import GenerationAttempt, Verification
+from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, GenerationAttempt, Verification
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakeGenerationFailedException, MistakeGenerationTimeoutException
-from core.mistakes.domain.ports import PartCorrupter, PartVerifier, ResolutionVerifier, ResolutionWriter
+from core.mistakes.domain.ports import (
+    MistakeJudge,
+    PartCorrupter,
+    PartVerifier,
+    ResolutionVerifier,
+    ResolutionWriter,
+)
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan, plan_corruptions
 from core.mistakes.domain.services.part_checks import (
     check_corruption,
     check_resolution,
+    judgement_problems,
     part_verification_problems,
     require_parts,
     resolution_verification_problems,
 )
 from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
 from core.mistakes.domain.values.difficulty import Difficulty
+from core.mistakes.domain.values.llm_outputs import PartReport
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_source import MistakeSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
@@ -34,11 +42,30 @@ class _Chain:
     failures: list[str]
 
 
+@dataclass(frozen=True)
+class _Candidate:
+    """A verified error that the judge would rather not see: better than none."""
+
+    fragments: list[str]
+    mistake: DeclaredMistake
+    report: PartReport
+    plausibility: int
+
+    def flawed_part(self, attempts: list[GenerationAttempt]) -> FlawedPart:
+        return FlawedPart(
+            fragments=self.fragments,
+            mistake=self.mistake,
+            verification=Verification(
+                origin="llm", assessment=self.report.assessment, findings=self.report.findings, attempts=attempts
+            ),
+        )
+
+
 class PartedMistakeExerciseGenerator:
     """A "per_parts" document: the correct resolution first (stage A: write, code gates, blind check), then k parts
-    chosen by code, each given one local error (stage B: edits, code gates) checked blind (stage C). The k parts are
-    corrupted in parallel, each from the correct text, so their errors never compound. A part that keeps failing is
-    swapped for an unused one; theory's statement (part 1) is always one of the k and is never swapped. When no unused
+    chosen by code, each given one local error (stage B: edits, code gates) checked blind and judged for plausibility
+    (stage C). The k parts are corrupted in parallel, each from the correct text, so their errors never compound. A part
+    that gives no verified error is swapped for an unused one; theory's statement (part 1) is always one of the k and is never swapped. When no unused
     part is left the document goes out with the errors that were verified, at least one (theory: the statement's): every
     part says what it has, and a student is waiting."""
 
@@ -48,6 +75,7 @@ class PartedMistakeExerciseGenerator:
         resolution_verifier: ResolutionVerifier,
         corrupter: PartCorrupter,
         part_verifier: PartVerifier,
+        judge: MistakeJudge,
         clock: Clock,
         rng: random.Random | None = None,
         deadline_s: float = GENERATION_DEADLINE_S,
@@ -56,6 +84,7 @@ class PartedMistakeExerciseGenerator:
         self._resolution_verifier = resolution_verifier
         self._corrupter = corrupter
         self._part_verifier = part_verifier
+        self._judge = judge
         self._clock = clock
         self._rng = rng or random.Random()
         self._deadline_s = deadline_s
@@ -194,6 +223,7 @@ class PartedMistakeExerciseGenerator:
         theory = isinstance(source, TheorySource)
         rejections: list[str] = []
         attempts: list[GenerationAttempt] = []
+        best: _Candidate | None = None
         for attempt in range(1, MAX_ATTEMPTS + 1):
             draft, generation_call = await self._corrupter.corrupt(
                 source, resolution, part, difficulty, rejections, plan
@@ -203,7 +233,7 @@ class PartedMistakeExerciseGenerator:
             check = check_corruption(clean.fragments, draft, first, "e1", theory, required)
             if check.unfit:
                 failures.append(f"part {part}: la part no és apta per a un error")
-                return None
+                break
             if check.mistake is None:
                 attempts.append(
                     GenerationAttempt(attempt=attempt, generation=generation_call, validation=check.problems)
@@ -212,7 +242,11 @@ class PartedMistakeExerciseGenerator:
                 failures += _reasons(f"part {part}", attempt, rejections)
                 continue
             shown = clean.model_copy(update={"fragments": check.flawed_fragments})
-            report, verification_call = await self._part_verifier.verify(source, resolution.parts[: part - 1], shown)
+            earlier = resolution.parts[: part - 1]
+            (report, verification_call), (judgement, judgement_call) = await asyncio.gather(
+                self._part_verifier.verify(source, earlier, shown),
+                self._judge.judge(earlier, clean, check.flawed_fragments, check.mistake.quote),
+            )
             # A sound error found by recall is still an exercise: on the last attempt it is better than none.
             needs_reasoning = difficulty != "facil" and attempt < MAX_ATTEMPTS
             issues = part_verification_problems(
@@ -224,6 +258,7 @@ class PartedMistakeExerciseGenerator:
                 statement=theory and part == 1,
                 needs_reasoning=needs_reasoning,
             )
+            weak = judgement_problems(judgement, check.mistake.quote, needs_reasoning)
             attempts.append(
                 GenerationAttempt(
                     attempt=attempt,
@@ -231,21 +266,20 @@ class PartedMistakeExerciseGenerator:
                     validation=check.problems,
                     verification=verification_call,
                     verifier_findings=report.findings,
-                    discrepancies=issues,
+                    judgement_call=judgement_call,
+                    judgement=judgement,
+                    discrepancies=issues + weak,
                 )
             )
-            if issues:
-                rejections = issues
-                failures += _reasons(f"part {part}", attempt, rejections)
-                continue
-            return FlawedPart(
-                fragments=check.flawed_fragments,
-                mistake=check.mistake,
-                verification=Verification(
-                    origin="llm", assessment=report.assessment, findings=report.findings, attempts=attempts
-                ),
-            )
-        return None
+            if not issues:
+                candidate = _Candidate(check.flawed_fragments, check.mistake, report, judgement.plausibility)
+                if not weak:
+                    return candidate.flawed_part(attempts)
+                if best is None or candidate.plausibility > best.plausibility:
+                    best = candidate
+            rejections = issues + weak
+            failures += _reasons(f"part {part}", attempt, rejections)
+        return best.flawed_part(attempts) if best else None
 
 
 def _reasons(stage: str, attempt: int, rejections: list[str]) -> list[str]:

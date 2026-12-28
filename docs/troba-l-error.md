@@ -90,6 +90,7 @@ the document.
 | A. Correct resolution | LLM writer, code gates (`check_resolution`), blind LLM check | Writes the whole correct resolution in parts. Up to 3 attempts, regenerating with the reasons |
 | B. Corruption | LLM corrupter, code gates (`check_corruption`) | For each chosen part, one error as small edits of its correct text, applied by code |
 | C. Part check | Blind LLM check, code (`part_verification_problems`) | Checks the corrupted part with the earlier parts as correct context |
+| C. Judgement | LLM judge, code (`judgement_problems`) | Says how likely a student is to make that error in that step. Runs beside the part check |
 
 The part check also says how the error is seen: `raonant` (ideas have to be combined), `recordant_un_enunciat` (a word
 changed in something known by heart) or `comparant_textos` (it contradicts text already written). The last one is always
@@ -129,7 +130,13 @@ requires that it:
 - places every `consequencia` after the declared error;
 - judges the earlier parts correct (`context_correct`).
 
-The reasons of a rejection go back to stage B.
+The judge is not blind: it reads the earlier parts, the correct part, the part with the error and the quote. It is not
+asked whether the error is one (the part check says that), only how plausible it is (`versemblanca`, 1 to 5) and whether
+it is seen without understanding the step (`evident`). Code rejects an error below `MIN_PLAUSIBILITY` (4) and, at `normal`
+and `dificil`, an evident one, except on the last attempt. A real error that the judge rejects is kept: if no attempt
+gives a better one, the chain hands over the most plausible of them, because a dull exercise is better than none.
+
+The reasons of a rejection, from the check or from the judge, go back to stage B.
 
 **Chains and retries.** The k parts are corrupted in parallel, each from the correct text, so their errors never
 compound. A chain tries its part up to 3 times (B then C, with the reasons of the last rejection). A part that keeps
@@ -267,7 +274,7 @@ attempt to generate a document was good enough; 504 generation or grading deadli
 
 The `layout` columns and the two part tables come from `supabase/migrations/20261031000000_mistake_parts.sql`. Model
 calls are logged under the stages `mistakes_generation` (writer and corrupter), `mistakes_verification` (all blind
-checks) and `mistakes_grading`.
+checks), `mistakes_judgement` (the judge) and `mistakes_grading`.
 
 ## Pre-generation and offline authoring
 

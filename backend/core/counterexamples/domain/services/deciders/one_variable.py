@@ -1,6 +1,7 @@
 """One-variable limits with sympy, cross-checked numerically, the sign near 0, and exact comparison of values."""
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
 
@@ -125,36 +126,95 @@ def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
 
 
 def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
-    found = _whole_limit(expr, var, side)
+    if (exact := _exact_limit(expr, var, side)) is not None:
+        return exact
+    found = _limit_by_sympy(expr, var, side)
     # For atan(1/(h^2 (a^2 + b^2))) sympy gives logarithms of i.
     if found.exists is None or (found.value is not None and found.value.has(sp.I)):
-        return _limit_from_the_parts(expr, var, side) or found
+        return _limit_from_the_parts(expr, var, side, _limit) or found
     return found
 
 
-def _limit_from_the_parts(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
-    """The limit of a sum, a product, a power or an arctangent from those of what it is made of; None when one of them is not
-    known, or they do not give it (0 times oo)."""
+def _exact_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
+    """The limit when rules are enough to find it. None when they are not: then it is for sympy, far slower."""
+    if (by_term := _limit_of_leading_term(expr, var, side)) is not None:
+        return by_term
+    if (value := _by_continuity(expr, var)) is not None:
+        return Limit(True, sp.simplify(value))
+    if _squeezed_to_zero(expr, var, side):
+        return Limit(True, sp.Integer(0))
+    whole = _floor_against_zero(expr, var, side)
+    if isinstance(whole, sp.Expr):
+        return _exact_limit(whole, var, side)
+    return _limit_from_the_parts(expr, var, side, _exact_limit)
+
+
+def _floor_against_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> sp.Expr | None:
+    """v u for v floor(u), when v tends to 0: they differ in less than |v|."""
+    jump = next((a for a in sp.Mul.make_args(expr) if isinstance(a, sp.floor)), None)
+    if jump is None:
+        return None
+    rest = expr / jump
+    assert isinstance(rest, sp.Expr)
+    found = _exact_limit(rest, var, side)
+    return rest * jump.args[0] if found is not None and found.value == 0 else None  # type: ignore[operator]
+
+
+def _limit_from_the_parts(
+    expr: sp.Expr, var: sp.Symbol, side: str, limit_of: Callable[[sp.Expr, sp.Symbol, str], Limit | None]
+) -> Limit | None:
+    """The limit of a sum, a product, a power, an exponential, a logarithm, an arctangent or a tanh from those of its parts;
+    None when one of them is not known, or they do not give it (0 times oo)."""
     if isinstance(expr, sp.Mul):  # (h atan(1/h^2) + h)/h, term by term
         expanded = sp.expand_mul(expr)
         assert isinstance(expanded, sp.Expr)
         expr = expanded
     if isinstance(expr, (sp.Add, sp.Mul)):
-        limits = [_limit(a, var, side) for a in expr.args]  # type: ignore[arg-type]
+        limits: list[Limit] = []
+        for part in _parts(expr, var, side):
+            found = limit_of(part, var, side)
+            if found is None or (found.value is None and found.towards is None):
+                return None
+            limits.append(found)
         values = [found.value for found in limits if found.value is not None]
         if len(values) == len(limits):
             return Limit(True, sp.simplify(expr.func(*values)))
         return _infinite_product(limits) if isinstance(expr, sp.Mul) else None
-    if isinstance(expr, sp.atan):
-        inside = _limit(expr.args[0], var, side)  # type: ignore[arg-type]
-        if inside.towards is not None:
-            return Limit(True, sp.pi / 2 if inside.towards == sp.oo else -sp.pi / 2)
-        return None if inside.value is None else Limit(True, sp.simplify(sp.atan(inside.value)))
+    if isinstance(expr, sp.Pow) and expr.exp.free_symbols and never_negative(expr.base):
+        inside = limit_of(expr.exp * sp.log(expr.base), var, side)
+        return None if inside is None else _exponential(inside)
+    if not isinstance(expr, (sp.exp, sp.atan, sp.tanh, sp.log)):
+        return None
+    inside = limit_of(expr.args[0], var, side)  # type: ignore[arg-type]
+    if inside is None:
+        return None
     if isinstance(expr, sp.exp):
-        return _exponential(_limit(expr.args[0], var, side))  # type: ignore[arg-type]
-    if isinstance(expr, sp.Pow) and never_negative(expr.base):
-        return _exponential(_limit(expr.exp * sp.log(expr.base), var, side))
-    return None
+        return _exponential(inside)
+    if isinstance(expr, (sp.atan, sp.tanh)):
+        if inside.value is not None:
+            return Limit(True, sp.simplify(expr.func(inside.value)))
+        end = sp.pi / 2 if isinstance(expr, sp.atan) else sp.Integer(1)
+        return None if inside.towards is None else Limit(True, end if inside.towards == sp.oo else -end)
+    return Limit(False, towards=sp.oo) if inside.towards == sp.oo else None
+
+
+def _parts(expr: sp.Expr, var: sp.Symbol, side: str) -> list[sp.Expr]:
+    """The terms of a sum; the factors of a product, with those that behave as powers of t as one: t/sqrt(t^2 + t^4) is not
+    0 times oo."""
+    args: list[sp.Expr] = list(expr.args)  # type: ignore[arg-type]
+    if not isinstance(expr, sp.Mul):
+        return args
+    others = [a for a in args if _leading_term(a, var, side) is None]
+    return [expr / sp.Mul(*others), *others] if len(others) < len(args) else args
+
+
+def _exponential(inside: Limit) -> Limit | None:
+    """The limit of exp(u) from that of u; None when that one is not known."""
+    if inside.value is not None:
+        return Limit(True, sp.simplify(sp.exp(inside.value)))
+    if inside.towards is None:
+        return None
+    return Limit(True, sp.Integer(0)) if inside.towards == -sp.oo else Limit(False, towards=sp.oo)
 
 
 def _infinite_product(limits: list[Limit]) -> Limit | None:
@@ -166,17 +226,7 @@ def _infinite_product(limits: list[Limit]) -> Limit | None:
     return Limit(False, towards=math.prod(s for s in signs_of_all if s is not None) * sp.oo)
 
 
-def _whole_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
-    if (exact := _rational_limit(expr, var, side)) is not None:
-        return exact
-    if isinstance(expr, sp.exp):
-        inside = _rational_limit(expr.args[0], var, side)  # type: ignore[arg-type]
-        if inside is not None and (exact := _exponential(inside)) is not None:
-            return exact
-    if (value := _by_continuity(expr, var)) is not None:
-        return Limit(True, sp.simplify(value))
-    if _squeezed_to_zero(expr, var, side):
-        return Limit(True, sp.Integer(0))
+def _limit_by_sympy(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
     lim = _sympy_limit(expr, var, side)
     if lim is None:
         return Limit(None)
@@ -202,10 +252,10 @@ def _whole_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
     return Limit(True, value)
 
 
-def _rational_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
-    """The limit of a rational function with rational coefficients (and parameters, taken generic), exact, and far cheaper
-    than sympy's. None if expr is not one."""
-    if (term := _first_term(expr, var)) is None:
+def _limit_of_leading_term(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
+    """The limit of an expression that behaves as c var^n, exact, and far cheaper than sympy's. The parameters are taken
+    generic. None if that term is not found."""
+    if (term := _leading_term(expr, var, side)) is None:
         return None
     order, coefficient = term
     if coefficient.is_zero or order > 0:
@@ -220,21 +270,73 @@ def _rational_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
 
 
 def _squeezed_to_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> bool:
-    """A bounded factor, such as sin(1/t), times one that tends to 0."""
-    bounded = [a for a in sp.Mul.make_args(expr) if a.has(var) and all(v.is_finite for v in value_range(a))]
-    return bool(bounded) and _limit(expr / sp.Mul(*bounded), var, side).value == 0
+    """A factor that tends to 0 times bounded ones, such as sin(1/t); or a positive power of t times logarithms of powers of
+    t, which grow more slowly than any power."""
+    factors = sp.Mul.make_args(expr)
+    bounded = [a for a in factors if a.has(var) and all(v.is_finite for v in value_range(a))]
+    logarithms = [a for a in factors if _is_power_of_a_logarithm(a, var)]
+    if not bounded and not logarithms:
+        return False
+    rest = expr / sp.Mul(*bounded, *logarithms)
+    if logarithms:
+        term = _leading_term(rest, var, side)
+        return term is not None and bool(term[0] > 0)
+    found = _exact_limit(rest, var, side)
+    return found is not None and found.value == 0
 
 
-def _exponential(inside: Limit) -> Limit | None:
-    """The limit of exp(u) from that of u; None when that one is not known."""
-    if inside.value is not None:
-        return Limit(True, sp.simplify(sp.exp(inside.value)))
-    if inside.towards is None:
+def _is_power_of_a_logarithm(e: sp.Basic, var: sp.Symbol) -> bool:
+    """log(u)^n, n > 0, with a rational u: |log(u)| is at most a constant times |log(t)|."""
+    base, n = e.as_base_exp() if isinstance(e, sp.Expr) else (e, sp.Integer(0))
+    if not isinstance(base, sp.log) or not base.has(var) or not n.is_positive or not n.is_number:
+        return False
+    term = _first_term(base.args[0], var)  # type: ignore[arg-type]
+    return term is not None and not term[1].is_zero and not _may_be_zero(term[1])
+
+
+def _leading_term(e: sp.Expr, var: sp.Symbol, side: str) -> tuple[sp.Expr, sp.Expr] | None:
+    """(n, c) when e behaves as c var^n near 0: rational functions, analytic ones, and their products and powers."""
+    if (term := _first_term(e, var) or first_taylor_term(e, var)) is not None:
+        return term
+    if isinstance(e, sp.Mul):
+        terms = [_leading_term(a, var, side) for a in e.args]  # type: ignore[arg-type]
+        if None in terms:
+            return None
+        orders, coefficients = zip(*(t for t in terms if t is not None), strict=True)
+        return sp.Add(*orders), sp.Mul(*coefficients)
+    if isinstance(e, sp.Pow) and e.exp.is_Rational and (term := _leading_term(e.base, var, side)) is not None:
+        order, c = term
+        if e.exp.is_Integer and _generic(c).is_nonzero:
+            return order * e.exp, c**e.exp
+        # sqrt(h^2) is h only for h > 0.
+        return (order * e.exp, c**e.exp) if side == "+" and _generic(c).is_positive else None
+    return None
+
+
+_ANALYTIC = (sp.Add, sp.Mul, sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
+_MAX_TAYLOR = 6
+
+
+def first_taylor_term(e: sp.Expr, var: sp.Symbol) -> tuple[sp.Expr, sp.Expr] | None:
+    """(n, c) when c var^n is the first term that is not 0 in the Taylor series of e at 0. None when e is not made of analytic
+    functions, or that term is not among the first ones."""
+    if not all(
+        isinstance(node, _ANALYTIC)
+        or node.is_Atom
+        or (isinstance(node, sp.Pow) and node.exp.is_Integer and node.exp > 0)
+        for node in sp.preorder_traversal(e)
+    ):
         return None
-    return Limit(True, sp.Integer(0)) if inside.towards == -sp.oo else Limit(False, towards=sp.oo)
+    derivative = e
+    for order in range(_MAX_TAYLOR):
+        coefficient = sp.simplify(derivative.subs(var, 0) / sp.factorial(order))
+        if coefficient != 0:
+            return None if _may_be_zero(coefficient) else (sp.Integer(order), coefficient)
+        derivative = sp.diff(derivative, var)
+    return None
 
 
-def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
+def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[sp.Expr, sp.Expr] | None:
     """(n, c) when expr is a rational function that behaves as c var^n near 0, read from the lowest powers of its numerator
     and denominator. Its coefficients may have roots; not when it is unclear whether one of them is 0."""
     if (
@@ -249,12 +351,12 @@ def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
     except (sp.PolynomialError, NotImplementedError):
         return None
     if num.is_zero or all(sp.simplify(c) == 0 for c in num.coeffs()):
-        return 0, sp.Integer(0)
+        return sp.Integer(0), sp.Integer(0)
     lowest = [_lowest_term(part) for part in (num, den)]
     if None in lowest:
         return None
     (top_power, top), (bottom_power, bottom) = (term for term in lowest if term is not None)
-    return top_power - bottom_power, sp.simplify(top / bottom)
+    return sp.Integer(top_power - bottom_power), sp.simplify(top / bottom)
 
 
 def _lowest_term(p: sp.Poly) -> tuple[int, sp.Expr] | None:

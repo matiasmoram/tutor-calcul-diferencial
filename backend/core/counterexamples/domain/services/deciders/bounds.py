@@ -9,6 +9,8 @@ from operator import itemgetter
 from typing import Any
 
 import sympy as sp
+from sympy.functions.elementary.hyperbolic import HyperbolicFunction
+from sympy.functions.elementary.trigonometric import TrigonometricFunction
 
 from core.counterexamples.domain.services.deciders.context import (
     THETA,
@@ -224,10 +226,13 @@ _CUSPS = ((2, 3), (3, 4))
 def _refuted_on_curves(ctx: Ctx, expr: sp.Expr) -> str | None:
     """Why expr does not tend to 0 at the origin, found on a fixed curve, on one where a part of expr is 0, or on a path given
     anywhere in the submission."""
+    form = _without_trigonometric_identities(expr)
     curves = (*zero_curves(expr), *readable_paths(ctx), _FIRST_RAY, *_rays_in_every_sector(expr), *_fixed_curves())
-    on_curves = {(px, py): at(expr, px, py) for px, py in curves}
+    on_curves: dict[sp.Expr, Pair] = {}
+    for px, py in curves:  # an even function is the same on many of them
+        on_curves.setdefault(at(form, px, py), (px, py))
     # Each limit is exact and all are taken. The order only saves time: first where expr does not look like going to 0.
-    for (px, py), on_curve in sorted(on_curves.items(), key=lambda c: _is_tiny(c[1])):
+    for on_curve, (px, py) in sorted(on_curves.items(), key=lambda c: _is_tiny(c[0])):
         lim = limit(on_curve, T, "+")
         curve = f"camí $({sp.latex(px)}, {sp.latex(py)})$"
         if lim.exists is False:
@@ -259,6 +264,16 @@ def _fixed_curves() -> Iterator[tuple[sp.Expr, sp.Expr]]:
         for s, u in product((1, -1), repeat=2):
             yield s * T**p, u * T**q
             yield s * T**q, u * T**p
+
+
+def _without_trigonometric_identities(expr: sp.Expr) -> sp.Expr:
+    """1 for sin(u)^2 + cos(u)^2, seen before it is on a curve. With a letter for each u: sympy would expand it."""
+    angles = {e.args[0]: sp.Dummy(real=True) for e in expr.atoms(TrigonometricFunction, HyperbolicFunction)}
+    if len(expr.atoms(TrigonometricFunction, HyperbolicFunction)) == len(angles):
+        return expr
+    form = sp.trigsimp(expr.xreplace(angles)).xreplace({letter: u for u, letter in angles.items()})  # type: ignore[union-attr]
+    assert isinstance(form, sp.Expr)
+    return form
 
 
 def _is_tiny(on_curve: sp.Expr) -> bool:

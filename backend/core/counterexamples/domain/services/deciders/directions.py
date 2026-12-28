@@ -7,7 +7,7 @@ import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import Ctx, H, M, T, at
 from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
-from core.counterexamples.domain.services.deciders.one_variable import Limit, limit
+from core.counterexamples.domain.services.deciders.one_variable import Limit, first_taylor_term, limit
 from core.counterexamples.domain.services.deciders.paths import readable_paths
 from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS, PROBE_DIRECTIONS
 from core.counterexamples.domain.services.deciders.signs import never_negative
@@ -84,8 +84,8 @@ def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
         if expanded_degree(e) <= MAX_EXPANDED_DEGREE and (found := _coefficient_roots(e)) is not None:
             roots.update(found)
             return True
-        if isinstance(e, sp.Add) and (found := _taylor_roots(e)) is not None:
-            roots.update(found)
+        if isinstance(e, sp.Add) and (term := first_taylor_term(e, H)) is not None and term[1].is_polynomial(M):
+            roots.update(_real_roots(sp.Poly(term[1], M)))
             return True
         if isinstance(e, sp.Pow) and not e.exp.has(M):
             return visit(e.base, matters or not (e.exp.is_Integer and e.exp.is_positive))
@@ -164,26 +164,3 @@ def _real_roots(p: sp.Poly) -> list[sp.Expr]:
     if any(root.is_real is None for root in roots):
         raise _RootsUnknown
     return [root for root in roots if root.is_real]
-
-
-_ANALYTIC = (sp.Add, sp.Mul, sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
-_MAX_TAYLOR = 6
-
-
-def _taylor_roots(e: sp.Expr) -> set[sp.Expr] | None:
-    """The real roots in m of the first Taylor coefficient in h of e; None when e is not analytic in h, or that coefficient
-    is not found or not a polynomial. For any other m, e has that leading term."""
-    if not all(
-        isinstance(node, _ANALYTIC)
-        or node.is_Atom
-        or (isinstance(node, sp.Pow) and node.exp.is_Integer and node.exp > 0)
-        for node in sp.preorder_traversal(e)
-    ):
-        return None
-    derivative = e
-    for _ in range(_MAX_TAYLOR):
-        coefficient = sp.expand(derivative.subs(H, 0))
-        if sp.simplify(coefficient) != 0:
-            return set(_real_roots(sp.Poly(coefficient, M))) if coefficient.is_polynomial(M) else None
-        derivative = sp.diff(derivative, H)
-    return None

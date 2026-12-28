@@ -1,0 +1,120 @@
+{
+  "id": "1997b45bd401",
+  "exercici": "T5.23",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$ una funció diferenciable en $\\mathbf{a}\\in\\Omega$. Si $\\mathbf{a}$ és un màxim o un mínim local de $f$, aleshores $\\mathbf{a}$ és un punt crític de $f$, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$ una funció diferenciable en $\\mathbf{a}\\in\\Omega$. Si $\\mathbf{a}$ és un màxim o un mínim local de $f$, aleshores $\\mathbf{a}$ és un punt crític de $f$, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$ i $f(\\mathbf{a})=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$ i $f(\\mathbf{a})=0$",
+        "inici": 240,
+        "fi": 291,
+        "tipus": "conclusio",
+        "explicacio": "Que un punt sigui un extrem local no imposa que el valor de la funció sigui zero. Per exemple, si $f(x)=x^2+1$ i $\\mathbf{a}=0$, aleshores $0$ és un mínim local i $Df(0)=0$, però $f(0)=1$.",
+        "correccio": "Els apunts només conclouen que $\\mathbf{a}$ és un punt crític, és a dir, que $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$.",
+        "pista": "Què passa amb el valor de l'extrem i amb la derivada si sumes una constant no nul·la a una funció?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L’enunciat és correcte excepte per l’afegit injustificat i fals $f(\\mathbf{a})=0$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$ i $f(\\mathbf{a})=0$",
+            "defensa": "La condició d’extrem local i la diferenciabilitat impliquen que $Df(\\mathbf{a})=0$, però no imposen cap valor concret a $f(\\mathbf{a})$. Per exemple, la funció constant $f(x)=1$ és diferenciable i qualsevol punt és alhora màxim i mínim local, però $f(\\mathbf{a})=1\\neq 0$. Per tant, la defensa de la igualtat $f(\\mathbf{a})=0$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S’ha afegit a la conclusió la condició falsa $f(\\mathbf{a})=0$. Ser un punt crític significa que la diferencial s’anul·la, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$; no significa que el valor de la funció sigui zero."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10349,
+              "input_tokens": 3833,
+              "output_tokens": 1228,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3835,
+              "input_tokens": 1845,
+              "output_tokens": 409,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$ i $f(\\mathbf{a})=0$",
+                "defensa": "La condició d’extrem local i la diferenciabilitat impliquen que $Df(\\mathbf{a})=0$, però no imposen cap valor concret a $f(\\mathbf{a})$. Per exemple, la funció constant $f(x)=1$ és diferenciable i qualsevol punt és alhora màxim i mínim local, però $f(\\mathbf{a})=1\\neq 0$. Per tant, la defensa de la igualtat $f(\\mathbf{a})=0$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S’ha afegit a la conclusió la condició falsa $f(\\mathbf{a})=0$. Ser un punt crític significa que la diferencial s’anul·la, és a dir, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$; no significa que el valor de la funció sigui zero."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Com que $\\Omega$ és obert i $\\mathbf{a}$ és un extrem local de $f$, existeix $\\varepsilon>0$ prou petit perquè, per a cada $i=1,\\ldots,n$, estigui ben definida la funció $g_i:(a_i-\\varepsilon,a_i+\\varepsilon)\\to\\mathbb{R}$ donada per $g_i(x)=f(a_1,\\ldots,a_{i-1},x,a_{i+1},\\ldots,a_n)$.",
+        "La diferenciabilitat de $f$ en $\\mathbf{a}$ implica que $g_i$ és derivable en $a_i$ i que $g_i'(a_i)=\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})$. Així, hem establert la relació entre les derivades de les funcions auxiliars i les derivades parcials de $f$ en $\\mathbf{a}$."
+      ]
+    },
+    {
+      "titol": "Aplicació unidimensional",
+      "pas": "",
+      "fragments": [
+        "Com que $\\mathbf{a}$ és un extrem local de $f$, el punt $a_i$ és un extrem local de $g_i$ per a cada $i=1,\\ldots,n$. Per la condició necessària d'extrem per a funcions d'una variable, $g_i'(a_i)=0$.",
+        "Per tant, $\\dfrac{\\partial f}{\\partial x_i}(\\mathbf{a})=0$ per a tot $i=1,\\ldots,n$, i, en conseqüència, $Df(\\mathbf{a})=(0\\ \\ldots\\ 0)$. Així, hem establert que $\\mathbf{a}$ és un punt crític de $f$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el resultat dels apunts i la demostració és correcta. La diferenciabilitat de $f$ en $\\mathbf{a}$ garanteix l'existència de les derivades de les restriccions $g_i$ en $a_i$; l'extrem local es conserva en cada direcció coordenada, i la condició necessària d'extrem en una variable permet concloure que totes les derivades parcials s'anul·len.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 7641,
+          "input_tokens": 1238,
+          "output_tokens": 879,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2634,
+          "input_tokens": 1607,
+          "output_tokens": 229,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412858.6747625
+}

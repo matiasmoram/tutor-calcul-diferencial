@@ -1,0 +1,90 @@
+{
+  "id": "c86845781dc3",
+  "exercici": "t5-1a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $f$ en potències dels increments",
+      "pas": "canvi_variables",
+      "fragments": [
+        "Prenem els increments respecte de $p=(1,-1,0)$: $u=x-1$, $v=y+1$ i $w=z$, de manera que $x=1+u$, $y=-1+v$ i $z=w$.",
+        "Substituint i desenvolupant, obtenim $xyz=(1+u)(-1+v)w=(-1+v-u+uv)w$. Per tant, $f(x,y,z)=-w-uw+vw+uvw$, amb $u=x-1$, $v=y+1$ i $w=z$."
+      ]
+    },
+    {
+      "titol": "Separar per graus",
+      "pas": "agrupar_graus",
+      "fragments": [
+        "El terme de grau $0$ és $0$, ja que $f(1,-1,0)=0$, mentre que la part homogènia de grau $1$ és $-w=-z$.",
+        "Els termes de grau $2$ són $-uw+vw=-(x-1)z+(y+1)z$, i el terme de grau $3$ és $uvw=(x-1)(y+1)z$. No hi ha termes de grau superior; així, les parts de graus $0,1,2,3$ són, respectivament, $0$, $-z$, $-(x-1)z+(y+1)z$ i $(x-1)(y+1)z$."
+      ]
+    },
+    {
+      "titol": "Escriure $P_k$ per a cada $k$",
+      "pas": "concloure",
+      "fragments": [
+        "El polinomi de Taylor de grau $k$ s'obté sumant les parts homogènies de graus menors o iguals que $k$. Així, $P_0=0$, $P_1=-z$ i $P_2=-z-(x-1)z+(y+1)z$.",
+        "Per a tot $k\\geq 3$ s'inclouen tots els termes i no n'apareix cap de nou, perquè les derivades d'ordre almenys $4$ són nul·les. Per tant, $P_k=-z-(x-1)z+(y+1)z+(x-1)(y+1)z=xyz$ per a tot $k\\geq 3$, i el residu és idènticament nul."
+      ],
+      "fragments_errats": [
+        "El polinomi de Taylor de grau $k$ s'obté sumant les parts homogènies de graus menors o iguals que $k$. Així, $P_0=0$, $P_1=-z$ i $P_2=-(x-1)z+(y+1)z$.",
+        "Per a tot $k\\geq 3$ s'inclouen tots els termes i no n'apareix cap de nou, perquè les derivades d'ordre almenys $4$ són nul·les. Per tant, $P_k=-z-(x-1)z+(y+1)z+(x-1)(y+1)z=xyz$ per a tot $k\\geq 3$, i el residu és idènticament nul."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$P_2=-(x-1)z+(y+1)z$",
+        "inici": 129,
+        "fi": 149,
+        "tipus": "calcul",
+        "explicacio": "Aquesta expressió és només la part homogènia de grau $2$. El polinomi $P_2$ també ha d'incloure la part de grau $1$, que és $-z$.",
+        "correccio": "Cal escriure $P_2=-z-(x-1)z+(y+1)z$.",
+        "pista": "Calcula la derivada respecte de $z$ de l'expressió escrita per a $P_2$ en el punt $(1,-1,0)$ i compara-la amb $f_z(1,-1,0)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$P_2=-(x-1)z+(y+1)z$",
+            "gravetat": "error",
+            "explicacio": "Aquesta expressió és només la part homogènia de grau $2$. El polinomi $P_2$ també ha d'incloure la part de grau $1$, que és $-z$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. El canvi de variables està ben centrat en el punt donat, el desenvolupament algebraic i l'agrupació per graus són correctes, i s'obtenen tots els polinomis de Taylor indicats a la solució de referència, inclòs el cas general $k\\geq 3$ amb residu idènticament nul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5306,
+          "input_tokens": 3036,
+          "output_tokens": 623,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1673,
+          "input_tokens": 3283,
+          "output_tokens": 102,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413046.7587044
+}

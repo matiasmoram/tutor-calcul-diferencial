@@ -1,0 +1,260 @@
+{
+  "id": "1aff014b6eed",
+  "exercici": "T5.28",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Si $q_M:\\mathbb{R}^n\\to\\mathbb{R}$ és una forma quadràtica definida positiva, aleshores existeixen constants $0<c\\leqslant C<\\infty$ tals que $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "Si $q_M:\\mathbb{R}^n\\to\\mathbb{R}$ és una forma quadràtica definida positiva, aleshores, per a totes les constants $0<c\\leqslant C<\\infty$, es compleix $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "per a totes les constants $0<c\\leqslant C<\\infty$, es compleix $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$",
+        "inici": 89,
+        "fi": 223,
+        "tipus": "quantificador",
+        "explicacio": "L'enunciat afirma que les desigualtats valen per a qualsevol parell de constants positives ordenades. Per exemple, amb $n=1$, $q_M(u)=u^2$ i $c=C=2$, en prendre $u=1$ la desigualtat inferior exigiria $2\\leqslant1$, que és fals.",
+        "correccio": "Els apunts afirmen que existeixen constants $0<c\\leqslant C<\\infty$, dependents de la forma quadràtica, per a les quals les desigualtats valen per a tot $\\mathbf{u}\\in\\mathbb{R}^n$.",
+        "pista": "Per a $q_M(u)=u^2$, què resulta d'escollir $c=C=2$ i avaluar les dues fites en $u=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè universalitza indegudament les constants de les fites.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a totes les constants $0<c\\leqslant C<\\infty$",
+            "defensa": "Es podria intentar defensar que les desigualtats valen per a unes constants adequades dependents de $q_M$, però el text afirma que valen per a qualsevol parell admissible. Prenent $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$ i $c=C=2$, s'exigiria $2\\|\\mathbf{u}\\|^2\\leq \\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}$, cosa falsa per a qualsevol $\\mathbf{u}\\neq 0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat el quantificador existencial per un d'universal. La conclusió correcta és que existeixen constants $0<c\\leqslant C<\\infty$ que satisfan les fites, no que aquestes es compleixin per a totes les constants amb aquestes condicions."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15396,
+              "input_tokens": 4144,
+              "output_tokens": 1673,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4388,
+              "input_tokens": 1897,
+              "output_tokens": 453,
+              "cached_tokens": 1703
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per a totes les constants $0<c\\leqslant C<\\infty$",
+                "defensa": "Es podria intentar defensar que les desigualtats valen per a unes constants adequades dependents de $q_M$, però el text afirma que valen per a qualsevol parell admissible. Prenent $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$ i $c=C=2$, s'exigiria $2\\|\\mathbf{u}\\|^2\\leq \\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}$, cosa falsa per a qualsevol $\\mathbf{u}\\neq 0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat el quantificador existencial per un d'universal. La conclusió correcta és que existeixen constants $0<c\\leqslant C<\\infty$ que satisfan les fites, no que aquestes es compleixin per a totes les constants amb aquestes condicions."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció inicial",
+      "pas": "",
+      "fragments": [
+        "Considerem l'esfera unitat $S:=\\{\\mathbf{u}\\in\\mathbb{R}^n:\\ \\|\\mathbf{u}\\|=1\\}$. Com que $S$ és compacta i $q_M$ és contínua, pel teorema de Weierstrass existeixen $\\mathbf{u}_1,\\mathbf{u}_2\\in S$ on $q_M$ assoleix, respectivament, el mínim i el màxim.",
+        "Definim $c:=q_M(\\mathbf{u}_1)$ i $C:=q_M(\\mathbf{u}_2)$. Aleshores $c\\leqslant q_M(\\mathbf{u})\\leqslant C$ per a tot $\\mathbf{u}\\in S$; a més, com que $q_M$ és definida positiva i els vectors de $S$ són no nuls, tenim $0<c\\leqslant C<\\infty$.",
+        "Així, hem establert l'existència de constants $0<c\\leqslant C<\\infty$ que fiten $q_M$ sobre $S$."
+      ],
+      "fragments_errats": [
+        "Considerem l'esfera unitat $S:=\\{\\mathbf{u}\\in\\mathbb{R}^n:\\ \\|\\mathbf{u}\\|=1\\}$. Com que $S$ és compacta i $q_M$ és contínua, pel teorema de Weierstrass existeixen $\\mathbf{u}_1,\\mathbf{u}_2\\in S$ on $q_M$ assoleix, respectivament, el mínim i el màxim.",
+        "Definim $c:=q_M(\\mathbf{u}_1)$ i $C:=q_M(\\mathbf{u}_2)$. Aleshores $c\\leqslant q_M(\\mathbf{u})\\leqslant C$ per a tot $\\mathbf{u}\\in S$; a més, com que $q_M$ és definida positiva i els vectors de $S$ són no nuls, tenim $0<c<C<\\infty$.",
+        "Així, hem establert l'existència de constants $0<c<C<\\infty$ que fiten $q_M$ sobre $S$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "tenim $0<c<C<\\infty$",
+        "inici": 212,
+        "fi": 232,
+        "tipus": "desigualtat",
+        "explicacio": "S'afirma que el mínim és estrictament menor que el màxim, però una forma definida positiva pot ser constant sobre l'esfera unitat. Per exemple, si $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, aleshores $q_M=1$ sobre $S$ i, per tant, $c=C=1$.",
+        "correccio": "Els apunts només conclouen $0<c\\leqslant C<\\infty$, ja que no cal que els valors mínim i màxim sobre $S$ siguin diferents.",
+        "pista": "Quins valors s'obtenen per a $c$ i $C$ en aplicar aquesta construcció a $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció mitjançant Weierstrass és correcta, així com la positivitat de $c$ i la finitud de $C$. L'únic error és afirmar que el mínim és estrictament menor que el màxim; poden coincidir, i aquesta errada es repeteix en la conclusió.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "tenim $0<c<C<\\infty$.",
+            "defensa": "La definició positiva garanteix $c=q_M(\\mathbf{u}_1)>0$, perquè $\\mathbf{u}_1\\neq 0$, i la continuïtat sobre el compacte $S$ garanteix que $C$ és finit. Tanmateix, no garanteix $c<C$: si $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, aleshores $q_M(\\mathbf{u})=1$ per a tot $\\mathbf{u}\\in S$ i, per tant, $c=C=1$. La defensa de la desigualtat estricta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat estricta $c<C$ pot ser falsa. Només es pot concloure $0<c\\leqslant C<\\infty$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, hem establert l'existència de constants $0<c<C<\\infty$ que fiten $q_M$ sobre $S$.",
+            "defensa": "Les constants construïdes sí que satisfan $0<c\\leqslant C<\\infty$ i fiten $q_M$ sobre $S$. Però l'afirmació $c<C$ prové directament del pas anterior i torna a fallar, per exemple, per a $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, cas en què les constants definides són $c=C=1$. La defensa de la conclusió amb desigualtat estricta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta del fragment 2 la desigualtat estricta injustificada $c<C$. Amb les constants definides, el que s'ha establert és $0<c\\leqslant C<\\infty$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7082,
+              "input_tokens": 4149,
+              "output_tokens": 798,
+              "cached_tokens": 3986
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4841,
+              "input_tokens": 2145,
+              "output_tokens": 615,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tenim $0<c<C<\\infty$.",
+                "defensa": "La definició positiva garanteix $c=q_M(\\mathbf{u}_1)>0$, perquè $\\mathbf{u}_1\\neq 0$, i la continuïtat sobre el compacte $S$ garanteix que $C$ és finit. Tanmateix, no garanteix $c<C$: si $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, aleshores $q_M(\\mathbf{u})=1$ per a tot $\\mathbf{u}\\in S$ i, per tant, $c=C=1$. La defensa de la desigualtat estricta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat estricta $c<C$ pot ser falsa. Només es pot concloure $0<c\\leqslant C<\\infty$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, hem establert l'existència de constants $0<c<C<\\infty$ que fiten $q_M$ sobre $S$.",
+                "defensa": "Les constants construïdes sí que satisfan $0<c\\leqslant C<\\infty$ i fiten $q_M$ sobre $S$. Però l'afirmació $c<C$ prové directament del pas anterior i torna a fallar, per exemple, per a $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, cas en què les constants definides són $c=C=1$. La defensa de la conclusió amb desigualtat estricta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta del fragment 2 la desigualtat estricta injustificada $c<C$. Amb les constants definides, el que s'ha establert és $0<c\\leqslant C<\\infty$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas general",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\mathbf{u}\\in\\mathbb{R}^n$ amb $\\mathbf{u}\\neq\\mathbf{0}$. Com que $\\left\\|\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right\\|=1$, les desigualtats anteriors donen $c\\leqslant q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)\\leqslant C$.",
+        "Per l'homogeneïtat de grau dos de les formes quadràtiques, $q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)=\\frac{1}{\\|\\mathbf{u}\\|^2}q_M(\\mathbf{u})$. Multiplicant per $\\|\\mathbf{u}\\|^2>0$, obtenim $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$.",
+        "Si $\\mathbf{u}=\\mathbf{0}$, les dues desigualtats són igualtats perquè $q_M(\\mathbf{0})=0$. Així, hem establert $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\mathbf{u}\\in\\mathbb{R}^n$ amb $\\mathbf{u}\\neq\\mathbf{0}$. Com que $\\left\\|\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right\\|=1$, les desigualtats anteriors donen $c\\leqslant q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)\\leqslant C$.",
+        "Per l'homogeneïtat de grau dos de les formes quadràtiques, $q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)=\\frac{1}{\\|\\mathbf{u}\\|^2}q_M(\\mathbf{u})$. Multiplicant per $\\|\\mathbf{u}\\|^2>0$, obtenim $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$.",
+        "Si $\\mathbf{u}=\\mathbf{0}$, les dues desigualtats són igualtats perquè $q_M(\\mathbf{0})=0$. Recíprocament, si les dues desigualtats són igualtats, aleshores $\\mathbf{u}=\\mathbf{0}$. Així, hem establert $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "si les dues desigualtats són igualtats, aleshores $\\mathbf{u}=\\mathbf{0}$",
+        "inici": 107,
+        "fi": 180,
+        "tipus": "implicacio",
+        "explicacio": "El recíproc no se segueix de $q_M(\\mathbf{0})=0$. Per exemple, si $q_M(u)=u^2$ a $\\mathbb{R}$, aleshores $c=C=1$ i, per a $u=1$, les dues desigualtats són igualtats, però $u\\neq0$.",
+        "correccio": "Només és certa la implicació directa: si $\\mathbf{u}=\\mathbf{0}$, les dues desigualtats són igualtats perquè $q_M(\\mathbf{0})=0$.",
+        "pista": "Què obtenim en les dues desigualtats prenent $q_M(u)=u^2$, $c=C=1$ i $u=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El pas de normalització i l'ús de l'homogeneïtat són correctes, així com el tractament de $\\mathbf{u}=\\mathbf{0}$ i la conclusió final. Només és incorrecta l'afirmació recíproca sobre el cas d'igualtat.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Recíprocament, si les dues desigualtats són igualtats, aleshores $\\mathbf{u}=\\mathbf{0}$.",
+            "defensa": "Si $c<C$ i totes dues desigualtats són simultàniament igualtats, llavors $c\\|\\mathbf{u}\\|^2=C\\|\\mathbf{u}\\|^2$, i d'aquí sí que se segueix $\\mathbf{u}=\\mathbf{0}$. Però només s'ha establert $c\\leqslant C$, no pas $c<C$. Per exemple, si $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, aleshores $c=C=1$ i les dues desigualtats són igualtats per a qualsevol vector, també per als no nuls. La defensa no aguanta en general.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El recíproc és fals quan $c=C$. La conclusió seria correcta amb la hipòtesi addicional $c<C$, però aquesta no està garantida. Aquesta afirmació innecessària no afecta la fita final per a tot $\\mathbf{u}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10530,
+              "input_tokens": 4148,
+              "output_tokens": 1131,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4220,
+              "input_tokens": 2504,
+              "output_tokens": 501,
+              "cached_tokens": 1709
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Recíprocament, si les dues desigualtats són igualtats, aleshores $\\mathbf{u}=\\mathbf{0}$.",
+                "defensa": "Si $c<C$ i totes dues desigualtats són simultàniament igualtats, llavors $c\\|\\mathbf{u}\\|^2=C\\|\\mathbf{u}\\|^2$, i d'aquí sí que se segueix $\\mathbf{u}=\\mathbf{0}$. Però només s'ha establert $c\\leqslant C$, no pas $c<C$. Per exemple, si $q_M(\\mathbf{u})=\\|\\mathbf{u}\\|^2$, aleshores $c=C=1$ i les dues desigualtats són igualtats per a qualsevol vector, també per als no nuls. La defensa no aguanta en general.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El recíproc és fals quan $c=C$. La conclusió seria correcta amb la hipòtesi addicional $c<C$, però aquesta no està garantida. Aquesta afirmació innecessària no afecta la fita final per a tot $\\mathbf{u}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és completa i correcta. S'hi expliciten adequadament la continuïtat de la forma quadràtica, la positivitat estricta del mínim sobre l'esfera unitat i el cas \\(\\mathbf{u}=\\mathbf{0}\\), detalls que als apunts són implícits o s'ometen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 7058,
+          "input_tokens": 1294,
+          "output_tokens": 1028,
+          "cached_tokens": 1291
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1534,
+          "input_tokens": 1897,
+          "output_tokens": 104,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412889.407662
+}

@@ -1,0 +1,166 @@
+{
+  "id": "283f3a2abf7a",
+  "exercici": "t5-14",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Gradient i punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que \\(\\varphi\\) és derivable, és contínua, i pel teorema fonamental del càlcul podem derivar respecte dels extrems d'integració: \\(\\frac{\\partial f}{\\partial x}(x,y)=-\\varphi(x)\\) i \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\). Aquestes derivades parcials són contínues, de manera que \\(f\\) és de classe \\(\\mathcal{C}^1\\) i, en particular, diferenciable.",
+        "Així, \\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))\\), i \\(\\nabla f(x,y)=0\\) equival a \\(\\varphi(x)=\\varphi(y)=0\\). Com que els únics zeros de \\(\\varphi\\) són \\(a\\) i \\(b\\), els punts crítics són \\((a,a)\\), \\((a,b)\\), \\((b,a)\\) i \\((b,b)\\)."
+      ],
+      "fragments_errats": [
+        "Com que \\(\\varphi\\) és derivable, és contínua, i pel teorema fonamental del càlcul podem derivar respecte dels extrems d'integració: \\(\\frac{\\partial f}{\\partial x}(x,y)=-\\varphi(x)\\) i \\(\\frac{\\partial f}{\\partial y}(x,y)=\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\). Aquestes derivades parcials són contínues, de manera que \\(f\\) és de classe \\(\\mathcal{C}^1\\) i, en particular, diferenciable.",
+        "Així, \\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y)-\\varphi(x))\\), i \\(\\nabla f(x,y)=0\\) equival a \\(\\varphi(x)=\\varphi(y)=0\\). Com que els únics zeros de \\(\\varphi\\) són \\(a\\) i \\(b\\), els punts crítics són \\((a,a)\\), \\((a,b)\\), \\((b,a)\\) i \\((b,b)\\)."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "i \\(\\frac{\\partial f}{\\partial y}(x,y)=\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\)",
+        "inici": 184,
+        "fi": 270,
+        "tipus": "calcul",
+        "explicacio": "En derivar respecte del límit superior, el quocient incremental és \\(\\frac1h\\int_y^{y+h}\\varphi(t)\\,dt\\), que tendeix a \\(\\varphi(y)\\) per continuïtat. No s'ha de derivar l'integrand dins de la integral, de manera que la segona component del gradient indicada és incorrecta.",
+        "correccio": "Cal escriure \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\) i, per tant, \\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))\\).",
+        "pista": "Quin quocient incremental s'obté en substituir el límit superior \\(y\\) per \\(y+h\\), i a quin valor tendeix quan \\(h\\to0\\)?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Hi ha un error en derivar respecte del límit superior: la derivada correcta és \\(\\varphi(y)\\). Això contamina la fórmula del gradient i la justificació intermèdia de regularitat, encara que \\(f\\) sí que és de classe \\(\\mathcal{C}^1\\) i els quatre punts crítics trobats són correctes.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "\\(\\frac{\\partial f}{\\partial y}(x,y)=\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\)",
+            "defensa": "En derivar respecte de \\(y\\), cal mantenir \\(x\\) fix. Pel teorema fonamental del càlcul, \\(\\frac{\\partial}{\\partial y}\\int_x^y\\varphi(t)\\,dt=\\varphi(y)\\). La integral \\(\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\) està ben calculada, però no és la derivada parcial de \\(f\\) respecte de \\(y\\). La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la derivada respecte del límit superior per la integral de la derivada de l'integrand. La fórmula correcta és \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\)."
+          },
+          {
+            "fragment": 1,
+            "cita": "Aquestes derivades parcials són contínues, de manera que \\(f\\) és de classe \\(\\mathcal{C}^1\\) i, en particular, diferenciable.",
+            "defensa": "La conclusió és certa: les derivades parcials reals són \\(-\\varphi(x)\\) i \\(\\varphi(y)\\), totes dues contínues perquè \\(\\varphi\\) és contínua. Tanmateix, l'expressió presentada just abans com a segona derivada parcial és falsa, de manera que l'argument escrit es basa en la identificació errònia anterior. La conclusió es pot salvar corregint aquella fórmula, però la justificació tal com està escrita no aguanta íntegrament.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La diferenciabilitat i el caràcter \\(\\mathcal{C}^1\\) són correctes, però la justificació hereta l'error anterior perquè una de les funcions que s'anomenen derivades parcials no ho és."
+          },
+          {
+            "fragment": 2,
+            "cita": "\\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y)-\\varphi(x))\\)",
+            "defensa": "El primer component és correcte. El segon component ha de ser \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\), no \\(\\varphi(y)-\\varphi(x)\\). Per tant, el gradient correcte és \\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))\\), i la defensa de la fórmula escrita no aguanta.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La fórmula del gradient reprodueix la derivada parcial errònia del fragment anterior. Malgrat això, la posterior equivalència amb \\(\\varphi(x)=\\varphi(y)=0\\) és correcta fins i tot partint del vector escrit: el primer component imposa \\(\\varphi(x)=0\\), i aleshores el segon imposa \\(\\varphi(y)=0\\). Per això, la llista final de punts crítics també és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16759,
+              "input_tokens": 7153,
+              "output_tokens": 1949,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10785,
+              "input_tokens": 4600,
+              "output_tokens": 1318,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "\\(\\frac{\\partial f}{\\partial y}(x,y)=\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\)",
+                "defensa": "En derivar respecte de \\(y\\), cal mantenir \\(x\\) fix. Pel teorema fonamental del càlcul, \\(\\frac{\\partial}{\\partial y}\\int_x^y\\varphi(t)\\,dt=\\varphi(y)\\). La integral \\(\\int_x^y\\varphi'(t)\\,dt=\\varphi(y)-\\varphi(x)\\) està ben calculada, però no és la derivada parcial de \\(f\\) respecte de \\(y\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la derivada respecte del límit superior per la integral de la derivada de l'integrand. La fórmula correcta és \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\)."
+              },
+              {
+                "fragment": 1,
+                "cita": "Aquestes derivades parcials són contínues, de manera que \\(f\\) és de classe \\(\\mathcal{C}^1\\) i, en particular, diferenciable.",
+                "defensa": "La conclusió és certa: les derivades parcials reals són \\(-\\varphi(x)\\) i \\(\\varphi(y)\\), totes dues contínues perquè \\(\\varphi\\) és contínua. Tanmateix, l'expressió presentada just abans com a segona derivada parcial és falsa, de manera que l'argument escrit es basa en la identificació errònia anterior. La conclusió es pot salvar corregint aquella fórmula, però la justificació tal com està escrita no aguanta íntegrament.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La diferenciabilitat i el caràcter \\(\\mathcal{C}^1\\) són correctes, però la justificació hereta l'error anterior perquè una de les funcions que s'anomenen derivades parcials no ho és."
+              },
+              {
+                "fragment": 2,
+                "cita": "\\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y)-\\varphi(x))\\)",
+                "defensa": "El primer component és correcte. El segon component ha de ser \\(\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)\\), no \\(\\varphi(y)-\\varphi(x)\\). Per tant, el gradient correcte és \\(\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))\\), i la defensa de la fórmula escrita no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La fórmula del gradient reprodueix la derivada parcial errònia del fragment anterior. Malgrat això, la posterior equivalència amb \\(\\varphi(x)=\\varphi(y)=0\\) és correcta fins i tot partint del vector escrit: el primer component imposa \\(\\varphi(x)=0\\), i aleshores el segon imposa \\(\\varphi(y)=0\\). Per això, la llista final de punts crítics també és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Signe de φ",
+      "pas": "signe_phi",
+      "fragments": [
+        "Com que \\(\\varphi(a)=0\\), tenim \\(\\varphi'(a)=\\lim_{t\\to a}\\frac{\\varphi(t)}{t-a}>0\\), de manera que, prop de \\(a\\), \\(\\varphi(t)\\) té el mateix signe que \\(t-a\\). Anàlogament, \\(\\varphi'(b)<0\\) implica que, prop de \\(b\\), \\(\\varphi(t)\\) té signe contrari al de \\(t-b\\).",
+        "La funció \\(\\varphi\\) és contínua i no té cap altre zero, així que pel teorema del valor intermedi no pot canviar de signe dins de cap dels intervals determinats per \\(a\\) i \\(b\\). Per tant, \\(\\varphi<0\\) a \\(( -\\infty,a)\\), \\(\\varphi>0\\) a \\((a,b)\\) i \\(\\varphi<0\\) a \\((b,+\\infty)\\).",
+        "Definim \\(\\Phi(s)=\\int_a^s\\varphi(t)\\,dt\\), de manera que \\(\\Phi'(s)=\\varphi(s)\\). Així, \\(\\Phi\\) decreix a \\(( -\\infty,a)\\), creix a \\((a,b)\\) i decreix a \\((b,+\\infty)\\); per tant, \\(a\\) és un mínim local estricte i \\(b\\) un màxim local estricte de \\(\\Phi\\)."
+      ]
+    },
+    {
+      "titol": "Caràcter dels punts crítics",
+      "pas": "classificar",
+      "fragments": [
+        "Amb la primitiva anterior, \\(f(x,y)=\\Phi(y)-\\Phi(x)\\), i per a un punt crític \\((x_0,y_0)\\) es compleix \\(f(x,y)-f(x_0,y_0)=[\\Phi(y)-\\Phi(y_0)]-[\\Phi(x)-\\Phi(x_0)]\\). Aquesta expressió permet combinar el caràcter dels extrems de \\(\\Phi\\) en cada coordenada.",
+        "Prop de \\((a,b)\\), tenim \\(\\Phi(y)\\leq\\Phi(b)\\) i \\(\\Phi(x)\\geq\\Phi(a)\\), amb alguna desigualtat estricta si \\((x,y)\\neq(a,b)\\); per tant, \\(f(x,y)<f(a,b)\\) i \\((a,b)\\) és un màxim local estricte. A més, \\(f(a,b)=\\int_a^b\\varphi(t)\\,dt>0\\).",
+        "Prop de \\((b,a)\\), tenim \\(\\Phi(y)\\geq\\Phi(a)\\) i \\(\\Phi(x)\\leq\\Phi(b)\\), amb alguna desigualtat estricta fora del punt; per tant, \\((b,a)\\) és un mínim local estricte i \\(f(b,a)=-\\int_a^b\\varphi(t)\\,dt<0\\).",
+        "Com que \\(a\\) és un mínim estricte de \\(\\Phi\\), per a valors propers diferents d'\\(a\\) tenim \\(f(a,y)-f(a,a)=\\Phi(y)-\\Phi(a)>0\\) i \\(f(x,a)-f(a,a)=-(\\Phi(x)-\\Phi(a))<0\\); anàlogament, el màxim estricte de \\(\\Phi\\) a \\(b\\) dona valors dels dos signes al voltant de \\((b,b)\\). Així, \\((a,a)\\) i \\((b,b)\\) són punts de sella, tots dos amb valor \\(0\\)."
+      ]
+    },
+    {
+      "titol": "Interpretar",
+      "pas": "interpretar",
+      "fragments": [
+        "La quantitat \\(f(x,y)=\\int_x^y\\varphi(t)\\,dt\\) representa l'àrea amb signe sota la gràfica de \\(\\varphi\\) entre els extrems \\(x\\) i \\(y\\). En particular, \\(f(a,b)>0\\) recull exactament tot el tram \\([a,b]\\) on \\(\\varphi\\) és positiva.",
+        "Si movem algun extrem de \\([a,b]\\) cap a fora, afegim un tros on \\(\\varphi<0\\), mentre que si el movem cap a dins, eliminem un tros on \\(\\varphi>0\\); en tots dos casos la integral disminueix. En recórrer el mateix interval al revés obtenim \\(f(b,a)=-f(a,b)\\), que explica el mínim local.",
+        "Finalment, \\(f(x,x)=\\int_x^x\\varphi(t)\\,dt=0\\), i prop de \\((a,a)\\) o de \\((b,b)\\) podem obtenir integrals positives o negatives segons la posició i l'ordre dels extrems. Per tant, l'interval \\([a,b]\\) dona el màxim local d'àrea amb signe, el recorregut invers dona el mínim local i els punts crítics de la diagonal són de sella."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa, rigorosa i coherent amb la solució de referència. Calcula correctament el gradient i tots quatre punts crítics, justifica el signe de \\(\\varphi\\), classifica adequadament els extrems i els punts de sella, i ofereix una interpretació geomètrica correcta en termes d'àrea amb signe.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 12336,
+          "input_tokens": 3880,
+          "output_tokens": 1953,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2973,
+          "input_tokens": 4981,
+          "output_tokens": 233,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412986.422797
+}

@@ -1,0 +1,126 @@
+{
+  "id": "7e4549578c40",
+  "exercici": "t5-7a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Desenvolupem la funció: $f(x,y)=y^2-4x^2y+3x^4$. Per tant, $f_x(x,y)=-8xy+12x^3=4x(3x^2-2y)$ i $f_y(x,y)=2y-4x^2$.",
+        "L'equació $f_y=0$ dona $y=2x^2$. Substituint-ho a $f_x=0$, obtenim $4x(3x^2-4x^2)=-4x^3=0$, de manera que $x=0$ i, consegüentment, $y=0$.",
+        "Com que no hem dividit per $x$, no hem perdut el cas $x=0$. Per tant, l'origen $(0,0)$ és l'únic punt crític de $f$."
+      ]
+    },
+    {
+      "titol": "Provar el criteri de la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Calculem les derivades segones: $f_{xx}(x,y)=36x^2-8y$, $f_{xy}(x,y)=\\frac{\\partial}{\\partial y}(f_x)=-8x$ i $f_{yy}(x,y)=2$.",
+        "Avaluant-les a l'origen, resulta $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$. Els seus valors propis són $0$ i $2$, de manera que la forma quadràtica associada és semidefinida positiva, però no definida positiva.",
+        "Pel Teorema 33 del Tema 5, una hessiana semidefinida positiva no permet concloure que hi hagi un mínim, tot i que el valor propi positiu descarta un màxim local. Així, el criteri de la hessiana no decideix el caràcter de l'origen."
+      ]
+    },
+    {
+      "titol": "Estudiar el signe de $f$ a prop de l'origen",
+      "pas": "estudi_directe",
+      "fragments": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2$ obtenim $f(x,2x^2)=(-x^2)(x^2)=-x^4<0$ per a $x\\neq0$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\neq0$.",
+        "Per a qualsevol $\\varepsilon>0$ podem prendre valors no nuls prou petits de $x$ i $y$ perquè $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, amb valors de $f$ respectivament negatiu i positiu. Per tant, segons la Definició 25 del Tema 5, l'origen és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2$ obtenim $f(x,2x^2)=(-x^2)(x^2)=-x^4<0$ per a $x\\neq0$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\neq0$.",
+        "N'hi ha prou que per a algun $\\varepsilon>0$ puguem prendre valors no nuls prou petits de $x$ i $y$ perquè $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, amb valors de $f$ respectivament negatiu i positiu. Per tant, segons la Definició 25 del Tema 5, l'origen és un punt de sella."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 9,
+        "cita": "N'hi ha prou que per a algun $\\varepsilon>0$ puguem prendre valors no nuls prou petits de $x$ i $y$ perquè $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, amb valors de $f$ respectivament negatiu i positiu",
+        "inici": 0,
+        "fi": 214,
+        "tipus": "logica",
+        "explicacio": "La Definició 25 exigeix trobar punts amb valors de signes oposats dins de tota bola centrada a l'origen, no només dins d'una bola concreta. L'existència d'aquests punts per a un sol valor de $\\varepsilon$ no permet concloure que l'origen sigui un punt de sella.",
+        "correccio": "Cal dir: «Per a qualsevol $\\varepsilon>0$ podem prendre valors no nuls prou petits de $x$ i $y$ perquè els dos punts pertanyin a la bola».",
+        "pista": "Per a $g(x,y)=(x^2+y^2)(1-x^2-y^2)$, compara els signes de $g$ a la bola de radi $2$ i a la bola de radi $\\frac12$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de signe dels fragments 1 i 2 són correctes i proporcionen les dues successions de punts necessàries. L'únic problema és el quantificador del fragment 3: l'argument queda complet canviant «per a algun $\\varepsilon>0$» per «per a tot $\\varepsilon>0$».",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "N'hi ha prou que per a algun $\\varepsilon>0$ puguem prendre valors no nuls prou petits de $x$ i $y$ perquè $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, amb valors de $f$ respectivament negatiu i positiu. Per tant, segons la Definició 25 del Tema 5, l'origen és un punt de sella.",
+            "defensa": "Les dues famílies de punts s'aproximen efectivament a l'origen: $(x,2x^2)\\to(0,0)$ quan $x\\to0$ i $(0,y)\\to(0,0)$ quan $y\\to0$. Per tant, per a cada $\\varepsilon>0$ es poden triar $x\\neq0$ i $y\\neq0$ prou petits perquè tots dos punts pertanyin a la bola i donin, respectivament, valors negatius i positius de $f$. Tanmateix, el text només afirma aquesta existència per a algun $\\varepsilon>0$, cosa que per si sola no implica que es compleixi per a tota bola. La defensa no aguanta amb el quantificador escrit.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "La definició de punt de sella exigeix que hi hagi punts amb valors de $f$ a banda i banda de $f(0,0)$ per a tot $\\varepsilon>0$, no només per a algun $\\varepsilon>0$. Cal substituir «per a algun» per «per a tot». Amb aquesta correcció, l'argument és vàlid perquè es poden prendre $x$ i $y$ no nuls arbitràriament petits."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14278,
+              "input_tokens": 5636,
+              "output_tokens": 1498,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6164,
+              "input_tokens": 4128,
+              "output_tokens": 747,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "N'hi ha prou que per a algun $\\varepsilon>0$ puguem prendre valors no nuls prou petits de $x$ i $y$ perquè $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, amb valors de $f$ respectivament negatiu i positiu. Per tant, segons la Definició 25 del Tema 5, l'origen és un punt de sella.",
+                "defensa": "Les dues famílies de punts s'aproximen efectivament a l'origen: $(x,2x^2)\\to(0,0)$ quan $x\\to0$ i $(0,y)\\to(0,0)$ quan $y\\to0$. Per tant, per a cada $\\varepsilon>0$ es poden triar $x\\neq0$ i $y\\neq0$ prou petits perquè tots dos punts pertanyin a la bola i donin, respectivament, valors negatius i positius de $f$. Tanmateix, el text només afirma aquesta existència per a algun $\\varepsilon>0$, cosa que per si sola no implica que es compleixi per a tota bola. La defensa no aguanta amb el quantificador escrit.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La definició de punt de sella exigeix que hi hagi punts amb valors de $f$ a banda i banda de $f(0,0)$ per a tot $\\varepsilon>0$, no només per a algun $\\varepsilon>0$. Cal substituir «per a algun» per «per a tot». Amb aquesta correcció, l'argument és vàlid perquè es poden prendre $x$ i $y$ no nuls arbitràriament petits."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: determina l'únic punt crític, aplica adequadament el criteri de la hessiana i, com que aquest no és concloent, estudia directament el signe de la funció en punts arbitràriament propers a l'origen per demostrar que és un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7333,
+          "input_tokens": 2947,
+          "output_tokens": 1041,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2100,
+          "input_tokens": 3427,
+          "output_tokens": 157,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413118.7033865
+}

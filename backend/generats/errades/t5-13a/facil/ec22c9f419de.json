@@ -1,0 +1,148 @@
+{
+  "id": "ec22c9f419de",
+  "exercici": "t5-13a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Centrar i desenvolupar els factors",
+      "pas": "canvi_i_factors",
+      "fragments": [
+        "Posem $u=x+1$ i $v=y+1$, de manera que el punt $p=(-1,-1)$ correspon a $(u,v)=(0,0)$ i $x-y=u-v$. Així, $f(x,y)=e^{u-v}(\\cos u-\\sin v-1)$.",
+        "Pels desenvolupaments de Taylor d'una variable, $\\cos u=1-\\frac12u^2+O_4(u,v)$ i $\\sin v=v-\\frac16v^3+O_4(u,v)$. Per tant, $\\cos u-\\sin v-1=-v-\\frac12u^2+\\frac16v^3+O_4(u,v)$.",
+        "Com que aquest segon factor no té terme constant, de l'exponencial només cal conservar els termes fins a grau $2$: $e^{u-v}=1+(u-v)+\\frac12(u-v)^2+O_3(u,v)$. Així, hem obtingut els desenvolupaments dels dos factors necessaris fins a grau total $3$."
+      ]
+    },
+    {
+      "titol": "Multiplicar per graus",
+      "pas": "producte",
+      "fragments": [
+        "El terme de grau $1$ del producte és únicament $-v$. Els termes de grau $2$ són $-\\frac12u^2+(u-v)(-v)=-\\frac12u^2-uv+v^2$.",
+        "Els termes de grau $3$ són $\\frac16v^3+(u-v)\\left(-\\frac12u^2\\right)+\\frac12(u-v)^2(-v)$. Desenvolupant i agrupant, obtenim $\\frac16v^3-\\frac12u^3+\\frac12u^2v-\\frac12u^2v+uv^2-\\frac12v^3=-\\frac12u^3+uv^2-\\frac13v^3$.",
+        "Com que $f(p)=0$, reunint els termes de graus $1$, $2$ i $3$ resulta $P_3=-v-\\frac12u^2-uv+v^2-\\frac12u^3+uv^2-\\frac13v^3$. Per tant, substituint $u=x+1$ i $v=y+1$, $P_3(x,y)=-(y+1)-\\frac12(x+1)^2-(x+1)(y+1)+(y+1)^2-\\frac12(x+1)^3+(x+1)(y+1)^2-\\frac13(y+1)^3$."
+      ],
+      "fragments_errats": [
+        "El terme de grau $1$ del producte és únicament $-v$. Els termes de grau $2$ són $-\\frac12u^2+(u-v)(-v)=-\\frac12u^2-uv+v^2$.",
+        "Els termes de grau $3$ són $\\frac16v^3+(u-v)\\left(-\\frac12u^2\\right)+\\frac12(u-v)^2(-v)$. Desenvolupant i agrupant, obtenim $\\frac16v^3-\\frac12u^3+\\frac12u^2v-\\frac12u^2v+uv^2-\\frac12v^3=-\\frac12u^3+uv^2-\\frac13v^3$.",
+        "Com que $f(p)=0$, reunint els termes de graus $1$, $2$ i $3$ resulta $P_3=-v-\\frac12u^2-uv+v^2-\\frac12u^3+uv^2-\\frac13v^3$. Per tant, substituint $u=x+1$ i $v=y+1$, $P_3(x,y)=-(y+1)-\\frac12(x+1)^2-(x+1)(y+1)+(y+1)^2-\\frac12(x+1)^3+(x+1)(y+1)^2-\\frac13(y+1)^3$, i $P_3(x,y)$ coincideix amb $f(x,y)$ per a tot $(x,y)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$P_3(x,y)$ coincideix amb $f(x,y)$ per a tot $(x,y)$",
+        "inici": 263,
+        "fi": 315,
+        "tipus": "conclusio",
+        "explicacio": "El polinomi de Taylor de grau $3$ només reprodueix els termes de $f$ fins a aquest grau al voltant de $p$; no implica una igualtat global amb la funció. Per exemple, en $(-1,0)$ s'obté $P_3(-1,0)=-\\frac13$, mentre que $f(-1,0)=-e^{-1}\\sin 1$, que és diferent.",
+        "correccio": "Cal acabar després de donar l'expressió de $P_3(x,y)$; el que es pot afirmar localment és $f(x,y)=P_3(x,y)+O_4(u,v)$ quan $(u,v)\\to(0,0)$.",
+        "pista": "Quins valors prenen $P_3$ i $f$ en el punt $(x,y)=(-1,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul i l'agrupació dels termes de graus $1$, $2$ i $3$, així com el polinomi final, són correctes. Només és falsa l'afirmació final d'igualtat global entre la funció i el seu polinomi de Taylor.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "i $P_3(x,y)$ coincideix amb $f(x,y)$ per a tot $(x,y)$.",
+            "defensa": "Aquesta igualtat global només podria sostenir-se si $f$ fos exactament el polinomi cúbic obtingut. Però, restringint a $v=0$, tenim $f=e^u(\\cos u-1)=-\\frac12u^2-\\frac12u^3-\\frac{5}{24}u^4+\\cdots$, mentre que la restricció del polinomi és $P_3=-\\frac12u^2-\\frac12u^3$. El terme de grau $4$ no és nul, de manera que no coincideixen per a tot $u$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Un polinomi de Taylor de grau $3$ només aproxima la funció al voltant de $p$ amb un residu d'ordre superior; no és, en general, igual a la funció. Aquí la diferència és efectivament no nul·la, com mostra el terme $-\\frac{5}{24}u^4$ de la restricció a $v=0$. La conclusió correcta és que $f(x,y)=P_3(x,y)+O_4(u,v)$ prop de $p$, no que coincideixin a tot arreu."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20910,
+              "input_tokens": 6671,
+              "output_tokens": 2235,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3537,
+              "input_tokens": 5186,
+              "output_tokens": 365,
+              "cached_tokens": 4569
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "+(x+1)^2(y+1)",
+                "defensa": "Just abans s'ha obtingut correctament el terme $uv^2$. Amb $u=x+1$ i $v=y+1$, aquest terme es transforma en $(x+1)(y+1)^2$, no pas en $(x+1)^2(y+1)$. La defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "En tornar a les variables originals s'han intercanviat els exponents d'$u$ i $v$: s'ha substituït $uv^2$ per $u^2v$. El terme correcte és $+(x+1)(y+1)^2$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («substituint $u=x+1$ i $v=y+1$, $P_3(x,y)=-(y+1)-\\frac12(x+1)^2-(x+1)(y+1)+(y+1)^2-\\frac12(x+1)^3+(x+1)^2(y+1)-\\frac13(y+1)^3$») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25324,
+              "input_tokens": 6830,
+              "output_tokens": 2934,
+              "cached_tokens": 6547
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7757,
+              "input_tokens": 5209,
+              "output_tokens": 919,
+              "cached_tokens": 4569
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "i $P_3(x,y)$ coincideix amb $f(x,y)$ per a tot $(x,y)$.",
+                "defensa": "Aquesta igualtat global només podria sostenir-se si $f$ fos exactament el polinomi cúbic obtingut. Però, restringint a $v=0$, tenim $f=e^u(\\cos u-1)=-\\frac12u^2-\\frac12u^3-\\frac{5}{24}u^4+\\cdots$, mentre que la restricció del polinomi és $P_3=-\\frac12u^2-\\frac12u^3$. El terme de grau $4$ no és nul, de manera que no coincideixen per a tot $u$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Un polinomi de Taylor de grau $3$ només aproxima la funció al voltant de $p$ amb un residu d'ordre superior; no és, en general, igual a la funció. Aquí la diferència és efectivament no nul·la, com mostra el terme $-\\frac{5}{24}u^4$ de la restricció a $v=0$. La conclusió correcta és que $f(x,y)=P_3(x,y)+O_4(u,v)$ prop de $p$, no que coincideixin a tot arreu."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. El canvi a variables centrades, els desenvolupaments de Taylor, el truncament de l'exponencial, la multiplicació per graus i la substitució final coincideixen amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5976,
+          "input_tokens": 4168,
+          "output_tokens": 706,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1498,
+          "input_tokens": 4496,
+          "output_tokens": 69,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412986.8440356
+}

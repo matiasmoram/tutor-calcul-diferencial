@@ -1,0 +1,258 @@
+{
+  "id": "f96d3da4533f",
+  "exercici": "t5-1a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $f$ en potències dels increments",
+      "pas": "canvi_variables",
+      "fragments": [
+        "Introduïm els increments respecte de $p=(1,-1,0)$: $u=x-1$, $v=y+1$ i $w=z$, de manera que $x=1+u$, $y=-1+v$ i $z=w$.",
+        "Aleshores $xyz=(1+u)(-1+v)w=(-1+v-u+uv)w$. Per tant, $f(x,y,z)=-w-uw+vw+uvw$."
+      ],
+      "fragments_errats": [
+        "Introduïm els increments respecte de $p=(1,-1,0)$: $u=x-1$, $v=y+1$ i $w=z$, de manera que $x=1+u$, $y=-1+v$ i $z=w$.",
+        "Aleshores $xyz=(1+u)(-1+v)w=(-1+v-u+uv)w$. Per tant, $f(x,y,z)=-w-uw+vw+uvw$ i, per la unicitat del polinomi de Taylor, aquesta expressió és $P_2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per la unicitat del polinomi de Taylor, aquesta expressió és $P_2$",
+        "inici": 80,
+        "fi": 146,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "L'expressió conté el monomi $uvw$, de grau total $3$, i per tant no pot ser el polinomi de Taylor de grau $2$. La unicitat només identifica $P_2$ entre polinomis de grau com a màxim $2$ que compleixen la condició sobre el residu.",
+        "correccio": "La identitat correcta és $f(x,y,z)=-w-uw+vw+uvw$; en truncar-la fins al grau $2$, s'obté $P_2=-w-uw+vw$.",
+        "pista": "Quin grau total té cadascun dels monomis de l'expressió i quin grau màxim admet un polinomi de Taylor de grau $2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El canvi de variables i el desenvolupament algebraic són correctes, però la identificació final amb $P_2$ és incorrecta perquè no s’ha eliminat el terme cúbic.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i, per la unicitat del polinomi de Taylor, aquesta expressió és $P_2$.",
+            "defensa": "El desenvolupament $f=-w-uw+vw+uvw$ és correcte. Tanmateix, $uvw$ té grau total $3$ en els increments, de manera que l’expressió completa no és un polinomi de grau $\\leq 2$, requisit indispensable per poder identificar-la amb $P_2$ mitjançant la unicitat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Cal truncar el desenvolupament fins al grau $2$: $P_2=-w-uw+vw=-z-(x-1)z+(y+1)z$. L’expressió completa, inclòs $uvw$, és $P_3=f$ (i també $P_k=f$ per a $k\\geq 3$), però no és $P_2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13745,
+              "input_tokens": 5473,
+              "output_tokens": 1591,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4348,
+              "input_tokens": 3640,
+              "output_tokens": 465,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i, per la unicitat del polinomi de Taylor, aquesta expressió és $P_2$.",
+                "defensa": "El desenvolupament $f=-w-uw+vw+uvw$ és correcte. Tanmateix, $uvw$ té grau total $3$ en els increments, de manera que l’expressió completa no és un polinomi de grau $\\leq 2$, requisit indispensable per poder identificar-la amb $P_2$ mitjançant la unicitat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Cal truncar el desenvolupament fins al grau $2$: $P_2=-w-uw+vw=-z-(x-1)z+(y+1)z$. L’expressió completa, inclòs $uvw$, és $P_3=f$ (i també $P_k=f$ per a $k\\geq 3$), però no és $P_2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Separar per graus",
+      "pas": "agrupar_graus",
+      "fragments": [
+        "En els increments $(u,v,w)$, la part de grau $0$ és nul·la, ja que $f(p)=1\\cdot(-1)\\cdot0=0$, i la part de grau $1$ és $-w=-z$.",
+        "Els termes de grau $2$ són $-uw+vw=-(x-1)z+(y+1)z$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Així, no hi ha cap terme de grau superior o igual a $4$."
+      ],
+      "fragments_errats": [
+        "En els increments $(u,v,w)$, la part de grau $0$ és nul·la, ja que $f(p)=1\\cdot(-1)\\cdot0=0$, i la part de grau $1$ és $-w=-z$.",
+        "Els termes de grau $2$ són $-uw+vw=-(x-1)z+(y+1)z$, mentre que el terme de grau $3$ és $uvw=(x-1)(y+1)z$. Així, no hi ha cap terme de grau superior o igual a $4$ i, en truncar al grau $2$, el residu és $o(\\|(u,v,w)\\|^3)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "el residu és $o(\\|(u,v,w)\\|^3)$",
+        "inici": 189,
+        "fi": 220,
+        "tipus": "conclusio",
+        "explicacio": "Després de truncar al grau $2$, el residu és $uvw$. Al llarg de $u=v=w=t>0$, el quocient entre aquest residu i $\\|(u,v,w)\\|^3$ val constantment $1/(3\\sqrt{3})$, de manera que no tendeix a zero.",
+        "correccio": "El residu després del grau $2$ és $uvw$, que és $O(\\|(u,v,w)\\|^3)$ i $o(\\|(u,v,w)\\|^2)$, però no $o(\\|(u,v,w)\\|^3)$.",
+        "pista": "Quin límit obtens per a $uvw/\\|(u,v,w)\\|^3$ al llarg del camí $u=v=w=t$, amb $t\\to0^+$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La separació dels termes per graus és correcta. L'únic error és l'ordre petit atribuït al residu després de truncar al grau $2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "en truncar al grau $2$, el residu és $o(\\|(u,v,w)\\|^3)$",
+            "defensa": "En truncar al grau $2$, el residu és exactament $uvw$. Es pot estimar com $|uvw|\\leq C\\|(u,v,w)\\|^3$, de manera que és $O(\\|(u,v,w)\\|^3)$ i, en particular, $o(\\|(u,v,w)\\|^2)$. Tanmateix, prenent $u=v=w=t>0$, s'obté $uvw=t^3$ i $\\|(u,v,w)\\|^3=(\\sqrt{3}t)^3=3\\sqrt{3}t^3$, de manera que el quocient val constantment $1/(3\\sqrt{3})$ i no tendeix a zero. Per tant, la defensa de l'afirmació amb $o(\\|(u,v,w)\\|^3)$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El residu després de truncar al grau $2$ és un terme homogeni no nul de grau $3$, concretament $uvw$. Per això és d'ordre gran $O(\\|(u,v,w)\\|^3)$, però no d'ordre petit $o(\\|(u,v,w)\\|^3)$. La formulació correcta per al polinomi de Taylor de grau $2$ és que el residu és $o(\\|(u,v,w)\\|^2)$; també es pot dir que és $O(\\|(u,v,w)\\|^3)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21546,
+              "input_tokens": 5465,
+              "output_tokens": 2444,
+              "cached_tokens": 5297
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4833,
+              "input_tokens": 3771,
+              "output_tokens": 600,
+              "cached_tokens": 3423
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "en truncar al grau $2$, el residu és $o(\\|(u,v,w)\\|^3)$",
+                "defensa": "En truncar al grau $2$, el residu és exactament $uvw$. Es pot estimar com $|uvw|\\leq C\\|(u,v,w)\\|^3$, de manera que és $O(\\|(u,v,w)\\|^3)$ i, en particular, $o(\\|(u,v,w)\\|^2)$. Tanmateix, prenent $u=v=w=t>0$, s'obté $uvw=t^3$ i $\\|(u,v,w)\\|^3=(\\sqrt{3}t)^3=3\\sqrt{3}t^3$, de manera que el quocient val constantment $1/(3\\sqrt{3})$ i no tendeix a zero. Per tant, la defensa de l'afirmació amb $o(\\|(u,v,w)\\|^3)$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El residu després de truncar al grau $2$ és un terme homogeni no nul de grau $3$, concretament $uvw$. Per això és d'ordre gran $O(\\|(u,v,w)\\|^3)$, però no d'ordre petit $o(\\|(u,v,w)\\|^3)$. La formulació correcta per al polinomi de Taylor de grau $2$ és que el residu és $o(\\|(u,v,w)\\|^2)$; també es pot dir que és $O(\\|(u,v,w)\\|^3)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Escriure $P_k$ per a cada $k$",
+      "pas": "concloure",
+      "fragments": [
+        "El polinomi de Taylor de grau $k$ s'obté sumant les parts homogènies de graus entre $0$ i $k$. Per això, $P_0=0$, $P_1=-z$ i $P_2=-z-(x-1)z+(y+1)z$.",
+        "Per a tot $k\\geq 3$ s'incorpora també el terme cúbic i no apareixen termes nous, perquè totes les derivades d'ordre superior o igual a $4$ són nul·les. Per tant, $P_k=-z-(x-1)z+(y+1)z+(x-1)(y+1)z=xyz$ per a tot $k\\geq 3$, i el residu és idènticament nul."
+      ],
+      "fragments_errats": [
+        "El polinomi de Taylor de grau $k$ s'obté sumant les parts homogènies de graus entre $0$ i $k$, amb el factor $1/3!$ en la part cúbica. Per això, $P_0=0$, $P_1=-z$ i $P_2=-z-(x-1)z+(y+1)z$.",
+        "Per a tot $k\\geq 3$ s'incorpora també el terme cúbic i no apareixen termes nous, perquè totes les derivades d'ordre superior o igual a $4$ són nul·les. Per tant, $P_k=-z-(x-1)z+(y+1)z+\\frac{1}{6}(x-1)(y+1)z$ per a tot $k\\geq 3$, i el residu és $\\frac{5}{6}(x-1)(y+1)z$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "s'obté sumant les parts homogènies de graus entre $0$ i $k$, amb el factor $1/3!$ en la part cúbica",
+        "inici": 34,
+        "fi": 133,
+        "tipus": "calcul",
+        "explicacio": "La part homogènia cúbica ja és $(x-1)(y+1)z$ i no s'ha de tornar a dividir per $3!$. En la fórmula de Taylor, les sis permutacions dels índexs $(1,2,3)$ aporten el mateix terme, de manera que la seva suma cancel·la el factor $1/3!$.",
+        "correccio": "Cal incorporar directament $(x-1)(y+1)z$; així, per a $k\\geq3$, s'obté $P_k=xyz$ i el residu és idènticament nul.",
+        "pista": "Quants termes associats a les permutacions de $(1,2,3)$ apareixen en la suma de tercer ordre, i quin coeficient total produeixen després de multiplicar per $1/3!$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els polinomis $P_0$, $P_1$ i $P_2$ són correctes. L'únic error originari és introduir indegudament un factor $1/3!$ en el terme cúbic; les expressions posteriors per a $k\\geq3$ i per al residu en són conseqüències.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "amb el factor $1/3!$ en la part cúbica",
+            "defensa": "La fórmula de Taylor d'ordre 3 conté globalment el factor $1/3!$, però el terme mixt corresponent a les derivades respecte de $x,y,z$ apareix en les sis permutacions dels índexs $(1,2,3)$. Com que totes aquestes derivades valen $1$, la contribució total és $\\frac{6}{3!}uvw=uvw$. Equivalentment, en notació de multiíndex, el factor és $1/(1!1!1!)=1$. Per tant, la defensa del factor $1/3!$ aplicat directament a la part cúbica no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La part cúbica no s'ha de multiplicar per $1/3!$. El terme homogeni cúbic ja és $(x-1)(y+1)z$, amb coeficient $1$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $P_k=-z-(x-1)z+(y+1)z+\\frac{1}{6}(x-1)(y+1)z$ per a tot $k\\geq 3$, i el residu és $\\frac{5}{6}(x-1)(y+1)z$.",
+            "defensa": "Si s'acceptés el factor incorrecte $1/3!$ introduït al fragment anterior, la fórmula escrita per a $P_k$ en resultaria i, algebraicament, $f-P_k=\\frac{5}{6}(x-1)(y+1)z$. Així, aquest càlcul és coherent amb l'error anterior. Tanmateix, el terme cúbic correcte té coeficient $1$, de manera que per a tot $k\\geq3$ s'ha de tenir $P_k=xyz$ i residu idènticament nul. La defensa només aguanta com a conseqüència de l'error anterior, no com a polinomi de Taylor correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La fórmula de $P_k$ i el residu hereten el factor cúbic incorrecte del fragment 1. Que les derivades d'ordre almenys $4$ siguin nul·les és correcte, però precisament això implica que, per a $k\\geq3$, el polinomi de Taylor coincideix amb $f$ i el residu és $0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29437,
+              "input_tokens": 5475,
+              "output_tokens": 3502,
+              "cached_tokens": 5297
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8918,
+              "input_tokens": 3960,
+              "output_tokens": 1081,
+              "cached_tokens": 3423
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "amb el factor $1/3!$ en la part cúbica",
+                "defensa": "La fórmula de Taylor d'ordre 3 conté globalment el factor $1/3!$, però el terme mixt corresponent a les derivades respecte de $x,y,z$ apareix en les sis permutacions dels índexs $(1,2,3)$. Com que totes aquestes derivades valen $1$, la contribució total és $\\frac{6}{3!}uvw=uvw$. Equivalentment, en notació de multiíndex, el factor és $1/(1!1!1!)=1$. Per tant, la defensa del factor $1/3!$ aplicat directament a la part cúbica no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La part cúbica no s'ha de multiplicar per $1/3!$. El terme homogeni cúbic ja és $(x-1)(y+1)z$, amb coeficient $1$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $P_k=-z-(x-1)z+(y+1)z+\\frac{1}{6}(x-1)(y+1)z$ per a tot $k\\geq 3$, i el residu és $\\frac{5}{6}(x-1)(y+1)z$.",
+                "defensa": "Si s'acceptés el factor incorrecte $1/3!$ introduït al fragment anterior, la fórmula escrita per a $P_k$ en resultaria i, algebraicament, $f-P_k=\\frac{5}{6}(x-1)(y+1)z$. Així, aquest càlcul és coherent amb l'error anterior. Tanmateix, el terme cúbic correcte té coeficient $1$, de manera que per a tot $k\\geq3$ s'ha de tenir $P_k=xyz$ i residu idènticament nul. La defensa només aguanta com a conseqüència de l'error anterior, no com a polinomi de Taylor correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La fórmula de $P_k$ i el residu hereten el factor cúbic incorrecte del fragment 1. Que les derivades d'ordre almenys $4$ siguin nul·les és correcte, però precisament això implica que, per a $k\\geq3$, el polinomi de Taylor coincideix amb $f$ i el residu és $0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. El canvi de variables està ben fet, el desenvolupament algebraic és exacte, els termes s'agrupen correctament per graus en els increments i els polinomis de Taylor coincideixen amb la solució de referència per a tots els valors de k.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4754,
+          "input_tokens": 3036,
+          "output_tokens": 581,
+          "cached_tokens": 3033
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1416,
+          "input_tokens": 3228,
+          "output_tokens": 82,
+          "cached_tokens": 2747
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413036.1499813
+}

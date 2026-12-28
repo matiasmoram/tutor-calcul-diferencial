@@ -1,0 +1,93 @@
+{
+  "id": "3ba1a49f07e6",
+  "exercici": "t4-1",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts diferents de l'origen",
+      "pas": "fora_origen",
+      "fragments": [
+        "Considerem l'obert $\\Omega=\\mathbb{R}^2\\setminus\\{(0,0)\\}$. En aquest conjunt, $x^2+y^2\\neq 0$ i $f(x,y)=\\frac{xy(x^2-y^2)}{x^2+y^2}$ és un quocient de polinomis amb denominador no nul, de manera que $f\\in\\mathcal{C}^{\\infty}(\\Omega)$.",
+        "En particular, totes les derivades parcials segones existeixen i són contínues a $\\Omega$. Pel teorema de Schwarz, $\\frac{\\partial^2f}{\\partial x\\partial y}(x,y)=\\frac{\\partial^2f}{\\partial y\\partial x}(x,y)$ per a tot $(x,y)\\in\\Omega$; per tant, l'únic punt candidat és $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Derivades primeres sobre els eixos",
+      "pas": "parcials_eixos",
+      "fragments": [
+        "Per a $(x,y)\\neq(0,0)$, aplicant les regles de derivació obtenim $f_x(x,y)=\\frac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2}$ i $f_y(x,y)=\\frac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2}$. En particular, si $y\\neq0$ tenim $f_x(0,y)=-y$, i si $x\\neq0$ tenim $f_y(x,0)=x$.",
+        "A l'origen no podem substituir en aquestes fórmules, sinó que hem d'aplicar la definició de derivada parcial. Com que $f(h,0)=f(0,k)=0$, resulta $f_x(0,0)=\\lim_{h\\to0}\\frac{f(h,0)-f(0,0)}{h}=0$ i $f_y(0,0)=\\lim_{k\\to0}\\frac{f(0,k)-f(0,0)}{k}=0$.",
+        "Aquests valors coincideixen amb els que donen les expressions anteriors quan la variable és zero. Per tant, $f_x(0,y)=-y$ per a tot $y\\in\\mathbb{R}$ i $f_y(x,0)=x$ per a tot $x\\in\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Per a $(x,y)\\neq(0,0)$, aplicant les regles de derivació obtenim $f_x(x,y)=\\frac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2}$ i $f_y(x,y)=\\frac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2}$. En particular, si $y\\neq0$ tenim $f_x(0,y)=-y$, i si $x\\neq0$ tenim $f_y(x,0)=x$.",
+        "A l'origen no podem substituir en aquestes fórmules, sinó que hem d'aplicar la definició de derivada parcial. Com que el numerador $f(h,0)-f(0,0)$ tendeix a $0$ quan $h\\to0$, el quocient $\\frac{f(h,0)-f(0,0)}{h}$ també hi tendeix, i resulta $f_x(0,0)=0$. De la mateixa manera, $f_y(0,0)=0$.",
+        "Aquests valors coincideixen amb els que donen les expressions anteriors quan la variable és zero. Per tant, $f_x(0,y)=-y$ per a tot $y\\in\\mathbb{R}$ i $f_y(x,0)=x$ per a tot $x\\in\\mathbb{R}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Com que el numerador $f(h,0)-f(0,0)$ tendeix a $0$ quan $h\\to0$, el quocient $\\frac{f(h,0)-f(0,0)}{h}$ també hi tendeix",
+        "inici": 110,
+        "fi": 229,
+        "tipus": "logica",
+        "explicacio": "El denominador $h$ també tendeix a $0$, de manera que el límit del quocient és una indeterminació $0/0$. Per exemple, si $g(x,y)=x$, el numerador $g(h,0)-g(0,0)=h$ tendeix a $0$, però el quocient val $1$. Els valors $f_x(0,0)=f_y(0,0)=0$ són certs, però perquè $f(h,0)=f(0,k)=0$ per a tot $h$ i tot $k$.",
+        "correccio": "Com que $f(h,0)=f(0,k)=0$ per a tot $h$ i tot $k$, els quocients són nuls: $f_x(0,0)=\\lim_{h\\to0}\\frac{f(h,0)-f(0,0)}{h}=0$ i $f_y(0,0)=\\lim_{k\\to0}\\frac{f(0,k)-f(0,0)}{k}=0$.",
+        "pista": "Calcula explícitament $f(h,0)$ i $f(0,k)$ i posa'ls als quocients de la definició. Després repeteix el raonament del pas amb un polinomi de primer grau."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que el numerador $f(h,0)-f(0,0)$ tendeix a $0$ quan $h\\to0$, el quocient $\\frac{f(h,0)-f(0,0)}{h}$ també hi tendeix",
+            "gravetat": "error",
+            "explicacio": "El denominador $h$ també tendeix a $0$, de manera que el límit del quocient és una indeterminació $0/0$. Per exemple, si $g(x,y)=x$, el numerador $g(h,0)-g(0,0)=h$ tendeix a $0$, però el quocient val $1$. Els valors $f_x(0,0)=f_y(0,0)=0$ són certs, però perquè $f(h,0)=f(0,k)=0$ per a tot $h$ i tot $k$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades creuades a l'origen",
+      "pas": "creuades_origen",
+      "fragments": [
+        "Seguint l'ordre indicat, primer derivem respecte de $x$ i després respecte de $y$: $\\frac{\\partial^2f}{\\partial x\\partial y}(0,0)=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)(0,0)=\\left.\\frac{d}{dy}(-y)\\right|_{y=0}=-1$.",
+        "En l'altre ordre, primer derivem respecte de $y$ i després respecte de $x$: $\\frac{\\partial^2f}{\\partial y\\partial x}(0,0)=\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial f}{\\partial y}\\right)(0,0)=\\left.\\frac{d}{dx}(x)\\right|_{x=0}=1$.",
+        "Com que $-1\\neq1$, les derivades creuades són diferents a l'origen, mentre que fora de l'origen coincideixen. Per tant, el conjunt de punts demanat és $\\{(0,0)\\}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica adequadament la igualtat de les derivades creuades fora de l'origen mitjançant el teorema de Schwarz, calcula les derivades parcials a l'origen per definició i obté correctament els valors -1 i 1 de les dues derivades creuades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6491,
+          "input_tokens": 3183,
+          "output_tokens": 941,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2280,
+          "input_tokens": 3731,
+          "output_tokens": 179,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447180.9892898
+}

@@ -1,0 +1,100 @@
+{
+  "id": "b06878c4b513",
+  "exercici": "T2.23",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ contínua i sigui $K\\subseteq\\Omega$ compacte.",
+        "Llavors $f(K)$ és fitat i existeixen $x_0,x_1\\in K$ tals que $f(x_0)=\\min_{x\\in K}f(x)$ i $f(x_1)=\\max_{x\\in K}f(x)$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ fitada i sigui $K\\subseteq\\Omega$ compacte.",
+        "Llavors $f(K)$ és fitat i existeixen $x_0,x_1\\in K$ tals que $f(x_0)=\\min_{x\\in K}f(x)$ i $f(x_1)=\\max_{x\\in K}f(x)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ fitada",
+        "inici": 0,
+        "fi": 47,
+        "tipus": "hipotesi",
+        "explicacio": "Que $f$ sigui fitada assegura que $f(K)$ és fitat, però no que s'assoleixin els extrems. Per exemple, amb $M=\\Omega=K=[0,1]$, $f(x)=x$ si $x<1$ i $f(1)=0$, la funció és fitada i $K$ és compacte, però $\\sup_{x\\in K}f(x)=1$ i cap punt de $K$ no té imatge $1$.",
+        "correccio": "Els apunts exigeixen que $f$ sigui contínua, no només fitada.",
+        "pista": "Pren una successió de punts de $K$ on els valors de $f$ s'acostin al suprem i una parcial seva que convergeixi. Què necessites per saber quant val $f$ en el punt límit?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Sigui $f:\\Omega\\subseteq M\\to\\mathbb{R}$ fitada",
+            "gravetat": "error",
+            "explicacio": "Que $f$ sigui fitada assegura que $f(K)$ és fitat, però no que s'assoleixin els extrems. Per exemple, amb $M=\\Omega=K=[0,1]$, $f(x)=x$ si $x<1$ i $f(1)=0$, la funció és fitada i $K$ és compacte, però $\\sup_{x\\in K}f(x)=1$ i cap punt de $K$ no té imatge $1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és contínua i $K$ és compacte, $f(K)\\subset\\mathbb{R}$ és compacte. Per tant, $f(K)$ és fitat i podem definir $f_M:=\\sup_{x\\in K}f(x)$ i $f_m:=\\inf_{x\\in K}f(x)$.",
+        "Així, hem establert que $f(K)$ és fitat i que $f_M,f_m\\in\\mathbb{R}$ estan ben definits."
+      ]
+    },
+    {
+      "titol": "Primer cas",
+      "pas": "",
+      "fragments": [
+        "Per a cada $n\\geq 1$, per la definició de suprem, podem prendre $x_n\\in K$ tal que $f_M-\\frac{1}{n}<f(x_n)\\leq f_M$. D'aquí se'n dedueix que $f(x_n)\\to f_M$.",
+        "Com que $K$ és compacte, la successió $(x_n)_n\\subset K$ admet una parcial $(x_{n_k})_k$ tal que $x_{n_k}\\to x^*\\in K$. Per la continuïtat de $f$, $f(x_{n_k})\\to f(x^*)$, mentre que també $f(x_{n_k})\\to f_M$.",
+        "Per la unicitat del límit, $f(x^*)=f_M=\\max_{x\\in K}f(x)$. Així, hem establert que $f$ ateny el seu màxim en un punt $x_1:=x^*\\in K$."
+      ]
+    },
+    {
+      "titol": "Segon cas",
+      "pas": "",
+      "fragments": [
+        "Per a cada $n\\geq 1$, per la definició d'ínfim, podem prendre $y_n\\in K$ tal que $f_m\\leq f(y_n)<f_m+\\frac{1}{n}$. Per tant, $f(y_n)\\to f_m$.",
+        "La compacitat de $K$ proporciona una parcial $(y_{n_k})_k$ tal que $y_{n_k}\\to y^*\\in K$. Per continuïtat, $f(y_{n_k})\\to f(y^*)$, i com que també $f(y_{n_k})\\to f_m$, resulta que $f(y^*)=f_m$.",
+        "En conseqüència, $f(y^*)=f_m=\\min_{x\\in K}f(x)$. Així, hem establert que $f$ ateny el seu mínim en un punt $x_0:=y^*\\in K$, i queda demostrat el teorema."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta. Es justifiquen explícitament tant l'assoliment del màxim com el del mínim mitjançant successions aproximants, compacitat, continuïtat i unicitat del límit.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9335,
+          "input_tokens": 1275,
+          "output_tokens": 1197,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3661,
+          "input_tokens": 1868,
+          "output_tokens": 264,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446482.5225775
+}

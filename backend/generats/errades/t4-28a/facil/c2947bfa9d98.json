@@ -1,0 +1,81 @@
+{
+  "id": "c2947bfa9d98",
+  "exercici": "t4-28a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar per reducció a l'absurd",
+      "pas": "suposar",
+      "fragments": [
+        "Escrivim $p=(x_0,y_0)$ i suposem, per reducció a l'absurd, que $g$ és de classe $\\mathcal{C}^1$ en un entorn de $x_0$. Aleshores $g(x_0)=y_0$ i, com que $g$ defineix implícitament la corba, $F(x,g(x))=0$ per a tot $x$ d'aquest entorn; per tant, tenim una identitat derivable respecte de $x$."
+      ]
+    },
+    {
+      "titol": "Derivar la identitat i arribar a contradicció",
+      "pas": "derivar",
+      "fragments": [
+        "Com que $F$ és de classe $\\mathcal{C}^1$, és diferenciable, i l'aplicació $x\\mapsto(x,g(x))$ també és derivable. Aplicant la regla de la cadena a la identitat anterior i avaluant en $x_0$, obtenim $0=\\left.\\frac{d}{dx}F(x,g(x))\\right|_{x=x_0}=\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)g'(x_0)$.",
+        "Com que $\\frac{\\partial F}{\\partial y}(p)=0$, la igualtat implica $\\frac{\\partial F}{\\partial x}(p)=0$, en contradicció amb la hipòtesi $\\frac{\\partial F}{\\partial x}(p)\\neq 0$. Per tant, $g$ no és de classe $\\mathcal{C}^1$; de fet, no pot ser derivable en $x_0$."
+      ],
+      "fragments_errats": [
+        "Com que $F$ és de classe $\\mathcal{C}^1$, és diferenciable, i l'aplicació $x\\mapsto(x,g(x))$ també és derivable. Aplicant la regla de la cadena a la identitat anterior i avaluant en $x_0$, obtenim $0=\\left.\\frac{d}{dx}F(x,g(x))\\right|_{x=x_0}=\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)$.",
+        "Com que $\\frac{\\partial F}{\\partial y}(p)=0$, la igualtat implica $\\frac{\\partial F}{\\partial x}(p)=0$, en contradicció amb la hipòtesi $\\frac{\\partial F}{\\partial x}(p)\\neq 0$. Per tant, $g$ no és de classe $\\mathcal{C}^1$; de fet, no pot ser derivable en $x_0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$0=\\left.\\frac{d}{dx}F(x,g(x))\\right|_{x=x_0}=\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)$",
+        "inici": 197,
+        "fi": 309,
+        "tipus": "calcul",
+        "explicacio": "La segona component de $x\\mapsto(x,g(x))$ té derivada $g'(x)$, de manera que falta el factor $g'(x_0)$ en el segon terme. Per exemple, si $F(x,y)=x-y^2$, $g(x)=\\sqrt{x}$ i $p=(1,1)$, la suma $\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)$ val $1-2=-1$, mentre que amb el factor $g'(1)=\\frac12$ s'obté $0$. La contradicció final s'obté igualment perquè $\\frac{\\partial F}{\\partial y}(p)=0$, però la derivada està mal calculada.",
+        "correccio": "Cal escriure $0=\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)\\,g'(x_0)$.",
+        "pista": "Escriu $x\\mapsto F(x,g(x))$ com una composició, calcula la matriu jacobiana de cada funció i fes-ne el producte."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$0=\\left.\\frac{d}{dx}F(x,g(x))\\right|_{x=x_0}=\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)$",
+            "gravetat": "error",
+            "explicacio": "La segona component de $x\\mapsto(x,g(x))$ té derivada $g'(x)$, de manera que falta el factor $g'(x_0)$ en el segon terme. Per exemple, si $F(x,y)=x-y^2$, $g(x)=\\sqrt{x}$ i $p=(1,1)$, la suma $\\frac{\\partial F}{\\partial x}(p)+\\frac{\\partial F}{\\partial y}(p)$ val $1-2=-1$, mentre que amb el factor $g'(1)=\\frac12$ s'obté $0$. La contradicció final s'obté igualment perquè $\\frac{\\partial F}{\\partial y}(p)=0$, però la derivada està mal calculada."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Planteja adequadament la reducció a l'absurd, aplica la regla de la cadena sota les hipòtesis necessàries i obté la contradicció amb \\(\\frac{\\partial F}{\\partial x}(p)\\neq 0\\). També és correcta la conclusió més forta que \\(g\\) no és derivable en \\(x_0\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2981,
+          "input_tokens": 2608,
+          "output_tokens": 376,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3337,
+          "input_tokens": 2734,
+          "output_tokens": 115,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447342.7562065
+}

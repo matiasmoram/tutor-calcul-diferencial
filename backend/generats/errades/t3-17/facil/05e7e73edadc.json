@@ -1,0 +1,238 @@
+{
+  "id": "05e7e73edadc",
+  "exercici": "t3-17",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat",
+      "pas": "continuitat",
+      "fragments": [
+        "L'aplicació $(x,y)\\mapsto xy$ és contínua i, com que el valor absolut també ho és, $(x,y)\\mapsto |xy|$ és contínua a $\\mathbb{R}^2$. A més, $\\sqrt{\\cdot}$ és contínua a $[0,\\infty)$ i l'exponencial és contínua a $\\mathbb{R}$.",
+        "Per la composició de funcions contínues, $(x,y)\\mapsto e^{\\sqrt{|xy|}}$ és contínua en tot punt. Per tant, $f$ és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Fora dels eixos",
+      "pas": "fora_eixos",
+      "fragments": [
+        "Fixem $(x_0,y_0)$ amb $x_0y_0\\neq0$. En un entorn prou petit d'aquest punt, el signe $s=\\operatorname{sgn}(xy)\\in\\{-1,1\\}$ és constant i $|xy|=sxy>0$, de manera que $f(x,y)=e^{\\sqrt{sxy}}$.",
+        "En aquest entorn, la regla de la cadena dona $\\frac{\\partial f}{\\partial x}=e^{\\sqrt{|xy|}}\\frac{sy}{2\\sqrt{|xy|}}$ i $\\frac{\\partial f}{\\partial y}=e^{\\sqrt{|xy|}}\\frac{sx}{2\\sqrt{|xy|}}$. Com que els denominadors no s'anul·len, aquestes derivades parcials són contínues.",
+        "Pel Teorema 18 del Tema 3, $f$ és diferenciable en qualsevol punt amb $xy\\neq0$. Així, per a tot $u=(u_1,u_2)\\neq0$ existeix $D_uf(x,y)=\\langle\\nabla f(x,y),u\\rangle=e^{\\sqrt{|xy|}}\\frac{s(yu_1+xu_2)}{2\\sqrt{|xy|}}$."
+      ]
+    },
+    {
+      "titol": "Punts dels eixos fora de l'origen",
+      "pas": "eixos_no_origen",
+      "fragments": [
+        "Sigui $(a,0)$ amb $a\\neq0$ i sigui $u=(u_1,u_2)\\neq0$. Per la definició de derivada direccional, $\\frac{f(a+tu_1,tu_2)-f(a,0)}{t}=\\frac{e^{\\sqrt{|a+tu_1||u_2|}\\sqrt{|t|}}-1}{t}$.",
+        "Si $u_2\\neq0$, quan $t\\to0$ el numerador és equivalent a $\\sqrt{|a||u_2|}\\sqrt{|t|}$, perquè $e^z-1\\sim z$ quan $z\\to0$. Per tant, el quocient és equivalent a $\\sqrt{|a||u_2|}\\frac{\\sqrt{|t|}}{t}$, que tendeix a $+\\infty$ per la dreta i a $-\\infty$ per l'esquerra, i no té límit finit.",
+        "Si $u_2=0$, tota la recta considerada queda sobre l'eix $x$ i $f(a+tu_1,0)=1$, de manera que el quocient és $0$. Així, a $(a,0)$ només existeixen les derivades direccionals amb $u=(u_1,0)$, i valen $D_uf(a,0)=0$.",
+        "Intercanviant els papers de $x$ i $y$, a $(0,b)$ amb $b\\neq0$ la derivada només existeix quan $u_1=0$; en aquest cas $f(0,b+tu_2)=1$. Per tant, a $(0,b)$ només existeixen les direccions $u=(0,u_2)$ i totes donen $D_uf(0,b)=0$."
+      ]
+    },
+    {
+      "titol": "L'origen",
+      "pas": "origen",
+      "fragments": [
+        "Per a una direcció $u=(u_1,u_2)\\neq0$, tenim $f(tu_1,tu_2)=e^{\\sqrt{|t^2u_1u_2|}}=e^{|t|\\sqrt{|u_1u_2|}}$. Posant $c=\\sqrt{|u_1u_2|}$, el quocient de la definició és $\\frac{e^{c|t|}-1}{t}$.",
+        "Com que $e^{c|t|}-1\\sim c|t|$, el límit per $t\\to0^+$ és $c$, mentre que el límit per $t\\to0^-$ és $-c$. Aquests dos límits coincideixen si i només si $c=0$, és a dir, si $u_1u_2=0$.",
+        "Quan $u_1u_2=0$, es té $f(tu_1,tu_2)=1$ i el quocient és idènticament nul. Per tant, a l'origen només existeixen les derivades direccionals en les direccions dels eixos, i valen $D_uf(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "No diferenciabilitat als eixos",
+      "pas": "diferenciabilitat_eixos",
+      "fragments": [
+        "Si $f$ fos diferenciable en un punt, per la Proposició 9 del Tema 3 hi existirien totes les derivades direccionals en aquell punt. Tanmateix, a cada punt dels eixos hem trobat direccions per a les quals el límit que defineix $D_uf$ no existeix.",
+        "En conseqüència, $f$ no és diferenciable en cap punt amb $xy=0$, encara que sigui contínua en aquests punts. Combinant-ho amb l'estudi fora dels eixos, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$."
+      ],
+      "fragments_errats": [
+        "Si existissin totes les derivades direccionals en un punt, per la Proposició 9 del Tema 3 $f$ seria diferenciable en aquell punt. Tanmateix, a cada punt dels eixos hem trobat direccions per a les quals el límit que defineix $D_uf$ no existeix.",
+        "En conseqüència, $f$ no és diferenciable en cap punt amb $xy=0$, encara que sigui contínua en aquests punts. Combinant-ho amb l'estudi fora dels eixos, $f$ és diferenciable exactament en el conjunt $\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 13,
+        "cita": "Si existissin totes les derivades direccionals en un punt, per la Proposició 9 del Tema 3 $f$ seria diferenciable en aquell punt.",
+        "inici": 0,
+        "fi": 129,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 9 afirma que la diferenciabilitat implica l'existència de totes les derivades direccionals, però aquí s'ha invertit la implicació. Aquesta inversió no és vàlida en general; en canvi, del fet que alguna derivada direccional no existeixi sí que es pot deduir, per contraposició de la implicació correcta, que $f$ no és diferenciable.",
+        "correccio": "Si $f$ fos diferenciable en un punt, per la Proposició 9 del Tema 3 hi existirien totes les derivades direccionals en aquell punt.",
+        "pista": "Escriu la Proposició 9 en forma d'implicació i formula'n la contraposada. Després, identifica quin d'aquests dos raonaments es pot aplicar a la informació obtinguda sobre els eixos."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final és correcta: $f$ és diferenciable exactament quan $xy\\neq0$. Tanmateix, cal corregir el sentit de la implicació de la Proposició 9 perquè la no diferenciabilitat als eixos quedi justificada rigorosament.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si existissin totes les derivades direccionals en un punt, per la Proposició 9 del Tema 3 $f$ seria diferenciable en aquell punt.",
+            "defensa": "Per a aquesta funció concreta, les parts anteriors mostren que fora dels eixos existeixen totes les derivades direccionals i $f$ és diferenciable, mentre que als eixos no existeixen totes; per tant, la implicació escrita resulta certa accidentalment per a $f$. Tanmateix, no se segueix de la Proposició 9: aquesta afirma la implicació contrària, diferenciabilitat $\\Rightarrow$ existència de totes les derivades direccionals. A més, la implicació escrita no permet deduir de la inexistència d'alguna derivada direccional que $f$ no sigui diferenciable. Per tant, la defensa no aguanta com a aplicació de la proposició ni com a justificació del pas següent.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit la implicació de la Proposició 9. El raonament correcte és: si $f$ fos diferenciable en un punt, hi existirien totes les derivades direccionals; per contraposició, com que en cada punt dels eixos hi ha alguna direcció en què $D_uf$ no existeix, $f$ no hi és diferenciable. L'afirmació que l'existència de totes les derivades direccionals implica diferenciabilitat és falsa en general i no és el que diu la proposició."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13024,
+              "input_tokens": 6916,
+              "output_tokens": 1349,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13388,
+              "input_tokens": 5607,
+              "output_tokens": 1359,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si existissin totes les derivades direccionals en un punt, per la Proposició 9 del Tema 3 $f$ seria diferenciable en aquell punt.",
+                "defensa": "Per a aquesta funció concreta, les parts anteriors mostren que fora dels eixos existeixen totes les derivades direccionals i $f$ és diferenciable, mentre que als eixos no existeixen totes; per tant, la implicació escrita resulta certa accidentalment per a $f$. Tanmateix, no se segueix de la Proposició 9: aquesta afirma la implicació contrària, diferenciabilitat $\\Rightarrow$ existència de totes les derivades direccionals. A més, la implicació escrita no permet deduir de la inexistència d'alguna derivada direccional que $f$ no sigui diferenciable. Per tant, la defensa no aguanta com a aplicació de la proposició ni com a justificació del pas següent.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit la implicació de la Proposició 9. El raonament correcte és: si $f$ fos diferenciable en un punt, hi existirien totes les derivades direccionals; per contraposició, com que en cada punt dels eixos hi ha alguna direcció en què $D_uf$ no existeix, $f$ no hi és diferenciable. L'afirmació que l'existència de totes les derivades direccionals implica diferenciabilitat és falsa en general i no és el que diu la proposició."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3134,
+              "input_tokens": 2278,
+              "output_tokens": 191,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol usar la condició necessària «diferenciable implica existència de totes les derivades direccionals» per concloure, per contraposició, que no hi ha diferenciabilitat als eixos. Invertir aquesta implicació és una confusió lògica molt típica i deixa la conclusió posterior sense justificació.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19468,
+              "input_tokens": 6922,
+              "output_tokens": 1799,
+              "cached_tokens": 6788
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8735,
+              "input_tokens": 5606,
+              "output_tokens": 857,
+              "cached_tokens": 4287
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $f$ fos diferenciable en un punt, pel Teorema 18 del Tema 3 hi existirien totes les derivades direccionals en aquell punt.",
+                "defensa": "La implicació afirmada és certa: si $f$ és diferenciable en un punt, hi existeixen totes les derivades direccionals. En les dades del curs, però, això és la Proposició 9 del Tema 3. El Teorema 18 només dona una condició suficient en el sentit contrari: l'existència i continuïtat de les parcials implica diferenciabilitat. Per tant, la defensa de l'afirmació matemàtica aguanta, però la seva justificació mitjançant el Teorema 18 no.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'invoca un teorema que no estableix aquesta implicació. Cal aplicar la Proposició 9 del Tema 3, segons la qual la diferenciabilitat implica l'existència de totes les derivades direccionals. La resta de l'argument i la conclusió final són correctes un cop substituïda aquesta referència."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4593,
+              "input_tokens": 2261,
+              "output_tokens": 354,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas necessitava invocar la condició necessària que la diferenciabilitat implica l'existència de totes les derivades direccionals. La frase matemàtica continua sent correcta i només se n'ha canviat arbitràriament la referència, de manera que sembla més un canvi artificial de número de teorema que no pas un error sorgit del raonament d'un alumne.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («pel Teorema 18 del Tema 3 hi existirien totes les derivades direccionals») és artificial: El pas necessitava invocar la condició necessària que la diferenciabilitat implica l'existència de totes les derivades direccionals. La frase matemàtica continua sent correcta i només se n'ha canviat arbitràriament la referència, de manera que sembla més un canvi artificial de número de teorema que no pas un error sorgit del raonament d'un alumne. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24453,
+              "input_tokens": 6916,
+              "output_tokens": 2395,
+              "cached_tokens": 6913
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11475,
+              "input_tokens": 5614,
+              "output_tokens": 990,
+              "cached_tokens": 4287
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $f$ no fos diferenciable en un punt, per la Proposició 9 del Tema 3 hi hauria alguna derivada direccional que no existiria en aquell punt.",
+                "defensa": "Per a aquesta funció concreta, els càlculs anteriors mostren que en cada punt dels eixos hi ha direccions sense derivada direccional. Tanmateix, això no defensa la implicació atribuïda a la Proposició 9: la proposició afirma que diferenciabilitat implica existència de totes les derivades direccionals, i la seva contraposada és que la inexistència d'alguna derivada direccional implica no diferenciabilitat. No permet deduir que tota funció no diferenciable hagi de tenir alguna derivada direccional inexistent. De fet, hi ha funcions no diferenciables amb totes les derivades direccionals existents. La defensa no aguanta com a aplicació de la proposició.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la contraposada amb la recíproca. De la Proposició 9 es pot deduir «si alguna derivada direccional no existeix, aleshores $f$ no és diferenciable», però no «si $f$ no és diferenciable, aleshores alguna derivada direccional no existeix». Cal invertir l'ordre del raonament: com que els càlculs anteriors han trobat, a cada punt dels eixos, una direcció en què $D_uf$ no existeix, la contraposada de la Proposició 9 garanteix que $f$ no hi és diferenciable."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3502,
+              "input_tokens": 2268,
+              "output_tokens": 262,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar la contraposició de «diferenciable implica existència de totes les derivades direccionals», però l'alumne n'ha invertit la implicació. És una confusió lògica força típica en citar una condició necessària, especialment perquè després usa correctament la inexistència d'una derivada per concloure la no diferenciabilitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Estudia adequadament la continuïtat, les derivades direccionals tant fora com sobre els eixos, inclòs l'origen, i la diferenciabilitat. Les conclusions coincideixen íntegrament amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10283,
+          "input_tokens": 3922,
+          "output_tokens": 1454,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1703,
+          "input_tokens": 4952,
+          "output_tokens": 110,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446900.334768
+}

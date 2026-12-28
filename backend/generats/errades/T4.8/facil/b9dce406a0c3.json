@@ -1,0 +1,240 @@
+{
+  "id": "b9dce406a0c3",
+  "exercici": "T4.8",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és obert."
+      ],
+      "fragments_errats": [
+        "Sigui $f:U\\subseteq\\mathbb{R}^n\\to V\\subseteq\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1(U)$ tal que $\\det Jf(a)\\neq 0$ per a algun $a\\in U$.",
+        "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és obert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\det Jf(a)\\neq 0$ per a algun $a\\in U$",
+        "inici": 107,
+        "fi": 146,
+        "tipus": "quantificador",
+        "explicacio": "Considereu $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ definida per $f(x,y)=(x,xy)$. El determinant jacobià és $x$, que no és nul a $(1,0)$, però $f(\\mathbb{R}^2)=((\\mathbb{R}\\setminus\\{0\\})\\times\\mathbb{R})\\cup\\{(0,0)\\}$ no és obert.",
+        "correccio": "Els apunts exigeixen que $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+        "pista": "Intenta demostrar que un punt arbitrari de $f(B)$ és interior: tria una preimatge seva dins de $B$ i escriu les hipòtesis necessàries per aplicar-hi el teorema de la funció inversa. Després compara-les, una per una, amb les de l'enunciat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat no és correcte: la no-anul·lació del determinant s'ha d'exigir en tots els punts d'$U$, no només en algun punt.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "tal que $\\det Jf(a)\\neq 0$ per a algun $a\\in U$.",
+            "defensa": "Es podria intentar defensar la hipòtesi pensant que la invertibilitat del jacobià en un punt basta per obtenir obertura local prop d'aquell punt. Això, però, no permet concloure que les imatges de tots els oberts de $U$ siguin obertes. Per exemple, amb $n=1$, $U=V=\\mathbb{R}$ i $f(x)=x^2$, tenim $f'(1)=2\\neq0$, de manera que la hipòtesi escrita es compleix, però la funció no és una aplicació oberta. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi $\\det Jf(a)\\neq0$ per a tot $a\\in U$ per la condició molt més feble que es compleixi per a algun $a\\in U$. Amb aquesta modificació, l'enunciat és fals."
+          },
+          {
+            "fragment": 2,
+            "cita": "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és obert.",
+            "defensa": "La conclusió seria correcta si el determinant del jacobià fos no nul en tots els punts d'$U$. Amb la hipòtesi efectivament escrita, però, falla: per a $f(x)=x^2$ i l'obert $B=(-1,1)$, s'obté $f(B)=[0,1)$, que no és obert en $\\mathbb{R}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és falsa sota la hipòtesi afeblida del fragment 1. És conseqüència del canvi erroni de quantificador anterior, no un error independent."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9807,
+              "input_tokens": 3503,
+              "output_tokens": 1030,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6782,
+              "input_tokens": 1869,
+              "output_tokens": 730,
+              "cached_tokens": 1866
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tal que $\\det Jf(a)\\neq 0$ per a algun $a\\in U$.",
+                "defensa": "Es podria intentar defensar la hipòtesi pensant que la invertibilitat del jacobià en un punt basta per obtenir obertura local prop d'aquell punt. Això, però, no permet concloure que les imatges de tots els oberts de $U$ siguin obertes. Per exemple, amb $n=1$, $U=V=\\mathbb{R}$ i $f(x)=x^2$, tenim $f'(1)=2\\neq0$, de manera que la hipòtesi escrita es compleix, però la funció no és una aplicació oberta. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi $\\det Jf(a)\\neq0$ per a tot $a\\in U$ per la condició molt més feble que es compleixi per a algun $a\\in U$. Amb aquesta modificació, l'enunciat és fals."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és obert.",
+                "defensa": "La conclusió seria correcta si el determinant del jacobià fos no nul en tots els punts d'$U$. Amb la hipòtesi efectivament escrita, però, falla: per a $f(x)=x^2$ i l'obert $B=(-1,1)$, s'obté $f(B)=[0,1)$, que no és obert en $\\mathbb{R}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és falsa sota la hipòtesi afeblida del fragment 1. És conseqüència del canvi erroni de quantificador anterior, no un error independent."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3182,
+              "input_tokens": 1073,
+              "output_tokens": 227,
+              "cached_tokens": 1070
+            },
+            "judici": {
+              "motiu": "S'està enunciant l'aplicació local del teorema de la funció inversa a cada punt de $B$; un alumne pot confondre la hipòtesi puntual amb una hipòtesi existencial i mantenir indegudament la conclusió per a tot obert. És una confusió de quantificadors força versemblant.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7168,
+              "input_tokens": 3502,
+              "output_tokens": 738,
+              "cached_tokens": 3499
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6247,
+              "input_tokens": 1870,
+              "output_tokens": 466,
+              "cached_tokens": 1689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aleshores, per a tot subconjunt $B\\subseteq U$, el conjunt $f(B)$ és obert.",
+                "defensa": "Es podria intentar defensar la conclusió usant que $f$ és una aplicació oberta, però aquesta propietat només garanteix que la imatge de cada subconjunt obert és oberta. De fet, prenent $f=\\operatorname{id}_{\\mathbb{R}^n}$ i $B=\\{0\\}$, es compleixen totes les hipòtesis del fragment 1, però $f(B)=\\{0\\}$ no és obert en $\\mathbb{R}^n$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la hipòtesi que $B$ sigui obert. El teorema afirma la conclusió només per a tot obert $B\\subseteq U$, no per a qualsevol subconjunt."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2817,
+              "input_tokens": 1077,
+              "output_tokens": 222,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia la propietat d'aplicació oberta que es dedueix del teorema de la funció inversa, i cal que $B$ sigui obert. És força plausible que un alumne oblidi aquesta hipòtesi i generalitzi erròniament la conclusió a qualsevol subconjunt.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6783,
+              "input_tokens": 3502,
+              "output_tokens": 635,
+              "cached_tokens": 3378
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8095,
+              "input_tokens": 1869,
+              "output_tokens": 902,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "tal que $\\det Jf(a)\\neq 0$ per a algun $a\\in U$",
+                "defensa": "La hipòtesi només garanteix la invertibilitat local de $f$ prop d'un únic punt $a$, i no permet controlar el comportament de $f$ a la resta de $U$. Per exemple, amb $n=1$, $U=V=\\mathbb{R}$ i $f(x)=x^2$, tenim $f'(1)=2\\neq 0$, de manera que la hipòtesi escrita es compleix. Tanmateix, la derivada s'anul·la a $0$. Per tant, la defensa no aguanta: cal exigir $\\det Jf(a)\\neq 0$ per a tot $a\\in U$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat el quantificador universal de la hipòtesi per un quantificador existencial. Aquesta hipòtesi és insuficient per concloure que $f$ és una aplicació oberta."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aleshores, per a tot obert $B\\subseteq U$, el conjunt $f(B)$ és obert.",
+                "defensa": "La conclusió seria correcta amb la hipòtesi que el jacobià és invertible en tots els punts d'$U$, però no amb la hipòtesi del fragment 1. En el contraexemple $f(x)=x^2$, prenent l'obert $B=(-1,1)$, s'obté $f(B)=[0,1)$, que no és obert en $\\mathbb{R}$. Per tant, la defensa no aguanta sota la hipòtesi escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'afebliment incorrecte de la hipòtesi en el fragment 1. Amb l'enunciat tal com està escrit, és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4335,
+              "input_tokens": 1073,
+              "output_tokens": 358,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la hipòtesi necessària per aplicar localment el teorema de la funció inversa a cada punt de qualsevol obert $B$. Confondre la no-singularitat en tots els punts amb la no-singularitat en un sol punt és possible, però resulta una mica forçat davant una conclusió que quantifica sobre tots els oberts.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$\\det Jf(a)\\neq 0$ per a algun $a\\in U$») és artificial: El pas formula la hipòtesi necessària per aplicar localment el teorema de la funció inversa a cada punt de qualsevol obert $B$. Confondre la no-singularitat en tots els punts amb la no-singularitat en un sol punt és possible, però resulta una mica forçat davant una conclusió que quantifica sobre tots els oberts. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció d'un punt",
+      "pas": "",
+      "fragments": [
+        "Fixem $x_0\\in B$. Com que $B$ és obert i $\\det Jf(x_0)\\neq 0$, el teorema de la funció inversa aplicat a $f|_B$ proporciona oberts $U'\\subseteq B$ i $V'\\subseteq V$, amb $x_0\\in U'$ i $f(x_0)\\in V'$, tals que $f|_{U'}:U'\\to V'$ és bijectiva i té inversa diferenciable; en particular, $V'=f(U')\\subseteq f(B)$. Així, s'ha establert que $f(x_0)$ té un entorn obert contingut en $f(B)$."
+      ]
+    },
+    {
+      "titol": "Pas al conjunt complet",
+      "pas": "",
+      "fragments": [
+        "Per a cada $y\\in f(B)$ existeix $x_0\\in B$ tal que $y=f(x_0)$, i el pas anterior dona un obert $V_{x_0}$ amb $y\\in V_{x_0}\\subseteq f(B)$. Per tant, $f(B)=\\displaystyle\\bigcup_{x\\in B}V_x$ és una unió d'oberts i, en conseqüència, és obert; això estableix la conclusió."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració alternativa aplica correctament el teorema de la funció inversa localment a cada punt de l'obert B. Es prova que cada punt de f(B) disposa d'un entorn obert contingut en f(B), i per tant que f(B) és obert.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 10959,
+          "input_tokens": 1277,
+          "output_tokens": 921,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2765,
+          "input_tokens": 1536,
+          "output_tokens": 221,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447157.731895
+}

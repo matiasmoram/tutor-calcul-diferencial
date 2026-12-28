@@ -1,0 +1,118 @@
+{
+  "id": "02c0a70f3a10",
+  "exercici": "T4.5",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$ i sigui $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$.",
+        "Aleshores existeix $U\\in\\mathcal{E}_a$, amb $U\\subseteq\\Omega$, tal que: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$; (ii) $V=f(U)$ és obert; i (iii) la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$ i satisfà $Df^{-1}(y_0)=\\bigl(Df(f^{-1}(y_0))\\bigr)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^r(\\Omega)$ i sigui $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$.",
+        "Aleshores existeix $U\\in\\mathcal{E}_a$, amb $U\\subseteq\\Omega$, tal que: (i) $f|_U:U\\to\\mathbb{R}^n$ és injectiva i $\\det Jf(z)\\neq 0$ per a tot $z\\in U$; (ii) $V=f(U)$ és obert; i (iii) la inversa $f^{-1}:V\\to U$ és de classe $\\mathcal{C}^r(V)$ i satisfà $Df^{-1}(y_0)=\\bigl(Df(y_0)\\bigr)^{-1}$ per a tot $y_0\\in V$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$Df^{-1}(y_0)=\\bigl(Df(y_0)\\bigr)^{-1}$",
+        "inici": 256,
+        "fi": 295,
+        "tipus": "conclusio",
+        "explicacio": "La diferencial de $f$ s'ha d'avaluar en l'antiimatge $f^{-1}(y_0)$, que és un punt de $U$, i no en $y_0$, que és un punt de $V$. Per exemple, amb $n=1$, $f(x)=x^2$, $a=2$ i $y_0=4$, es té $f^{-1}(y)=\\sqrt{y}$ i $(f^{-1})'(4)=\\frac14$, mentre que $\\frac{1}{f'(4)}=\\frac18$.",
+        "correccio": "Els apunts afirmen que $Df^{-1}(y_0)=\\bigl(Df(f^{-1}(y_0))\\bigr)^{-1}$ per a tot $y_0\\in V$.",
+        "pista": "Comprova les tres conclusions amb $n=1$ i una funció de la qual coneguis la inversa. A quin conjunt pertany cadascun dels punts que hi apareixen?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$Df^{-1}(y_0)=\\bigl(Df(y_0)\\bigr)^{-1}$",
+            "gravetat": "error",
+            "explicacio": "La diferencial de $f$ s'ha d'avaluar en l'antiimatge $f^{-1}(y_0)$, que és un punt de $U$, i no en $y_0$, que és un punt de $V$. Per exemple, amb $n=1$, $f(x)=x^2$, $a=2$ i $y_0=4$, es té $f^{-1}(y)=\\sqrt{y}$ i $(f^{-1})'(4)=\\frac14$, mentre que $\\frac{1}{f'(4)}=\\frac18$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció de l'entorn",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, l'aplicació $x\\mapsto\\det Df(x)$ és contínua; com que $\\det Df(a)\\neq0$, existeix $\\delta_1>0$ tal que $\\det Df(z)\\neq0$ per a tot $z\\in B(a,\\delta_1)$. Prenent $c=1/\\|(Df(a))^{-1}\\|>0$, l'apartat (iii) de la Proposició 4 proporciona $\\delta_2>0$ tal que $B(a,\\delta_2)\\subseteq\\Omega$ i $\\|f(x)-f(y)\\|\\geq \\frac{c}{2}\\|x-y\\|$ per a tot $x,y\\in B(a,\\delta_2)$.",
+        "Definim $\\delta=\\min\\{\\delta_1,\\delta_2\\}$ i $U=B(a,\\delta)$. Aleshores $\\det Df(z)\\neq0$ per a tot $z\\in U$ i, si $f(x)=f(y)$ amb $x,y\\in U$, la desigualtat anterior dona $0\\geq\\frac{c}{2}\\|x-y\\|$, de manera que $x=y$; així queda establert l'apartat (i)."
+      ]
+    },
+    {
+      "titol": "Estudi de la imatge",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0\\in V=f(U)$ i sigui $x_0\\in U$ l'únic punt tal que $f(x_0)=y_0$. Escollim $\\eta>0$ de manera que $U_0=B(x_0,\\eta)$ i $\\overline{U_0}\\subseteq U$; com que $f(\\operatorname{Fr}(U_0))$ és compacte i no conté $y_0$, existeix $\\sigma=\\min_{x\\in\\operatorname{Fr}(U_0)}\\|y_0-f(x)\\|>0$.",
+        "Donat $y\\in B(y_0,\\sigma/2)$, la funció $\\varphi(x)=\\|f(x)-y\\|$ assoleix el mínim sobre el compacte $\\overline{U_0}$ en algun punt $z$, pel teorema de Weierstrass. Com que $\\varphi(x_0)=\\|y_0-y\\|<\\sigma/2$ i, per a $x\\in\\operatorname{Fr}(U_0)$, $\\varphi(x)\\geq\\|f(x)-y_0\\|-\\|y_0-y\\|>\\sigma/2$, necessàriament $z\\in U_0$.",
+        "La funció $\\varphi^2(x)=\\sum_{k=1}^n(f_k(x)-y_k)^2$ té un mínim local en $z$, i per tant, per a cada $i=1,\\ldots,n$, $0=\\frac{\\partial(\\varphi^2)}{\\partial x_i}(z)=2\\sum_{k=1}^n(f_k(z)-y_k)\\frac{\\partial f_k}{\\partial x_i}(z)$. Això equival a $(f(z)-y)^T Jf(z)=0$ i, com que $\\det Jf(z)\\neq0$, se'n dedueix $f(z)=y$.",
+        "Així, $B(y_0,\\sigma/2)\\subseteq f(U)=V$; com que $y_0\\in V$ era arbitrari, queda establert l'apartat (ii), és a dir, que $V$ és obert."
+      ]
+    },
+    {
+      "titol": "Anàlisi local",
+      "pas": "",
+      "fragments": [
+        "Fixem $y_0=f(x_0)\\in V$ i posem $c_1=1/\\|(Df(x_0))^{-1}\\|>0$. Per a $y=f(x)$ tenim $Df(x_0)\\bigl(f^{-1}(y)-f^{-1}(y_0)-(Df(x_0))^{-1}(y-y_0)\\bigr)=Df(x_0)(x-x_0)-(f(x)-f(x_0))$.",
+        "Per a qualsevol $u\\in\\mathbb{R}^n$, $\\|u\\|\\leq\\|(Df(x_0))^{-1}\\|\\,\\|Df(x_0)u\\|$, de manera que $c_1\\|u\\|\\leq\\|Df(x_0)u\\|$. D'altra banda, per la diferenciabilitat de $f$ en $x_0$, donat $\\varepsilon>0$ podem escollir un entorn obert $U_3$ de $x_0$, amb $U_3\\subseteq U$, tal que $\\|f(x)-f(x_0)-Df(x_0)(x-x_0)\\|\\leq\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|$ per a tot $x\\in U_3$.",
+        "Podem prendre $U_3$ com una bola prou petita; l'argument de l'etapa anterior mostra que $V_3=f(U_3)$ és un entorn obert de $y_0$. A més, per a $y=f(x)\\in V_3$, la desigualtat de la primera etapa dona $\\|y-y_0\\|\\geq\\frac{c}{2}\\|x-x_0\\|$.",
+        "Aplicant les desigualtats anteriors obtenim $\\|f^{-1}(y)-f^{-1}(y_0)-(Df(x_0))^{-1}(y-y_0)\\|\\leq\\frac{1}{c_1}\\frac{\\varepsilon c c_1}{2}\\|x-x_0\\|\\leq\\varepsilon\\|y-y_0\\|$. Per tant, queda establert que $f^{-1}$ és diferenciable en tot $y_0\\in V$ i que $Df^{-1}(y_0)=\\bigl(Df(f^{-1}(y_0))\\bigr)^{-1}$."
+      ]
+    },
+    {
+      "titol": "Continuïtat",
+      "pas": "",
+      "fragments": [
+        "La desigualtat $\\|f(x)-f(x_0)\\|\\geq\\frac{c}{2}\\|x-x_0\\|$ implica $\\|f^{-1}(y)-f^{-1}(y_0)\\|\\leq\\frac{2}{c}\\|y-y_0\\|$; per tant, $f^{-1}$ és contínua. Com que $Df$ també és contínua, l'aplicació $y\\mapsto Df(f^{-1}(y))$ és contínua i pren valors en el conjunt de matrius invertibles.",
+        "La inversió de matrius és contínua, ja que $A^{-1}=\\operatorname{adj}(A)/\\det A$ quan $\\det A\\neq0$. Així, $Df^{-1}(y)=\\bigl(Df(f^{-1}(y))\\bigr)^{-1}$ és contínua, i queda establert que $f^{-1}\\in\\mathcal{C}^1(V)$."
+      ]
+    },
+    {
+      "titol": "Regularitat superior",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f\\in\\mathcal{C}^r(\\Omega)$ i que, per a algun $1\\leq k<r$, ja sabem que $f^{-1}\\in\\mathcal{C}^k(V)$. Com que $Df\\in\\mathcal{C}^{r-1}(U)$, la composició $Df\\circ f^{-1}$ és de classe $\\mathcal{C}^k$; com que la inversió és una aplicació suau sobre les matrius invertibles, $Df^{-1}=(Df\\circ f^{-1})^{-1}$ també és de classe $\\mathcal{C}^k$.",
+        "En conseqüència, $f^{-1}\\in\\mathcal{C}^{k+1}(V)$; partint del cas $\\mathcal{C}^1$ i iterant fins a $k=r-1$, obtenim $f^{-1}\\in\\mathcal{C}^r(V)$. Així queda establert l'apartat (iii) i, amb ell, tot el teorema."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts. La demostració verifica la injectivitat i la no-anul·lació del determinant, demostra que la imatge és oberta, estableix la diferenciabilitat de la inversa amb la fórmula de la derivada i completa correctament l'argument de regularitat fins a classe C^r. Les reformulacions i condensacions respecte de l'original són equivalents i vàlides.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 26863,
+          "input_tokens": 4471,
+          "output_tokens": 3580,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 8972,
+          "input_tokens": 6487,
+          "output_tokens": 787,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447181.7020118
+}

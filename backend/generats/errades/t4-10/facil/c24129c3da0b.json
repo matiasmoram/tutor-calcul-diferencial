@@ -1,0 +1,262 @@
+{
+  "id": "c24129c3da0b",
+  "exercici": "t4-10",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Imatge de les vores",
+      "pas": "imatge_vores",
+      "fragments": [
+        "Escrivim $(x,y)=G(u,v)$. En el costat $u=0$, amb $0<v<2$, tenim $(x,y)=(v,v)$, de manera que la seva imatge és el segment $y=x$ amb $0<x<2$.",
+        "En el costat $v=0$, amb $0<u<2$, resulta $(x,y)=(u,-u^2)$. Així, la imatge és l'arc de paràbola $y=-x^2$ amb $0<x<2$.",
+        "Finalment, si $u+v=2$, aleshores $v=2-u$ i $(x,y)=(2,2-u-u^2)$. Com que $0<u<2$, obtenim $-4<y<2$, i per tant aquest costat es transforma en el segment vertical $x=2$ comprès entre $(2,-4)$ i $(2,2)$.",
+        "Per tant, el recinte candidat està limitat per la recta $y=x$, la paràbola $y=-x^2$ i la recta $x=2$."
+      ],
+      "fragments_errats": [
+        "Escrivim $(x,y)=G(u,v)$. En el costat $u=0$, amb $0<v<2$, tenim $(x,y)=(v,v)$, de manera que la seva imatge és el segment $y=x$ amb $0<x<2$.",
+        "En el costat $v=0$, amb $0<u<2$, resulta $(x,y)=(u,-u^2)$. Així, la imatge és l'arc de paràbola $y=-x^2$ amb $0<x<2$.",
+        "Finalment, si $u+v=2$, aleshores $v=2-u$ i $(x,y)=(2,2-u-u^2)$. Com que $0<u<2$, obtenim $-4<y<\\frac{9}{4}$, i per tant aquest costat es transforma en el segment vertical $x=2$ comprès entre $(2,-4)$ i $(2,\\frac{9}{4})$.",
+        "Per tant, el recinte candidat està limitat per la recta $y=x$, la paràbola $y=-x^2$ i la recta $x=2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "obtenim $-4<y<\\frac{9}{4}$",
+        "inici": 81,
+        "fi": 107,
+        "tipus": "desigualtat",
+        "explicacio": "La funció $y(u)=2-u-u^2$ és estrictament decreixent per a $0<u<2$, perquè $y'(u)=-1-2u<0$. Els seus valors límit als extrems són $2$ i $-4$, de manera que no pot assolir valors superiors a $2$ dins d'aquest interval.",
+        "correccio": "Cal dir que $-4<y<2$ i que el segment vertical està comprès entre $(2,-4)$ i $(2,2)$.",
+        "pista": "Quins valors límit pren $2-u-u^2$ quan $u\\to0^+$ i quan $u\\to2^-$, i quin signe té la seva derivada a $(0,2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les imatges dels dos primers costats són correctes i també ho és la identificació final de les tres corbes que limiten el recinte candidat. Només és incorrecte l'extrem superior de la imatge del costat $u+v=2$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $0<u<2$, obtenim $-4<y<\\frac{9}{4}$, i per tant aquest costat es transforma en el segment vertical $x=2$ comprès entre $(2,-4)$ i $(2,\\frac{9}{4})$.",
+            "defensa": "Cal estudiar $y(u)=2-u-u^2$ per a $0<u<2$. Com que $y'(u)=-1-2u<0$ en aquest interval, la funció és estrictament decreixent; quan $u\\to0^+$, $y\\to2$, i quan $u\\to2^-$, $y\\to-4$. Per tant, el rang és $-4<y<2$, no pas $-4<y<\\frac{9}{4}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha calculat incorrectament el rang de $2-u-u^2$ sobre $0<u<2$. La imatge correcta del costat és el segment vertical obert $x=2$, $-4<y<2$, comprès entre $(2,-4)$ i $(2,2)$, no entre $(2,-4)$ i $(2,\\frac{9}{4})$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10374,
+              "input_tokens": 5891,
+              "output_tokens": 1136,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5770,
+              "input_tokens": 3794,
+              "output_tokens": 614,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $0<u<2$, obtenim $-4<y<0$, i per tant aquest costat es transforma en el segment vertical $x=2$ comprès entre $(2,-4)$ i $(2,0)$.",
+                "defensa": "Cal estudiar $y=2-u-u^2$ per a $0<u<2$. La funció és estrictament decreixent en aquest interval perquè la derivada és $-1-2u<0$. Quan $u\\to0^+$, $y\\to2$, i quan $u\\to2^-$, $y\\to-4$. Per tant, el seu recorregut és $-4<y<2$, no pas $-4<y<0$; de fet, per exemple, $u=\\frac12$ dona $y=\\frac54>0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha calculat incorrectament el recorregut de $y=2-u-u^2$. La imatge és el segment vertical obert $x=2$, $-4<y<2$, amb extrems límit $(2,-4)$ i $(2,2)$, no el segment fins a $(2,0)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5070,
+              "input_tokens": 1365,
+              "output_tokens": 402,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de determinar el rang de $y=2-u-u^2$ per descriure la imatge del costat. Un alumne podria errar l'extrem superior en avaluar o interpretar el límit quan $u\\to0^+$, però obtenir $0$ en lloc de $2$ és força forçat perquè la fórmula és just al costat.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («obtenim $-4<y<0$») és artificial: El pas havia de determinar el rang de $y=2-u-u^2$ per descriure la imatge del costat. Un alumne podria errar l'extrem superior en avaluar o interpretar el límit quan $u\\to0^+$, però obtenir $0$ en lloc de $2$ és força forçat perquè la fórmula és just al costat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13957,
+              "input_tokens": 5891,
+              "output_tokens": 1607,
+              "cached_tokens": 5888
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11007,
+              "input_tokens": 3805,
+              "output_tokens": 1209,
+              "cached_tokens": 3463
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "Pel teorema de l'aplicació oberta, $S=G(T)$ està limitat per la recta $y=x$, la paràbola $y=-x^2$ i la recta $x=2$.",
+                "defensa": "En aquest cas es pot calcular que $G$ és de classe $C^1$ i que $\\det JG(u,v)=1+2u>0$ a $T$, de manera que el teorema de l'aplicació oberta sí que permet concloure que $G(T)$ és obert. A més, la descripció afirmada és certa: fixat $x=u+v\\in(0,2)$, es té $0<u<x$ i $y=x-u-u^2$, que recorre exactament l'interval $(-x^2,x)$. Tanmateix, aquest últim argument no apareix, i el teorema de l'aplicació oberta, per si sol, no determina la frontera ni garanteix que les imatges de les vores delimitin exactament tota la imatge. Per tant, la defensa del pas tal com està escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no se segueix del teorema invocat. Aquest teorema només afirma que $S=G(T)$ és obert, després de comprovar les seves hipòtesis; no afirma que la frontera de la imatge sigui la imatge de la frontera del domini ni que la imatge ompli tota la regió delimitada per les tres corbes. Cal determinar directament els punts de $G(T)$, per exemple obtenint $0<x<2$ i $-x^2<y<x$, o bé justificar injectivitat i el comportament global de l'aplicació. A més, abans d'invocar el teorema cal explicitar que $G\\in C^1$ i que $\\det JG=1+2u\\neq0$ a $T$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3320,
+              "input_tokens": 1386,
+              "output_tokens": 252,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar que les imatges de les tres vores són realment la frontera de $S=G(T)$, i no només una frontera candidata. És força versemblant que un alumne invoqui indegudament el teorema de l'aplicació oberta per fer aquest salt, tot i que caldria controlar també la injectivitat i la correspondència de fronteres.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18004,
+              "input_tokens": 5885,
+              "output_tokens": 1813,
+              "cached_tokens": 5759
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8222,
+              "input_tokens": 3805,
+              "output_tokens": 657,
+              "cached_tokens": 3463
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $0<u<2$, obtenim $-4<y<\\frac{9}{4}$, i per tant aquest costat es transforma en el segment vertical $x=2$ comprès entre $(2,-4)$ i $(2,\\frac{9}{4})$.",
+                "defensa": "Cal estudiar $y(u)=2-u-u^2$ per a $0<u<2$. Com que $y'(u)=-1-2u<0$ en aquest interval, la funció és estrictament decreixent; quan $u\\to0^+$, $y\\to2$, i quan $u\\to2^-$, $y\\to-4$. Per tant, el rang és $-4<y<2$, no pas $-4<y<\\frac{9}{4}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha calculat incorrectament el rang de $2-u-u^2$ sobre $0<u<2$. La imatge correcta del costat és el segment vertical obert $x=2$, $-4<y<2$, comprès entre $(2,-4)$ i $(2,2)$, no entre $(2,-4)$ i $(2,\\frac{9}{4})$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4393,
+              "input_tokens": 1381,
+              "output_tokens": 348,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de determinar el rang de $y=2-u-u^2$ sota la restricció $0<u<2$. És molt típic prendre el màxim global de la paràbola, $\\frac{9}{4}$ al vèrtex $u=-\\frac12$, sense comprovar que aquest valor de $u$ queda fora de l'interval permès.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Resoldre G(u,v)=(x,y)",
+      "pas": "invertir",
+      "fragments": [
+        "Per resoldre $G(u,v)=(x,y)$, de $x=u+v$ obtenim $v=x-u$. Substituint-ho en $y=v-u^2$, queda $y=x-u-u^2$, és a dir, $u^2+u=x-y$.",
+        "Com que a $T$ tenim $u>0$, necessàriament $x-y=u^2+u>0$, i l'única arrel positiva és $u=\\frac{-1+\\sqrt{1+4(x-y)}}{2}$. A més, $x=u+v>0$ i la condició $u+v<2$ equival a $x<2$.",
+        "La condició $v>0$ equival a $u<x$. Com que ara sabem que $u>0$ i $x>0$, la funció $t\\mapsto t^2+t$ és estrictament creixent en aquest interval i, per tant, $u<x\\iff u^2+u<x^2+x\\iff x-y<x^2+x\\iff y>-x^2$.",
+        "Recíprocament, si $0<x<2$ i $-x^2<y<x$, la fórmula anterior dona $u>0$; a més, $u^2+u=x-y<x^2+x$ i la monotonia en $(0,\\infty)$ implica $u<x$, de manera que $v=x-u>0$ i $u+v=x<2$. L'arrel positiva és única, i per tant $G:T\\to S$ és bijectiva, amb $S=\\{(x,y)\\in\\mathbb{R}^2\\mid 0<x<2,\\ -x^2<y<x\\}$."
+      ]
+    },
+    {
+      "titol": "Jacobiana",
+      "pas": "jacobiana",
+      "fragments": [
+        "Les derivades de les components de $G(u,v)=(u+v,v-u^2)$ donen $JG(u,v)=\\begin{pmatrix}1&1\\\\-2u&1\\end{pmatrix}$. Per tant, $\\det JG(u,v)=1+2u$.",
+        "Com que a tot punt de $T$ es compleix $u>0$, tenim $\\det JG(u,v)=1+2u>0$. Així, la diferencial de $G$ és invertible a tot $T$."
+      ]
+    },
+    {
+      "titol": "Concloure que és un difeomorfisme",
+      "pas": "concloure",
+      "fragments": [
+        "El conjunt $T=\\{(u,v)\\in\\mathbb{R}^2\\mid u>0,\\ v>0,\\ u+v<2\\}$ és obert, i $G$ és polinòmica, de manera que $G\\in\\mathcal{C}^{\\infty}(T)$. A més, ja hem comprovat que és injectiva i que $\\det JG(u,v)\\neq0$ a tot $T$.",
+        "Pel teorema de la funció inversa aplicat a cada punt, $S=G(T)$ és obert i la inversa és de classe $\\mathcal{C}^{\\infty}$. També es comprova directament amb $G^{-1}(x,y)=\\left(\\frac{-1+\\sqrt{1+4(x-y)}}{2},\\ x-\\frac{-1+\\sqrt{1+4(x-y)}}{2}\\right)$, ja que a $S$ tenim $x-y>0$ i, per tant, $1+4(x-y)>1$.",
+        "Així, $G:T\\to S$ és una bijecció de classe $\\mathcal{C}^{\\infty}$ amb inversa de classe $\\mathcal{C}^{\\infty}$ i, per tant, és un difeomorfisme."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Determina adequadament les imatges de les vores, caracteritza exactament el recinte S, prova la bijectivitat mitjançant la fórmula de la inversa, calcula correctament la jacobiana i verifica totes les hipòtesis necessàries per concloure que G:T\\to S és un difeomorfisme de classe \\mathcal{C}^{\\infty}.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10352,
+          "input_tokens": 3074,
+          "output_tokens": 1396,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 9024,
+          "input_tokens": 3891,
+          "output_tokens": 941,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "A més, la condició $v>0$ equival a $u<x$ i, com que $t\\mapsto t^2+t$ és estrictament creixent per $t>0$, tenim $u<x\\iff x-y<x^2+x\\iff y>-x^2$.",
+            "gravetat": "error",
+            "explicacio": "La segona equivalència no és certa només sota la hipòtesi $u>0$: per deduir $u<x$ de $u^2+u<x^2+x$ mitjançant la monotonia també cal saber que $x>0$. Per exemple, $u=1$ i $x=-3$ satisfan $u^2+u<x^2+x$, però no $u<x$. La demostració global queda reparada al fragment 6, on s'imposa $x>0$; amb aquesta condició addicional, l'equivalència sí que és correcta."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 2, fragment 2: «A més, la condició $v>0$ equival a $u<x$ i, com que $t\\mapsto t^2+t$ és estrictament creixent per $t>0$, tenim $u<x\\iff x-y<x^2+x\\iff y>-x^2$.» — La segona equivalència no és certa només sota la hipòtesi $u>0$: per deduir $u<x$ de $u^2+u<x^2+x$ mitjançant la monotonia també cal saber que $x>0$. Per exemple, $u=1$ i $x=-3$ satisfan $u^2+u<x^2+x$, però no $u<x$. La demostració global queda reparada al fragment 6, on s'imposa $x>0$; amb aquesta condició addicional, l'equivalència sí que és correcta."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10655,
+          "input_tokens": 3310,
+          "output_tokens": 1558,
+          "cached_tokens": 2995
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1598,
+          "input_tokens": 3918,
+          "output_tokens": 113,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447210.887809
+}

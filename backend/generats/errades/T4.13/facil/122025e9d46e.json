@@ -1,0 +1,109 @@
+{
+  "id": "122025e9d46e",
+  "exercici": "T4.13",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^m$, $(x,y)\\mapsto\\Phi(x,y)$, una funció de classe $\\mathcal{C}^r(G)$, amb $r\\geq 1$, i sigui $(a,b)\\in G$ tal que $\\Phi(a,b)=0$ i $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(a,b)\\right)_{i,j=1,\\ldots,m}\\neq 0$.",
+        "Aleshores existeixen oberts $U$ i $\\Omega$, amb $a\\in\\Omega\\subseteq\\mathbb{R}^n$ i $(a,b)\\in U\\subseteq G$, i una funció $\\varphi:\\Omega\\to\\mathbb{R}^m$ tals que: (i) $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(z)\\right)_{i,j=1,\\ldots,m}\\neq 0$ per a tot $z\\in U$; (ii) $\\varphi\\in\\mathcal{C}^r(\\Omega)$ i $\\varphi(a)=b$; (iii) $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$. En particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ],
+      "fragments_errats": [
+        "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert, sigui $\\Phi:G\\to\\mathbb{R}^m$, $(x,y)\\mapsto\\Phi(x,y)$, una funció de classe $\\mathcal{C}^r(G)$, amb $r\\geq 1$, i sigui $(a,b)\\in G$ tal que $\\Phi(a,b)=0$ i $\\operatorname{rang}\\bigl(D\\Phi(a,b)\\bigr)=m$.",
+        "Aleshores existeixen oberts $U$ i $\\Omega$, amb $a\\in\\Omega\\subseteq\\mathbb{R}^n$ i $(a,b)\\in U\\subseteq G$, i una funció $\\varphi:\\Omega\\to\\mathbb{R}^m$ tals que: (i) $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(z)\\right)_{i,j=1,\\ldots,m}\\neq 0$ per a tot $z\\in U$; (ii) $\\varphi\\in\\mathcal{C}^r(\\Omega)$ i $\\varphi(a)=b$; (iii) $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}=\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$. En particular, $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$\\operatorname{rang}\\bigl(D\\Phi(a,b)\\bigr)=m$",
+        "inici": 202,
+        "fi": 247,
+        "tipus": "hipotesi",
+        "explicacio": "El rang màxim només diu que algun menor d'ordre $m$ és no nul, però per aïllar $y$ cal que ho sigui el de les variables $y$. Per exemple, $\\Phi(x,y)=x-y^2$ compleix $\\Phi(0,0)=0$ i $D\\Phi(0,0)=\\begin{pmatrix}1&0\\end{pmatrix}$, que té rang $1$. Tanmateix, no hi ha cap funció $\\varphi$ amb $x=\\varphi(x)^2$ en un entorn de $0$, perquè l'equació no té solució si $x<0$.",
+        "correccio": "Els apunts exigeixen $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(a,b)\\right)_{i,j=1,\\ldots,m}\\neq0$, és a dir, que sigui no nul el menor corresponent a les variables que s'aïllen.",
+        "pista": "Pren $n=m=1$ i escriu què diu la hipòtesi sobre les dues derivades parcials de $\\Phi$. Prova l'enunciat amb algunes corbes conegudes $\\Phi(x,y)=0$ i diversos punts seus."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\operatorname{rang}\\bigl(D\\Phi(a,b)\\bigr)=m$",
+            "gravetat": "error",
+            "explicacio": "El rang màxim només diu que algun menor d'ordre $m$ és no nul, però per aïllar $y$ cal que ho sigui el de les variables $y$. Per exemple, $\\Phi(x,y)=x-y^2$ compleix $\\Phi(0,0)=0$ i $D\\Phi(0,0)=\\begin{pmatrix}1&0\\end{pmatrix}$, que té rang $1$. Tanmateix, no hi ha cap funció $\\varphi$ amb $x=\\varphi(x)^2$ en un entorn de $0$, perquè l'equació no té solució si $x<0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció local",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:G\\to\\mathbb{R}^{n+m}$ definida per $f(x,y)=(x,\\Phi(x,y))$. Tenim $f\\in\\mathcal{C}^r(G)$, $f(a,b)=(a,0)$ i $Jf(a,b)=\\begin{pmatrix}I_n&0\\\\ \\frac{\\partial\\Phi}{\\partial x}(a,b)&\\frac{\\partial\\Phi}{\\partial y}(a,b)\\end{pmatrix}$, de manera que $\\det Jf(a,b)=\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(a,b)\\right)_{i,j=1,\\ldots,m}\\neq 0$.",
+        "Pel teorema de la funció inversa, existeix un obert $U\\subseteq G$ que conté $(a,b)$ tal que $f|_U$ és injectiva, $V=f(U)$ és obert i existeix $f^{-1}:V\\to U$ de classe $\\mathcal{C}^r$. A més, per a tot $z\\in U$, $\\det Jf(z)=\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(z)\\right)_{i,j=1,\\ldots,m}\\neq 0$.",
+        "Com que la primera component de $f(x,y)$ és $x$, la inversa té la forma $f^{-1}(u,v)=(u,h(u,v))$, on $h$ és de classe $\\mathcal{C}^r$. Així hem establert l'apartat (i) i la forma de la inversa que utilitzarem."
+      ]
+    },
+    {
+      "titol": "Definició dels objectes",
+      "pas": "",
+      "fragments": [
+        "Definim $\\Omega=\\{x\\in\\mathbb{R}^n\\mid(x,0)\\in V\\}$ i $\\varphi:\\Omega\\to\\mathbb{R}^m$ per $\\varphi(u)=h(u,0)$. Si $x_0\\in\\Omega$, com que $V$ és obert, existeix $\\varepsilon>0$ tal que $B((x_0,0),\\varepsilon)\\subseteq V$; per a $x\\in B(x_0,\\varepsilon)$, $\\|(x,0)-(x_0,0)\\|=\\|x-x_0\\|<\\varepsilon$, i per tant $x\\in\\Omega$, de manera que $\\Omega$ és obert.",
+        "La funció $\\varphi$ està ben definida i és de classe $\\mathcal{C}^r$, perquè és la composició de la inclusió $u\\mapsto(u,0)$ amb la component $h$ de $f^{-1}$. A més, $f^{-1}(u,0)=(u,h(u,0))=(u,\\varphi(u))$.",
+        "De les identitats $f^{-1}(f(x,y))=(x,y)$ i $f(f^{-1}(u,v))=(u,v)$ obtenim, respectivament, $y=h(x,\\Phi(x,y))$ per a $(x,y)\\in U$ i $\\Phi(u,h(u,v))=v$ per a $(u,v)\\in V$. Aquestes són les igualtats de l'Observació 14 del Tema 4.",
+        "Com que $f(a,b)=(a,0)\\in V$, tenim $a\\in\\Omega$ i, aplicant la primera igualtat anterior, $b=h(a,\\Phi(a,b))=h(a,0)=\\varphi(a)$. Així hem establert l'apartat (ii)."
+      ]
+    },
+    {
+      "titol": "Una inclusió",
+      "pas": "",
+      "fragments": [
+        "Prenem $(x,y)\\in U$ tal que $\\Phi(x,y)=0$. Aleshores $f(x,y)=(x,0)\\in V$, i la definició d'$\\Omega$ implica que $x\\in\\Omega$.",
+        "Per la primera igualtat de l'Observació 14 del Tema 4, $y=h(x,\\Phi(x,y))=h(x,0)=\\varphi(x)$; per tant, $(x,y)=(x,\\varphi(x))$. Així hem establert la inclusió $\\{(x,y)\\in U\\mid\\Phi(x,y)=0\\}\\subseteq\\{(u,\\varphi(u))\\mid u\\in\\Omega\\}$."
+      ]
+    },
+    {
+      "titol": "Inclusió recíproca",
+      "pas": "",
+      "fragments": [
+        "Prenem $u\\in\\Omega$. Com que $(u,0)\\in V$ i $f^{-1}(u,0)=(u,h(u,0))=(u,\\varphi(u))$, resulta que $(u,\\varphi(u))\\in U$.",
+        "Per la segona igualtat de l'Observació 14 del Tema 4, $\\Phi(u,\\varphi(u))=\\Phi(u,h(u,0))=0$. Així hem establert la inclusió recíproca i, per tant, l'apartat (iii), inclosa la identitat $\\Phi(x,\\varphi(x))=0$ per a tot $x\\in\\Omega$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts i la demostració en prova tots els apartats. Les reformulacions matricials i l'explicitació de les identitats de l'Observació 14 són correctes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 17282,
+          "input_tokens": 3268,
+          "output_tokens": 2397,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1806,
+          "input_tokens": 4676,
+          "output_tokens": 101,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447121.4850657
+}

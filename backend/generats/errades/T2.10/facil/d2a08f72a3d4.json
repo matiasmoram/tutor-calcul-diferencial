@@ -1,0 +1,99 @@
+{
+  "id": "d2a08f72a3d4",
+  "exercici": "T2.10",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i $(a,b)\\in D'$. Suposem que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$.",
+        "Aleshores, per a tota funció real i contínua $g$ definida en un entorn d'$a$ tal que $g(a)=b$, es compleix que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "fragments_errats": [
+        "Siguin $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i $(a,b)\\in D'$. La igualtat $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$ es compleix si i només si",
+        "per a tota funció real i contínua $g$ definida en un entorn d'$a$ tal que $g(a)=b$, es compleix que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "es compleix si i només si",
+        "inici": 134,
+        "fi": 159,
+        "tipus": "implicacio",
+        "explicacio": "El recíproc és fals. Prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$ i $F(x,y)=1$ si $x=0$ i $F(x,y)=0$ si $x\\ne0$, per a tota $g$ contínua amb $g(0)=0$ tenim $F(x,g(x))=0$ quan $x\\ne0$, però el límit bidimensional no és $0$ perquè al llarg de l'eix vertical la funció val $1$.",
+        "correccio": "Els apunts afirmen només la implicació: si existeix el límit bidimensional de $F$ i val $L$, aleshores el límit al llarg de tota gràfica contínua $y=g(x)$ que passa per $(a,b)$ també val $L$.",
+        "pista": "Descriu quins camins d'aproximació a $(a,b)$ es poden escriure com $(x,g(x))$ amb $g$ contínua i compara aquesta família amb els camins admesos en la definició del límit en dues variables. Intenta construir una funció amb comportaments diferents segons el tipus de camí."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "es compleix si i només si",
+            "gravetat": "error",
+            "explicacio": "El recíproc és fals. Prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$ i $F(x,y)=1$ si $x=0$ i $F(x,y)=0$ si $x\\ne0$, per a tota $g$ contínua amb $g(0)=0$ tenim $F(x,g(x))=0$ quan $x\\ne0$, però el límit bidimensional no és $0$ perquè al llarg de l'eix vertical la funció val $1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Controls inicials",
+      "pas": "",
+      "fragments": [
+        "Com que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, per a tot $\\varepsilon>0$ existeix $\\delta_1(\\varepsilon)>0$ tal que, si $0<\\|(x,y)-(a,b)\\|<\\delta_1(\\varepsilon)$, aleshores $\\|F(x,y)-L\\|<\\varepsilon$.",
+        "D'altra banda, la continuïtat de $g$ en $a$ i la igualtat $g(a)=b$ impliquen que $\\displaystyle\\lim_{x\\to a}g(x)=b$; per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$. Queden així establerts els dos controls que utilitzarem."
+      ]
+    },
+    {
+      "titol": "Elecció del radi",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\varepsilon>0$ i definim $\\displaystyle\\delta=\\min\\left\\{\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}},\\ \\delta_2\\left(\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}}\\right)\\right\\}$.",
+        "Si $0<|x-a|<\\delta$, aleshores $\\displaystyle |x-a|<\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}}$ i, aplicant el control de $g$ amb $\\displaystyle\\eta=\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}}$, obtenim $\\displaystyle |g(x)-b|<\\frac{\\delta_1(\\varepsilon)}{\\sqrt{2}}$.",
+        "En conseqüència, $\\displaystyle 0<\\|(x,g(x))-(a,b)\\|=\\sqrt{(x-a)^2+(g(x)-b)^2}<\\delta_1(\\varepsilon)$. Així queda establerta la proximitat necessària de $(x,g(x))$ a $(a,b)$."
+      ]
+    },
+    {
+      "titol": "Aplicació del límit",
+      "pas": "",
+      "fragments": [
+        "Pel control del límit de $F$, la desigualtat anterior implica que $\\|F(x,g(x))-L\\|<\\varepsilon$ sempre que $0<|x-a|<\\delta$.",
+        "Per tant, per a tot $\\varepsilon>0$ existeix $\\delta>0$ tal que $0<|x-a|<\\delta$ implica $\\|F(x,g(x))-L\\|<\\varepsilon$. Això estableix que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració reprodueix correctament l'argument \\(\\varepsilon\\)-\\(\\delta\\). Totes les hipòtesis, estimacions i conclusions necessàries es mantenen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9383,
+          "input_tokens": 1624,
+          "output_tokens": 1166,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3153,
+          "input_tokens": 2239,
+          "output_tokens": 150,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446486.0149753
+}

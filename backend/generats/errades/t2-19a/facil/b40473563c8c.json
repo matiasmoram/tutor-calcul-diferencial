@@ -1,0 +1,224 @@
+{
+  "id": "b40473563c8c",
+  "exercici": "t2-19a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Expressar $O_2(\\mathbb{R})$ amb $g$",
+      "pas": "reescriure",
+      "fragments": [
+        "Si $A^T A=I$, aleshores $(\\det A)^2=\\det(A^T)\\det(A)=1$, de manera que $A$ és invertible. Així, $A^T=A^T(AA^{-1})=(A^TA)A^{-1}=A^{-1}$ i, per tant, $AA^T=I$.",
+        "Recíprocament, si $AA^T=I$, tenim igualment $(\\det A)^2=1$, i per tant $A$ és invertible i $A^T=A^{-1}$; d'aquí se segueix que $A^TA=I$. Per tant, $O_2(\\mathbb{R})=\\{A\\in M_2(\\mathbb{R}):g(A)=I\\}=g^{-1}(\\{I\\})$."
+      ]
+    },
+    {
+      "titol": "Continuïtat de $g$",
+      "pas": "g_continua",
+      "fragments": [
+        "Si $A=\\begin{pmatrix}a&c\\\\ b&d\\end{pmatrix}$, aleshores $g(A)=AA^T=\\begin{pmatrix}a^2+c^2&ab+cd\\\\ ab+cd&b^2+d^2\\end{pmatrix}$. Mitjançant la identificació $F:M_2(\\mathbb{R})\\to\\mathbb{R}^4$, obtenim $F\\circ g\\circ F^{-1}(a,b,c,d)=(a^2+c^2,ab+cd,ab+cd,b^2+d^2)$.",
+        "Les projeccions coordenades $a,b,c,d$ són aplicacions lineals i, per tant, contínues; per la Proposició 20 del Tema 2, les seves sumes i productes també són contínues. Així, totes les components de $F\\circ g\\circ F^{-1}$ són contínues i, per tant, $g$ és contínua."
+      ]
+    },
+    {
+      "titol": "Antiimatge d'un tancat",
+      "pas": "tancat",
+      "fragments": [
+        "El conjunt $\\{I\\}$ és un singleton de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat. Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que $g^{-1}(\\{I\\})$ és tancat a $M_2(\\mathbb{R})$.",
+        "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, concloem que $O_2(\\mathbb{R})$ és un conjunt tancat de $M_2(\\mathbb{R})$."
+      ],
+      "fragments_errats": [
+        "El conjunt $\\{I\\}$ és un conjunt fitat de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat. Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que $g^{-1}(\\{I\\})$ és tancat a $M_2(\\mathbb{R})$.",
+        "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, concloem que $O_2(\\mathbb{R})$ és un conjunt tancat de $M_2(\\mathbb{R})$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$\\{I\\}$ és un conjunt fitat de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat",
+        "inici": 11,
+        "fi": 99,
+        "tipus": "logica",
+        "explicacio": "Que un conjunt sigui fitat no implica que sigui tancat: per exemple, la bola oberta unitat de $\\mathbb{R}^4$ és fitada, però no és tancada. El conjunt $\\{I\\}$ sí que és tancat, però perquè té un sol punt; el que falla és la raó.",
+        "correccio": "Cal dir que $\\{I\\}$ és un singleton de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat.",
+        "pista": "Quina propietat ha de tenir $\\{I\\}$ per poder-hi aplicar el Teorema 17? Demostra-la tu a partir de la definició i compara la teva prova amb la del pas."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final és correcta, però hi ha una inferència falsa en justificar que $\\{I\\}$ és tancat. Substituint aquesta justificació pel fet que tot singleton de $\\mathbb{R}^4$ és tancat, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "El conjunt $\\{I\\}$ és un conjunt fitat de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat.",
+            "defensa": "En aquest cas concret, $\\{I\\}$ sí que és tancat perquè és un conjunt unipuntual en $\\mathbb{R}^4$. Tanmateix, el fet de ser fitat no permet deduir que sigui tancat: hi ha conjunts fitats no tancats, com una bola oberta. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "La implicació «fitat, per tant tancat» és falsa. Cal justificar que $\\{I\\}$ és tancat perquè és un singleton en un espai mètric, no perquè sigui fitat. Un cop feta aquesta correcció, l'aplicació del Teorema 17 a la funció contínua $g$ és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8246,
+              "input_tokens": 5901,
+              "output_tokens": 914,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7054,
+              "input_tokens": 4623,
+              "output_tokens": 742,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "El conjunt $\\{I\\}$ és un conjunt fitat de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat.",
+                "defensa": "En aquest cas concret, $\\{I\\}$ sí que és tancat perquè és un conjunt unipuntual en $\\mathbb{R}^4$. Tanmateix, el fet de ser fitat no permet deduir que sigui tancat: hi ha conjunts fitats no tancats, com una bola oberta. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La implicació «fitat, per tant tancat» és falsa. Cal justificar que $\\{I\\}$ és tancat perquè és un singleton en un espai mètric, no perquè sigui fitat. Un cop feta aquesta correcció, l'aplicació del Teorema 17 a la funció contínua $g$ és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2665,
+              "input_tokens": 1632,
+              "output_tokens": 184,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que \\(\\{I\\}\\) és tancat per poder aplicar el teorema de l'antiimatge d'un tancat. Confondre \\\"fitat\\\" amb \\\"tancat\\\" i usar la implicació falsa que tot conjunt fitat és tancat és un error conceptual força típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12592,
+              "input_tokens": 5906,
+              "output_tokens": 1375,
+              "cached_tokens": 5771
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9081,
+              "input_tokens": 4619,
+              "output_tokens": 1058,
+              "cached_tokens": 3961
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que $g^{-1}(\\{I\\})$ és obert a $M_2(\\mathbb{R})$.",
+                "defensa": "Es podria intentar defensar que aquesta antiimatge concreta fos alhora oberta i tancada, però no ho és: $I\\in g^{-1}(\\{I\\})$ i qualsevol entorn d'$I$ conté matrius com $A_\\varepsilon=\\operatorname{diag}(1+\\varepsilon,1)$, amb $\\varepsilon\\neq0$ arbitràriament petit, per a les quals $g(A_\\varepsilon)=\\operatorname{diag}((1+\\varepsilon)^2,1)\\neq I$. A més, el Teorema 17 només permet concloure que l'antiimatge d'un tancat per una funció contínua és tancada. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha confós l'antiimatge d'un tancat amb l'antiimatge d'un obert. Com que $\\{I\\}$ és tancat i $g$ és contínua, la conclusió correcta és que $g^{-1}(\\{I\\})$ és tancat, no obert."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, concloem que $O_2(\\mathbb{R})$ és un conjunt obert de $M_2(\\mathbb{R})$.",
+                "defensa": "La deducció és formalment vàlida si s'accepta l'afirmació errònia del fragment anterior: de la igualtat $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$ i que aquesta antiimatge fos oberta se seguiria que $O_2(\\mathbb{R})$ és obert. Tanmateix, concretament la conclusió és falsa, perquè qualsevol entorn d'$I\\in O_2(\\mathbb{R})$ conté matrius $\\operatorname{diag}(1+\\varepsilon,1)$ que no són ortogonals. La defensa només aguanta com a deducció condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 1. La igualtat emprada és correcta, però el que se n'ha de concloure és que $O_2(\\mathbb{R})$ és tancat; de fet, no és obert."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3767,
+              "input_tokens": 1612,
+              "output_tokens": 191,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de conservació de tancats per antiimatge d'una aplicació contínua. Confondre aquest resultat amb el de les antiimatges d'oberts és un error molt típic i segueix exactament el fil necessari de la demostració.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9796,
+              "input_tokens": 5900,
+              "output_tokens": 1024,
+              "cached_tokens": 5771
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5358,
+              "input_tokens": 4623,
+              "output_tokens": 570,
+              "cached_tokens": 4620
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "El conjunt $\\{I\\}$ és un conjunt fitat de $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$ i, per tant, és tancat.",
+                "defensa": "En aquest cas concret, $\\{I\\}$ és efectivament fitat i també tancat, perquè tot conjunt format per un sol punt és tancat en un espai mètric. Tanmateix, el fet de ser fitat no permet deduir que sigui tancat: per exemple, una bola oberta és fitada però no és tancada. Per tant, la conclusió concreta és certa, però la justificació escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La implicació «fitat, i per tant tancat» és falsa. Cal justificar que $\\{I\\}$ és tancat perquè és un singleton en $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$, no perquè sigui fitat. Un cop corregida aquesta justificació, l'aplicació del Teorema 17 a la funció contínua $g$ és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2586,
+              "input_tokens": 1632,
+              "output_tokens": 170,
+              "cached_tokens": 1629
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que \\(\\{I\\}\\) és tancat per poder aplicar el teorema de l'antiimatge d'un tancat. Confondre \\\"fitat\\\" amb \\\"tancat\\\" és un error conceptual típic i encaixa plenament amb el fil de la resolució.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica l'equivalència entre les condicions $A^TA=I$ i $AA^T=I$, expressa $O_2(\\mathbb{R})$ com $g^{-1}(\\{I\\})$, prova la continuïtat de $g$ mitjançant les seves components polinòmiques i aplica correctament que l'antiimatge d'un tancat per una funció contínua és tancada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6619,
+          "input_tokens": 3574,
+          "output_tokens": 802,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3056,
+          "input_tokens": 3918,
+          "output_tokens": 225,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446625.18064
+}

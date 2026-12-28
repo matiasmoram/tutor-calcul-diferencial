@@ -1,0 +1,232 @@
+{
+  "id": "7b85d6300a47",
+  "exercici": "t3-18",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les rectes eviten $A$ prop de l'origen",
+      "pas": "rectes_fora",
+      "fragments": [
+        "Fixem una direcció $u=(u_1,u_2)\\neq(0,0)$ i considerem els punts $(tu_1,tu_2)$ de la recta corresponent. Si $u_2=0$, aquests punts tenen $y=0$ i no pertanyen a $A$; si $u_1=0$, la condició $0<tu_2<t^2u_1^2=0$ és impossible.",
+        "Si $u_1,u_2\\neq0$ i $(tu_1,tu_2)\\in A$, aleshores $0<tu_2<t^2u_1^2$, d'on $|u_2|<|t|u_1^2$. Aquesta desigualtat és falsa quan $0<|t|<\\frac{|u_2|}{u_1^2}$; per tant, per a qualsevol direcció $u$, la recta evita $A$ prop de l'origen i $f(tu_1,tu_2)=1$ per a $|t|$ prou petit."
+      ]
+    },
+    {
+      "titol": "Calcular les direccionals",
+      "pas": "calcular_direccionals",
+      "fragments": [
+        "Com que $(0,0)\\notin A$, tenim $f(0,0)=1$. Per la definició de derivada direccional i pel resultat anterior, per a qualsevol $u\\neq(0,0)$ es compleix $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{1-1}{t}=0$.",
+        "Per tant, existeixen totes les derivades direccionals de $f$ a l'origen i totes tenen el mateix valor, $D_uf(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "Quina hauria de ser la diferencial",
+      "pas": "candidat_diferencial",
+      "fragments": [
+        "Suposem que $f$ fos diferenciable a $(0,0)$. Per la Proposició 9 del Tema 3, tindríem $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$; com que totes aquestes derivades són nul·les, necessàriament $Df(0,0)=0$.",
+        "Aleshores, la definició de diferenciabilitat exigiria $\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-f(0,0)-Df(0,0)(x,y)|}{\\sqrt{x^2+y^2}}=\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-1|}{\\sqrt{x^2+y^2}}=0$. Per tant, l'únic candidat possible per a la diferencial és l'aplicació lineal nul·la, i caldria que aquest quocient tendís a $0$."
+      ],
+      "fragments_errats": [
+        "Com que existeixen totes les derivades direccionals, per la Proposició 9 del Tema 3 tenim $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$; com que totes aquestes derivades són nul·les, necessàriament $Df(0,0)=0$.",
+        "Aleshores, la definició de diferenciabilitat exigiria $\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-f(0,0)-Df(0,0)(x,y)|}{\\sqrt{x^2+y^2}}=\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-1|}{\\sqrt{x^2+y^2}}=0$. Per tant, l'únic candidat possible per a la diferencial és l'aplicació lineal nul·la, i caldria que aquest quocient tendís a $0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "Com que existeixen totes les derivades direccionals, per la Proposició 9 del Tema 3 tenim $D_uf(0,0)=Df(0,0)u$",
+        "inici": 0,
+        "fi": 110,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 9 del Tema 3 pressuposa que la funció és diferenciable i només aleshores identifica les derivades direccionals amb l'aplicació de la diferencial. Saber que aquí existeixen totes les derivades direccionals i valen zero no permet afirmar que existeixi $Df(0,0)$.",
+        "correccio": "Cal suposar que $f$ fos diferenciable; sota aquesta hipòtesi, la proposició dona $D_uf(0,0)=Df(0,0)u$ i permet concloure que l'únic candidat a diferencial és l'aplicació nul·la.",
+        "pista": "Rellegeix la Proposició 9 del Tema 3 i separa'n les hipòtesis de les conclusions. Després, compara les hipòtesis amb la informació que s'ha establert fins a aquest punt."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El candidat a diferencial i la condició necessària escrits al fragment 2 són correctes, però el fragment 1 presenta erròniament com a existent la diferencial. Cal introduir el raonament amb la hipòtesi condicional «si $f$ fos diferenciable».",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que existeixen totes les derivades direccionals, per la Proposició 9 del Tema 3 tenim $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$",
+            "defensa": "En aquest cas concret totes les derivades direccionals existeixen i són nul·les, però això no permet afirmar directament que existeixi $Df(0,0)$. La Proposició 9 només dona la igualtat $D_uf(0,0)=Df(0,0)u$ sota la hipòtesi prèvia que $f$ sigui diferenciable. De fet, aquesta funció no és diferenciable a l'origen. La defensa no aguanta; el pas només seria vàlid formulat condicionalment: si $f$ fos diferenciable, aleshores $D_uf(0,0)=Df(0,0)u$ i, com que totes les direccionals són zero, necessàriament $Df(0,0)=0$.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'aplica la Proposició 9 en el sentit recíproc, sense haver establert la seva hipòtesi de diferenciabilitat. L'existència de totes les derivades direccionals no implica que existeixi la diferencial. La conclusió correcta és només que l'aplicació nul·la seria l'únic candidat a diferencial si $f$ fos diferenciable."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12659,
+              "input_tokens": 7049,
+              "output_tokens": 1360,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6176,
+              "input_tokens": 5575,
+              "output_tokens": 591,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que existeixen totes les derivades direccionals, per la Proposició 9 del Tema 3 tenim $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$",
+                "defensa": "En aquest cas concret totes les derivades direccionals existeixen i són nul·les, però això no permet afirmar directament que existeixi $Df(0,0)$. La Proposició 9 només dona la igualtat $D_uf(0,0)=Df(0,0)u$ sota la hipòtesi prèvia que $f$ sigui diferenciable. De fet, aquesta funció no és diferenciable a l'origen. La defensa no aguanta; el pas només seria vàlid formulat condicionalment: si $f$ fos diferenciable, aleshores $D_uf(0,0)=Df(0,0)u$ i, com que totes les direccionals són zero, necessàriament $Df(0,0)=0$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica la Proposició 9 en el sentit recíproc, sense haver establert la seva hipòtesi de diferenciabilitat. L'existència de totes les derivades direccionals no implica que existeixi la diferencial. La conclusió correcta és només que l'aplicació nul·la seria l'únic candidat a diferencial si $f$ fos diferenciable."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2879,
+              "input_tokens": 1732,
+              "output_tokens": 190,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta deduir la diferencial a partir de totes les derivades direccionals, aplicant indegudament el recíproc de la proposició que afirma que la diferenciabilitat implica $D_uf(0,0)=Df(0,0)u$. És una confusió molt típica: un alumne pot creure que l'existència de totes les direccionals garanteix l'existència de $Df(0,0)$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18842,
+              "input_tokens": 7043,
+              "output_tokens": 1860,
+              "cached_tokens": 6914
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7388,
+              "input_tokens": 5598,
+              "output_tokens": 764,
+              "cached_tokens": 4879
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que existeixen totes les derivades direccionals de $f$ a $(0,0)$, $f$ és diferenciable en aquest punt.",
+                "defensa": "Es podria intentar justificar la conclusió perquè totes les derivades direccionals existeixen i, a més, defineixen l'aplicació lineal nul·la. Tanmateix, això no controla l'aproximació de $f$ per camins no rectilinis. En concret, sobre $(x,x^2/2)$ amb $x\\neq0$ es té $0<x^2/2<x^2$, de manera que el punt pertany a $A$ i $f(x,x^2/2)=0$, mentre que $f(0,0)=1$. Així, $f$ ni tan sols és contínua a l'origen i, per tant, no hi pot ser diferenciable. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de totes les derivades direccionals, encara que totes siguin nul·les, no implica la diferenciabilitat. La Proposició 9 només estableix la implicació en el sentit contrari: si $f$ és diferenciable, aleshores existeixen les derivades direccionals i satisfan $D_uf(0,0)=Df(0,0)u$. La resta del fragment 1 i el fragment 2 són correctes si es llegeixen condicionalment: si la diferencial existís, necessàriament seria l'aplicació nul·la i el quocient indicat hauria de tendir a $0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3016,
+              "input_tokens": 1741,
+              "output_tokens": 215,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol identificar la possible diferencial a partir de les derivades direccionals. És molt típic que un alumne confongui l'existència de totes les derivades direccionals amb la diferenciabilitat i, a partir d'aquí, conclogui que $Df(0,0)=0$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13404,
+              "input_tokens": 7044,
+              "output_tokens": 1334,
+              "cached_tokens": 6914
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13873,
+              "input_tokens": 5584,
+              "output_tokens": 1495,
+              "cached_tokens": 4879
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Suposem que $f$ fos contínua a $(0,0)$. Per la Proposició 9 del Tema 3, tindríem $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$",
+                "defensa": "Es podria intentar interpretar el passatge com un argument hipotètic sobre la diferenciabilitat, però només s'hi suposa continuïtat. La Proposició 9 requereix que $f$ sigui diferenciable, i la continuïtat no garanteix ni l'existència de $Df(0,0)$ ni la igualtat $D_uf(0,0)=Df(0,0)u$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica la Proposició 9 sense la seva hipòtesi de diferenciabilitat. Caldria començar amb «Suposem que $f$ fos diferenciable a $(0,0)$». Sota la mera hipòtesi de continuïtat, $Df(0,0)$ pot no existir i, per tant, no se'n pot concloure que sigui l'aplicació nul·la."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aleshores, la definició de diferenciabilitat exigiria $\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-f(0,0)-Df(0,0)(x,y)|}{\\sqrt{x^2+y^2}}=\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-1|}{\\sqrt{x^2+y^2}}=0$.",
+                "defensa": "Si es concedeix que $f$ és diferenciable i que $Df(0,0)=0$, el càlcul és correcte: $f(0,0)=1$, el terme lineal desapareix i la definició exigeix que el quocient indicat tendeixi a $0$. Així, la defensa aguanta condicionalment, però el pas hereta que al fragment anterior no s'ha justificat l'existència ni el valor de $Df(0,0)$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La condició escrita és correcta sota la hipòtesi adequada de diferenciabilitat, però es presenta com a conseqüència d'una aplicació invàlida de la Proposició 9. Amb la correcció «suposem que $f$ fos diferenciable», aquest fragment quedaria plenament justificat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3498,
+              "input_tokens": 1750,
+              "output_tokens": 219,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de suposar diferenciabilitat per poder aplicar la proposició que identifica les derivades direccionals amb $Df(0,0)u$. Confondre continuïtat amb diferenciabilitat i atribuir a la primera conseqüències de la segona és un error força habitual en aquest punt.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Un camí dins de $A$",
+      "pas": "cami_dins_A",
+      "fragments": [
+        "Considerem el camí $(x,y)=(x,x^2/2)$ amb $x\\neq0$. Com que $0<\\frac{x^2}{2}<x^2$, tots aquests punts pertanyen a $A$ i, per tant, $f(x,x^2/2)=0$.",
+        "Sobre aquest camí, el quocient de diferenciabilitat és $\\frac{|0-1|}{\\sqrt{x^2+x^4/4}}=\\frac{1}{|x|\\sqrt{1+x^2/4}}$, que tendeix a $+\\infty$ quan $x\\to0$. Així, el quocient no tendeix a $0$ i $f$ no és diferenciable a l'origen."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica que cada recta per l'origen evita $A$ en un entorn de l'origen, calcula correctament que totes les derivades direccionals valen $0$, identifica l'aplicació lineal nul·la com l'única diferencial possible i demostra, mitjançant el camí $y=x^2/2$ dins de $A$, que el quocient de diferenciabilitat divergeix i, per tant, que $f$ no és diferenciable a l'origen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9849,
+          "input_tokens": 4510,
+          "output_tokens": 1051,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1920,
+          "input_tokens": 5059,
+          "output_tokens": 139,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446912.7835648
+}

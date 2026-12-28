@@ -1,0 +1,101 @@
+{
+  "id": "b063cf07909c",
+  "exercici": "t4-8",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Situar el punt i la seva imatge",
+      "pas": "punt_imatge",
+      "fragments": [
+        "Calculem la imatge del punt donat: $G(1,-1,2)=(1-1+2^2,\\,1-(-1)+2,\\,2-1-2)=(4,4,-1)$.",
+        "Per tant, $(4,4,-1)$ és la imatge de $(1,-1,2)$, i és en aquest punt on cal avaluar la diferencial de la inversa local."
+      ],
+      "fragments_errats": [
+        "Calculem la imatge del punt donat: $G(1,-1,2)=(1-1+2^2,\\,1-(-1)+2,\\,2-1-2)=(4,4,-1)$.",
+        "Per tant, $(4,4,-1)$ és la imatge de $(1,-1,2)$. Escrivint $(u,v,w)=G(x,y,z)$, la diferencial de la inversa local en aquest punt s'obté invertint cada derivada parcial; per exemple, $\\frac{\\partial x}{\\partial u}(4,4,-1)=1\\big/\\frac{\\partial u}{\\partial x}(1,-1,2)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "la diferencial de la inversa local en aquest punt s'obté invertint cada derivada parcial",
+        "inici": 79,
+        "fi": 167,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La regla «la derivada de la inversa és la inversa de la derivada» s'aplica, en diverses variables, a la matriu jacobiana sencera i no a cada entrada. Aquí $u=x+y+z^2$ i $\\frac{\\partial u}{\\partial x}=1$, de manera que el pas donaria $\\frac{\\partial x}{\\partial u}=1$; en canvi, de $v+w=3x$ resulta $x=\\frac{v+w}{3}$, que no depèn de $u$, i per tant $\\frac{\\partial x}{\\partial u}=0$.",
+        "correccio": "Cal dir que $(4,4,-1)$ és el punt on s'avalua la diferencial de la inversa local, i que aquesta diferencial és la matriu inversa de $JG(1,-1,2)$.",
+        "pista": "Aplica la regla de la cadena a la igualtat $G^{-1}\\circ G=\\operatorname{Id}$. Quina relació en surt entre les derivades de $G^{-1}$ i les de $G$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la diferencial de la inversa local en aquest punt s'obté invertint cada derivada parcial",
+            "gravetat": "error",
+            "explicacio": "La regla «la derivada de la inversa és la inversa de la derivada» s'aplica, en diverses variables, a la matriu jacobiana sencera i no a cada entrada. Aquí $u=x+y+z^2$ i $\\frac{\\partial u}{\\partial x}=1$, de manera que el pas donaria $\\frac{\\partial x}{\\partial u}=1$; en canvi, de $v+w=3x$ resulta $x=\\frac{v+w}{3}$, que no depèn de $u$, i per tant $\\frac{\\partial x}{\\partial u}=0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Jacobiana i hipòtesis del TFI",
+      "pas": "jacobiana",
+      "fragments": [
+        "Com que totes les components de $G$ són polinomis, tenim $G\\in\\mathcal{C}^\\infty(\\mathbb{R}^3)$. La seva matriu jacobiana és $JG(x,y,z)=\\begin{pmatrix}1&1&2z\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Desenvolupant el determinant per la primera fila, obtenim $\\det JG(x,y,z)=1(1-1)-1(-1-2)+2z(1+2)=3+6z$. En particular, $\\det JG(1,-1,2)=3+12=15\\neq0$.",
+        "Pel teorema de la funció inversa, existeix un entorn $U$ de $(1,-1,2)$ tal que $G|_U$ és injectiva, $G(U)$ és obert i la seva inversa és de classe $\\mathcal{C}^\\infty$. Per tant, $G$ admet una inversa local diferenciable al voltant de $(1,-1,2)$."
+      ]
+    },
+    {
+      "titol": "Calcular la diferencial de la inversa",
+      "pas": "diferencial_inversa",
+      "fragments": [
+        "Pel teorema de la funció inversa, $DG^{-1}(4,4,-1)=\\big(JG(1,-1,2)\\big)^{-1}$, on $JG(1,-1,2)=\\begin{pmatrix}1&1&4\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Com que el determinant d'aquesta matriu és $15$, el càlcul per adjunts dona $\\big(JG(1,-1,2)\\big)^{-1}=\\frac1{15}\\begin{pmatrix}0&5&5\\\\3&-9&3\\\\3&1&-2\\end{pmatrix}$.",
+        "Així, $DG^{-1}(4,4,-1)=\\begin{pmatrix}0&\\frac13&\\frac13\\\\\\frac15&-\\frac35&\\frac15\\\\\\frac15&\\frac1{15}&-\\frac2{15}\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Inversa global",
+      "pas": "inversa_global",
+      "fragments": [
+        "Si $G(x,y,z)=(u,v,w)$, sumant les dues darreres components obtenim $v+w=3x$, de manera que $x=\\frac{v+w}{3}$; de la segona component resulta $y=x+z-v$. Substituint-ho en la primera component, queda $z^2+z=u+v-2x$.",
+        "Aquesta equació quadràtica té, en general, dues solucions relacionades per $z'=-1-z$, cosa que pot donar dues antiimatges diferents. Concretament, $G(0,0,0)=(0,0,0)$ i $G(0,-1,-1)=(0-1+1,\\,0+1-1,\\,0-1+1)=(0,0,0)$.",
+        "A més, $\\det JG(x,y,z)=3+6z$ s'anul·la en el pla $z=-\\frac12$. Per tant, $G$ no és injectiva i no admet una inversa global."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova adequadament les hipòtesis del teorema de la funció inversa, calcula correctament la diferencial de la inversa i demostra amb un contraexemple explícit que $G$ no és injectiva i, per tant, no admet inversa global.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7492,
+          "input_tokens": 3532,
+          "output_tokens": 1052,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2608,
+          "input_tokens": 4127,
+          "output_tokens": 180,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447397.39075
+}

@@ -1,0 +1,98 @@
+{
+  "id": "563811692330",
+  "exercici": "t3-20",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Justificar la regla de la cadena",
+      "pas": "diferenciabilitat",
+      "fragments": [
+        "Les funcions $u(x,y,z)=xe^y$ i $v(x,y,z)=xy-z$ tenen derivades parcials contínues a tot $\\mathbb{R}^3$, i $g(u,v)=uv^2+\\sin(uv)$ en té a tot $\\mathbb{R}^2$. Pel Teorema 18 del Tema 3, aquestes funcions són diferenciables i, per tant, es pot aplicar la regla de la cadena a $f=g\\circ(u,v)$."
+      ]
+    },
+    {
+      "titol": "Parcials de la funció exterior",
+      "pas": "parcials_g",
+      "fragments": [
+        "Derivant $g(u,v)=uv^2+\\sin(uv)$ respecte de $u$, amb $v$ constant, obtenim $g_u(u,v)=v^2+v\\cos(uv)$.",
+        "Respecte de $v$, la regla del producte i la derivada del sinus donen $g_v(u,v)=2uv+u\\cos(uv)$. Per tant, $g_u=v^2+v\\cos(uv)$ i $g_v=2uv+u\\cos(uv)$."
+      ]
+    },
+    {
+      "titol": "Parcials de les funcions interiors",
+      "pas": "parcials_interiors",
+      "fragments": [
+        "Per a $u(x,y,z)=xe^y$, les derivades directes són $u_x=e^y$, $u_y=xe^y$ i $u_z=0$.",
+        "Per a $v(x,y,z)=xy-z$, obtenim $v_x=y$, $v_y=x$ i $v_z=-1$. Així, les parcials interiors són $(u_x,u_y,u_z)=(e^y,xe^y,0)$ i $(v_x,v_y,v_z)=(y,x,-1)$."
+      ],
+      "fragments_errats": [
+        "Per a $u(x,y,z)=xe^y$, les derivades directes són $u_x=e^y$, $u_y=xe^y$ i $u_z=0$.",
+        "Per a $v(x,y,z)=xy-z$, obtenim $v_x=y-z$, $v_y=x-z$ i $v_z=xy-1$. Així, les parcials interiors són $(u_x,u_y,u_z)=(e^y,xe^y,0)$ i $(v_x,v_y,v_z)=(y-z,x-z,xy-1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$v_x=y-z$, $v_y=x-z$ i $v_z=xy-1$",
+        "inici": 31,
+        "fi": 64,
+        "tipus": "calcul",
+        "explicacio": "En derivar respecte d'una variable, un sumand que no en depèn és constant i té derivada $0$; aquí s'ha mantingut com si fos un factor. Per exemple, $v(x,1,1)=x-1$ té derivada $1$ respecte de $x$, mentre que la fórmula escrita dona $v_x(x,1,1)=1-1=0$.",
+        "correccio": "Cal escriure $v_x=y$, $v_y=x$ i $v_z=-1$ i, en conseqüència, $(v_x,v_y,v_z)=(y,x,-1)$.",
+        "pista": "Dona valors concrets a dues de les variables i deriva $u$ i $v$ com a funcions de la tercera. Compara els resultats amb les parcials escrites."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$v_x=y-z$, $v_y=x-z$ i $v_z=xy-1$",
+            "gravetat": "error",
+            "explicacio": "En derivar respecte d'una variable, un sumand que no en depèn és constant i té derivada $0$; aquí s'ha mantingut com si fos un factor. Per exemple, $v(x,1,1)=x-1$ té derivada $1$ respecte de $x$, mentre que la fórmula escrita dona $v_x(x,1,1)=1-1=0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, $f_x=g_u(u,v)u_x+g_v(u,v)v_x$, on $u=xe^y$ i $v=xy-z$. Substituint les expressions calculades, queda $\\frac{\\partial f}{\\partial x}=\\big(v^2+v\\cos(uv)\\big)e^y+\\big(2uv+u\\cos(uv)\\big)y$.",
+        "Anàlogament, $f_y=g_u(u,v)u_y+g_v(u,v)v_y$, i per tant $\\frac{\\partial f}{\\partial y}=\\big(v^2+v\\cos(uv)\\big)xe^y+\\big(2uv+u\\cos(uv)\\big)x$.",
+        "Finalment, $f_z=g_u(u,v)u_z+g_v(u,v)v_z=0-g_v(u,v)$. Així, amb $u=xe^y$ i $v=xy-z$, obtenim $\\frac{\\partial f}{\\partial z}=-\\big(2uv+u\\cos(uv)\\big)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica adequadament la diferenciabilitat, calcula bé totes les derivades parcials de les funcions exterior i interiors, i aplica correctament la regla de la cadena en les tres variables, inclòs el signe negatiu en la derivada respecte de z.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5244,
+          "input_tokens": 2994,
+          "output_tokens": 758,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1594,
+          "input_tokens": 3361,
+          "output_tokens": 81,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446944.703385
+}

@@ -1,0 +1,89 @@
+{
+  "id": "1137e81f9fa3",
+  "exercici": "t3-32",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Usar que $f$ s'anul·la a la diagonal",
+      "pas": "diagonal",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable. Definim $g(t)=f(t,t)$; per la hipòtesi, $g(t)=0$ per a tot $t\\in\\mathbb{R}$ i, per tant, $g'(0)=0$.",
+        "Aplicant la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable. Definim $g(t)=f(t,t)$; per la hipòtesi, $g(t)=0$ per a tot $t\\in\\mathbb{R}$ i, per tant, $g'(0)=0$.",
+        "Això diu que la diagonal $y=x$ és dins d'una corba de nivell de $f$. Com que el gradient té la direcció de les corbes de nivell, $\\nabla f(0,0)$ és paral·lel a $(1,1)$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)-\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "el gradient té la direcció de les corbes de nivell",
+        "inici": 77,
+        "fi": 127,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El gradient és ortogonal a les corbes de nivell, no tangent. Amb $h(t)=(t,t)$, la regla de la cadena dona $0=g'(0)=\\langle\\nabla f(0,0),(1,1)\\rangle$. Per exemple, $f(x,y)=x-y$ s'anul·la a la diagonal i té $\\nabla f(0,0)=(1,-1)$, que és ortogonal a $(1,1)$ i no paral·lel.",
+        "correccio": "Cal dir que $\\nabla f(0,0)$ és ortogonal a $(1,1)$ o, amb la regla de la cadena, que $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot1$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$.",
+        "pista": "Escriu $g$ com una composició $f\\circ h$ i calcula $g'(0)$ amb la regla de la cadena. Quina relació entre $\\nabla f(0,0)$ i $h'(0)$ en resulta?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el gradient té la direcció de les corbes de nivell",
+            "gravetat": "error",
+            "explicacio": "El gradient és ortogonal a les corbes de nivell, no tangent. Amb $h(t)=(t,t)$, la regla de la cadena dona $0=g'(0)=\\langle\\nabla f(0,0),(1,1)\\rangle$. Per exemple, $f(x,y)=x-y$ s'anul·la a la diagonal i té $\\nabla f(0,0)=(1,-1)$, que és ortogonal a $(1,1)$ i no paral·lel."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Com que $\\frac{\\partial f}{\\partial x}(0,0)=1$, la relació anterior dona $\\frac{\\partial f}{\\partial y}(0,0)=-\\frac{\\partial f}{\\partial x}(0,0)=-1$. Per tant, $\\nabla f(0,0)=(1,-1)$."
+      ]
+    },
+    {
+      "titol": "Direcció de màxim creixement",
+      "pas": "maxim",
+      "fragments": [
+        "Per a qualsevol vector unitari $\\mathbf{v}$, la diferenciabilitat de $f$ implica $D_{\\mathbf{v}}f(0,0)=\\langle\\nabla f(0,0),\\mathbf{v}\\rangle$. Per la desigualtat de Cauchy-Schwarz, $D_{\\mathbf{v}}f(0,0)\\leq\\|\\nabla f(0,0)\\|\\,\\|\\mathbf{v}\\|=\\sqrt{1^2+(-1)^2}=\\sqrt{2}$.",
+        "La igualtat s'assoleix quan $\\mathbf{v}$ té el mateix sentit que el gradient, és a dir, quan $\\mathbf{v}=\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\frac{1}{\\sqrt{2}}(1,-1)$. Així, la direcció unitària demanada és $\\mathbf{v}=\\frac{1}{\\sqrt{2}}(1,-1)$ i el valor màxim de la derivada direccional és $\\sqrt{2}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la regla de la cadena a la restricció de f sobre la diagonal, determina el gradient a l'origen i usa correctament la desigualtat de Cauchy-Schwarz per obtenir la direcció unitària de màxim creixement i el valor màxim.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4116,
+          "input_tokens": 3693,
+          "output_tokens": 544,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1460,
+          "input_tokens": 3970,
+          "output_tokens": 86,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447047.180479
+}

@@ -1,0 +1,228 @@
+{
+  "id": "0c26b3ed7ce2",
+  "exercici": "t2-23a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Decidir i triar un candidat",
+      "pas": "decidir",
+      "fragments": [
+        "L'afirmació és falsa, perquè la igualtat dels límits iterats no implica l'existència del límit doble. Considerem el contraexemple $f(x,y)=\\frac{xy}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$.",
+        "Com que $f(x,0)=f(0,y)=0$, la funció s'anul·la sobre els dos eixos, mentre que sobre altres rectes pel punt $(0,0)$ pot prendre valors diferents. Per tant, aquesta funció és una candidata adequada per refutar l'afirmació."
+      ],
+      "fragments_errats": [
+        "L'afirmació és falsa, perquè la igualtat dels límits iterats no implica l'existència del límit doble. Considerem el contraexemple $f(x,y)=\\frac{xy}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$.",
+        "Com que $f(x,0)=f(0,y)=0$, la funció s'anul·la sobre els dos eixos, mentre que sobre la recta $y=x$ pren el valor $1$. Per tant, aquesta funció és una candidata adequada per refutar l'afirmació."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "sobre la recta $y=x$ pren el valor $1$",
+        "inici": 79,
+        "fi": 117,
+        "tipus": "calcul",
+        "explicacio": "En substituir $y=x$ en la funció s'obté $f(x,x)=\\frac{x^2}{2x^2}=\\frac12$ per a $x\\neq0$, no pas $1$. Aquest valor continua sent diferent del valor $0$ que pren sobre els eixos.",
+        "correccio": "Hauria de dir que sobre la recta $y=x$ pren el valor $\\frac12$ per a $x\\neq0$.",
+        "pista": "Refés els càlculs de la funció restringida a cadascun dels camins esmentats i simplifica amb cura les expressions obtingudes."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El candidat escollit és adequat i la idea general és correcta, però hi ha un error en calcular el seu valor sobre la recta $y=x$: és $\\frac12$, no $1$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "sobre la recta $y=x$ pren el valor $1$",
+            "defensa": "Substituint $y=x$, per a $x\\neq0$ s'obté $f(x,x)=\\frac{x^2}{x^2+x^2}=\\frac12$, no pas $1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El valor de la funció sobre la recta $y=x$, fora de l'origen, és $\\frac12$. Això no invalida l'elecció del contraexemple: aquest valor continua sent diferent del valor $0$ obtingut sobre els eixos."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10056,
+              "input_tokens": 5544,
+              "output_tokens": 994,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13748,
+              "input_tokens": 3873,
+              "output_tokens": 1349,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, com que s'anul·la sobre els dos eixos, aquesta funció no té límit a l'origen i refuta l'afirmació.",
+                "defensa": "Per a la funció concreta, sobre l'eix $y=0$ s'obté $f(x,0)=0$, mentre que sobre la recta $y=x$, per a $x\\neq0$, s'obté $f(x,x)=\\frac{x^2}{2x^2}=\\frac12$. Per tant, efectivament no existeix el límit a l'origen. La defensa de la conclusió aguanta gràcies al contrast amb les altres rectes anunciat en la frase anterior, però no gràcies únicament al fet que la funció s'anul·li sobre els eixos.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "La justificació causal està mal expressada: anul·lar-se sobre els dos eixos no implica per si sol que no existeixi el límit; per exemple, $g(x,y)=xy$ també s'hi anul·la i té límit $0$ a l'origen. Cal explicitar que en una altra recta, com ara $y=x$, el límit és $1/2$, diferent del valor $0$ obtingut sobre els eixos. Com que la frase anterior ja afirma que sobre altres rectes pren valors diferents i això és cert per a aquesta funció, es tracta d'una manca menor de precisió en la justificació, no d'una conclusió matemàtica falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5764,
+              "input_tokens": 1185,
+              "output_tokens": 455,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol concloure que el límit doble no existeix, però atribueix la conclusió només al fet que la funció s'anul·la sobre els eixos. Un alumne podria ometre la comparació explícita amb una altra recta, tot i que, després d'haver esmentat que en altres rectes pren valors diferents, aquesta justificació resulta una mica forçada.",
+              "versemblanca": 3,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («com que s'anul·la sobre els dos eixos, aquesta funció no té límit a l'origen») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre.",
+              "l'error («com que s'anul·la sobre els dos eixos, aquesta funció no té límit a l'origen») és artificial: El pas vol concloure que el límit doble no existeix, però atribueix la conclusió només al fet que la funció s'anul·la sobre els eixos. Un alumne podria ometre la comparació explícita amb una altra recta, tot i que, després d'haver esmentat que en altres rectes pren valors diferents, aquesta justificació resulta una mica forçada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11488,
+              "input_tokens": 5543,
+              "output_tokens": 1255,
+              "cached_tokens": 5416
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5581,
+              "input_tokens": 3853,
+              "output_tokens": 536,
+              "cached_tokens": 3629
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "sobre la recta $y=x$ pren el valor $1$",
+                "defensa": "Substituint $y=x$, per a $x\\neq0$ s'obté $f(x,x)=\\frac{x^2}{x^2+x^2}=\\frac12$, no pas $1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El valor de la funció sobre la recta $y=x$, fora de l'origen, és $\\frac12$. Això no invalida l'elecció del contraexemple: aquest valor continua sent diferent del valor $0$ obtingut sobre els eixos."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2147,
+              "input_tokens": 1155,
+              "output_tokens": 142,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas comprova el valor de la funció sobre una recta per mostrar que el límit doble no existeix. És molt plausible que un alumne substitueixi $y=x$ i simplifiqui malament, obtenint $1$ en lloc de $\\frac{1}{2}$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12577,
+              "input_tokens": 5550,
+              "output_tokens": 1132,
+              "cached_tokens": 5416
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9444,
+              "input_tokens": 3858,
+              "output_tokens": 1060,
+              "cached_tokens": 3629
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Considerem el contraexemple $f(x,y)=\\frac{x^2y}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$.",
+                "defensa": "Cal comprovar si realment no té límit doble. Per a $(x,y)\\neq(0,0)$, $\\left|\\frac{x^2y}{x^2+y^2}\\right|\\leq |y|$, perquè $x^2\\leq x^2+y^2$. Com que $|y|\\to0$ quan $(x,y)\\to(0,0)$, pel teorema del sandvitx $f(x,y)\\to0$. Per tant, la defensa no aguanta: aquesta funció sí que té límit doble i no és un contraexemple.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La funció proposada no refuta l'afirmació, perquè el seu límit a $(0,0)$ existeix i val $0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $f(x,0)=f(0,y)=0$, la funció s'anul·la sobre els dos eixos, mentre que sobre altres rectes pel punt $(0,0)$ pot prendre valors diferents. Per tant, aquesta funció és una candidata adequada per refutar l'afirmació.",
+                "defensa": "Sobre la recta $y=mx$, per a $x\\neq0$, es té $f(x,mx)=\\frac{mx^3}{(1+m^2)x^2}=\\frac{m}{1+m^2}x$, que pot ser no nul en punts de la recta però tendeix a $0$ quan $x\\to0$, per a tot $m$. Així, totes aquestes restriccions tenen el mateix límit que sobre els eixos. La defensa no aguanta: prendre valors puntuals diferents no implica tenir límits diferents pels diversos camins.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió que la candidata és adequada no se segueix del fet que prengui valors diferents fora dels eixos. Per descartar el límit doble caldria obtenir límits diferents per camins, però sobre qualsevol recta $y=mx$ el límit és $0$; de fet, el límit doble també és $0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 6469,
+              "input_tokens": 1169,
+              "output_tokens": 565,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas tria una funció candidata a contraexemple, i és versemblant que un alumne afegeixi erròniament un factor $x$ i, després de comprovar només els eixos, no verifiqui els límits sobre altres rectes. L'error encaixa amb el fil de la resolució, tot i que cal un càlcul addicional per veure que aquesta funció tendeix a $0$.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular els límits iterats",
+      "pas": "iterats",
+      "fragments": [
+        "Fixem $y$. Si $y\\neq0$, tenim $\\lim_{x\\to0}f(x,y)=\\lim_{x\\to0}\\frac{xy}{x^2+y^2}=\\frac{0}{y^2}=0$; si $y=0$, aleshores $f(x,0)=0$ per a tot $x$, de manera que el límit també val $0$.",
+        "Així, $\\lim_{x\\to0}f(x,y)=0$ per a tot $y$ i, en conseqüència, $\\lim_{y\\to0}\\lim_{x\\to0}f(x,y)=\\lim_{y\\to0}0=0$.",
+        "Anàlogament, fixant $x$ s'obté $\\lim_{y\\to0}f(x,y)=0$ per a tot $x$. Per tant, $\\lim_{x\\to0}\\lim_{y\\to0}f(x,y)=0$, i els dos límits iterats existeixen i són iguals."
+      ]
+    },
+    {
+      "titol": "Veure que no hi ha límit doble",
+      "pas": "no_limit",
+      "fragments": [
+        "Considerem els camins rectilinis $y=mx$, on $m\\in\\mathbb{R}$. Per a $x\\neq0$, $f(x,mx)=\\frac{mx^2}{x^2+m^2x^2}=\\frac{m}{1+m^2}$ i, per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$.",
+        "Aquest valor depèn del camí: per $m=0$ val $0$, mentre que per $m=1$ val $\\frac12$. Per la proposició del límit per camins, no existeix $\\lim_{(x,y)\\to(0,0)}f(x,y)$ i, per tant, l'afirmació és falsa."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. El contraexemple compleix la hipòtesi perquè tots dos límits iterats existeixen i valen 0, i la dependència del límit respecte del pendent en els camins $y=mx$ demostra rigorosament que el límit doble no existeix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4300,
+          "input_tokens": 3232,
+          "output_tokens": 579,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1729,
+          "input_tokens": 3573,
+          "output_tokens": 84,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446661.9663365
+}

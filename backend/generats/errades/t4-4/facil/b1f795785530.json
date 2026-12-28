@@ -1,0 +1,232 @@
+{
+  "id": "b1f795785530",
+  "exercici": "t4-4",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivades respecte de t",
+      "pas": "derivades_t",
+      "fragments": [
+        "Aplicant la regla de la cadena a cada sumand respecte de $t$, obtenim $\\varphi_t(x,t)=f'(x-ct)(-c)+g'(x+ct)c=-cf'(x-ct)+cg'(x+ct)$.",
+        "Derivant novament respecte de $t$, resulta $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+c^2g''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$."
+      ],
+      "fragments_errats": [
+        "Aplicant la regla de la cadena a cada sumand respecte de $t$, obtenim $\\varphi_t(x,t)=f'(x-ct)(-c)+g'(x+ct)c=-cf'(x-ct)+cg'(x+ct)$.",
+        "Derivant novament respecte de $t$, resulta $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+cg''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=c^2f''(x-ct)+cg''(x+ct)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "resulta $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+cg''(x+ct)$",
+        "inici": 35,
+        "fi": 89,
+        "tipus": "calcul",
+        "explicacio": "En derivar $cg'(x+ct)$ respecte de $t$, la regla de la cadena aporta un altre factor $c$, de manera que s'obté $c^2g''(x+ct)$. Per exemple, amb $g(u)=u^2$ i $c=2$, la segona derivada del terme $g(x+2t)$ és $8$, mentre que l'expressió escrita dona $4$.",
+        "correccio": "Ha de dir $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+c^2g''(x+ct)=c^2f''(x-ct)+c^2g''(x+ct)$.",
+        "pista": "Refés, pas a pas, la derivada respecte de $t$ de cadascun dels dos termes de $\\varphi_t(x,t)$, aplicant explícitament la regla de la cadena i anotant tots els factors que apareixen."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La primera derivada respecte de $t$ és correcta. En la segona derivada s'omet el factor $c$ que aporta la derivada interior de $x+ct$; el terme correcte és $c^2g''(x+ct)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Derivant novament respecte de $t$, resulta $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+cg''(x+ct)$.",
+            "defensa": "En derivar $cg'(x+ct)$ respecte de $t$, el factor exterior $c$ es conserva i la regla de la cadena aporta un altre factor $c$: $\\frac{\\partial}{\\partial t}[cg'(x+ct)]=c\\,g''(x+ct)\\,c=c^2g''(x+ct)$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta un factor $c$ en el segon sumand. La derivada correcta és $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\varphi_{tt}(x,t)=c^2f''(x-ct)+cg''(x+ct)$.",
+            "defensa": "La igualtat se segueix algebraicament de la fórmula immediatament anterior perquè $(-c)^2=c^2$. Així, la defensa del pas algebraic aguanta, però la conclusió conserva el factor incorrecte del càlcul anterior.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La simplificació de $(-c)^2$ és correcta, però el resultat hereta l'omissió anterior d'un factor $c$ en el terme amb $g''$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10448,
+              "input_tokens": 4257,
+              "output_tokens": 1178,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5126,
+              "input_tokens": 2658,
+              "output_tokens": 580,
+              "cached_tokens": 2448
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Derivant novament respecte de $t$, resulta $\\varphi_{tt}(x,t)=(-c)^2f''(x-ct)+cg''(x+ct)$.",
+                "defensa": "En derivar $cg'(x+ct)$ respecte de $t$, el factor exterior $c$ es conserva i la regla de la cadena aporta un altre factor $c$: $\\frac{\\partial}{\\partial t}[cg'(x+ct)]=c\\,g''(x+ct)\\,c=c^2g''(x+ct)$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta un factor $c$ en el segon sumand. La derivada correcta és $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\varphi_{tt}(x,t)=c^2f''(x-ct)+cg''(x+ct)$.",
+                "defensa": "La igualtat se segueix algebraicament de la fórmula immediatament anterior perquè $(-c)^2=c^2$. Així, la defensa del pas algebraic aguanta, però la conclusió conserva el factor incorrecte del càlcul anterior.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La simplificació de $(-c)^2$ és correcta, però el resultat hereta l'omissió anterior d'un factor $c$ en el terme amb $g''$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1508,
+              "input_tokens": 1146,
+              "output_tokens": 88,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas deriva per segona vegada respecte de $t$, i és típic oblidar aplicar de nou la regla de la cadena al terme $cg'(x+ct)$, deixant un sol factor $c$ en lloc de $c^2$. Un alumne que segueix aquest fil podria escriure exactament això.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6957,
+              "input_tokens": 4257,
+              "output_tokens": 799,
+              "cached_tokens": 4254
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3311,
+              "input_tokens": 2665,
+              "output_tokens": 346,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\varphi_{tt}(x,t)=-c^2f''(x-ct)+c^2g''(x+ct)$",
+                "defensa": "En derivar el primer terme, $\\frac{\\partial}{\\partial t}[-cf'(x-ct)]=-c\\,f''(x-ct)(-c)=c^2f''(x-ct)$. Els dos factors negatius es cancel·len. Per tant, la defensa del signe negatiu no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El primer sumand de la segona derivada té el signe incorrecte. La derivada correcta és $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$. La repetició posterior de la mateixa fórmula forma part del mateix error."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1886,
+              "input_tokens": 1156,
+              "output_tokens": 82,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas deriva per segona vegada i l'alumne pot conservar erròniament el signe negatiu de $-cf'(x-ct)$, oblidant que la regla de la cadena aporta un altre factor $-c$. És un error de signe molt típic en aquest càlcul.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7255,
+              "input_tokens": 4256,
+              "output_tokens": 888,
+              "cached_tokens": 4130
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4323,
+              "input_tokens": 2665,
+              "output_tokens": 466,
+              "cached_tokens": 2662
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Derivant novament respecte de $t$, resulta $\\varphi_{tt}(x,t)=-c^2f''(x-ct)+c^2g''(x+ct)$. Per tant, $\\varphi_{tt}(x,t)=-c^2f''(x-ct)+c^2g''(x+ct)$.",
+                "defensa": "En derivar el primer terme, $\\frac{\\partial}{\\partial t}[-cf'(x-ct)]=-c\\,f''(x-ct)(-c)=c^2f''(x-ct)$. Per al segon terme, $\\frac{\\partial}{\\partial t}[cg'(x+ct)]=c\\,g''(x+ct)c=c^2g''(x+ct)$. Per tant, la defensa del signe negatiu davant de $f''$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha oblidat que els dos factors negatius del primer sumand es multipliquen: el factor exterior $-c$ i la derivada interior $-c$. La fórmula correcta és $\\varphi_{tt}(x,t)=c^2f''(x-ct)+c^2g''(x+ct)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1851,
+              "input_tokens": 1156,
+              "output_tokens": 93,
+              "cached_tokens": 1153
+            },
+            "judici": {
+              "motiu": "El pas havia de tornar a aplicar la regla de la cadena a $-cf'(x-ct)$, i és molt típic conservar erròniament el signe negatiu sense multiplicar pel factor intern $-c$. Un alumne pot escriure exactament $-c^2f''(x-ct)$ en aquesta segona derivació.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades respecte de x",
+      "pas": "derivades_x",
+      "fragments": [
+        "Com que $\\frac{\\partial}{\\partial x}(x-ct)=\\frac{\\partial}{\\partial x}(x+ct)=1$, la regla de la cadena dona $\\varphi_x(x,t)=f'(x-ct)+g'(x+ct)$.",
+        "Derivant una altra vegada respecte de $x$, obtenim $\\varphi_{xx}(x,t)=f''(x-ct)+g''(x+ct)$. Així, $\\varphi_{xx}=f''(x-ct)+g''(x+ct)$."
+      ]
+    },
+    {
+      "titol": "Substituir a l'equació",
+      "pas": "substituir",
+      "fragments": [
+        "Substituïm les derivades calculades en el membre esquerre de l'equació: $\\frac{1}{c^2}\\varphi_{tt}-\\varphi_{xx}=\\frac{1}{c^2}\\left(c^2f''(x-ct)+c^2g''(x+ct)\\right)-\\left(f''(x-ct)+g''(x+ct)\\right)$.",
+        "Simplificant, queda $f''(x-ct)+g''(x+ct)-f''(x-ct)-g''(x+ct)=0$. Per tant, $\\varphi$ satisfà l'equació d'ones $\\frac{1}{c^2}\\frac{\\partial^2\\varphi}{\\partial t^2}-\\frac{\\partial^2\\varphi}{\\partial x^2}=0$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la regla de la cadena, calcula totes les derivades parcials de segon ordre i verifica per substitució que el membre esquerre de l'equació d'ones és zero.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3740,
+          "input_tokens": 2058,
+          "output_tokens": 492,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1431,
+          "input_tokens": 2287,
+          "output_tokens": 69,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447356.5675573
+}

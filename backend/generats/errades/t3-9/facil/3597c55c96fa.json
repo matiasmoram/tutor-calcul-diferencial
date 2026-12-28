@@ -1,0 +1,108 @@
+{
+  "id": "3597c55c96fa",
+  "exercici": "t3-9",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat",
+      "pas": "continuitat",
+      "fragments": [
+        "La funció real $r(t)=\\sqrt[3]{t}$ és contínua a tot $\\mathbb{R}$, també per a valors negatius. Com que les projeccions $(x,y)\\mapsto x$ i $(x,y)\\mapsto y$ són contínues, també ho són $(x,y)\\mapsto \\sqrt[3]{x}$ i $(x,y)\\mapsto \\sqrt[3]{y}$.",
+        "Per l'àlgebra de funcions contínues, el producte $f(x,y)=\\sqrt[3]{x}\\sqrt[3]{y}=\\sqrt[3]{xy}$ és continu. Per tant, $f$ és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Punts fora dels eixos",
+      "pas": "fora_eixos",
+      "fragments": [
+        "Considerem l'obert $\\Omega=\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$. En aquest conjunt existeixen les derivades parcials i són $\\frac{\\partial f}{\\partial x}(x,y)=\\frac13x^{-2/3}y^{1/3}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac13x^{1/3}y^{-2/3}$.",
+        "Aquestes dues parcials són contínues a $\\Omega$, de manera que el Teorema 18 del Tema 3 implica que $f$ és diferenciable en tots els punts de $\\Omega$. Així, per a qualsevol $u=(u_1,u_2)\\neq(0,0)$, existeix $D_uf(x,y)=\\frac13x^{-2/3}y^{1/3}u_1+\\frac13x^{1/3}y^{-2/3}u_2$ quan $xy\\neq0$."
+      ],
+      "fragments_errats": [
+        "Considerem l'obert $\\Omega=\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$. En aquest conjunt existeixen les derivades parcials i, derivant $f(x,y)=(xy)^{1/3}$, són $\\frac{\\partial f}{\\partial x}(x,y)=\\frac13(xy)^{-2/3}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac13(xy)^{-2/3}$.",
+        "Aquestes dues parcials són contínues a $\\Omega$, de manera que el Teorema 18 del Tema 3 implica que $f$ és diferenciable en tots els punts de $\\Omega$. Així, per a qualsevol $u=(u_1,u_2)\\neq(0,0)$, existeix $D_uf(x,y)=\\frac13(xy)^{-2/3}(u_1+u_2)$ quan $xy\\neq0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\frac{\\partial f}{\\partial x}(x,y)=\\frac13(xy)^{-2/3}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac13(xy)^{-2/3}$",
+        "inici": 151,
+        "fi": 264,
+        "tipus": "calcul",
+        "explicacio": "Falta la derivada de la funció interior $xy$, que és $y$ respecte de $x$ i $x$ respecte de $y$. Per exemple, $f(x,8)=2\\sqrt[3]{x}$, de manera que $\\frac{\\partial f}{\\partial x}(1,8)=\\frac23$, mentre que la fórmula escrita dona $\\frac13\\cdot8^{-2/3}=\\frac1{12}$. Que $f$ sigui diferenciable a $\\Omega$ és cert, però les fórmules de les derivades són falses.",
+        "correccio": "Cal escriure $\\frac{\\partial f}{\\partial x}=\\frac13(xy)^{-2/3}y=\\frac13x^{-2/3}y^{1/3}$ i $\\frac{\\partial f}{\\partial y}=\\frac13(xy)^{-2/3}x=\\frac13x^{1/3}y^{-2/3}$, i per tant $D_uf(x,y)=\\frac13x^{-2/3}y^{1/3}u_1+\\frac13x^{1/3}y^{-2/3}u_2$.",
+        "pista": "Fixa un valor concret de $y$, escriu $f$ com a funció només de $x$ i deriva-la. Compara el resultat amb el que dona aquest pas per a aquell valor de $y$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial f}{\\partial x}(x,y)=\\frac13(xy)^{-2/3}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac13(xy)^{-2/3}$",
+            "gravetat": "error",
+            "explicacio": "Falta la derivada de la funció interior $xy$, que és $y$ respecte de $x$ i $x$ respecte de $y$. Per exemple, $f(x,8)=2\\sqrt[3]{x}$, de manera que $\\frac{\\partial f}{\\partial x}(1,8)=\\frac23$, mentre que la fórmula escrita dona $\\frac13\\cdot8^{-2/3}=\\frac1{12}$. Que $f$ sigui diferenciable a $\\Omega$ és cert, però les fórmules de les derivades són falses."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Direccionals a l'origen",
+      "pas": "origen",
+      "fragments": [
+        "Per a una direcció $u=(u_1,u_2)\\neq(0,0)$, la Definició 1 del Tema 3 dona $\\frac{f(tu)-f(0,0)}{t}=\\frac{\\sqrt[3]{tu_1}\\sqrt[3]{tu_2}}{t}=\\sqrt[3]{u_1u_2}\\,t^{-1/3}$.",
+        "Si $u_1u_2\\neq0$, aquest quocient no té límit finit quan $t\\to0$. Si $u_1u_2=0$, en canvi, $f(tu)=0$ per a tot $t$ i el quocient és igual a $0$.",
+        "Per tant, a l'origen la derivada direccional existeix exactament en les direccions dels eixos i val $D_uf(0,0)=0$; en particular, $\\frac{\\partial f}{\\partial x}(0,0)=\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "Direccionals als altres punts dels eixos",
+      "pas": "eixos",
+      "fragments": [
+        "Siguin $(x_0,0)$ amb $x_0\\neq0$ i $u=(u_1,u_2)\\neq(0,0)$. Com que $f(x_0,0)=0$, tenim $\\frac{f(x_0+tu_1,tu_2)-f(x_0,0)}{t}=(x_0+tu_1)^{1/3}u_2^{1/3}t^{-2/3}$.",
+        "Si $u_2\\neq0$, el factor $(x_0+tu_1)^{1/3}u_2^{1/3}$ tendeix al nombre no nul $x_0^{1/3}u_2^{1/3}$, mentre que $t^{-2/3}\\to+\\infty$; per tant, no hi ha límit finit. Si $u_2=0$, tota la recta queda sobre l'eix horitzontal i el quocient és $0$.",
+        "Anàlogament, en un punt $(0,y_0)$ amb $y_0\\neq0$, el quocient és $u_1^{1/3}(y_0+tu_2)^{1/3}t^{-2/3}$, que només té límit finit si $u_1=0$. Així, a $(x_0,0)$ només existeixen les direccionals horitzontals i a $(0,y_0)$ només les verticals, i en tots dos casos valen $0$."
+      ]
+    },
+    {
+      "titol": "Diferenciabilitat als eixos",
+      "pas": "diferenciabilitat_eixos",
+      "fragments": [
+        "Per la Proposició 9 del Tema 3, si $f$ fos diferenciable en un punt, hi existirien totes les derivades direccionals. A l'origen falla qualsevol direcció amb $u_1u_2\\neq0$, i als altres punts dels eixos falla qualsevol direcció no paral·lela a l'eix corresponent.",
+        "En conseqüència, $f$ no és diferenciable en cap punt de $\\{(x,y):xy=0\\}$, encara que a l'origen existeixin les dues derivades parcials. Per tant, $f$ és diferenciable exactament en $\\{(x,y)\\in\\mathbb{R}^2:xy\\neq0\\}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa, rigorosa i coincideix amb la solució de referència: estableix la continuïtat a tot \\(\\mathbb{R}^2\\), estudia correctament les derivades direccionals tant fora com sobre els eixos, i conclou justificadament que \\(f\\) és diferenciable exactament quan \\(xy\\neq0\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 11964,
+          "input_tokens": 3871,
+          "output_tokens": 1633,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3825,
+          "input_tokens": 4775,
+          "output_tokens": 372,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447119.8058126
+}

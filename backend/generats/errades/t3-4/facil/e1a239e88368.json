@@ -1,0 +1,91 @@
+{
+  "id": "e1a239e88368",
+  "exercici": "t3-4",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Quocient incremental per a f",
+      "pas": "plantejar_f",
+      "fragments": [
+        "Per a una direcció $u=(u_1,u_2)\\neq(0,0)$ i $t\\neq0$, la definició de derivada direccional dona $\\frac{f(tu)-f(0,0)}{t}=\\frac{1}{t}\\left(\\frac{2t^2u_1u_2}{t^2(u_1^2+u_2^2)}-1\\right)$. Com que $f(0,0)=1$, resulta $\\frac{f(tu)-f(0,0)}{t}=\\frac{1}{t}\\left(\\frac{2u_1u_2}{u_1^2+u_2^2}-1\\right)=-\\frac{1}{t}\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$.",
+        "Per tant, el quocient incremental és $-\\frac{(u_1-u_2)^2}{t(u_1^2+u_2^2)}$."
+      ]
+    },
+    {
+      "titol": "Decidir les direccions per a f",
+      "pas": "direccions_f",
+      "fragments": [
+        "Aquest quocient és de la forma $C/t$, on $C=-\\frac{(u_1-u_2)^2}{u_1^2+u_2^2}$, i només té límit finit quan $C=0$. Això equival a $(u_1-u_2)^2=0$, és a dir, $u_1=u_2$.",
+        "Si $u_1=u_2$, el quocient incremental és idènticament zero i, per tant, $D_uf(0,0)=0$. Si $u_1\\neq u_2$, els límits laterals són infinits de signes oposats, de manera que la derivada direccional no existeix; en particular, tampoc no existeixen les derivades parcials.",
+        "Així, $f$ només té derivada direccional per als vectors $u=(a,a)$ amb $a\\neq0$, que corresponen a la bisectriu $y=x$ en tots dos sentits, i en aquestes direccions val $D_uf(0,0)=0$."
+      ]
+    },
+    {
+      "titol": "Derivades direccionals de g",
+      "pas": "direccions_g",
+      "fragments": [
+        "Per a qualsevol direcció $u=(u_1,u_2)\\neq(0,0)$, com que $g(0,0)=0$, tenim $\\frac{g(tu)-g(0,0)}{t}=\\frac{1}{t}\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{u_1^3}{u_1^2+u_2^2}$ per a $t\\neq0$. Aquesta expressió és independent de $t$, de manera que el límit existeix per a tota direcció no nul·la.",
+        "Per tant, $g$ té derivades direccionals en totes les direccions i $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$; si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i queda $D_ug(0,0)=u_1^3$."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol direcció $u=(u_1,u_2)\\neq(0,0)$, com que $g(0,0)=0$, tenim $\\frac{g(tu)-g(0,0)}{t}=\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{t\\,u_1^3}{u_1^2+u_2^2}$ per a $t\\neq0$. Aquesta expressió tendeix a $0$ quan $t\\to0$, de manera que el límit existeix per a tota direcció no nul·la.",
+        "Per tant, $g$ té derivades direccionals en totes les direccions i $D_ug(0,0)=0$ per a tot $u\\neq(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$\\frac{g(tu)-g(0,0)}{t}=\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{t\\,u_1^3}{u_1^2+u_2^2}$",
+        "inici": 75,
+        "fi": 162,
+        "tipus": "calcul",
+        "explicacio": "L'expressió $\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}$ és $g(tu)$; per obtenir el quocient incremental encara s'ha de dividir per $t$. Per exemple, en la direcció $u=(1,0)$ es té $g(t,0)=t$ i el quocient val $1$, de manera que $D_{(1,0)}g(0,0)=1$, no $0$.",
+        "correccio": "Cal escriure $\\frac{g(tu)-g(0,0)}{t}=\\frac1t\\cdot\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{u_1^3}{u_1^2+u_2^2}$, que no depèn de $t$. Per tant, $D_ug(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$.",
+        "pista": "Tria una direcció concreta $u$, calcula primer $g(tu)$ i després, a part, el quocient incremental. Compara cada expressió amb les del pas."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{g(tu)-g(0,0)}{t}=\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}=\\frac{t\\,u_1^3}{u_1^2+u_2^2}$",
+            "gravetat": "error",
+            "explicacio": "L'expressió $\\frac{t^3u_1^3}{t^2(u_1^2+u_2^2)}$ és $g(tu)$; per obtenir el quocient incremental encara s'ha de dividir per $t$. Per exemple, en la direcció $u=(1,0)$ es té $g(t,0)=t$ i el quocient val $1$, de manera que $D_{(1,0)}g(0,0)=1$, no $0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Aplica adequadament la definició de derivada direccional, té en compte que $f(0,0)=1$, determina exactament les direccions admissibles per a $f$ i calcula correctament les derivades direccionals de $g$ en totes les direccions no nul·les.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5991,
+          "input_tokens": 2242,
+          "output_tokens": 831,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1444,
+          "input_tokens": 2742,
+          "output_tokens": 95,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447066.5629432
+}

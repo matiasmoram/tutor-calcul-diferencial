@@ -1,0 +1,249 @@
+{
+  "id": "499f3452e775",
+  "exercici": "t4-14a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Determinant jacobià",
+      "pas": "jacobia",
+      "fragments": [
+        "Les components de $F(x,y)=(x+f(y),y+f(x))$ són de classe $\\mathcal{C}^1$, ja que $f\\in\\mathcal{C}^1(\\mathbb{R})$. La seva matriu jacobiana és $JF(x,y)=\\begin{pmatrix}1&f'(y)\\\\ f'(x)&1\\end{pmatrix}$.",
+        "Així, $\\det JF(x,y)=1-f'(x)f'(y)\\geq 1-|f'(x)|\\,|f'(y)|\\geq 1-k^2>0$. Per tant, $F\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i el seu determinant jacobià és positiu en tot punt."
+      ]
+    },
+    {
+      "titol": "Injectivitat global",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $F(x,y)=F(x',y')$. Igualant les dues coordenades obtenim $x-x'=f(y')-f(y)$ i $y-y'=f(x')-f(x)$.",
+        "Pel teorema del valor mitjà i la fita $|f'|\\leq k$, per a qualssevol $s,t\\in\\mathbb{R}$ es compleix $|f(s)-f(t)|\\leq k|s-t|$. En conseqüència, $|x-x'|\\leq k|y-y'|=k|f(x')-f(x)|\\leq k^2|x-x'|$.",
+        "Com que $k^2<1$, la desigualtat anterior implica $|x-x'|=0$, de manera que $x=x'$. Aleshores $y-y'=f(x')-f(x)=0$ i, per tant, $F$ és injectiva."
+      ]
+    },
+    {
+      "titol": "Exhaustivitat",
+      "pas": "exhaustivitat",
+      "fragments": [
+        "Fixem $(u,v)\\in\\mathbb{R}^2$. El sistema $F(x,y)=(u,v)$ equival a $x+f(y)=u$ i $y+f(x)=v$, d'on $y=v-f(x)$ i $x=u-f(v-f(x))$.",
+        "Definim $\\varphi:\\mathbb{R}\\to\\mathbb{R}$ per $\\varphi(x)=u-f(v-f(x))$. Per la regla de la cadena, $\\varphi'(x)=f'(v-f(x))f'(x)$ i, per tant, $|\\varphi'(x)|\\leq k^2<1$.",
+        "El teorema del valor mitjà dona $|\\varphi(x)-\\varphi(z)|\\leq k^2|x-z|$; si $k=0$, també podem prendre qualsevol constant de $(0,1)$. Així, $\\varphi$ és contractiva sobre l'espai complet $\\mathbb{R}$ i el teorema del punt fix assegura que existeix un únic $x^*$ tal que $\\varphi(x^*)=x^*$.",
+        "Prenent $y^*=v-f(x^*)$, tenim $y^*+f(x^*)=v$ i, com que $x^*=u-f(y^*)$, també $x^*+f(y^*)=u$. Per tant, $F(x^*,y^*)=(u,v)$ i $F$ és exhaustiva."
+      ]
+    },
+    {
+      "titol": "La inversa global és $\\mathcal{C}^1$",
+      "pas": "regularitat_inversa",
+      "fragments": [
+        "Com que $F$ és injectiva i exhaustiva, és bijectiva i existeix una inversa global $F^{-1}:\\mathbb{R}^2\\to\\mathbb{R}^2$. A més, per a tot $a\\in\\mathbb{R}^2$ tenim $\\det JF(a)>0$.",
+        "Donat $(u_0,v_0)=F(a)$, el teorema de la funció inversa proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ tals que $F|_U:U\\to V$ té una inversa de classe $\\mathcal{C}^1$. Per la injectivitat global de $F$, aquesta inversa local coincideix amb la restricció $F^{-1}|_V$.",
+        "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^1$ en un entorn de cada punt de $\\mathbb{R}^2$. Per tant, $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i $F$ és un difeomorfisme $\\mathcal{C}^1$ de $\\mathbb{R}^2$ en $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Com que $F$ és injectiva i exhaustiva, és bijectiva i existeix una inversa global $F^{-1}:\\mathbb{R}^2\\to\\mathbb{R}^2$. A més, per a tot $a\\in\\mathbb{R}^2$ tenim $\\det JF(a)>0$.",
+        "Donat $(u_0,v_0)=F(a)$, el teorema de la funció inversa aplicat a $F^{-1}$ proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ tals que $F|_U:U\\to V$ té una inversa de classe $\\mathcal{C}^1$. Per la injectivitat global de $F$, aquesta inversa local coincideix amb la restricció $F^{-1}|_V$.",
+        "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^1$ en un entorn de cada punt de $\\mathbb{R}^2$. Per tant, $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i $F$ és un difeomorfisme $\\mathcal{C}^1$ de $\\mathbb{R}^2$ en $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 11,
+        "cita": "el teorema de la funció inversa aplicat a $F^{-1}$ proporciona oberts",
+        "inici": 24,
+        "fi": 93,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "En aquest punt només se sap que $F^{-1}$ existeix, però encara no que sigui diferenciable ni de classe $\\mathcal{C}^1$, que és justament allò que es vol demostrar. A més, aplicar el teorema a $F^{-1}$ donaria la regularitat de la seva inversa local, és a dir, de $F$, i no la de $F^{-1}$. La conclusió que $F^{-1}$ és de classe $\\mathcal{C}^1$ és certa, però s'obté aplicant el teorema a $F$.",
+        "correccio": "Cal aplicar el teorema de la funció inversa a $F$ en el punt $a$, perquè $F\\in\\mathcal{C}^1$ i $\\det JF(a)\\neq 0$.",
+        "pista": "Rellegeix l'enunciat del teorema de la funció inversa i fes una llista de les hipòtesis que exigeix sobre l'aplicació a la qual s'aplica. Compara-les amb les propietats que ja s'han demostrat per a cadascuna de les aplicacions que apareixen en aquest pas."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració és essencialment correcta, però conté una aplicació circular del teorema de la funció inversa: cal aplicar-lo a $F$ en cada punt $a$, no a $F^{-1}$. Amb aquesta substitució, les inverses locals coincideixen amb les restriccions de la inversa global i la conclusió és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "el teorema de la funció inversa aplicat a $F^{-1}$ proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ tals que $F|_U:U\\to V$ té una inversa de classe $\\mathcal{C}^1$",
+            "defensa": "Ja se sap que $F$ és bijectiva i de classe $\\mathcal{C}^1$, però encara no s'ha demostrat que $F^{-1}$ sigui diferenciable ni de classe $\\mathcal{C}^1$, i tampoc no es disposa del seu jacobià. Per tant, no es poden verificar les hipòtesis del teorema de la funció inversa per a $F^{-1}$. A més, aplicar-lo a $F^{-1}$ produiria localment una inversa de $F^{-1}$, no directament la inversa local de $F|_U$ descrita. La conclusió indicada sí que s'obté aplicant el teorema a $F$ en el punt $a$, ja que $F\\in\\mathcal{C}^1$ i $\\det JF(a)\\ne0$. La defensa de l'aplicació escrita no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "El teorema de la funció inversa s'ha d'aplicar a $F$, no a $F^{-1}$. Aplicar-lo a $F^{-1}$ és circular, perquè precisament encara s'està demostrant la regularitat de $F^{-1}$ i no se'n coneix la diferenciabilitat ni la invertibilitat del jacobià. Substituint «$F^{-1}$» per «$F$», la resta del pas queda correctament justificada."
+          },
+          {
+            "fragment": 3,
+            "cita": "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^1$ en un entorn de cada punt de $\\mathbb{R}^2$.",
+            "defensa": "Si el fragment anterior hagués aplicat correctament el teorema a $F$, per a cada $(u_0,v_0)=F(a)$ s'obtindria un entorn $V$ on la inversa local de $F$ és de classe $\\mathcal{C}^1$; la injectivitat global faria que aquesta inversa local coincidís amb $F^{-1}|_V$. Així, la conclusió seria correcta. Tal com està escrit, però, depèn de l'aplicació no justificada del teorema a $F^{-1}$. La defensa aguanta només després de corregir l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió és matemàticament certa, però en el text hereta la manca de justificació del fragment 2. Un cop s'aplica el teorema de la funció inversa a $F$ en lloc de $F^{-1}$, tant aquesta afirmació com la conclusió final que $F$ és un difeomorfisme queden justificades."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19522,
+              "input_tokens": 6896,
+              "output_tokens": 2146,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8603,
+              "input_tokens": 5596,
+              "output_tokens": 1049,
+              "cached_tokens": 4488
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el teorema de la funció inversa aplicat a $F^{-1}$ proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ tals que $F|_U:U\\to V$ té una inversa de classe $\\mathcal{C}^1$",
+                "defensa": "Ja se sap que $F$ és bijectiva i de classe $\\mathcal{C}^1$, però encara no s'ha demostrat que $F^{-1}$ sigui diferenciable ni de classe $\\mathcal{C}^1$, i tampoc no es disposa del seu jacobià. Per tant, no es poden verificar les hipòtesis del teorema de la funció inversa per a $F^{-1}$. A més, aplicar-lo a $F^{-1}$ produiria localment una inversa de $F^{-1}$, no directament la inversa local de $F|_U$ descrita. La conclusió indicada sí que s'obté aplicant el teorema a $F$ en el punt $a$, ja que $F\\in\\mathcal{C}^1$ i $\\det JF(a)\\ne0$. La defensa de l'aplicació escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció inversa s'ha d'aplicar a $F$, no a $F^{-1}$. Aplicar-lo a $F^{-1}$ és circular, perquè precisament encara s'està demostrant la regularitat de $F^{-1}$ i no se'n coneix la diferenciabilitat ni la invertibilitat del jacobià. Substituint «$F^{-1}$» per «$F$», la resta del pas queda correctament justificada."
+              },
+              {
+                "fragment": 3,
+                "cita": "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^1$ en un entorn de cada punt de $\\mathbb{R}^2$.",
+                "defensa": "Si el fragment anterior hagués aplicat correctament el teorema a $F$, per a cada $(u_0,v_0)=F(a)$ s'obtindria un entorn $V$ on la inversa local de $F$ és de classe $\\mathcal{C}^1$; la injectivitat global faria que aquesta inversa local coincidís amb $F^{-1}|_V$. Així, la conclusió seria correcta. Tal com està escrit, però, depèn de l'aplicació no justificada del teorema a $F^{-1}$. La defensa aguanta només després de corregir l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió és matemàticament certa, però en el text hereta la manca de justificació del fragment 2. Un cop s'aplica el teorema de la funció inversa a $F$ en lloc de $F^{-1}$, tant aquesta afirmació com la conclusió final que $F$ és un difeomorfisme queden justificades."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3501,
+              "input_tokens": 2199,
+              "output_tokens": 301,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar el teorema de la funció inversa a $F$, aprofitant que $F\\in\\mathcal{C}^1$ i que $\\det JF(a)\\neq 0$, per deduir la regularitat local de $F^{-1}$. És força plausible que un alumne l'apliqui erròniament a $F^{-1}$ perquè aquesta és la funció la regularitat de la qual vol provar, tot caient en un raonament circular.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7494,
+              "input_tokens": 6890,
+              "output_tokens": 717,
+              "cached_tokens": 6887
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5861,
+              "input_tokens": 5589,
+              "output_tokens": 594,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per l'exhaustivitat global de $F$, aquesta inversa local coincideix amb la restricció $F^{-1}|_V$.",
+                "defensa": "La coincidència és certa en aquest cas: per a cada $q\\in V$, la inversa local dona un punt $p\\in U$ amb $F(p)=q$, i la inversa global també dona l'únic punt amb aquesta imatge. Com que ja s'ha demostrat que $F$ és injectiva, tots dos punts coincideixen. Per tant, la defensa de la conclusió aguanta, però no gràcies a l'exhaustivitat per si sola.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "S'atribueix incorrectament la coincidència entre la inversa local i la inversa global a l'exhaustivitat. L'exhaustivitat només garanteix l'existència d'antiimatges; és la injectivitat global la que en garanteix la unicitat i, per tant, la coincidència. Com que la injectivitat ja està demostrada i la conclusió és correcta, és una manca menor de precisió en la justificació."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3974,
+              "input_tokens": 2201,
+              "output_tokens": 308,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que la inversa local i la inversa global assignen a cada punt de $V$ la mateixa antiimatge; això depèn de la unicitat garantida per la injectivitat, no pas de l'exhaustivitat. Confondre existència d'antiimatges amb unicitat és un error conceptual força habitual en aquest punt.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error declarat al fragment 2 («Per l'exhaustivitat global de $F$, aquesta inversa local coincideix amb la restricció $F^{-1}|_V$.») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23793,
+              "input_tokens": 6890,
+              "output_tokens": 2392,
+              "cached_tokens": 6755
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5774,
+              "input_tokens": 5588,
+              "output_tokens": 517,
+              "cached_tokens": 4488
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^2$ en un entorn de cada punt de $\\mathbb{R}^2$.",
+                "defensa": "El teorema de la funció inversa conserva la regularitat disponible: com que només se sap que $F\\in\\mathcal{C}^1$, permet concloure que la inversa local és $\\mathcal{C}^1$, no $\\mathcal{C}^2$. No hi ha cap hipòtesi que asseguri que $f$, i per tant $F$, sigui de classe $\\mathcal{C}^2$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'afirma una regularitat superior a la justificada. Del fragment 2 només es dedueix que $F^{-1}$ és localment de classe $\\mathcal{C}^1$. La conclusió posterior $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ sí que és correcta i se segueix directament del fragment 2, de manera que no hereta aquest error."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3998,
+              "input_tokens": 2189,
+              "output_tokens": 359,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de traslladar la regularitat \\(\\mathcal{C}^1\\) de les inverses locals a la inversa global. Escriure \\(\\mathcal{C}^2\\) és un augment arbitrari de regularitat que no es necessita i que un alumne difícilment introduiria seguint aquest fil, sobretot perquè tot seguit conclou només \\(\\mathcal{C}^1\\).",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («és de classe $\\mathcal{C}^2$ en un entorn de cada punt») és artificial: El pas havia de traslladar la regularitat \\(\\mathcal{C}^1\\) de les inverses locals a la inversa global. Escriure \\(\\mathcal{C}^2\\) és un augment arbitrari de regularitat que no es necessita i que un alumne difícilment introduiria seguint aquest fil, sobretot perquè tot seguit conclou només \\(\\mathcal{C}^1\\). Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Calcula adequadament el jacobià i en prova la no-degeneració, demostra la injectivitat mitjançant el teorema del valor mitjà, estableix l'exhaustivitat aplicant correctament el teorema del punt fix i justifica la regularitat de la inversa global amb el teorema de la funció inversa.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8228,
+          "input_tokens": 4105,
+          "output_tokens": 1228,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2858,
+          "input_tokens": 4916,
+          "output_tokens": 217,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447257.8171928
+}

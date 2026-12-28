@@ -1,0 +1,240 @@
+{
+  "id": "28d9ae264a55",
+  "exercici": "t4-7d",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Injectivitat a A",
+      "pas": "injectivitat",
+      "fragments": [
+        "Si $(x,y)\\in A$ i $F(x,y)=(u,v)$, aleshores $u=x^2y\\neq0$ i $v=xy^2\\neq0$. Així, podem calcular $\\frac{u^2}{v}=\\frac{x^4y^2}{xy^2}=x^3$ i $\\frac{v^2}{u}=\\frac{x^2y^4}{x^2y}=y^3$.",
+        "Com que l'aplicació $t\\mapsto t^3$ és injectiva a $\\mathbb{R}$, els valors $x$ i $y$ queden determinats de manera única per $(u,v)$. Per tant, $F|_A$ és injectiva."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)\\in A$ i $F(x,y)=(u,v)$, aleshores $u=x^2y\\neq0$ i $v=xy^2\\neq0$. Així, podem calcular $\\frac{u^2}{v}=\\frac{x^4y^2}{xy^2}=x^3$ i $\\frac{v^2}{u}=\\frac{x^2y^4}{x^2y}=y^3$.",
+        "Com que l'aplicació $t\\mapsto t^3$ és surjectiva a $\\mathbb{R}$, els valors $x$ i $y$ queden determinats de manera única per $(u,v)$. Per tant, $F|_A$ és injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l'aplicació $t\\mapsto t^3$ és surjectiva",
+        "inici": 8,
+        "fi": 48,
+        "tipus": "logica",
+        "explicacio": "La surjectivitat només afirma que cada nombre real té alguna antiimatge, però no que aquesta sigui única. Per exemple, $t\\mapsto t^3-t$ és surjectiva a $\\mathbb{R}$ i pren el valor $0$ en $-1$, $0$ i $1$. La conclusió que $F|_A$ és injectiva és certa, però perquè $t\\mapsto t^3$ és injectiva.",
+        "correccio": "Ha de dir que l'aplicació $t\\mapsto t^3$ és injectiva a $\\mathbb{R}$ i que, per això, $x$ i $y$ queden determinats de manera única.",
+        "pista": "Escriu amb quantificadors què significa que un valor quedi determinat de manera única per la seva imatge. Després compara-ho amb les definicions de les propietats esmentades en aquest pas."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del fragment 1 és correcte. Al fragment 2 s'invoca surjectivitat quan la propietat necessària per obtenir unicitat és la injectivitat de la funció cúbica.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que l'aplicació $t\\mapsto t^3$ és surjectiva a $\\mathbb{R}$, els valors $x$ i $y$ queden determinats de manera única per $(u,v)$.",
+            "defensa": "En aquest cas concret, cada nombre real té efectivament una única arrel cúbica real, perquè $t\\mapsto t^3$ és bijectiva (en particular, injectiva). Per tant, les igualtats $x^3=u^2/v$ i $y^3=v^2/u$ sí que determinen únicament $x$ i $y$. Tanmateix, la propietat invocada, la surjectivitat, només garanteix l'existència de preimatges, no la seva unicitat. La defensa no aguanta com a deducció escrita.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "La unicitat no se segueix de la surjectivitat. Cal usar que $t\\mapsto t^3$ és injectiva (o estrictament creixent), i aleshores concloure que $x=\\sqrt[3]{u^2/v}$ i $y=\\sqrt[3]{v^2/u}$ són únics. La conclusió d'injectivitat de $F|_A$ és certa, però l'argument donat no la justifica."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19612,
+              "input_tokens": 6714,
+              "output_tokens": 2120,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6628,
+              "input_tokens": 4919,
+              "output_tokens": 676,
+              "cached_tokens": 4639
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{u^2}{v}=\\frac{x^4y^2}{xy^2}=x^3y$",
+                "defensa": "Com que $x,y\\neq0$, es pot simplificar el quocient. Però $\\frac{x^4y^2}{xy^2}=x^{4-1}y^{2-2}=x^3$, no $x^3y$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La simplificació és incorrecta: sobra el factor $y$. La identitat correcta és $\\frac{u^2}{v}=x^3$."
+              },
+              {
+                "fragment": 2,
+                "cita": "com que $y\\neq0$, $x$ queda determinat per $\\frac{u^2}{v}=x^3y$. Per tant, $F|_A$ és injectiva.",
+                "defensa": "Si s'acceptés la identitat anterior $\\frac{u^2}{v}=x^3y$, un cop determinat $y\\neq0$ tindríem $x^3=\\frac{u^2}{vy}$ i la injectivitat de la funció cúbica determinaria $x$ de manera única. Així, la deducció aguanta condicionada a la igualtat errònia del fragment 1.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La deducció és lògicament correcta a partir de la identitat escrita al fragment 1, però hereta aquella identitat falsa. La prova correcta determina directament $x$ mitjançant $\\frac{u^2}{v}=x^3$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3162,
+              "input_tokens": 1253,
+              "output_tokens": 226,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de simplificar \\(\\frac{x^4y^2}{xy^2}\\), i és versemblant que un alumne cancel·li malament les potències i conservi un factor \\(y\\); a més, la continuació aprofita coherentment aquesta expressió per determinar primer \\(y\\) i després \\(x\\).",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7165,
+              "input_tokens": 6715,
+              "output_tokens": 773,
+              "cached_tokens": 6589
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6042,
+              "input_tokens": 4891,
+              "output_tokens": 615,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $F|_A$ és bijectiva.",
+                "defensa": "Del fragment [1] es dedueix que dos punts d'$A$ amb la mateixa imatge han de tenir les mateixes coordenades, de manera que $F|_A$ és injectiva. També s'hi comprova que $F(A)\\subseteq A$. Tanmateix, no s'ha demostrat que cada $(u,v)\\in A$ tingui una antiimatge. Això exigiria definir $x=\\sqrt[3]{u^2/v}$ i $y=\\sqrt[3]{v^2/u}$ i verificar que $F(x,y)=(u,v)$. A més, si la restricció conserva com a codomini $\\mathbb{R}^2$, no pot ser exhaustiva perquè la seva imatge no conté punts amb alguna coordenada nul·la. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La unicitat de $x$ i $y$ només prova la injectivitat, no l'existència d'una antiimatge per a cada punt del codomini. Per afirmar bijectivitat cal especificar el codomini $A$ i demostrar $F(A)=A$. Si $F|_A$ s'entén com una aplicació $A\\to\\mathbb{R}^2$, l'afirmació de bijectivitat és directament falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4084,
+              "input_tokens": 1205,
+              "output_tokens": 247,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas conclou la injectivitat a partir de la unicitat de les preimatges; afirmar bijectivitat exigiria, a més, demostrar la surjectivitat. És un canvi de conclusió sense cap pas que provi l'existència de preimatges, més que no pas un error natural dins del raonament seguit.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$F|_A$ és bijectiva») és artificial: El pas conclou la injectivitat a partir de la unicitat de les preimatges; afirmar bijectivitat exigiria, a més, demostrar la surjectivitat. És un canvi de conclusió sense cap pas que provi l'existència de preimatges, més que no pas un error natural dins del raonament seguit. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10309,
+              "input_tokens": 6715,
+              "output_tokens": 1095,
+              "cached_tokens": 6589
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5086,
+              "input_tokens": 4891,
+              "output_tokens": 544,
+              "cached_tokens": 4639
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que l'aplicació $t\\mapsto t^3$ és surjectiva a $\\mathbb{R}$, els valors $x$ i $y$ queden determinats de manera única per $(u,v)$.",
+                "defensa": "En aquest cas concret, cada nombre real té efectivament una única arrel cúbica real, perquè $t\\mapsto t^3$ és bijectiva (en particular, injectiva). Per tant, les igualtats $x^3=u^2/v$ i $y^3=v^2/u$ sí que determinen únicament $x$ i $y$. Tanmateix, la propietat invocada, la surjectivitat, només garanteix l'existència de preimatges, no la seva unicitat. La defensa no aguanta com a deducció escrita.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La unicitat no se segueix de la surjectivitat. Cal usar que $t\\mapsto t^3$ és injectiva (o estrictament creixent), i aleshores concloure que $x=\\sqrt[3]{u^2/v}$ i $y=\\sqrt[3]{v^2/u}$ són únics. La conclusió d'injectivitat de $F|_A$ és certa, però l'argument donat no la justifica."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2908,
+              "input_tokens": 1212,
+              "output_tokens": 187,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar la unicitat de $x$ i $y$ a partir dels seus cubs, cosa que requereix injectivitat. Confondre injectivitat amb surjectivitat en justificar aquesta unicitat és un error conceptual molt típic.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Imatge i inversa explícita",
+      "pas": "inversa",
+      "fragments": [
+        "De les igualtats anteriors obtenim $x=\\sqrt[3]{\\frac{u^2}{v}}$ i $y=\\sqrt[3]{\\frac{v^2}{u}}$, on considerem l'arrel cúbica real. Per tant, la candidata a inversa és $(F|_A)^{-1}(u,v)=\\left(\\sqrt[3]{\\frac{u^2}{v}},\\sqrt[3]{\\frac{v^2}{u}}\\right)$.",
+        "Per a qualsevol $(u,v)\\in A$, aquestes dues coordenades són no nul·les i, per tant, el punt obtingut pertany a $A$. A més, $x^2y=\\sqrt[3]{\\frac{u^4}{v^2}}\\sqrt[3]{\\frac{v^2}{u}}=\\sqrt[3]{u^3}=u$ i $xy^2=\\sqrt[3]{\\frac{u^2}{v}}\\sqrt[3]{\\frac{v^4}{u^2}}=\\sqrt[3]{v^3}=v$; per tant, $F(A)=A$ i $F|_A:A\\to A$ és bijectiva amb la inversa indicada."
+      ]
+    },
+    {
+      "titol": "Valor exacte i comparació",
+      "pas": "comparar",
+      "fragments": [
+        "Substituint $(u,v)=(4.1,1.9)$ en la fórmula de la inversa, obtenim $F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)=\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)$. Per tant, $F^{-1}(4.1,1.9)\\approx(2.0683,0.9585)$.",
+        "L'aproximació de l'apartat anterior, $(2.0667,0.9583)$, té errors aproximats de $1.6\\cdot10^{-3}$ i $1.3\\cdot10^{-4}$, mentre que la mida de l'increment és $\\lVert(0.1,-0.1)\\rVert=\\sqrt{0.02}\\approx0.14$. Així, els errors són molt més petits que l'increment, d'acord amb el fet que l'error de l'aproximació de primer ordre és $o(\\lVert(0.1,-0.1)\\rVert)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La demostració de la injectivitat, la determinació de la imatge, la verificació explícita de la inversa i el càlcul numèric són correctes. La comparació amb l'aproximació anterior també és coherent; només hi ha un ús impropi del signe d'igualtat en substituir quocients per decimals arrodonits.",
+    "problemes": [
+      {
+        "fragment": 5,
+        "cita": "$F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)=\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)$",
+        "gravetat": "imprecisio",
+        "explicacio": "La segona igualtat no és exacta: $16.81/1.9=8.847368\\ldots$ i $3.61/4.1=0.8804878\\ldots$. Cal escriure-hi $\\approx$ en lloc de $=$. Aquesta imprecisió no altera l'aproximació final indicada."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 13294,
+          "input_tokens": 4244,
+          "output_tokens": 1725,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 12800,
+          "input_tokens": 4749,
+          "output_tokens": 1436,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 5,
+            "cita": "$F^{-1}(4.1,1.9)=\\left(\\sqrt[3]{\\frac{16.81}{1.9}},\\sqrt[3]{\\frac{3.61}{4.1}}\\right)=\\left(\\sqrt[3]{8.8474},\\sqrt[3]{0.8805}\\right)$",
+            "gravetat": "imprecisio",
+            "explicacio": "La segona igualtat no és exacta: $16.81/1.9=8.847368\\ldots$ i $3.61/4.1=0.8804878\\ldots$. Cal escriure-hi $\\approx$ en lloc de $=$. Aquesta imprecisió no altera l'aproximació final indicada."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447406.7082868
+}

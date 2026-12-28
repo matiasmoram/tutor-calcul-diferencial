@@ -1,0 +1,243 @@
+{
+  "id": "766ceea8e80d",
+  "exercici": "t4-20",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Comprovar les hipòtesis del teorema de la funció implícita",
+      "pas": "hipotesis_tfi",
+      "fragments": [
+        "Definim $F(x,y,z)=x^2y+e^x+z$, que és de classe $\\mathcal{C}^\\infty$, i comprovem que $F(0,1,-1)=0+1-1=0$. A més, $\\frac{\\partial F}{\\partial x}(x,y,z)=2xy+e^x$ i $\\frac{\\partial F}{\\partial x}(0,1,-1)=1\\neq 0$.",
+        "Pel teorema de la funció implícita aplicat amb $r=2$, existeixen un entorn obert $\\Omega$ de $(1,-1)$ i una funció $x=x(y,z)\\in\\mathcal{C}^2(\\Omega)$ tal que $x(1,-1)=0$ i $F(x(y,z),y,z)=0$; a més, aquesta funció descriu totes les solucions properes a $(0,1,-1)$. Per tant, l'equació defineix implícitament $x$ com una funció de classe $\\mathcal{C}^2$ —de fet, $\\mathcal{C}^\\infty$— de $(y,z)$ al voltant de $(1,-1)$."
+      ]
+    },
+    {
+      "titol": "Derivades primeres",
+      "pas": "derivades_primeres",
+      "fragments": [
+        "Derivem la identitat $x(y,z)^2y+e^{x(y,z)}+z=0$ respecte de $y$ i obtenim $2x\\,x_y\\,y+x^2+e^x x_y=0$. En $(y,z)=(1,-1)$ tenim $x=0$, de manera que $x_y(1,-1)=0$.",
+        "Derivant la mateixa identitat respecte de $z$, resulta $2x\\,x_z\\,y+e^x x_z+1=0$. En substituir $x(1,-1)=0$ i $y=1$, queda $x_z+1=0$; per tant, $x_z(1,-1)=-1$."
+      ],
+      "fragments_errats": [
+        "Derivem la identitat $x(y,z)^2y+e^{x(y,z)}+z=0$ respecte de $y$ i obtenim $2x\\,x_y\\,y+x^2+e^x x_y=0$. En $(y,z)=(1,-1)$ tenim $x=0$, de manera que $x_y(1,-1)=0$.",
+        "Derivant la mateixa identitat respecte de $z$, resulta $2x_z\\,y+e^x x_z+1=0$. En substituir $x(1,-1)=0$ i $y=1$, queda $3x_z+1=0$; per tant, $x_z(1,-1)=-\\frac{1}{3}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "resulta $2x_z\\,y+e^x x_z+1=0$",
+        "inici": 47,
+        "fi": 76,
+        "tipus": "calcul",
+        "explicacio": "Com que $x$ depèn de $z$, la regla de la cadena dona $\\frac{\\partial}{\\partial z}(x^2)=2x x_z$, no $2x_z$. En el punt, el factor $x=0$ anul·la aquest terme, de manera que queda $x_z+1=0$ i no $3x_z+1=0$.",
+        "correccio": "La identitat derivada ha de ser $2x\\,x_z\\,y+e^x x_z+1=0$ i, en avaluar-la al punt, s'obté $x_z(1,-1)=-1$.",
+        "pista": "Refés la derivació respecte de $z$ terme a terme, sense substituir cap valor fins al final, i escriu explícitament la regla de la cadena en cada terme que depèn de $x(y,z)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2 s'aplica incorrectament la regla de la cadena en derivar $x^2y$, fet que condueix al valor erroni de $x_z$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Derivant la mateixa identitat respecte de $z$, resulta $2x_z\\,y+e^x x_z+1=0$.",
+            "defensa": "En derivar $x(y,z)^2y$ respecte de $z$, com que $y$ és constant però $x$ depèn de $z$, la regla de la cadena dona $2x\\,x_z\\,y$, no $2x_z\\,y$. Per tant, la identitat correcta és $2x\\,x_z\\,y+e^x x_z+1=0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès el factor $x$ en derivar $x^2y$ respecte de $z$."
+          },
+          {
+            "fragment": 2,
+            "cita": "En substituir $x(1,-1)=0$ i $y=1$, queda $3x_z+1=0$; per tant, $x_z(1,-1)=-\\frac{1}{3}$.",
+            "defensa": "A partir de la identitat errònia escrita just abans, substituir $y=1$ i $e^x=e^0=1$ dona efectivament $2x_z+x_z+1=0$, és a dir, $3x_z+1=0$. Així, el càlcul és coherent amb l'error anterior. Amb la identitat correcta, però, en el punt queda $0+x_z+1=0$, i per tant $x_z(1,-1)=-1$. La defensa aguanta només com a conseqüència algebraica de l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El valor $-\\frac{1}{3}$ hereta l'omissió del factor $x$ en el pas anterior. El valor correcte és $x_z(1,-1)=-1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9601,
+              "input_tokens": 6386,
+              "output_tokens": 1111,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5468,
+              "input_tokens": 4701,
+              "output_tokens": 665,
+              "cached_tokens": 4168
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Derivant la mateixa identitat respecte de $z$, resulta $2x_z\\,y+e^x x_z+1=0$.",
+                "defensa": "En derivar $x(y,z)^2y$ respecte de $z$, com que $y$ és constant però $x$ depèn de $z$, la regla de la cadena dona $2x\\,x_z\\,y$, no $2x_z\\,y$. Per tant, la identitat correcta és $2x\\,x_z\\,y+e^x x_z+1=0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès el factor $x$ en derivar $x^2y$ respecte de $z$."
+              },
+              {
+                "fragment": 2,
+                "cita": "En substituir $x(1,-1)=0$ i $y=1$, queda $3x_z+1=0$; per tant, $x_z(1,-1)=-\\frac{1}{3}$.",
+                "defensa": "A partir de la identitat errònia escrita just abans, substituir $y=1$ i $e^x=e^0=1$ dona efectivament $2x_z+x_z+1=0$, és a dir, $3x_z+1=0$. Així, el càlcul és coherent amb l'error anterior. Amb la identitat correcta, però, en el punt queda $0+x_z+1=0$, i per tant $x_z(1,-1)=-1$. La defensa aguanta només com a conseqüència algebraica de l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El valor $-\\frac{1}{3}$ hereta l'omissió del factor $x$ en el pas anterior. El valor correcte és $x_z(1,-1)=-1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2740,
+              "input_tokens": 1487,
+              "output_tokens": 212,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de derivar $x(y,z)^2$ respecte de $z$, i és força típic oblidar el factor $x$ en aplicar la regla de la cadena, escrivint $2x_z$ en lloc de $2x x_z$. L'error encaixa plenament amb el càlcul que calia fer i explica la conclusió posterior.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17087,
+              "input_tokens": 6387,
+              "output_tokens": 1729,
+              "cached_tokens": 6261
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5829,
+              "input_tokens": 4705,
+              "output_tokens": 552,
+              "cached_tokens": 4168
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En $(y,z)=(1,-1)$ tenim $x=0$, de manera que $x_y(y,z)=0$ en un entorn de $(1,-1)$.",
+                "defensa": "En substituir $x(1,-1)=0$ a la identitat derivada s'obté $e^0x_y(1,-1)=0$, i per tant $x_y(1,-1)=0$. Tanmateix, això només dona el valor en el punt. De fet, on $2xy+e^x\\neq0$, la identitat implica $x_y=-x^2/(2xy+e^x)$, que no és zero quan $x\\neq0$. A més, el fragment 2 obté $x_z(1,-1)=-1$, de manera que $x$ no roman identicament nul en cap entorn del punt. La defensa de l'afirmació sobre tot un entorn no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'avaluació en un únic punt només justifica $x_y(1,-1)=0$, no que $x_y(y,z)=0$ en un entorn. Aquesta conclusió local és, a més, falsa en general."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4569,
+              "input_tokens": 1490,
+              "output_tokens": 373,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calcula $x_y$ només en el punt $(1,-1)$ substituint-hi $x=0$; estendre la conclusió a tot un entorn no és necessari ni es desprèn del càlcul. Un alumne podria confondre puntualment l'abast de la igualtat, però aquesta generalització explícita és força forçada.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$x_y(y,z)=0$ en un entorn de $(1,-1)$») és artificial: El pas calcula $x_y$ només en el punt $(1,-1)$ substituint-hi $x=0$; estendre la conclusió a tot un entorn no és necessari ni es desprèn del càlcul. Un alumne podria confondre puntualment l'abast de la igualtat, però aquesta generalització explícita és força forçada. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7210,
+              "input_tokens": 6388,
+              "output_tokens": 821,
+              "cached_tokens": 6261
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5360,
+              "input_tokens": 4692,
+              "output_tokens": 608,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$2x\\,x_z\\,y+e^x x_z=0$",
+                "defensa": "En derivar respecte de $z$, els dos primers termes donen $2x\\,x_z\\,y$ i $e^x x_z$, però el terme $z$ dona $1$. Per tant, la identitat correcta és $2x\\,x_z\\,y+e^x x_z+1=0$. La defensa no aguanta: s'ha omès la derivada de $z$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el terme $+1$ procedent de derivar $z$ respecte de $z$."
+              },
+              {
+                "fragment": 2,
+                "cita": "En substituir $x(1,-1)=0$ i $y=1$, queda $x_z=0$; per tant, $x_z(1,-1)=0$.",
+                "defensa": "A partir de l'equació errònia escrita just abans, substituir $x=0$, $y=1$ i $e^0=1$ sí que dona $x_z=0$. Així, el pas algebraic aguanta condicionalment, però hereta l'omissió anterior. Amb la identitat correcta queda $x_z+1=0$ i, per tant, $x_z(1,-1)=-1$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $x_z(1,-1)=0$ és conseqüència de l'omissió anterior; el valor correcte és $x_z(1,-1)=-1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1937,
+              "input_tokens": 1478,
+              "output_tokens": 87,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas deriva la identitat respecte de $z$, i és molt típic oblidar que la derivada del terme $+z$ és $+1$. Un alumne que aplica incompletament la regla de la cadena podria escriure exactament aquesta equació i concloure després que $x_z=0$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades segones",
+      "pas": "derivades_segones",
+      "fragments": [
+        "Per calcular $x_{yy}$, derivem respecte de $y$ la identitat $2x\\,x_y\\,y+x^2+e^x x_y=0$ i obtenim $4x\\,x_y+2x_y^2y+2x\\,x_{yy}y+e^x x_y^2+e^x x_{yy}=0$. Com que en $(1,-1)$ tenim $x=0$ i $x_y=0$, queda $x_{yy}=0$; així, $x_{yy}(1,-1)=0$.",
+        "Per a la derivada creuada, derivem primer respecte de $z$ i després respecte de $y$, és a dir, apliquem $\\frac{\\partial}{\\partial y}$ a $2x\\,x_z\\,y+e^x x_z+1=0$, i resulta $2x_yx_zy+2x\\,x_{zy}y+2x\\,x_z+e^x x_yx_z+e^x x_{zy}=0$. En el punt, usant $x=0$, $x_y=0$ i $x_z=-1$, obtenim $x_{zy}(1,-1)=0$ i, pel teorema de Schwarz, $x_{yz}(1,-1)=x_{zy}(1,-1)=0$.",
+        "Finalment, derivem respecte de $z$ la identitat de la derivada primera respecte de $z$ i obtenim $2x_z^2y+2x\\,x_{zz}y+e^x x_z^2+e^x x_{zz}=0$. En $(1,-1)$, on $x=0$, $y=1$ i $x_z=-1$, queda $2+1+x_{zz}=0$; per tant, $x_{zz}(1,-1)=-3$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Comprova adequadament les hipòtesis del teorema de la funció implícita respecte de la variable $x$, justifica la regularitat necessària i aplica correctament la regla de la cadena i el teorema de Schwarz. Totes les derivades obtingudes coincideixen amb la solució de referència: $x_y=0$, $x_z=-1$, $x_{yy}=0$, $x_{yz}=x_{zy}=0$ i $x_{zz}=-3$ en $(1,-1)$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9658,
+          "input_tokens": 3790,
+          "output_tokens": 1280,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1755,
+          "input_tokens": 4413,
+          "output_tokens": 144,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447283.8919153
+}

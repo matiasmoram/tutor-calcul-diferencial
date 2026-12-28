@@ -1,0 +1,237 @@
+{
+  "id": "27bfff57cd23",
+  "exercici": "t4-6c",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Corbes s constant",
+      "pas": "el_lipses",
+      "fragments": [
+        "Sigui $B=\\{(s,t)\\in\\mathbb{R}^2:s>0,\\ 0<t<2\\pi\\}$ i posem $(x,y)=G(s,t)$. Com que $s>0$, tenim $\\cosh s>0$ i $\\sinh s>0$, de manera que $\\cos t=\\frac{x}{\\cosh s}$ i $\\sin t=\\frac{y}{\\sinh s}$.",
+        "Aplicant la identitat $\\cos^2t+\\sin^2t=1$, obtenim $\\frac{x^2}{\\cosh^2s}+\\frac{y^2}{\\sinh^2s}=1$. Per tant, per a cada $s>0$ fix, la corba imatge és una el·lipse, llevat del punt $(\\cosh s,0)$, que correspondria a $t=0$."
+      ]
+    },
+    {
+      "titol": "Injectivitat a B",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $(x,y)=G(s,t)$ amb $(s,t)\\in B$. Aquest punt no pot ser $(0,0)$, ja que $x=0$ implicaria $\\cos t=0$ i, aleshores, $|y|=\\sinh s\\,|\\sin t|=\\sinh s>0$.",
+        "Per a aquest $(x,y)$ considerem $\\phi(\\sigma)=\\frac{x^2}{\\cosh^2\\sigma}+\\frac{y^2}{\\sinh^2\\sigma}$, amb $\\sigma>0$. Els dos sumands són no creixents i cadascun és estrictament decreixent quan el seu numerador és no nul; com que $(x,y)\\neq(0,0)$, $\\phi$ és estrictament decreixent.",
+        "La relació anterior dona $\\phi(s)=1$, i l'estricta monotonia implica que l'equació $\\phi(\\sigma)=1$ té com a màxim una solució. Per tant, el punt $(x,y)$ determina de manera única el valor de $s$.",
+        "Un cop fixat $s$, es té $(\\cos t,\\sin t)=\\left(\\frac{x}{\\cosh s},\\frac{y}{\\sinh s}\\right)$, que determina $t$ mòdul $2\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$. Així, si $G(s_1,t_1)=G(s_2,t_2)$ amb $(s_i,t_i)\\in B$, aleshores $(s_1,t_1)=(s_2,t_2)$, i $G|_B$ és injectiva."
+      ],
+      "fragments_errats": [
+        "Suposem que $(x,y)=G(s,t)$ amb $(s,t)\\in B$. Aquest punt no pot ser $(0,0)$, ja que $x=0$ implicaria $\\cos t=0$ i, aleshores, $|y|=\\sinh s\\,|\\sin t|=\\sinh s>0$.",
+        "Per a aquest $(x,y)$ considerem $\\phi(\\sigma)=\\frac{x^2}{\\cosh^2\\sigma}+\\frac{y^2}{\\sinh^2\\sigma}$, amb $\\sigma>0$. Els dos sumands són no creixents i cadascun és estrictament decreixent quan el seu numerador és no nul; com que $(x,y)\\neq(0,0)$, $\\phi$ és estrictament decreixent.",
+        "La relació anterior dona $\\phi(s)=1$, i l'estricta monotonia implica que l'equació $\\phi(\\sigma)=1$ té com a màxim una solució. Per tant, el punt $(x,y)$ determina de manera única el valor de $s$.",
+        "Un cop fixat $s$, es té $\\cos t=\\frac{x}{\\cosh s}$, que determina $t$ mòdul $2\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$. Així, si $G(s_1,t_1)=G(s_2,t_2)$ amb $(s_i,t_i)\\in B$, aleshores $(s_1,t_1)=(s_2,t_2)$, i $G|_B$ és injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$\\cos t=\\frac{x}{\\cosh s}$, que determina $t$ mòdul $2\\pi$",
+        "inici": 24,
+        "fi": 82,
+        "tipus": "logica",
+        "explicacio": "Conèixer només el cosinus no determina un únic angle mòdul $2\\pi$: per exemple, $t=\\pi/3$ i $t=5\\pi/3$ pertanyen a $(0,2\\pi)$ i tenen el mateix cosinus. Que $G|_B$ sigui injectiva és cert, però per veure-ho cal utilitzar també el valor del sinus, que distingeix aquests dos angles.",
+        "correccio": "Cal dir que $(\\cos t,\\sin t)=\\left(\\frac{x}{\\cosh s},\\frac{y}{\\sinh s}\\right)$ determina $t$ mòdul $2\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$.",
+        "pista": "Un cop fixat $s$, quina informació sobre $t$ dona cadascuna de les dues coordenades de $G(s,t)$? Comprova què en fa falta per recuperar l'angle dins de $(0,2\\pi)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació única de $s$ és correcta. L'únic problema és el darrer pas: cal emprar conjuntament el cosinus i el sinus per determinar $t$; amb aquesta correcció, la demostració de la injectivitat queda completa.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "Un cop fixat $s$, es té $\\cos t=\\frac{x}{\\cosh s}$, que determina $t$ mòdul $2\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$.",
+            "defensa": "Fixats $s$ i $x$, conèixer $\\cos t=x/\\cosh s$ no determina en general $t$ mòdul $2\\pi$: per exemple, $t$ i $2\\pi-t$ tenen el mateix cosinus i són tots dos dins de $(0,2\\pi)$ quan $t\\neq\\pi$. La dada completa $(x,y)$ també proporciona $\\sin t=y/\\sinh s$, i el parell $(\\cos t,\\sin t)$ sí que determina $t$ mòdul $2\\pi$, però aquesta segona igualtat no s'utilitza en el pas citat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que el cosinus tot sol determini $t$ mòdul $2\\pi$ o de manera única a $(0,2\\pi)$. Per justificar la unicitat cal usar simultàniament $\\cos t=x/\\cosh s$ i $\\sin t=y/\\sinh s$. Per tant, tal com està escrit, el pas que conclou la unicitat de $t$ i la injectivitat no queda justificat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13554,
+              "input_tokens": 5404,
+              "output_tokens": 1338,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7179,
+              "input_tokens": 3853,
+              "output_tokens": 798,
+              "cached_tokens": 3219
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Els dos sumands són no decreixents i cadascun és estrictament creixent quan el seu numerador és no nul; com que $(x,y)\\neq(0,0)$, $\\phi$ és estrictament decreixent.",
+                "defensa": "Per a $\\sigma>0$, les derivades dels sumands són $-\\frac{2x^2\\sinh\\sigma}{\\cosh^3\\sigma}$ i $-\\frac{2y^2\\cosh\\sigma}{\\sinh^3\\sigma}$. Per tant, tots dos són no creixents, i cadascun és estrictament decreixent quan el numerador corresponent és no nul. Com que $x$ i $y$ no són simultàniament nuls, almenys un sumand és estrictament decreixent i l'altre és no creixent; així, $\\phi$ sí que és estrictament decreixent. La defensa no aguanta per a les afirmacions «no decreixents» i «estrictament creixent», ni per a la deducció escrita a partir d'elles, tot i que la conclusió final sobre $\\phi$ és certa.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han invertit els sentits de monotonia dels dos sumands. A més, que els sumands fossin creixents no permetria concloure que la suma és decreixent. Cal substituir «no decreixents» per «no creixents» i «estrictament creixent» per «estrictament decreixent»; amb aquesta correcció, la conclusió queda justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3099,
+              "input_tokens": 1794,
+              "output_tokens": 225,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas estudia la monotonia de \\(\\phi\\) per garantir la unicitat de \\(s\\). Tot i que confondre el sentit de la monotonia és plausible, un alumne que afirmés que els sumands són creixents conclouria que \\(\\phi\\) és creixent, no estrictament decreixent; la contradicció dins la mateixa frase fa l'error molt poc versemblant.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Els dos sumands són no decreixents») és artificial: El pas estudia la monotonia de \\(\\phi\\) per garantir la unicitat de \\(s\\). Tot i que confondre el sentit de la monotonia és plausible, un alumne que afirmés que els sumands són creixents conclouria que \\(\\phi\\) és creixent, no estrictament decreixent; la contradicció dins la mateixa frase fa l'error molt poc versemblant. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14696,
+              "input_tokens": 5404,
+              "output_tokens": 1610,
+              "cached_tokens": 5401
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6259,
+              "input_tokens": 3851,
+              "output_tokens": 636,
+              "cached_tokens": 3219
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "que determina $t$ mòdul $\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$",
+                "defensa": "Conèixer simultàniament $(\\cos t,\\sin t)$ determina $t$ mòdul $2\\pi$, no mòdul $\\pi$: si dos angles tenen el mateix cosinus i el mateix sinus, difereixen en $2k\\pi$. De fet, una classe mòdul $\\pi$ sol tenir dos representants a $(0,2\\pi)$, com $\\pi/2$ i $3\\pi/2$, i aquests donen parelles oposades, no iguals. Per tant, la defensa de l'afirmació escrita no aguanta, encara que la unicitat final sí que és certa substituint $\\pi$ per $2\\pi$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El mòdul és incorrecte i la unicitat a $(0,2\\pi)$ no es dedueix de conèixer l'angle mòdul $\\pi$. Cal afirmar que la parella $(\\cos t,\\sin t)$ determina $t$ mòdul $2\\pi$; aleshores sí que hi ha un únic representant dins de $(0,2\\pi)$ i la conclusió d'injectivitat queda justificada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4307,
+              "input_tokens": 1806,
+              "output_tokens": 313,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'establir la unicitat de $t$ a partir del parell $(\\cos t,\\sin t)$, de manera que confondre'n el període amb $\\pi$ és un error trigonomètric plausible. Tanmateix, afirmar tot seguit unicitat en un interval de longitud $2\\pi$ fa la incoherència especialment visible.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13163,
+              "input_tokens": 5404,
+              "output_tokens": 1406,
+              "cached_tokens": 5278
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4943,
+              "input_tokens": 3834,
+              "output_tokens": 557,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "Un cop fixat $s$, es té $\\cos t=\\frac{x}{\\cosh s}$, que determina $t$ mòdul $2\\pi$ i, per tant, de manera única dins de $(0,2\\pi)$.",
+                "defensa": "Fixats $s$ i $x$, conèixer $\\cos t=x/\\cosh s$ no determina en general $t$ mòdul $2\\pi$: per exemple, $t$ i $2\\pi-t$ tenen el mateix cosinus i són tots dos dins de $(0,2\\pi)$ quan $t\\neq\\pi$. La dada completa $(x,y)$ també proporciona $\\sin t=y/\\sinh s$, i el parell $(\\cos t,\\sin t)$ sí que determina $t$ mòdul $2\\pi$, però aquesta segona igualtat no s'utilitza en el pas citat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que el cosinus tot sol determini $t$ mòdul $2\\pi$ o de manera única a $(0,2\\pi)$. Per justificar la unicitat cal usar simultàniament $\\cos t=x/\\cosh s$ i $\\sin t=y/\\sinh s$. Per tant, tal com està escrit, el pas que conclou la unicitat de $t$ i la injectivitat no queda justificat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2864,
+              "input_tokens": 1792,
+              "output_tokens": 181,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de recuperar $t$ un cop determinat $s$, i és molt típic usar només la coordenada $x$ i oblidar que el cosinus no determina un angle únic mòdul $2\\pi$. Un alumne pot confondre fàcilment la periodicitat amb la injectivitat en un període.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Inversa global diferenciable",
+      "pas": "difeomorfisme",
+      "fragments": [
+        "La funció $G$ és de classe $\\mathcal{C}^{\\infty}$ i $B$ és obert. A més, $JG(s,t)=\\begin{pmatrix}\\sinh s\\cos t&-\\cosh s\\sin t\\\\ \\cosh s\\sin t&\\sinh s\\cos t\\end{pmatrix}$, de manera que $\\det JG(s,t)=\\sinh^2s\\cos^2t+\\cosh^2s\\sin^2t>0$ per a tot $(s,t)\\in B$.",
+        "Pel teorema de l'aplicació oberta, $G(B)$ és obert; a més, la injectivitat demostrada fa que $G:B\\to G(B)$ sigui bijectiva. Pel teorema de la funció inversa, les inverses locals són de classe $\\mathcal{C}^{\\infty}$ i, gràcies a la injectivitat, coincideixen localment amb la inversa global.",
+        "Per tant, $G|_B:B\\to G(B)$ és un difeomorfisme de classe $\\mathcal{C}^{\\infty}$ i té una inversa global $\\mathcal{C}^{\\infty}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La demostració és matemàticament correcta i completa, llevat de la imprecisió menor sobre la corba imatge per a $s$ fix. Es prova adequadament que el punt imatge determina primer $s$ i després $t$, s'estableix la injectivitat, es calcula correctament un determinant jacobià estrictament positiu i s'apliquen correctament els teoremes de l'aplicació oberta i de la funció inversa per obtenir una inversa global de classe $\\mathcal{C}^{\\infty}$.",
+    "problemes": [
+      {
+        "fragment": 2,
+        "cita": "Per tant, per a cada $s>0$ fix, la corba imatge és una el·lipse.",
+        "gravetat": "imprecisio",
+        "explicacio": "Amb la restricció $0<t<2\\pi$, la imatge per a un $s$ fix no és tota l'el·lipse, sinó l'el·lipse sense el punt corresponent a $t=0$ (o $t=2\\pi$), és a dir, $(\\cosh s,0)$. L'equació obtinguda només mostra inicialment que la imatge està continguda en aquesta el·lipse. Aquesta imprecisió no afecta la demostració posterior."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7432,
+          "input_tokens": 2829,
+          "output_tokens": 1059,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 7323,
+          "input_tokens": 3444,
+          "output_tokens": 710,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per a cada $s>0$ fix, la corba imatge és una el·lipse.",
+            "gravetat": "imprecisio",
+            "explicacio": "Amb la restricció $0<t<2\\pi$, la imatge per a un $s$ fix no és tota l'el·lipse, sinó l'el·lipse sense el punt corresponent a $t=0$ (o $t=2\\pi$), és a dir, $(\\cosh s,0)$. L'equació obtinguda només mostra inicialment que la imatge està continguda en aquesta el·lipse. Aquesta imprecisió no afecta la demostració posterior."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447385.9845335
+}

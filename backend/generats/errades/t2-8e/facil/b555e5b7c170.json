@@ -1,0 +1,258 @@
+{
+  "id": "b555e5b7c170",
+  "exercici": "t2-8e",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "No continuïtat a tot el pla",
+      "pas": "no_continua",
+      "fragments": [
+        "Considerem el camí $x=y^3$, amb $y\\neq 0$. Aleshores $g(y^3,y)=\\frac{y^3y^2}{y^6+y^6}=\\frac{1}{2y}$, que no tendeix a $0=g(0,0)$ quan $y\\to0$.",
+        "Per la definició de continuïtat, el límit de $g$ a l'origen no pot ser $g(0,0)$. Per tant, $g$ no és contínua a $(0,0)$ i, en conseqüència, no és contínua a tot $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Entendre la regió",
+      "pas": "regio",
+      "fragments": [
+        "Si $r>0$, com que $x=r\\cos\\varphi$ i $r=\\|(x,y)\\|$, la condició $|\\cos\\varphi|>\\delta$ equival a $|x|>\\delta\\|(x,y)\\|$. Quan $r=0$ s'obté l'origen, de manera que $D_\\delta=\\{(0,0)\\}\\cup\\{(x,y):|x|>\\delta\\|(x,y)\\|\\}$.",
+        "A més, si $t\\neq0$, aleshores $|t|>\\delta|t|$ perquè $0<\\delta<1$, i per això $(t,0)\\in D_\\delta$. Prenent $t\\to0$, veiem que $(0,0)$ és un punt d'acumulació de $D_\\delta$; així, cal estudiar-hi el límit de la restricció."
+      ]
+    },
+    {
+      "titol": "Fitar g dins la regió",
+      "pas": "fita",
+      "fragments": [
+        "Sigui $(x,y)\\in D_\\delta\\setminus\\{(0,0)\\}$ i posem $r=\\|(x,y)\\|$. Com que $|x|>\\delta r>0$, tenim $|g(x,y)|=\\frac{|x|y^2}{x^2+y^6}\\leq\\frac{|x|y^2}{x^2}=\\frac{y^2}{|x|}$.",
+        "Utilitzant $y^2\\leq r^2$ i $|x|>\\delta r$, resulta $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac{r}{\\delta}$. Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|}{\\delta}$."
+      ],
+      "fragments_errats": [
+        "Sigui $(x,y)\\in D_\\delta\\setminus\\{(0,0)\\}$ i posem $r=\\|(x,y)\\|$. Com que $|x|>\\delta r>0$, tenim $|g(x,y)|=\\frac{|x|y^2}{x^2+y^6}\\leq\\frac{|x|y^2}{x^2}=\\frac{y^2}{|x|}$.",
+        "Utilitzant $y^2\\leq r^2$ i $|x|>\\delta r$, resulta $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta}$. Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|^2}{\\delta}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "resulta $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta}$",
+        "inici": 43,
+        "fi": 99,
+        "tipus": "desigualtat",
+        "explicacio": "De $|x|>\\delta r$ se segueix $1/|x|<1/(\\delta r)$, no pas $1/|x|<1/\\delta$. Per exemple, prenent $y=ax$ amb $0<a<\\sqrt{\\delta^{-2}-1}$, els punts són a $D_\\delta$ i $|g|$ és d'ordre $r$, de manera que no pot quedar fitat per $r^2/\\delta$ quan $r\\to0$.",
+        "correccio": "Cal obtenir $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac{r}{\\delta}$ i, per tant, $|g(x,y)|<\\frac{\\|(x,y)\\|}{\\delta}$.",
+        "pista": "Escriu la fita de $\\frac{1}{|x|}$ que s'obté de $|x|>\\delta r$ i substitueix-la a $\\frac{y^2}{|x|}$. Quina potència de $r$ hi queda?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. Al fragment 2 s'omet un factor $r$ en dividir per la fita inferior $|x|>\\delta r$; la fita correcta és lineal, $|g(x,y)|<r/\\delta$, i encara és suficient per demostrar que el límit restringit és zero.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Utilitzant $y^2\\leq r^2$ i $|x|>\\delta r$, resulta $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta}$.",
+            "defensa": "De $|x|>\\delta r>0$ se segueix $1/|x|<1/(\\delta r)$. Per tant, $\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac r\\delta$, no pas $\\frac{r^2}{\\delta}$. La desigualtat escrita tampoc no queda salvada per les dades concretes: triant $c\\in(\\delta,1)$, $s=\\sqrt{1-c^2}$ i $(x,y)=(cr,sr)$, el punt pertany a $D_\\delta$ i $y^2/|x|=rs^2/c$, que és més gran que $r^2/\\delta$ per a $r>0$ prou petit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès el factor $r$ del denominador en aplicar $|x|>\\delta r$. La fita correcta és $|g(x,y)|<r/\\delta$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|^2}{\\delta}$.",
+            "defensa": "La fita seria més forta que la necessària, però no és certa. Amb $(x,y)=(cr,sr)$ com abans, $|g(x,y)|=\\frac{cs^2r}{c^2+s^6r^4}$, que és d'ordre $r$ i, per a $r$ prou petit, supera $r^2/\\delta$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Aquesta conclusió hereta la pèrdua errònia del factor $r$ en el pas anterior. La fita que realment s'ha obtingut és $|g(x,y)|<\\|(x,y)\\|/\\delta$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19451,
+              "input_tokens": 5968,
+              "output_tokens": 2264,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9975,
+              "input_tokens": 4453,
+              "output_tokens": 1212,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Utilitzant $y^2\\leq r^3$",
+                "defensa": "De $r=\\sqrt{x^2+y^2}$ sempre es dedueix $y^2\\leq r^2$, però la pertinença a $D_\\delta$ no permet substituir $r^2$ per $r^3$. En efecte, fixem $a=(1+\\delta)/2$ i $b=\\sqrt{1-a^2}>0$. Els punts $(x,y)=(ar,br)$ pertanyen a $D_\\delta$ perquè $|x|=ar>\\delta r$. En aquests punts, $y^2=b^2r^2$, i la desigualtat $y^2\\leq r^3$ equivaldria a $b^2\\leq r$, que és falsa quan $0<r<b^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat $y^2\\leq r^3$ és falsa prop de l'origen, fins i tot dins de $D_\\delta$. La desigualtat vàlida és $y^2\\leq r^2$, que permet obtenir $|g(x,y)|<r/\\delta$, no pas una fita quadràtica."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|^2}{\\delta}$.",
+                "defensa": "Aquesta conclusió se seguiria formalment de la desigualtat anterior si $y^2\\leq r^3$ fos certa. Tanmateix, també es pot comprovar directament que la fita és falsa: amb $(x,y)=(ar,br)$, on $a=(1+\\delta)/2$ i $b=\\sqrt{1-a^2}$, es té $|x|>\\delta r$ i $|g(ar,br)|=\\frac{ab^2r}{a^2+b^6r^4}$. Aquesta quantitat és d'ordre $r$, de manera que per a $r$ prou petit és més gran que $r^2/\\delta$. La defensa només aguanta sota la premissa falsa anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La fita final és falsa i hereta directament l'error de suposar $y^2\\leq r^3$. La fita correcta que proporciona aquest mètode és $|g(x,y)|<\\frac{r}{\\delta}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5508,
+              "input_tokens": 1625,
+              "output_tokens": 469,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas necessitava comparar $y^2$ amb una potència de $r$ per obtenir una fita que tendís a zero. Tot i que confondre potències és possible, escriure precisament $y^2\\leq r^3$ és poc natural: de $|y|\\leq r$ se'n dedueix directament $y^2\\leq r^2$, no pas una potència cúbica.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Utilitzant $y^2\\leq r^3$») és artificial: El pas necessitava comparar $y^2$ amb una potència de $r$ per obtenir una fita que tendís a zero. Tot i que confondre potències és possible, escriure precisament $y^2\\leq r^3$ és poc natural: de $|y|\\leq r$ se'n dedueix directament $y^2\\leq r^2$, no pas una potència cúbica. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29420,
+              "input_tokens": 5970,
+              "output_tokens": 3246,
+              "cached_tokens": 5841
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8833,
+              "input_tokens": 4453,
+              "output_tokens": 1054,
+              "cached_tokens": 4450
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Utilitzant $y^2\\leq r^3$",
+                "defensa": "Com que $r=\\sqrt{x^2+y^2}$, sempre es té $|y|\\leq r$ i, per tant, $y^2\\leq r^2$, però això no implica $y^2\\leq r^3$ quan $0<r<1$. De fet, triem un angle $\\theta$ amb $\\cos\\theta>\\delta$ i $\\sin\\theta\\neq0$. Els punts $(x,y)=(r\\cos\\theta,r\\sin\\theta)$ pertanyen a $D_\\delta$, però, si $0<r<\\sin^2\\theta$, aleshores $y^2=r^2\\sin^2\\theta>r^3$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat $y^2\\leq r^3$ és falsa, fins i tot dins de $D_\\delta$. La desigualtat vàlida és $y^2\\leq r^2$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|^2}{\\delta}$.",
+                "defensa": "La fita se seguiria algebraicament de $y^2\\leq r^3$ i $|x|>\\delta r$, però la primera desigualtat és falsa. A més, la fita final també és falsa: sobre $(x,y)=(r\\cos\\theta,r\\sin\\theta)$, amb $\\cos\\theta>\\delta$ i $\\sin\\theta\\neq0$, es té $|g(x,y)|\\sim r\\,\\frac{\\sin^2\\theta}{\\cos\\theta}$ quan $r\\to0$, que és d'ordre $r$ i no pot quedar fitat per $r^2/\\delta$ per a tot $r$ prou petit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Aquesta fita hereta l'error de la desigualtat $y^2\\leq r^3$. Amb la desigualtat correcta $y^2\\leq r^2$ s'obté $|g(x,y)|<r/\\delta$, que sí que tendeix a zero."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5819,
+              "input_tokens": 1634,
+              "output_tokens": 511,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas necessita controlar $y^2$ en funció de $r$ per obtenir una fita que tendeixi a zero. Confondre la potència i escriure $r^3$ en lloc de $r^2$ és plausible, tot i que l'exponent 3 no prové naturalment de cap desigualtat anterior.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29811,
+              "input_tokens": 5969,
+              "output_tokens": 3236,
+              "cached_tokens": 5841
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10386,
+              "input_tokens": 4442,
+              "output_tokens": 1305,
+              "cached_tokens": 3816
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Utilitzant $y^2\\leq r^2$ i $|x|>\\delta r$, resulta $|g(x,y)|\\leq\\frac{y^2}{|x|}<\\frac{r^2}{\\delta}$.",
+                "defensa": "De $|x|>\\delta r>0$ se segueix $1/|x|<1/(\\delta r)$. Per tant, $\\frac{y^2}{|x|}<\\frac{r^2}{\\delta r}=\\frac r\\delta$, no pas $\\frac{r^2}{\\delta}$. La desigualtat escrita tampoc no queda salvada per les dades concretes: triant $c\\in(\\delta,1)$, $s=\\sqrt{1-c^2}$ i $(x,y)=(cr,sr)$, el punt pertany a $D_\\delta$ i $y^2/|x|=rs^2/c$, que és més gran que $r^2/\\delta$ per a $r>0$ prou petit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès el factor $r$ del denominador en aplicar $|x|>\\delta r$. La fita correcta és $|g(x,y)|<r/\\delta$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, dins de $D_\\delta$ hem obtingut la fita $|g(x,y)|<\\frac{\\|(x,y)\\|^2}{\\delta}$.",
+                "defensa": "La fita seria més forta que la necessària, però no és certa. Amb $(x,y)=(cr,sr)$ com abans, $|g(x,y)|=\\frac{cs^2r}{c^2+s^6r^4}$, que és d'ordre $r$ i, per a $r$ prou petit, supera $r^2/\\delta$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Aquesta conclusió hereta la pèrdua errònia del factor $r$ en el pas anterior. La fita que realment s'ha obtingut és $|g(x,y)|<\\|(x,y)\\|/\\delta$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2868,
+              "input_tokens": 1632,
+              "output_tokens": 272,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de substituir les fites $y^2\\le r^2$ i $|x|>\\delta r$ en el quocient; és força típic que un alumne perdi el factor $r$ del denominador i escrigui $r^2/\\delta$ en lloc de $r/\\delta$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure la continuïtat a la regió",
+      "pas": "concloure",
+      "fragments": [
+        "Donat $\\varepsilon>0$, si $(x,y)\\in D_\\delta$ i $0<\\|(x,y)\\|<\\delta\\varepsilon$, la fita anterior dona $|g(x,y)-g(0,0)|=|g(x,y)|<\\frac{\\|(x,y)\\|}{\\delta}<\\varepsilon$. Així, $\\lim_{(x,y)\\to(0,0),\\,(x,y)\\in D_\\delta}g(x,y)=0=g(0,0)$ i $g|_{D_\\delta}$ és contínua a l'origen.",
+        "En qualsevol altre punt de $D_\\delta$, el denominador $x^2+y^6$ és no nul, i $g$ és un quocient de polinomis continus; per tant, $g$ i la seva restricció són contínues en aquests punts. Així, $g|_{D_\\delta}$ és contínua a tota la regió $D_\\delta$, i l'afirmació és certa."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Demostra la discontinuïtat de g a l'origen mitjançant el camí x=y^3, descriu correctament la regió D_δ, estableix la fita adequada per a la restricció, verifica el límit a l'origen amb un argument ε-δ i justifica la continuïtat als altres punts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9986,
+          "input_tokens": 3430,
+          "output_tokens": 1160,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1628,
+          "input_tokens": 3988,
+          "output_tokens": 102,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446741.090966
+}

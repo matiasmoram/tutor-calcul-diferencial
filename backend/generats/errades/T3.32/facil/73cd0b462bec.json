@@ -1,0 +1,258 @@
+{
+  "id": "73cd0b462bec",
+  "exercici": "T3.32",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $\\Omega\\subseteq\\mathbb{R}^2$ un obert i $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1(\\Omega)$. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables.",
+        "La funció $F(y)=\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "fragments_errats": [
+        "Siguin $\\Omega\\subseteq\\mathbb{R}^2$ un obert i $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^1(\\Omega)$. Siguin $a,b,c,d\\in\\mathbb{R}$ tals que $[a,b]\\times[c,d]\\subseteq\\Omega$, i siguin $u,v:(c,d)\\to[a,b]$ dues funcions derivables en algun punt.",
+        "La funció $F(y)=\\int_a^b f(x,y)\\,dx$ és derivable a $(c,d)$ i $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$. A més, la funció $G(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "dues funcions derivables en algun punt.",
+        "inici": 221,
+        "fi": 260,
+        "tipus": "quantificador",
+        "explicacio": "Prenem $\\Omega=(-2,2)^2$, $a=0$, $b=1$, $c=-1$, $d=1$, $f(x,y)=1$, $u(y)=|y|$ i $v(y)=1$. Les funcions $u$ i $v$ són derivables en algun punt, però $G(y)=\\int_{|y|}^1 1\\,dx=1-|y|$ no és derivable a $y=0$.",
+        "correccio": "Els apunts exigeixen que $u$ i $v$ siguin derivables en tot l'interval $(c,d)$.",
+        "pista": "Fixa un punt arbitrari $y_0\\in(c,d)$ i anota quines derivades han d'existir per poder escriure la fórmula de $G'(y_0)$. Després, compara aquesta llista amb el que l'enunciat suposa de cada funció."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat de la part relativa a $F$ és correcte, però s'ha afeblit la hipòtesi de derivabilitat de $u$ i $v$, cosa que invalida la conclusió global relativa a $G$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$u,v:(c,d)\\to[a,b]$ dues funcions derivables en algun punt.",
+            "defensa": "Es podria intentar interpretar «derivables en algun punt» com «derivables en cada punt», però aquesta no és la lectura literal: només exigeix l'existència d'almenys un punt de derivabilitat. La hipòtesi no permet, doncs, aplicar la regla de Leibniz a tot $(c,d)$. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "Cal exigir que $u$ i $v$ siguin derivables a tot l'interval $(c,d)$, no només en algun punt. S'ha afeblit una hipòtesi essencial del teorema."
+          },
+          {
+            "fragment": 2,
+            "cita": "A més, la funció $G(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+            "defensa": "Amb les hipòtesis escrites, prenguem $a=0$, $b=1$, $c=-1$, $d=1$, $\\Omega=\\mathbb{R}^2$, $f(x,y)=1$, $u(y)=|y|/2$ i $v(y)=1$. Les dues funcions són derivables en algun punt, però $u$ no ho és a $0$, i $G(y)=\\int_{|y|/2}^{1}1\\,dx=1-|y|/2$ tampoc no és derivable a $0$. Per tant, la conclusió no es pot defensar amb la hipòtesi anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'afirmació sobre $G$ hereta l'error del fragment 1: si $u$ o $v$ només són derivables en algun punt, $G$ no té per què ser derivable a tot $(c,d)$, i la fórmula ni tan sols està definida als punts on $u'$ o $v'$ no existeixen. En canvi, l'afirmació sobre $F$ és correcta i no depèn d'aquest error."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8691,
+              "input_tokens": 5958,
+              "output_tokens": 669,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4592,
+              "input_tokens": 3456,
+              "output_tokens": 501,
+              "cached_tokens": 3122
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$F'(y)<\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$",
+                "defensa": "La desigualtat no es pot deduir de les hipòtesis. Per exemple, prenent $f(x,y)=0$ a tot $\\Omega$, s'obté $F(y)=0$ i, per tant, $F'(y)=0$, mentre que $\\int_a^b \\frac{\\partial f}{\\partial y}(x,y)\\,dx=0$. Així, l'afirmació exigiria $0<0$, que és fals. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de Leibniz dona una igualtat, no una desigualtat estricta: cal escriure $F'(y)=\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3364,
+              "input_tokens": 1390,
+              "output_tokens": 225,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia la regla de derivació sota el signe integral, que exigeix una igualtat. Substituir-la per una desigualtat estricta no respon a cap càlcul ni estimació que calgui fer, i un alumne que segueixi aquest fil no tindria cap motiu per escriure-ho.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$F'(y)<\\displaystyle\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$») és artificial: El pas enuncia la regla de derivació sota el signe integral, que exigeix una igualtat. Substituir-la per una desigualtat estricta no respon a cap càlcul ni estimació que calgui fer, i un alumne que segueixi aquest fil no tindria cap motiu per escriure-ho. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8889,
+              "input_tokens": 5958,
+              "output_tokens": 939,
+              "cached_tokens": 5955
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10343,
+              "input_tokens": 3459,
+              "output_tokens": 1167,
+              "cached_tokens": 3456
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$u,v:(c,d)\\to[a,b]$ dues funcions derivables en algun punt.",
+                "defensa": "Es podria intentar interpretar «derivables en algun punt» com «derivables en cada punt», però aquesta no és la lectura literal: només exigeix l'existència d'almenys un punt de derivabilitat. La hipòtesi no permet, doncs, aplicar la regla de Leibniz a tot $(c,d)$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Cal exigir que $u$ i $v$ siguin derivables a tot l'interval $(c,d)$, no només en algun punt. S'ha afeblit una hipòtesi essencial del teorema."
+              },
+              {
+                "fragment": 2,
+                "cita": "A més, la funció $G(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+                "defensa": "Amb les hipòtesis escrites, prenguem $a=0$, $b=1$, $c=-1$, $d=1$, $\\Omega=\\mathbb{R}^2$, $f(x,y)=1$, $u(y)=|y|/2$ i $v(y)=1$. Les dues funcions són derivables en algun punt, però $u$ no ho és a $0$, i $G(y)=\\int_{|y|/2}^{1}1\\,dx=1-|y|/2$ tampoc no és derivable a $0$. Per tant, la conclusió no es pot defensar amb la hipòtesi anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació sobre $G$ hereta l'error del fragment 1: si $u$ o $v$ només són derivables en algun punt, $G$ no té per què ser derivable a tot $(c,d)$, i la fórmula ni tan sols està definida als punts on $u'$ o $v'$ no existeixen. En canvi, l'afirmació sobre $F$ és correcta i no depèn d'aquest error."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5241,
+              "input_tokens": 1375,
+              "output_tokens": 381,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas fixa les hipòtesis necessàries perquè la regla de Leibniz valgui per a tot $y\\in(c,d)$. Un alumne podria confondre la versió puntual amb la global, però, si només suposa derivabilitat en algun punt, normalment també restringiria la conclusió a aquell punt; per això l'error resulta força forçat.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («dues funcions derivables en algun punt.») és artificial: El pas fixa les hipòtesis necessàries perquè la regla de Leibniz valgui per a tot $y\\in(c,d)$. Un alumne podria confondre la versió puntual amb la global, però, si només suposa derivabilitat en algun punt, normalment també restringiria la conclusió a aquell punt; per això l'error resulta força forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7183,
+              "input_tokens": 5958,
+              "output_tokens": 763,
+              "cached_tokens": 5834
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8651,
+              "input_tokens": 3459,
+              "output_tokens": 1089,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "dues funcions derivables en algun punt",
+                "defensa": "Es podria intentar interpretar que només es vol afirmar la fórmula en els punts on totes dues funcions són derivables, però el fragment següent afirma que $G$ és derivable a tot $(c,d)$. Amb la lectura literal, la hipòtesi només exigeix derivabilitat en algun punt. Per exemple, prenent $a=0$, $b=1$, $c=-1$, $d=1$, $u(y)=0$ i $v(y)=|y|$, les dues funcions prenen valors a $[0,1]$ i són derivables en algun punt, però $v$ no és derivable a $y=0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La regla de Leibniz citada exigeix que $u$ i $v$ siguin derivables a tot l'interval $(c,d)$, no només en algun punt. Aquesta modificació afebleix essencialment les hipòtesis i fa fals l'enunciat global sobre $G$."
+              },
+              {
+                "fragment": 2,
+                "cita": "A més, la funció $G(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx$ és derivable a $(c,d)$ i $G'(y)=f(v(y),y)v'(y)-f(u(y),y)u'(y)+\\displaystyle\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+                "defensa": "Amb les hipòtesis correctes que $u$ i $v$ són derivables a tot $(c,d)$, aquesta conclusió és exactament la regla de Leibniz. Tanmateix, sota la hipòtesi escrita al fragment 1 és falsa: prenent $f(x,y)=1$, $u(y)=0$ i $v(y)=|y|$ en $(c,d)=(-1,1)$, resulta $G(y)=\\int_0^{|y|}1\\,dx=|y|$, que no és derivable a $0$. La defensa no aguanta amb les hipòtesis efectivament escrites.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió sobre $G$ hereta l'afebliment incorrecte de la hipòtesi del fragment 1: la derivabilitat de $u$ i $v$ només en algun punt no permet concloure que $G$ sigui derivable a tot $(c,d)$, i ni tan sols garanteix que $u'(y)$ i $v'(y)$ existeixin per a cada $y$ de l'interval. La conclusió sobre $F$, en canvi, sí que és correcta i no depèn de $u$ ni de $v$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5085,
+              "input_tokens": 1374,
+              "output_tokens": 388,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas fixa les hipòtesis necessàries per aplicar la regla de Leibniz a tot $y\\in(c,d)$. Un alumne podria confondre la versió puntual amb la global, però és força forçat mantenir després que $G$ és derivable a tot $(c,d)$ i escriure $u'(y)$ i $v'(y)$ per a qualsevol $y$.",
+              "versemblanca": 2,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («dues funcions derivables en algun punt») és artificial: El pas fixa les hipòtesis necessàries per aplicar la regla de Leibniz a tot $y\\in(c,d)$. Un alumne podria confondre la versió puntual amb la global, però és força forçat mantenir després que $G$ és derivable a tot $(c,d)$ i escriure $u'(y)$ i $v'(y)$ per a qualsevol $y$. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera etapa",
+      "pas": "",
+      "fragments": [
+        "Fixem $y\\in(c,d)$. Per a $h\\neq0$ prou petit perquè $y+h\\in(c,d)$, tenim $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|=\\left|\\int_a^b\\left(\\frac{f(x,y+h)-f(x,y)}{h}-\\frac{\\partial f}{\\partial y}(x,y)\\right)dx\\right|$.",
+        "Per a cada $x\\in[a,b]$, el teorema del valor mitjà aplicat a la funció $f(x,\\cdot)$ proporciona un punt $\\xi_{h,x}$ situat entre $y$ i $y+h$ tal que $\\displaystyle f(x,y+h)-f(x,y)=\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})h$. Per tant, $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\left|\\frac{\\partial f}{\\partial y}(x,\\xi_{h,x})-\\frac{\\partial f}{\\partial y}(x,y)\\right|dx$.",
+        "Així queda establerta l'estimació que redueix el càlcul de $F'(y)$ al control uniforme de $\\frac{\\partial f}{\\partial y}$."
+      ]
+    },
+    {
+      "titol": "Segona etapa",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, la funció $\\frac{\\partial f}{\\partial y}$ és contínua sobre el compacte $[a,b]\\times[c,d]$ i, per tant, és uniformement contínua. Si $a=b$, la conclusió és immediata; si $a<b$, donat $\\varepsilon>0$, existeix $\\delta_1>0$ tal que $|y'-y|<\\delta_1$ implica $\\displaystyle\\left|\\frac{\\partial f}{\\partial y}(x,y')-\\frac{\\partial f}{\\partial y}(x,y)\\right|<\\frac{\\varepsilon}{b-a}$ per a tot $x\\in[a,b]$.",
+        "Prenem $\\delta>0$ tal que $\\delta<\\min\\{\\delta_1,y-c,d-y\\}$. Si $0<|h|<\\delta$, aleshores $|\\xi_{h,x}-y|\\leq|h|<\\delta_1$ i, en conseqüència, $\\displaystyle \\left|\\frac{F(y+h)-F(y)}{h}-\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right|\\leq\\int_a^b\\frac{\\varepsilon}{b-a}\\,dx=\\varepsilon$.",
+        "Per tant, $\\displaystyle\\lim_{h\\to0}\\frac{F(y+h)-F(y)}{h}=\\int_a^b\\frac{\\partial f}{\\partial y}(x,y)\\,dx$; així queda establert que $F$ és derivable a $(c,d)$ i que té la derivada afirmada."
+      ]
+    },
+    {
+      "titol": "Tercera etapa",
+      "pas": "",
+      "fragments": [
+        "Considerem l'aplicació $\\displaystyle \\Phi:[a,b]\\times[a,b]\\times[c,d]\\to\\mathbb{R}$ definida per $\\Phi(r,s,y)=\\int_r^s f(x,y)\\,dx$. Pel teorema fonamental del càlcul i pel resultat ja demostrat, $\\displaystyle \\frac{\\partial\\Phi}{\\partial r}(r,s,y)=-f(r,y)$, $\\displaystyle \\frac{\\partial\\Phi}{\\partial s}(r,s,y)=f(s,y)$ i $\\displaystyle \\frac{\\partial\\Phi}{\\partial y}(r,s,y)=\\int_r^s\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+        "Aquestes derivades parcials són contínues, de manera que $\\Phi$ és de classe $\\mathcal{C}^1$. Definim $h:(c,d)\\to[a,b]\\times[a,b]\\times[c,d]$ per $h(y)=(u(y),v(y),y)$; aleshores $G=\\Phi\\circ h$ i $Jh(y)=(u'(y),v'(y),1)^{T}$.",
+        "Per la regla de la cadena, $\\displaystyle G'(y)=J\\Phi(h(y))Jh(y)=\\left(-f(u(y),y),f(v(y),y),\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx\\right)\\begin{pmatrix}u'(y)\\\\v'(y)\\\\1\\end{pmatrix}$. Per tant, $\\displaystyle G'(y)=-f(u(y),y)u'(y)+f(v(y),y)v'(y)+\\int_{u(y)}^{v(y)}\\frac{\\partial f}{\\partial y}(x,y)\\,dx$.",
+        "Així queda establert que $G$ és derivable a $(c,d)$ i que la seva derivada és la indicada."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix matemàticament amb el dels apunts i la demostració n'estableix totes dues parts. Les reformulacions i condensacions efectuades són equivalents i no introdueixen cap error.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 21373,
+          "input_tokens": 2710,
+          "output_tokens": 2530,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5823,
+          "input_tokens": 4051,
+          "output_tokens": 466,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446826.7273302
+}

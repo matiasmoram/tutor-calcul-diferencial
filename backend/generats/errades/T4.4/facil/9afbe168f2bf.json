@@ -1,0 +1,240 @@
+{
+  "id": "9afbe168f2bf",
+  "exercici": "T4.4",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ obert, sigui $f:\\Omega\\to\\mathbb{R}^m$ una funció i sigui $a\\in\\Omega$. Si $f$ és diferenciable en $a$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x\\in B(a,\\delta)$, es compleix $\\|f(x)-f(a)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-a\\|$.",
+        "Si $f\\in\\mathcal{C}^1(\\Omega)$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x,y\\in B(a,\\delta)$, es compleix $\\|f(x)-f(y)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-y\\|$.",
+        "Si, a més, $n=m$ i $\\det Jf(a)\\neq0$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que, per a tot $x,y\\in B(a,\\delta)\\subseteq\\Omega$, es compleix $\\|f(x)-f(y)\\|\\geqslant(c-\\varepsilon)\\|x-y\\|$, on $c=1/\\|(Df(a))^{-1}\\|$. En particular, $f$ és localment injectiva."
+      ],
+      "fragments_errats": [
+        "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ obert, sigui $f:\\Omega\\to\\mathbb{R}^m$ una funció i sigui $a\\in\\Omega$. Si $f$ és diferenciable en $a$, aleshores, existeix $\\delta>0$ tal que, per a tot $\\varepsilon>0$, $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x\\in B(a,\\delta)$, es compleix $\\|f(x)-f(a)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-a\\|$.",
+        "Si $f\\in\\mathcal{C}^1(\\Omega)$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x,y\\in B(a,\\delta)$, es compleix $\\|f(x)-f(y)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-y\\|$.",
+        "Si, a més, $n=m$ i $\\det Jf(a)\\neq0$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que, per a tot $x,y\\in B(a,\\delta)\\subseteq\\Omega$, es compleix $\\|f(x)-f(y)\\|\\geqslant(c-\\varepsilon)\\|x-y\\|$, on $c=1/\\|(Df(a))^{-1}\\|$. En particular, $f$ és localment injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "existeix $\\delta>0$ tal que, per a tot $\\varepsilon>0$",
+        "inici": 151,
+        "fi": 205,
+        "tipus": "quantificador",
+        "explicacio": "L'ordre modificat exigeix que un mateix $\\delta$ serveixi per a tots els valors de $\\varepsilon$. Per exemple, amb $f(x)=x+x^2$, $a=0$ i $Df(0)=1$, fixat qualsevol $\\delta>0$, prenent $x=\\delta/2$ i $\\varepsilon=x/2$ s'obté $|f(x)-f(0)|=x+x^2>(1+\\varepsilon)x$, de manera que l'enunciat és fals.",
+        "correccio": "Els apunts afirmen que, per a tot $\\varepsilon>0$, existeix un $\\delta>0$ que pot dependre de $\\varepsilon$.",
+        "pista": "Per a cadascuna de les tres conclusions, escriu de quins paràmetres pot dependre el radi de la bola. Compara-ho amb el que dona la definició de diferenciabilitat en $a$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 2 i 3 reprodueixen correctament les hipòtesis i les conclusions corresponents. El fragment 1 conté una inversió essencial dels quantificadors $\\varepsilon$ i $\\delta$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $\\delta>0$ tal que, per a tot $\\varepsilon>0$",
+            "defensa": "Es podria intentar defensar que un únic radi prou petit serveix per a tots els valors de $\\varepsilon$, però això no se segueix de la diferenciabilitat. Per exemple, prenent $f(x)=x+x^2$, $a=0$ i $\\Omega=\\mathbb{R}$, tenim $Df(0)=1$. Per a qualsevol $\\delta>0$, podem triar $0<x<\\delta$ i després $0<\\varepsilon<x$. La desigualtat afirmada exigiria $x+x^2\\leq(1+\\varepsilon)x$, és a dir, $x\\leq\\varepsilon$, contradicció. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "L'ordre dels quantificadors està invertit: el radi $\\delta$ pot dependre de $\\varepsilon$. Cal afirmar que, per a tot $\\varepsilon>0$, existeix $\\delta>0$ amb les propietats indicades. Tal com està escrit, s'exigeix un mateix $\\delta$ per a tots els $\\varepsilon>0$, una afirmació més forta i falsa en general."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13027,
+              "input_tokens": 6025,
+              "output_tokens": 935,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6629,
+              "input_tokens": 3544,
+              "output_tokens": 617,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\|f(x)-f(a)\\|\\geqslant(\\|Df(a)\\|+\\varepsilon)\\|x-a\\|$",
+                "defensa": "La diferenciabilitat dona una aproximació lineal de $f(x)-f(a)$, però no proporciona aquesta fita inferior. Per exemple, si $f$ és constant, aleshores és diferenciable, $Df(a)=0$ i, per a qualsevol $x\\neq a$, la desigualtat afirmaria $0\\geq\\varepsilon\\|x-a\\|$, que és fals per a $\\varepsilon>0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El sentit de la desigualtat és incorrecte. La conclusió vàlida és la fita superior $\\|f(x)-f(a)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-a\\|$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4579,
+              "input_tokens": 1600,
+              "output_tokens": 344,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formula la cota superior que es dedueix directament de la diferenciabilitat en \\(a\\). Invertir-ne el signe és possible per confusió amb la cota inferior de [3], però aquí és un canvi poc motivat i no correspon al càlcul natural del pas.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («es compleix $\\|f(x)-f(a)\\|\\geqslant(\\|Df(a)\\|+\\varepsilon)\\|x-a\\|$») és artificial: El pas formula la cota superior que es dedueix directament de la diferenciabilitat en \\(a\\). Invertir-ne el signe és possible per confusió amb la cota inferior de [3], però aquí és un canvi poc motivat i no correspon al càlcul natural del pas. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13828,
+              "input_tokens": 6025,
+              "output_tokens": 1134,
+              "cached_tokens": 5901
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8757,
+              "input_tokens": 3545,
+              "output_tokens": 888,
+              "cached_tokens": 3107
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeix $\\delta>0$ tal que, per a tot $\\varepsilon>0$",
+                "defensa": "Es podria intentar defensar que un únic radi prou petit serveix per a tots els valors de $\\varepsilon$, però això no se segueix de la diferenciabilitat. Per exemple, prenent $f(x)=x+x^2$, $a=0$ i $\\Omega=\\mathbb{R}$, tenim $Df(0)=1$. Per a qualsevol $\\delta>0$, podem triar $0<x<\\delta$ i després $0<\\varepsilon<x$. La desigualtat afirmada exigiria $x+x^2\\leq(1+\\varepsilon)x$, és a dir, $x\\leq\\varepsilon$, contradicció. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "L'ordre dels quantificadors està invertit: el radi $\\delta$ pot dependre de $\\varepsilon$. Cal afirmar que, per a tot $\\varepsilon>0$, existeix $\\delta>0$ amb les propietats indicades. Tal com està escrit, s'exigeix un mateix $\\delta$ per a tots els $\\varepsilon>0$, una afirmació més forta i falsa en general."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3515,
+              "input_tokens": 1589,
+              "output_tokens": 203,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas tradueix la definició de diferenciabilitat en una estimació local, i cal triar \\(\\delta\\) en funció de \\(\\varepsilon\\). Intercanviar aquests quantificadors és un error molt típic en formular aquesta estimació.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 13175,
+              "input_tokens": 6026,
+              "output_tokens": 1126,
+              "cached_tokens": 5901
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 18731,
+              "input_tokens": 3541,
+              "output_tokens": 2296,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $f$ és diferenciable en tot punt de $\\Omega$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x,y\\in B(a,\\delta)$, es compleix $\\|f(x)-f(y)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-y\\|$.",
+                "defensa": "Es podria intentar defensar el pas aplicant un teorema del valor mitjà, però la mera diferenciabilitat no permet controlar uniformement $\\|Df(z)\\|$ prop de $a$ mitjançant $\\|Df(a)\\|+\\varepsilon$. Per exemple, en dimensió 1, sigui $f(0)=0$ i $f(x)=x^2\\sin(1/x^2)$ per a $x\\neq0$, amb $a=0$. La funció és diferenciable a tot $\\mathbb R$ i $f'(0)=0$, però $f'(x)=2x\\sin(1/x^2)-2x^{-1}\\cos(1/x^2)$ és no fitada en qualsevol entorn de 0. Si la desigualtat afirmada fos certa, per exemple amb $\\varepsilon=1$, $f$ seria 1-Lipschitz en algun entorn de 0 i, prenent quocients incrementals, tindríem $|f'(z)|\\leq1$ en tots els punts interiors d'aquest entorn, contradicció. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi $f\\in\\mathcal C^1(\\Omega)$ per la hipòtesi estrictament més feble que $f$ sigui diferenciable en tot punt. La continuïtat de $Df$ és necessària per obtenir la fita local amb la constant $\\|Df(a)\\|+\\varepsilon$, i l'enunciat resultant és fals."
+              },
+              {
+                "fragment": 3,
+                "cita": "Si, a més, $n=m$ i $\\det Jf(a)\\neq0$, aleshores, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que, per a tot $x,y\\in B(a,\\delta)\\subseteq\\Omega$, es compleix $\\|f(x)-f(y)\\|\\geqslant(c-\\varepsilon)\\|x-y\\|$, on $c=1/\\|(Df(a))^{-1}\\|$. En particular, $f$ és localment injectiva.",
+                "defensa": "L'expressió «Si, a més» incorpora les hipòtesis precedents, que només exigeixen diferenciabilitat a tot punt, però no que $f$ sigui de classe $\\mathcal C^1$. Aquesta regularitat més feble no basta. Per exemple, en dimensió 1, posem $f(0)=0$ i $f(x)=x+2x^2\\sin(1/x)$ per a $x\\neq0$. Aleshores $f$ és diferenciable a tot punt i $f'(0)=1$, de manera que $\\det Jf(0)\\neq0$ i $c=1$. Tanmateix, per a $x\\neq0$, $f'(x)=1+4x\\sin(1/x)-2\\cos(1/x)$ pren valors positius i negatius arbitràriament a prop de 0. Per tant, $f$ no pot ser monòtona, i doncs tampoc injectiva, en cap interval al voltant de 0. En particular, no pot complir la fita inferior per $\\varepsilon=1/2$, ja que aquesta implicaria injectivitat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "També en aquest apartat falta la hipòtesi $f\\in\\mathcal C^1(\\Omega)$. La diferenciabilitat a tot punt, fins i tot juntament amb $\\det Jf(a)\\neq0$, no garanteix ni la fita inferior indicada ni la injectivitat local. No és només una conseqüència de l'error del fragment 2, sinó que l'enunciat del tercer apartat és ell mateix fals sota les hipòtesis que incorpora."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3268,
+              "input_tokens": 1578,
+              "output_tokens": 215,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol estendre l'estimació des del parell \\((x,a)\\) a qualsevol parell \\((x,y)\\) de la bola, cosa que requereix controlar uniformement \\(Df\\) prop de \\(a\\). És molt típic confondre diferenciabilitat en tots els punts amb continuïtat de la diferencial i ometre la hipòtesi \\(f\\in\\mathcal{C}^1(\\Omega)\\).",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer apartat",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és diferenciable en $a$, per a tot $\\varepsilon>0$ existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i, per a tot $x\\in B(a,\\delta)$, $\\|f(x)-f(a)-Df(a)(x-a)\\|\\leqslant\\varepsilon\\|x-a\\|$.",
+        "Per la desigualtat triangular i la consistència de les normes de matrius i vectors, $\\|f(x)-f(a)\\|\\leqslant\\|f(x)-f(a)-Df(a)(x-a)\\|+\\|Df(a)(x-a)\\|\\leqslant(\\varepsilon+\\|Df(a)\\|)\\|x-a\\|$. Així queda establerta l'afirmació del primer apartat."
+      ]
+    },
+    {
+      "titol": "Segon apartat",
+      "pas": "",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\Omega)$, l'aplicació $Df:\\Omega\\to\\mathcal{L}(\\mathbb{R}^n;\\mathbb{R}^m)$ és contínua, i també ho és $z\\mapsto\\|Df(z)\\|$. Per tant, donat $\\varepsilon>0$, existeix $\\delta>0$ tal que $B(a,\\delta)\\subseteq\\Omega$ i $\\|Df(z)\\|<\\|Df(a)\\|+\\varepsilon$ per a tot $z\\in B(a,\\delta)$.",
+        "Siguin $x,y\\in B(a,\\delta)$; com que la bola és convexa, $[x,y]\\subseteq B(a,\\delta)$. Pel teorema del valor mitjà per a camps vectorials diferenciables, aplicat amb $u=f(x)-f(y)$, existeix $z\\in[x,y]$ tal que $\\langle f(x)-f(y),f(x)-f(y)\\rangle=\\langle f(x)-f(y),Df(z)(x-y)\\rangle$.",
+        "La desigualtat de Cauchy-Schwarz i la consistència de les normes donen $\\|f(x)-f(y)\\|^2\\leqslant\\|f(x)-f(y)\\|\\,\\|Df(z)(x-y)\\|\\leqslant\\|f(x)-f(y)\\|\\,\\|Df(z)\\|\\,\\|x-y\\|$. Així, $\\|f(x)-f(y)\\|^2\\leqslant\\|f(x)-f(y)\\|(\\|Df(a)\\|+\\varepsilon)\\|x-y\\|$.",
+        "Si $f(x)=f(y)$, la desigualtat cercada és immediata; altrament, dividint per $\\|f(x)-f(y)\\|>0$, obtenim $\\|f(x)-f(y)\\|\\leqslant(\\|Df(a)\\|+\\varepsilon)\\|x-y\\|$. Així queda establerta l'afirmació del segon apartat."
+      ]
+    },
+    {
+      "titol": "Tercer apartat",
+      "pas": "",
+      "fragments": [
+        "Definim $h:\\Omega\\to\\mathbb{R}^n$ per $h(x)=f(x)-Df(a)(x-a)$. Aleshores $h\\in\\mathcal{C}^1(\\Omega)$ i $Dh(x)=Df(x)-Df(a)$, de manera que $Dh(a)=0$.",
+        "Aplicat a $h$, el segon apartat assegura que, per a tot $\\varepsilon>0$, existeix $\\delta>0$ tal que $\\|h(x)-h(y)\\|\\leqslant\\varepsilon\\|x-y\\|$ per a tot $x,y\\in B(a,\\delta)\\subseteq\\Omega$. Com que $h(x)-h(y)=f(x)-f(y)-Df(a)(x-y)$, resulta que $\\|f(x)-f(y)-Df(a)(x-y)\\|\\leqslant\\varepsilon\\|x-y\\|$.",
+        "La hipòtesi $\\det Jf(a)\\neq0$ implica que $Df(a)$ és invertible i $(Df(a))^{-1}Df(a)=\\operatorname{Id}$. Per tant, $\\|x-y\\|=\\|(Df(a))^{-1}Df(a)(x-y)\\|\\leqslant\\|(Df(a))^{-1}\\|\\,\\|Df(a)(x-y)\\|$, i així $\\|Df(a)(x-y)\\|\\geqslant c\\|x-y\\|$, on $c=1/\\|(Df(a))^{-1}\\|$.",
+        "Finalment, per la desigualtat triangular inversa, $\\|f(x)-f(y)\\|\\geqslant\\|Df(a)(x-y)\\|-\\|f(x)-f(y)-Df(a)(x-y)\\|\\geqslant(c-\\varepsilon)\\|x-y\\|$. Prenent $0<\\varepsilon<c$, si $x\\neq y$ el membre dret és positiu i, per tant, $f(x)\\neq f(y)$; així queden establertes l'afirmació del tercer apartat i la injectivitat local de $f$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat i la demostració són matemàticament equivalents als dels apunts. Es mantenen totes les hipòtesis, els quantificadors i les conclusions, i els tres apartats es demostren correctament, inclosa la injectivitat local.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 13164,
+          "input_tokens": 2692,
+          "output_tokens": 2094,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5082,
+          "input_tokens": 4121,
+          "output_tokens": 281,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447154.9689775
+}

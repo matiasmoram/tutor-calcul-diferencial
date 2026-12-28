@@ -1,0 +1,234 @@
+{
+  "id": "f8d45abe54f6",
+  "exercici": "t4-22",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Hipòtesis del teorema de la funció implícita",
+      "pas": "hipotesis",
+      "fragments": [
+        "Definim $G(x,y,z)=2x^2+y^2+z^3-5xz-2$, que és un polinomi i, per tant, pertany a $\\mathcal{C}^r(\\mathbb{R}^3)$ per a tot $r$. A més, $G(1,2,1)=2+4+1-5-2=0$.",
+        "La derivada respecte de $z$ és $G_z(x,y,z)=3z^2-5x$, de manera que $G_z(1,2,1)=3-5=-2\\neq0$. Pel teorema de la funció implícita, existeixen un obert $\\Omega$ que conté $(1,2)$ i una funció $g\\in\\mathcal{C}^1(\\Omega)$ tal que $g(1,2)=1$, $G(x,y,g(x,y))=0$ i $G_z(x,y,g(x,y))\\neq0$ a $\\Omega$.",
+        "Per la regla de la cadena, $g_x=-\\frac{G_x(x,y,g(x,y))}{G_z(x,y,g(x,y))}$ i $g_y=-\\frac{G_y(x,y,g(x,y))}{G_z(x,y,g(x,y))}$; si $g\\in\\mathcal{C}^k$, aquests quocients són de classe $\\mathcal{C}^k$ perquè $G$ és $\\mathcal{C}^\\infty$ i el denominador no s'anul·la. Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$."
+      ],
+      "fragments_errats": [
+        "Definim $G(x,y,z)=2x^2+y^2+z^3-5xz-2$, que és un polinomi i, per tant, pertany a $\\mathcal{C}^r(\\mathbb{R}^3)$ per a tot $r$. A més, $G(1,2,1)=2+4+1-5-2=0$.",
+        "La derivada respecte de $z$ és $G_z(x,y,z)=3z^2-5x$, de manera que $G_z(1,2,1)=3-5=-2\\neq0$. Pel teorema de la funció implícita, podem prendre $\\Omega=\\mathbb{R}^2$ i existeix una funció $g\\in\\mathcal{C}^1(\\Omega)$ tal que $g(1,2)=1$, $G(x,y,g(x,y))=0$ i $G_z(x,y,g(x,y))\\neq0$ a $\\Omega$.",
+        "Per la regla de la cadena, $g_x=-\\frac{G_x(x,y,g(x,y))}{G_z(x,y,g(x,y))}$ i $g_y=-\\frac{G_y(x,y,g(x,y))}{G_z(x,y,g(x,y))}$; si $g\\in\\mathcal{C}^k$, aquests quocients són de classe $\\mathcal{C}^k$ perquè $G$ és $\\mathcal{C}^\\infty$ i el denominador no s'anul·la. Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "podem prendre $\\Omega=\\mathbb{R}^2$",
+        "inici": 129,
+        "fi": 164,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció implícita només dona la funció $g$ en algun entorn obert de $(1,2)$, no en tot $\\mathbb{R}^2$. De fet, amb $\\Omega=\\mathbb{R}^2$ és impossible: $G_z(x,y,g(x,y))=3g(x,y)^2-5x$ seria contínua i no s'anul·laria mai, de manera que tindria signe constant; però a $(1,2)$ val $-2$ i als punts amb $x=0$ val $3g(0,y)^2\\geq0$.",
+        "correccio": "Cal dir que existeixen un obert $\\Omega$ que conté $(1,2)$ i una funció $g\\in\\mathcal{C}^1(\\Omega)$ amb les propietats indicades.",
+        "pista": "Separa què s'ha comprovat només al punt donat i quines propietats s'estenen a altres punts. Per a cadascuna d'aquestes extensions, localitza la conclusió exacta del teorema que la justifica."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les comprovacions de $G(1,2,1)=0$, de la regularitat de $G$ i de $G_z(1,2,1)=-2\\neq0$ són correctes, igual que l'argument d'inducció per obtenir regularitat $\\mathcal{C}^\\infty$. Cal substituir $\\Omega=\\mathbb{R}^2$ per un entorn obert prou petit de $(1,2)$; amb aquesta correcció, tota la part és vàlida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "podem prendre $\\Omega=\\mathbb{R}^2$",
+            "defensa": "El teorema de la funció implícita només garanteix algun entorn obert de $(1,2)$, no permet prescriure que sigui tot $\\mathbb{R}^2$. A més, en aquest cas l'afirmació global és falsa: restringint a $x=1$, l'equació és $z^3-5z+y^2=0$. La branca que passa per $(y,z)=(2,1)$ arriba a un punt crític quan $z=\\sqrt{5/3}$ i $y^2=\\frac{10}{3}\\sqrt{5/3}$, on $G_z=3z^2-5=0$. Per tant, aquesta branca no es pot prolongar a tot $\\mathbb{R}^2$ mantenint $G_z\\neq0$. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha convertit indegudament una conclusió local del teorema en una conclusió global. Només es pot afirmar que existeix un obert $\\Omega\\subseteq\\mathbb{R}^2$ que conté $(1,2)$, possiblement després de reduir-lo, on existeix la funció implícita i no s'anul·la $G_z$ sobre la seva gràfica."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$.",
+            "defensa": "El bootstrap de regularitat és correcte si $\\Omega$ és l'entorn local proporcionat pel teorema: partint de $g\\in\\mathcal{C}^1$, les fórmules mostren successivament que les derivades primeres són $\\mathcal{C}^k$ i, per tant, que $g\\in\\mathcal{C}^{k+1}$. Tanmateix, amb l'elecció anterior $\\Omega=\\mathbb{R}^2$, la conclusió hereta l'existència global falsa. La defensa només aguanta localment, no per a l'últim $\\Omega$ declarat.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió $g\\in\\mathcal{C}^\\infty(\\Omega)$ és correcta per a un entorn local adequat, però, tal com està escrit, $\\Omega$ continua sent $\\mathbb{R}^2$ i la conclusió global depèn de l'error del fragment 2."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11257,
+              "input_tokens": 5894,
+              "output_tokens": 1151,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 19518,
+              "input_tokens": 4377,
+              "output_tokens": 2066,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "podem prendre $\\Omega=\\mathbb{R}^2$",
+                "defensa": "El teorema de la funció implícita només garanteix algun entorn obert de $(1,2)$, no permet prescriure que sigui tot $\\mathbb{R}^2$. A més, en aquest cas l'afirmació global és falsa: restringint a $x=1$, l'equació és $z^3-5z+y^2=0$. La branca que passa per $(y,z)=(2,1)$ arriba a un punt crític quan $z=\\sqrt{5/3}$ i $y^2=\\frac{10}{3}\\sqrt{5/3}$, on $G_z=3z^2-5=0$. Per tant, aquesta branca no es pot prolongar a tot $\\mathbb{R}^2$ mantenint $G_z\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha convertit indegudament una conclusió local del teorema en una conclusió global. Només es pot afirmar que existeix un obert $\\Omega\\subseteq\\mathbb{R}^2$ que conté $(1,2)$, possiblement després de reduir-lo, on existeix la funció implícita i no s'anul·la $G_z$ sobre la seva gràfica."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$.",
+                "defensa": "El bootstrap de regularitat és correcte si $\\Omega$ és l'entorn local proporcionat pel teorema: partint de $g\\in\\mathcal{C}^1$, les fórmules mostren successivament que les derivades primeres són $\\mathcal{C}^k$ i, per tant, que $g\\in\\mathcal{C}^{k+1}$. Tanmateix, amb l'elecció anterior $\\Omega=\\mathbb{R}^2$, la conclusió hereta l'existència global falsa. La defensa només aguanta localment, no per a l'últim $\\Omega$ declarat.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $g\\in\\mathcal{C}^\\infty(\\Omega)$ és correcta per a un entorn local adequat, però, tal com està escrit, $\\Omega$ continua sent $\\mathbb{R}^2$ i la conclusió global depèn de l'error del fragment 2."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3043,
+              "input_tokens": 1704,
+              "output_tokens": 175,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció implícita per obtenir un entorn de $(1,2)$; confondre aquesta conclusió local amb l'existència d'una funció definida a tot $\\mathbb{R}^2$ és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16036,
+              "input_tokens": 5888,
+              "output_tokens": 1746,
+              "cached_tokens": 5753
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10125,
+              "input_tokens": 4378,
+              "output_tokens": 1240,
+              "cached_tokens": 3874
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de la funció implícita, existeixen un obert $\\Omega=\\mathbb{R}^2$ i una funció $g\\in\\mathcal{C}^1(\\Omega)$ tal que $g(1,2)=1$, $G(x,y,g(x,y))=0$ i $G_z(x,y,g(x,y))\\neq0$ a $\\Omega$.",
+                "defensa": "El teorema garanteix un cert entorn obert $\\Omega$ de $(1,2)$, però cal comprovar si en aquest cas concret es podria prendre tot $\\mathbb{R}^2$. Per $x=0$ i $y=\\sqrt2$, l'equació obliga $z^3=0$, és a dir, $z=0$, i aleshores $G_z(0,\\sqrt2,0)=3\\cdot0^2-5\\cdot0=0$. Per tant, no pot existir sobre tot $\\mathbb{R}^2$ una funció que satisfaci simultàniament l'equació i la condició $G_z\\neq0$ afirmada. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció implícita només proporciona la funció en algun entorn obert de $(1,2)$; no permet imposar $\\Omega=\\mathbb{R}^2$. A més, la conclusió global escrita és concretament falsa, ja que en $(x,y)=(0,\\sqrt2)$ l'única solució és $z=0$ i allí $G_z=0$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$.",
+                "defensa": "Si $\\Omega$ fos un entorn on ja estiguessin definides $g\\in\\mathcal{C}^1$ i les identitats anteriors, amb $G_z(x,y,g(x,y))\\neq0$ a tot $\\Omega$, l'argument inductiu seria correcte: si $g\\in\\mathcal{C}^k$, els numeradors i el denominador serien $\\mathcal{C}^k$, els quocients també ho serien i, per tant, les derivades primeres de $g$ serien $\\mathcal{C}^k$, cosa que donaria $g\\in\\mathcal{C}^{k+1}$. Això prova $g\\in\\mathcal{C}^\\infty$ en un entorn adequat. La defensa aguanta condicionalment, però no justifica la conclusió sobre l'elecció errònia $\\Omega=\\mathbb{R}^2$ feta al fragment anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'argument de regularitat és correcte en l'entorn local proporcionat pel teorema, però la conclusió queda formulada sobre l'erroni domini global $\\Omega=\\mathbb{R}^2$ del fragment 2. Per tant, hereta aquell error; cal substituir $\\Omega$ per un entorn obert prou petit de $(1,2)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2712,
+              "input_tokens": 1712,
+              "output_tokens": 180,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció implícita, que només garanteix una funció en un entorn obert de $(1,2)$, no pas a tot $\\mathbb{R}^2$. Confondre l'existència local amb una de global és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14560,
+              "input_tokens": 5888,
+              "output_tokens": 1634,
+              "cached_tokens": 5885
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11667,
+              "input_tokens": 4390,
+              "output_tokens": 1198,
+              "cached_tokens": 3874
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per inducció, $g\\in\\mathcal{C}^k(\\Omega)$ per a tot $k$, i per tant l'equació defineix implícitament una única funció $g\\in\\mathcal{C}^\\infty(\\mathbb{R}^2)$ a tot el pla, amb $g(1,2)=1$.",
+                "defensa": "La inducció sí que prova que la funció local obtinguda és de classe $\\mathcal{C}^\\infty$ en el seu domini $\\Omega$. Tanmateix, ni la inducció ni el teorema de la funció implícita permeten substituir $\\Omega$ per $\\mathbb{R}^2$. De fet, l'equació ni tan sols representa globalment el conjunt de zeros com la gràfica d'una sola funció: sobre $(x,y)=(1,2)$ queda $z^3-5z+4=(z-1)(z^2+z-4)=0$, que té tres arrels reals diferents. Per tant, la defensa de l'afirmació global i de la unicitat a tot el pla no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema només proporciona una branca implícita local en un entorn $\\Omega$ de $(1,2)$, i l'argument de regularitat només demostra $g\\in\\mathcal{C}^\\infty(\\Omega)$. No s'ha justificat cap extensió a tot $\\mathbb{R}^2$ ni una representació global única; a més, la fibra sobre $(1,2)$ ja conté tres solucions diferents per a $z$. La conclusió correcta és que existeix localment una funció $g\\in\\mathcal{C}^\\infty(\\Omega)$ amb $g(1,2)=1$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2558,
+              "input_tokens": 1733,
+              "output_tokens": 176,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas conclou la regularitat de la funció implícita local sobre \\(\\Omega\\), però extrapola indegudament l'existència i la unicitat a tot \\(\\mathbb{R}^2\\). És una confusió molt típica entre la conclusió local del teorema de la funció implícita i una afirmació global.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Derivant la identitat $G(x,y,g(x,y))=0$ respecte de $x$ i de $y$, obtenim $G_x+G_zg_x=0$ i $G_y+G_zg_y=0$. Així, $g_x=-\\frac{G_x}{G_z}$ i $g_y=-\\frac{G_y}{G_z}$, amb les derivades de $G$ avaluades en $(x,y,g(x,y))$.",
+        "Com que $G_x(x,y,z)=4x-5z$ i $G_y(x,y,z)=2y$, en el punt $p=(1,2,1)$ tenim $G_x(p)=-1$, $G_y(p)=4$ i $G_z(p)=-2$. Per tant, $g_x(1,2)=-\\frac{-1}{-2}=-\\frac12$, $g_y(1,2)=-\\frac{4}{-2}=2$ i $\\nabla g(1,2)=\\left(-\\frac12,2\\right)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Comprova totes les hipòtesis del teorema de la funció implícita, justifica adequadament que la funció implícita és de classe \\(\\mathcal{C}^\\infty\\) mitjançant inducció i calcula correctament les dues components del gradient.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7255,
+          "input_tokens": 3468,
+          "output_tokens": 932,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1623,
+          "input_tokens": 3911,
+          "output_tokens": 92,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447303.2944582
+}

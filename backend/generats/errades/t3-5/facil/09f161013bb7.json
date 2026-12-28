@@ -1,0 +1,242 @@
+{
+  "id": "09f161013bb7",
+  "exercici": "t3-5",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Continuïtat fora de l'eix",
+      "pas": "continuitat_obert",
+      "fragments": [
+        "Considerem l'obert $U=\\{(x,y)\\in\\mathbb{R}^2:y\\neq0\\}$. En aquest conjunt, $f(x,y)=\\frac{x^2}{y}$ és el quocient de dos polinomis i el denominador no s'anul·la.",
+        "Per l'àlgebra de funcions contínues, $\\frac{x^2}{y}$ és contínua en tot $U$. Per tant, $f$ és contínua en tots els punts amb $y\\neq0$."
+      ]
+    },
+    {
+      "titol": "Discontinuïtat a l'eix, fora de l'origen",
+      "pas": "discontinuitat_eix",
+      "fragments": [
+        "Fixem un punt $(x_0,0)$ amb $x_0\\neq0$ i ens hi acostem per la recta vertical $x=x_0$. Per a $y\\neq0$ tenim $f(x_0,y)=\\frac{x_0^2}{y}$.",
+        "Quan $y\\to0^+$, $\\frac{x_0^2}{y}\\to+\\infty$, mentre que quan $y\\to0^-$, $\\frac{x_0^2}{y}\\to-\\infty$; en particular, el límit sobre aquesta recta no existeix i no pot coincidir amb $f(x_0,0)=0$. Per tant, $f$ és discontínua en tot punt $(x_0,0)$ amb $x_0\\neq0$."
+      ]
+    },
+    {
+      "titol": "Discontinuïtat a l'origen",
+      "pas": "discontinuitat_origen",
+      "fragments": [
+        "Per estudiar l'origen, prenem el camí parabòlic $y=x^2$. Si $x\\neq0$, obtenim $f(x,x^2)=\\frac{x^2}{x^2}=1$.",
+        "Així, $\\lim_{x\\to0}f(x,x^2)=1\\neq0=f(0,0)$, de manera que el límit bidimensional no pot coincidir amb el valor de la funció. Per tant, $f$ és discontínua a l'origen i és contínua exactament en $\\{(x,y):y\\neq0\\}$."
+      ],
+      "fragments_errats": [
+        "Per estudiar l'origen, prenem el camí parabòlic $y=x^2$. Si $x\\neq0$, obtenim $f(x,x^2)=\\frac{x^2}{x^2}=1$.",
+        "Així, $\\lim_{x\\to0}f(x,x^2)=1\\neq0=f(0,0)$, de manera que el límit bidimensional és 1 i no coincideix amb el valor de la funció. Per tant, $f$ és discontínua a l'origen i és contínua exactament en $\\{(x,y):y\\neq0\\}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "el límit bidimensional és 1",
+        "inici": 58,
+        "fi": 85,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El límit al llarg d'un sol camí no determina el límit bidimensional. De fet, pel camí $y=0$ es té $f(x,0)=0$, mentre que pel camí $y=x^2$ el límit és $1$, de manera que el límit bidimensional no existeix. Que $f$ sigui discontínua a l'origen és cert, però no perquè el límit valgui $1$.",
+        "correccio": "Cal dir que, com que el límit pel camí $y=x^2$ és diferent de $f(0,0)$, el límit bidimensional no pot coincidir amb el valor de la funció i, per tant, $f$ no és contínua a l'origen.",
+        "pista": "Separa les conclusions del darrer paràgraf i escriu què caldria demostrar per justificar cadascuna segons la definició. En estudiar l'origen, calcula el comportament de la funció al llarg de dos camins senzills i compara els resultats."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La prova de discontinuïtat és essencialment correcta, però conté l'afirmació falsa que el límit bidimensional és $1$. El que s'ha demostrat és que el límit bidimensional no pot coincidir amb $f(0,0)$; de fet, comparant els camins $y=x^2$ i $y=0$, es veu que no existeix.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "de manera que el límit bidimensional és 1 i no coincideix amb el valor de la funció.",
+            "defensa": "El càlcul pel camí $y=x^2$ només mostra que, si existís el límit bidimensional, hauria de valer $1$. No permet afirmar-ne l'existència. De fet, pel camí $y=0$ es té $f(x,0)=0$, de manera que s'obtenen límits diferents pels dos camins. La defensa no aguanta: el límit bidimensional no és $1$, sinó que no existeix.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'infereix incorrectament el valor del límit bidimensional a partir d'un únic camí. El càlcul sí que basta per concloure que $f$ no és contínua a l'origen, perquè el límit sobre aquest camí és $1\\neq f(0,0)$. Per tant, la conclusió final sobre la discontinuïtat a l'origen i, juntament amb les parts anteriors, sobre el conjunt exacte de continuïtat és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13285,
+              "input_tokens": 7346,
+              "output_tokens": 1306,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5711,
+              "input_tokens": 5228,
+              "output_tokens": 563,
+              "cached_tokens": 4692
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que el límit bidimensional és 1 i no coincideix amb el valor de la funció.",
+                "defensa": "El càlcul pel camí $y=x^2$ només mostra que, si existís el límit bidimensional, hauria de valer $1$. No permet afirmar-ne l'existència. De fet, pel camí $y=0$ es té $f(x,0)=0$, de manera que s'obtenen límits diferents pels dos camins. La defensa no aguanta: el límit bidimensional no és $1$, sinó que no existeix.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'infereix incorrectament el valor del límit bidimensional a partir d'un únic camí. El càlcul sí que basta per concloure que $f$ no és contínua a l'origen, perquè el límit sobre aquest camí és $1\\neq f(0,0)$. Per tant, la conclusió final sobre la discontinuïtat a l'origen i, juntament amb les parts anteriors, sobre el conjunt exacte de continuïtat és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3172,
+              "input_tokens": 1455,
+              "output_tokens": 198,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas usa el límit al llarg d'un camí per decidir què passa amb el límit bidimensional. Confondre el límit sobre el camí $y=x^2$ amb el límit bidimensional és un error molt típic, tot i que per provar la discontinuïtat només calia concloure que aquest no pot coincidir amb el valor de la funció.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15862,
+              "input_tokens": 7346,
+              "output_tokens": 1513,
+              "cached_tokens": 7343
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5617,
+              "input_tokens": 5219,
+              "output_tokens": 568,
+              "cached_tokens": 4692
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que el límit bidimensional és igual a $1$",
+                "defensa": "El límit pel camí $y=x^2$ val $1$, però això només determina què hauria de valer el límit bidimensional si existís. De fet, pel camí $y=x$ es té $f(x,x)=x\\to0$, mentre que pel camí $y=x^2$ el límit és $1$. Per tant, els límits pels dos camins difereixen i el límit bidimensional no existeix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència i el valor del límit sobre un únic camí no impliquen que el límit bidimensional existeixi ni que tingui aquell valor. La conclusió correcta és que, com que el límit pel camí parabòlic val $1\\neq f(0,0)$, la funció no és contínua a l'origen. La conclusió final sobre el conjunt de continuïtat continua sent correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2446,
+              "input_tokens": 1449,
+              "output_tokens": 172,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas usa el límit al llarg d'un camí per decidir què passa amb el límit bidimensional. És molt típic que un alumne confongui el límit sobre el camí $y=x^2$ amb el límit global i conclogui que aquest val $1$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12393,
+              "input_tokens": 7346,
+              "output_tokens": 1218,
+              "cached_tokens": 7217
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5364,
+              "input_tokens": 5217,
+              "output_tokens": 484,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que el límit bidimensional és $1$",
+                "defensa": "El càlcul pel camí $y=x^2$ només mostra que, si el límit bidimensional existís, hauria de valer $1$. La defensa no aguanta: pel camí $y=2x^2$, per exemple, $f(x,2x^2)=\\frac12$, de manera que els límits per camins són diferents i el límit bidimensional no existeix.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència i el valor del límit sobre un únic camí no impliquen que el límit bidimensional existeixi ni que tingui aquell valor. Tanmateix, el càlcul del camí $y=x^2$, que dona un límit diferent de $f(0,0)$, sí que basta per concloure que $f$ és discontínua a l'origen; per això la conclusió final sobre el conjunt de continuïtat és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2959,
+              "input_tokens": 1445,
+              "output_tokens": 196,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas utilitza el límit al llarg d'un camí per decidir la continuïtat a l'origen. És molt típic que un alumne confongui aquest límit restringit amb el límit bidimensional i conclogui que aquest últim val $1$, en lloc de concloure només que no pot valer $0$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Direccionals fora de l'eix",
+      "pas": "direccionals_obert",
+      "fragments": [
+        "Siguin $(x_0,y_0)$ amb $y_0\\neq0$ i una direcció $v=(v_1,v_2)\\neq(0,0)$. Prop de $t=0$, la restricció a la recta és $g(t)=f(x_0+tv_1,y_0+tv_2)=\\frac{(x_0+tv_1)^2}{y_0+tv_2}$, amb denominador no nul.",
+        "Derivant aquesta funció d'una variable i avaluant en $t=0$, obtenim $g'(0)=\\frac{2x_0v_1y_0-x_0^2v_2}{y_0^2}$. Per tant, existeixen totes les derivades direccionals i $D_vf(x_0,y_0)=\\frac{2x_0y_0v_1-x_0^2v_2}{y_0^2}$."
+      ]
+    },
+    {
+      "titol": "Direccionals a l'eix, fora de l'origen",
+      "pas": "direccionals_eix",
+      "fragments": [
+        "Fixem $(x_0,0)$ amb $x_0\\neq0$. Si $v_2\\neq0$, per la definició de derivada direccional tenim $\\frac{f(x_0+tv_1,tv_2)-f(x_0,0)}{t}=\\frac{(x_0+tv_1)^2}{t^2v_2}$.",
+        "Com que el numerador tendeix a $x_0^2>0$ i $t^2v_2$ tendeix a zero amb signe fix, aquest quocient divergeix i la derivada direccional no existeix com a nombre real. Si $v_2=0$, tota la recta queda sobre l'eix i $\\frac{f(x_0+tv_1,0)-f(x_0,0)}{t}=0$, de manera que $D_vf(x_0,0)=0$.",
+        "Per tant, en els punts $(x_0,0)$ amb $x_0\\neq0$ només existeixen les derivades en direccions horitzontals, és a dir, quan $v_2=0$, i totes valen $0$."
+      ]
+    },
+    {
+      "titol": "Direccionals a l'origen",
+      "pas": "direccionals_origen",
+      "fragments": [
+        "Sigui $v=(v_1,v_2)\\neq(0,0)$. Si $v_2\\neq0$, per a $t\\neq0$ tenim $f(tv_1,tv_2)=\\frac{t^2v_1^2}{tv_2}=t\\frac{v_1^2}{v_2}$ i, per tant, $\\frac{f(tv_1,tv_2)-f(0,0)}{t}=\\frac{v_1^2}{v_2}$.",
+        "Si $v_2=0$, els punts $(tv_1,0)$ pertanyen a l'eix i $\\frac{f(tv_1,0)-f(0,0)}{t}=0$. Així, totes les derivades direccionals a l'origen existeixen i $D_vf(0,0)=\\frac{v_1^2}{v_2}$ si $v_2\\neq0$, mentre que $D_vf(0,0)=0$ si $v_2=0$.",
+        "Com que abans hem comprovat que $f$ no és contínua a $(0,0)$, aquest cas mostra que l'existència de totes les derivades direccionals en un punt no implica la continuïtat. Per tant, $f$ té totes les derivades direccionals a l'origen malgrat ser-hi discontínua."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa, rigorosa i coincideix amb la solució de referència. Estudia correctament la continuïtat tant fora de l'eix com en tots els seus punts, i classifica adequadament les derivades direccionals en cada cas.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9728,
+          "input_tokens": 4351,
+          "output_tokens": 1464,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2746,
+          "input_tokens": 5345,
+          "output_tokens": 205,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447075.9729395
+}

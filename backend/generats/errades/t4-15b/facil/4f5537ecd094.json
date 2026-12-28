@@ -1,0 +1,216 @@
+{
+  "id": "4f5537ecd094",
+  "exercici": "t4-15b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punt on avaluar la jacobiana",
+      "pas": "antiimatge",
+      "fragments": [
+        "Com que $f'$ és contínua i no s'anul·la a $\\mathbb{R}$, té signe constant; per tant, $f$ és estrictament monòtona i $f:\\mathbb{R}\\to f(\\mathbb{R})$ és bijectiva.",
+        "Si $G(x_0,y_0)=(u_0,v_0)$, aleshores $f(x_0)=u_0$ i $-y_0+x_0f(x_0)=v_0$. Així, $x_0=f^{-1}(u_0)$ és únic i $y_0=x_0u_0-v_0$, de manera que $G^{-1}(u_0,v_0)=(x_0,x_0u_0-v_0)$."
+      ]
+    },
+    {
+      "titol": "Jacobiana al punt",
+      "pas": "jacobiana",
+      "fragments": [
+        "Derivant les dues components de $G$, obtenim $JG(x,y)=\\begin{pmatrix}f'(x)&0\\\\ f(x)+xf'(x)&-1\\end{pmatrix}$.",
+        "Com que $f(x_0)=u_0$, en avaluar a l'antiimatge resulta $JG(x_0,y_0)=\\begin{pmatrix}f'(x_0)&0\\\\ u_0+x_0f'(x_0)&-1\\end{pmatrix}$."
+      ]
+    },
+    {
+      "titol": "Diferencial de la inversa",
+      "pas": "invertir",
+      "fragments": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$, i pel teorema de la funció inversa tenim $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\ -(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "El determinant és $\\det JG(x_0,y_0)=-f'(x_0)\\neq 0$, i pel teorema de la funció inversa tenim $DG^{-1}(u_0,v_0)=\\big(DG(x_0,y_0)\\big)^{-1}$.",
+        "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&-(u_0+x_0f'(x_0))\\\\ 0&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&x_0+\\frac{u_0}{f'(x_0)}\\\\ 0&-1\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&-(u_0+x_0f'(x_0))\\\\ 0&f'(x_0)\\end{pmatrix}$",
+        "inici": 21,
+        "fi": 126,
+        "tipus": "calcul",
+        "explicacio": "En invertir la matriu, s'ha col·locat l'oposat de l'element inferior esquerre a la posició superior dreta, sense fer la transposició necessària de la matriu de cofactors. Per exemple, si $f(x)=x$, $u_0=1$ i $x_0=1$, la jacobiana és $\\begin{pmatrix}1&0\\\\2&-1\\end{pmatrix}$ i el producte amb la inversa proposada és $\\begin{pmatrix}1&2\\\\2&5\\end{pmatrix}$, no la identitat.",
+        "correccio": "La inversa correcta és $\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\-(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$ i, per tant, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$.",
+        "pista": "Escriu la fórmula general de la inversa d'una matriu $2\\times2$ i aplica-la entrada per entrada a $DG(x_0,y_0)$. Comprova el resultat multiplicant les dues matrius i comparant el producte amb la identitat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 aplica correctament el teorema de la funció inversa. En el fragment 2, però, la inversió de la jacobiana és incorrecta perquè el terme fora de la diagonal es col·loca a la posició superior dreta en lloc de la inferior esquerra.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&-(u_0+x_0f'(x_0))\\\\ 0&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&x_0+\\frac{u_0}{f'(x_0)}\\\\ 0&-1\\end{pmatrix}$.",
+            "defensa": "La matriu que cal invertir és triangular inferior: $A=\\begin{pmatrix}a&0\\\\ b&-1\\end{pmatrix}$, amb $a=f'(x_0)$ i $b=u_0+x_0f'(x_0)$. Cercant directament una matriu $B$ tal que $AB=I$, s'obté $A^{-1}=\\begin{pmatrix}1/a&0\\\\ b/a&-1\\end{pmatrix}$. Equivalentment, la fórmula de la inversa d'una matriu $2\\times2$ dona $A^{-1}=\\frac{1}{-a}\\begin{pmatrix}-1&0\\\\-b&a\\end{pmatrix}$. Per tant, el terme no nul fora de la diagonal ha d'ocupar la posició inferior esquerra, no la superior dreta. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La matriu s'ha invertit incorrectament: s'han intercanviat les posicions dels termes fora de la diagonal, com si s'hagués invertit la transposada. La inversa correcta és $\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\-(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$ i, simplificant, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$. La matriu final escrita hereta aquest mateix error d'inversió."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17156,
+              "input_tokens": 4651,
+              "output_tokens": 1984,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5832,
+              "input_tokens": 3378,
+              "output_tokens": 740,
+              "cached_tokens": 2779
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Invertint la matriu, obtenim $DG^{-1}(u_0,v_0)=\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&-(u_0+x_0f'(x_0))\\\\ 0&f'(x_0)\\end{pmatrix}$. Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&x_0+\\frac{u_0}{f'(x_0)}\\\\ 0&-1\\end{pmatrix}$.",
+                "defensa": "La matriu que cal invertir és triangular inferior: $A=\\begin{pmatrix}a&0\\\\ b&-1\\end{pmatrix}$, amb $a=f'(x_0)$ i $b=u_0+x_0f'(x_0)$. Cercant directament una matriu $B$ tal que $AB=I$, s'obté $A^{-1}=\\begin{pmatrix}1/a&0\\\\ b/a&-1\\end{pmatrix}$. Equivalentment, la fórmula de la inversa d'una matriu $2\\times2$ dona $A^{-1}=\\frac{1}{-a}\\begin{pmatrix}-1&0\\\\-b&a\\end{pmatrix}$. Per tant, el terme no nul fora de la diagonal ha d'ocupar la posició inferior esquerra, no la superior dreta. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La matriu s'ha invertit incorrectament: s'han intercanviat les posicions dels termes fora de la diagonal, com si s'hagués invertit la transposada. La inversa correcta és $\\frac{1}{-f'(x_0)}\\begin{pmatrix}-1&0\\\\-(u_0+x_0f'(x_0))&f'(x_0)\\end{pmatrix}$ i, simplificant, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$. La matriu final escrita hereta aquest mateix error d'inversió."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4078,
+              "input_tokens": 1650,
+              "output_tokens": 314,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'invertir una matriu triangular inferior, i l'alumne ha col·locat el terme no diagonal a la posició superior, com passa en confondre la matriu de cofactors amb la seva transposada. És un error molt típic en aplicar la fórmula de la inversa d'una matriu \\(2\\times2\\).",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18120,
+              "input_tokens": 4652,
+              "output_tokens": 1928,
+              "cached_tokens": 4524
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4345,
+              "input_tokens": 3376,
+              "output_tokens": 528,
+              "cached_tokens": 2779
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0-\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$.",
+                "defensa": "Simplificant l'entrada inferior esquerra de la matriu anterior s'obté $\\frac{-(u_0+x_0f'(x_0))}{-f'(x_0)}=\\frac{u_0+x_0f'(x_0)}{f'(x_0)}=x_0+\\frac{u_0}{f'(x_0)}$. Per tant, el signe menys escrit no es pot defensar; la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Hi ha un error de signe en simplificar l'entrada inferior esquerra. El resultat correcte és $x_0+\\frac{u_0}{f'(x_0)}$, no $x_0-\\frac{u_0}{f'(x_0)}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2128,
+              "input_tokens": 1655,
+              "output_tokens": 147,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas simplifica l'entrada inferior esquerra en distribuir el factor $-1/f'(x_0)$; és molt típic perdre un signe i escriure $x_0-\\frac{u_0}{f'(x_0)}$ en lloc de $x_0+\\frac{u_0}{f'(x_0)}$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13636,
+              "input_tokens": 4651,
+              "output_tokens": 1483,
+              "cached_tokens": 4648
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4458,
+              "input_tokens": 3367,
+              "output_tokens": 540,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, amb $x_0=f^{-1}(u_0)$, $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+u_0&-1\\end{pmatrix}$.",
+                "defensa": "En distribuir el factor $\\frac{1}{-f'(x_0)}$, l'entrada inferior esquerra és $\\frac{-(u_0+x_0f'(x_0))}{-f'(x_0)}=\\frac{u_0+x_0f'(x_0)}{f'(x_0)}=x_0+\\frac{u_0}{f'(x_0)}$. Això no és en general igual a $x_0+u_0$; només coincidiria en casos particulars, com ara $u_0=0$ o $f'(x_0)=1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha simplificat incorrectament l'entrada inferior esquerra: falta dividir $u_0$ per $f'(x_0)$. El resultat correcte és $DG^{-1}(u_0,v_0)=\\begin{pmatrix}\\frac{1}{f'(x_0)}&0\\\\ x_0+\\frac{u_0}{f'(x_0)}&-1\\end{pmatrix}$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2537,
+              "input_tokens": 1640,
+              "output_tokens": 165,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas simplifica les entrades de la matriu després de multiplicar-les pel factor escalar $1/(-f'(x_0))$, i és típic que un alumne ometi aquest factor en el terme $u_0$. L'entrada correcta és $x_0+\\frac{u_0}{f'(x_0)}$.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica de manera única l'antiimatge, calcula correctament la jacobiana, comprova que el determinant no s'anul·la, aplica adequadament el teorema de la funció inversa i inverteix bé la matriu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4484,
+          "input_tokens": 2386,
+          "output_tokens": 610,
+          "cached_tokens": 2383
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2012,
+          "input_tokens": 2682,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798447228.6205664
+}

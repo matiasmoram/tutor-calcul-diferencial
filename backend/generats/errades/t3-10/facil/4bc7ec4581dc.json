@@ -1,0 +1,104 @@
+{
+  "id": "4bc7ec4581dc",
+  "exercici": "t3-10",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar què cal fitar",
+      "pas": "plantejament",
+      "fragments": [
+        "Fixem un punt $(x_0,y_0)\\in D$. Per demostrar que $f$ és contínua en aquest punt, cal provar que $|f(x,y)-f(x_0,y_0)|\\to 0$ quan $(x,y)\\to(x_0,y_0)$; per tant, estudiarem una fita d'aquesta diferència."
+      ]
+    },
+    {
+      "titol": "Moure una coordenada cada vegada",
+      "pas": "punt_intermedi",
+      "fragments": [
+        "Sumem i restem el valor de $f$ en el punt intermedi $(x,y_0)$ i apliquem la desigualtat triangular: $|f(x,y)-f(x_0,y_0)|\\leq |f(x,y)-f(x,y_0)|+|f(x,y_0)-f(x_0,y_0)|$. Així, hem descompost la variació total en una variació vertical i una d'horitzontal."
+      ]
+    },
+    {
+      "titol": "Els segments són dins de D",
+      "pas": "dins_domini",
+      "fragments": [
+        "Com que $D$ és obert i $(x_0,y_0)\\in D$, existeix $r>0$ tal que $B_r(x_0,y_0)\\subseteq D$. Si $(x,y)\\in B_r(x_0,y_0)$, aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$, de manera que $(x,y_0)\\in B_r(x_0,y_0)$.",
+        "La bola és convexa, de manera que els segments que uneixen $(x_0,y_0)$ amb $(x,y_0)$ i $(x,y_0)$ amb $(x,y)$ estan continguts en la bola. Per tant, els dos segments sobre els quals aplicarem el teorema del valor mitjà són dins de $D$."
+      ],
+      "fragments_errats": [
+        "Com que $D$ és obert i $(x_0,y_0)\\in D$, existeix $r>0$ tal que $D\\subseteq B_r(x_0,y_0)$. Si $(x,y)\\in D$, aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$, de manera que $(x,y_0)\\in B_r(x_0,y_0)$.",
+        "La bola és convexa, de manera que els segments que uneixen $(x_0,y_0)$ amb $(x,y_0)$ i $(x,y_0)$ amb $(x,y)$ estan continguts en la bola. Per tant, els dos segments sobre els quals aplicarem el teorema del valor mitjà són dins de $D$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "existeix $r>0$ tal que $D\\subseteq B_r(x_0,y_0)$",
+        "inici": 41,
+        "fi": 89,
+        "tipus": "logica",
+        "explicacio": "La inclusió és al revés: que $D$ sigui obert vol dir que conté alguna bola centrada en cada punt seu, no que quedi dins d'una bola. Per exemple, $D=\\mathbb{R}^2$ és obert i no és dins de cap $B_r(x_0,y_0)$. A més, amb aquesta inclusió, que els segments siguin a la bola no permet concloure que siguin dins de $D$.",
+        "correccio": "Cal dir que existeix $r>0$ tal que $B_r(x_0,y_0)\\subseteq D$ i prendre $(x,y)\\in B_r(x_0,y_0)$; aleshores $(x,y_0)$ també és a la bola i els segments són dins de $D$.",
+        "pista": "Dibuixa un obert $D$ i un punt seu $(x_0,y_0)$, i segueix en el dibuix cada afirmació del pas: on queden la bola, el punt intermedi i els segments?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeix $r>0$ tal que $D\\subseteq B_r(x_0,y_0)$",
+            "gravetat": "error",
+            "explicacio": "La inclusió és al revés: que $D$ sigui obert vol dir que conté alguna bola centrada en cada punt seu, no que quedi dins d'una bola. Per exemple, $D=\\mathbb{R}^2$ és obert i no és dins de cap $B_r(x_0,y_0)$. A més, amb aquesta inclusió, que els segments siguin a la bola no permet concloure que siguin dins de $D$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Teorema del valor mitjà en una variable",
+      "pas": "valor_mitja",
+      "fragments": [
+        "Siguin les dues derivades parcials fitades en valor absolut per una constant $M>0$. Considerem $g(t)=f(x,t)$ en l'interval d'extrems $y_0$ i $y$; com que $g'(t)=\\frac{\\partial f}{\\partial y}(x,t)$, el teorema del valor mitjà dona $|f(x,y)-f(x,y_0)|=\\left|\\frac{\\partial f}{\\partial y}(x,\\widetilde y)\\right||y-y_0|\\leq M|y-y_0|$.",
+        "De la mateixa manera, aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, obtenim $|f(x,y_0)-f(x_0,y_0)|=\\left|\\frac{\\partial f}{\\partial x}(\\widetilde x,y_0)\\right||x-x_0|\\leq M|x-x_0|$. Per tant, cada variació queda fitada per $M$ multiplicat per l'increment de la coordenada corresponent."
+      ]
+    },
+    {
+      "titol": "Concloure i generalitzar",
+      "pas": "concloure",
+      "fragments": [
+        "Combinant les fites anteriors, resulta $|f(x,y)-f(x_0,y_0)|\\leq M\\bigl(|x-x_0|+|y-y_0|\\bigr)$. Com que $|x-x_0|+|y-y_0|\\to0$ quan $(x,y)\\to(x_0,y_0)$, tenim $f(x,y)\\to f(x_0,y_0)$ i, per tant, $f$ és contínua en tot $D$.",
+        "L'afirmació també és certa a $\\mathbb{R}^m$. En efecte, prenent $M$ com una fita comuna de les $m$ derivades parcials i canviant una coordenada cada vegada dins d'una bola continguda en $D$, el mateix argument dona $|f(x)-f(x_0)|\\leq M\\sum_{i=1}^m|x_i-x_{0,i}|\\to0$; així, $f$ també és contínua per a tot $m>2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica que els segments emprats són dins del domini, aplica adequadament el teorema del valor mitjà a cada variable, obté la fita requerida i generalitza correctament l'argument a \\(\\mathbb{R}^m\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10854,
+          "input_tokens": 5017,
+          "output_tokens": 1314,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3279,
+          "input_tokens": 5645,
+          "output_tokens": 297,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446838.252235
+}

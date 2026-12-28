@@ -1,0 +1,230 @@
+{
+  "id": "a336a550346b",
+  "exercici": "T3.13",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un punt $a\\in\\mathring{\\Omega}$. Aleshores $\\displaystyle\\max_{\\|u\\|=1}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$. Si $\\nabla f(a)\\neq 0$, aquest valor s'obté per a $u=\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$; si $\\nabla f(a)=0$, s'obté en qualsevol direcció unitària.",
+        "De manera anàloga, $\\displaystyle\\min_{\\|u\\|=1}\\{D_uf(a)\\}=-\\|\\nabla f(a)\\|$. Si $\\nabla f(a)\\neq 0$, aquest valor s'obté per a $u=-\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$; si $\\nabla f(a)=0$, s'obté en qualsevol direcció unitària.",
+        "En el cas $n=2$, sigui $\\gamma=\\{(x,y)\\in\\mathbb{R}^2\\mid f(x,y)=f(a_1,a_2)\\}$ la corba de nivell d'alçada $f(a_1,a_2)$ que passa per $(a_1,a_2)$. Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en el punt $(a_1,a_2)$, és a dir, és ortogonal a qualsevol vector tangent a $\\gamma$ en aquest punt."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un punt $a\\in\\mathring{\\Omega}$. Aleshores $\\displaystyle\\max_{u\\in\\mathbb{R}^n}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$. Si $\\nabla f(a)\\neq 0$, aquest valor s'obté per a $u=\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$; si $\\nabla f(a)=0$, s'obté en qualsevol direcció unitària.",
+        "De manera anàloga, $\\displaystyle\\min_{\\|u\\|=1}\\{D_uf(a)\\}=-\\|\\nabla f(a)\\|$. Si $\\nabla f(a)\\neq 0$, aquest valor s'obté per a $u=-\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$; si $\\nabla f(a)=0$, s'obté en qualsevol direcció unitària.",
+        "En el cas $n=2$, sigui $\\gamma=\\{(x,y)\\in\\mathbb{R}^2\\mid f(x,y)=f(a_1,a_2)\\}$ la corba de nivell d'alçada $f(a_1,a_2)$ que passa per $(a_1,a_2)$. Aleshores $\\nabla f(a_1,a_2)$ és ortogonal a $\\gamma$ en el punt $(a_1,a_2)$, és a dir, és ortogonal a qualsevol vector tangent a $\\gamma$ en aquest punt."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Aleshores $\\displaystyle\\max_{u\\in\\mathbb{R}^n}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$.",
+        "inici": 101,
+        "fi": 177,
+        "tipus": "quantificador",
+        "explicacio": "Aquesta afirmació pren el màxim sobre tots els vectors, sense exigir que siguin unitaris. Per exemple, si $f(x)=x$ i $a=0$, aleshores $D_uf(0)=u$, que no està fitat superiorment quan $u\\in\\mathbb{R}$, mentre que $\\|\\nabla f(0)\\|=1$.",
+        "correccio": "Els apunts prenen el màxim només sobre els vectors unitaris: $\\displaystyle\\max_{\\|u\\|=1}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$.",
+        "pista": "Fixa un vector $u\\neq0$ i calcula $D_{2u}f(a)$ a partir de $D_uf(a)$. Què diu aquest càlcul de cadascun dels extrems de l'enunciat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 2 i 3 són correctes. El fragment 1 conté un error essencial en el domini de maximització: cal restringir-lo als vectors unitaris. La distinció dels casos $\\nabla f(a)\\neq0$ i $\\nabla f(a)=0$ és adequada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\displaystyle\\max_{u\\in\\mathbb{R}^n}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$",
+            "defensa": "Com que $f$ és diferenciable, $D_uf(a)=\\langle\\nabla f(a),u\\rangle$. Si $\\nabla f(a)=0$, totes les derivades direccionals són zero i la igualtat és certa. Però, si $\\nabla f(a)\\neq0$, prenent $u=t\\nabla f(a)$ amb $t>0$ s'obté $D_uf(a)=t\\|\\nabla f(a)\\|^2$, que creix sense fita quan $t\\to\\infty$. Per exemple, per a $f(x)=x$ en $a=0$, $D_uf(0)=u$ i no existeix cap màxim sobre $u\\in\\mathbb R$. Per tant, la defensa no aguanta en general.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha eliminat la restricció $\\|u\\|=1$ del conjunt sobre el qual es calcula el màxim. Quan el gradient no és nul, les derivades en direccions arbitràries no normalitzades no estan fitades superiorment, de manera que el màxim indicat no existeix. La fórmula correcta és $\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10718,
+              "input_tokens": 4853,
+              "output_tokens": 1070,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8998,
+              "input_tokens": 2803,
+              "output_tokens": 870,
+              "cached_tokens": 2367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Aleshores $\\displaystyle\\max_{\\|u\\|=1}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|^2$.",
+                "defensa": "Com que $f$ és diferenciable, per a tot vector unitari $u$ tenim $D_uf(a)=\\langle\\nabla f(a),u\\rangle$. Per Cauchy–Schwarz, aquest valor és com a màxim $\\|\\nabla f(a)\\|$, i, si el gradient no és nul, la direcció indicada $u=\\nabla f(a)/\\|\\nabla f(a)\\|$ dona exactament $D_uf(a)=\\|\\nabla f(a)\\|$, no pas $\\|\\nabla f(a)\\|^2$. Les dues quantitats només coincideixen accidentalment quan la norma és $0$ o $1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El màxim de la derivada direccional sobre els vectors unitaris és $\\|\\nabla f(a)\\|$, no el seu quadrat. A més, quan $\\nabla f(a)\\neq0$, la mateixa direcció que s'indica com a maximitzadora produeix $\\|\\nabla f(a)\\|$, cosa que confirma que el valor anunciat és incorrecte."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2880,
+              "input_tokens": 1597,
+              "output_tokens": 238,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calcula el màxim de $D_u f(a)=\\nabla f(a)\\cdot u$ entre vectors unitaris. És versemblant confondre el producte $\\nabla f(a)\\cdot\\nabla f(a)=\\|\\nabla f(a)\\|^2$ amb el valor obtingut en la direcció normalitzada, tot i que la fórmula d'$u$ escrita just després revela l'error.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10984,
+              "input_tokens": 4853,
+              "output_tokens": 1114,
+              "cached_tokens": 4729
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6948,
+              "input_tokens": 2806,
+              "output_tokens": 760,
+              "cached_tokens": 2367
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\displaystyle\\max_{u\\in\\mathbb{R}^n}\\{D_uf(a)\\}=\\|\\nabla f(a)\\|$",
+                "defensa": "Com que $f$ és diferenciable, $D_uf(a)=\\langle\\nabla f(a),u\\rangle$. Si $\\nabla f(a)=0$, totes les derivades direccionals són zero i la igualtat és certa. Però, si $\\nabla f(a)\\neq0$, prenent $u=t\\nabla f(a)$ amb $t>0$ s'obté $D_uf(a)=t\\|\\nabla f(a)\\|^2$, que creix sense fita quan $t\\to\\infty$. Per exemple, per a $f(x)=x$ en $a=0$, $D_uf(0)=u$ i no existeix cap màxim sobre $u\\in\\mathbb R$. Per tant, la defensa no aguanta en general.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la restricció $\\|u\\|=1$ del conjunt sobre el qual es calcula el màxim. Quan el gradient no és nul, les derivades en direccions arbitràries no normalitzades no estan fitades superiorment, de manera que el màxim indicat no existeix. La fórmula correcta és $\\max_{\\|u\\|=1}D_uf(a)=\\|\\nabla f(a)\\|$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3440,
+              "input_tokens": 1603,
+              "output_tokens": 201,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas maximitza la derivada direccional i necessita restringir-se als vectors unitaris; oblidar la condició $\\|u\\|=1$ i escriure $u\\in\\mathbb{R}^n$ és un error molt típic en formular aquest resultat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6694,
+              "input_tokens": 4853,
+              "output_tokens": 656,
+              "cached_tokens": 4850
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5470,
+              "input_tokens": 2803,
+              "output_tokens": 568,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "és a dir, és ortogonal a qualsevol vector de $\\mathbb{R}^2$",
+                "defensa": "Es podria intentar interpretar «qualsevol vector de $\\mathbb{R}^2$» com «qualsevol vector tangent a $\\gamma$», ja que aquests vectors pertanyen a $\\mathbb{R}^2$. Però això no és el que afirma literalment el text. Un vector ortogonal a tots els vectors de $\\mathbb{R}^2$ ha de ser el vector nul, mentre que no s'ha suposat que $\\nabla f(a_1,a_2)=0$. Per exemple, per a $f(x,y)=x$, el gradient és $(1,0)$ i és normal a les rectes de nivell, però no és ortogonal al vector $(1,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Ser ortogonal a la corba en un punt significa ser ortogonal als seus vectors tangents en aquell punt, no a qualsevol vector del pla. L'afirmació escrita imposaria necessàriament $\\nabla f(a_1,a_2)=0$, cosa que no es dedueix de les hipòtesis."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4802,
+              "input_tokens": 1580,
+              "output_tokens": 386,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'explicitar que el gradient és ortogonal als vectors tangents a la corba de nivell. Estendre-ho a qualsevol vector de \\(\\mathbb{R}^2\\) és una generalització gratuïta i gairebé cap alumne la faria seguint aquest fil.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («és ortogonal a qualsevol vector de $\\mathbb{R}^2$») és artificial: El pas havia d'explicitar que el gradient és ortogonal als vectors tangents a la corba de nivell. Estendre-ho a qualsevol vector de \\(\\mathbb{R}^2\\) és una generalització gratuïta i gairebé cap alumne la faria seguint aquest fil. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Expressió direccional",
+      "pas": "",
+      "fragments": [
+        "Sigui $u\\in\\mathbb{R}^n$ un vector unitari. Com que $f$ és diferenciable en $a$, es té $D_uf(a)=\\langle\\nabla f(a),u\\rangle$.",
+        "Per la desigualtat de Cauchy-Schwarz, $|D_uf(a)|\\leq\\|\\nabla f(a)\\|\\,\\|u\\|=\\|\\nabla f(a)\\|$ i, per tant, $-\\|\\nabla f(a)\\|\\leq D_uf(a)\\leq\\|\\nabla f(a)\\|$. Això estableix les fites superior i inferior de totes les derivades direccionals unitàries."
+      ]
+    },
+    {
+      "titol": "Assoliment dels extrems",
+      "pas": "",
+      "fragments": [
+        "Si $\\nabla f(a)\\neq 0$, el vector $u_+=\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$ és unitari i satisfà $D_{u_+}f(a)=\\left\\langle\\nabla f(a),\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}\\right\\rangle=\\|\\nabla f(a)\\|$. Així, la fita superior s'assoleix.",
+        "Anàlogament, per a $u_-=-\\dfrac{\\nabla f(a)}{\\|\\nabla f(a)\\|}$, es té $D_{u_-}f(a)=-\\|\\nabla f(a)\\|$, de manera que la fita inferior també s'assoleix.",
+        "Si $\\nabla f(a)=0$, aleshores $D_uf(a)=\\langle 0,u\\rangle=0$ per a tot $u$ unitari, i tant el màxim com el mínim són $0=\\|\\nabla f(a)\\|=-\\|\\nabla f(a)\\|$. Això estableix les afirmacions sobre el màxim, el mínim i les direccions en què s'assoleixen."
+      ]
+    },
+    {
+      "titol": "Cas de la corba de nivell",
+      "pas": "",
+      "fragments": [
+        "Considerem ara $n=2$ i una parametrització diferenciable $c(t)=(x(t),y(t))$ de $\\gamma$ tal que $c(t_0)=(a_1,a_2)$. Com que $c(t)\\in\\gamma$, es compleix $f(c(t))=f(a_1,a_2)$ per a tot $t$ del domini de la parametrització.",
+        "Derivant aquesta identitat en $t_0$ i aplicant la regla de la cadena, obtenim $0=(f\\circ c)'(t_0)=\\langle\\nabla f(a_1,a_2),c'(t_0)\\rangle$. Per tant, $\\nabla f(a_1,a_2)\\perp c'(t_0)$.",
+        "Com que $c'(t_0)$ és un vector tangent arbitrari a $\\gamma$ en $(a_1,a_2)$, el gradient és ortogonal a la corba en aquest punt. Això estableix l'ortogonalitat de $\\nabla f(a_1,a_2)$ respecte de la corba de nivell $\\gamma$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada és matemàticament correcta. La demostració mitjançant Cauchy-Schwarz prova les fórmules del màxim i del mínim, tracta adequadament el cas \\(\\nabla f(a)=0\\) i justifica l'ortogonalitat amb la regla de la cadena. La distinció del cas de gradient nul evita les divisions per zero presents implícitament en les expressions normalitzades dels apunts i no altera el resultat matemàtic pretès.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9863,
+          "input_tokens": 1952,
+          "output_tokens": 1427,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 8620,
+          "input_tokens": 2925,
+          "output_tokens": 764,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446742.4716268
+}

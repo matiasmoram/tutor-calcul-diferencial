@@ -62,7 +62,7 @@ async function viewContraexemplesInici() {
       el("ul", { class: "ce-items" }, ...reptes.filter((r) => r.tema === t).map((r) => el("li", {},
         el("a", { class: "ce-item", href: `#/contraexemples/${r.id}` },
           math(el("span", { class: "ce-item-name", text: r.titol })),
-          el("span", { class: "ce-item-dif" }, ceEstatLlista(r.id), el("span", { text: etiquetaDificultat(r.dificultat) })))))))));
+          el("span", { class: "ce-item-dif" }, el("span", { "data-estat": r.id }, ceEstatLlista(r.id)), el("span", { text: etiquetaDificultat(r.dificultat) })))))))));
 }
 
 function ceEstatLlista(id) {
@@ -151,9 +151,9 @@ function ceLectura(parts, inputs) {
   return node;
 }
 
-function cePaths(cert, n, prop) {
-  return el("div", { class: "ce-paths" }, ...cert.camins.slice(0, n).map((p, i) => el("div", { class: "ce-row", "data-cami": String(i) },
-    math(el("span", { class: "ce-row-label", text: `Camí ${i + 1}: $(x(t),y(t))=$` })),
+function cePaths(cert, prop, calen) {
+  return el("div", { class: "ce-paths" }, ...cert.camins.map((p, i) => el("div", { class: "ce-row", "data-cami": String(i) },
+    math(el("span", { class: "ce-row-label", text: `Camí ${i + 1}${i && !calen ? ", si cal" : ""}: $(x(t),y(t))=$` })),
     ceInput("$($", p.x, (v) => { p.x = v; }, { "aria-label": `Camí ${i + 1}, x(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.x` }),
     ceInput("$,$", p.y, (v) => { p.y = v; }, { "aria-label": `Camí ${i + 1}, y(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.y` }),
     math(el("span", { text: "$)$" })))));
@@ -163,7 +163,7 @@ function ceCertificate(prop) {
   if (prop.certificat === "cap") return null;
   const cert = ceCert(prop.id);
   const body = el("div", { class: "ce-cert" }, math(el("p", { class: "ce-help", text: prop.ajuda })));
-  if (prop.certificat === "camins" || prop.certificat === "camins_opcionals") body.append(cePaths(cert, 2, prop.id));
+  if (prop.certificat === "camins" || prop.certificat === "camins_opcionals") body.append(cePaths(cert, prop.id, prop.id === "no_extrem_lliure"));
   else if (prop.certificat === "fita") body.append(ceInput("$G(r) =$", cert.fita, (v) => { cert.fita = v; }, { "data-prop": prop.id, "data-camp": `${prop.id}.fita` }));
   else if (prop.certificat === "direccio") {
     body.append(el("div", { class: "ce-row" },
@@ -175,7 +175,7 @@ function ceCertificate(prop) {
       ...["x", "y"].map((v) => el("option", { value: v, text: `∂f/∂${v}` })));
     select.value = cert.parcial;
     select.addEventListener("change", () => { cert.parcial = select.value; ceCanvi(); });
-    body.append(el("label", { class: "ce-field" }, el("span", { class: "ce-label", text: "Derivada parcial" }), select), cePaths(cert, 2, prop.id));
+    body.append(el("label", { class: "ce-field" }, el("span", { class: "ce-label", text: "Derivada parcial" }), select), cePaths(cert, prop.id, false));
   }
   if (prop.certificat === "fita") body.append(ceLectura(() => [["G(r)", cert.fita, ["r"]]], body));
   else if (prop.certificat !== "direccio") {
@@ -317,7 +317,9 @@ function cePinta() {
     const p = r.propietats[i], v = res?.veredictes[i];
     n.classList.toggle("wrong", v?.estat === "falla" && !v.funcio_invalida);
     posa(n.querySelector(".ce-estat"), ceParaula(v, p));
-    posa(n.querySelector(".ce-resultat"), ceVerdict(v, p));
+    const resultat = n.querySelector(".ce-resultat"), calculs = !!resultat.querySelector(".ce-calculs[open]");
+    posa(resultat, ceVerdict(v, p));
+    if (calculs) resultat.querySelector(".ce-calculs")?.setAttribute("open", "");
   });
   const invalida = res?.veredictes.find((v) => v.funcio_invalida);
   posa($("#ce-invalida"), invalida && math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))));
@@ -373,7 +375,7 @@ function cePlotOptions() {
   const p = ceProp(), c = p ? ceCert(p.id) : null, kind = p?.certificat;
   const valor = ceNumero(CE.entrada.valor) ?? (CE.entrada.valor || null);
   const o = { f: cePerPintar(CE.entrada.funcio, ["x", "y"]), a: [0, 0], fa: valor, mode: "limit", paths: [], bound: null, direction: null };
-  if (kind === "camins" || kind === "camins_opcionals" || kind === "parcial_cami") o.paths = c.camins.filter((q) => q.x.trim() && q.y.trim()).map((q, i) => ({ x: cePerPintar(q.x, ["t"]), y: cePerPintar(q.y, ["t"]), label: `Camí ${i + 1}` })).filter((q) => q.x && q.y);
+  if (kind === "camins" || kind === "camins_opcionals" || kind === "parcial_cami") o.paths = c.camins.filter((q) => q.x.trim() && q.y.trim()).map((q, i) => ({ x: cePerPintar(q.x, ["t"]), y: cePerPintar(q.y, ["t"]), partial: kind === "parcial_cami" ? c.parcial : null })).filter((q) => q.x && q.y);
   if (kind === "fita" && cePerPintar(c.fita, ["r"])) o.bound = { G: cePerPintar(c.fita, ["r"]), kind: /diferenciable/i.test(p.etiqueta) ? "dif" : "cont" };
   if (kind === "direccio") {
     const u = ceNumero(c.direccio.u), w = ceNumero(c.direccio.w);
@@ -571,7 +573,10 @@ async function ceComprova() {
     const resultat = await api(`/api/contraexemples/${r.id}/comprova`, { method: "POST", body: JSON.stringify(body) });
     if (resultat.superat) desaAcabat(ceDraftKey(r.id));  // passed, wherever the student is now
     // Verdicts are indexed by property position: they must never be painted onto another challenge.
-    if (CE.repte !== r) return;
+    if (CE.repte !== r) {
+      document.querySelector(`[data-estat="${r.id}"]`)?.replaceChildren(...[ceEstatLlista(r.id)].filter(Boolean));  // the list, if they are there
+      return;
+    }
     // Nor onto an answer that was edited meanwhile.
     if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
     CE.resultat = resultat;

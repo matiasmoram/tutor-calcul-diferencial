@@ -531,6 +531,9 @@
     /* The gradient of f with the values it has apart. The derivatives of the formula are those of f only where the formula
        holds around the point: at the special point, on a curve with another value or at a corner, the quotients decide. */
     const apart = (p) => (S.a && S.fa != null && Math.abs(p[0] - S.a[0]) < 1e-12 && Math.abs(p[1] - S.a[1]) < 1e-12) || !S.jetFn.regular(...p);
+    // What is followed along a path of the host: f, or the partial derivative it asks for (`partial: "x"`).
+    const along = (p) => (p.partial ? (x, y) => gradAt([x, y])[S.labels.indexOf(p.partial)] : S.F);
+    const alongName = (p) => (p.partial ? `∂f/∂${p.partial}` : "f");
     const gradAt = (p) => Vis.gradient(S.F, apart(p) ? null : S.jetFn.jet, p);
 
     function firstPoint() {
@@ -688,7 +691,7 @@
         const x = pathFn(p.x), y = pathFn(p.y);
         if (!x || !y) return;
         const ts = Vis.linspace(1e-4, 1, n);
-        out.push({ x: ts, y: ts.map((t) => F(x.f(t), y.f(t))), dash: i > 0 });
+        out.push({ x: ts, y: ts.map((t) => along(p)(x.f(t), y.f(t))), dash: i > 0 });
       });
       if (S.own) {
         const x = [], y = [];
@@ -792,10 +795,10 @@
     }
 
     function hostText(a) {
-      const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => S.F(x.f(t), y.f(t)))); return r; };
+      const one = (p) => { const x = pathFn(p.x), y = pathFn(p.y); if (!x || !y) return null; const r = Vis.settle([1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7].map((t) => along(p)(x.f(t), y.f(t)))); return r; };
       void a;
       if (working()) return "";
-      return (S.paths || []).map((p, i) => { const r = one(p); return r ? `${p.name ? `Sobre ${p.name}` : `Camí ${i + 1}`}: ${r.state === "ok" ? `f ≈ ${txt(r.value)}` : "no s'estabilitza"}` : null; }).filter(Boolean).join("  ");
+      return (S.paths || []).map((p, i) => { const r = one(p); return r ? `${p.name ? `Sobre ${p.name}` : `Camí ${i + 1}`}: ${r.state === "ok" ? `${alongName(p)} ≈ ${txt(r.value)}` : `${p.partial ? `${alongName(p)} ` : ""}no s'estabilitza`}` : null; }).filter(Boolean).join("  ");
     }
 
     function regionText() {

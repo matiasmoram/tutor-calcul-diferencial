@@ -61,7 +61,7 @@ const node = (cls = []) => {
   const classes = new Set(cls);
   return { textContent: "", hidden: false, dataset: {}, attrs: {}, kids: ["old"], classes,
     classList: { add: (c) => classes.add(c), contains: (c) => classes.has(c), toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) },
-    replaceChildren(...kids) { this.kids = kids; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
+    replaceChildren(...kids) { this.kids = kids; }, querySelector: () => null, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
 };
 
 function page() {
@@ -91,6 +91,7 @@ test("a check that arrives once the student has left is not shown, but a pass co
   const passed = [];
   globalThis.api = () => new Promise((resolve) => { answer = resolve; });
   globalThis.desaAcabat = (id) => passed.push(id);
+  globalThis.document = { querySelector: () => null };  // no list on screen
   const checking = globalThis.ceComprova();
   globalThis.ceTanca();
   answer({ superat: true, veredictes: [{}] });

@@ -25,3 +25,9 @@ class Notion(BaseModel):
         for pattern in [*self.words, *self.formulas]:
             re.compile(pattern)
         return self
+
+    @property
+    def names_a_result(self) -> bool:
+        """Whether its words are the name of a result, or what must not be taken for one. A name that changes its meaning
+        along the notes (`until`) is left out: who reads a text does not say where in the notes it stands."""
+        return (self.kind == "result" and self.until is None) or (self.item_id is None and bool(self.words))

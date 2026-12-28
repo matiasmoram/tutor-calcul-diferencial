@@ -307,71 +307,9 @@ let PROFESSOR = false;  // set from /api/config: only professors get the panel, 
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
 const cache = { llistes: null, llista: {}, teoria: null };
 
-/* ---------- Links to the course notes ---------- */
-
 async function getTeoria() {
   cache.teoria ??= await api("/api/teoria");
   return cache.teoria;
-}
-
-function ensureTeoriaIndex() {
-  // Citations still render as plain text when the notes can't be loaded.
-  return getTeoria().then((t) => t.byKey || indexTeoria(t)).catch(() => null);
-}
-
-// "Teorema 12 del Tema 3", "Definició 6 (Tema 2)", "la proposició 10 del tema 2"; tema optional (defaults to the exercise's).
-const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?tema\s+(\d{1,2})\)|\s+del\s+tema\s+(\d{1,2}))?/gi;
-
-function linkCitations(node, defaultTema) {
-  // Turns citations of the notes inside rendered text into links: a click opens the result beside the work (estudi.js), the
-  // address is the PDF at its page. What the student wrote or marked stays as it is.
-  const byKey = cache.teoria?.byKey;
-  if (!byKey) return node;
-  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
-    acceptNode: (t) => t.parentElement.closest(".katex, a, button, .note-student, .note-quote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
-  });
-  const texts = [];
-  while (walker.nextNode()) texts.push(walker.currentNode);
-  for (const t of texts) {
-    const s = t.nodeValue;
-    CITA.lastIndex = 0;
-    if (!CITA.test(s)) continue;
-    CITA.lastIndex = 0;
-    const frag = document.createDocumentFragment();
-    let last = 0;
-    for (const m of s.matchAll(CITA)) {
-      const tema = Number(m[3] || m[4] || defaultTema);
-      if (m[1] === "exercici") continue;  // in lower case it is one of the collection, not of the notes
-      const tipus = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
-      const item = byKey[`${tipus} ${m[2]}|${tema}`];  // the type must match: "Teorema 17" is not "Proposició 17"
-      if (!item || item.id === estudi?.reservat) continue;  // the result under review is the answer key
-      frag.append(s.slice(last, m.index));
-      frag.append(el("a", { class: "cita", "data-id": item.id, href: item.pdf, target: "_blank", rel: "noopener",
-        title: `${item.etiqueta}${item.nom ? `: ${item.nom}` : ""}, pàg. ${item.pagina}`, text: m[0] }));
-      last = m.index + m[0].length;
-    }
-    if (!last) continue;
-    frag.append(s.slice(last));
-    t.replaceWith(frag);
-  }
-  return node;
-}
-
-function relinkCitations(root) {
-  // The citations of the notes already on screen under `root`, after the result under review has changed (`reservat`): the
-  // links to it go back to text, and what was text because of it becomes a link.
-  for (const box of root.querySelectorAll("[data-cites]")) {
-    for (const a of box.querySelectorAll("a.cita")) if (a.dataset.id === estudi?.reservat) a.replaceWith(a.textContent);
-    box.normalize();
-    linkCitations(box, Number(box.dataset.cites));
-  }
-}
-
-function indexTeoria(data) {
-  data.byKey = {};
-  // etiqueta = "Teorema 12 (Tema 3)" -> key "Teorema 12|3"
-  for (const t of data.temes) for (const it of t.items) if (it.num != null) data.byKey[`${it.etiqueta.split(" (")[0]}|${it.tema}`] = it;
-  return data;
 }
 
 /* ---------- Theory ---------- */
@@ -381,7 +319,7 @@ function plana(s) { return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase
 
 function resultatTeoria(it) {
   // One row of the notes; its statement is read and shown in place when the row opens.
-  const body = el("div", { class: "result-body", "data-cites": it.tema });
+  const body = el("div", { class: "result-body" });
   const d = el("details", { class: "result" },
     el("summary", {},
       el("span", { class: "result-label", text: etiquetaCurta(it.etiqueta) }),
@@ -393,14 +331,17 @@ function resultatTeoria(it) {
 }
 
 function llegeixEnObrir(d, body, it) {
-  // The text of a result is read the first time its row or card opens.
+  // The text of a result (or of an exercise) is read the first time its row or card opens.
+  body.dataset.cites = it.tema;
+  body.dataset.propi = it.id;
   let carregat = false;
   const llegeix = async () => {
     if (!d.open || carregat) return;
     carregat = true;
     body.replaceChildren(carregant());
     try {
-      body.replaceChildren(...theoryContent(await api(`/api/teoria/${it.id}`)));
+      body.replaceChildren(...await textCitat(it, true));
+      linkCitations(body, it.tema, it.id);
     } catch (err) {
       carregat = false;  // opening it again asks again
       body.replaceChildren(el("p", { class: "error-text", role: "alert", text: err.message }),
@@ -417,8 +358,7 @@ async function viewTeoria() {
   const root = $("#view-teoria");
   const req = routeReq;
   root.replaceChildren(carregant());
-  const data = await getTeoria();
-  if (!data.byKey) indexTeoria(data);  // the results cite each other
+  const [data] = await Promise.all([getTeoria(), ensureCites()]);  // the results cite each other
   if (req !== routeReq) return;
 
   const cerca = el("input", { type: "search", class: "field", id: "teoria-cerca", placeholder: "Cerca un resultat", "aria-label": "Cerca un resultat", autocomplete: "off" });
@@ -550,6 +490,8 @@ function indicacio(ex) {
     : null;
 }
 
+const apartat = (ex, cos) => el("div", { class: "apartat" }, el("span", { class: "apartat-label", text: `(${ex.apartat})` }), cos);
+
 function statement(ex, display = false, full = false) {
   // `full` prepends the problem's shared preamble (sub-parts only make sense with it).
   const own = enunciat(ex, display);
@@ -558,7 +500,7 @@ function statement(ex, display = false, full = false) {
   if (!ex.preambul) return hint ? el("div", { class: "statement-full" }, own, hint) : own;
   return el("div", { class: "statement-full" },
     prose(ex.preambul, "preambul"),
-    ex.apartat ? el("div", { class: "apartat" }, el("span", { class: "apartat-label", text: `(${ex.apartat})` }), own) : own,
+    ex.apartat ? apartat(ex, own) : own,
     hint);
 }
 
@@ -570,8 +512,15 @@ function theoryText(text) {
   });
 }
 
+function problemaCitat(parts) {
+  // A problem of the collection, or one part of it, as it is read where it is cited: its preamble and what it asks.
+  const [ex] = parts;
+  return el("div", { class: "statement-full" }, ex.preambul ? prose(ex.preambul, "preambul") : null,
+    ...parts.map((p) => (p.apartat ? apartat(p, enunciat(p)) : enunciat(p))));
+}
+
 function theoryContent(item) {
-  // Statement, proof (if any) and link to the notes of an item.
+  // Statement, proof (if any) and link to the notes of an item. The citations are linked by who puts it on the page.
   const body = el("div", {}, ...theoryText(item.enunciat));
   if (item.demostracio) {
     body.append(el("details", { class: "theory-proof" },
@@ -579,16 +528,16 @@ function theoryContent(item) {
   }
   body.append(el("a", { class: "theory-src", href: item.pdf, target: "_blank", rel: "noopener",
     text: `Apunts del Tema ${item.tema}${item.pagina ? `, pàg. ${item.pagina}` : ""}` }));
-  linkCitations(body, item.tema);
   return [...body.childNodes];
 }
 
 function theoryCard(item, open = false) {
   // One item of the course notes: label + name, expandable to its statement (and proof, if any).
+  const body = el("div", { class: "theory-body", "data-cites": item.tema, "data-propi": item.id }, ...theoryContent(item));
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: item.etiqueta }),
       item.nom ? math(el("span", { class: "theory-name", text: ` ${item.nom}` })) : null),
-    el("div", { class: "theory-body", "data-cites": item.tema }, ...theoryContent(item)));
+    linkCitations(body, item.tema, item.id));
   if (open) d.open = true;
   return d;
 }
@@ -599,6 +548,7 @@ function theoryPopup(title, items) {
   if (!dlg) {
     dlg = el("dialog", { id: "theory-dialog", class: "dialog", "aria-labelledby": "theory-dialog-title" });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    window.addEventListener("hashchange", () => dlg.close());  // «Enrere»: the page under it is another one
     document.body.append(dlg);
   }
   const close = el("button", { type: "button", class: "icon-btn", "aria-label": "Tanca", text: "×" });
@@ -606,7 +556,8 @@ function theoryPopup(title, items) {
   dlg.replaceChildren(
     el("div", { class: "dialog-head" }, el("h2", { id: "theory-dialog-title" }, math(el("span", { text: title }))), close),
     el("div", { class: "dialog-body course" }, ...items.map((it) => cartaTeoria(it, items.length === 1))));
-  if (!dlg.open) dlg.showModal();  // a citation inside the dialog takes its place
+  if (!dlg.open) dlg.showModal();
+  else close.focus();  // a citation inside the dialog took its place, and the focus with it
 }
 
 function openTheory(title, items) {
@@ -616,7 +567,8 @@ function openTheory(title, items) {
 }
 
 function theoryButton(label, title, items, cls = "link-btn") {
-  const b = el("button", { type: "button", class: cls, text: label });
+  // With one result, also the quick look of a citation (cites.js).
+  const b = el("button", { type: "button", class: cls, ...(items.length === 1 ? { "data-cita": items[0].id } : {}), text: label });
   b.addEventListener("click", () => openTheory(title, items));
   return b;
 }
@@ -688,7 +640,7 @@ async function continua() {
   if (!ultim) return null;
   let l;
   try {
-    l = await getLlista(ultim.llista);
+    [l] = await Promise.all([getLlista(ultim.llista), ensureCites()]);
   } catch (err) {
     if (err.status !== 404) throw err;
     l = null;
@@ -704,7 +656,7 @@ async function continua() {
   return el("section", { class: "resume", "aria-label": seguent ? "Exercici següent" : "Últim exercici obert" },
     el("div", { class: "course" },
       el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${mostra.etiqueta}` }),
-      el("div", { class: "resume-text" }, mostra.preambul ? prose(mostra.preambul) : null, enunciat(mostra))),
+      linkCitations(el("div", { class: "resume-text" }, mostra.preambul ? prose(mostra.preambul) : null, enunciat(mostra)), l.tema, mostra.id)),
     el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${mostra.id}`, text: seguent ? "Exercici següent" : fet ? "Torna-hi" : "Continua" }));
 }
 
@@ -861,9 +813,11 @@ async function viewLlista(mode, id, problema = null) {
     ...problemes);
   ajustaParts();
   if (problema != null) salta(problema);
-  // The notes' index is not needed to read the list: the link appears when it arrives.
-  ensureTeoriaIndex().then((t) => {
-    const tema = t && cache.teoria.temes.find((x) => x.tema === l.tema);
+  // The notes' index is not needed to read the list: its links appear when it arrives.
+  ensureCites().then(() => {
+    if (req !== routeReq) return;
+    linkCitations(root, l.tema);
+    const tema = cache.teoria?.temes.find((x) => x.tema === l.tema);
     if (!tema) return;
     apunts.href = tema.pdf;
     apunts.classList.remove("hidden");
@@ -950,7 +904,7 @@ async function startSession(id, req) {
   $("#attach").disabled = true;
   let data, torns, enCurs;
   try {
-    [{ sessio: data, torns, en_curs: enCurs }] = await Promise.all([obreSessio(id), ensureTeoriaIndex()]);
+    [{ sessio: data, torns, en_curs: enCurs }] = await Promise.all([obreSessio(id), ensureCites()]);
   } catch (err) {
     if (req !== sessionReq) return;  // the student already left: don't throw them back to the error page
     throw err;
@@ -1065,7 +1019,7 @@ function pintaProgres() {
       el("summary", {}, el("span", { class: "progress-marks", "aria-hidden": "true" },
         ...rang(total).map((n) => el("span", { class: n <= fets.length ? "on" : "" }))), el("span", { text })),
       fets.length
-        ? el("ul", {}, ...fets.map((t) => math(el("li", { text: t }))))
+        ? linkCitations(el("ul", {}, ...fets.map((t) => math(el("li", { text: t })))), s.exercici.tema, s.exercici.id)
         : el("p", { text: "Aquí sortiran els passos que vagis resolent." })),
     nou);
 }
@@ -1084,6 +1038,7 @@ function renderEnunciat(ex) {
       el("div", { class: `ask${ex.apartat ? "" : " whole"}` }, ex.apartat ? el("span", { class: "part-label", text: `(${ex.apartat})` }) : null, enunciat(ex, true)),
       indicacio(ex),
       ex.preambul ? doblega : null));
+  linkCitations($("#statement"), ex.tema, ex.id);
 }
 
 function doblegaEnunciat(on) {
@@ -1309,7 +1264,7 @@ function addMessage(rol, text, ...extra) {
 
 function teoriaDeLaSolucio() {
   // Once the exercise is closed: what its solution rests on, each with a link to where it leads in the map of the course.
-  const items = (state.session.progres.teoria || []).map((id) => cache.teoria?.temes.flatMap((t) => t.items).find((it) => it.id === id));
+  const items = (state.session.progres.teoria || []).map((id) => indexCites?.items.get(id));
   const ambNom = items.filter((it) => it?.num != null);
   if (!ambNom.length) return null;
   return el("div", { class: "msg-map" },
@@ -1743,7 +1698,7 @@ function renderTrace(t, open) {
 function renderProf() {
   const s = state.session;
   if (!s || !PROFESSOR || !$("#prof-summary")) return;  // the panel is mounted when its tab opens
-  $("#prof-summary").replaceChildren(renderSummary());
+  $("#prof-summary").replaceChildren(linkCitations(renderSummary(), s.exercici.tema, s.exercici.id));
   const traces = [...s.traces].reverse();
   $("#prof-traces").replaceChildren(...traces.map((t, i) => renderTrace(t, i === 0)));
 }

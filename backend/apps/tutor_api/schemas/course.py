@@ -5,6 +5,7 @@ from urllib.parse import quote
 from pydantic import BaseModel
 
 from core.course.domain.entities.exercise import Exercise
+from core.course.domain.entities.notion import Notion
 from core.course.domain.entities.problem_sheet import Problem, ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.entities.topic import Topic
@@ -196,8 +197,21 @@ class TopicIndexResponse(BaseModel):
         )
 
 
+class ResultNameResponse(BaseModel):
+    """How the course calls a result by its name, as regular expressions that Python and JavaScript read alike."""
+
+    id: str | None  # None: a longer name of something else, that must not be taken for a result
+    text: list[str]
+    des_de: str | None  # first item of the notes where the name means this
+
+    @classmethod
+    def from_entity(cls, n: Notion) -> "ResultNameResponse":
+        return cls(id=n.item_id, text=n.words, des_de=n.since)
+
+
 class TheoryIndexResponse(BaseModel):
     temes: list[TopicIndexResponse]
+    noms: list[ResultNameResponse]
     problemes_pdf: str
 
 

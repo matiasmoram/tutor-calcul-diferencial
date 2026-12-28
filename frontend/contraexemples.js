@@ -4,8 +4,8 @@
    (paths, a radial bound, a direction). Every verdict comes from sympy on the server; no model is called.
    A challenge is a workspace: the sheet with the statement and the properties, and beside it the plot of the f being
    written (mountVisual of visual.js), with the paths, the direction or the bound drawn as they are typed.
-   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), linkCitations() and etiquetaDificultat() with
-   app.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
+   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton() and etiquetaDificultat() with
+   app.js, linkCitations() with cites.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
 
 const CE_ESTATS = {
   ok: ["ok", "Demostrat", ""],
@@ -75,7 +75,7 @@ async function viewContraexemple(id) {
   ceTanca();
   const hash = location.hash;
   $("#view-contraexemples").replaceChildren(carregant());
-  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureTeoriaIndex()]);
+  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureCites()]);
   if (location.hash !== hash) return;  // a slower load must not replace the challenge opened since
   crumbs([["Inici", "#/"], ["Contraexemples", "#/contraexemples"], [repte.titol.replace(/\$([^$]*)\$/g, "$1"), null]]);
   CE.repte = repte;
@@ -119,11 +119,6 @@ function ceCertificate(prop) {
   return body;
 }
 
-function ceNotes(r, node) {
-  // Citations of the notes in a text become links to the PDF page (app.js).
-  return linkCitations(node, r.tema);
-}
-
 function ceTheoryChips(items, prefix = "") {
   if (!items?.length) return null;
   return el("div", { class: "ce-teoria" },
@@ -137,7 +132,7 @@ function ceVerdict(v, prop) {
   const word = verdicte(cls, label);
   if (title) word.title = title;
   return el("div", { class: `ce-verdict ${cls}` }, word,
-    ceNotes(CE.repte, math(el("span", { class: "ce-detail", text: v.detall }))),
+    math(el("span", { class: "ce-detail", text: v.detall })),
     ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(prop.teoria, "Repassa:"),
     v.calculs.length ? el("details", { class: "ce-calculs" },
       el("summary", { text: "Càlculs" }),
@@ -165,7 +160,7 @@ function ceRender() {
 
   const comprova = el("button", { type: "button", class: "btn primary", id: "ce-comprova", text: "Comprova" });
   comprova.addEventListener("click", ceComprova);
-  const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), ceNotes(r, math(el("p", { text: r.pista }))));
+  const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), math(el("p", { text: r.pista })));
   const sintaxi = el("details", { class: "ce-more ce-sintaxi" }, el("summary", { text: "Sintaxi" }), el("p", { text: CE_SINTAXI }));
 
   const sheet = el("section", { class: "work-sheet ce-sheet" },
@@ -173,7 +168,7 @@ function ceRender() {
       el("div", { class: "work-col ce-col" },
         el("header", { class: "ce-head" },
           el("div", { class: "ce-title-row" }, math(el("h1", { class: "title ce-title", text: r.titol })), el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) })),
-          ceNotes(r, math(el("p", { class: "ce-enunciat course", text: r.enunciat }))),
+          math(el("p", { class: "ce-enunciat course", text: r.enunciat })),
           ceTheoryChips(r.teoria, "Teoria:")),
         el("section", { class: "ce-form" }, funcio, el("p", { class: "ce-error", id: "ce-error", role: "alert" }), sintaxi),
         el("div", { class: "ce-props" }, ...props),
@@ -183,7 +178,7 @@ function ceRender() {
     el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));
 
   // replaceChildren() would turn a null into the text "null".
-  root.replaceChildren(sheet);
+  root.replaceChildren(linkCitations(sheet, r.tema));
   root.querySelectorAll("[data-prop]").forEach((n) => n.addEventListener("focusin", () => {
     const id = n.closest("[data-prop]").dataset.prop;
     if (CE.activa !== id) { CE.activa = id; cePlot(true); }
@@ -278,7 +273,7 @@ function ceExemple(ex, superat) {
     el("summary", { text: superat ? "Una solució" : "Una solució (professorat)" }),
     el("p", {}, el("code", { text: `f(x,y) = ${ex.funcio}` }), el("span", { text: ", " }), el("code", { text: `f(0,0) = ${ex.valor}` })),
     certs.length ? el("ul", { class: "ce-help" }, ...certs) : null,
-    ceNotes(CE.repte, math(el("p", { text: ex.explicacio }))),
+    math(el("p", { text: ex.explicacio })),
     ceTheoryChips(ex.teoria_reservada, "Exemple semblant:"));
 }
 

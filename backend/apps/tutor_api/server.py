@@ -32,7 +32,7 @@ from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import PoolPropertyChecker, VerdictCache
 from core.counterexamples.infra.yaml_spec_source import YamlSpecSource
 from core.course.domain.services.course_map import CourseMap
-from core.course.infra.graph_files import GRAPH_FILE, load_graph
+from core.course.infra.graph_files import GRAPH_FILE, NOTIONS_FILE, load_graph, load_notions
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.application.pregenerated_importer import PregeneratedImporter as MistakesImporter
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
@@ -197,6 +197,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             sessions=sessions,
             course=course,
             course_map=CourseMap(course, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE)),
+            notions=load_notions(BACKEND_DIR / "graf" / NOTIONS_FILE),
             llm=RetryingLLMClient(logged),
             limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE),
             global_limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE_GLOBAL),

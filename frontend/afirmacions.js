@@ -6,7 +6,8 @@
    One statement at a time on the sheet: the row of numbers says which ones are answered and leads to any of them, the
    justification opens once a verdict is chosen, and the bar goes on to the next. A corrected quiz opens on its summary.
    Shares el(), math(), api(), crumbs(), show(), theoryButton() and the
-   difficulty helpers with app.js, and segments(), verdicte(), icona(), generant() with errades.js. */
+   difficulty helpers with app.js, linkCitations() with cites.js, and segments(), verdicte(), icona(), generant() with
+   errades.js. */
 
 const CF_JUST = {
   correcta: ["ok", "Justificació correcta"],
@@ -90,7 +91,7 @@ async function viewAfirmacions(fontId) {
   if (!CF.resultat) CF.q = null;
   cfPagina(false);
   $("#view-afirmacions").replaceChildren(carregant());
-  const data = await getCfFonts();
+  const [data] = await Promise.all([getCfFonts(), ensureCites()]);
   if (req !== routeReq) return;
   const tema = data.temes.find((t) => t.id === fontId);
   const item = tema ? null : data.temes.flatMap((t) => t.items).find((it) => it.id === fontId);
@@ -100,7 +101,6 @@ async function viewAfirmacions(fontId) {
   Object.assign(CF, { font: fontId, item, tema: temaN, disp: (tema || item).disponibles || {} });
   CF.dificultat = triaDificultat(CF.disp, llegeixFeina(cfFeina()).dificultat || CF.dificultat);
   cfShell(tema);
-  ensureTeoriaIndex();  // for the citations of the correction
   await cfCarregar({ repren: true });
 }
 
@@ -373,7 +373,7 @@ function cfPregunta(a, i) {
 
   const eines = el("div", { class: "quiz-tools", id: "cf-pista" }), grafic = cfGrafic(a, i);
   const posaPista = (caixa) => {
-    const p = math(el("p", { class: "hint-text", tabindex: "-1", text: CF.pistes[a.id] }));
+    const p = cfCites(math(el("p", { class: "hint-text", tabindex: "-1", text: CF.pistes[a.id] })));
     caixa.replaceChildren(p);
     return p;
   };
@@ -406,10 +406,12 @@ function cfPregunta(a, i) {
   return el("div", { class: "quiz-body" }, cfEnunciat(a, i), verdict, resposta, el("div", { class: "quiz-tools" }, grafic, eines));
 }
 
+const cfCites = (node) => linkCitations(node, CF.tema);
+
 function cfEnunciat(a, i) {
   return el("div", { class: "quiz-head" },
     el("p", { class: "quiz-concept" }, `Afirmació ${i + 1} de ${CF.q.afirmacions.length}`, el("span", { text: a.concepte })),
-    math(el("div", { class: "course quiz-statement", text: a.enunciat })));
+    cfCites(math(el("div", { class: "course quiz-statement", text: a.enunciat }))));
 }
 
 function cfCorregida(a, i) {
@@ -448,8 +450,7 @@ function cfCorregida(a, i) {
   const grafic = cfGrafic(a, i);
   if (grafic) body.append(el("div", { class: "quiz-tools" }, grafic));
   body.append(sol);
-  linkCitations(body, CF.tema);
-  return body;
+  return cfCites(body);
 }
 
 function cfChecks(title, checks) {
@@ -579,7 +580,7 @@ function cfResum() {
       el("p", { class: "score", text: nota100(r.nota) }),
       el("div", { class: "result-body-text" },
         el("p", { class: "result-found", text: `${r.encerts} de ${r.total} encertades` }),
-        r.resum ? math(el("p", { text: r.resum })) : null),
+        r.resum ? cfCites(math(el("p", { text: r.resum }))) : null),
       el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA })),
     el("ol", { class: "quiz-rows" }, ...CF.q.afirmacions.map((a, i) => {
       const res = r.afirmacions.find((x) => x.id === a.id);

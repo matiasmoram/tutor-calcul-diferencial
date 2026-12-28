@@ -174,6 +174,8 @@ function textFrag(n) {
   return a.fragments[n - a.primer_fragment];
 }
 
+const ambCites = (node) => linkCitations(node, (E.item || E.ex).tema, E.ex?.id);
+
 const erFeina = () => `errades:${(E.item || E.ex).id}:per_parts`;
 
 function triaDocuments(disp) {
@@ -247,7 +249,6 @@ async function llistaResolucions() {
 function obreTaula() {
   show("errades");
   workspace(true);
-  ensureTeoriaIndex();  // for the citations of the corrections
   // A load of the previous page that is still running must not touch this one. A document left half done may be the one
   // this page opens again: only a finished one is avoided (`excepte`).
   E.req++;
@@ -268,7 +269,7 @@ async function viewErrades(llistaId, exId) {
   const ex = l.exercicis.find((e) => e.id === exId);
   if (!ex) throw new Error("Aquest exercici no existeix.");
   crumbs([["Inici", "#/"], ["Troba l'error", "#/errades"], [`Exercici ${ex.etiqueta}`, null]]);
-  const disp = await documentsPreparats();
+  const [disp] = await Promise.all([documentsPreparats(), ensureCites()]);
   if (req !== routeReq) return;
   Object.assign(E, { font: "problema", llista: l, ex, item: null });
   triaDocuments(disp[ex.id]);
@@ -279,7 +280,7 @@ async function viewErrades(llistaId, exId) {
 async function viewErradesTeoria(itemId) {
   obreTaula();
   const req = routeReq;
-  const temes = await getErradesTeoria();
+  const [temes] = await Promise.all([getErradesTeoria(), ensureCites()]);
   if (req !== routeReq) return;
   const item = temes.flatMap((t) => t.items).find((it) => it.id === itemId);
   if (!item) throw new Error("Aquest resultat no és als apunts.");
@@ -321,7 +322,7 @@ function renderShell() {
             titol,
             // Not the original statement of a result: it is the answer key.
             teoria ? null : el("section", { class: "doc-statement" },
-              el("h2", { class: "doc-sec", text: "Enunciat" }), el("div", { class: "course" }, statement(E.ex, E.ex.format === "latex", true))),
+              el("h2", { class: "doc-sec", text: "Enunciat" }), ambCites(el("div", { class: "course" }, statement(E.ex, E.ex.format === "latex", true)))),
             el("div", { class: "doc-help hidden", id: "er-help" }),
             el("div", { class: "tools", id: "er-controls" }, dificultats),
             el("div", { class: "doc-notice", id: "er-avis", role: "status" }),
@@ -535,12 +536,16 @@ function oblidaMarques() {
 
 /* ---------- the document ---------- */
 
-function tokenize(text) {
-  // Math chunks stay atomic so a selection never splits a formula.
+function tokenize(text, cites = []) {
+  // Math chunks stay atomic so a selection never splits a formula. A citation is cut from the punctuation that touches it.
   const out = [];
   const re = /(\$[^$]+\$)|(\s+)|([^\s$]+)/g;
-  let m;
-  while ((m = re.exec(text))) out.push({ s: m.index, e: m.index + m[0].length, t: m[0], math: !!m[1], ws: !!m[2] });
+  for (const tros of trossosAmbCites(text, cites)) {
+    for (const m of tros.text.matchAll(re)) {
+      const s = tros.inici + m.index;
+      out.push({ s, e: s + m[0].length, t: m[0], math: !!m[1], ws: !!m[2], cita: tros.cita });
+    }
+  }
   return out;
 }
 
@@ -549,17 +554,23 @@ function fragNode(text, n, markable) {
   const p = el("div", { class: "frag", "data-frag": String(n) },
     el("span", { class: "frag-num", "aria-hidden": "true", text: String(n) }));
   if (!markable) {
-    p.append(math(el("p", { class: "frag-body", text })));
+    p.append(ambCites(math(el("p", { class: "frag-body", text }))));
     return p;
   }
   const body = el("p", { class: "frag-body", tabindex: "0", "aria-describedby": "er-tecles" });
   body.addEventListener("keydown", teclesFragment);
-  const toks = tokenize(text);
+  const toks = tokenize(text, citesEnllacables(text, (E.item || E.ex).tema, E.ex?.id));
   let nb = null;  // a formula and the punctuation that touches it: no line break between them
+  let enllac = null;  // the citation being written
   toks.forEach((t, i) => {
     const span = el("span", { class: `tok${t.math ? " m" : ""}${t.ws ? " ws" : ""}`, "data-s": String(t.s), "data-e": String(t.e) });
     if (t.math) span.append(tex(t.t.slice(1, -1)));
     else span.textContent = t.t;
+    if (t.cita) {
+      if (toks[i - 1]?.cita !== t.cita) body.append(enllac = citaMarcable(t.cita));
+      enllac.append(span);
+      return;
+    }
     const seg = toks[i + 1];
     const obre = !t.math && !t.ws && /[(«¿¡[]$/.test(t.t) && seg?.math;
     const tanca = t.math && seg && !seg.math && !seg.ws && /^[.,;:)!?»\]]/.test(seg.t);
@@ -706,13 +717,13 @@ function renderPaper() {
     const fet = pp.fets.get(p.part);
     const head = el("h2", { class: "part-head", tabindex: "-1" },
       el("span", { class: "part-n", text: `Part ${p.part}` }),
-      math(el("span", { class: "part-title", text: p.titol })));
+      ambCites(math(el("span", { class: "part-title", text: p.titol }))));
     const sec = el("section", { class: "doc-part", "data-part": String(p.part) }, head);
     if (p.part === actual) {
       sec.classList.add("current");
       head.append(E.resultat ? estatPartNode(E.resultat) : el("span", { class: "part-state", text: "Té un error" }));
       const pista = pp.pistes.get(p.part);
-      if (pista) sec.append(math(el("p", { class: "hint-text", id: "er-pista", tabindex: "-1", text: `Pista: ${pista}` })));
+      if (pista) sec.append(ambCites(math(el("p", { class: "hint-text", id: "er-pista", tabindex: "-1", text: `Pista: ${pista}` }))));
       pp.actual.fragments.forEach((t, i) => sec.append(fragNode(t, pp.actual.primer_fragment + i, true)));
       n = pp.actual.primer_fragment + pp.actual.fragments.length;
       if (E.resultat) {
@@ -881,6 +892,7 @@ let teclat = { body: null, a: -1, b: -1 };
 
 function teclesFragment(e) {
   const body = e.currentTarget;
+  if (e.key === "Enter" && e.target.matches(".cita")) return;  // it opens the result (cites.js)
   if (e.key === "Enter" && !$("#er-mark").classList.contains("hidden")) {
     e.preventDefault();
     return crearAnotacio();
@@ -889,7 +901,8 @@ function teclesFragment(e) {
   const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!pas || e.ctrlKey || e.altKey || e.metaKey || E.resultat || E.busy) return;
   e.preventDefault();
-  const toks = [...body.querySelectorAll(".tok:not(.ws)")];
+  body.focus({ preventScroll: true });  // it may be on a citation, where Enter does not mark
+  const toks = [...body.querySelectorAll(".tok:not(.ws)")].filter((t) => t.matches(".m") || /[\p{L}\d]/u.test(t.textContent));
   if (teclat.body !== body || getSelection().isCollapsed) teclat = { body, a: -1, b: pas > 0 ? -1 : toks.length };
   const b = Math.max(0, Math.min(toks.length - 1, teclat.b + pas));
   const a = e.shiftKey && teclat.a >= 0 ? teclat.a : b;
@@ -1164,8 +1177,6 @@ function notesAnotacions() {
     return card;
   });
 }
-
-const ambCites = (node) => linkCitations(node, (E.item || E.ex).tema);
 
 function notesResultat(r, anotacions) {
   const cards = [];

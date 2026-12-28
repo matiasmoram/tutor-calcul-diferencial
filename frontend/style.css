@@ -456,8 +456,21 @@ div.part .part-label { color: inherit; }
   .mapa-llista { padding-top: var(--s5); }
 }
 
-a.cita { text-decoration: underline dotted; text-underline-offset: 2px; }
-a.cita:hover { text-decoration-style: solid; }
+.cita { text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
+.cita:hover { text-decoration-style: solid; }
+
+/* The quick look at a citation (cites.js). */
+.ullada {
+  position: fixed; inset: auto; z-index: 40; margin: 0; width: min(30rem, calc(100vw - 16px)); padding: var(--s3) var(--s4); overflow: hidden;
+  border: var(--bw) solid var(--rule); border-radius: var(--r-panel); background: var(--sheet); color: var(--ink); box-shadow: var(--shadow);
+  font: 400 var(--fs-14)/1.4 var(--font-ui); animation: arrive var(--t-move) var(--ease);
+}
+.ullada:popover-open { display: flex; flex-direction: column; }
+.ullada > :not(.ullada-text) { flex: none; }
+.ullada-cap .katex { font-size: var(--katex-ui); }
+.ullada-text { margin-top: var(--s2); max-height: min(38dvh, 20rem); overflow: hidden; font-size: var(--fs-16); }
+.ullada-text.cut { mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+.ullada-peu { margin-top: var(--s1); color: var(--ink-2); font-size: var(--fs-13); }
 
 .dialog { width: min(640px, calc(100vw - 32px)); max-height: 80dvh; padding: 0; border: 0; border-radius: var(--r-panel); background: var(--sheet); color: inherit; box-shadow: var(--shadow); }
 .dialog::backdrop { background: var(--scrim); }
@@ -465,7 +478,7 @@ a.cita:hover { text-decoration-style: solid; }
 @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s4) var(--s4) var(--s2) var(--s5); }
 .dialog-head h2 { font: 600 var(--fs-22)/1.25 var(--font-course); }
-.dialog-body { padding: 0 var(--s5) var(--s5); overflow-y: auto; max-height: calc(80dvh - 72px); }
+.dialog-body { position: relative; padding: 0 var(--s5) var(--s5); overflow-y: auto; max-height: calc(80dvh - 72px); }
 
 /* ---------- Workspace: the sheet and the desk ---------- */
 

@@ -63,6 +63,23 @@ def test_a_misspelt_policy_is_refused_and_not_taken_for_the_open_one(
         Config()
 
 
+def test_the_daily_limits_are_off_unless_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("TUTOR_GENERATIONS_PER_DAY", "TUTOR_ANSWERS_PER_DAY"):
+        monkeypatch.delenv(name, raising=False)
+    assert Config().GENERATIONS_PER_DAY is None and Config().ANSWERS_PER_DAY is None
+    monkeypatch.setenv("TUTOR_GENERATIONS_PER_DAY", "5")
+    monkeypatch.setenv("TUTOR_ANSWERS_PER_DAY", "")
+    assert Config().GENERATIONS_PER_DAY == 5 and Config().ANSWERS_PER_DAY is None
+
+
+@pytest.mark.parametrize("name", ["TUTOR_GENERATIONS_PER_DAY", "TUTOR_ANSWERS_PER_DAY"])
+@pytest.mark.parametrize("value", ["0", "-1", "2.5", "cinc"])
+def test_a_daily_limit_that_is_no_limit_is_refused(monkeypatch: pytest.MonkeyPatch, name: str, value: str) -> None:
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ValueError, match=f"{name}='{value}'"):
+        Config()
+
+
 def test_an_unknown_provider_is_refused_naming_the_supported_ones(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "opneai")
     with pytest.raises(ValueError, match="LLM_PROVIDER='opneai'") as error:

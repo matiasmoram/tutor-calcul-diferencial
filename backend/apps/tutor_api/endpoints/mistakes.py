@@ -1,11 +1,15 @@
 """'Troba l'error': documents with deliberate errors (a worked solution or a result of the notes) to annotate."""
 
+from contextlib import AbstractAsyncContextManager
+
 from fastapi import APIRouter, Depends, Query
 
 from apps.tutor_api.dependencies import (
     AppState,
+    answer_use,
     domain_errors,
     ensure_api_key,
+    generation_use,
     get_config,
     get_course,
     get_llm,
@@ -162,6 +166,7 @@ async def start_session(
     course: Course = Depends(get_course),
     starter: MistakeSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(generation_use),
     owner: SessionOwner | None = Depends(session_owner),
 ) -> MistakeSessionResponse:
     """Without the cost policy's permission (`may_generate`, applied by the provider), "nova" picks another ready
@@ -178,7 +183,10 @@ async def start_session(
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
             ensure_api_key(config)
-        started = await starter.start(request)
+            async with use:
+                started = await starter.start(request)
+        else:
+            started = await starter.start(request)
     return MistakeSessionResponse.from_entity(started, course)
 
 
@@ -198,6 +206,7 @@ async def grade_annotations(
     body: GradingRequest,
     grader: AnnotationsGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> MistakeGradingResponse:
     """Grades the whole document once. A document with nothing marked needs no model."""
@@ -205,7 +214,8 @@ async def grade_annotations(
         ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        outcome = await grader.grade(sid, body.anotacions, requester)
+        async with use:
+            outcome = await grader.grade(sid, body.anotacions, requester)
     return MistakeGradingResponse.from_entity(outcome)
 
 
@@ -230,6 +240,7 @@ async def grade_part(
     body: GradingRequest,
     grader: PartAnnotationsGrader = Depends(_get_part_grader),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> PartGradingResponse:
     """Per parts: grades the flawed part under review once (fragment numbers are document-wide), then reveals the
@@ -238,7 +249,8 @@ async def grade_part(
         ensure_api_key(config)
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
-        outcome = await grader.grade(sid, part, body.anotacions, requester)
+        async with use:
+            outcome = await grader.grade(sid, part, body.anotacions, requester)
     return PartGradingResponse.from_entity(outcome)
 
 

@@ -2,13 +2,16 @@
 
 import random
 from collections.abc import Iterable
+from contextlib import AbstractAsyncContextManager
 
 from fastapi import APIRouter, Depends
 
 from apps.tutor_api.dependencies import (
     AppState,
+    answer_use,
     domain_errors,
     ensure_api_key,
+    generation_use,
     get_config,
     get_course,
     get_llm,
@@ -132,6 +135,7 @@ async def start_quiz(
     body: NewQuizRequest,
     starter: QuizSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(generation_use),
     owner: SessionOwner | None = Depends(session_owner),
 ) -> QuizSessionResponse:
     request = QuizSessionStarterInput(
@@ -140,7 +144,10 @@ async def start_quiz(
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
             ensure_api_key(config)
-        started = await starter.start(request)
+            async with use:
+                started = await starter.start(request)
+        else:
+            started = await starter.start(request)
     return QuizSessionResponse.from_entity(started)
 
 
@@ -175,13 +182,15 @@ async def grade_answers(
     course: Course = Depends(get_course),
     grader: AnswersGrader = Depends(_get_grader),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> QuizGradingResponse:
     sid = _session_id(session_id)
     if any(a.verdict for a in body.respostes):
         ensure_api_key(config)
     with domain_errors("La correcció"):
-        grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
+        async with use:
+            grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
         quiz_items = await grader.cited_theory(sid, requester)
     return QuizGradingResponse.from_entity(grading, _cited(course, quiz_items))
 

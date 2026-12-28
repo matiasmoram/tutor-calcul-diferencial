@@ -1,0 +1,91 @@
+"""Over HTTP: a student with their day's allowance spent reads when they can go on, and the ready exercises still open."""
+
+import pytest
+from fastapi.testclient import TestClient
+from httpx import Response
+
+from core.shared.domain.clock import SystemClock
+from core.shared.llm.client import JsonObject, Stage
+from tests.apps.tutor_api.launches import accept_launches, entered
+from tests.core.mistakes.builders import verified_script
+from tests.core.tutoring.builders import OK, diagnosis_json
+from tests.fakes.llm import ScriptedLLMClient
+
+EVENING = 1_798_491_600.0  # 28 December 2026, 22:00 in Barcelona
+
+
+@pytest.fixture
+def limited(monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> TestClient:
+    """One generation and three answers a day, and anyone may generate."""
+    monkeypatch.setenv("TUTOR_GENERATIONS_PER_DAY", "1")
+    monkeypatch.setenv("TUTOR_ANSWERS_PER_DAY", "3")
+    api = accept_launches(request.getfixturevalue("api"), monkeypatch)
+    monkeypatch.setenv("TUTOR_GENERACIO", "tothom")
+    monkeypatch.setenv("TUTOR_CLAU_PROFESSOR", "secret")
+    api.app.state.tutor.config.__init__()  # re-read the environment
+    return api
+
+
+def _document(api: TestClient, headers: dict[str, str], new: bool = True) -> Response:
+    body: JsonObject = {"exercici_id": "t2-4c", "dificultat": "facil", "nova": new}
+    return api.post("/api/errades/sessions", json=body, headers=headers)
+
+
+def _generate(api: TestClient, llm: ScriptedLLMClient, headers: dict[str, str]) -> Response:
+    for stage, outputs in verified_script().items():
+        llm.then(stage, *outputs)
+    return _document(api, headers)
+
+
+def test_after_the_last_generation_only_the_ready_ones_open(
+    limited: TestClient, scripted_llm: ScriptedLLMClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(SystemClock, "now", lambda _self: EVENING)
+    student = entered(limited, oauth_timestamp=str(int(EVENING)))
+    assert _generate(limited, scripted_llm, student).json()["generada_ara"] is True
+
+    quiz = {"font": "T2.12", "dificultat": "facil", "nova": True}
+    for refused in (
+        _document(limited, student),
+        limited.post("/api/afirmacions/sessions", json=quiz, headers=student),
+    ):
+        assert refused.status_code == 429 and refused.headers["Retry-After"] == str(2 * 3600)
+        assert refused.json()["detail"].startswith("Avui ja has generat 1 exercici. Demà")
+    assert scripted_llm.calls(Stage.MISTAKES_GENERATION) == 1 and scripted_llm.calls(Stage.QUIZ_GENERATION) == 0
+
+    assert _document(limited, student, new=False).json()["generada_ara"] is False
+    ready_quiz = limited.post("/api/afirmacions/sessions", json=quiz | {"nova": False}, headers=student)
+    assert ready_quiz.json()["generat_ara"] is False
+
+
+def test_a_failed_generation_leaves_the_student_theirs(limited: TestClient, scripted_llm: ScriptedLLMClient) -> None:
+    student = entered(limited)
+    assert _document(limited, student).status_code == 502  # the model answers nothing
+    assert _generate(limited, scripted_llm, student).status_code == 200
+    assert _document(limited, student).status_code == 429
+
+
+def test_professors_and_the_professor_key_have_no_limit(limited: TestClient, scripted_llm: ScriptedLLMClient) -> None:
+    for headers in (entered(limited, roles="Instructor"), {"X-Clau-Professor": "secret"}):
+        assert [_generate(limited, scripted_llm, headers).status_code for _ in range(2)] == [200, 200]
+
+
+def test_turns_and_gradings_spend_the_same_allowance(limited: TestClient, scripted_llm: ScriptedLLMClient) -> None:
+    student = entered(limited)
+
+    def post(url: str, body: JsonObject) -> Response:
+        return limited.post(url, json=body, headers=student)
+
+    tutor = "/api/sessions/" + post("/api/sessions", {"exercici_id": "t2-4c"}).json()["session_id"]
+    scripted_llm.then(Stage.DIAGNOSIS, diagnosis_json()).then(Stage.REPLY, {"text": "Què has provat?"})
+    scripted_llm.then(Stage.GUARD, OK)
+    assert post(f"{tutor}/missatges", {"text": "hola"}).status_code == 200
+    document = post("/api/errades/sessions", {"teoria_id": "T2.12"}).json()["session_id"]
+    assert post(f"/api/errades/sessions/{document}/correccio", {"anotacions": []}).status_code == 200
+    quiz = post("/api/afirmacions/sessions", {"font": "T2.12", "dificultat": "facil"}).json()["session_id"]
+    assert post(f"/api/afirmacions/sessions/{quiz}/correccio", {"respostes": []}).status_code == 200
+
+    refused = post(f"{tutor}/missatges", {"text": "i ara?"})
+    assert refused.status_code == 429 and "Retry-After" in refused.headers
+    assert refused.json()["detail"].endswith("(3). Demà podràs continuar.")
+    assert scripted_llm.calls(Stage.DIAGNOSIS) == 1

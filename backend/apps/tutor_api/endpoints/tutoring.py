@@ -1,8 +1,11 @@
 """The Socratic tutor: sessions on an exercise, turns, notebook photos, and the professor's review."""
 
+from contextlib import AbstractAsyncContextManager
+
 from fastapi import APIRouter, Depends
 
 from apps.tutor_api.dependencies import (
+    answer_use,
     ensure_api_key,
     get_config,
     get_course,
@@ -116,14 +119,16 @@ async def send_message(
     body: MessageRequest,
     handler: TurnHandler = Depends(_get_turn_handler),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     professor: bool = Depends(is_professor),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> TurnResponse:
     sid = _session_id(session_id)
     ensure_api_key(config)
-    result = await handler.handle(
-        TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen, requester=requester)
-    )
+    async with use:
+        result = await handler.handle(
+            TurnHandlerInput(session_id=sid, text=body.text, origin=body.origen, requester=requester)
+        )
     return TurnResponse.from_entity(result, professor)
 
 
@@ -133,12 +138,14 @@ async def transcribe_photo(
     body: PhotoRequest,
     transcriber: PhotoTranscriber = Depends(_get_transcriber),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> TranscriptionResponse:
     sid = _session_id(session_id)
     ensure_api_key(config)
     photo = Photo.from_data_url(body.imatge)
-    result = await transcriber.transcribe(PhotoTranscriberInput(session_id=sid, photo=photo, requester=requester))
+    async with use:
+        result = await transcriber.transcribe(PhotoTranscriberInput(session_id=sid, photo=photo, requester=requester))
     return TranscriptionResponse.from_entity(result)
 
 

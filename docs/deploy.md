@@ -100,7 +100,7 @@ What the university's server needs: Docker, a public https address, and a local 
    - `TUTOR_CLAU_PROFESSOR`. Generate it with `uv run python -c "import secrets; print(secrets.token_urlsafe(32))"`.
      It is not `generateValue`, because Render's base64 values may contain `+`, which arrives as a space in
      `#prof=<key>` (a fragment: it never reaches the server's log).
-3. Fixed in `render.yaml`: `LLM_PROVIDER=openai`, the per-stage models and efforts, `TUTOR_GENERACIO=professor` and
+3. Fixed in `render.yaml`: `LLM_PROVIDER=openai`, the per-stage models and efforts, `TUTOR_GENERACIO=tothom` and
    `TUTOR_DEMO=0`. Production uses a small model for the tutor stages, the photo transcription and the two gradings;
    generation and verification keep the larger provider defaults (`backend/core/shared/llm/infra/stage_configs.py`).
    Never set `TUTOR_DEMO=1` or a global `TUTOR_MODEL` in production: the first publishes solutions and the model

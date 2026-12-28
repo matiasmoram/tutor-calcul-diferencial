@@ -309,7 +309,7 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   `uv run python scripts/pregenerate_errades.py t3-10:normal t2-4c:facil T3.21:dificil` and
   `uv run python scripts/pregenerate_errades.py --format per_parts t3-10:normal T3.21:dificil`.
   It prints each document's attempts per stage, calls, tokens and cost, and continues past a failed one.
-- **Offline**, with the same gates but no judge (the reviewer decides) and no live call: `uv run python scripts/errades_offline.py <command> …`. The
+- **Offline**, with the same gates but no judge, so nothing marks plausibility, and no live call: `uv run python scripts/errades_offline.py <command> …`. The
   script's docstring has the file formats.
   - Document sencer: `brief <font> <id> <dificultat> <out.md>` writes the writer's instructions; `validate <batch.json>`
     runs the code validation; `blind <batch.json>` writes `<batch>.blind.md` for an independent reviewer, with the

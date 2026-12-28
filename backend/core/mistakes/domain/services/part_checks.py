@@ -1,4 +1,5 @@
-"""Code gates of the per-parts pipeline (Catalan messages: they go back to the model as rejection reasons).
+"""Code gates of the per-parts pipeline (Catalan messages: stage A's go back to the model as rejection
+reasons, and all of them are stored with the attempt).
 
 A  RESOLUTION  the correct resolution: the parts follow the sheet's steps in order (theory: the statement, then 2 to
                5 proof stages), 1 to 4 fragments each, every fragment renders; a blind check finds nothing wrong

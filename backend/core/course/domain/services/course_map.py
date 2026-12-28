@@ -8,7 +8,10 @@ from pydantic import BaseModel
 
 from core.course.domain.entities.course import Course
 from core.course.domain.entities.knowledge_graph import KnowledgeGraph
-from core.course.domain.values.edge import Edge
+from core.course.domain.values.edge import Edge, Layer
+from core.shared.domain.ids import TheoryItemId
+
+_SUREST_FIRST: tuple[Layer, ...] = ("cita", "usa", "proposada")
 
 
 class Neighbour(BaseModel):
@@ -32,6 +35,18 @@ class CourseMap:
         self._notes = KnowledgeGraph(edges=notes)
         self._meaning = self._notes.only(parts=["enunciat"])
         self._exercises = KnowledgeGraph(edges=statements)
+
+    def links(self) -> dict[Layer, dict[TheoryItemId, list[TheoryItemId]]]:
+        """What each item of the notes needs, for the drawing of the whole course: every pair once, in its surest layer."""
+        out: dict[Layer, dict[TheoryItemId, list[TheoryItemId]]] = {}
+        seen: set[tuple[str, str]] = set()
+        for layer in _SUREST_FIRST:
+            items = out[layer] = {}
+            for e in self._notes.only(layers=[layer]).edges:
+                if (e.source, e.target) not in seen:
+                    seen.add((e.source, e.target))
+                    items.setdefault(e.source, []).append(e.target)
+        return out
 
     def around(self, node: str) -> Neighbourhood:
         """Of an item or of an exercise; raises if the course has neither."""

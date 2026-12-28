@@ -23,6 +23,22 @@ def test_a_result_with_what_is_behind_and_after(course_map: CourseMap) -> None:
     assert "T1.26" not in {n.id for n in [*around.needs, *around.needed_by]}
 
 
+def test_the_whole_map_has_every_pair_of_the_notes_once_and_no_exercise(course_map: CourseMap) -> None:
+    theory = authored_course().theory
+    pairs = [(a, b) for items in course_map.links().values() for a, needed in items.items() for b in needed]
+    assert len(pairs) == len(set(pairs)) and {i for pair in pairs for i in pair} <= set(theory)
+    for item in ("T2.23", "T4.5"):
+        assert {b for a, b in pairs if a == item} == {n.id for n in course_map.around(item).needs if n.reasons}
+
+
+def test_a_pair_is_in_its_surest_layer() -> None:
+    used = _edge("T2.23", "T1.24")
+    cited = used.model_copy(update={"layer": "cita", "part": "demostracio"})
+    guessed = _edge("T2.23", "T1.26").model_copy(update={"layer": "proposada"})
+    links = CourseMap(authored_course(), KnowledgeGraph(edges=[guessed, used, cited])).links()
+    assert links == {"cita": {"T2.23": ["T1.24"]}, "usa": {}, "proposada": {"T2.23": ["T1.26"]}}
+
+
 def test_before_an_exercise_no_theory_of_its_steps_nor_the_item_that_solves_it(course_map: CourseMap) -> None:
     course = authored_course()
     for ex in course.exercises.values():

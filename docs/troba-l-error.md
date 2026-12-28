@@ -168,10 +168,17 @@ In the repetition the level was right in 78 % and 87 % of the errors, and the er
 is about three times as many calls (31 against 10 for a document) and output tokens (32,000 against 12,000), and fewer
 errors per document: 2.0 against 2.9. The time is the same (median 57 s against 55 s), because the proposals run at once.
 
-Hints were compared apart: the same 48 steps, with the instruction in use and with the present one, scored by one reviewer
-without knowing which was which. A hint gave the answer away (the counterexample or its data, or which claim fails) in 42
-steps before and in 11 now; it was useful in 47 and 48. Before, the instruction asked for a concrete check, and the author
-wrote the counterexample as an exercise. Now it asks for a short task that leads to the place.
+The instruction for the hint was compared apart, on the same 48 steps, the hints of two versions mixed and scored without
+knowing which was which. A hint gives the answer away if it hands over the counterexample or points at the claim that fails:
+
+| Instruction | First reviewer | Second, stricter |
+|---|---|---|
+| A concrete check | 42 of 48 | |
+| A short task that leads to the place | 11 of 48 | 40 of 47 |
+| One task in one sentence, nothing to compare with (in use) | | 24 of 47 (p = 0.002) |
+
+The first two are as useful to a student as before, the third in 44 steps instead of 47. Half of the hints still say too
+much: a hint written before anyone has tried anything is only a starting point.
 
 ## Gates
 
@@ -342,7 +349,7 @@ Both workflows write the same files under `backend/generats/errades/`, which are
 - The grader judges explanations in free text; only placement and arithmetic are deterministic.
 - A problem with a single-step solution sheet is not available as Pas a pas.
 - About one in three generated errors would still be rewritten by a careful author. The usual faults are a claim stuck onto
-  a finished step and an imprecise `tipus`; about one hint in four still gives the answer away. Documents are
+  a finished step and an imprecise `tipus`; about half of the hints still give the answer away. Documents are
   reviewed before they join the ready pool; the ones generated live are not.
 - Live generation of a Pas a pas document takes about a minute (up to two) and some thirty calls. Students start
   from the ready pool, and generate when they ask for a new one.

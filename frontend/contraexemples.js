@@ -4,7 +4,7 @@
    (paths, a radial bound, a direction). Every verdict comes from sympy on the server; no model is called.
    A challenge is a workspace: the sheet with the statement and the properties, and beside it the plot of the f being
    written (mountVisual of visual.js), with the paths, the direction or the bound drawn as they are typed.
-   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), linkCitations() and etiquetaDificultat() with
+   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), linkCitations(), etiquetaDificultat() and acabat() with
    app.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
 
 const CE_ESTATS = {
@@ -13,12 +13,9 @@ const CE_ESTATS = {
   falla: ["bad", "No es compleix", "És falsa per a la teva funció"],
   indeterminat: ["neutral", "No demostrat", "Potser és certa, però no queda demostrada"],
 };
-const CE_COM = [
-  "Escriu $f$ fora de l'origen i el valor $f(0,0)$. La mateixa $f$ ha de complir totes les propietats.",
-  "Algunes propietats demanen un certificat: la dada que les prova, com uns camins o una fita. Sota cada propietat hi ha què has d'escriure.",
-  "Prem «Comprova». Cada propietat surt com a «Demostrat», «Plausible» (comprovat en molts punts, sense demostració), «No demostrat» (no se sap: falta un certificat millor) o «No es compleix».",
-];
-const CE_SINTAXI = [
+const CE_AJUDA = [
+  "La mateixa $f$ ha de complir totes les propietats. Algunes demanen també un certificat, la dada que les prova: uns camins, una fita o una direcció.",
+  "Cada propietat surt com a «Demostrat», «Plausible» (comprovat en molts punts, sense demostració), «No demostrat» (no se sap) o «No es compleix».",
   "Escriu com a la llibreta: xy/(x²+y²), √(x²+y²), ∛(xy), |x|, 2x. O bé amb el teclat: x*y/(x^2+y^2), sqrt(…), cbrt(…), abs(x). També pots enganxar LaTeX.",
   "Funcions: sin, cos, tan, exp, log (el neperià), arctan, sign (el signe: 1, 0 o −1), max(…, …), min(…, …).",
   "Posa entre parèntesis tot el denominador i tot el que va dins d'una arrel. A «Es llegeix» veus com s'ha entès.",
@@ -42,7 +39,7 @@ function ceTanca() {
   CE.dock?.destroy();
   CE.dock = null;
   const root = $("#view-contraexemples");
-  root.className = root.className.replace(/\bwork\b|\bce-work\b|\bdock-open\b/g, "").trim();
+  root.className = root.className.replace(/\bwork\b|\bce-work\b|\bce-buit\b|\bdock-open\b/g, "").trim();
   if (!/\bpage\b/.test(root.className)) root.classList.add("page", "errades");
 }
 
@@ -63,7 +60,12 @@ async function viewContraexemplesInici() {
       el("ul", { class: "ce-items" }, ...reptes.filter((r) => r.tema === t).map((r) => el("li", {},
         el("a", { class: "ce-item", href: `#/contraexemples/${r.id}` },
           math(el("span", { class: "ce-item-name", text: r.titol })),
-          el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) }))))))));
+          el("span", { class: "ce-item-dif" }, ceEstatLlista(r.id), el("span", { text: etiquetaDificultat(r.dificultat) })))))))));
+}
+
+function ceEstatLlista(id) {
+  if (acabat(ceDraftKey(id))) return verdicte("ok", "Superat");
+  return ceLoadDraft(id)?.funcio.trim() ? el("span", { text: "Començat" }) : null;
 }
 
 /* ---------- a challenge ---------- */
@@ -86,7 +88,7 @@ async function viewContraexemple(id) {
   ceTanca();
   const hash = location.hash;
   $("#view-contraexemples").replaceChildren(carregant());
-  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureTeoriaIndex()]);
+  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureTeoriaIndex(), getCeReptes()]);
   if (location.hash !== hash) return;  // a slower load must not replace the challenge opened since
   crumbs([["Inici", "#/"], ["Contraexemples", "#/contraexemples"], [repte.titol.replace(/\$([^$]*)\$/g, "$1"), null]]);
   CE.repte = repte;
@@ -120,8 +122,10 @@ function ceRetira() {
   const superat = CE.resultat.superat;
   CE.resultat = null;
   const root = $("#view-contraexemples");
-  root.querySelectorAll(`.ce-verdict, .ce-resum, .ce-invalida${superat ? ", .ce-exemple" : ""}`).forEach((n) => n.remove());
+  root.querySelectorAll(`.ce-verdict, .ce-paraula, .ce-resum, .ce-invalida${superat ? ", .ce-exemple" : ""}`).forEach((n) => n.remove());
   root.querySelectorAll(".ce-prop").forEach((n) => n.classList.remove("right", "wrong"));
+  $("#ce-seguent")?.remove();
+  $("#ce-comprova").classList.add("primary");
   $("#ce-status").textContent = CE_CANVIAT;
 }
 
@@ -144,13 +148,14 @@ function ceLectura(parts, inputs) {
 
 function cePaths(cert, n, prop) {
   return el("div", { class: "ce-paths" }, ...cert.camins.slice(0, n).map((p, i) => el("div", { class: "ce-row", "data-cami": String(i) },
-    el("span", { class: "ce-row-label", text: i ? "Camí 2 (si cal)" : "Camí 1" }),
-    ceInput("$x(t) =$", p.x, (v) => { p.x = v; }, { "aria-label": `Camí ${i + 1}, x(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.x` }),
-    ceInput("$y(t) =$", p.y, (v) => { p.y = v; }, { "aria-label": `Camí ${i + 1}, y(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.y` }))));
+    math(el("span", { class: "ce-row-label", text: i ? "Camí 2, si cal: $(x(t),y(t))=$" : "Camí 1: $(x(t),y(t))=$" })),
+    ceInput("$($", p.x, (v) => { p.x = v; }, { "aria-label": `Camí ${i + 1}, x(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.x` }),
+    ceInput("$,$", p.y, (v) => { p.y = v; }, { "aria-label": `Camí ${i + 1}, y(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.y` }),
+    math(el("span", { text: "$)$" })))));
 }
 
 function ceCertificate(prop) {
-  if (prop.certificat === "cap") return el("p", { class: "ce-help", text: "Es comprova sola." });
+  if (prop.certificat === "cap") return null;
   const cert = ceCert(prop.id);
   const body = el("div", { class: "ce-cert" }, math(el("p", { class: "ce-help", text: prop.ajuda })));
   if (prop.certificat === "camins" || prop.certificat === "camins_opcionals") body.append(cePaths(cert, 2, prop.id));
@@ -186,11 +191,17 @@ function ceTheoryChips(items, prefix = "") {
     ...items.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it], "link-btn")));
 }
 
+function ceSenseCertificat(prop) {
+  if (prop.certificat === "cap") return false;
+  const c = ceCert(prop.id);
+  return ![c.fita, c.direccio.u, c.direccio.w, ...c.camins.flatMap((p) => [p.x, p.y])].some((text) => text.trim());
+}
+
 function ceSeguent(v, prop) {
   // What the student can do now. "Not proved" is about the certificate, "does not hold" about the function.
   if (v.estat === "falla") return "Canvia $f$: amb aquesta la propietat és falsa, sigui quin sigui el certificat.";
   if (v.estat === "plausible") return "Compta per superar el repte. Per estar-ne segur, demostra-ho tu a mà.";
-  if (v.estat !== "indeterminat") return "";
+  if (v.estat !== "indeterminat" || ceSenseCertificat(prop)) return "";  // nothing written yet: the reason says it
   return prop.certificat === "cap"
     ? "No vol dir que sigui falsa: prova d'escriure $f$ d'una manera més simple, o una altra $f$."
     : "No vol dir que sigui falsa: canvia primer el certificat i, si no en trobes cap que serveixi, la funció.";
@@ -199,16 +210,47 @@ function ceSeguent(v, prop) {
 function ceVerdict(v, prop) {
   // A formula that is not a function off the origin is one problem, told once under the formula.
   if (!v || v.funcio_invalida) return null;
-  const [cls, label, title] = CE_ESTATS[v.estat] || CE_ESTATS.indeterminat;
-  const word = verdicte(cls, label);
-  if (title) word.title = title;
-  return el("div", { class: `ce-verdict ${cls}` }, word,
+  const seguent = ceSeguent(v, prop);
+  return el("div", { class: "ce-verdict" },
     ceNotes(CE.repte, math(el("span", { class: "ce-detail", text: v.detall }))),
-    v.estat === "ok" ? null : math(el("span", { class: "ce-detail ce-seguent", text: ceSeguent(v, prop) })),
-    ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(prop.teoria, "Repassa:"),
+    seguent ? math(el("span", { class: "ce-detail ce-seguent", text: seguent })) : null,
+    ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(ceTeoriaNova(prop), "Repassa:"),
     v.calculs.length ? el("details", { class: "ce-calculs" },
       el("summary", { text: "Càlculs" }),
       ...v.calculs.map((c) => math(el("div", { text: `$${c}$` })))) : null);
+}
+
+function ceTeoriaNova(prop) {
+  // What the head of the sheet does not link already.
+  return prop.teoria.filter((t) => !CE.repte.teoria.some((q) => q.id === t.id));
+}
+
+function ceParaula(v, prop) {
+  // On the line of the property: its verdict, or that nothing has to be written for it.
+  if (!v || v.funcio_invalida) return prop.certificat === "cap" ? el("span", { class: "ce-help", text: "Es comprova sola" }) : null;
+  const [cls, label, title] = CE_ESTATS[v.estat] || CE_ESTATS.indeterminat;
+  const word = verdicte(cls, label);
+  word.classList.add("ce-paraula");
+  if (title) word.title = title;
+  return word;
+}
+
+function ceClau() {
+  // The brace of a function given by cases, as tall as its lines.
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+  svg.setAttribute("viewBox", "0 0 10 100");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("class", "ce-clau");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", "M9 1 C5 1 5 4 5 10 L5 40 C5 47 4 49 1 50 C4 51 5 53 5 60 L5 90 C5 96 5 99 9 99");
+  svg.append(path);
+  return svg;
+}
+
+function ceSeguentRepte() {
+  // The next challenge of the list that is not passed, from this one on and round.
+  const r = CE.reptes, i = r.findIndex((q) => q.id === CE.repte.id);
+  return [...r.slice(i + 1), ...r.slice(0, i)].find((q) => !acabat(ceDraftKey(q.id))) || null;
 }
 
 function ceRender() {
@@ -219,25 +261,30 @@ function ceRender() {
   root.className = "work ce-work";
   workspace(true);
   const invalida = res?.veredictes.find((v) => v.funcio_invalida);
+  const cas = (value, set, attrs, quan) => {
+    const camp = ceInput("", value, set, attrs);
+    return el("div", { class: "ce-cas" }, camp, math(el("span", { class: "ce-quan", text: quan })));
+  };
   const funcio = el("div", { class: "ce-funcio" },
-    ceInput("$f(x,y) =$", CE.entrada.funcio, (v) => { CE.entrada.funcio = v; }, { placeholder: "x^2 + y^2", class: "field ce-input wide", "aria-label": "f(x,y) fora de l'origen", "data-camp": "funcio" }),
-    math(el("span", { class: "ce-help", text: "$(x,y)\\neq(0,0)$" })),
-    ceInput("$f(0,0) =$", CE.entrada.valor, (v) => { CE.entrada.valor = v; }, { class: "field ce-input short", "aria-label": "f(0,0)", "data-camp": "valor" }));
+    math(el("span", { class: "ce-label", text: "$f(x,y)=$" })), ceClau(),
+    el("div", { class: "ce-casos" },
+      cas(CE.entrada.funcio, (v) => { CE.entrada.funcio = v; }, { placeholder: "x^2 + y^2", class: "field ce-input wide", "aria-label": "f(x,y) fora de l'origen", "data-camp": "funcio" }, "si $(x,y)\\neq(0,0)$"),
+      cas(CE.entrada.valor, (v) => { CE.entrada.valor = v; }, { class: "field ce-input short", "aria-label": "f(0,0)", "data-camp": "valor" }, "si $(x,y)=(0,0)$")));
   const props = r.propietats.map((p, i) => el("article", {
     class: `ce-prop${res && !invalida ? (["ok", "plausible"].includes(res.veredictes[i]?.estat) ? " right" : " wrong") : ""}`, "data-prop": p.id },
   el("div", { class: "ce-prop-head" },
     el("span", { class: "ce-num", text: String(i + 1) }),
-    math(el("span", { class: "ce-prop-label", text: p.etiqueta }))),
+    math(el("span", { class: "ce-prop-label", text: p.etiqueta })),
+    ceParaula(res?.veredictes[i], p)),
   ceCertificate(p),
   ceVerdict(res?.veredictes[i], p)));
 
-  const comprova = el("button", { type: "button", class: "btn primary", id: "ce-comprova", text: "Comprova" });
+  // One next step: once passed, the next challenge.
+  const seguent = res?.superat ? ceSeguentRepte() : null;
+  const comprova = el("button", { type: "button", class: `btn${seguent ? "" : " primary"}`, id: "ce-comprova", text: "Comprova" });
   comprova.addEventListener("click", ceComprova);
   const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), ceNotes(r, math(el("p", { text: r.pista }))));
-  const sintaxi = el("details", { class: "ce-more ce-sintaxi" }, el("summary", { text: "Sintaxi" }), el("ul", {}, ...CE_SINTAXI.map((s) => el("li", { text: s }))));
-  // Open until the student has written something: later it is known.
-  const com = el("details", { class: "ce-more ce-com", ...(CE.entrada.funcio.trim() ? {} : { open: "" }) },
-    el("summary", { text: "Com es fa" }), el("ol", {}, ...CE_COM.map((s) => math(el("li", { text: s })))));
+  const ajuda = el("details", { class: "ce-more ce-ajuda" }, el("summary", { text: "Com s'escriu i com es comprova" }), el("ul", {}, ...CE_AJUDA.map((s) => math(el("li", { text: s })))));
 
   const sheet = el("section", { class: "work-sheet ce-sheet" },
     el("div", { class: "ce-scroll" },
@@ -246,15 +293,14 @@ function ceRender() {
           el("div", { class: "ce-title-row" }, math(el("h1", { class: "title ce-title", text: r.titol })), el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) })),
           ceNotes(r, math(el("p", { class: "ce-enunciat course", text: r.enunciat }))),
           ceTheoryChips(r.teoria, "Teoria:")),
-        com,
         el("section", { class: "ce-form" }, funcio, ceLectura(() => [["f(x,y)", CE.entrada.funcio, ["x", "y"]]], funcio),
           el("p", { class: "ce-error", id: "ce-error", role: "alert" }),
-          invalida ? math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))) : null, sintaxi),
+          invalida ? math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))) : null, ajuda),
         el("div", { class: "ce-props" }, ...props),
-        res && !invalida ? ceResum(res) : null,
+        res?.superat ? ceResum(res) : null,
         pista,
         ceExemple(res?.exemple || r.exemple, !!res?.superat))),
-    el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));
+    el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, seguent ? el("a", { class: "btn primary", id: "ce-seguent", href: `#/contraexemples/${seguent.id}`, text: "Repte següent" }) : null, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));
 
   // replaceChildren() would turn a null into the text "null".
   root.replaceChildren(sheet);
@@ -293,6 +339,7 @@ function cePerPintar(text, vars) {
 
 function cePlotOptions() {
   // What the plot shows follows the property the student is working on.
+  $("#view-contraexemples").classList.toggle("ce-buit", !CE.entrada.funcio.trim());  // no plot yet: neither its controls
   const p = ceProp(), c = p ? ceCert(p.id) : null, kind = p?.certificat;
   const valor = ceNumero(CE.entrada.valor) ?? (CE.entrada.valor || null);
   const o = { f: cePerPintar(CE.entrada.funcio, ["x", "y"]), a: [0, 0], fa: valor, mode: "limit", paths: [], bound: null, direction: null };
@@ -338,27 +385,26 @@ function ceUsaCami() {
 
 function ceResum(res) {
   const fita = res.veredictes.some((v) => v.estat === "plausible" && CE.repte.propietats.find((p) => p.id === v.propietat)?.certificat === "fita");
-  const text = res.superat
-    ? (res.rigoros ? "Repte superat: totes les propietats estan demostrades."
-      : `Repte superat, però alguna propietat només és plausible: s'ha comprovat en molts punts i no s'ha demostrat.${fita ? " Per demostrar la fita, escriu $f$ en polars i fita el factor que depèn de $\\theta$." : ""}`)
-    : "Encara no: alguna propietat no es compleix o no està demostrada.";
-  return math(el("div", { class: `ce-resum ${res.superat ? "ok" : "bad"}`, text }));
+  const text = res.rigoros ? "Repte superat: totes les propietats estan demostrades."
+    : `Repte superat, però alguna propietat només és plausible: s'ha comprovat en molts punts i no s'ha demostrat.${fita ? " Per demostrar la fita, escriu $f$ en polars i fita el factor que depèn de $\\theta$." : ""}`;
+  return math(el("p", { class: "ce-resum", text }));
 }
 
 function ceExemple(ex, superat) {
   if (!ex) return null;
+  const tex = (text, vars) => Vis.toTex(ceAst(text, vars));
   const certs = Object.entries(ex.certificats || {}).map(([prop, c]) => {
     const parts = [];
-    (c.camins || []).forEach((p, i) => parts.push(`camí ${i + 1}: (${p.x}, ${p.y})`));
-    if (c.fita) parts.push(`G(r) = ${c.fita}`);
-    if (c.direccio) parts.push(`v = (${c.direccio.u}, ${c.direccio.w})`);
-    if (c.parcial) parts.push(`∂f/∂${c.parcial}`);
+    (c.camins || []).forEach((p, i) => parts.push(`camí ${i + 1}, $(${tex(p.x, ["t"])},\\,${tex(p.y, ["t"])})$`));
+    if (c.fita) parts.push(`$G(r)=${tex(c.fita, ["r"])}$`);
+    if (c.direccio) parts.push(`$v=(${tex(c.direccio.u, [])},\\,${tex(c.direccio.w, [])})$`);
+    if (c.parcial) parts.push(`$\\partial f/\\partial ${c.parcial}$`);
     const label = CE.repte.propietats.find((pp) => pp.id === prop)?.etiqueta || prop;
-    return el("li", {}, math(el("span", { text: `${label}: ` })), el("code", { text: parts.join(", ") }));
+    return math(el("li", { text: `${label}: ${parts.join("; ")}` }));
   });
   return el("details", { class: "ce-more ce-exemple", ...(superat ? { open: "" } : {}) },
     el("summary", { text: superat ? "Una solució" : "Una solució (professorat)" }),
-    el("p", {}, el("code", { text: `f(x,y) = ${ex.funcio}` }), el("span", { text: ", " }), el("code", { text: `f(0,0) = ${ex.valor}` })),
+    math(el("p", { class: "ce-lectura", text: `$f(x,y)=${tex(ex.funcio, ["x", "y"])}$ si $(x,y)\\neq(0,0)$, i $f(0,0)=${tex(ex.valor, [])}$.` })),
     certs.length ? el("ul", { class: "ce-help" }, ...certs) : null,
     ceNotes(CE.repte, math(el("p", { text: ex.explicacio }))),
     ceTheoryChips(ex.teoria_reservada, "Exemple semblant:"));
@@ -487,6 +533,7 @@ async function ceComprova() {
     // Nor onto an answer that was edited meanwhile.
     if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
     CE.resultat = resultat;
+    if (resultat.superat) desaAcabat(ceDraftKey(r.id));
     CE.plot?.destroy();
     CE.plot = null;
     CE.dock?.destroy();

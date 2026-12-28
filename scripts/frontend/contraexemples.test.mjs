@@ -57,23 +57,25 @@ test("a blank path is sent blank, so that the server numbers the paths as the fo
 /* ---------- a verdict is about the text that was sent ---------- */
 
 const CE = vm.runInThisContext("CE");
-const node = () => ({ textContent: "", disabled: false, removed: false, classes: new Set(["right"]), classList: { remove() {} }, remove() { this.removed = true; } });
+const node = () => ({ textContent: "", disabled: false, removed: false, remove() { this.removed = true; }, classes: new Set(), get classList() { return { add: (c) => this.classes.add(c), remove: (...cs) => cs.forEach((c) => this.classes.delete(c)) }; } });
 
 function page() {
   // Just enough of a page: the bar, one verdict, and what the code asks for by selector.
-  const status = node(), verdict = node(), button = node();
-  const root = { querySelectorAll: (s) => (s.includes(".ce-verdict") ? [verdict] : []), querySelector: () => null };
-  globalThis.$ = (s) => ({ "#ce-status": status, "#ce-comprova": button, "#view-contraexemples": root })[s] ?? node();
+  const status = node(), verdict = node(), word = node(), button = node(), next = node();
+  const found = (s) => [[".ce-verdict", verdict], [".ce-paraula", word]].filter(([c]) => s.includes(c)).map(([, n]) => n);
+  const root = { querySelectorAll: found, querySelector: () => null };
+  globalThis.$ = (s) => ({ "#ce-status": status, "#ce-comprova": button, "#ce-seguent": next, "#view-contraexemples": root })[s] ?? node();
   Object.assign(CE, { repte: { id: "x", propietats: [] }, entrada: { funcio: "xy", valor: "0", certificats: {} }, resultat: null, enviant: null, plot: null });
-  return { status, verdict };
+  return { status, verdict, word, button, next };
 }
 
 test("any edit withdraws the verdict", () => {
-  const { status, verdict } = page();
+  const { status, verdict, word, button, next } = page();
   CE.resultat = { superat: true, veredictes: [] };
   globalThis.ceCanvi();
   assert.equal(CE.resultat, null);
-  assert.ok(verdict.removed);
+  assert.ok(verdict.removed && word.removed && next.removed);
+  assert.ok(button.classes.has("primary"));  // checking is the next step again
   assert.match(status.textContent, /torna a comprovar/);
 });
 

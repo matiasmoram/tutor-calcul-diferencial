@@ -23,6 +23,7 @@ from core.access.infra.sqlmodel_repository import (
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
+from core.course.domain.entities.notion import Notion
 from core.course.domain.services.course_map import CourseMap
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
 from core.proofs.domain.entities.proof import ProofCatalog
@@ -44,6 +45,7 @@ class AppState:
     sessions: SQLModelSessionProvider
     course: Course
     course_map: CourseMap  # the knowledge graph, as a student may see it
+    notions: list[Notion]  # how the course calls its notions and its results
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model
@@ -70,6 +72,10 @@ def get_course(state: AppState = Depends(get_state)) -> Course:
 
 def get_course_map(state: AppState = Depends(get_state)) -> CourseMap:
     return state.course_map
+
+
+def get_notions(state: AppState = Depends(get_state)) -> list[Notion]:
+    return state.notions
 
 
 def get_counterexamples(state: AppState = Depends(get_state)) -> SpecCatalog:

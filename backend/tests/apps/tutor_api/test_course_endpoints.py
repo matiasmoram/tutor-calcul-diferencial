@@ -18,6 +18,16 @@ def test_theory_index_and_items(api: TestClient) -> None:
     assert api.get("/api/teoria/T9.999").status_code == 404
 
 
+def test_the_theory_index_says_how_results_are_called_by_name(api: TestClient) -> None:
+    names = api.get("/api/teoria").json()["noms"]
+    assert next(n for n in names if n["id"] == "T2.23")["text"] == ["(teorema de )?Weiers?trass"]
+    # A longer name of something the notes do not state is there too, so that it is not taken for the shorter one.
+    assert any(n["id"] is None and "valor mitjà" in n["text"][0] for n in names)
+    # «Teorema de Taylor» is one result until T5.13 and another one from T5.14 on: only the one that lasts.
+    assert [(n["id"], n["des_de"]) for n in names if n["text"] == ["(teorema|fórmula) de Taylor"]] == [("T5.14", "T5.14")]
+    assert not [n for n in names if n["id"] == "T1.24"]  # a notion, not a result
+
+
 def test_the_map_around_a_result(api: TestClient) -> None:
     around = api.get("/api/mapa/T2.23").json()
     needs = {n["id"]: n for n in around["necessita"]}

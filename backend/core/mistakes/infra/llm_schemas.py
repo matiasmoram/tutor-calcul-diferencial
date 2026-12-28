@@ -4,13 +4,15 @@ from core.mistakes.domain.values.llm_outputs import EXPLANATION_GRADES, NO_MISTA
 from core.mistakes.domain.values.mistake_kind import PROBLEM_MISTAKE_KINDS, THEORY_MISTAKE_KINDS
 from core.shared.llm.client import JsonObject
 
-# A hint that turns the wrong claim into a question («garanteix…?») tells the student which claim is wrong.
+# A hint that turns the wrong claim into a question («garanteix…?») tells the student which claim is wrong, and one that
+# gives the counterexample leaves nothing but arithmetic (docs/troba-l-error.md, Measurements).
 _HINT: JsonObject = {
     "type": "string",
-    "description": "Una comprovació concreta que l'alumne pot fer (avaluar en un punt, comparar dos valors o dos casos, "
-    "repassar una per una les condicions d'una definició) i que, un cop feta, li fa veure l'error. No diguis quina "
-    "afirmació falla, no la converteixis en pregunta («garanteix…?», «és realment…?», «n'hi ha prou amb…?», «per a tot…?») i "
-    "no avancis què en sortirà.",
+    "description": "Una tasca breu que porti l'alumne al lloc on ha de mirar: rellegir una definició i comparar-la amb el "
+    "que s'ha escrit, fer la llista dels casos, refer un càlcul del pas, buscar on es fa servir cada hipòtesi. No hi "
+    "posis cap contraexemple ni les dades (funció, conjunt, punt, valors) amb què falla l'afirmació: trobar-les és feina "
+    "de l'alumne. No diguis quina afirmació falla, no la converteixis en pregunta («garanteix…?», «és realment…?», "
+    "«n'hi ha prou amb…?», «per a tot…?») i no avancis què en sortirà.",
 }
 
 

@@ -26,20 +26,13 @@ _HEIGHTS = tuple((c, k) for k in range(1, 41) for c in (1, -1, 30, -30))
 
 def zero_curves(expr: sp.Expr) -> list[Pair]:
     """The curves (x(t), y(t)) -> (0, 0), t -> 0+, on which a part of expr is 0."""
-    curves = [curve for part in _parts(expr)[:_MAX_PARTS] for curve in _solved(part)]
+    curves = [curve for part in _parts(expr) for curve in _solved(part)]
     return [c for c in dict.fromkeys(curves) if all(limit(v, T, "+").value == 0 for v in c)]
 
 
 def ridges(expr: sp.Expr) -> Iterator[list[list[Pair]]]:
-    """For each part of expr, points on the curves where it is 0 and close to them, at each distance from the origin.
-    Undecided when there are too many parts to look at."""
-    parts = _parts(expr)
-    if len(parts) > _MAX_PARTS:
-        raise Undecided(
-            f"La funció té més de {_MAX_PARTS} parts que s'anul·len a l'origen, i el verificador no pot mirar a prop de totes. "
-            "Busca una funció més simple."
-        )
-    for part in parts:
+    """For each part of expr, points on the curves where it is 0 and close to them, at each distance from the origin."""
+    for part in _parts(expr):
         yield [
             [(x, y + offset) for x, y in _points(part, d) for offset in (0, *(c * d**k for c, k in _HEIGHTS))]
             for d in _DISTANCES
@@ -47,7 +40,7 @@ def ridges(expr: sp.Expr) -> Iterator[list[list[Pair]]]:
 
 
 def _parts(expr: sp.Expr) -> list[sp.Expr]:
-    """The parts of expr in both variables that are 0 at the origin."""
+    """The parts of expr in both variables that are 0 at the origin. Undecided when there are too many to look at."""
     found: dict[sp.Expr, None] = {}
     for node in sp.preorder_traversal(expr):
         if isinstance(node, sp.Add):
@@ -55,7 +48,13 @@ def _parts(expr: sp.Expr) -> list[sp.Expr]:
         elif isinstance(node, (sp.Max, sp.Min)):
             for a, b in combinations(node.args, 2):
                 found.update(dict.fromkeys(_factors(a - b)))  # type: ignore[operator]
-    return [u for u in found if u.free_symbols == {X, Y} and at(u, 0, 0).is_zero]
+    parts = [u for u in found if u.free_symbols == {X, Y} and at(u, 0, 0).is_zero]
+    if len(parts) > _MAX_PARTS:
+        raise Undecided(
+            f"La funció té més de {_MAX_PARTS} parts que s'anul·len a l'origen, i el verificador no pot mirar a prop de totes. "
+            "Busca una funció més simple."
+        )
+    return parts
 
 
 def _factors(e: sp.Expr) -> list[sp.Expr]:

@@ -388,6 +388,8 @@ def compare(a: sp.Expr, b: sp.Expr) -> bool | None:
         return None
     if d == 0:
         return True
+    if d.is_nonzero:  # exp(-1000), too
+        return False
     if d.free_symbols == {SMALL}:
         sign = sign_near_zero(d, SMALL)
         return None if sign is None else sign == 0

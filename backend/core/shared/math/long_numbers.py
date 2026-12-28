@@ -30,6 +30,8 @@ def compiled(expr: sp.Expr, args: tuple[sp.Symbol, ...], digits: int) -> Callabl
                 v = f(*(mpmath.mpf(q.p) / q.q for q in values))
             except (ArithmeticError, ValueError, TypeError):
                 return None
+            if isinstance(v, int):  # max(0, -1)
+                v = mpmath.mpf(v)
             return v if isinstance(v, mpmath.mpf) and mpmath.isfinite(v) else None
 
     return evaluate

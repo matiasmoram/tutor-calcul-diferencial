@@ -4,7 +4,9 @@ import math
 import random
 import zlib
 from collections.abc import Callable, Iterator
+from itertools import product
 from operator import itemgetter
+from typing import Any
 
 import sympy as sp
 
@@ -35,7 +37,7 @@ from core.counterexamples.domain.services.deciders.numeric import (
 )
 from core.counterexamples.domain.services.deciders.one_variable import compare, limit
 from core.counterexamples.domain.services.deciders.paths import readable_paths
-from core.counterexamples.domain.services.deciders.ridges import ridges, zero_curves
+from core.counterexamples.domain.services.deciders.ridges import Pair, ridges, zero_curves
 from core.counterexamples.domain.services.deciders.sampling import (
     DIRECTIONS,
     SWEEP_ANGLES,
@@ -91,12 +93,10 @@ def bound(ctx: Ctx, expr: sp.Expr, target: sp.Expr, what: str) -> tuple[VerdictS
     ]
     # A fine angular sweep at a few radii: a feature narrow in angle (a spike along a line) is only seen this way.
     sweep = [(r, theta) for r in SWEEP_RADII for theta in SWEEP_ANGLES]
-    exceeded = _exceeded_message(expr - target, G)
-    if (message := _exceeded_on_a_ridge(expr - target, exceeded)) is not None:
-        return "indeterminat", message
+    check_at = require_bound(expr - target, G)
+    exceeded_on_a_ridge(expr - target, check_at)
     for x, y in _extreme_points(expr - target):
-        if (message := exceeded(x, y)) is not None:
-            return "indeterminat", message
+        check_at(x, y)
     evaluated = total = 0
     unreadable: list[tuple[float, float]] = []
     suspects: list[tuple[float, float]] = []
@@ -114,16 +114,11 @@ def bound(ctx: Ctx, expr: sp.Expr, target: sp.Expr, what: str) -> tuple[VerdictS
     # farthest from it, where floats are most reliable, and a sample of the rest.
     suspects.sort(reverse=True)
     for r, theta in dict.fromkeys([*suspects[:_MAX_EXACT], *_sample(suspects)]):
-        if (message := exceeded(*_exact_point(r, theta))) is not None:
-            return "indeterminat", message
+        check_at(*_exact_point(r, theta))
     if evaluated < _MIN_EVALUATED * total:
         # x^60/(x^60+y^60) is 0/0 in floats near the origin: a sample of those points, with exact values.
         for r, theta in (sample := _sample(unreadable)):
-            x, y = _exact_point(r, theta)
-            if (message := exceeded(x, y)) is not None:
-                return "indeterminat", message
-            if value_at(expr - target, {X: x, Y: y}) is None or value_at(G, {R: distance_to_origin(x, y)}) is None:
-                raise Undecided("No s'ha pogut avaluar la funció en prou punts per comprovar la fita.")
+            check_at(*_exact_point(r, theta))
         evaluated += len(sample)
     return "plausible", (
         f"$G(r)\\to0$ i la fita es compleix en els {evaluated} punts provats amb $0<r\\le{decimal(R_MAX)}$ "
@@ -139,19 +134,20 @@ def _exact_point(r: float, theta: float) -> tuple[sp.Expr, sp.Expr]:
     return sp.Rational(r * math.cos(theta)), sp.Rational(r * math.sin(theta))
 
 
-def _exceeded_message(expr: sp.Expr, G: sp.Expr) -> Callable[[sp.Expr, sp.Expr], str | None]:
-    """What to tell the student when |expr| > G(r) at an exact point; None when the bound holds there."""
+def require_bound(expr: sp.Expr, G: sp.Expr) -> Callable[[sp.Expr, sp.Expr], None]:
+    """A check of |expr| <= G(r) at an exact point. Undecided when it does not hold there, and when it cannot be computed."""
 
-    def check(x: sp.Expr, y: sp.Expr) -> str | None:
+    def check(x: sp.Expr, y: sp.Expr) -> None:
         value, radius = value_at(expr, {X: x, Y: y}), distance_to_origin(x, y)
         allowed = value_at(G, {R: radius})
-        if value is None or allowed is None or abs(value) <= allowed * (1 + sp.Float("1e-20")):
-            return None
-        return (
-            f"La fita no es compleix: a $(x,y)\\approx{shown_point(x, y)}$ ($r\\approx{decimal(radius)}$) el valor és "
-            f"${decimal(abs(value))}$ i $G(r)\\approx{decimal(allowed)}$. Busca una fita més gran, o revisa si la propietat és "
-            "certa."
-        )
+        if value is None or allowed is None:
+            raise Undecided(f"No s'ha pogut calcular si la fita es compleix a $(x,y)\\approx{shown_point(x, y)}$.")
+        if abs(value) > allowed * (1 + sp.Float("1e-20")):
+            raise Undecided(
+                f"La fita no es compleix: a $(x,y)\\approx{shown_point(x, y)}$ ($r\\approx{decimal(radius)}$) el valor és "
+                f"${decimal(abs(value))}$ i $G(r)\\approx{decimal(allowed)}$. Busca una fita més gran, o revisa si la propietat "
+                "és certa."
+            )
 
     return check
 
@@ -161,23 +157,32 @@ MAX_EXTREME_DEGREE = 40
 _DECREASES = sp.Rational(9, 10)  # t^(1/50) from one distance of the ridges to the next
 
 
-def _exceeded_on_a_ridge(expr: sp.Expr, exceeded: Callable[[sp.Expr, sp.Expr], str | None]) -> str | None:
+def exceeded_on_a_ridge(expr: sp.Expr, check_at: Callable[[sp.Expr, sp.Expr], None]) -> None:
+    """Undecided when |expr| > G, or does not go to 0, beside a curve where a part of expr is 0."""
     f = long_function(expr, (X, Y), ROOT_DIGITS)
     for points_at_each_distance in ridges(expr):
         if not all(points_at_each_distance):
             continue
-        tops = [max(((abs(f(*p) or 0), p) for p in points), key=itemgetter(0)) for points in points_at_each_distance]
+        tops = [_highest(f, points) for points in points_at_each_distance]
         for _, (x, y) in tops:
-            if (message := exceeded(x, y)) is not None:
-                return message
+            check_at(x, y)
         # G may be so slow that every point fits below it: 2 r^(1/100) is still 1.5 at r = 1e-12.
         (high_near, _), (high_nearest, (x, y)) = tops[-2:]
-        if high_nearest > max(_BELOW_EVERY_CONSTANT, high_near * _DECREASES):
+        # Where expr is 0, with 800 digits it is the last of them: 1e-801.
+        if high_nearest > high_near * _DECREASES and value_at(expr, {X: x, Y: y}) != 0:
             raise Undecided(
                 f"A $(x,y)\\approx{shown_point(x, y)}$ la funció encara val ${decimal(high_nearest)}$ i no sembla que tendeixi a 0: la "
                 "fita, que baixa molt a poc a poc, no ho deixa decidir."
             )
-    return None
+
+
+def _highest(f: Callable[..., Any], points: list[Pair]) -> tuple[Any, Pair]:
+    """|f| where it is largest. Undecided when it has a value at none of the points."""
+    values = [(abs(v), p) for p in points if (v := f(*p)) is not None]
+    if not values:
+        x, y = points[0]
+        raise Undecided(f"No s'ha pogut calcular la funció a prop de $(x,y)\\approx{shown_point(x, y)}$.")
+    return max(values, key=itemgetter(0))
 
 
 def _extreme_points(expr: sp.Expr) -> Iterator[tuple[sp.Expr, sp.Expr]]:
@@ -191,19 +196,17 @@ def _extreme_points(expr: sp.Expr) -> Iterator[tuple[sp.Expr, sp.Expr]]:
                 # |y| splits the line in two halves, each with its own formula.
                 for half in (1, -1) if on_line.has(sp.Abs, sp.sign) else (0,):
                     formula = on_line.subs({sp.Abs(free): half * free, sp.sign(free): half})
-                    for root in _critical_points(formula, free):
+                    for root in critical_points(formula, free):
                         if root * half >= 0 and abs(root) <= sp.Rational(1, 4):
                             yield (side, root) if fixed == X else (root, side)
 
 
-def _critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
+def critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
+    if on_line.atoms(sp.Function) or 2 * expanded_degree(on_line) > MAX_EXPANDED_DEGREE:
+        return []
     try:
         for form in (on_line, sp.expand(on_line**2)):
-            if (
-                form.is_rational_function(var)
-                and not form.atoms(sp.Function)
-                and expanded_degree(form) <= MAX_EXPANDED_DEGREE
-            ):
+            if form.is_rational_function(var):
                 slope = sp.fraction(sp.cancel(sp.diff(sp.cancel(form), var)))[0]
                 return real_roots(slope, var) if sp.Poly(slope, var).degree() <= MAX_EXTREME_DEGREE else []
     except Exception:  # no roots found: the grid is all there is, and the verdict only says "plausible"
@@ -211,22 +214,19 @@ def _critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
     return []
 
 
-_BELOW_EVERY_CONSTANT = sp.Float("1e-30")
-_FAR_BELOW = sp.Rational(1, 10**100)
 _FIRST_RAY = (sp.Integer(2) * T, T)
 _RAYS: tuple[tuple[int, int], ...] = (*DIRECTIONS, (-1, 0), (0, -1), (-1, -1), (-1, 1), (3, 1), (1, 3), (-3, 2))
 _CURVE_FAMILY: tuple[tuple[int, int, int], ...] = tuple((p, c, s) for p in (2, 3) for c in (1, -1, 2) for s in (1, -1))
+_CUSPS = ((2, 3), (3, 4))
 
 
 def _refuted_on_curves(ctx: Ctx, expr: sp.Expr) -> str | None:
     """Why expr does not tend to 0 at the origin, found on a fixed curve, on one where a part of expr is 0, or on a path given
     anywhere in the submission."""
-    exact = dict.fromkeys((*zero_curves(expr), *readable_paths(ctx), _FIRST_RAY))
-    for px, py in dict.fromkeys((*exact, *_rays_in_every_sector(expr), *_fixed_curves())):
-        on_curve = at(expr, px, py)
-        # A sympy limit takes up to a second: on the other curves, only where the numbers do not already go to 0.
-        if (px, py) not in exact and _numbers_go_to_zero(on_curve):
-            continue
+    curves = (*zero_curves(expr), *readable_paths(ctx), _FIRST_RAY, *_rays_in_every_sector(expr), *_fixed_curves())
+    on_curves = {(px, py): at(expr, px, py) for px, py in curves}
+    # Each limit is exact and all are taken. The order only saves time: first where expr does not look like going to 0.
+    for (px, py), on_curve in sorted(on_curves.items(), key=lambda c: _is_tiny(c[1])):
         lim = limit(on_curve, T, "+")
         curve = f"camí $({sp.latex(px)}, {sp.latex(py)})$"
         if lim.exists is False:
@@ -234,7 +234,7 @@ def _refuted_on_curves(ctx: Ctx, expr: sp.Expr) -> str | None:
         is_zero = None if lim.value is None else compare(lim.value, sp.Integer(0))
         if is_zero is False:
             return f"Pel {curve} tendeix a ${tex(lim.value)} \\ne 0$: la fita no pot ser certa."
-        if is_zero is None and not _numbers_go_to_zero(on_curve):
+        if is_zero is None:
             raise Undecided(f"El verificador no pot calcular el límit pel {curve}, on hauria de ser 0.")
     return None
 
@@ -254,10 +254,12 @@ def _fixed_curves() -> Iterator[tuple[sp.Expr, sp.Expr]]:
     for p, c, s in _CURVE_FAMILY:
         yield s * T, c * T**p
         yield c * T**p, s * T
+    for p, q in _CUSPS:
+        for s, u in product((1, -1), repeat=2):
+            yield s * T**p, u * T**q
+            yield s * T**q, u * T**p
 
 
-def _numbers_go_to_zero(on_curve: sp.Expr) -> bool:
-    """Smaller, far below any radius of the grid, than every constant that a formula may have: 10^-5 (1 + 20 t) is small and
-    decreases, but not down to that."""
-    value = value_at(on_curve, {T: _FAR_BELOW}) if exp_depth(on_curve) < 2 else None
-    return value is not None and abs(value) < _BELOW_EVERY_CONSTANT
+def _is_tiny(on_curve: sp.Expr) -> bool:
+    value = value_at(on_curve, {T: sp.Rational(1, 10**20)}) if exp_depth(on_curve) < 2 else None
+    return value is not None and bool(abs(value) < sp.Float("1e-10"))

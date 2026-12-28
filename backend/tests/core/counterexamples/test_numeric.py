@@ -3,8 +3,8 @@
 import pytest
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import X
-from core.counterexamples.domain.services.deciders.numeric import value_at
+from core.counterexamples.domain.services.deciders.context import X, Y
+from core.counterexamples.domain.services.deciders.numeric import long_function, value_at
 from core.counterexamples.domain.services.deciders.wording import decimal
 
 TINY = sp.Rational(1, 10**60)
@@ -38,3 +38,10 @@ def test_a_value_next_to_0_keeps_its_digits(expr: sp.Expr, expected: sp.Expr | i
 )
 def test_numbers_as_a_catalan_reader_writes_them(value: sp.Expr | float, shown: str) -> None:
     assert decimal(value) == shown
+
+
+def test_an_integer_value_is_a_value() -> None:
+    # In mpmath max(0, x) is the integer 0 for x < 0: it was read as "no value".
+    positive_part = long_function(sp.Max(0, X) + 0 * Y, (X, Y), 50)
+    assert positive_part(-TINY, TINY) == 0
+    assert long_function(sp.log(X), (X, Y), 50)(-TINY, TINY) is None

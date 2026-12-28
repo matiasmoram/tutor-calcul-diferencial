@@ -1,0 +1,223 @@
+{
+  "id": "2314bbc41c5f",
+  "exercici": "t1-11a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Caracteritzar la pertinença",
+      "pas": "pertinenca",
+      "fragments": [
+        "Fixem $y\\in\\mathbb{R}^n$. Per la definició de suma de conjunts, $z\\in A+\\{y\\}$ si i només si existeix $a\\in A$ tal que $z=a+y$.",
+        "Restant $y$ en aquesta igualtat, obtenim $a=z-y$. Per tant, $z\\in A+\\{y\\}\\iff z-y\\in A$."
+      ],
+      "fragments_errats": [
+        "Fixem $y\\in\\mathbb{R}^n$. Per la definició de suma de conjunts, $z\\in A+\\{y\\}$ si i només si existeix $a\\in A$ tal que $z=a+y$.",
+        "Restant $y$ en aquesta igualtat, obtenim $a=z-y$. Per tant, $z\\in A+\\{y\\}\\iff z-y\\in A$ i, com que $y$ és fix, $z-y\\in A\\iff z\\in A$; així, $A+\\{y\\}=A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "com que $y$ és fix, $z-y\\in A\\iff z\\in A$",
+        "inici": 91,
+        "fi": 132,
+        "tipus": "logica",
+        "explicacio": "Que $y$ sigui fix no implica que traslladar un punt per $y$ conservi la seva pertinença a $A$. Per exemple, si $n=1$, $A=(0,1)$, $y=1$ i $z=3/2$, tenim $z-y=1/2\\in A$ però $z\\notin A$, i de fet $A+\\{1\\}=(1,2)\\ne A$.",
+        "correccio": "Només s'ha de concloure que $z\\in A+\\{y\\}\\iff z-y\\in A$; en general, no es pot deduir que $z-y\\in A\\iff z\\in A$ ni que $A+\\{y\\}=A$.",
+        "pista": "Què obtens en comparar $A$ i $A+\\{y\\}$ quan $n=1$, $A=(0,1)$ i $y=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 i la primera part del fragment 2 caracteritzen correctament la pertinença: $z\\in A+\\{y\\}\\iff z-y\\in A$. L'error apareix en afirmar que fixar $y$ permet eliminar aquesta translació; això porta a la conclusió falsa que $A+\\{y\\}=A$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "com que $y$ és fix, $z-y\\in A\\iff z\\in A$",
+            "defensa": "Que $y$ sigui fix només fa que $z\\mapsto z-y$ sigui una translació ben definida; no implica que aquesta translació preservi la pertinença a $A$. Per exemple, si $A=(0,1)\\subset\\mathbb{R}$, $y=1$ i $z=3/2$, aleshores $z-y=1/2\\in A$, però $z=3/2\\notin A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La pertinença $z-y\\in A$ no és equivalent en general a $z\\in A$. Aquesta equivalència només valdria si $A$ fos invariant per la translació de vector $y$, hipòtesi que no es dona."
+          },
+          {
+            "fragment": 2,
+            "cita": "així, $A+\\{y\\}=A$",
+            "defensa": "Aquesta igualtat se seguiria de l'equivalència anterior per a tot $z$, però aquella equivalència és falsa. En el contraexemple $A=(0,1)$ i $y=1$, tenim $A+\\{1\\}=(1,2)\\neq(0,1)=A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error anterior. En general, $A+\\{y\\}$ és el traslladat d'$A$ pel vector $y$, no pas el mateix conjunt."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11937,
+              "input_tokens": 4017,
+              "output_tokens": 1485,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5665,
+              "input_tokens": 2538,
+              "output_tokens": 679,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "com que $y$ és fix, $z-y\\in A\\iff z\\in A$",
+                "defensa": "Que $y$ sigui fix només fa que $z\\mapsto z-y$ sigui una translació ben definida; no implica que aquesta translació preservi la pertinença a $A$. Per exemple, si $A=(0,1)\\subset\\mathbb{R}$, $y=1$ i $z=3/2$, aleshores $z-y=1/2\\in A$, però $z=3/2\\notin A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La pertinença $z-y\\in A$ no és equivalent en general a $z\\in A$. Aquesta equivalència només valdria si $A$ fos invariant per la translació de vector $y$, hipòtesi que no es dona."
+              },
+              {
+                "fragment": 2,
+                "cita": "així, $A+\\{y\\}=A$",
+                "defensa": "Aquesta igualtat se seguiria de l'equivalència anterior per a tot $z$, però aquella equivalència és falsa. En el contraexemple $A=(0,1)$ i $y=1$, tenim $A+\\{1\\}=(1,2)\\neq(0,1)=A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error anterior. En general, $A+\\{y\\}$ és el traslladat d'$A$ pel vector $y$, no pas el mateix conjunt."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Trobar una bola",
+      "pas": "bola_traslladada",
+      "fragments": [
+        "Sigui $z\\in A+\\{y\\}$ i posem $a=z-y\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $B_r(a)\\subseteq A$.",
+        "Si $w\\in B_r(z)$, aleshores $\\|w-z\\|<r$ i, com que $a=z-y$, tenim $\\|(w-y)-a\\|=\\|(w-y)-(z-y)\\|=\\|w-z\\|<r$. Així, $w-y\\in B_r(a)\\subseteq A$.",
+        "Per la caracterització anterior, de $w-y\\in A$ es dedueix que $w=(w-y)+y\\in A+\\{y\\}$. Per tant, $B_r(z)\\subseteq A+\\{y\\}$ i, com que això val per a tot $z\\in A+\\{y\\}$, el conjunt $A+\\{y\\}$ és obert."
+      ],
+      "fragments_errats": [
+        "Sigui $z\\in A+\\{y\\}$ i posem $a=z-y\\in A$. Com que $A$ és obert, existeix $r>0$ tal que $B_r(a)\\subseteq A$.",
+        "Si $w\\in B_r(z)$, aleshores $\\|w-z\\|<r$ i, com que $a=z-y$, tenim $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|<r$. Així, $w-y\\in B_r(a)\\subseteq A$.",
+        "Per la caracterització anterior, de $w-y\\in A$ es dedueix que $w=(w-y)+y\\in A+\\{y\\}$. Per tant, $B_r(z)\\subseteq A+\\{y\\}$ i, com que això val per a tot $z\\in A+\\{y\\}$, el conjunt $A+\\{y\\}$ és obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "tenim $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|<r$",
+        "inici": 60,
+        "fi": 99,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat inicial no és una conseqüència de la desigualtat triangular inversa: aquesta dona $|\\|w-y\\|-\\|a\\||\\leq\\|(w-y)-a\\|$, amb el sentit contrari. Per exemple, amb $n=1$, $A=(0,2)$, $y=0$, $z=a=w=1$ i $r=1/2$, s'obté $0\\leq-1$, que és fals.",
+        "correccio": "Com que $a=z-y$, cal escriure $\\|(w-y)-a\\|=\\|(w-y)-(z-y)\\|=\\|w-z\\|<r$.",
+        "pista": "Amb $A=(0,2)$, $y=0$, $z=a=w=1$ i $r=1/2$, quins valors prenen els dos membres de la primera desigualtat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració té un únic error en la desigualtat del fragment 2. La conclusió i la resta de l'argument són correctes si se substitueix aquesta desigualtat per la identitat $\\|(w-y)-a\\|=\\|w-z\\|<r$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "tenim $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|<r$",
+            "defensa": "Com que $a=z-y$, es pot calcular directament $\\|(w-y)-a\\|=\\|(w-y)-(z-y)\\|=\\|w-z\\|<r$. Per tant, la conclusió que $w-y\\in B_r(a)$ és certa. Tanmateix, la desigualtat escrita no es pot defensar: per exemple, si $a\\neq 0$ i $w=z$, afirma $0\\leq-\\|a\\|$, que és fals. La defensa de la desigualtat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|$ és falsa en general i no prové de la desigualtat triangular. Cal usar la identitat exacta $\\|(w-y)-a\\|=\\|w-z\\|$. Amb aquesta correcció sí que se segueix que $w-y\\in B_r(a)\\subseteq A$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38327,
+              "input_tokens": 4017,
+              "output_tokens": 4107,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8493,
+              "input_tokens": 2726,
+              "output_tokens": 914,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $w\\in \\overline{B}_r(z)$, aleshores $\\|w-z\\|<r$",
+                "defensa": "Per definició, pertànyer a la bola tancada només permet afirmar $\\|w-z\\|\\leq r$. De fet, si $u$ és unitari i $w=z+ru$, aleshores $w\\in\\overline{B}_r(z)$ però $\\|w-z\\|=r$, no pas $<r$. La defensa no aguanta. El pas seria correcte substituint $\\overline{B}_r(z)$ per $B_r(z)$, que és precisament la bola necessària per provar que el conjunt és obert.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la bola tancada amb l'oberta. De $w\\in\\overline{B}_r(z)$ només se segueix $\\|w-z\\|\\leq r$, i això no garanteix que $w-y\\in B_r(a)$. Tanmateix, la conclusió final sobre $B_r(z)$ és correcta: per a $w\\in B_r(z)$ sí que es té directament $\\|w-z\\|<r$, de manera que la demostració es repara canviant la bola tancada per l'oberta en aquesta frase."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Si $w\\in \\overline{B}_r(z)$, aleshores $\\|w-z\\|<r$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26011,
+              "input_tokens": 4139,
+              "output_tokens": 2907,
+              "cached_tokens": 3861
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5613,
+              "input_tokens": 2719,
+              "output_tokens": 654,
+              "cached_tokens": 2325
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "tenim $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|<r$",
+                "defensa": "Com que $a=z-y$, es pot calcular directament $\\|(w-y)-a\\|=\\|(w-y)-(z-y)\\|=\\|w-z\\|<r$. Per tant, la conclusió que $w-y\\in B_r(a)$ és certa. Tanmateix, la desigualtat escrita no es pot defensar: per exemple, si $a\\neq 0$ i $w=z$, afirma $0\\leq-\\|a\\|$, que és fals. La defensa de la desigualtat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat $\\|(w-y)-a\\|\\leq \\|w-z\\|-\\|a\\|$ és falsa en general i no prové de la desigualtat triangular. Cal usar la identitat exacta $\\|(w-y)-a\\|=\\|w-z\\|$. Amb aquesta correcció sí que se segueix que $w-y\\in B_r(a)\\subseteq A$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i rigorosa. Caracteritza adequadament la pertinença a $A+\\{y\\}$, aplica la definició d'obert a $a=z-y$, utilitza correctament la invariància de la distància per translacions i conclou que cada punt de $A+\\{y\\}$ té una bola oberta continguda en aquest conjunt.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2826,
+          "input_tokens": 1928,
+          "output_tokens": 349,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1759,
+          "input_tokens": 2027,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412405.7715483
+}

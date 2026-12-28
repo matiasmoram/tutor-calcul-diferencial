@@ -1,0 +1,222 @@
+{
+  "id": "3cc0513d986d",
+  "exercici": "T1.28",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $B\\subseteq A\\subseteq M$. Si $A$ és compacte i $B$ és tancat en $M$, aleshores $B$ és compacte."
+      ],
+      "fragments_errats": [
+        "Siguin $A,B\\subseteq M$ tals que $A\\cap B\\neq\\varnothing$. Si $A$ és compacte i $B$ és tancat en $M$, aleshores $B$ és compacte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$A,B\\subseteq M$ tals que $A\\cap B\\neq\\varnothing$",
+        "inici": 7,
+        "fi": 57,
+        "tipus": "hipotesi",
+        "explicacio": "La intersecció no buida no implica que $B$ estigui contingut en el compacte $A$. En $M=\\mathbb{R}$, prenent $A=\\{0\\}$ i $B=\\mathbb{R}$, les hipòtesis modificades es compleixen, però $B$ no és compacte.",
+        "correccio": "Els apunts exigeixen $B\\subseteq A\\subseteq M$: $B$ ha de ser un subconjunt tancat del compacte $A$.",
+        "pista": "Què obtens en $M=\\mathbb{R}$ si prens $A=\\{0\\}$ i $B=\\mathbb{R}$ i comproves una per una les hipòtesis i la conclusió?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè ha afeblit essencialment la hipòtesi $B\\subseteq A$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$A\\cap B\\neq\\varnothing$",
+            "defensa": "La intersecció no buida no obliga que tot $B$ estigui contingut en el compacte $A$. Per exemple, en $M=\\mathbb{R}$, prenent $A=\\{0\\}$ i $B=[0,\\infty)$, tenim $A\\cap B=\\{0\\}\\neq\\varnothing$, $A$ és compacte i $B$ és tancat en $\\mathbb{R}$, però $B$ no és compacte. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi necessària $B\\subseteq A$ per la condició molt més feble $A\\cap B\\neq\\varnothing$. Amb aquesta modificació, l'enunciat és fals: un conjunt tancat que només comparteix algun punt amb un compacte no té per què ser compacte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15497,
+              "input_tokens": 3434,
+              "output_tokens": 1813,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3664,
+              "input_tokens": 1753,
+              "output_tokens": 392,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$A\\cap B\\neq\\varnothing$",
+                "defensa": "La intersecció no buida no obliga que tot $B$ estigui contingut en el compacte $A$. Per exemple, en $M=\\mathbb{R}$, prenent $A=\\{0\\}$ i $B=[0,\\infty)$, tenim $A\\cap B=\\{0\\}\\neq\\varnothing$, $A$ és compacte i $B$ és tancat en $\\mathbb{R}$, però $B$ no és compacte. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi necessària $B\\subseteq A$ per la condició molt més feble $A\\cap B\\neq\\varnothing$. Amb aquesta modificació, l'enunciat és fals: un conjunt tancat que només comparteix algun punt amb un compacte no té per què ser compacte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Considerem un recobriment qualsevol de $B$ per oberts de $M$, és a dir, $B\\subseteq\\bigcup_{i\\in I}U_i$. Com que $B$ és tancat, el complementari $B^c$ és obert en $M$.",
+        "Atès que $B\\subseteq A$, tenim $A\\subseteq B\\cup B^c\\subseteq\\left(\\bigcup_{i\\in I}U_i\\right)\\cup B^c$. Així, hem establert que la família formada pels oberts $U_i$ i per $B^c$ és un recobriment obert d'$A$."
+      ],
+      "fragments_errats": [
+        "Considerem un recobriment qualsevol de $B$ per oberts de $M$, és a dir, $B\\subseteq\\bigcup_{i\\in I}U_i$. Com que $B$ és tancat, el complementari $B^c$ és obert en $M$.",
+        "Atès que $B\\subseteq A$, tenim $A\\subseteq B\\cup A^c$. Així, hem establert que la família formada pels oberts $U_i$ i per $A^c$ és un recobriment obert d'$A$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "$A\\subseteq B\\cup A^c$",
+        "inici": 31,
+        "fi": 53,
+        "tipus": "implicacio",
+        "explicacio": "La inclusió afirmada no es dedueix de $B\\subseteq A$: els punts de $A\\setminus B$ no pertanyen ni a $B$ ni a $A^c$. Per exemple, si $M=\\mathbb{R}$, $A=[0,1]$ i $B=\\{0\\}$, el punt $1$ pertany a $A$ però no a $B\\cup A^c$.",
+        "correccio": "Cal utilitzar $A\\subseteq B\\cup B^c\\subseteq\\left(\\bigcup_{i\\in I}U_i\\right)\\cup B^c$ i afegir $B^c$, no $A^c$, al recobriment.",
+        "pista": "Per a $M=\\mathbb{R}$, $A=[0,1]$ i $B=\\{0\\}$, en quin dels conjunts $B$ i $A^c$ es troba el punt $1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 confon els complementaris d'$A$ i de $B$; per construir un recobriment obert d'$A$ cal usar la família formada pels $U_i$ i $B^c$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Atès que $B\\subseteq A$, tenim $A\\subseteq B\\cup A^c$.",
+            "defensa": "La inclusió no es dedueix de $B\\subseteq A$. Per exemple, si $M=\\mathbb R$, $A=\\{0,1\\}$ i $B=\\{0\\}$, aleshores $1\\in A$ però $1\\notin B\\cup A^c$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha emprat $A^c$ en lloc de $B^c$. La inclusió correcta és $A\\subseteq B\\cup B^c=M$. Els punts d'$A\\setminus B$ no pertanyen ni a $B$ ni a $A^c$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, hem establert que la família formada pels oberts $U_i$ i per $A^c$ és un recobriment obert d'$A$.",
+            "defensa": "A partir de la inclusió anterior, si fos certa, i de $B\\subseteq\\bigcup_{i\\in I}U_i$, sí que se seguiria que $A\\subseteq(\\bigcup_{i\\in I}U_i)\\cup A^c$. Però la inclusió anterior és falsa. En el contraexemple $A=\\{0,1\\}$, $B=\\{0\\}$, prenent un obert $U$ que contingui 0 però no 1, el punt 1 no queda cobert ni per $U$ ni per $A^c$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La família indicada no té per què recobrir $A$: només cobreix $B$ i els punts exteriors a $A$, però pot deixar sense cobrir $A\\setminus B$. La conclusió hereta l'error de la inclusió precedent. Cal afegir $B^c$, no $A^c$, al recobriment."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14926,
+              "input_tokens": 3437,
+              "output_tokens": 2003,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (192 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11494,
+              "input_tokens": 3500,
+              "output_tokens": 1370,
+              "cached_tokens": 3283
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$A\\subseteq B\\cup A^c$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12448,
+              "input_tokens": 3525,
+              "output_tokens": 1369,
+              "cached_tokens": 3283
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8797,
+              "input_tokens": 1874,
+              "output_tokens": 1027,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Atès que $B\\subseteq A$, tenim $A\\subseteq B\\cup A^c$.",
+                "defensa": "La inclusió no es dedueix de $B\\subseteq A$. Per exemple, si $M=\\mathbb R$, $A=\\{0,1\\}$ i $B=\\{0\\}$, aleshores $1\\in A$ però $1\\notin B\\cup A^c$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha emprat $A^c$ en lloc de $B^c$. La inclusió correcta és $A\\subseteq B\\cup B^c=M$. Els punts d'$A\\setminus B$ no pertanyen ni a $B$ ni a $A^c$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, hem establert que la família formada pels oberts $U_i$ i per $A^c$ és un recobriment obert d'$A$.",
+                "defensa": "A partir de la inclusió anterior, si fos certa, i de $B\\subseteq\\bigcup_{i\\in I}U_i$, sí que se seguiria que $A\\subseteq(\\bigcup_{i\\in I}U_i)\\cup A^c$. Però la inclusió anterior és falsa. En el contraexemple $A=\\{0,1\\}$, $B=\\{0\\}$, prenent un obert $U$ que contingui 0 però no 1, el punt 1 no queda cobert ni per $U$ ni per $A^c$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La família indicada no té per què recobrir $A$: només cobreix $B$ i els punts exteriors a $A$, però pot deixar sense cobrir $A\\setminus B$. La conclusió hereta l'error de la inclusió precedent. Cal afegir $B^c$, no $A^c$, al recobriment."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Extracció finita",
+      "pas": "",
+      "fragments": [
+        "Com que $A$ és compacte, existeixen $i_1,\\ldots,i_r\\in I$ tals que $A\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}\\cup B^c$. Per tant, com que $B\\subseteq A$ i $B\\cap B^c=\\varnothing$, obtenim $B\\subseteq U_{i_1}\\cup\\cdots\\cup U_{i_r}$.",
+        "Així, de qualsevol recobriment obert de $B$ se'n pot extraure un subrecobriment finit; hem establert, doncs, que $B$ és compacte."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta i completa. A partir d'un recobriment obert arbitrari de $B$, s'afegeix l'obert $B^c$ per obtenir un recobriment obert d'$A$; la compacitat d'$A$ proporciona un subrecobriment finit, i $B^c$ es pot eliminar perquè és disjunt de $B$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5792,
+          "input_tokens": 1211,
+          "output_tokens": 668,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1431,
+          "input_tokens": 1451,
+          "output_tokens": 114,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412328.5483813
+}

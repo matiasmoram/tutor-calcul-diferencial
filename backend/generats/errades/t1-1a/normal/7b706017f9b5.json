@@ -1,0 +1,216 @@
+{
+  "id": "7b706017f9b5",
+  "exercici": "t1-1a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat",
+      "pas": "positivitat",
+      "fragments": [
+        "Per a tot $x,y\\in\\mathbb{R}^n$, cada terme $(x_i-y_i)^2$ és no negatiu, de manera que $\\sum_{i=1}^n(x_i-y_i)^2\\geq 0$ i $d_2(x,y)=\\sqrt{\\sum_{i=1}^n(x_i-y_i)^2}\\geq 0$.",
+        "Si $d_2(x,y)=0$, aleshores $\\sum_{i=1}^n(x_i-y_i)^2=0$; com que és una suma de termes no negatius, necessàriament $(x_i-y_i)^2=0$ per a tot $i$, i per tant $x_i=y_i$ per a tot $i$. Recíprocament, si $x=y$, tots els sumands són nuls i $d_2(x,y)=0$; així, $d_2(x,y)=0$ si i només si $x=y$."
+      ]
+    },
+    {
+      "titol": "Simetria",
+      "pas": "simetria",
+      "fragments": [
+        "Per a cada índex $i$ tenim $(x_i-y_i)^2=(-(y_i-x_i))^2=(y_i-x_i)^2$. Per tant, $d_2(x,y)=\\sqrt{\\sum_{i=1}^n(x_i-y_i)^2}=\\sqrt{\\sum_{i=1}^n(y_i-x_i)^2}=d_2(y,x)$, i així $d_2$ és simètrica."
+      ],
+      "fragments_errats": [
+        "Per a cada índex $i$ tenim $\\sqrt{(x_i-y_i)^2}=x_i-y_i=y_i-x_i=\\sqrt{(y_i-x_i)^2}$. Per tant, $d_2(x,y)=\\sqrt{\\sum_{i=1}^n(x_i-y_i)^2}=\\sqrt{\\sum_{i=1}^n(y_i-x_i)^2}=d_2(y,x)$, i així $d_2$ és simètrica."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "cada índex $i$ tenim $\\sqrt{(x_i-y_i)^2}=x_i-y_i=y_i-x_i=\\sqrt{(y_i-x_i)^2}$",
+        "inici": 6,
+        "fi": 82,
+        "tipus": "calcul",
+        "explicacio": "En general, $\\sqrt{a^2}=|a|$, no pas $a$, i tampoc no és cert que $x_i-y_i=y_i-x_i$. Per exemple, si $x_i=0$ i $y_i=1$, la primera arrel val $1$, mentre que $x_i-y_i=-1$.",
+        "correccio": "Cal dir que $(x_i-y_i)^2=(-(y_i-x_i))^2=(y_i-x_i)^2$ i deduir d'aquí que les sumes i les arrels coincideixen.",
+        "pista": "Pren $x_i=0$ i $y_i=1$: quins valors tenen $\\sqrt{(x_i-y_i)^2}$ i $x_i-y_i$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió que \\(d_2\\) és simètrica és correcta i la igualtat entre les dues sumes també ho és, però la igualtat terme a terme emprada prèviament és falsa. Substituint la cadena per \\((x_i-y_i)^2=(y_i-x_i)^2\\), la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "\\sqrt{(x_i-y_i)^2}=x_i-y_i=y_i-x_i=\\sqrt{(y_i-x_i)^2}",
+            "defensa": "En general, \\(\\sqrt{a^2}=|a|\\), no pas \\(a\\). Així, \\(\\sqrt{(x_i-y_i)^2}=|x_i-y_i|\\). A més, \\(x_i-y_i=y_i-x_i\\) només quan \\(x_i=y_i\\). Per exemple, si \\(x_i=1\\) i \\(y_i=0\\), la cadena afirma \\(1=1=-1=1\\). La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La cadena conté dues igualtats falses: s'ha omès el valor absolut en calcular l'arrel d'un quadrat i s'han identificat dos nombres oposats. La simetria sí que és certa, però cal justificar-la mitjançant \\((x_i-y_i)^2=(y_i-x_i)^2\\) per a cada \\(i\\)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16450,
+              "input_tokens": 6660,
+              "output_tokens": 1859,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «amb $x_i\\geq y_i$ tenim $(x_i-y_i)^2=(-(y_i-x_i))^2=(y_i-x_i)^2$. Per tant, $d_2(x,y)=d_2(y,x)$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21220,
+              "input_tokens": 6787,
+              "output_tokens": 2398,
+              "cached_tokens": 6498
+            },
+            "validacio": [
+              "els canvis són massa grans (114 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27473,
+              "input_tokens": 6723,
+              "output_tokens": 3018,
+              "cached_tokens": 6498
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7164,
+              "input_tokens": 4520,
+              "output_tokens": 710,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "\\sqrt{(x_i-y_i)^2}=x_i-y_i=y_i-x_i=\\sqrt{(y_i-x_i)^2}",
+                "defensa": "En general, \\(\\sqrt{a^2}=|a|\\), no pas \\(a\\). Així, \\(\\sqrt{(x_i-y_i)^2}=|x_i-y_i|\\). A més, \\(x_i-y_i=y_i-x_i\\) només quan \\(x_i=y_i\\). Per exemple, si \\(x_i=1\\) i \\(y_i=0\\), la cadena afirma \\(1=1=-1=1\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cadena conté dues igualtats falses: s'ha omès el valor absolut en calcular l'arrel d'un quadrat i s'han identificat dos nombres oposats. La simetria sí que és certa, però cal justificar-la mitjançant \\((x_i-y_i)^2=(y_i-x_i)^2\\) per a cada \\(i\\)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Reduir la desigualtat triangular",
+      "pas": "reduir_triangular",
+      "fragments": [
+        "Siguin $x,y,z\\in\\mathbb{R}^n$ i posem $u=x-z$ i $v=z-y$; aleshores $u+v=x-y$. La desigualtat triangular que cal demostrar esdevé $\\sqrt{\\sum_{i=1}^n(u_i+v_i)^2}\\leq\\sqrt{\\sum_{i=1}^n u_i^2}+\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Com que els dos membres són no negatius, podem elevar-los al quadrat sense canviar la desigualtat. Desenvolupant, cal provar $\\sum_{i=1}^n u_i^2+2\\sum_{i=1}^n u_iv_i+\\sum_{i=1}^n v_i^2\\leq\\sum_{i=1}^n u_i^2+2\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}+\\sum_{i=1}^n v_i^2$.",
+        "Cancel·lant els termes comuns i dividint per $2$, la desigualtat queda reduïda a $\\sum_{i=1}^n u_iv_i\\leq\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}$. Per tant, n'hi ha prou de demostrar aquesta darrera desigualtat."
+      ],
+      "fragments_errats": [
+        "Siguin $x,y,z\\in\\mathbb{R}^n$ i posem $u=x-z$ i $v=z-y$; aleshores $u+v=x-y$. La desigualtat triangular que cal demostrar esdevé $\\sqrt{\\sum_{i=1}^n(u_i+v_i)^2}\\leq\\sqrt{\\sum_{i=1}^n u_i^2}+\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Com que els dos membres són no negatius, podem elevar-los al quadrat sense canviar la desigualtat. Desenvolupant, cal provar $\\sum_{i=1}^n u_i^2+2\\sum_{i=1}^n u_iv_i+\\sum_{i=1}^n v_i^2\\leq\\sum_{i=1}^n u_i^2+2\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}+\\sum_{i=1}^n v_i^2$.",
+        "Cancel·lant els termes comuns i dividint per $2\\|u\\|\\,\\|v\\|$, la desigualtat queda reduïda a $\\frac{\\sum_{i=1}^n u_iv_i}{\\|u\\|\\,\\|v\\|}\\leq 1$. Per tant, n'hi ha prou de demostrar aquesta darrera desigualtat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "dividint per $2\\|u\\|\\,\\|v\\|$, la desigualtat queda reduïda a $\\frac{\\sum_{i=1}^n u_iv_i}{\\|u\\|\\,\\|v\\|}\\leq 1$",
+        "inici": 32,
+        "fi": 141,
+        "tipus": "hipotesi",
+        "explicacio": "Aquest pas divideix per $\\|u\\|\\,\\|v\\|$ sense haver comprovat que el producte sigui no nul. Per exemple, si $x=z$ i $y\\ne z$, aleshores $u=0$ i $v\\ne0$, de manera que el divisor val zero i el quocient no està definit.",
+        "correccio": "Cal cancel·lar els termes comuns i dividir només per $2$, obtenint $\\sum_{i=1}^n u_iv_i\\leq\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}$. Alternativament, abans de normalitzar cal tractar separadament els casos $u=0$ o $v=0$.",
+        "pista": "Quin valor pren el divisor si tries $x=z$ i $y\\ne z$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 redueixen correctament la desigualtat triangular. L'únic problema és la divisió no justificada per $\\|u\\|\\,\\|v\\|$ al fragment 3, ja que algun dels vectors pot ser nul.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Cancel·lant els termes comuns i dividint per $2\\|u\\|\\,\\|v\\|$, la desigualtat queda reduïda a $\\frac{\\sum_{i=1}^n u_iv_i}{\\|u\\|\\,\\|v\\|}\\leq 1$.",
+            "defensa": "La divisió és legítima si $\\|u\\|\\,\\|v\\|>0$, és a dir, si $u\\neq 0$ i $v\\neq 0$. Però $x,y,z$ són arbitraris: per exemple, si $x=z$, aleshores $u=0$ i el divisor és zero. En aquest cas, la desigualtat anterior continua sent certa, però el quocient escrit no està definit. Com que no s'han separat aquests casos, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es divideix per una quantitat que pot ser zero. Cal o bé distingir els casos $u=0$ o $v=0$ —en els quals la desigualtat és immediata— i dividir només quan tots dos vectors són no nuls, o bé evitar aquesta divisió: després de cancel·lar i dividir només per $2$, basta provar directament $\\sum_{i=1}^n u_iv_i\\leq\\|u\\|\\,\\|v\\|$ mitjançant Cauchy-Schwarz."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24333,
+              "input_tokens": 6669,
+              "output_tokens": 3000,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5597,
+              "input_tokens": 4851,
+              "output_tokens": 645,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Cancel·lant els termes comuns i dividint per $2\\|u\\|\\,\\|v\\|$, la desigualtat queda reduïda a $\\frac{\\sum_{i=1}^n u_iv_i}{\\|u\\|\\,\\|v\\|}\\leq 1$.",
+                "defensa": "La divisió és legítima si $\\|u\\|\\,\\|v\\|>0$, és a dir, si $u\\neq 0$ i $v\\neq 0$. Però $x,y,z$ són arbitraris: per exemple, si $x=z$, aleshores $u=0$ i el divisor és zero. En aquest cas, la desigualtat anterior continua sent certa, però el quocient escrit no està definit. Com que no s'han separat aquests casos, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es divideix per una quantitat que pot ser zero. Cal o bé distingir els casos $u=0$ o $v=0$ —en els quals la desigualtat és immediata— i dividir només quan tots dos vectors són no nuls, o bé evitar aquesta divisió: després de cancel·lar i dividir només per $2$, basta provar directament $\\sum_{i=1}^n u_iv_i\\leq\\|u\\|\\,\\|v\\|$ mitjançant Cauchy-Schwarz."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar Cauchy-Schwarz",
+      "pas": "cauchy_schwarz",
+      "fragments": [
+        "Considerem el producte escalar ordinari de $\\mathbb{R}^n$, definit per $\\langle u,v\\rangle=\\sum_{i=1}^n u_iv_i$, amb norma associada $\\|u\\|=\\sqrt{\\sum_{i=1}^n u_i^2}$. Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n u_iv_i=\\langle u,v\\rangle\\leq|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|=\\sqrt{\\sum_{i=1}^n u_i^2}\\sqrt{\\sum_{i=1}^n v_i^2}$.",
+        "Aquesta desigualtat, juntament amb la reducció anterior i les identitats $u=x-z$ i $v=z-y$, dona $d_2(x,y)\\leq d_2(x,z)+d_2(z,y)$. Per tant, $d_2$ satisfà la positivitat definida, la simetria i la desigualtat triangular, de manera que és una distància a $\\mathbb{R}^n$ i $(\\mathbb{R}^n,d_2)$ és un espai mètric."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova la no-negativitat i la separació de punts, la simetria i la desigualtat triangular, aquesta última mitjançant una reducció vàlida i l'aplicació correcta de la desigualtat de Cauchy-Schwarz.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6825,
+          "input_tokens": 3747,
+          "output_tokens": 1099,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1719,
+          "input_tokens": 4441,
+          "output_tokens": 84,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412496.6257915
+}

@@ -1,0 +1,198 @@
+{
+  "id": "6feb33b699d1",
+  "exercici": "T1.6",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Tot espai normat $(E,\\|\\cdot\\|)$ és un espai mètric si definim $d(u,v)=\\|u-v\\|$."
+      ],
+      "fragments_errats": [
+        "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+        "Tot espai normat $(E,\\|\\cdot\\|)$ és un espai mètric si definim $d(u,v)=\\|u-v\\|$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$",
+        "inici": 23,
+        "fi": 79,
+        "tipus": "definicio",
+        "explicacio": "A $E=\\mathbb{R}$ amb el producte escalar usual, aquesta definició dona $\\|u\\|=u^2$. Prenent $u=1$ i $\\lambda=2$, s'obté $\\|\\lambda u\\|=4$, mentre que $|\\lambda|\\,\\|u\\|=2$, de manera que falla l'homogeneïtat exigida a una norma.",
+        "correccio": "Els apunts defineixen $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; amb l'arrel quadrada, l'homogeneïtat del producte escalar es converteix en homogeneïtat absoluta de la norma.",
+        "pista": "Quins valors prenen $\\|2\\cdot1\\|$ i $|2|\\,\\|1\\|$ a $\\mathbb{R}$ amb aquesta definició?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El segon enunciat és correcte. El primer és fals perquè defineix el quadrat de la norma induïda, no la norma mateixa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+            "defensa": "La funció és no negativa i definida positiva, però en un espai euclidià no trivial, prenent $u\\neq 0$ i $\\lambda=2$, s'obté $\\|2u\\|=\\langle 2u,2u\\rangle=4\\langle u,u\\rangle$, mentre que l'homogeneïtat d'una norma exigiria $\\|2u\\|=2\\|u\\|=2\\langle u,u\\rangle$. També falla la desigualtat triangular amb $v=u$: $\\|u+u\\|=4\\langle u,u\\rangle>2\\langle u,u\\rangle=\\|u\\|+\\|u\\|$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta l'arrel quadrada. La norma induïda pel producte escalar és $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; la funció $\\langle u,u\\rangle$ no és, en general, una norma perquè no satisfà l'homogeneïtat absoluta ni la desigualtat triangular."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7658,
+              "input_tokens": 4303,
+              "output_tokens": 942,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5103,
+              "input_tokens": 2243,
+              "output_tokens": 594,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Tot espai euclidià $E$ és un espai normat si definim $\\|u\\|=\\langle u,u\\rangle$.",
+                "defensa": "La funció és no negativa i definida positiva, però en un espai euclidià no trivial, prenent $u\\neq 0$ i $\\lambda=2$, s'obté $\\|2u\\|=\\langle 2u,2u\\rangle=4\\langle u,u\\rangle$, mentre que l'homogeneïtat d'una norma exigiria $\\|2u\\|=2\\|u\\|=2\\langle u,u\\rangle$. També falla la desigualtat triangular amb $v=u$: $\\|u+u\\|=4\\langle u,u\\rangle>2\\langle u,u\\rangle=\\|u\\|+\\|u\\|$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta l'arrel quadrada. La norma induïda pel producte escalar és $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$; la funció $\\langle u,u\\rangle$ no és, en general, una norma perquè no satisfà l'homogeneïtat absoluta ni la desigualtat triangular."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera verificació",
+      "pas": "",
+      "fragments": [
+        "Sigui $E$ un espai euclidià i definim $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$. Com que $\\langle u,u\\rangle\\geq 0$, tenim $\\|u\\|\\geq 0$, i $\\|u\\|=0\\iff\\langle u,u\\rangle=0\\iff u=0$.",
+        "Per a tot escalar $\\lambda$, $\\|\\lambda u\\|=\\sqrt{\\langle\\lambda u,\\lambda u\\rangle}=\\sqrt{\\lambda^2\\langle u,u\\rangle}=|\\lambda|\\sqrt{\\langle u,u\\rangle}=|\\lambda|\\,\\|u\\|$. Així, hem establert la positivitat definida i l'homogeneïtat de $\\|\\cdot\\|$."
+      ]
+    },
+    {
+      "titol": "Segona verificació",
+      "pas": "",
+      "fragments": [
+        "Com que els dos membres són no negatius, provar $\\|u+v\\|\\leq\\|u\\|+\\|v\\|$ equival a provar $\\|u+v\\|^2\\leq(\\|u\\|+\\|v\\|)^2$.",
+        "Per la desigualtat de Cauchy-Schwarz, $\\|u+v\\|^2=\\langle u+v,u+v\\rangle=\\|u\\|^2+\\|v\\|^2+2\\langle u,v\\rangle\\leq\\|u\\|^2+\\|v\\|^2+2\\|u\\|\\,\\|v\\|=(\\|u\\|+\\|v\\|)^2$. Per tant, hem establert la desigualtat triangular i, en conseqüència, que $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$ és una norma sobre $E$."
+      ]
+    },
+    {
+      "titol": "Tercera verificació",
+      "pas": "",
+      "fragments": [
+        "Sigui ara $(E,\\|\\cdot\\|)$ un espai normat i definim $d(u,v)=\\|u-v\\|$. Aleshores $d(u,v)\\geq 0$ i $d(u,v)=0\\iff\\|u-v\\|=0\\iff u-v=0\\iff u=v$.",
+        "A més, $d(u,v)=\\|u-v\\|=\\|(-1)(v-u)\\|=|-1|\\,\\|v-u\\|=d(v,u)$. Així, hem establert la positivitat definida i la simetria de $d$."
+      ],
+      "fragments_errats": [
+        "Sigui ara $(E,\\|\\cdot\\|)$ un espai normat i definim $d(u,v)=\\|u-v\\|$. Aleshores $d(u,v)\\geq 0$ i $d(u,v)=0\\iff\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|\\iff u=v$.",
+        "A més, $d(u,v)=\\|u-v\\|=\\|(-1)(v-u)\\|=|-1|\\,\\|v-u\\|=d(v,u)$. Així, hem establert la positivitat definida i la simetria de $d$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "i $d(u,v)=0\\iff\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|\\iff u=v$.",
+        "inici": 95,
+        "fi": 144,
+        "tipus": "implicacio",
+        "explicacio": "La igualtat de les normes de dos vectors no implica que els vectors siguin iguals ni que la norma de la seva diferència sigui zero. Per exemple, a $E=\\mathbb{R}$ amb la norma usual, $u=1$ i $v=-1$ satisfan $\\|u\\|=\\|v\\|=1$, però $u\\ne v$ i $\\|u-v\\|=2$.",
+        "correccio": "Els apunts apliquen directament la positivitat definida de la norma: $d(u,v)=0\\iff\\|u-v\\|=0\\iff u-v=0\\iff u=v$.",
+        "pista": "A $\\mathbb{R}$ amb la norma usual, què obtens en comparar $\\|u\\|$, $\\|v\\|$ i $\\|u-v\\|$ per a $u=1$ i $v=-1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 conté una cadena de bicondicionals incorrecta, tot i que la propietat que es vol demostrar és certa i es pot corregir directament. El fragment 2 verifica correctament la simetria.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$d(u,v)=0\\iff\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|\\iff u=v$",
+            "defensa": "De $\\|u-v\\|=0$ sí que se segueix $u-v=0$ i, per tant, $u=v$; això també implica $\\|u\\|=\\|v\\|$. Tanmateix, la igualtat $\\|u\\|=\\|v\\|$ no implica en general $u=v$: per exemple, a $\\mathbb{R}$ amb la norma usual, $u=1$ i $v=-1$ tenen la mateixa norma però són diferents. Per tant, la defensa de la cadena de bicondicionals no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La cadena introdueix l'equivalència falsa $\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|$ i també afirma falsament $\\|u\\|=\\|v\\|\\iff u=v$. La verificació correcta és $d(u,v)=0\\iff\\|u-v\\|=0\\iff u-v=0\\iff u=v$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10407,
+              "input_tokens": 4305,
+              "output_tokens": 1261,
+              "cached_tokens": 4147
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5238,
+              "input_tokens": 2772,
+              "output_tokens": 555,
+              "cached_tokens": 2089
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$d(u,v)=0\\iff\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|\\iff u=v$",
+                "defensa": "De $\\|u-v\\|=0$ sí que se segueix $u-v=0$ i, per tant, $u=v$; això també implica $\\|u\\|=\\|v\\|$. Tanmateix, la igualtat $\\|u\\|=\\|v\\|$ no implica en general $u=v$: per exemple, a $\\mathbb{R}$ amb la norma usual, $u=1$ i $v=-1$ tenen la mateixa norma però són diferents. Per tant, la defensa de la cadena de bicondicionals no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cadena introdueix l'equivalència falsa $\\|u-v\\|=0\\iff\\|u\\|=\\|v\\|$ i també afirma falsament $\\|u\\|=\\|v\\|\\iff u=v$. La verificació correcta és $d(u,v)=0\\iff\\|u-v\\|=0\\iff u-v=0\\iff u=v$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Verificació final",
+      "pas": "",
+      "fragments": [
+        "Per a qualssevol $u,v,w\\in E$, $d(u,w)=\\|u-w\\|=\\|(u-v)+(v-w)\\|\\leq\\|u-v\\|+\\|v-w\\|=d(u,v)+d(v,w)$.",
+        "Per tant, hem establert la desigualtat triangular de $d$ i, juntament amb les propietats anteriors, que $d(u,v)=\\|u-v\\|$ és una distància; en conseqüència, $(E,d)$ és un espai mètric."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració verifica correctament totes les propietats de la norma induïda pel producte escalar i de la distància induïda per la norma.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6347,
+          "input_tokens": 1677,
+          "output_tokens": 965,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1369,
+          "input_tokens": 2336,
+          "output_tokens": 64,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412317.1778657
+}

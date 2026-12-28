@@ -1,0 +1,150 @@
+{
+  "id": "49b7dc06f76f",
+  "exercici": "t1-5b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fita per a cada punt d'$A$",
+      "pas": "fita_per_a",
+      "fragments": [
+        "Fixem $a\\in A$. Com que $d(x,A)=\\inf_{u\\in A}d(x,u)$, tenim $d(x,A)\\leq d(x,a)$; a més, per la desigualtat triangular, $d(x,a)\\leq d(x,y)+d(y,a)$.",
+        "Per tant, per a tot $a\\in A$, $d(x,A)\\leq d(x,y)+d(y,a)$."
+      ],
+      "fragments_errats": [
+        "Fixem $a\\in A$. Com que $d(x,A)=\\inf_{u\\in A}d(x,u)$, tenim $d(x,A)\\leq d(x,a)$; a més, per la desigualtat triangular, $d(x,a)\\leq d(x,y)+d(y,a)$.",
+        "Per tant, com que $d(y,a)\\geq 0$ per a tot $a\\in A$, $d(x,A)\\leq d(x,y)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "com que $d(y,a)\\geq 0$ per a tot $a\\in A$, $d(x,A)\\leq d(x,y)$",
+        "inici": 10,
+        "fi": 72,
+        "tipus": "desigualtat",
+        "explicacio": "D'una desigualtat de la forma $u\\leq v+w$ amb $w\\geq 0$ no es pot deduir $u\\leq v$, perquè s'està eliminant un terme no negatiu del membre dret. Per exemple, en dimensió 1, amb $x=0$, $y=1$ i $A=\\{10\\}$, tenim $d(x,A)=10$ i $d(x,y)=1$, de manera que la conclusió és falsa.",
+        "correccio": "Cal mantenir el terme $d(y,a)$: per a tot $a\\in A$, $d(x,A)\\leq d(x,y)+d(y,a)$.",
+        "pista": "Quins valors tenen $d(x,A)$, $d(x,y)$ i $d(y,a)$ si $x=0$, $y=1$ i $A=\\{10\\}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte, però el fragment 2 fa una deducció falsa en eliminar el terme no negatiu $d(y,a)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, com que $d(y,a)\\geq 0$ per a tot $a\\in A$, $d(x,A)\\leq d(x,y)$.",
+            "defensa": "Del fragment anterior només se sap que $d(x,A)\\leq d(x,y)+d(y,a)$. Com que $d(y,a)\\geq 0$, el membre dret és almenys $d(x,y)$, però això no permet eliminar-ne el terme $d(y,a)$. La conclusió tampoc és certa en general: si $A=\\{0\\}\\subset\\mathbb R$, $x=2$ i $y=3$, aleshores $d(x,A)=2>1=d(x,y)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'elimina incorrectament un terme no negatiu d'una fita superior. Cal conservar $d(y,a)$ i prendre l'ínfim respecte d'$a$ per obtenir $d(x,A)\\leq d(x,y)+d(y,A)$, equivalentment $d(x,A)-d(y,A)\\leq d(x,y)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12266,
+              "input_tokens": 4384,
+              "output_tokens": 1345,
+              "cached_tokens": 4216
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4024,
+              "input_tokens": 2568,
+              "output_tokens": 422,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, com que $d(y,a)\\geq 0$ per a tot $a\\in A$, $d(x,A)\\leq d(x,y)$.",
+                "defensa": "Del fragment anterior només se sap que $d(x,A)\\leq d(x,y)+d(y,a)$. Com que $d(y,a)\\geq 0$, el membre dret és almenys $d(x,y)$, però això no permet eliminar-ne el terme $d(y,a)$. La conclusió tampoc és certa en general: si $A=\\{0\\}\\subset\\mathbb R$, $x=2$ i $y=3$, aleshores $d(x,A)=2>1=d(x,y)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'elimina incorrectament un terme no negatiu d'una fita superior. Cal conservar $d(y,a)$ i prendre l'ínfim respecte d'$a$ per obtenir $d(x,A)\\leq d(x,y)+d(y,A)$, equivalentment $d(x,A)-d(y,A)\\leq d(x,y)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Prendre l'ínfim",
+      "pas": "prendre_infim",
+      "fragments": [
+        "Reordenant la desigualtat anterior, obtenim $d(x,A)-d(x,y)\\leq d(y,a)$ per a tot $a\\in A$. Així, el membre de l'esquerra és una fita inferior del conjunt $\\{d(y,a):a\\in A\\}$.",
+        "Com que l'ínfim és la més gran de les fites inferiors, $d(x,A)-d(x,y)\\leq\\inf_{a\\in A}d(y,a)=d(y,A)$. Per tant, $d(x,A)-d(y,A)\\leq d(x,y)$."
+      ],
+      "fragments_errats": [
+        "Reordenant la desigualtat anterior, obtenim $d(x,A)-d(x,y)\\leq d(y,a)$ per a tot $a\\in A$. Així, el membre de l'esquerra és una fita inferior del conjunt $\\{d(y,a):a\\in A\\}$.",
+        "Com que l'ínfim d'un conjunt n'és un element, existeix $a_0\\in A$ tal que $d(y,a_0)=d(y,A)$, i així $d(x,A)-d(x,y)\\leq d(y,a_0)=d(y,A)$. Per tant, $d(x,A)-d(y,A)\\leq d(x,y)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Com que l'ínfim d'un conjunt n'és un element, existeix $a_0\\in A$ tal que $d(y,a_0)=d(y,A)$",
+        "inici": 0,
+        "fi": 91,
+        "tipus": "logica",
+        "explicacio": "L'ínfim és la més gran de les fites inferiors i pot no pertànyer al conjunt. Per exemple, a $\\mathbb{R}$, si $A=(0,1)$ i $y=0$, aleshores $d(y,A)=0$, però $d(y,a)=a>0$ per a tot $a\\in A$.",
+        "correccio": "Cal usar que el membre esquerre és una fita inferior: com que l'ínfim és la més gran de les fites inferiors, $d(x,A)-d(x,y)\\leq\\inf_{a\\in A}d(y,a)=d(y,A)$.",
+        "pista": "Pren $A=(0,1)$ i $y=0$ a $\\mathbb{R}$: escriu el conjunt $\\{d(y,a):a\\in A\\}$ i calcula'n l'ínfim."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que l'ínfim d'un conjunt n'és un element, existeix $a_0\\in A$ tal que $d(y,a_0)=d(y,A)$",
+            "gravetat": "error",
+            "explicacio": "L'ínfim és la més gran de les fites inferiors i pot no pertànyer al conjunt. Per exemple, a $\\mathbb{R}$, si $A=(0,1)$ i $y=0$, aleshores $d(y,A)=0$, però $d(y,a)=a>0$ per a tot $a\\in A$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Intercanviar els papers",
+      "pas": "simetritzar",
+      "fragments": [
+        "Intercanviant els papers de $x$ i $y$ en la desigualtat obtinguda, resulta $d(y,A)-d(x,A)\\leq d(y,x)=d(x,y)$, on hem usat la simetria de la distància.",
+        "Aquesta desigualtat equival a $-d(x,y)\\leq d(x,A)-d(y,A)$ i, combinant-la amb l'anterior, tenim $-d(x,y)\\leq d(x,A)-d(y,A)\\leq d(x,y)$. Per tant, $|d(x,A)-d(y,A)|\\leq d(x,y)$ per a tot $x,y\\in\\mathbb{R}^m$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la definició d'ínfim i la desigualtat triangular, pren l'ínfim sense suposar que s'assoleix, i obté l'altra desigualtat intercanviant $x$ i $y$. Finalment, combina correctament els dos sentits per deduir la desigualtat amb valor absolut.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3268,
+          "input_tokens": 1988,
+          "output_tokens": 426,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1989,
+          "input_tokens": 2154,
+          "output_tokens": 98,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412493.3349152
+}

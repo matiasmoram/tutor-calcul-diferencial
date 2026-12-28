@@ -1,0 +1,207 @@
+{
+  "id": "47303404f13e",
+  "exercici": "t1-12b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fitat",
+      "pas": "fitat",
+      "fragments": [
+        "Per a qualsevol $(2,3,z)\\in B$, tenim $\\|(2,3,z)-(2,3,0)\\|=|z|<1$. Per tant, $B\\subseteq B_1((2,3,0))$ i $B$ és fitat."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol $(2,3,z)\\in B$, tenim $\\|(2,3,z)-(2,3,0)\\|=|z|<1$. Per tant, $B\\subseteq B_1((2,3,0))$ i, com a subconjunt d'un compacte, $B$ és compacte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "com a subconjunt d'un compacte, $B$ és compacte",
+        "inici": 106,
+        "fi": 153,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Un subconjunt d'un compacte no ha de ser compacte si no és tancat en aquest compacte; per exemple, $(0,1)\\subseteq[0,1]$. En aquest cas, $B$ no conté el límit $(2,3,1)$ de la successió $(2,3,1-1/n)$, de manera que no és compacte.",
+        "correccio": "La inclusió $B\\subseteq B_1((2,3,0))$ només permet concloure que $B$ és fitat.",
+        "pista": "Quin és el límit de la successió $(2,3,1-1/n)$ i què passa amb totes les seves subsuccessions?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la distància i la conclusió que $B$ és fitat són correctes, però la conclusió de compacitat és falsa i no se segueix de la inclusió obtinguda.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per tant, $B\\subseteq B_1((2,3,0))$ i, com a subconjunt d'un compacte, $B$ és compacte.",
+            "defensa": "La inclusió és correcta i demostra que $B$ és fitat. Tanmateix, $B_1((2,3,0))$ és una bola oberta de $\\mathbb{R}^3$ i no és compacta. Encara que es considerés la bola tancada corresponent, que sí que és compacta, un subconjunt arbitrari d'un compacte no ha de ser compacte. De fet, $(2,3,1-1/n)\\in B$ convergeix a $(2,3,1)\\notin B$, de manera que $B$ no és tancat ni compacte. La defensa de la conclusió no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma falsament que la bola oberta que conté $B$ és compacta i, a més, s'aplica una propietat falsa: ser subconjunt d'un compacte no implica ser compacte. Només els subconjunts tancats d'un compacte són necessàriament compactes. El càlcul anterior prova que $B$ és fitat, però no que sigui compacte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16280,
+              "input_tokens": 4897,
+              "output_tokens": 1789,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (63 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25202,
+              "input_tokens": 4960,
+              "output_tokens": 2701,
+              "cached_tokens": 4736
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5552,
+              "input_tokens": 3132,
+              "output_tokens": 593,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per tant, $B\\subseteq B_1((2,3,0))$ i, com a subconjunt d'un compacte, $B$ és compacte.",
+                "defensa": "La inclusió és correcta i demostra que $B$ és fitat. Tanmateix, $B_1((2,3,0))$ és una bola oberta de $\\mathbb{R}^3$ i no és compacta. Encara que es considerés la bola tancada corresponent, que sí que és compacta, un subconjunt arbitrari d'un compacte no ha de ser compacte. De fet, $(2,3,1-1/n)\\in B$ convergeix a $(2,3,1)\\notin B$, de manera que $B$ no és tancat ni compacte. La defensa de la conclusió no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma falsament que la bola oberta que conté $B$ és compacta i, a més, s'aplica una propietat falsa: ser subconjunt d'un compacte no implica ser compacte. Només els subconjunts tancats d'un compacte són necessàriament compactes. El càlcul anterior prova que $B$ és fitat, però no que sigui compacte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tancat?",
+      "pas": "tancat",
+      "fragments": [
+        "Considerem la successió $p_n=(2,3,1-1/n)$, els termes de la qual pertanyen a $B$. Com que $p_n\\to(2,3,1)$ i $(2,3,1)\\notin B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+        "Pel teorema de Heine-Borel, un subconjunt de $\\mathbb{R}^3$ és compacte si i només si és tancat i fitat. Així, encara que $B$ sigui fitat, no és compacte."
+      ],
+      "fragments_errats": [
+        "Considerem la successió $p_n=(2,3,1-1/n)$, els termes de la qual no pertanyen a $B$. Com que $p_n\\to(2,3,1)$ i $(2,3,1)\\notin B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+        "Pel teorema de Heine-Borel, un subconjunt de $\\mathbb{R}^3$ és compacte si i només si és tancat i fitat. Així, encara que $B$ sigui fitat, no és compacte."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "no pertanyen a $B$. Com que $p_n\\to(2,3,1)$ i $(2,3,1)\\notin B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat",
+        "inici": 65,
+        "fi": 213,
+        "tipus": "hipotesi",
+        "explicacio": "La caracterització seqüencial només permet provar que $B$ no és tancat si tots els termes de la successió pertanyen a $B$. De fet, per a $n\\geq1$ es té $1-1/n\\in(-1,1)$, de manera que $p_n\\in B$ i l'afirmació introduïda és falsa.",
+        "correccio": "Cal dir que els termes de la successió $p_n=(2,3,1-1/n)$ pertanyen a $B$; així, el seu límit exterior a $B$ demostra que $B$ no és tancat.",
+        "pista": "En quin interval cau $1-1/n$ quan $n\\geq1$, i què implica això sobre la pertinença de $p_n$ a $B$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Hi ha un error de negació al fragment 1. La successió escollida és adequada i, corregida aquesta afirmació, demostra que $B$ no és tancat. El fragment 2 aplica correctament Heine-Borel i conclou que $B$ no és compacte.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "els termes de la qual no pertanyen a $B$",
+            "defensa": "Per a tot $n\\geq 1$, es té $-1<1-1/n<1$; per tant, $p_n=(2,3,1-1/n)$ compleix la definició de $B$ i sí que pertany a $B$. La defensa de l'afirmació no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma falsament que els termes de la successió no pertanyen a $B$. A més, si realment no hi pertanyessin, la caracterització seqüencial dels tancats no permetria concloure res. Substituint «no pertanyen» per «pertanyen», l'argument queda correcte: és una successió de punts de $B$ que convergeix a $(2,3,1)\\notin B$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20734,
+              "input_tokens": 4901,
+              "output_tokens": 2391,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «no pertanyen a $B$. Com que $p_n\\to(2,3,1)$ i $(2,3,1)\\notin B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10249,
+              "input_tokens": 5034,
+              "output_tokens": 1055,
+              "cached_tokens": 4739
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6105,
+              "input_tokens": 3267,
+              "output_tokens": 698,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "els termes de la qual no pertanyen a $B$",
+                "defensa": "Per a tot $n\\geq 1$, es té $-1<1-1/n<1$; per tant, $p_n=(2,3,1-1/n)$ compleix la definició de $B$ i sí que pertany a $B$. La defensa de l'afirmació no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma falsament que els termes de la successió no pertanyen a $B$. A més, si realment no hi pertanyessin, la caracterització seqüencial dels tancats no permetria concloure res. Substituint «no pertanyen» per «pertanyen», l'argument queda correcte: és una successió de punts de $B$ que convergeix a $(2,3,1)\\notin B$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Compacte més petit",
+      "pas": "minim",
+      "fragments": [
+        "Definim $S=\\{(2,3,z)\\in\\mathbb{R}^3\\mid z\\in[-1,1]\\}$. Aquest conjunt conté $B$, i els punts $(2,3,1)$ i $(2,3,-1)$ són límits, respectivament, de successions de $B$ com $(2,3,1-1/n)$ i $(2,3,-1+1/n)$; per tant, $S\\subseteq\\overline{B}$.",
+        "D'altra banda, $S$ és tancat i conté $B$, de manera que, com que $\\overline{B}$ és el tancat més petit que conté $B$, es compleix $\\overline{B}\\subseteq S$. Així, $\\overline{B}=S=\\{(2,3,z)\\mid z\\in[-1,1]\\}$.",
+        "El conjunt $S$ és tancat i fitat, ja que $\\|(2,3,z)-(2,3,0)\\|=|z|\\leq 1$ per a tot $(2,3,z)\\in S$; per Heine-Borel, és compacte. Si $K$ és qualsevol compacte amb $B\\subseteq K$, aleshores $K$ és tancat i, per tant, $\\overline{B}\\subseteq K$; així, $S=\\overline{B}$ és el compacte més petit que conté $B$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: demostra que B és fitat però no tancat, conclou que no és compacte, calcula correctament la clausura i justifica que aquesta és compacta i mínima entre els compactes que contenen B.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5160,
+          "input_tokens": 2589,
+          "output_tokens": 699,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3121,
+          "input_tokens": 2907,
+          "output_tokens": 243,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412380.3589103
+}

@@ -1,0 +1,207 @@
+{
+  "id": "be9fdfb7cd90",
+  "exercici": "T1.7",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(E,\\langle\\cdot,\\cdot\\rangle)$ un espai euclidià, amb la norma definida per $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Per a tot $u,v\\in E$ es verifica la desigualtat de Cauchy-Schwarz: $|\\langle u,v\\rangle|\\leq \\|u\\|\\,\\|v\\|$."
+      ],
+      "fragments_errats": [
+        "Sigui $(E,\\langle\\cdot,\\cdot\\rangle)$ un espai euclidià, amb la norma definida per $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$.",
+        "Per a tot $u,v\\in E$ es verifica la desigualtat de Cauchy-Schwarz: $|\\langle u,v\\rangle|\\leq \\|u\\|\\,\\|v\\|$, amb igualtat si i només si $u=v$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "amb igualtat si i només si $u=v$",
+        "inici": 108,
+        "fi": 140,
+        "tipus": "conclusio",
+        "explicacio": "La caracterització de la igualtat és falsa: a $E=\\mathbb{R}$, prenent $u=1$ i $v=-1$, tenim $|\\langle u,v\\rangle|=1=\\|u\\|\\,\\|v\\|$, però $u\\neq v$. La igualtat també pot donar-se quan els vectors tenen sentits oposats o són múltiples no unitaris l'un de l'altre.",
+        "correccio": "Els apunts només conclouen que $|\\langle u,v\\rangle|\\leq \\|u\\|\\,\\|v\\|$ per a tot $u,v\\in E$, sense afirmar que la igualtat equivalgui a $u=v$.",
+        "pista": "Pren $u=1$ i $v=-1$ a $E=\\mathbb{R}$; calcula els dos membres de la desigualtat i compara després els vectors."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La desigualtat de Cauchy-Schwarz està ben enunciada, però la condició afegida per al cas d'igualtat és incorrecta i fa fals l'enunciat complet.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "amb igualtat si i només si $u=v$",
+            "defensa": "Si $u=v$, efectivament $|\\langle u,v\\rangle|=\\langle u,u\\rangle=\\|u\\|^2=\\|u\\|\\,\\|v\\|$. Tanmateix, el recíproc falla: si $v\\neq 0$ i $u=2v$, aleshores $|\\langle u,v\\rangle|=2\\|v\\|^2=\\|u\\|\\,\\|v\\|$, però $u\\neq v$. També hi ha igualtat quan $u=-v$. Per tant, la defensa de l'equivalència no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La caracterització de la igualtat és falsa. En un espai euclidià, hi ha igualtat en Cauchy-Schwarz si i només si $u$ i $v$ són linealment dependents, no pas si i només si són iguals. Això inclou els casos en què un vector és qualsevol múltiple escalar de l'altre i els casos amb algun vector nul."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11281,
+              "input_tokens": 4475,
+              "output_tokens": 1221,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4619,
+              "input_tokens": 2477,
+              "output_tokens": 535,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb igualtat si i només si $u=v$",
+                "defensa": "Si $u=v$, efectivament $|\\langle u,v\\rangle|=\\langle u,u\\rangle=\\|u\\|^2=\\|u\\|\\,\\|v\\|$. Tanmateix, el recíproc falla: si $v\\neq 0$ i $u=2v$, aleshores $|\\langle u,v\\rangle|=2\\|v\\|^2=\\|u\\|\\,\\|v\\|$, però $u\\neq v$. També hi ha igualtat quan $u=-v$. Per tant, la defensa de l'equivalència no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La caracterització de la igualtat és falsa. En un espai euclidià, hi ha igualtat en Cauchy-Schwarz si i només si $u$ i $v$ són linealment dependents, no pas si i només si són iguals. Això inclou els casos en què un vector és qualsevol múltiple escalar de l'altre i els casos amb algun vector nul."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Si $u=0$, aleshores $\\|u\\|=0$. A més, $\\langle 0,v\\rangle=\\langle 0+0,v\\rangle=2\\langle 0,v\\rangle$, d'on $\\langle 0,v\\rangle=0$.",
+        "Per tant, $|\\langle 0,v\\rangle|=0=\\|0\\|\\,\\|v\\|$; anàlogament, si $v=0$, també es compleix la desigualtat. Així, el resultat queda establert quan almenys un dels dos vectors és nul."
+      ]
+    },
+    {
+      "titol": "Normalització",
+      "pas": "",
+      "fragments": [
+        "Suposem ara que $u\\neq 0$ i $v\\neq 0$, i definim $u'=\\dfrac{u}{\\|u\\|}$ i $v'=\\dfrac{v}{\\|v\\|}$. Aleshores $\\|u'\\|=\\dfrac{1}{\\|u\\|}\\|u\\|=1$ i, anàlogament, $\\|v'\\|=1$.",
+        "Com que el quadrat d'una norma és no negatiu, $0\\leq\\|u'-v'\\|^2=\\langle u'-v',u'-v'\\rangle=\\|u'\\|^2-2\\langle u',v'\\rangle+\\|v'\\|^2=2-2\\langle u',v'\\rangle$. Per tant, $\\langle u',v'\\rangle\\leq 1$.",
+        "Ara bé, $\\langle u',v'\\rangle=\\dfrac{1}{\\|u\\|\\,\\|v\\|}\\langle u,v\\rangle$; com que $\\|u\\|\\,\\|v\\|>0$, obtenim $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. Així, ha quedat establerta la cota superior."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Aplicant la cota superior ja demostrada als vectors $u$ i $-v$, resulta $-\\langle u,v\\rangle=\\langle u,-v\\rangle\\leq\\|u\\|\\,\\|-v\\|=\\|u\\|\\,\\|v\\|$. En conseqüència, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+        "Combinant les dues cotes, $-\\|u\\|\\,\\|v\\|\\leq\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$, i per tant $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$. Així, ha quedat establerta la desigualtat de Cauchy-Schwarz."
+      ],
+      "fragments_errats": [
+        "Aplicant la cota superior ja demostrada als vectors $u$ i $v$, resulta $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. En conseqüència, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+        "Combinant les dues cotes, $-\\|u\\|\\,\\|v\\|\\leq\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$, i per tant $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$. Així, ha quedat establerta la desigualtat de Cauchy-Schwarz."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "resulta $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. En conseqüència, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$",
+        "inici": 63,
+        "fi": 163,
+        "tipus": "implicacio",
+        "explicacio": "La cota superior només dona una desigualtat de la forma $x\\leq a$, de la qual no es dedueix $x\\geq-a$. Per exemple, $x=-2$ i $a=1$ satisfan la primera desigualtat però no la segona.",
+        "correccio": "Els apunts apliquen la cota superior als vectors $u$ i $-v$: així obtenen $-\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$ i, per tant, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+        "pista": "Quins valors de veritat tenen $x\\leq a$ i $x\\geq-a$ quan $x=-2$ i $a=1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració estableix correctament la cota superior, però no justifica la cota inferior: cal aplicar aquella cota als vectors $u$ i $-v$. La conclusió final és certa, però queda sense demostrar tal com està redactat el fragment.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "En conseqüència, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+            "defensa": "La cota superior aplicada a $u$ i $v$ només dona $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$; una cota superior no implica la cota inferior simètrica. Aquesta darrera sí que es podria obtenir aplicant la cota superior a $u$ i $-v$: $\\langle u,-v\\rangle\\leq\\|u\\|\\,\\|-v\\|$, és a dir, $-\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. Però aquest argument no és el que s'ha escrit. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La cota inferior no és conseqüència de la cota superior aplicada als mateixos vectors $u$ i $v$. Cal aplicar la cota superior a $u$ i $-v$ (o a $-u$ i $v$) i usar que $\\|-v\\|=\\|v\\|$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Combinant les dues cotes, $-\\|u\\|\\,\\|v\\|\\leq\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$, i per tant $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$.",
+            "defensa": "Si les dues cotes estiguessin establertes, la doble desigualtat i la conclusió sobre el valor absolut serien correctes. Tanmateix, la cota inferior emprada no ha estat justificada en el fragment anterior. Per tant, el pas és formalment correcte sota la premissa indicada, però hereta l'error anterior; la defensa només aguanta condicionadament.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió se segueix correctament de les dues cotes, però una d'elles —la cota inferior— prové del raonament invàlid del fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25060,
+              "input_tokens": 4475,
+              "output_tokens": 2693,
+              "cached_tokens": 4320
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7770,
+              "input_tokens": 3045,
+              "output_tokens": 864,
+              "cached_tokens": 2290
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En conseqüència, $\\langle u,v\\rangle\\geq-\\|u\\|\\,\\|v\\|$.",
+                "defensa": "La cota superior aplicada a $u$ i $v$ només dona $\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$; una cota superior no implica la cota inferior simètrica. Aquesta darrera sí que es podria obtenir aplicant la cota superior a $u$ i $-v$: $\\langle u,-v\\rangle\\leq\\|u\\|\\,\\|-v\\|$, és a dir, $-\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$. Però aquest argument no és el que s'ha escrit. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La cota inferior no és conseqüència de la cota superior aplicada als mateixos vectors $u$ i $v$. Cal aplicar la cota superior a $u$ i $-v$ (o a $-u$ i $v$) i usar que $\\|-v\\|=\\|v\\|$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Combinant les dues cotes, $-\\|u\\|\\,\\|v\\|\\leq\\langle u,v\\rangle\\leq\\|u\\|\\,\\|v\\|$, i per tant $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$.",
+                "defensa": "Si les dues cotes estiguessin establertes, la doble desigualtat i la conclusió sobre el valor absolut serien correctes. Tanmateix, la cota inferior emprada no ha estat justificada en el fragment anterior. Per tant, el pas és formalment correcte sota la premissa indicada, però hereta l'error anterior; la defensa només aguanta condicionadament.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió se segueix correctament de les dues cotes, però una d'elles —la cota inferior— prové del raonament invàlid del fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és completa i matemàticament correcta en tots els casos.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 7483,
+          "input_tokens": 1878,
+          "output_tokens": 1108,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1189,
+          "input_tokens": 2515,
+          "output_tokens": 46,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412341.7024763
+}

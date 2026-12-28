@@ -1,0 +1,261 @@
+{
+  "id": "9bf055037e0c",
+  "exercici": "T1.19",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric, $A\\subseteq M$ i $x\\in M$. Aleshores, $x$ és un punt d'acumulació d'$A$ si i només si existeix una successió $(a_n)_{n\\in\\mathbb{N}}$ tal que $a_n\\in A$, $a_n\\neq x$ per a tot $n$ i $\\lim_n a_n=x$.",
+        "Es té $x\\in\\overline{A}$ si i només si existeix una successió $(a_n)_{n\\in\\mathbb{N}}$, amb $a_n\\in A$ per a tot $n$, tal que $\\lim_n a_n=x$.",
+        "El conjunt $A$ és tancat si i només si el límit de tota successió convergent d'elements d'$A$ pertany a $A$."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric, $A\\subseteq M$ i $x\\in M$. Aleshores, $x$ és un punt d'acumulació d'$A$ si i només si existeix una successió $(a_n)_{n\\in\\mathbb{N}}$ tal que $a_n\\in A$, $a_n\\neq x$ per a algun $n$ i $\\lim_n a_n=x$.",
+        "Es té $x\\in\\overline{A}$ si i només si existeix una successió $(a_n)_{n\\in\\mathbb{N}}$, amb $a_n\\in A$ per a tot $n$, tal que $\\lim_n a_n=x$.",
+        "El conjunt $A$ és tancat si i només si el límit de tota successió convergent d'elements d'$A$ pertany a $A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$a_n\\neq x$ per a algun $n$ i $\\lim_n a_n=x$",
+        "inici": 185,
+        "fi": 229,
+        "tipus": "quantificador",
+        "explicacio": "Prenem $M=\\mathbb{R}$, $A=\\{0,1\\}$, $x=0$ i la successió $a_1=1$, $a_n=0$ per a $n\\geq2$. Aquesta successió compleix les condicions modificades i convergeix a $0$, però $B_{1/2}(0)\\cap(A\\setminus\\{0\\})=\\varnothing$, de manera que $0$ no és punt d'acumulació d'$A$.",
+        "correccio": "Els apunts exigeixen que $a_n\\neq x$ per a tot $n$, no només per a algun $n$.",
+        "pista": "Per a $A=\\{0,1\\}$ i $x=0$, examina la successió $a_1=1$, $a_n=0$ per a $n\\geq2$: quines condicions de l'enunciat compleix i què conté $B_{1/2}(0)\\cap(A\\setminus\\{0\\})$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 2 i 3 coincideixen amb les caracteritzacions correctes. El fragment 1 conté un canvi de quantificador que fa fals l'enunciat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$a_n\\neq x$ per a algun $n$",
+            "defensa": "Es podria intentar defensar que tenir almenys un terme diferent de $x$, juntament amb la convergència cap a $x$, proporciona punts d'$A\\setminus\\{x\\}$ propers a $x$. Però aquest únic terme pot aparèixer només al principi de la successió. Per exemple, amb $M=\\mathbb{R}$, $A=\\{0,1\\}$, $x=0$, $a_1=1$ i $a_n=0$ per a tot $n\\geq 2$, es compleixen $a_n\\in A$, $a_n\\neq x$ per a algun $n$ i $a_n\\to x$, però $0$ no és punt d'acumulació d'$A$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és $a_n\\neq x$ per a tot $n$, no només per a algun $n$. Amb el quantificador escrit, la implicació de l'existència de la successió cap al fet que $x$ sigui punt d'acumulació és falsa, perquè els termes de la cua poden ser tots iguals a $x$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8654,
+              "input_tokens": 4984,
+              "output_tokens": 950,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5361,
+              "input_tokens": 2629,
+              "output_tokens": 646,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Es té $x\\in A$ si i només si existeix una successió $(a_n)_{n\\in\\mathbb{N}}$, amb $a_n\\in A$ per a tot $n$, tal que $\\lim_n a_n=x$.",
+                "defensa": "La implicació d'esquerra a dreta és certa: si $x\\in A$, es pot prendre la successió constant $a_n=x$. Tanmateix, la implicació recíproca no aguanta en general. Per exemple, en $\\mathbb{R}$, si $A=(0,1)$, $x=0$ i $a_n=\\frac{1}{n+1}$, aleshores $a_n\\in A$ per a tot $n$ i $a_n\\to0$, però $0\\notin A$. Per tant, la defensa de l'equivalència no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La condició d'existència d'una successió de punts d'$A$ que convergeix a $x$ caracteritza $x\\in\\overline{A}$, no pas $x\\in A$. L'equivalència escrita només seria certa per a tot $x$ si $A$ fos tancat, hipòtesi que no s'ha imposat."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Es té $x\\in A$ si i només si existeix una successió») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9313,
+              "input_tokens": 5097,
+              "output_tokens": 1125,
+              "cached_tokens": 4827
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4749,
+              "input_tokens": 2635,
+              "output_tokens": 521,
+              "cached_tokens": 2350
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "El conjunt $A$ és tancat si i només si tota successió d'elements d'$A$ té una subsuccessió convergent amb límit a $A$.",
+                "defensa": "Es podria intentar defensar l'afirmació observant que la propietat indicada implica que els límits de les successions convergents de punts d'$A$ pertanyen a $A$: una subsuccessió convergent d'una successió que ja convergeix té el mateix límit. Per tant, aquesta propietat sí que implica que $A$ és tancat. Tanmateix, el recíproc falla: en l'espai mètric $M=\\mathbb{R}$, el conjunt tancat $A=\\mathbb{R}$ conté la successió $a_n=n$, que no té cap subsuccessió convergent a $\\mathbb{R}$. La defensa no aguanta per a l'equivalència.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la caracterització seqüencial dels conjunts tancats per una propietat de compacitat seqüencial. La conclusió correcta és que $A$ és tancat si i només si el límit de tota successió convergent d'elements d'$A$ pertany a $A$; no s'ha d'exigir que tota successió d'elements d'$A$ tingui una subsuccessió convergent."
+              }
+            ],
+            "discrepancies": [
+              "l'error («tota successió d'elements d'$A$ té una subsuccessió convergent amb límit a $A$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11467,
+              "input_tokens": 5105,
+              "output_tokens": 1354,
+              "cached_tokens": 4827
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6594,
+              "input_tokens": 2633,
+              "output_tokens": 725,
+              "cached_tokens": 2350
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$a_n\\neq x$ per a algun $n$",
+                "defensa": "Es podria intentar defensar que tenir almenys un terme diferent de $x$, juntament amb la convergència cap a $x$, proporciona punts d'$A\\setminus\\{x\\}$ propers a $x$. Però aquest únic terme pot aparèixer només al principi de la successió. Per exemple, amb $M=\\mathbb{R}$, $A=\\{0,1\\}$, $x=0$, $a_1=1$ i $a_n=0$ per a tot $n\\geq 2$, es compleixen $a_n\\in A$, $a_n\\neq x$ per a algun $n$ i $a_n\\to x$, però $0$ no és punt d'acumulació d'$A$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és $a_n\\neq x$ per a tot $n$, no només per a algun $n$. Amb el quantificador escrit, la implicació de l'existència de la successió cap al fet que $x$ sigui punt d'acumulació és falsa, perquè els termes de la cua poden ser tots iguals a $x$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $x$ és un punt d'acumulació d'$A$. Per a cada $n\\geq 1$, com que $B_{1/n}(x)\\cap(A\\setminus\\{x\\})\\neq\\varnothing$, podem triar $a_n\\in B_{1/n}(x)\\cap(A\\setminus\\{x\\})$, de manera que $a_n\\in A$, $a_n\\neq x$ i $d(a_n,x)<\\frac{1}{n}$.",
+        "Fixat $\\varepsilon>0$, triem $n_0\\in\\mathbb{N}$ tal que $\\frac{1}{n_0}<\\varepsilon$. Per a tot $n\\geq n_0$ tenim $d(a_n,x)<\\frac{1}{n}\\leq\\frac{1}{n_0}<\\varepsilon$, i per tant $\\lim_n a_n=x$.",
+        "Recíprocament, suposem que existeix una successió $(a_n)_n$ tal que $a_n\\in A\\setminus\\{x\\}$ per a tot $n$ i $\\lim_n a_n=x$. Donat $r>0$, existeix $n_0$ tal que, per a tot $n\\geq n_0$, es compleix $d(a_n,x)<r$; com que $a_n\\neq x$, resulta $0<d(a_n,x)<r$.",
+        "Així, per a tot $r>0$, el conjunt $B_r(x)\\cap(A\\setminus\\{x\\})$ és no buit, perquè conté qualsevol $a_n$ amb $n\\geq n_0$. Per definició, $x$ és un punt d'acumulació d'$A$, i queda establerta l'equivalència del primer apartat."
+      ]
+    },
+    {
+      "titol": "Segon apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $x\\in\\overline{A}$. Aleshores, per a cada $n\\geq 1$, tenim $B_{1/n}(x)\\cap A\\neq\\varnothing$; triant $a_n\\in B_{1/n}(x)\\cap A$, obtenim $a_n\\in A$ i $d(a_n,x)<\\frac{1}{n}$, d'on $\\lim_n a_n=x$.",
+        "Recíprocament, suposem que $a_n\\in A$ per a tot $n$ i que $\\lim_n a_n=x$. Donat $r>0$, existeix $n_0$ tal que $d(a_n,x)<r$ per a tot $n\\geq n_0$, i per tant $a_{n_0}\\in B_r(x)\\cap A$.",
+        "Com que $B_r(x)\\cap A\\neq\\varnothing$ per a tot $r>0$, es dedueix que $x\\in\\overline{A}$. Així queda establerta l'equivalència del segon apartat."
+      ]
+    },
+    {
+      "titol": "Tercer apartat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $A$ és tancat i sigui $(a_n)_n$ una successió d'elements d'$A$ que convergeix a un punt $x$. Pel segon apartat, $x\\in\\overline{A}$, i com que $A$ és tancat tenim $\\overline{A}=A$; per tant, $x\\in A$.",
+        "Recíprocament, suposem que el límit de tota successió convergent d'elements d'$A$ pertany a $A$. Sempre es compleix $A\\subseteq\\overline{A}$, i només cal demostrar la inclusió contrària.",
+        "Sigui $x\\in\\overline{A}$. Pel segon apartat, existeix una successió $(a_n)_n$ amb $a_n\\in A$ i $\\lim_n a_n=x$; per la hipòtesi, $x\\in A$, de manera que $\\overline{A}\\subseteq A$.",
+        "Les inclusions $A\\subseteq\\overline{A}$ i $\\overline{A}\\subseteq A$ impliquen $A=\\overline{A}$, és a dir, que $A$ és tancat. Així queda establerta l'equivalència del tercer apartat."
+      ],
+      "fragments_errats": [
+        "Suposem que $A$ és tancat i sigui $(a_n)_n$ una successió d'elements d'$A$ que convergeix a un punt $x$. Pel segon apartat, $x\\in\\overline{A}$, i com que $A$ és tancat tenim $\\overline{A}=A$; per tant, $x\\in A$.",
+        "Recíprocament, suposem que el límit de tota successió convergent d'elements d'$A$ pertany a $A$. Sempre es compleix $A\\subseteq\\overline{A}$, i només cal demostrar la inclusió contrària.",
+        "Sigui $x\\in\\overline{A}$. Pel primer apartat, existeix una successió $(a_n)_n$ amb $a_n\\in A\\setminus\\{x\\}$ i $\\lim_n a_n=x$; per la hipòtesi, $x\\in A$, de manera que $\\overline{A}\\subseteq A$.",
+        "Les inclusions $A\\subseteq\\overline{A}$ i $\\overline{A}\\subseteq A$ impliquen $A=\\overline{A}$, és a dir, que $A$ és tancat. Així queda establerta l'equivalència del tercer apartat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 13,
+        "cita": "Pel primer apartat, existeix una successió $(a_n)_n$ amb $a_n\\in A\\setminus\\{x\\}$",
+        "inici": 26,
+        "fi": 107,
+        "tipus": "pas_injustificat",
+        "explicacio": "De $x\\in\\overline{A}$ no se segueix que existeixi una successió de punts d'$A$ diferents de $x$ que convergeixi a $x$, ja que això exigiria que $x$ fos un punt d'acumulació. Per exemple, si $M=\\mathbb{R}$, $A=\\{0\\}$ i $x=0$, aleshores $x\\in\\overline{A}$ però $A\\setminus\\{x\\}=\\varnothing$.",
+        "correccio": "Els apunts apliquen el segon apartat i obtenen una successió $(a_n)_n$ amb $a_n\\in A$ i $\\lim_n a_n=x$, sense exigir que $a_n\\neq x$.",
+        "pista": "Pren $M=\\mathbb{R}$, $A=\\{0\\}$ i $x=0$: quins punts té $A\\setminus\\{x\\}$, i quines successions s'hi poden formar?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La primera implicació i el plantejament de la recíproca són correctes. L'únic problema és l'aplicació del primer apartat al fragment 3; substituint-lo pel segon apartat, la demostració queda completament correcta. El fragment 4 dedueix correctament la igualtat a partir de les dues inclusions.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Pel primer apartat, existeix una successió $(a_n)_n$ amb $a_n\\in A\\setminus\\{x\\}$ i $\\lim_n a_n=x$",
+            "defensa": "El primer apartat només es pot aplicar si $x$ és un punt d'acumulació d'$A$, però aquí únicament sabem que $x\\in\\overline{A}$. Un punt de l'adherència pot ser un punt aïllat d'$A$: per exemple, si $A=\\{0\\}\\subseteq\\mathbb{R}$ i $x=0$, aleshores $x\\in\\overline{A}$, però $A\\setminus\\{x\\}=\\varnothing$ i no existeix la successió afirmada. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica indegudament el primer apartat a un punt de l'adherència que no necessàriament és d'acumulació. Cal aplicar el segon apartat, que proporciona una successió amb $a_n\\in A$ i límit $x$, sense exigir $a_n\\neq x$. Alternativament, es pot distingir entre $x\\in A$, cas en què ja s'ha acabat, i $x\\notin A$, cas en què $x\\in\\overline{A}$ implica que és punt d'acumulació."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17541,
+              "input_tokens": 4989,
+              "output_tokens": 2134,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6966,
+              "input_tokens": 3576,
+              "output_tokens": 777,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Pel primer apartat, existeix una successió $(a_n)_n$ amb $a_n\\in A\\setminus\\{x\\}$ i $\\lim_n a_n=x$",
+                "defensa": "El primer apartat només es pot aplicar si $x$ és un punt d'acumulació d'$A$, però aquí únicament sabem que $x\\in\\overline{A}$. Un punt de l'adherència pot ser un punt aïllat d'$A$: per exemple, si $A=\\{0\\}\\subseteq\\mathbb{R}$ i $x=0$, aleshores $x\\in\\overline{A}$, però $A\\setminus\\{x\\}=\\varnothing$ i no existeix la successió afirmada. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica indegudament el primer apartat a un punt de l'adherència que no necessàriament és d'acumulació. Cal aplicar el segon apartat, que proporciona una successió amb $a_n\\in A$ i límit $x$, sense exigir $a_n\\neq x$. Alternativament, es pot distingir entre $x\\in A$, cas en què ja s'ha acabat, i $x\\notin A$, cas en què $x\\in\\overline{A}$ implica que és punt d'acumulació."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat i la demostració són matemàticament correctes i equivalents als dels apunts. Tots tres apartats es demostren completament, amb les hipòtesis, els quantificadors i les conclusions adequats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11854,
+          "input_tokens": 1935,
+          "output_tokens": 1856,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1313,
+          "input_tokens": 3055,
+          "output_tokens": 69,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412291.016927
+}

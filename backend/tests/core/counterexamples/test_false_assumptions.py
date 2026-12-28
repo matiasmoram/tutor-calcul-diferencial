@@ -6,6 +6,7 @@ import sympy as sp
 
 from core.counterexamples.domain.services.deciders import check_property
 from core.counterexamples.domain.services.deciders.context import T
+from core.counterexamples.domain.services.deciders.cross_check import numerically_elsewhere
 from core.counterexamples.domain.services.deciders.one_variable import SMALL, limit, sign_near_zero
 from core.counterexamples.domain.values.properties import PropertyKind
 from core.counterexamples.domain.values.submission import Certificate, Path, PropertyCheck
@@ -134,6 +135,33 @@ ZERO_BASE_TRUE: list[Case] = [
     ("limit_no_existeix", "Abs(y)**(x**2)", "0", paths(("t", "0"), ("0", "t"))),
 ]
 
+# An answer for a generic slope that cannot be compared is no answer: a whole sector of lines was missed.
+SECTOR_FALSE: list[Case] = [
+    ("rectes_mateix_limit", f"(Abs({SECTOR})-{SECTOR})/(x**2+y**2)", "0", {}),
+    ("rectes_limit_f0", f"(Abs({NARROW})-{NARROW})/(x**2+y**2)", "0", {}),
+    ("rectes_mateix_limit", f"(Abs({STEEP})-{STEEP})/(x**2+y**2)", "0", {}),
+    ("rectes_mateix_limit", f"{SECTOR}**2/(x**2+y**2)**2/(1+exp({SECTOR}/(x**2+y**2)**2))", "0", {}),
+    ("direccionals_lineals", f"x*(Abs({SECTOR})-{SECTOR})/(x**2+y**2)", "0", {}),
+    ("direccionals_lineals", f"x*(Abs({NARROW})-{NARROW})/(x**2+y**2)+x+y", "0", {}),
+    # The same sector against a bound that hardly decreases.
+    ("continua", f"(Abs({SECTOR})-{SECTOR})/(x**2+y**2)", "0", bound("r**(1/20)")),
+    ("continua", f"(Abs({NARROW})-{NARROW})/(x**2+y**2)", "0", bound("r**(1/20)")),
+    ("diferenciable", f"x*(Abs({STEEP})-{STEEP})/(x**2+y**2)", "0", bound("5*r**(1/100)")),
+]
+
+# A small number is not 0, and a number that decreases need not go to 0.
+SMALL_FALSE: list[Case] = [
+    ("continua", "(x-2*y)**2*(1+20*Abs(x)+20*Abs(y))/(10**5*(x**2+y**2))", "0", bound("r**(1/10)")),
+    ("continua", "(x-2*y)**2*(1+Abs(x))/(10**6*(x**2+y**2))", "0", bound("r**(1/100)")),
+    ("continua", "exp(-(y-x-x**2)**2/(x**2+y**2)**20)/10**5", "0", bound("r**(1/100)")),
+]
+
+# More parts than are searched for a ridge.
+_LINES = "*".join(f"(x+{k}*y)" for k in range(2, 15))
+MANY_PARTS_FALSE: list[Case] = [
+    ("continua", f"exp(-(y-x-x**2)**2/(x**2+y**2)**20)*cos({_LINES})", "0", bound("r")),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
@@ -148,6 +176,9 @@ DOES_NOT_HOLD = [
     *SLOPES_FALSE,
     *NEAR_0_FALSE,
     *AXIS_FALSE,
+    *SECTOR_FALSE,
+    *SMALL_FALSE,
+    *MANY_PARTS_FALSE,
 ]
 
 
@@ -198,3 +229,9 @@ def test_the_sides_are_compared_for_a_parameter_near_zero() -> None:
     far = sp.sign(T) * sp.Max(0, SMALL - sp.Rational(1, 10**6))
     assert limit(far, T).value == 0
     assert limit(sp.sign(T) * SMALL, T).exists is False
+
+
+def test_a_constant_as_small_as_one_likes_is_seen_to_be_elsewhere() -> None:
+    assert numerically_elsewhere(sp.Rational(1, 10**8) + T**2, T, "+", sp.Integer(0))
+    assert not numerically_elsewhere(1 / sp.log(T), T, "+", sp.Integer(0))
+    assert not numerically_elsewhere(T ** sp.Rational(1, 1000), T, "+", sp.Integer(0))

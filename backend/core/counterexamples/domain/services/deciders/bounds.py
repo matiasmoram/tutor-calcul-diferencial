@@ -4,7 +4,6 @@ import math
 import random
 import zlib
 from collections.abc import Callable, Iterator
-from itertools import pairwise
 from operator import itemgetter
 
 import sympy as sp
@@ -12,6 +11,8 @@ import sympy as sp
 from core.counterexamples.domain.services.deciders.context import (
     THETA,
     Ctx,
+    H,
+    M,
     R,
     T,
     Undecided,
@@ -23,6 +24,7 @@ from core.counterexamples.domain.services.deciders.context import (
     tex,
 )
 from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.directions import probe_directions, slopes_to_try
 from core.counterexamples.domain.services.deciders.numeric import (
     distance_to_origin,
     float_function,
@@ -36,6 +38,7 @@ from core.counterexamples.domain.services.deciders.paths import readable_paths
 from core.counterexamples.domain.services.deciders.ridges import ridges, zero_curves
 from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS, HUG_POWERS, SWEEP_ANGLES, SWEEP_RADII
 from core.counterexamples.domain.services.deciders.wording import decimal, shown_point
+from core.counterexamples.domain.values.submission import exp_depth
 from core.counterexamples.domain.values.verdict import VerdictStatus
 from core.shared.math.roots import ROOT_DIGITS, real_roots
 
@@ -150,24 +153,23 @@ def _exceeded_message(expr: sp.Expr, G: sp.Expr) -> Callable[[sp.Expr, sp.Expr],
 
 _EXTREME_DISTANCES = tuple(sp.Rational(1, 10**k) for k in (3, 8, 40))
 MAX_EXTREME_DEGREE = 40
+_DECREASES = sp.Rational(9, 10)  # t^(1/50) from one distance of the ridges to the next
 
 
 def _exceeded_on_a_ridge(expr: sp.Expr, exceeded: Callable[[sp.Expr, sp.Expr], str | None]) -> str | None:
     f = long_function(expr, (X, Y), ROOT_DIGITS)
-    for far, near in ridges(expr):
-        if not far or not near:
+    for points_at_each_distance in ridges(expr):
+        if not all(points_at_each_distance):
             continue
-        (high_far, top_far), (high_near, top_near) = (
-            max(((abs(f(*p) or 0), p) for p in points), key=itemgetter(0)) for points in (far, near)
-        )
-        for x, y in (top_far, top_near):
+        tops = [max(((abs(f(*p) or 0), p) for p in points), key=itemgetter(0)) for points in points_at_each_distance]
+        for _, (x, y) in tops:
             if (message := exceeded(x, y)) is not None:
                 return message
         # G may be so slow that every point fits below it: 2 r^(1/100) is still 1.5 at r = 1e-12.
-        if high_near > max(_GOES_TO_ZERO, high_far * (1 - _GOES_TO_ZERO)):
-            x, y = top_near
+        (high_near, _), (high_nearest, (x, y)) = tops[-2:]
+        if high_nearest > high_near * _DECREASES:
             raise Undecided(
-                f"A $(x,y)\\approx{shown_point(x, y)}$ la funció encara val ${decimal(high_near)}$ i no sembla que tendeixi a 0: la "
+                f"A $(x,y)\\approx{shown_point(x, y)}$ la funció encara val ${decimal(high_nearest)}$ i no sembla que tendeixi a 0: la "
                 "fita, que baixa molt a poc a poc, no ho deixa decidir."
             )
     return None
@@ -204,8 +206,8 @@ def _critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
     return []
 
 
-_GOES_TO_ZERO = sp.Float("1e-4")
-_SCALES = tuple(sp.Rational(1, 10**k) for k in (9, 12, 100))
+_BELOW_EVERY_CONSTANT = sp.Float("1e-30")
+_FAR_BELOW = sp.Rational(1, 10**200)
 _FIRST_RAY = (sp.Integer(2) * T, T)
 _RAYS: tuple[tuple[int, int], ...] = (*DIRECTIONS, (-1, 0), (0, -1), (-1, -1), (-1, 1), (3, 1), (1, 3), (-3, 2))
 _CURVE_FAMILY: tuple[tuple[int, int, int], ...] = tuple((p, c, s) for p in (2, 3) for c in (1, -1, 2) for s in (1, -1))
@@ -215,18 +217,29 @@ def _refuted_on_curves(ctx: Ctx, expr: sp.Expr) -> str | None:
     """Why expr does not tend to 0 at the origin, found on a fixed curve, on one where a part of expr is 0, or on a path given
     anywhere in the submission."""
     exact = dict.fromkeys((*zero_curves(expr), *readable_paths(ctx), _FIRST_RAY))
-    for px, py in dict.fromkeys((*exact, *_fixed_curves())):
+    for px, py in dict.fromkeys((*exact, *_rays_in_every_sector(expr), *_fixed_curves())):
         on_curve = at(expr, px, py)
-        # A sympy limit takes up to a second: on the fixed curves, only where the numbers do not already go to 0.
+        # A sympy limit takes up to a second: on the other curves, only where the numbers do not already go to 0.
         if (px, py) not in exact and _numbers_go_to_zero(on_curve):
             continue
         lim = limit(on_curve, T, "+")
         curve = f"camí $({sp.latex(px)}, {sp.latex(py)})$"
         if lim.exists is False:
             return f"Pel {curve} no té límit quan $t\\to0^+$, i hauria de tendir a 0: la fita no pot ser certa."
-        if lim.exists and lim.value is not None and compare(lim.value, sp.Integer(0)) is False:
+        is_zero = None if lim.value is None else compare(lim.value, sp.Integer(0))
+        if is_zero is False:
             return f"Pel {curve} tendeix a ${tex(lim.value)} \\ne 0$: la fita no pot ser certa."
+        if is_zero is None and not _numbers_go_to_zero(on_curve):
+            raise Undecided(f"El verificador no pot calcular el límit pel {curve}, on hauria de ser 0.")
     return None
+
+
+def _rays_in_every_sector(expr: sp.Expr) -> Iterator[tuple[sp.Expr, sp.Expr]]:
+    slopes, complete = slopes_to_try(at(expr, H, M * H))
+    rays = [(sp.Integer(1), m) for m in slopes]
+    for u, w in rays if complete else (*rays, *probe_directions()):
+        yield u * T, w * T
+        yield -u * T, -w * T
 
 
 def _fixed_curves() -> Iterator[tuple[sp.Expr, sp.Expr]]:
@@ -239,8 +252,7 @@ def _fixed_curves() -> Iterator[tuple[sp.Expr, sp.Expr]]:
 
 
 def _numbers_go_to_zero(on_curve: sp.Expr) -> bool:
-    """Small, and smaller as t decreases, down to far below any radius of the grid: 1/(1 + 10^6 t^(1/10)) is 1e-5 at
-    t = 1e-12, but it grows."""
-    values = [value_at(on_curve, {T: t}) for t in _SCALES]
-    sizes = [abs(v) for v in values if v is not None]
-    return len(sizes) == len(_SCALES) and all(a >= b for a, b in pairwise((_GOES_TO_ZERO, *sizes)))
+    """Smaller, far below any radius of the grid, than every constant that a formula may have: 10^-5 (1 + 20 t) is small and
+    decreases, but not down to that."""
+    value = value_at(on_curve, {T: _FAR_BELOW}) if exp_depth(on_curve) < 2 else None
+    return value is not None and abs(value) < _BELOW_EVERY_CONSTANT

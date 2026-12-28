@@ -89,9 +89,14 @@ def directionals_exist(ctx: Ctx) -> tuple[VerdictStatus, str]:
             "Existeix en una direcció genèrica $(a,b)$ i en totes les direccions provades "
             "(el càlcul suposa $(a,b)$ genèric: les direccions especials s'han provat a part)."
         )
+    if generic.exists is False:
+        raise Undecided(
+            f"Existeix en les {len(directions)} direccions provades, però el càlcul en una direcció qualsevol $(a,b)$ diu que no."
+        )
+    # In each sector between special directions f has the same leading terms in every direction, and one was tried.
     return "plausible", (
-        f"Existeix en les {len(directions)} direccions provades (una cada 7,5°, les especials i les dels teus camins); "
-        "el verificador no ha pogut fer el càlcul en una direcció qualsevol $(a,b)$."
+        f"Existeix en les {len(directions)} direccions provades (una cada 7,5°, les especials, una entre cada dues d'elles i les "
+        "dels teus camins); el verificador no ha pogut fer el càlcul en una direcció qualsevol $(a,b)$."
     )
 
 
@@ -122,19 +127,25 @@ def directionals_linear(ctx: Ctx) -> tuple[VerdictStatus, str]:
     ctx.log(f"\\nabla f(0,0) = ({tex(a)}, {tex(b)})")
     if not complete:
         raise Undecided(_INCOMPLETE_DIRECTIONS.format(n=len(directions)))
-    if generic.exists is True and generic.value is not None:
-        shown = generic.value.subs({A: sp.Symbol("a"), B: sp.Symbol("b")})
-        ctx.log(f"D_{{(a,b)}} f(0,0) = {sp.latex(shown)}")
-        if compare(generic.value, A * a + B * b) is False:
-            linear = sp.latex(sp.Symbol("a") * a + sp.Symbol("b") * b)
-            return "falla", (
-                f"En una direcció genèrica $v=(a,b)$, $D_v f(0,0) = {sp.latex(shown)}$, que no és "
-                f"$\\nabla f(0,0)\\cdot v = {linear}$."
-            )
+    if generic.value is None:
+        raise Undecided("El verificador no ha pogut calcular la derivada en una direcció qualsevol $(a,b)$.")
+    shown = generic.value.subs({A: sp.Symbol("a"), B: sp.Symbol("b")})
+    ctx.log(f"D_{{(a,b)}} f(0,0) = {sp.latex(shown)}")
+    same = compare(generic.value, A * a + B * b)
+    if same is False:
+        linear = sp.latex(sp.Symbol("a") * a + sp.Symbol("b") * b)
+        return "falla", (
+            f"En una direcció genèrica $v=(a,b)$, $D_v f(0,0) = {sp.latex(shown)}$, que no és "
+            f"$\\nabla f(0,0)\\cdot v = {linear}$."
+        )
+    if same is None:
+        raise Undecided(
+            f"El verificador no pot comparar $D_v f(0,0) = {sp.latex(shown)}$ amb $\\nabla f(0,0)\\cdot v$ per a $v=(a,b)$ "
+            "qualsevol."
+        )
     return "plausible", (
-        f"$D_v f(0,0) = \\nabla f(0,0)\\cdot v$ en les {len(directions)} direccions provades"
-        + (" i en una direcció genèrica $(a,b)$" if generic.exists is True else "")
-        + " (comprovació en direccions concretes, no una demostració per a tota $v$)."
+        f"$D_v f(0,0) = \\nabla f(0,0)\\cdot v$ en les {len(directions)} direccions provades i en una direcció genèrica "
+        "$(a,b)$ (comprovació en direccions concretes, no una demostració per a tota $v$)."
     )
 
 

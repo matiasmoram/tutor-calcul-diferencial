@@ -1,6 +1,8 @@
 """The lines and directions where f may behave differently from a generic one: the special slopes of f along
 y = m x, and the directions in which the submission's paths leave the origin."""
 
+from itertools import pairwise, starmap
+
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import Ctx, H, M, T, at
@@ -12,12 +14,12 @@ from core.counterexamples.domain.services.deciders.signs import never_negative
 
 
 def special_directions(ctx: Ctx) -> tuple[list[tuple[sp.Expr, sp.Expr]], bool]:
-    """The usual directions, the special directions (1, m) of f along y = m x, and the direction in which each path of
+    """The usual directions, the directions (1, m) of `slopes_to_try`, and the direction in which each path of
     the submission leaves the origin (a feature along a line the student singled out is where to look). False when the
     special directions could not all be found."""
-    special, complete = special_slopes(at(ctx.g, H, M * H))
+    slopes, complete = slopes_to_try(at(ctx.g, H, M * H))
     out: list[tuple[sp.Expr, sp.Expr]] = [(sp.Integer(u), sp.Integer(w)) for u, w in DIRECTIONS]
-    out += [(sp.Integer(1), m) for m in special]
+    out += [(sp.Integer(1), m) for m in slopes]
     out += path_directions(ctx)
     return list(dict.fromkeys(out)), complete
 
@@ -48,7 +50,23 @@ def path_slopes(ctx: Ctx) -> list[sp.Expr]:
 _MAX_SPECIAL = 12
 
 
-def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
+def slopes_to_try(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
+    """The special slopes and one in each sector between them, where |(y-2x)(y-3x)| has one formula; True when the special
+    ones are all there."""
+    special, complete = _special_slopes(on_line)
+    if not special:
+        return [], complete
+    return [*special, special[0] - 1, *starmap(_between, pairwise(special)), special[-1] + 1], complete
+
+
+def _between(low: sp.Expr, high: sp.Expr) -> sp.Expr:
+    """A rational number between them, with few digits."""
+    a, b = sp.N(low, 60), sp.N(high, 60)
+    unit = sp.Integer(10) ** max(0, 1 - sp.floor(sp.log(b - a, 10)))
+    return sp.floor((a + b) / 2 * unit) / unit
+
+
+def _special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
     """The real slopes m where f(h, m h) can behave differently from a generic m, and True when these are all of them.
 
     Away from them, every part of f that matters for the limit has the leading term in h of a generic m. They are the
@@ -96,7 +114,7 @@ def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
         complete = False
     if len(roots) > _MAX_SPECIAL:
         return [], False
-    return sorted(roots, key=lambda r: float(r)), complete
+    return sorted(roots, key=lambda r: sp.N(r, 60)), complete
 
 
 def generic_limit(expr: sp.Expr) -> Limit:

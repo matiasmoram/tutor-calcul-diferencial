@@ -15,7 +15,7 @@ from core.counterexamples.domain.services.deciders.context import (
     tex,
 )
 from core.counterexamples.domain.services.deciders.corners import check_every_small_value
-from core.counterexamples.domain.services.deciders.directions import generic_limit, path_slopes, special_slopes
+from core.counterexamples.domain.services.deciders.directions import generic_limit, path_slopes, slopes_to_try
 from core.counterexamples.domain.services.deciders.one_variable import SMALL, Limit, compare, joined, limit
 from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.services.deciders.sampling import SLOPES
@@ -101,7 +101,7 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     vertical = limit(at(ctx.g, 0, H), H)
     ctx.log(f"\\text{{Recta }} x=0: {describe(vertical)}")
     first = _value(vertical, "x=0")
-    special, complete = special_slopes(at(ctx.g, H, M * H))
+    slopes, complete = slopes_to_try(at(ctx.g, H, M * H))
     generic = generic_limit(at(ctx.g, H, M * H))
     # With every special slope known and a limit for the generic one, the other fixed lines add nothing.
     known = complete and generic.exists is True
@@ -110,7 +110,7 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     for label, value in fixed:
         if compare(value, first) is False:
             return _different(first, label, value)
-    for m in dict.fromkeys([*special, *path_slopes(ctx)]):
+    for m in dict.fromkeys([*slopes, *path_slopes(ctx)]):
         label = f"y={sp.latex(m)}\\,x"
         value = _along(ctx, m, label)
         if compare(value, first) is False:
@@ -126,8 +126,9 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
             return "ok", f"Per totes les rectes el límit és ${tex(first)}$."
     if not complete:
         raise Undecided(_INCOMPLETE_LINES.format(value=tex(first)))
-    return "plausible", (
-        f"Per les rectes provades el límit és ${tex(first)}$; el verificador no ha pogut fer el càlcul per a $m$ qualsevol."
+    raise Undecided(
+        f"Per les rectes provades el límit és ${tex(first)}$, però el verificador no ha pogut fer el càlcul per a $m$ "
+        "qualsevol."
     )
 
 

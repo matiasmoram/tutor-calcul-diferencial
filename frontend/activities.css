@@ -292,7 +292,7 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .ce-input.wide { width: min(26rem, 100%); }
 .ce-input.short { width: 5rem; }
 .ce-input.mid { width: 7rem; }
-.ce-buit :is(.vz-panel, .vz-bar) { display: none; }  /* nothing drawn yet: nothing to move or to use */
+.ce-buit :is(.vz-bar, .vz-ctl, .vz-actions, .vz-note) { visibility: hidden; }  /* nothing drawn: nothing to use, and the plot does not jump */
 .ce-error { margin: 0; color: var(--red); font-size: var(--fs-14); }
 .ce-error:empty { display: none; }
 .ce-more > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); }
@@ -307,9 +307,10 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .ce-prop { display: grid; gap: var(--s2); padding: var(--s3) 0; border-top: var(--bw) solid var(--rule); }
 .ce-prop:last-child { border-bottom: var(--bw) solid var(--rule); }
 .ce-prop-head { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; align-items: first baseline; margin-left: -2em; }
-.ce-prop-head > :nth-child(3) { padding-left: var(--s4); }
+.ce-estat { padding-left: var(--s4); }
 .ce-num { font: 600 var(--fs-18) var(--font-course); color: var(--ink); }
-.ce-prop-label { font-weight: 500; }
+.ce-prop-label { margin: 0; font: 500 var(--fs-16)/var(--lh-ui) var(--font-ui); }
+.ce-resultat:empty { display: none; }
 .ce-cert, .ce-paths { display: grid; gap: var(--s2); }
 .ce-row-label { flex: 0 0 10rem; color: var(--ink-2); font-size: var(--fs-14); }
 .ce-paths .ce-row { flex-wrap: nowrap; gap: var(--s1); }
@@ -323,17 +324,21 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .ce-resum { margin: var(--s4) 0; font-weight: 500; color: var(--green); }
 .ce-bar { overflow: hidden; border-top: var(--bw) solid var(--rule); background: var(--sheet); padding: var(--s3) 0; }
 .ce-bar-in { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.ce-bar-in > [aria-disabled="true"] { background: var(--tint-2); border-color: transparent; color: var(--ink-2); cursor: default; }
 .ce-status { flex: 1; min-width: 0; color: var(--ink-2); }
 .ce-dock-tools { margin-left: auto; }
 .ce-work.dock-open .ce-dock-tools { display: none; }
 @media (max-width: 900px) { .ce-work.dock-open .ce-dock-tools { display: block; } }
 @media (min-width: 901px) { .ce-work .vz-stage { min-height: clamp(260px, 44dvh, 420px); } }
 @media (max-width: 640px) {
+  .ce-status { order: -1; flex: 1 0 100%; }
+  .ce-bar-in { gap: var(--s1) var(--s2); }
+  .ce-bar-in .btn { padding: 0 var(--s3); }
   .ce-input { width: 9rem; }
   .ce-funcio { grid-template-columns: 10px minmax(0, 1fr); }
   .ce-funcio > .ce-label { grid-column: 1 / -1; }
   .ce-prop-head { margin-left: 0; grid-template-columns: 2em minmax(0, 1fr); }
-  .ce-prop-head > :nth-child(3) { grid-column: 2; padding: var(--s1) 0 0; }
+  .ce-estat { grid-column: 2; padding: var(--s1) 0 0; }
   .ce-paths .ce-row { flex-wrap: wrap; }
   .ce-row-label { flex: 1 0 100%; }
 }

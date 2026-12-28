@@ -11,10 +11,11 @@
 (() => {
   const PAIR = ["x", "y"];
   const MODES = [["nivells", "Nivells"], ["limit", "Límit"], ["derivades", "Derivades"], ["extrems", "Extrems"]];
+  const times = (m, power) => ({ 0: "0", 1: power, "-1": `-${power}` })[m] ?? `${m}*${power}`;
   const FAMILIES = [
-    { id: "recta", label: "Recta", at: (t, m) => [t, m * t], x: "t", y: (m) => `${m}*t` },
-    { id: "parabola", label: "Paràbola", at: (t, m) => [t, m * t * t], x: "t", y: (m) => `${m}*t^2` },
-    { id: "parabola2", label: "x = m·y²", at: (t, m) => [m * t * t, t], x: (m) => `${m}*t^2`, y: "t" },
+    { id: "recta", label: "Recta", at: (t, m) => [t, m * t], x: "t", y: (m) => times(m, "t") },
+    { id: "parabola", label: "Paràbola", at: (t, m) => [t, m * t * t], x: "t", y: (m) => times(m, "t^2") },
+    { id: "parabola2", label: "x = m·y²", at: (t, m) => [m * t * t, t], x: (m) => times(m, "t^2"), y: "t" },
   ];
   const NOTE = "El càlcul és numèric: orienta, no demostra.";
   const REGION_TEXT = { "màxim": "màxim", "mínim": "mínim", suprem: "suprem (no s'assoleix)", "ínfim": "ínfim (no s'assoleix)" };
@@ -118,6 +119,8 @@
     // only f itself is on offer (its values, curves and graph on a path), and nothing computed from its limits or its
     // derivatives. api.set({ reveal }) changes it when the exercise ends or another one starts.
     let revealMode = opts.reveal || "free";
+    // Buttons of the host. One with `path: true` is about the path on screen: it shows only while there is one.
+    const hostActions = (opts.actions || []).map((act) => ({ act, b: button(act.label, () => act.run({ ...cite(), state: api.state() })) }));
     const working = () => revealMode === "work";
     let alive = true, frame = 0, inputTimer = 0;
 
@@ -256,7 +259,10 @@
       if (has("pieces")) S.pieces = o.pieces;
       if (has("mapPieces") || has("map") || has("f")) S.mapPieces = o.mapPieces || null;
       if (has("paths")) S.paths = o.paths;
-      if (has("bound")) S.bound = o.bound;
+      if (has("bound")) {  // a bound that arrives is what the strip has to show, and one that goes leaves nothing to
+        if (!S.bound !== !o.bound) S.tail = o.bound ? "fita" : "quotient";
+        S.bound = o.bound;
+      }
       if (has("direction") && o.direction) S.dir = Math.atan2(o.direction[1], o.direction[0]);
       if (has("levels") && o.levels?.length) { S.levelsAsked = o.levels; S.levelText = o.levels.map((v) => pl(v, 4)).join("; "); }
       if (has("constraints")) { S.consText = (o.constraints || []).join("\n"); el.cons.value = S.consText; }
@@ -463,7 +469,11 @@
         return o;
       }
       if (m === "regio") { o.handles.push({ id: "point", p: S.p, kind: "point" }); return o; }
-      if (!F) { return o; }
+      const hostPaths = (a) => (S.paths || []).forEach((p, i) => o.paths.push({ pts: hostPath(p, a), dash: i && !p.name ? [7, 5] : [], label: p.name || String(i + 1) }));
+      if (!F) {  // no function yet, or not one: what the host draws is there all the same
+        if (S.a) hostPaths(S.a);
+        return o;
+      }
       const v = F(...S.p);
       if (m === "nivells") {
         if (Number.isFinite(v)) o.levelAt = v;
@@ -471,7 +481,7 @@
         o.handles.push({ id: "point", p: S.p, kind: "point" });
       } else if (m === "limit") {
         const a = limitPoint();
-        (S.paths || []).forEach((p, i) => o.paths.push({ pts: hostPath(p, a), dash: i && !p.name ? [7, 5] : [], label: p.name || String(i + 1) }));
+        hostPaths(a);
         if (S.own) {
           o.paths.push({ pts: ownPath(a, 8), label: S.paths?.length ? "" : "" });
           o.handles.push({ id: "path", p: pathHandle(a), kind: "ink", r: 7 });
@@ -745,6 +755,7 @@
 
     function readout() {
       const m = currentMode();
+      for (const { act, b } of hostActions) if (act.path) b.hidden = !(m === "limit" && S.own && S.F);  // there is no path on screen
       let t = "";
       if (S.kind === "none") t = currentMode() === "regio" ? regionText() : "Escriu una funció de x i y.";
       else if (m === "canvi") t = mapText();
@@ -752,7 +763,7 @@
       else {
         const p = S.mode === "limit" ? limitPoint() : S.p, v = S.F(...p);
         if (m === "limit") {
-          t = S.own ? pathText(p) : S.paths?.length ? hostText(p) : "";
+          t = [S.own && pathText(p), S.paths?.length && hostText(p)].filter(Boolean).join("  ·  ");
         } else if (m === "nivells") t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
         else if (m === "derivades") {
           t = `f${point2(p)} ${Number.isFinite(v) ? `≈ ${txt(v)}` : "no està definida"}`;
@@ -1200,10 +1211,7 @@
     };
 
     /* host buttons */
-    for (const act of opts.actions || []) {
-      const b = button(act.label, () => act.run({ ...cite(), state: api.state() }));
-      el.actions.append(b);
-    }
+    for (const { b } of hostActions) el.actions.append(b);
     const ro = new ResizeObserver(() => schedule(() => { stage(); bar(); map.resize(); surface.resize(); }));
     ro.observe(root);
     const onWindow = () => schedule(() => { map.resize(); map2.resize(); surface.resize(); });

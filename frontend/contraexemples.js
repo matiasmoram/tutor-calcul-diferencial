@@ -38,6 +38,8 @@ function ceTanca() {
   CE.plot = null;
   CE.dock?.destroy();
   CE.dock = null;
+  CE.repte = null;  // a check still running has nowhere to be shown
+  CE.resultat = null;
   const root = $("#view-contraexemples");
   root.className = root.className.replace(/\bwork\b|\bce-work\b|\bce-buit\b|\bdock-open\b/g, "").trim();
   if (!/\bpage\b/.test(root.className)) root.classList.add("page", "errades");
@@ -75,7 +77,15 @@ function ceSaveDraft() {
   try { sessionStorage.setItem(ceDraftKey(CE.repte.id), JSON.stringify(CE.entrada)); } catch { /* storage unavailable */ }
 }
 function ceLoadDraft(id) {
-  try { return JSON.parse(sessionStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
+  // Only what has the shape of an answer: a draft of an older version of the page must not break this one.
+  let d;
+  try { d = JSON.parse(sessionStorage.getItem(ceDraftKey(id)) || "null"); } catch { return null; }
+  if (typeof d?.funcio !== "string" || typeof d.valor !== "string") return null;
+  const text = (v) => (typeof v === "string" ? v : "");
+  const certificats = Object.fromEntries(Object.entries(d.certificats || {}).map(([prop, c]) => [prop, {
+    camins: [0, 1].map((i) => ({ x: text(c?.camins?.[i]?.x), y: text(c?.camins?.[i]?.y) })),
+    fita: text(c?.fita), direccio: { u: text(c?.direccio?.u), w: text(c?.direccio?.w) }, parcial: c?.parcial === "y" ? "y" : "x" }]));
+  return { funcio: d.funcio, valor: d.valor, certificats };
 }
 
 function ceCert(prop) {
@@ -119,13 +129,8 @@ function ceRetira() {
   // A verdict is about the text that was sent. Once the text is another one there is no verdict: nothing of it stays, nor
   // the solution that passing had opened.
   if (!CE.resultat) return;
-  const superat = CE.resultat.superat;
   CE.resultat = null;
-  const root = $("#view-contraexemples");
-  root.querySelectorAll(`.ce-verdict, .ce-paraula, .ce-resum, .ce-invalida${superat ? ", .ce-exemple" : ""}`).forEach((n) => n.remove());
-  root.querySelectorAll(".ce-prop").forEach((n) => n.classList.remove("right", "wrong"));
-  $("#ce-seguent")?.remove();
-  $("#ce-comprova").classList.add("primary");
+  cePinta();
   $("#ce-status").textContent = CE_CANVIAT;
 }
 
@@ -148,7 +153,7 @@ function ceLectura(parts, inputs) {
 
 function cePaths(cert, n, prop) {
   return el("div", { class: "ce-paths" }, ...cert.camins.slice(0, n).map((p, i) => el("div", { class: "ce-row", "data-cami": String(i) },
-    math(el("span", { class: "ce-row-label", text: i ? "Camí 2, si cal: $(x(t),y(t))=$" : "Camí 1: $(x(t),y(t))=$" })),
+    math(el("span", { class: "ce-row-label", text: `Camí ${i + 1}: $(x(t),y(t))=$` })),
     ceInput("$($", p.x, (v) => { p.x = v; }, { "aria-label": `Camí ${i + 1}, x(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.x` }),
     ceInput("$,$", p.y, (v) => { p.y = v; }, { "aria-label": `Camí ${i + 1}, y(t)`, "data-prop": prop, "data-camp": `${prop}.${i}.y` }),
     math(el("span", { text: "$)$" })))));
@@ -199,7 +204,7 @@ function ceSenseCertificat(prop) {
 
 function ceSeguent(v, prop) {
   // What the student can do now. "Not proved" is about the certificate, "does not hold" about the function.
-  if (v.estat === "falla") return "Canvia $f$: amb aquesta la propietat és falsa, sigui quin sigui el certificat.";
+  if (v.estat === "falla") return `Canvia $f$: amb aquesta la propietat és falsa${prop.certificat === "cap" ? "" : ", posis el certificat que posis"}.`;
   if (v.estat === "plausible") return "Compta per superar el repte. Per estar-ne segur, demostra-ho tu a mà.";
   if (v.estat !== "indeterminat" || ceSenseCertificat(prop)) return "";  // nothing written yet: the reason says it
   return prop.certificat === "cap"
@@ -230,7 +235,6 @@ function ceParaula(v, prop) {
   if (!v || v.funcio_invalida) return prop.certificat === "cap" ? el("span", { class: "ce-help", text: "Es comprova sola" }) : null;
   const [cls, label, title] = CE_ESTATS[v.estat] || CE_ESTATS.indeterminat;
   const word = verdicte(cls, label);
-  word.classList.add("ce-paraula");
   if (title) word.title = title;
   return word;
 }
@@ -254,39 +258,33 @@ function ceSeguentRepte() {
 }
 
 function ceRender() {
+  // The sheet of the challenge, without results: cePinta() writes them in their places, now and after every check, so that
+  // the fields, the folds and the plot stay as the student left them.
   const r = CE.repte;
-  const res = CE.resultat;
   const root = $("#view-contraexemples");
   // A workspace: the sheet, and the plot in the dock beside it.
   root.className = "work ce-work";
   workspace(true);
-  const invalida = res?.veredictes.find((v) => v.funcio_invalida);
-  const cas = (value, set, attrs, quan) => {
-    const camp = ceInput("", value, set, attrs);
-    return el("div", { class: "ce-cas" }, camp, math(el("span", { class: "ce-quan", text: quan })));
-  };
+  const cas = (value, set, attrs, quan) => el("div", { class: "ce-cas" }, ceInput("", value, set, attrs), math(el("span", { class: "ce-quan", text: quan })));
   const funcio = el("div", { class: "ce-funcio" },
     math(el("span", { class: "ce-label", text: "$f(x,y)=$" })), ceClau(),
     el("div", { class: "ce-casos" },
-      cas(CE.entrada.funcio, (v) => { CE.entrada.funcio = v; }, { placeholder: "x^2 + y^2", class: "field ce-input wide", "aria-label": "f(x,y) fora de l'origen", "data-camp": "funcio" }, "si $(x,y)\\neq(0,0)$"),
+      cas(CE.entrada.funcio, (v) => { CE.entrada.funcio = v; }, { placeholder: "p. ex. x^2 + y^2", class: "field ce-input wide", "aria-label": "f(x,y) fora de l'origen", "data-camp": "funcio" }, "si $(x,y)\\neq(0,0)$"),
       cas(CE.entrada.valor, (v) => { CE.entrada.valor = v; }, { class: "field ce-input short", "aria-label": "f(0,0)", "data-camp": "valor" }, "si $(x,y)=(0,0)$")));
-  const props = r.propietats.map((p, i) => el("article", {
-    class: `ce-prop${res && !invalida ? (["ok", "plausible"].includes(res.veredictes[i]?.estat) ? " right" : " wrong") : ""}`, "data-prop": p.id },
-  el("div", { class: "ce-prop-head" },
-    el("span", { class: "ce-num", text: String(i + 1) }),
-    math(el("span", { class: "ce-prop-label", text: p.etiqueta })),
-    ceParaula(res?.veredictes[i], p)),
-  ceCertificate(p),
-  ceVerdict(res?.veredictes[i], p)));
+  const props = r.propietats.map((p, i) => el("article", { class: "ce-prop", "data-prop": p.id, "aria-labelledby": `ce-nom-${i} ce-estat-${i}` },
+    el("div", { class: "ce-prop-head" },
+      el("span", { class: "ce-num", text: String(i + 1) }),
+      math(el("h2", { class: "ce-prop-label", id: `ce-nom-${i}`, text: p.etiqueta })),
+      el("span", { class: "ce-estat", id: `ce-estat-${i}` })),
+    ceCertificate(p),
+    el("div", { class: "ce-resultat" })));
 
-  // One next step: once passed, the next challenge.
-  const seguent = res?.superat ? ceSeguentRepte() : null;
-  const comprova = el("button", { type: "button", class: `btn${seguent ? "" : " primary"}`, id: "ce-comprova", text: "Comprova" });
+  const comprova = el("button", { type: "button", class: "btn", id: "ce-comprova", text: "Comprova" });
   comprova.addEventListener("click", ceComprova);
   const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), ceNotes(r, math(el("p", { text: r.pista }))));
   const ajuda = el("details", { class: "ce-more ce-ajuda" }, el("summary", { text: "Com s'escriu i com es comprova" }), el("ul", {}, ...CE_AJUDA.map((s) => math(el("li", { text: s })))));
 
-  const sheet = el("section", { class: "work-sheet ce-sheet" },
+  root.replaceChildren(el("section", { class: "work-sheet ce-sheet" },
     el("div", { class: "ce-scroll" },
       el("div", { class: "work-col ce-col" },
         el("header", { class: "ce-head" },
@@ -294,21 +292,49 @@ function ceRender() {
           ceNotes(r, math(el("p", { class: "ce-enunciat course", text: r.enunciat }))),
           ceTheoryChips(r.teoria, "Teoria:")),
         el("section", { class: "ce-form" }, funcio, ceLectura(() => [["f(x,y)", CE.entrada.funcio, ["x", "y"]]], funcio),
-          el("p", { class: "ce-error", id: "ce-error", role: "alert" }),
-          invalida ? math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))) : null, ajuda),
+          el("p", { class: "ce-error", id: "ce-error", role: "alert" }), el("div", { id: "ce-invalida" }), ajuda),
         el("div", { class: "ce-props" }, ...props),
-        res?.superat ? ceResum(res) : null,
+        el("div", { id: "ce-resum" }),
         pista,
-        ceExemple(res?.exemple || r.exemple, !!res?.superat))),
-    el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, seguent ? el("a", { class: "btn primary", id: "ce-seguent", href: `#/contraexemples/${seguent.id}`, text: "Repte següent" }) : null, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));
-
-  // replaceChildren() would turn a null into the text "null".
-  root.replaceChildren(sheet);
+        el("div", { id: "ce-exemple" }))),
+    el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, comprova, el("a", { class: "btn primary", id: "ce-seguent", hidden: "" }), el("span", { class: "ce-status", id: "ce-status", role: "status" })))));
   root.querySelectorAll("[data-prop]").forEach((n) => n.addEventListener("focusin", () => {
     const id = n.closest("[data-prop]").dataset.prop;
     if (CE.activa !== id) { CE.activa = id; cePlot(true); }
   }));
+  root.querySelectorAll("input").forEach((n) => n.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ceComprova(); }
+  }));
+  cePinta();
   ceDock(root);
+}
+
+function cePinta() {
+  // What the last check said (CE.resultat), or nothing: every place of a result is written here and only here.
+  const r = CE.repte, res = CE.resultat;
+  const posa = (node, ...kids) => node.replaceChildren(...kids.filter(Boolean));
+  $("#view-contraexemples").querySelectorAll(".ce-prop").forEach((n, i) => {
+    const p = r.propietats[i], v = res?.veredictes[i];
+    n.classList.toggle("wrong", v?.estat === "falla" && !v.funcio_invalida);
+    posa(n.querySelector(".ce-estat"), ceParaula(v, p));
+    posa(n.querySelector(".ce-resultat"), ceVerdict(v, p));
+  });
+  const invalida = res?.veredictes.find((v) => v.funcio_invalida);
+  posa($("#ce-invalida"), invalida && math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))));
+  posa($("#ce-resum"), res?.superat && ceResum(res));
+  const exemple = $("#ce-exemple"), superat = String(!!res?.superat);
+  if (exemple.dataset.superat !== superat) {  // the same one stays as the reader left it
+    exemple.dataset.superat = superat;
+    posa(exemple, ceExemple(res?.exemple || r.exemple, !!res?.superat));
+  }
+  // One next step: to check or, once passed, the next challenge.
+  const seguent = $("#ce-seguent");
+  seguent.hidden = !res?.superat;
+  $("#ce-comprova").classList.toggle("primary", !res?.superat);
+  if (!res?.superat) return;
+  const repte = ceSeguentRepte();
+  seguent.setAttribute("href", repte ? `#/contraexemples/${repte.id}` : "#/contraexemples");
+  seguent.textContent = repte ? "Repte següent" : "Torna a la llista";
 }
 
 /* ---------- the plot ---------- */
@@ -316,7 +342,7 @@ function ceRender() {
 function ceDock(root) {
   if (typeof createDock !== "function" || typeof mountVisual !== "function") return;
   CE.dock = createDock({ host: root, storageKey: "amplada-dock", tabs: [{ id: "grafic", label: "Gràfic", mount: (panel) => {
-    CE.plot = mountVisual(panel, { ...cePlotOptions(), compact: true, readOnly: true, reveal: "never", actions: ceAmbCami() ? [{ id: "cami", label: "Fes servir aquest camí", run: ceUsaCami }] : [] });
+    CE.plot = mountVisual(panel, { ...cePlotOptions(), compact: true, readOnly: true, reveal: "never", actions: ceAmbCami() ? [{ id: "cami", path: true, label: "Fes servir aquest camí", run: ceUsaCami }] : [] });
     return () => { CE.plot?.destroy(); CE.plot = null; };
   } }] });
   // Open beside the sheet on a wide screen; on a phone the student opens it.
@@ -337,9 +363,13 @@ function cePerPintar(text, vars) {
   try { Vis.parse(net, { vars, params: false }); return null; } catch { return net || null; }
 }
 
+function ceEsLlegeix(text) {
+  try { ceAst(text, ["x", "y"]); return true; } catch { return false; }
+}
+
 function cePlotOptions() {
   // What the plot shows follows the property the student is working on.
-  $("#view-contraexemples").classList.toggle("ce-buit", !CE.entrada.funcio.trim());  // no plot yet: neither its controls
+  $("#view-contraexemples").classList.toggle("ce-buit", !ceEsLlegeix(CE.entrada.funcio));  // nothing drawn: neither its controls
   const p = ceProp(), c = p ? ceCert(p.id) : null, kind = p?.certificat;
   const valor = ceNumero(CE.entrada.valor) ?? (CE.entrada.valor || null);
   const o = { f: cePerPintar(CE.entrada.funcio, ["x", "y"]), a: [0, 0], fa: valor, mode: "limit", paths: [], bound: null, direction: null };
@@ -350,7 +380,8 @@ function cePlotOptions() {
     o.mode = "derivades";
     if (u != null && w != null && (u || w)) o.direction = [u, w];
   }
-  if (/diferenciable|parcial|direccional/i.test(p?.etiqueta || "") && kind !== "camins") o.mode = "derivades";
+  // The paths and the bound are drawn in the mode of the limit.
+  if (kind === "cap" && /diferenciable|parcial|direccional/i.test(p.etiqueta)) o.mode = "derivades";
   if (CE.repte.varietat) o.paths.push({ ...CE.repte.varietat, name: "M" });  // what the extrema are conditioned to
   return o;
 }
@@ -374,7 +405,8 @@ function ceUsaCami() {
   if (!p || !CE.plot) return;
   const c = ceCert(p.id), path = CE.plot.path(), i = c.camins.findIndex((q) => !q.x.trim() && !q.y.trim());
   const k = i >= 0 ? i : c.camins.length - 1;
-  c.camins[k] = { x: path.x, y: path.y };
+  Object.assign(c.camins[k], { x: path.x, y: path.y });  // the fields write on this very object
+  if (matchMedia("(max-width: 900px)").matches) CE.dock.close({ focus: false });  // it covers the field
   const row = $(`#view-contraexemples [data-prop="${p.id}"] [data-cami="${k}"]`);
   if (row) { const [x, y] = row.querySelectorAll("input"); x.value = path.x; y.value = path.y; y.focus(); y.dispatchEvent(new Event("input", { bubbles: true })); }
   CE.activa = p.id;
@@ -385,9 +417,10 @@ function ceUsaCami() {
 
 function ceResum(res) {
   const fita = res.veredictes.some((v) => v.estat === "plausible" && CE.repte.propietats.find((p) => p.id === v.propietat)?.certificat === "fita");
+  const tots = ceSeguentRepte() ? "" : " Has superat tots els reptes.";
   const text = res.rigoros ? "Repte superat: totes les propietats estan demostrades."
     : `Repte superat, però alguna propietat només és plausible: s'ha comprovat en molts punts i no s'ha demostrat.${fita ? " Per demostrar la fita, escriu $f$ en polars i fita el factor que depèn de $\\theta$." : ""}`;
-  return math(el("p", { class: "ce-resum", text }));
+  return math(el("p", { class: "ce-resum", text: text + tots }));
 }
 
 function ceExemple(ex, superat) {
@@ -511,6 +544,13 @@ function cePayload() {
   return { funcio: ceSympy(CE.entrada.funcio, ["x", "y"], "La funció f(x,y)", "funcio"), valor: ceSympy(CE.entrada.valor || "0", [], "El valor f(0,0)", "valor"), certificats };
 }
 
+function ceEstat(res) {
+  if (res.superat) return "Repte superat";
+  if (res.veredictes.some((v) => v.funcio_invalida)) return "La fórmula no serveix";
+  const n = res.veredictes.flatMap((v, i) => (["ok", "plausible"].includes(v.estat) ? [] : [`la ${i + 1}`]));
+  return `Encara no: ${n.length > 1 ? `falten ${n.slice(0, -1).join(", ")} i ${n.at(-1)}` : `falta ${n[0]}`}`;
+}
+
 async function ceComprova() {
   const r = CE.repte;
   if (CE.enviant === r) return;
@@ -524,36 +564,19 @@ async function ceComprova() {
   ceError(null);
   CE.enviant = r;
   const versio = CE.versio;
-  $("#ce-comprova").disabled = true;
+  // Not `disabled`, which would lose the focus.
+  $("#ce-comprova").setAttribute("aria-disabled", "true");
   $("#ce-status").textContent = "Comprovant… Pot trigar fins a mig minut.";
   try {
     const resultat = await api(`/api/contraexemples/${r.id}/comprova`, { method: "POST", body: JSON.stringify(body) });
+    if (resultat.superat) desaAcabat(ceDraftKey(r.id));  // passed, wherever the student is now
     // Verdicts are indexed by property position: they must never be painted onto another challenge.
     if (CE.repte !== r) return;
     // Nor onto an answer that was edited meanwhile.
     if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
     CE.resultat = resultat;
-    if (resultat.superat) desaAcabat(ceDraftKey(r.id));
-    CE.plot?.destroy();
-    CE.plot = null;
-    CE.dock?.destroy();
-    CE.dock = null;
-    const { scrollTop } = $(".ce-scroll");
-    const camps = () => [...$(".ce-scroll").querySelectorAll("input, select, textarea")];
-    const camp = document.activeElement, n = camps().indexOf(camp);
-    const seleccio = n >= 0 && camp.matches("input[type=text], textarea") ? [camp.selectionStart, camp.selectionEnd] : null;
-    ceRender();
-    // The sheet is a new one: the student goes on where they were, and the bar says how it went.
-    $(".ce-scroll").scrollTop = scrollTop;
-    const ara = camps()[n] || $("#ce-comprova");
-    ara.focus({ preventScroll: true });
-    if (seleccio) ara.setSelectionRange(...seleccio);
-    const be = resultat.veredictes.filter((v) => ["ok", "plausible"].includes(v.estat)).length;
-    const avis = $("#ce-status");
-    // The bar is new too: a screen reader only announces what changes in it once it is there.
-    setTimeout(() => { if (CE.resultat === resultat) avis.textContent = resultat.superat ? "Repte superat"
-      : resultat.veredictes.some((v) => v.funcio_invalida) ? "La fórmula no serveix"
-        : `Encara no: ${be} de ${resultat.veredictes.length} propietats`; }, 100);
+    cePinta();
+    $("#ce-status").textContent = ceEstat(resultat);
   } catch (err) {
     if (CE.repte !== r) return;
     if (CE.versio !== versio) { $("#ce-status").textContent = CE_CANVIAT; return; }
@@ -562,8 +585,7 @@ async function ceComprova() {
   } finally {
     if (CE.enviant === r) {
       CE.enviant = null;
-      const b = $("#ce-comprova");
-      if (b) b.disabled = false;
+      $("#ce-comprova")?.removeAttribute("aria-disabled");
     }
   }
 }

@@ -57,26 +57,78 @@ test("a blank path is sent blank, so that the server numbers the paths as the fo
 /* ---------- a verdict is about the text that was sent ---------- */
 
 const CE = vm.runInThisContext("CE");
-const node = () => ({ textContent: "", disabled: false, removed: false, remove() { this.removed = true; }, classes: new Set(), get classList() { return { add: (c) => this.classes.add(c), remove: (...cs) => cs.forEach((c) => this.classes.delete(c)) }; } });
+const node = (cls = []) => {
+  const classes = new Set(cls);
+  return { textContent: "", hidden: false, dataset: {}, attrs: {}, kids: ["old"], classes,
+    classList: { add: (c) => classes.add(c), contains: (c) => classes.has(c), toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) },
+    replaceChildren(...kids) { this.kids = kids; }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
+};
 
 function page() {
-  // Just enough of a page: the bar, one verdict, and what the code asks for by selector.
-  const status = node(), verdict = node(), word = node(), button = node(), next = node();
-  const found = (s) => [[".ce-verdict", verdict], [".ce-paraula", word]].filter(([c]) => s.includes(c)).map(([, n]) => n);
-  const root = { querySelectorAll: found, querySelector: () => null };
-  globalThis.$ = (s) => ({ "#ce-status": status, "#ce-comprova": button, "#ce-seguent": next, "#view-contraexemples": root })[s] ?? node();
-  Object.assign(CE, { repte: { id: "x", propietats: [] }, entrada: { funcio: "xy", valor: "0", certificats: {} }, resultat: null, enviant: null, plot: null });
-  return { status, verdict, word, button, next };
+  // Just enough of a page: the bar, one property, and what the code asks for by selector.
+  const nodes = {}, word = node(), result = node(), prop = node(["wrong"]);
+  prop.querySelector = (s) => ({ ".ce-estat": word, ".ce-resultat": result })[s];
+  globalThis.$ = (s) => (nodes[s] ??= node());
+  Object.assign($("#view-contraexemples"), { className: "page", querySelectorAll: (s) => (s === ".ce-prop" ? [prop] : []), querySelector: () => null });
+  Object.assign(CE, { reptes: [{ id: "x" }], repte: { id: "x", propietats: [{ id: "p", certificat: "camins" }] }, entrada: { funcio: "xy", valor: "0", certificats: {} }, resultat: null, enviant: null, plot: null, dock: null });
+  return { nodes, word, result, prop, status: $("#ce-status") };
 }
 
-test("any edit withdraws the verdict", () => {
-  const { status, verdict, word, button, next } = page();
-  CE.resultat = { superat: true, veredictes: [] };
+test("any edit withdraws everything the check said", () => {
+  const { nodes, word, result, prop, status } = page();
+  CE.resultat = { superat: true, veredictes: [{}] };
   globalThis.ceCanvi();
   assert.equal(CE.resultat, null);
-  assert.ok(verdict.removed && word.removed && next.removed);
-  assert.ok(button.classes.has("primary"));  // checking is the next step again
+  for (const n of [word, result, nodes["#ce-invalida"], nodes["#ce-resum"], nodes["#ce-exemple"]]) assert.deepEqual(n.kids, []);
+  assert.ok(!prop.classes.has("wrong") && nodes["#ce-seguent"].hidden);
+  assert.ok(nodes["#ce-comprova"].classes.has("primary"));  // checking is the next step again
   assert.match(status.textContent, /torna a comprovar/);
+});
+
+test("a check that arrives once the student has left is not shown, but a pass counts", async () => {
+  page();
+  let answer;
+  const passed = [];
+  globalThis.api = () => new Promise((resolve) => { answer = resolve; });
+  globalThis.desaAcabat = (id) => passed.push(id);
+  const checking = globalThis.ceComprova();
+  globalThis.ceTanca();
+  answer({ superat: true, veredictes: [{}] });
+  await checking;
+  assert.equal(CE.resultat, null);
+  assert.deepEqual(passed, ["ce:x"]);
+});
+
+test("the path taken from the plot can be edited afterwards", () => {
+  page();
+  const typed = globalThis.ceCert("p").camins[0];  // what the fields write on
+  globalThis.matchMedia = () => ({ matches: false });
+  const fields = [node(), node()].map((n) => Object.assign(n, { focus() {}, dispatchEvent() {} }));
+  const $page = globalThis.$;
+  globalThis.$ = (s) => (s.includes("data-cami") ? { querySelectorAll: () => fields } : $page(s));
+  CE.plot = { path: () => ({ x: "t", y: "2*t" }), set() {} };
+  globalThis.ceUsaCami();
+  typed.y = "t^2";
+  assert.equal(globalThis.cePayload().certificats.p.camins[0].y, "t**2");
+  CE.plot = null;
+});
+
+test("a draft that is not an answer is ignored, one that lacks something is completed", () => {
+  const store = {};
+  globalThis.sessionStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  for (const bad of ["{", "{}", "1", '{"funcio":null,"valor":"0"}', '{"funcio":"x"}']) {
+    store["ce:x"] = bad;
+    assert.equal(globalThis.ceLoadDraft("x"), null, bad);
+  }
+  store["ce:x"] = '{"funcio":"x","valor":"0","certificats":{"p":{"fita":"r","camins":[{"x":"t"}]}}}';
+  const { p } = globalThis.ceLoadDraft("x").certificats;
+  assert.deepEqual([p.fita, p.camins.length, p.camins[0].x, p.camins[0].y, p.direccio.u], ["r", 2, "t", "", ""]);
+});
+
+test("the status names what is missing", () => {
+  const v = (...e) => ({ superat: false, veredictes: e.map((estat) => ({ estat })) });
+  assert.equal(globalThis.ceEstat(v("ok", "falla")), "Encara no: falta la 2");
+  assert.equal(globalThis.ceEstat(v("falla", "ok", "indeterminat")), "Encara no: falten la 1 i la 3");
 });
 
 test("a verdict that arrives after an edit is not shown", async () => {
@@ -86,7 +138,7 @@ test("a verdict that arrives after an edit is not shown", async () => {
   const checking = globalThis.ceComprova();
   CE.entrada.funcio = "x";
   globalThis.ceCanvi();
-  answer({ superat: true, veredictes: [] });
+  answer({ superat: true, veredictes: [{}] });
   await checking;
   assert.equal(CE.resultat, null);
   assert.match(status.textContent, /torna a comprovar/);

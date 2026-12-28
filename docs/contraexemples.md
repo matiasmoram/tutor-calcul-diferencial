@@ -23,21 +23,23 @@ computed with sympy.
    «Es llegeix» draws the formula as it was understood, so that `xy/x²+y²` is seen not to be `xy/(x²+y²)`. A formula it
    cannot read is reported at its field and nothing is sent. «Com s'escriu i com es comprova» opens what a certificate
    is, what each status means and the rules of the syntax. A property with nothing to write says «Es comprova sola». The
-   plot shows its controls once there is an $f$ to draw. The fields have no example values (the old ones were answers).
+   plot shows its controls once there is an $f$ to draw. Only the field of $f$ shows an example, a formula that is no answer («p. ex. x^2 + y^2»).
 3. The plot follows the property being edited: the paths typed are drawn (path 2 dashed) with $f$ along them for
    $t\to0^+$; a bound $G(r)$ is drawn against $\sup_{|x|=r}|f-f(0,0)|$ (or $|R|/r$ for differentiability) for
    $0<r\le0.5$, the range the checker samples; a direction is drawn as an arrow. «Fes servir aquest camí» copies the path
-   dragged on the plot into the first empty path of the property. The plot never gives a verdict.
+   dragged on the plot into the first empty path of the property; it shows only while that path is on the plot. The curve
+   $M$ of Tema 6 is drawn even before there is an $f$. The plot never gives a verdict.
 4. Submit. Each property comes back with a status on its own line (Demostrat, Plausible, No es compleix, No demostrat),
    and below it a reason and the
    computations behind it, and what to do next: change $f$ («No es compleix»), or first the certificate («No
    demostrat»). A failed property shows what to review («Repassa:»), leaving out what the top of the sheet links already. A formula that is not a function off the origin is
-   told once, under the formula (`funcio_invalida`). An expression that the server refuses (422) is reported beside its
+   told once, under the formula (`funcio_invalida`). Results are written in their places on the sheet (`cePinta`): the
+   fields, the open folds and the plot stay as the student left them, and the bar says which properties are missing. An expression that the server refuses (422) is reported beside its
    own field, which takes the focus: the error names it in `camp`. Any edit withdraws the verdicts, also of a check still
    running. Verdicts are painted only on the challenge they were asked for; a draft of every challenge stays in the
    browser tab (`sessionStorage`).
 5. Once every property passes, «Una solució» shows the authored example, written as mathematics, with its explanation,
-   and the primary button becomes «Repte següent»: the next challenge of the list that is not passed.
+   and the primary button becomes «Repte següent»: the next challenge of the list that is not passed, or «Torna a la llista» when all are.
 
 ## Properties and certificates
 

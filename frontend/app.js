@@ -558,7 +558,8 @@ function theoryPopup(title, items) {
   dlg.replaceChildren(
     el("div", { class: "dialog-head" }, el("h2", { id: "theory-dialog-title" }, math(el("span", { text: title }))), close),
     el("div", { class: "dialog-body course" }, ...items.map((it) => cartaTeoria(it, items.length === 1))));
-  if (!dlg.open) dlg.showModal();  // a citation inside the dialog takes its place
+  if (!dlg.open) dlg.showModal();
+  else close.focus();  // a citation inside the dialog took its place, and the focus with it
 }
 
 function openTheory(title, items) {

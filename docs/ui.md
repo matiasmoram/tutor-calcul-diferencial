@@ -69,7 +69,7 @@ the same look and behaviour on every page. All of it is in `cites.js`.
 - **What stays as text**: the title of the page itself, the text of a row or button that is already a link, an item inside its own
   text, and `resultatReservat`, the result that is the answer key of the work on screen (Troba l'error of a result, Ordena).
 - **In a paragraph to be marked** (`citaMarcable`) it has no address, so that a long press selects its words. Dragging over it
-  selects, and Enter opens it.
+  selects, a double click selects its word, and Enter opens it.
 
 `node --test scripts/frontend/cites.test.mjs` reads the whole course and fails if a citation leads nowhere. If it is a mistake of
 the text, correct the text; if it is not a citation, add it to `AVISOS` in `contingut.mjs` with its reason.

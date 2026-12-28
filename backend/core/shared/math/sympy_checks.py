@@ -18,6 +18,7 @@ times out is "indeterminat".
 import random
 import re
 from collections.abc import Mapping
+from functools import partial
 from typing import Literal
 
 import sympy as sp
@@ -55,6 +56,11 @@ FUNCTIONS: Mapping[str, object] = {
     "cbrt": _cbrt,
     "pi": sp.pi, "E": sp.E, "oo": sp.oo,
 }  # fmt: skip
+# The functions sympy's parser computes even with evaluate=False, which it only passes to the names it knows.
+_UNEVALUATED: Mapping[str, object] = {
+    name: partial(function, evaluate=False)
+    for name, function in (("floor", sp.floor), ("Max", sp.Max), ("Min", sp.Min))
+}
 ALLOWED_NAMES = frozenset(SYMBOLS) | frozenset(FUNCTIONS)
 _CHARACTERS = re.compile(r"^[0-9A-Za-z_+\-*/^().,\s]*$")
 _PARSER_GLOBALS: Mapping[str, object] = {
@@ -102,7 +108,7 @@ def parse(text: str, evaluate: bool = True, exact_decimals: bool = False) -> sp.
     the tree (cheap and bounded: safe outside a worker); `True` also computes it (`9**9**9**9`, `limit(...)`).
     `exact_decimals`: 0.1 is 1/10, the number written, and not a Float, which may be a rounded value: for a function that
     is exactly what was written, where 0.1 + 0.2 - 0.3 has to be 0."""
-    text = (text or "").strip()
+    text = " ".join((text or "").split())  # after a line break sympy's parser reads nothing
     if not text:
         raise InvalidExpression("expressió buida")
     if len(text) > MAX_LENGTH:
@@ -113,15 +119,18 @@ def parse(text: str, evaluate: bool = True, exact_decimals: bool = False) -> sp.
         if name not in ALLOWED_NAMES:
             raise InvalidExpression(f"nom no permès «{name}» (permesos: {', '.join(sorted(ALLOWED_NAMES))})")
     try:
-        return parse_expr(
+        expr = parse_expr(
             text,
-            local_dict=dict(SYMBOLS) | dict(FUNCTIONS),
+            local_dict=dict(SYMBOLS) | dict(FUNCTIONS) | ({} if evaluate else dict(_UNEVALUATED)),
             global_dict=dict(_PARSER_GLOBALS),
             transformations=(*standard_transformations, convert_xor, *([rationalize] if exact_decimals else [])),
             evaluate=evaluate,
         )
     except Exception as e:  # sympy raises many types on malformed input
         raise InvalidExpression(f"no s'ha pogut interpretar «{text}» ({type(e).__name__})") from e
+    if not isinstance(expr, sp.Expr):  # "x, y" is a pair, and "sin" a function without its argument
+        raise InvalidExpression(f"«{text}» no és una fórmula: hi sobra una coma o hi falta un argument")
+    return expr
 
 
 def equal(a: sp.Expr, b: sp.Expr) -> bool | None:

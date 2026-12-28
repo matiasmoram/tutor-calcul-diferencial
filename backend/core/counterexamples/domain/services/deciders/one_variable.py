@@ -14,7 +14,7 @@ from core.counterexamples.domain.services.deciders.cross_check import (
 )
 from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
 from core.counterexamples.domain.services.deciders.numeric import value_at
-from core.counterexamples.domain.services.deciders.signs import value_range
+from core.counterexamples.domain.services.deciders.signs import never_negative, value_range
 
 
 @dataclass(frozen=True)
@@ -125,10 +125,54 @@ def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
 
 
 def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
+    found = _whole_limit(expr, var, side)
+    # For atan(1/(h^2 (a^2 + b^2))) sympy gives logarithms of i.
+    if found.exists is None or (found.value is not None and found.value.has(sp.I)):
+        return _limit_from_the_parts(expr, var, side) or found
+    return found
+
+
+def _limit_from_the_parts(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
+    """The limit of a sum, a product, a power or an arctangent from those of what it is made of; None when one of them is not
+    known, or they do not give it (0 times oo)."""
+    if isinstance(expr, sp.Mul):  # (h atan(1/h^2) + h)/h, term by term
+        expanded = sp.expand_mul(expr)
+        assert isinstance(expanded, sp.Expr)
+        expr = expanded
+    if isinstance(expr, (sp.Add, sp.Mul)):
+        limits = [_limit(a, var, side) for a in expr.args]  # type: ignore[arg-type]
+        values = [found.value for found in limits if found.value is not None]
+        if len(values) == len(limits):
+            return Limit(True, sp.simplify(expr.func(*values)))
+        return _infinite_product(limits) if isinstance(expr, sp.Mul) else None
+    if isinstance(expr, sp.atan):
+        inside = _limit(expr.args[0], var, side)  # type: ignore[arg-type]
+        if inside.towards is not None:
+            return Limit(True, sp.pi / 2 if inside.towards == sp.oo else -sp.pi / 2)
+        return None if inside.value is None else Limit(True, sp.simplify(sp.atan(inside.value)))
+    if isinstance(expr, sp.exp):
+        return _exponential(_limit(expr.args[0], var, side))  # type: ignore[arg-type]
+    if isinstance(expr, sp.Pow) and never_negative(expr.base):
+        return _exponential(_limit(expr.exp * sp.log(expr.base), var, side))
+    return None
+
+
+def _infinite_product(limits: list[Limit]) -> Limit | None:
+    """p log(t), with p > 0, tends to -oo however small p is; the numbers do not show it."""
+    factors = [found.value if found.value is not None else found.towards for found in limits]
+    signs_of_all = [None if f is None else _sign(_generic(f)) for f in factors]
+    if None in signs_of_all:
+        return None
+    return Limit(False, towards=math.prod(s for s in signs_of_all if s is not None) * sp.oo)
+
+
+def _whole_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
     if (exact := _rational_limit(expr, var, side)) is not None:
         return exact
-    if isinstance(expr, sp.exp) and (exact := _exponential(expr.args[0], var, side)) is not None:  # type: ignore[arg-type]
-        return exact
+    if isinstance(expr, sp.exp):
+        inside = _rational_limit(expr.args[0], var, side)  # type: ignore[arg-type]
+        if inside is not None and (exact := _exponential(inside)) is not None:
+            return exact
     if (value := _by_continuity(expr, var)) is not None:
         return Limit(True, sp.simplify(value))
     if _squeezed_to_zero(expr, var, side):
@@ -181,13 +225,12 @@ def _squeezed_to_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> bool:
     return bool(bounded) and _limit(expr / sp.Mul(*bounded), var, side).value == 0
 
 
-def _exponential(u: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
-    """The limit of exp(u) from that of a rational u; None when that one is not known."""
-    inside = _rational_limit(u, var, side)
-    if inside is None or (inside.value is None and inside.towards is None):
-        return None
+def _exponential(inside: Limit) -> Limit | None:
+    """The limit of exp(u) from that of u; None when that one is not known."""
     if inside.value is not None:
         return Limit(True, sp.simplify(sp.exp(inside.value)))
+    if inside.towards is None:
+        return None
     return Limit(True, sp.Integer(0)) if inside.towards == -sp.oo else Limit(False, towards=sp.oo)
 
 

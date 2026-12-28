@@ -550,6 +550,17 @@ def test_an_infinite_limit_has_a_sign_only_when_both_sides_agree() -> None:
     assert limit(sp.floor(T) / T, T).towards is None  # 0 on one side, oo on the other
 
 
+def test_a_limit_from_those_of_its_parts() -> None:
+    a, b = sp.Dummy("a", real=True), sp.Dummy("b", real=True)
+    far = sp.atan(1 / (T**2 * (a**2 + b**2)))
+    assert limit(a * far + b, T).value == sp.pi * a / 2 + b
+    assert limit(sp.Abs(T) ** SMALL, T).value == 0
+    assert limit(SMALL ** sp.Abs(T), T).value == 1
+    assert limit(SMALL * sp.log(T**2), T).towards == -sp.oo
+    # 0 times oo is not decided by its parts.
+    assert limit(T * sp.exp(1 / T**2) * far, T).value is None
+
+
 def test_the_limit_of_an_exponential_is_read_from_its_exponent() -> None:
     m = sp.Dummy("m", real=True)
     assert limit(sp.exp(-((m * T - T**2) ** 2) / T**8), T).value == 0

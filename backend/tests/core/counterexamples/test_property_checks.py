@@ -314,6 +314,26 @@ def test_a_denominator_that_jumps_over_zero_is_not_called_a_hole(function: str, 
     assert verdict("parcials_existeixen", function)[0] == expected
 
 
+@pytest.mark.timeout(20)
+@pytest.mark.parametrize(
+    ("kind", "function", "expected"),
+    [
+        ("direccionals_lineals", "x*atan(1/(x**2+y**2))", "plausible"),  # D_v f = (pi/2) a
+        ("direccionals_lineals", "y*atan(1/(x**2+y**2))+x", "plausible"),
+        ("direccionals_lineals", "Abs(x)*atan(1/(x**2+y**2))", "falla"),
+        ("direccionals_lineals", "(x**2+y**2)*sin(1/(x**2+y**2))+sin(x)+y", "plausible"),
+        # x^0 = 1 and 0^y = 0.
+        ("iterats_diferents", "Abs(x)**Abs(y)", "ok"),
+        ("iterats_diferents", "(x**2)**(y**2)", "ok"),
+        ("iterats_iguals", "(x**2+y**2)**(x**2+y**2)", "ok"),
+        ("iterats_iguals", "Abs(x)**Abs(y)", "falla"),
+    ],
+)
+def test_ordinary_functions_that_sympy_cannot_take_whole(kind: PropertyKind, function: str, expected: str) -> None:
+    status, detail = verdict(kind, function)
+    assert status == expected, detail
+
+
 _ONE = "tan(4*atan(1/5)-atan(1/239))"  # by Machin's formula; sympy cannot tell
 _ACROSS = {"camins": [{"x": "0", "y": "t"}]}
 

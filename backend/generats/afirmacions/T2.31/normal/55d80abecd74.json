@@ -1,0 +1,361 @@
+{
+  "id": "55d80abecd74",
+  "font": "T2.31",
+  "tema": 2,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $(M,d)$ un espai mètric complet i no buit i sigui $f:M\\to M$. Suposem que existeix un enter $q\\geq 1$ tal que la iterada $f^q$ és contractiva. Aleshores $f$ té un únic punt fix i, per a tot $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a aquest punt fix.",
+      "veredicte": "cert",
+      "concepte": "Iterada contractiva",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel teorema del punt fix, $f^q$ té un únic punt fix $x^*$. Com que $f^q(f(x^*))=f(f^q(x^*))=f(x^*)$, el punt $f(x^*)$ també és fix per $f^q$; per unicitat, $f(x^*)=x^*$. A més, qualsevol punt fix de $f$ és fix de $f^q$, de manera que $x^*$ és l'únic punt fix de $f$. Per a cada $r\\in\\{0,\\ldots,q-1\\}$, la subsuccessió $x_{qj+r}=(f^q)^j(f^r(x_0))$ convergeix cap a $x^*$. Com que hi ha un nombre finit de residus $r$, tota la successió $(x_n)$ convergeix cap a $x^*$.",
+      "idees_clau": [
+        "Aplicar el teorema del punt fix a $f^q$.",
+        "Provar que $f(x^*)$ també és fix de $f^q$ i usar-ne la unicitat.",
+        "Descompondre la successió en les $q$ subsuccessions d'índexs congruents mòdul $q$."
+      ],
+      "pista": "Què es pot deduir aplicant el teorema del punt fix a $f^q$, i com es poden agrupar els índexs de la successió segons el seu residu mòdul $q$?",
+      "teoria": [
+        "T2.31"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema del punt fix, h=f^q té un únic punt fix x^*. Com que h(f(x^*))=f(h(x^*))=f(x^*), la unicitat implica f(x^*)=x^*; a més, escrivint n=aq+r, h^a(f^r(x_0)) convergeix a x^* per a cada r.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $(M,d)$ un espai mètric complet i siguin $f,g:M\\to M$ dues funcions contractives amb una mateixa constant $0<k<1$. Suposem que existeix $\\eta\\geq0$ tal que $d(f(x),g(x))\\leq\\eta$ per a tot $x\\in M$. Si $x_f$ i $x_g$ són els punts fixos de $f$ i $g$, respectivament, aleshores $d(x_f,x_g)\\leq\\frac{\\eta}{1-k}$.",
+      "veredicte": "cert",
+      "concepte": "Estabilitat del punt fix",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "El teorema del punt fix garanteix l'existència i la unicitat de $x_f$ i $x_g$. Per la desigualtat triangular i la contractivitat de $f$, $d(x_f,x_g)=d(f(x_f),g(x_g))\\leq d(f(x_f),f(x_g))+d(f(x_g),g(x_g))\\leq k\\,d(x_f,x_g)+\\eta$. Per tant, $(1-k)d(x_f,x_g)\\leq\\eta$. Com que $1-k>0$, obtenim $d(x_f,x_g)\\leq\\frac{\\eta}{1-k}$.",
+      "idees_clau": [
+        "Existència i unicitat dels dos punts fixos pel teorema del punt fix.",
+        "Inserir $f(x_g)$ i aplicar la desigualtat triangular.",
+        "Usar la contractivitat i la cota $d(f(x),g(x))\\leq\\eta$.",
+        "Aïllar el terme $d(x_f,x_g)$."
+      ],
+      "pista": "Què s'obté si, entre $f(x_f)$ i $g(x_g)$, s'insereix el punt intermedi $f(x_g)$?",
+      "teoria": [
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Usant els punts fixos, d(x_f,x_g) és com a màxim d(f(x_f),f(x_g))+d(f(x_g),g(x_g)), que és com a màxim k d(x_f,x_g)+eta. Per tant, (1-k)d(x_f,x_g) és com a màxim eta, i s'obté la fita afirmada.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $f:\\mathbb R\\to\\mathbb R$ una funció amb un únic punt fix $x^*$ i suposem que, per a tot $x_0\\in\\mathbb R$, la successió $x_{n+1}=f(x_n)$ convergeix cap a $x^*$. Aleshores $f$ és contractiva.",
+      "veredicte": "fals",
+      "concepte": "Recíproc del punt fix",
+      "trampa": "reciproc",
+      "contraexemple": "La funció $f(x)=\\arctan(x)$ té $0$ com a únic punt fix i totes les seves iteracions convergeixen a $0$, però no és contractiva a $\\mathbb R$ perquè $\\arctan(x)/x\\to1$ quan $x\\to0$.",
+      "resolucio": "Prenem $f(x)=\\arctan(x)$. Si $x>0$, aleshores $0<\\arctan(x)<x$; si $x<0$, aleshores $x<\\arctan(x)<0$. Això mostra que l'únic punt fix és $0$. Si $x_0>0$, els iterats formen una successió decreixent i positiva; si $x_0<0$, formen una successió creixent i negativa. En tots dos casos convergeixen a un límit $L$ que, per continuïtat, satisfà $L=\\arctan(L)$, i per tant $L=0$. Ara bé, si $f$ fos contractiva amb constant $k<1$, prenent $y=0$ tindríem $|\\arctan(x)|\\leq k|x|$. Com que $\\lim_{x\\to0}\\arctan(x)/x=1$, això és impossible per a qualsevol $k<1$.",
+      "idees_clau": [
+        "$\\arctan(x)$ acosta cada punt no nul a zero",
+        "monotonia i continuïtat permeten identificar el límit dels iterats",
+        "l'únic punt fix és $0$",
+        "el quocient $|\\arctan(x)|/|x|$ tendeix a $1$"
+      ],
+      "pista": "Quina diferència hi ha entre saber cap a on van les iteracions i controlar la distància entre les imatges de dos punts qualssevol?",
+      "teoria": [
+        "T2.17",
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El quocient entre la imatge i l'argument tendeix a u a l'origen",
+          "tipus": "limit",
+          "expressio": "atan(x)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: f(x)=x/(1+|x|) té 0 com a únic punt fix i les magnituds de totes les òrbites decreixen cap a 0. No és contractiva, perquè |f(x)-f(0)|/|x|=1/(1+|x|) tendeix a 1 quan x tendeix a 0, de manera que no existeix cap constant k<1 global.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció tal que $d(f(x),f(y))\\leq d(x,y)$ per a tots $x,y\\in M$. Aleshores $f$ té un únic punt fix i totes les successions d'iteració $x_{n+1}=f(x_n)$ hi convergeixen.",
+      "veredicte": "fals",
+      "concepte": "Cas límit contractiu",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "En $M=\\mathbb R$, la translació $f(x)=x+1$ satisfà $|f(x)-f(y)|=|x-y|$, però no té cap punt fix i les iteracions són $x_n=x_0+n$.",
+      "resolucio": "L'espai $\\mathbb R$ amb la distància usual és complet. Per a $f(x)=x+1$ tenim $|f(x)-f(y)|=|(x+1)-(y+1)|=|x-y|$, de manera que es compleix la desigualtat de l'enunciat. Tanmateix, l'equació de punt fix $x+1=x$ no té cap solució. A més, començant en $x_0$, per inducció s'obté $x_n=x_0+n$, que divergeix cap a $+\\infty$. La constant estrictament menor que $1$ del teorema del punt fix és essencial.",
+      "idees_clau": [
+        "$\\mathbb R$ és complet",
+        "la translació preserva exactament les distàncies",
+        "$x+1=x$ no té solució",
+        "la iteració compleix $x_n=x_0+n$"
+      ],
+      "pista": "Què pot passar quan el factor de contracció és exactament $1$ en lloc de ser estrictament menor que $1$?",
+      "teoria": [
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La translació preserva les distàncies",
+          "tipus": "igualtat",
+          "expressio": "Abs((x+1)-(y+1))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "Abs(x-y)",
+          "estat": "ok",
+          "calculat": "Abs(x - y)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Les iteracions de la translació divergeixen",
+          "tipus": "limit",
+          "expressio": "x+n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "oo",
+          "estat": "ok",
+          "calculat": "oo",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: en l'espai complet M=R, la identitat f(x)=x compleix d(f(x),f(y))=d(x,y), però tots els punts són fixos. Per tant, no hi ha unicitat ni convergència de totes les iteracions cap a un mateix punt.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Tota funció contínua $f:[0,1]\\to[0,1]$ té almenys un punt fix.",
+      "veredicte": "cert",
+      "concepte": "Existència de punt fix",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Definim $g:[0,1]\\to\\mathbb R$ per $g(x)=f(x)-x$. La funció $g$ és contínua, $g(0)=f(0)\\geq0$ i $g(1)=f(1)-1\\leq0$. Si algun d'aquests valors és zero, ja tenim un punt fix. En cas contrari, $g(0)>0>g(1)$ i el teorema del valor intermedi proporciona $c\\in(0,1)$ tal que $g(c)=0$. Així, $f(c)=c$.",
+      "idees_clau": [
+        "considerar la funció auxiliar $g(x)=f(x)-x$",
+        "usar que $f(0)\\geq0$ i $f(1)\\leq1$",
+        "aplicar el teorema del valor intermedi"
+      ],
+      "pista": "Quins signes tenen necessàriament $f(0)-0$ i $f(1)-1$?",
+      "teoria": [
+        "T2.20",
+        "T2.24"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La funció h(x)=f(x)-x és contínua, amb h(0)=f(0) no negativa i h(1)=f(1)-1 no positiva. Pel teorema del valor intermedi, existeix c a [0,1] amb h(c)=0, és a dir, f(c)=c.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $(M,d)$ un espai mètric complet i sigui $f:M\\to M$ una funció tal que $d(f(x),f(y))<d(x,y)$ per a tots els punts diferents $x,y\\in M$. Aleshores $f$ té un únic punt fix i, per a tot $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a aquest punt fix.",
+      "veredicte": "fals",
+      "concepte": "Contracció estricta",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $M=[0,+\\infty)$ amb la distància usual i $f(x)=x+\\frac{1}{x+1}$. Per a $x\\neq y$ es compleix $|f(x)-f(y)|<|x-y|$, però $f$ no té cap punt fix.",
+      "resolucio": "El conjunt $M=[0,+\\infty)$ és tancat en $\\mathbb R$ i, per tant, complet; a més, $f(M)\\subseteq M$. Si $0\\leq x<y$, aleshores $f(y)-f(x)=(y-x)\\left(1-\\frac{1}{(x+1)(y+1)}\\right)$. El factor entre parèntesis pertany a $[0,1)$ i és positiu quan $x<y$; per tant, $0<f(y)-f(x)<y-x$. Així, $|f(x)-f(y)|<|x-y|$ per a $x\\neq y$. Tanmateix, $f(x)-x=\\frac{1}{x+1}>0$ per a tot $x\\in M$, de manera que $f$ no té cap punt fix. La desigualtat estricta punt a punt no proporciona una constant uniforme $k<1$.",
+      "idees_clau": [
+        "$[0,+\\infty)$ és un espai mètric complet.",
+        "La distància disminueix estrictament per a cada parell de punts diferents.",
+        "No existeix cap $x\\geq0$ tal que $f(x)=x$."
+      ],
+      "pista": "On fa servir la demostració del teorema del punt fix la constant $k$, i d'on sortiria aquí?",
+      "teoria": [
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Factorització de la diferència $f(y)-f(x)$",
+          "tipus": "igualtat",
+          "expressio": "(y+1/(y+1))-(x+1/(x+1))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "(y-x)*(1-1/((x+1)*(y+1)))",
+          "estat": "ok",
+          "calculat": "(x - y + (-x + y)*(x + 1)*(y + 1))/((x + 1)*(y + 1))",
+          "detall": ""
+        },
+        {
+          "descripcio": "Desplaçament respecte d'un possible punt fix",
+          "tipus": "igualtat",
+          "expressio": "(x+1/(x+1))-x",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1/(x+1)",
+          "estat": "ok",
+          "calculat": "1/(x + 1)",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: en l'espai complet M=[1,+inf), prenguem f(x)=x+1/x. Si y>x, aleshores f(y)-f(x)=(y-x)(1-1/(xy))<y-x, però f no té cap punt fix perquè f(x)-x=1/x>0.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $(M,d)$ un espai mètric complet, sigui $f:M\\to M$ contractiva amb constant $0<k<1$ i sigui $x^*$ el seu punt fix. Per a $x_0\\in M$, definim $x_{n+1}=f(x_n)$. Aleshores, per a tot $n\\geq0$, es compleix $d(x_n,x^*)\\leq\\frac{k^n}{1-k}d(x_1,x_0)$.",
+      "veredicte": "cert",
+      "concepte": "Error de la iteració",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Per contractivitat iterada, $d(x_{i+1},x_i)\\leq k^i d(x_1,x_0)$. Com que $x_m\\to x^*$, la desigualtat triangular dona $d(x_n,x^*)\\leq\\sum_{i=n}^{\\infty}d(x_{i+1},x_i)$. Per tant, $d(x_n,x^*)\\leq d(x_1,x_0)\\sum_{i=n}^{\\infty}k^i=\\frac{k^n}{1-k}d(x_1,x_0)$.",
+      "idees_clau": [
+        "control geomètric dels increments $d(x_{i+1},x_i)$",
+        "desigualtat triangular entre $x_n$ i el límit",
+        "suma de la sèrie geomètrica"
+      ],
+      "pista": "Pots estimar la distància de $x_n$ al límit sumant totes les distàncies entre iterats consecutius a partir de l'índex $n$?",
+      "teoria": [
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Es té d(x_{j+1},x_j) com a màxim k^j d(x_1,x_0). Sumant des de j=n fins a infinit i usant que x_j convergeix a x^*, resulta d(x_n,x^*) com a màxim k^n d(x_1,x_0)/(1-k).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $M=(0,1)$ amb la distància usual i sigui $f:M\\to M$ una funció contractiva. Aleshores $f$ té un únic punt fix $x^*\\in M$ i, per a tot $x_0\\in M$, la successió definida per $x_{n+1}=f(x_n)$ convergeix cap a $x^*$.",
+      "veredicte": "fals",
+      "concepte": "Completesa i punt fix",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $M=(0,1)$ i $f(x)=x/2$. És contractiva amb constant $1/2$, però el seu únic punt fix possible és $0\\notin M$; a més, $f^n(x_0)=x_0/2^n\\to0$ fora de $M$.",
+      "resolucio": "El conjunt $M=(0,1)$, amb la distància usual, no és complet. La funció $f(x)=x/2$ envia $M$ en $M$ i compleix $|f(x)-f(y)|=\\frac12|x-y|$, de manera que és contractiva. Si $x$ fos un punt fix, tindríem $x/2=x$, és a dir, $x=0$, però $0\\notin M$; per tant, no té cap punt fix a $M$. A més, per a qualsevol $x_0\\in M$, la iteració és $x_n=x_0/2^n$, que convergeix a $0$ en $\\mathbb R$, però no convergeix cap a cap element de $M$.",
+      "idees_clau": [
+        "$(0,1)$ no és complet",
+        "$f(x)=x/2$ és contractiva amb constant $1/2$",
+        "l'equació de punt fix només té la solució $0\\notin M$",
+        "les iteracions convergeixen a un punt exterior a $M$"
+      ],
+      "pista": "On s'utilitza que el límit de la successió de Cauchy pertany al mateix espai mètric?",
+      "teoria": [
+        "T2.30",
+        "T2.31"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La distància entre les imatges és la meitat de la distància inicial",
+          "tipus": "igualtat",
+          "expressio": "Abs(x/2-y/2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "Abs(x-y)/2",
+          "estat": "ok",
+          "calculat": "Abs(x/2 - y/2)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Les iteracions convergeixen a zero en la recta real",
+          "tipus": "limit",
+          "expressio": "x/2**n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: f(x)=x/2 envia (0,1) en (0,1) i és contractiva amb constant 1/2, però el seu únic punt fix algebraic és 0, que no pertany a M. Les iteracions tendeixen a 0 en R i no convergeixen a cap punt de M; la fallada és que (0,1) no és complet.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 30957,
+          "input_tokens": 12822,
+          "output_tokens": 4423,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8749,
+          "input_tokens": 11302,
+          "output_tokens": 1048,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 13274,
+          "input_tokens": 12629,
+          "output_tokens": 1488,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 23257,
+          "input_tokens": 13261,
+          "output_tokens": 3064,
+          "cached_tokens": 12660
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8070,
+          "input_tokens": 11228,
+          "output_tokens": 915,
+          "cached_tokens": 10837
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 3448,
+          "input_tokens": 12073,
+          "output_tokens": 319,
+          "cached_tokens": 10865
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427003.9283564
+}

@@ -1,0 +1,363 @@
+{
+  "id": "f4d8376662c1",
+  "font": "T4.18",
+  "tema": 4,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $n,m\\geq 1$, sigui $G\\subseteq\\mathbb{R}^{n+m}$ un obert connex i sigui $\\Phi:G\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^1$. Si $\\operatorname{rang}(D\\Phi(z))=m$ per a tot $z\\in G$, aleshores, per a cada $c\\in\\Phi(G)$, el conjunt de nivell $\\Phi^{-1}(c)$ és connex.",
+      "veredicte": "fals",
+      "concepte": "Connexió de fibres",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Preneu $G=\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i $\\Phi(x,y)=y$. L'aplicació té rang $1$ arreu, però $\\Phi^{-1}(0)=\\{(x,0):x\\neq 0\\}$ no és connex.",
+      "resolucio": "El conjunt $G=\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és obert i connex, i $\\Phi(x,y)=y$ és de classe $\\mathcal{C}^{\\infty}$. Com que $D\\Phi(x,y)=(0,1)$, té rang $1=m$ en tots els punts de $G$. A més, $0\\in\\Phi(G)$, però $\\Phi^{-1}(0)=\\{(x,0):x<0\\}\\cup\\{(x,0):x>0\\}$. Aquests dos subconjunts són no buits, disjunts i relativament oberts dins la fibra, de manera que la fibra no és connexa.",
+      "idees_clau": [
+        "$\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és obert i connex.",
+        "$D\\Phi=(0,1)$ té rang màxim arreu.",
+        "La fibra de nivell $0$ és l'eix horitzontal sense l'origen.",
+        "Aquesta fibra té dues components connexes."
+      ],
+      "pista": "En quin obert descriu els conjunts de nivell el teorema de redreçament?",
+      "teoria": [
+        "T4.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de $\\Phi(x,y)=y$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de $\\Phi(x,y)=y$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple amb $n=m=1$: prenguem $G=\\{x>0\\}\\cup\\{y>1\\}\\cup\\{y<-1\\}$ i $\\Phi(x,y)=x$. L'obert $G$ és connex i $\\operatorname{rang}D\\Phi=1$ arreu, però $\\Phi^{-1}(-1)=\\{(-1,y):y>1\\}\\cup\\{(-1,y):y<-1\\}$ no és connex.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $\\Phi:\\mathbb{R}^{n+m}\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^r$, amb $r\\geq1$, i suposem que $\\operatorname{rang}(D\\Phi(z))=m$ per a tot $z\\in\\mathbb{R}^{n+m}$. Aleshores existeix un difeomorfisme global $g:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ de classe $\\mathcal{C}^r$ tal que $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in\\mathbb{R}^n\\times\\mathbb{R}^m$.",
+      "veredicte": "fals",
+      "concepte": "Redreçament global",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Per a $n=m=1$, preneu $\\Phi(x,y)=e^x$. Té rang $1$ en tot punt, però la seva imatge és $(0,\\infty)$ i no pot convertir-se globalment en la projecció sobre $\\mathbb{R}$.",
+      "resolucio": "La funció $\\Phi(x,y)=e^x$ és de classe $\\mathcal{C}^{\\infty}$ i $D\\Phi(x,y)=(e^x,0)$ té rang $1$ en tot punt perquè $e^x>0$. Si existís un difeomorfisme global $g$ amb $(\\Phi\\circ g)(u,v)=v$, prenent qualsevol $v<0$ obtindríem $\\Phi(g(u,v))=v<0$. Això és impossible, ja que $\\Phi$ només pren valors positius. El rang màxim garanteix el redreçament local, però no el global.",
+      "idees_clau": [
+        "Verificar que el rang és $1$ a tot arreu.",
+        "Observar que la imatge de $\\Phi$ és $(0,\\infty)$.",
+        "La projecció global pren tots els valors reals."
+      ],
+      "pista": "Quina restricció imposaria la identitat $\\Phi\\circ g(u,v)=v$ sobre la imatge global de $\\Phi$?",
+      "teoria": [
+        "T4.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de la component $e^x$",
+          "tipus": "igualtat",
+          "expressio": "diff(exp(x),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "exp(x)",
+          "estat": "ok",
+          "calculat": "exp(x)",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Per a $n=m=1$, sigui $\\Phi(x,y)=e^y$, que té rang $1$ arreu però no és exhaustiva sobre $\\mathbb R$. Si existís aquest $g$ global, $\\Phi\\circ g(u,v)=v$ implicaria que $\\Phi$ és exhaustiva, contradicció.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $n,m\\geq 1$, sigui $G\\subseteq\\mathbb{R}^n\\times\\mathbb{R}^m$ obert, sigui $\\Phi:G\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^1$ i sigui $a=(a_x,a_y)\\in G$. Si $\\operatorname{rang}(D\\Phi(a))=m$, aleshores existeixen un entorn obert $\\Omega\\subseteq\\mathbb{R}^n$ de $a_x$, un entorn obert $W\\subseteq G$ de $a$ i una funció $\\varphi:\\Omega\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^1$ tals que $\\{(x,y)\\in W:\\Phi(x,y)=\\Phi(a)\\}=\\{(x,\\varphi(x)):x\\in\\Omega\\}$.",
+      "veredicte": "fals",
+      "concepte": "Variables dependents",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Per a $n=m=1$, preneu $G=\\mathbb{R}^2$, $\\Phi(x,y)=x$ i $a=(0,0)$. La diferencial té rang $1$, però el nivell $\\Phi=0$ és una recta vertical i no és la gràfica de $y$ com a funció de $x$.",
+      "resolucio": "La funció $\\Phi(x,y)=x$ és de classe $\\mathcal{C}^{\\infty}$ i $D\\Phi(0,0)=(1,0)$, de manera que té rang $1=m$. El nivell de $\\Phi(a)=0$ és la recta $x=0$. Si existissin $\\Omega$, $W$ i $\\varphi$ com a l'enunciat, com que $\\Omega$ és un entorn de $0$, contindria algun $x\\neq 0$. Aleshores $(x,\\varphi(x))$ pertanyeria al conjunt de nivell, però $\\Phi(x,\\varphi(x))=x\\neq 0$, contradicció. El rang màxim només garanteix que algun menor de mida $m$ és invertible, no necessàriament el corresponent a les variables $y$.",
+      "idees_clau": [
+        "$D\\Phi=(1,0)$ té rang màxim.",
+        "El nivell $\\Phi=0$ és la recta vertical $x=0$.",
+        "Una recta vertical no és localment la gràfica de $y$ sobre un entorn obert de $x=0$."
+      ],
+      "pista": "Quines columnes de $D\\Phi(a)$ formen el menor que fa servir el teorema de la funció implícita per aïllar $y$?",
+      "teoria": [
+        "T4.13",
+        "T4.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de $\\Phi(x,y)=x$ respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de $\\Phi(x,y)=x$ respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "El rang màxim només assegura que algun menor és invertible, no necessàriament el corresponent a les variables $y$. Per exemple, $\\Phi(x,y)=x$ en $\\mathbb R^2$ té rang $1$, però el nivell $x=0$ no pot ser localment la gràfica $y=\\varphi(x)$ sobre cap entorn de $x=0$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ obert i sigui $\\Phi:G\\to\\mathbb{R}^m$ diferenciable en tots els punts de $G$. Si $\\operatorname{rang}(D\\Phi(a))=m$ en un punt $a\\in G$, aleshores existeixen un entorn obert $U\\subseteq G$ de $a$, un obert $V\\subseteq\\mathbb{R}^{n+m}$ i una bijecció $g:V\\to U$, diferenciable i amb inversa diferenciable, tals que $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V$.",
+      "veredicte": "fals",
+      "concepte": "Regularitat del redreçament",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $G=\\mathbb{R}^2$, $a=(0,0)$ i $\\Phi(x,y)=x+x^3\\sin(1/x^2)$ si $x\\neq0$, mentre que $\\Phi(0,y)=0$. La funció és diferenciable i $D\\Phi(0,0)=(1,0)$, però té punts crítics arbitràriament propers a l'origen.",
+      "resolucio": "La funció és diferenciable a l'origen perquè $\\Phi(h,k)-h=h^3\\sin(1/h^2)=o(\\sqrt{h^2+k^2})$. Així, $D\\Phi(0,0)=(1,0)$ té rang $1$. Per a $x\\neq0$, $\\partial_x\\Phi=1+3x^2\\sin(1/x^2)-2\\cos(1/x^2)$. Si $a_k=(2\\pi k)^{-1/2}$ i $b_k=((2k+1)\\pi)^{-1/2}$, aquesta derivada val, respectivament, $-1$ i $3$. Per continuïtat lluny de $0$, té zeros que convergeixen a $0$. Si existís el redreçament en un entorn $U$, la identitat $D\\Phi(g(z))Dg(z)=(0,1)$ obligaria $D\\Phi$ a tenir rang $1$ en tot $U$, contradicció.",
+      "idees_clau": [
+        "Comprovar que $D\\Phi(0,0)=(1,0)$.",
+        "Trobar punts crítics arbitràriament propers a l'origen.",
+        "Observar que un redreçament força rang màxim en tot l'entorn."
+      ],
+      "pista": "Si existís $g$, quin rang tindria $D\\Phi$ en els punts propers a $a$?",
+      "teoria": [
+        "T4.18"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Límit del quocient que dona la derivada respecte de $x$ a l'origen",
+          "tipus": "limit",
+          "expressio": "1+h**2*sin(1/h**2)",
+          "variable": "h",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada respecte de $x$ fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(x+x**3*sin(1/x**2),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1+3*x**2*sin(1/x**2)-2*cos(1/x**2)",
+          "estat": "ok",
+          "calculat": "3*x**2*sin(x**(-2)) - 2*cos(x**(-2)) + 1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "La continuïtat de la diferencial és essencial. Posem $\\Phi(x,y)=f(y)$, on $f(0)=0$ i $f(y)=y+y^3\\sin(1/y^2)$ si $y\\neq0$; aleshores $f'(0)=1$, però $f'(y)=1+3y^2\\sin(1/y^2)-2\\cos(1/y^2)$ genera extrems locals que s'acumulen a $0$, de manera que $\\Phi$ no és oberta en cap entorn de $(0,0)$, mentre que una conjugació amb una projecció mitjançant $g$ sí que ho seria.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ obert, sigui $\\Phi:G\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^r$, amb $r\\geq 1$, i sigui $a\\in G$. Aleshores $\\operatorname{rang}(D\\Phi(a))=m$ si i només si existeixen oberts $U,V\\subseteq\\mathbb{R}^{n+m}$, amb $a\\in U\\subseteq G$, i un difeomorfisme $g:V\\to U$ de classe $\\mathcal{C}^r$ tal que $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V\\subseteq\\mathbb{R}^n\\times\\mathbb{R}^m$.",
+      "veredicte": "cert",
+      "concepte": "Redreçament local",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Si $\\operatorname{rang}(D\\Phi(a))=m$, el teorema de redreçament del domini proporciona $U$, $V$ i $g$ amb la propietat indicada. Recíprocament, sigui $z=g^{-1}(a)$. Per la regla de la cadena, $D\\Phi(a)Dg(z)=D(\\Phi\\circ g)(z)=(0\\mid I_m)$. Com que $Dg(z)$ és invertible, multiplicar per aquesta matriu no altera el rang. Per tant, $\\operatorname{rang}(D\\Phi(a))=\\operatorname{rang}(0\\mid I_m)=m$.",
+      "idees_clau": [
+        "Aplicar el teorema de redreçament en una implicació.",
+        "Derivar la identitat $\\Phi\\circ g(u,v)=v$.",
+        "Usar que $Dg$ és invertible i no altera el rang."
+      ],
+      "pista": "Què s'obté en derivar la identitat $\\Phi\\circ g(u,v)=v$, i quin efecte té multiplicar per una matriu invertible sobre el rang?",
+      "teoria": [
+        "T4.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La implicació directa és el teorema de redreçament del domini. Recíprocament, si $q=g^{-1}(a)$, derivant $\\Phi\\circ g(u,v)=v$ obtenim $D\\Phi(a)Dg(q)=(0\\mid I_m)$; com que $Dg(q)$ és invertible, $D\\Phi(a)$ té rang $m$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $G\\subseteq\\mathbb{R}^{n+m}$ obert, sigui $\\Phi:G\\to\\mathbb{R}^m$ de classe $\\mathcal{C}^1$ i sigui $a\\in G$ tal que $\\operatorname{rang}(D\\Phi(a))=m$. Aleshores existeix un entorn obert $U\\subseteq G$ de $a$ tal que la restricció $\\Phi|_U:U\\to\\mathbb{R}^m$ és una aplicació oberta.",
+      "veredicte": "cert",
+      "concepte": "Submersió local oberta",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Pel teorema de redreçament, existeixen un obert $V$ i un difeomorfisme $g:V\\to U$ tals que $\\Phi\\circ g=\\pi$, on $\\pi(u,v)=v$. Si $O\\subseteq U$ és obert, $g^{-1}(O)$ és obert en $V$ perquè $g$ és un homeomorfisme. La projecció $\\pi$ envia oberts de $\\mathbb{R}^{n+m}$ en oberts de $\\mathbb{R}^m$. Finalment, $\\Phi(O)=\\pi(g^{-1}(O))$ és obert. Per tant, $\\Phi|_U$ és oberta.",
+      "idees_clau": [
+        "Redreçar localment $\\Phi$ fins a una projecció.",
+        "Els difeomorfismes preserven els oberts.",
+        "Les projeccions coordenades són aplicacions obertes."
+      ],
+      "pista": "Com es comporten els oberts sota el difeomorfisme local i sota la projecció $(u,v)\\mapsto v$?",
+      "teoria": [
+        "T4.7",
+        "T4.18"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema de redreçament, localment $\\Phi=\\pi_2\\circ g^{-1}$, on $g$ és un difeomorfisme i $\\pi_2(u,v)=v$. Tant els difeomorfismes com la projecció $\\pi_2$ són aplicacions obertes, i per tant també ho és $\\Phi|_U$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $n,m\\geq1$, sigui $G\\subseteq\\mathbb{R}^m$ obert i sigui $\\Phi:G\\to\\mathbb{R}^{n+m}$ de classe $\\mathcal{C}^1$. Si $\\operatorname{rang}(D\\Phi(b))=m$ en un punt $b\\in G$, aleshores existeix un entorn obert $U'\\subseteq G$ de $b$ tal que la restricció $\\Phi|_{U'}$ és injectiva.",
+      "veredicte": "cert",
+      "concepte": "Redreçament de la imatge",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Pel teorema de redreçament de la imatge, existeixen un entorn obert $U'\\subseteq G$ de $b$ i un difeomorfisme $h$, definit en un obert de $\\mathbb{R}^{n+m}$ que conté $\\Phi(U')$, tals que $(h\\circ\\Phi)(y)=(0,y)$ per a tot $y\\in U'$. Si $y,y'\\in U'$ compleixen $\\Phi(y)=\\Phi(y')$, aplicant $h$ obtenim $(0,y)=(0,y')$ i, per tant, $y=y'$. Així, $\\Phi|_{U'}$ és injectiva.",
+      "idees_clau": [
+        "Simplificar $\\Phi$ prop de $b$: redreçar la imatge fins a $y\\mapsto(0,y)$, o triar $m$ components amb menor no nul i aplicar el teorema de la funció inversa.",
+        "Deduir $y=y'$ de $\\Phi(y)=\\Phi(y')$ en aquest entorn."
+      ],
+      "pista": "Quina expressió té $\\Phi$ prop de $b$ després de compondre-la amb el difeomorfisme del teorema de redreçament de la imatge?",
+      "teoria": [
+        "T4.20"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema de redreçament de la imatge, després de restringir a un entorn $U'$ existeix un difeomorfisme $h$ tal que $(h\\circ\\Phi)(y)=(0,y)$. Aquesta inclusió és injectiva i, com que $h$ també ho és, $\\Phi|_{U'}$ és injectiva.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $\\Phi:\\mathbb{R}\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^1$. Si $\\Phi$ és injectiva, aleshores $\\operatorname{rang}(D\\Phi(t))=1$ per a tot $t\\in\\mathbb{R}$.",
+      "veredicte": "fals",
+      "concepte": "Injectivitat i rang",
+      "trampa": "reciproc",
+      "contraexemple": "La funció $\\Phi(t)=(t^3,0)$ és injectiva i de classe $\\mathcal{C}^1$, però $D\\Phi(0)=(0,0)^T$ té rang $0$.",
+      "resolucio": "La funció $\\Phi(t)=(t^3,0)$ és polinòmica i, per tant, de classe $\\mathcal{C}^1$. És injectiva: si $\\Phi(t)=\\Phi(s)$, aleshores $t^3=s^3$ i $t=s$. En canvi, $D\\Phi(t)=(3t^2,0)^T$, que en $t=0$ és la matriu nul·la i té rang $0$. El rang màxim implica injectivitat local, pel teorema de redreçament de la imatge, però la implicació contrària no val.",
+      "idees_clau": [
+        "Donar una funció injectiva de classe $\\mathcal{C}^1$.",
+        "La seva diferencial s'anul·la en algun punt i, per tant, hi té rang $0$."
+      ],
+      "pista": "Quina implicació entre el rang de $D\\Phi$ i la injectivitat dona el teorema de redreçament de la imatge?",
+      "teoria": [
+        "T4.20"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de la primera component",
+          "tipus": "igualtat",
+          "expressio": "diff(t**3,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*t**2",
+          "estat": "ok",
+          "calculat": "3*t**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "La corba $\\Phi(t)=(t^3,0)$ és de classe $\\mathcal C^1$ i injectiva, però $D\\Phi(0)=(0,0)^T$ té rang $0$, no rang $1$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 36494,
+          "input_tokens": 16773,
+          "output_tokens": 4824,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 16333,
+          "input_tokens": 15268,
+          "output_tokens": 1999,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 9606,
+          "input_tokens": 16630,
+          "output_tokens": 957,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 29856,
+          "input_tokens": 17557,
+          "output_tokens": 3694,
+          "cached_tokens": 16611
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7476,
+          "input_tokens": 15042,
+          "output_tokens": 790,
+          "cached_tokens": 14458
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6396,
+          "input_tokens": 15954,
+          "output_tokens": 563,
+          "cached_tokens": 14486
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798426838.7703142
+}

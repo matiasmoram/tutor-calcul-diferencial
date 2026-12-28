@@ -1,0 +1,363 @@
+{
+  "id": "309174adbb72",
+  "font": "T2.17",
+  "tema": 2,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $M$ i $N$ espais mètrics, $\\Omega\\subseteq M$ i $f:\\Omega\\to N$ contínua. Per a tot obert $V\\subseteq N$, la preimatge $f^{-1}(V)$ és un conjunt obert de $M$.",
+      "veredicte": "fals",
+      "concepte": "Preimatges d'oberts",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Prenem $M=N=\\mathbb{R}$, $\\Omega=[0,1]$ i $f:\\Omega\\to\\mathbb{R}$, $f(x)=x$. Per a $V=(-1,1/2)$, tenim $f^{-1}(V)=[0,1/2)$, que no és obert de $\\mathbb{R}$.",
+      "resolucio": "La funció identitat $f:[0,1]\\to\\mathbb{R}$ és contínua amb la topologia relativa del domini. En efecte, per a qualsevol obert $W\\subseteq\\mathbb{R}$, $f^{-1}(W)=W\\cap[0,1]$. Tanmateix, si $V=(-1,1/2)$, aleshores $f^{-1}(V)=[0,1/2)$. Aquest conjunt no és obert de $M=\\mathbb{R}$, perquè cap bola centrada en $0$ hi està continguda. El teorema només garanteix que la preimatge és oberta relativament a $\\Omega$.",
+      "idees_clau": [
+        "$f$ és contínua en el domini relatiu $[0,1]$",
+        "$f^{-1}((-1,1/2))=[0,1/2)$",
+        "la preimatge és oberta en $\\Omega$, però no en $M$"
+      ],
+      "pista": "En quin espai ha de ser oberta la preimatge quan el domini $\\Omega$ no és obert de $M$?",
+      "teoria": [
+        "T2.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem $M=N=\\mathbb{R}$, $\\Omega=\\{0\\}$ i $f(0)=0$. La funció és contínua perquè $0$ és aïllat en $\\Omega$, però per a $V=(-1,1)$ tenim $f^{-1}(V)=\\{0\\}$, que no és obert de $M$; només és relativament obert en $\\Omega$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $K$ un subconjunt connex d'un espai mètric $M$ i sigui $f:K\\to\\mathbb{R}$ contínua. Si $f(x)\\neq0$ per a tot $x\\in K$, aleshores o bé $f(x)>0$ per a tot $x\\in K$, o bé $f(x)<0$ per a tot $x\\in K$.",
+      "veredicte": "cert",
+      "concepte": "Connexió i signe",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Suposem que existeixen $x,y\\in K$ tals que $f(x)<0<f(y)$. Com que $K$ és connex i $f$ és contínua, el teorema del valor intermedi aplicat a $c=0$ dona un punt $\\xi\\in K$ tal que $f(\\xi)=0$, contradient la hipòtesi. Per tant, $f$ no pot prendre alhora valors positius i negatius. Com que no pren el valor $0$, tots els seus valors tenen el mateix signe.",
+      "idees_clau": [
+        "si apareixen els dos signes, $0$ queda entre dos valors de la funció",
+        "la connexió i la continuïtat permeten aplicar el teorema del valor intermedi",
+        "la hipòtesi que $f$ no s'anul·la força un signe constant"
+      ],
+      "pista": "Què implicaria el teorema del valor intermedi si la funció prengués un valor positiu i un de negatiu?",
+      "teoria": [
+        "T2.21",
+        "T2.24"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La imatge $f(K)$ és connexa perquè és la imatge contínua d'un connex. Si contingués un valor positiu i un de negatiu, el teorema del valor intermedi implicaria que conté $0$, contradient la hipòtesi.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $M$ i $N$ espais mètrics, $\\Omega\\subseteq M$ i $f:\\Omega\\to N$. Suposem que, per a tot $x_0\\in\\Omega$ i tota successió $(x_n)_n\\subseteq\\Omega$ de termes dos a dos diferents tal que $x_n\\to x_0$, es compleix que $f(x_n)\\to f(x_0)$. Aleshores $f$ és contínua en $\\Omega$.",
+      "veredicte": "cert",
+      "concepte": "Criteri successorial",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Suposem que $f$ no és contínua en algun $x_0\\in\\Omega$. Com que els punts aïllats són punts de continuïtat, $x_0$ és d'acumulació. Existeix $\\varepsilon_0>0$ tal que, per a tot $\\delta>0$, hi ha $x\\in\\Omega$ amb $0<d(x,x_0)<\\delta$ i $d'(f(x),f(x_0))\\geq\\varepsilon_0$. Recursivament, podem triar aquests punts $x_n$ amb $d(x_n,x_0)<1/n$ i amb distàncies a $x_0$ estrictament menors que les dels punts ja triats. Així, els $x_n$ són dos a dos diferents i $x_n\\to x_0$, però $f(x_n)\\not\\to f(x_0)$, contradient la hipòtesi.",
+      "idees_clau": [
+        "els punts aïllats són automàticament punts de continuïtat",
+        "la discontinuïtat proporciona un $\\varepsilon_0>0$ i punts arbitràriament pròxims que violen la condició",
+        "els punts es poden triar dos a dos diferents i convergents cap a $x_0$"
+      ],
+      "pista": "Si la continuïtat fallés en $x_0$, podries triar successivament punts que violessin una mateixa condició $\\varepsilon$ i que fossin cada vegada més pròxims a $x_0$?",
+      "teoria": [
+        "T2.14",
+        "T2.15",
+        "T2.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "En un punt aïllat la continuïtat és automàtica. Si $x_0$ no fos aïllat i $f$ no fos contínua allí, existirien $\\varepsilon>0$ i punts dos a dos diferents $x_n\\to x_0$ amb $d_N(f(x_n),f(x_0))\\geq\\varepsilon$, contradient la hipòtesi.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $M$ i $N$ espais mètrics i $f:M\\to N$ una funció contínua i bijectiva. Si $A\\subseteq M$ és tancat, aleshores $f(A)$ és tancat en $N$.",
+      "veredicte": "fals",
+      "concepte": "Imatges de tancats",
+      "trampa": "generalitzacio",
+      "contraexemple": "Prenem $M=[0,2\\pi)$, $N=S^1=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ i $f(t)=(\\cos t,\\sin t)$. El conjunt $A=[\\pi,2\\pi)$ és tancat en $M$, però $f(A)$ no és tancat en $S^1$.",
+      "resolucio": "La funció $f:[0,2\\pi)\\to S^1$, $f(t)=(\\cos t,\\sin t)$, és contínua i bijectiva. El conjunt $A=[\\pi,2\\pi)$ és tancat en $M$, ja que el seu complement $[0,\\pi)=(-1,\\pi)\\cap M$ és obert relativament. Per a $t_n=2\\pi-1/n$, eventualment $t_n\\in A$ i $f(t_n)\\to(1,0)$. Tanmateix, $(1,0)=f(0)$ no pertany a $f(A)$, perquè $0\\notin A$ i $f$ és injectiva. Així, $f(A)$ no conté un dels seus punts adherents i no és tancat en $S^1$.",
+      "idees_clau": [
+        "$f$ és una parametrització contínua i bijectiva de la circumferència",
+        "$A=[\\pi,2\\pi)$ és tancat en el domini relatiu",
+        "$f(2\\pi-1/n)\\to(1,0)$ però $(1,0)\\notin f(A)$"
+      ],
+      "pista": "El teorema de caracterització parla de preimatges de tancats; què caldria saber sobre $f^{-1}$ per obtenir una afirmació sobre imatges?",
+      "teoria": [
+        "T2.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "primera component de les imatges quan el paràmetre tendeix a $2\\pi$",
+          "tipus": "limit",
+          "expressio": "cos(2*pi-1/n)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona component de les imatges quan el paràmetre tendeix a $2\\pi$",
+          "tipus": "limit",
+          "expressio": "sin(2*pi-1/n)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "primera component de $f(0)$",
+          "tipus": "igualtat",
+          "expressio": "cos(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona component de $f(0)$",
+          "tipus": "igualtat",
+          "expressio": "sin(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui $M=\\mathbb{R}$ amb la mètrica discreta, $N=\\mathbb{R}$ amb la mètrica usual i $f$ la identitat. És contínua i bijectiva, però $A=(0,1)$ és tancat en l'espai discret $M$ i $f(A)=(0,1)$ no és tancat en $N$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $M$ i $N$ espais mètrics, $K\\subseteq M$ compacte i $f:K\\to N$ contínua. Aleshores la gràfica $\\operatorname{Graf}(f)=\\{(x,f(x)):x\\in K\\}$ és compacta en $M\\times N$ amb la distància producte $d((x,y),(x',y'))=d_M(x,x')+d_N(y,y')$.",
+      "veredicte": "cert",
+      "concepte": "Compacitat de la gràfica",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Definim $F:K\\to M\\times N$ per $F(x)=(x,f(x))$. Si $x_n\\to x$ en $K$, la continuïtat de $f$ dona $f(x_n)\\to f(x)$. Per tant, $d(F(x_n),F(x))=d_M(x_n,x)+d_N(f(x_n),f(x))\\to0$. Pel criteri seqüencial, $F$ és contínua. Com que $K$ és compacte, la seva imatge $F(K)$ és compacta. Finalment, $F(K)=\\operatorname{Graf}(f)$.",
+      "idees_clau": [
+        "Considerar $F(x)=(x,f(x))$, o una successió $(x_n,f(x_n))$ de punts de la gràfica.",
+        "Usar la continuïtat de $f$ per controlar la segona component.",
+        "Concloure la compacitat: imatge contínua d'un compacte, o subsuccessió convergent a un punt de la gràfica."
+      ],
+      "pista": "Pots interpretar la gràfica com la imatge de $K$ per una aplicació contínua adequada?",
+      "teoria": [
+        "T2.17",
+        "T2.21"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "L'aplicació $G:K\\to M\\times N$ definida per $G(x)=(x,f(x))$ és contínua, ja que amb la mètrica indicada la convergència es comprova component a component. Com que $K$ és compacte, la seva imatge $G(K)=\\operatorname{Graf}(f)$ també és compacta.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}\\to\\mathbb{R}$. Suposem que, per a cada $x_0\\in\\mathbb{R}$, existeix una successió $(x_n)_n\\subseteq\\mathbb{R}\\setminus\\{x_0\\}$ tal que $x_n\\to x_0$ i $f(x_n)\\to f(x_0)$. Aleshores $f$ és contínua en $\\mathbb{R}$.",
+      "veredicte": "fals",
+      "concepte": "Criteri per successions",
+      "trampa": "quantificadors",
+      "contraexemple": "La funció de Dirichlet $f(x)=0$ si $x\\in\\mathbb{Q}$ i $f(x)=1$ si $x\\notin\\mathbb{Q}$. Per a cada $x_0$, la successió $x_n=x_0+1/n$ té la mateixa racionalitat que $x_0$, però $f$ no és contínua.",
+      "resolucio": "Definim $f(x)=0$ si $x\\in\\mathbb{Q}$ i $f(x)=1$ si $x\\notin\\mathbb{Q}$. Donat $x_0$, posem $x_n=x_0+1/n$. Aleshores $x_n\\neq x_0$, $x_n\\to x_0$ i, com que $1/n$ és racional, $x_n$ és racional exactament quan ho és $x_0$. Per tant, $f(x_n)=f(x_0)$ per a tot $n$. En canvi, per a $y_n=\\sqrt{2}/n$ tenim $y_n\\to0$, però $f(y_n)=1$ per a tot $n$, mentre que $f(0)=0$. Pel criteri seqüencial, $f$ no és contínua en $0$. Cal controlar totes les successions, no una de sola per punt.",
+      "idees_clau": [
+        "$x_n=x_0+1/n$ conserva la racionalitat de $x_0$",
+        "$\\sqrt{2}/n\\to0$ però les imatges no convergeixen a $f(0)$"
+      ],
+      "pista": "Quines successions ha de controlar el criteri de continuïtat en $x_0$, i quines controla la hipòtesi?",
+      "teoria": [
+        "T2.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "la successió escollida convergeix a $x_0$",
+          "tipus": "limit",
+          "expressio": "x+1/n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "x",
+          "estat": "ok",
+          "calculat": "x",
+          "detall": ""
+        },
+        {
+          "descripcio": "la successió d'irracionals convergeix a zero",
+          "tipus": "limit",
+          "expressio": "sqrt(2)/n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui $f=\\mathbf{1}_{\\mathbb{Q}}$. Per a cada $x_0$ es pot triar una successió de racionals si $x_0$ és racional, o d'irracionals si és irracional, que convergeixi a $x_0$ i mantingui el mateix valor de $f$; tanmateix, $f$ és discontínua en tot punt.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $M$ i $N$ espais mètrics, $\\Omega\\subseteq M$ i $f:\\Omega\\to N$. Suposem que, per a tota bola oberta $B(y,r)\\subseteq N$, existeix un obert $U\\subseteq M$ tal que $f^{-1}(B(y,r))=U\\cap\\Omega$. Aleshores $f$ és contínua en $\\Omega$.",
+      "veredicte": "cert",
+      "concepte": "Base de boles",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Fixem $x_0\\in\\Omega$ i $\\varepsilon>0$. Per hipòtesi, existeix un obert $U\\subseteq M$ tal que $f^{-1}(B(f(x_0),\\varepsilon))=U\\cap\\Omega$. Com que $x_0$ pertany a aquesta preimatge, $x_0\\in U$. Per tant, existeix $\\delta>0$ amb $B(x_0,\\delta)\\subseteq U$. Si $x\\in\\Omega$ i $d(x,x_0)<\\delta$, aleshores $x\\in U\\cap\\Omega$ i, doncs, $d'(f(x),f(x_0))<\\varepsilon$. Així, $f$ és contínua en $x_0$, i $x_0$ era arbitrari.",
+      "idees_clau": [
+        "Passar de les boles a la continuïtat: aplicar la hipòtesi a $B(f(x_0),\\varepsilon)$, o escriure un obert de $N$ com a unió de boles.",
+        "Concloure amb la condició $\\varepsilon$-$\\delta$, o amb la caracterització per antiimatges d'oberts."
+      ],
+      "pista": "Per demostrar la continuïtat en $x_0$, quina bola concreta del codomini convé considerar?",
+      "teoria": [
+        "T2.17"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Les boles obertes formen una base de la topologia de $N$. Tot obert $V\\subseteq N$ és unió de boles contingudes en $V$, de manera que $f^{-1}(V)$ és una unió de conjunts relativament oberts $U\\cap\\Omega$ i, per tant, és relativament obert en $\\Omega$; pel teorema 17, $f$ és contínua.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $f:\\mathbb{R}\\to\\mathbb{R}$ una funció tal que, per a tot conjunt compacte $K\\subseteq\\mathbb{R}$, la preimatge $f^{-1}(K)$ és tancada en $\\mathbb{R}$. Aleshores $f$ és contínua en $\\mathbb{R}$.",
+      "veredicte": "fals",
+      "concepte": "Preimatges de compactes",
+      "trampa": "informacio_parcial",
+      "contraexemple": "La funció $f:\\mathbb{R}\\to\\mathbb{R}$ definida per $f(0)=0$ i $f(x)=1/x$ si $x\\neq0$ té preimatges tancades de compactes, però no és contínua en $0$.",
+      "resolucio": "Siguem $K\\subseteq\\mathbb{R}$ compacte i triem $R>0$ tal que $K\\subseteq[-R,R]$. Posem $A=\\{x\\neq0:1/x\\in K\\}$. Si $x\\in A$, aleshores $|x|\\geq1/R$. Si $(x_n)_n\\subseteq A$ i $x_n\\to x$, resulta que $x\\neq0$ i $1/x_n\\to1/x$; com que $K$ és tancat, $1/x\\in K$, i per tant $x\\in A$. Així, $A$ és tancat. Ara bé, $f^{-1}(K)$ és $A$ si $0\\notin K$ i és $A\\cup\\{0\\}$ si $0\\in K$; en tots dos casos és tancat. En canvi, per a $x_n=1/n$ tenim $x_n\\to0$ però $f(x_n)=n\\to+\\infty$, de manera que $f(x_n)\\not\\to f(0)=0$ i $f$ no és contínua en $0$.",
+      "idees_clau": [
+        "els compactes de $\\mathbb{R}$ són fitats i tancats",
+        "la preimatge de cada compacte queda separada de $0$, llevat eventualment del mateix punt $0$",
+        "la successió $x_n=1/n$ detecta la discontinuïtat"
+      ],
+      "pista": "Quina diferència hi ha entre demanar la condició per als compactes i demanar-la per a tots els tancats de $\\mathbb{R}$?",
+      "teoria": [
+        "T2.14",
+        "T2.17"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "la successió $x_n=1/n$ convergeix a $0$",
+          "tipus": "limit",
+          "expressio": "1/n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "les imatges $f(1/n)=n$ divergeixen cap a $+\\infty$",
+          "tipus": "limit",
+          "expressio": "1/(1/n)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "oo",
+          "estat": "ok",
+          "calculat": "oo",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: definim $f(0)=0$ i $f(x)=1/|x|$ si $x\\neq0$, que no és contínua en $0$. Si $K$ és compacte, és fitat; per això els punts no nuls de $f^{-1}(K)$ estan separats de $0$, i formen un tancat per continuïtat de $1/|x|$ fora de $0$; afegir $0$ quan $0\\in K$ manté el conjunt tancat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 37370,
+          "input_tokens": 13482,
+          "output_tokens": 5231,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 10182,
+          "input_tokens": 12005,
+          "output_tokens": 1148,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6100,
+          "input_tokens": 13430,
+          "output_tokens": 490,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 31582,
+          "input_tokens": 13964,
+          "output_tokens": 4095,
+          "cached_tokens": 13320
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 11415,
+          "input_tokens": 11844,
+          "output_tokens": 1180,
+          "cached_tokens": 11497
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6606,
+          "input_tokens": 12723,
+          "output_tokens": 538,
+          "cached_tokens": 11525
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798426943.911281
+}

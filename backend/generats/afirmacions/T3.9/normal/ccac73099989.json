@@ -1,0 +1,381 @@
+{
+  "id": "ccac73099989",
+  "font": "T3.9",
+  "tema": 3,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en $a\\in\\mathring{\\Omega}$, i sigui $H$ l'hiperplà tangent al graf de $f$ en $(a,f(a))$. Aleshores el vector $(-\\nabla f(a),1)\\in\\mathbb{R}^{n+1}$ és un vector normal no nul a $H$.",
+      "veredicte": "cert",
+      "concepte": "Normal al pla tangent",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per la fórmula de l'hiperplà tangent, els seus vectors directors són de la forma $(h,Df(a)h)=(h,\\langle\\nabla f(a),h\\rangle)$, amb $h\\in\\mathbb{R}^n$. Ara bé, $\\langle(-\\nabla f(a),1),(h,\\langle\\nabla f(a),h\\rangle)\\rangle=-\\langle\\nabla f(a),h\\rangle+\\langle\\nabla f(a),h\\rangle=0$. Per tant, $(-\\nabla f(a),1)$ és ortogonal a tots els vectors directors de $H$. A més, és no nul perquè la seva última coordenada és $1$.",
+      "idees_clau": [
+        "Escriure l'equació de $H$ com un producte escalar igual a zero, o prendre els vectors directors $(h,\\langle\\nabla f(a),h\\rangle)$.",
+        "Identificar $(-\\nabla f(a),1)$ com a vector ortogonal a $H$.",
+        "No és nul perquè l'última coordenada és $1$."
+      ],
+      "pista": "Quin producte escalar s'obté entre $(-\\nabla f(a),1)$ i un vector director $(h,Df(a)h)$ de l'hiperplà?",
+      "teoria": [
+        "T3.9",
+        "T3.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Els vectors directors de $H$ són de la forma $(v,\\langle\\nabla f(a),v\\rangle)$. El seu producte escalar amb $(-\\nabla f(a),1)$ és zero, i aquest vector no és nul perquè la darrera component és $1$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ diferenciable en $(0,0)$. Aleshores es compleix $\\displaystyle\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-f(0,0)-Df(0,0)(x,y)|}{x^2+y^2}=0$.",
+      "veredicte": "fals",
+      "concepte": "Error de linealització",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Preneu $f(x,y)=(x^2+y^2)^{3/4}$. És diferenciable en $(0,0)$ amb $Df(0,0)=0$, però el quocient de l'enunciat és $(x^2+y^2)^{-1/4}$ i divergeix quan $(x,y)\\to(0,0)$.",
+      "resolucio": "Definim $f(x,y)=(x^2+y^2)^{3/4}$ i prenem com a candidata diferencial l'aplicació nul·la. Si $(x,y)\\ne(0,0)$, $\\frac{|f(x,y)-f(0,0)|}{\\sqrt{x^2+y^2}}=(x^2+y^2)^{1/4}\\to0$; per tant, $f$ és diferenciable en l'origen i $Df(0,0)=0$. En canvi, el quocient de l'enunciat val $\\frac{(x^2+y^2)^{3/4}}{x^2+y^2}=(x^2+y^2)^{-1/4}$, que tendeix a $+\\infty$. La diferenciabilitat només garanteix un error $o(\\|(x,y)\\|)$, no necessàriament $o(\\|(x,y)\\|^2)$.",
+      "idees_clau": [
+        "Comprovar la diferenciabilitat dividint l'error per $\\sqrt{x^2+y^2}$.",
+        "Identificar que $Df(0,0)=0$.",
+        "El quocient amb denominador $x^2+y^2$ divergeix."
+      ],
+      "pista": "La definició de diferenciabilitat controla l'error respecte de quina potència de la distància al punt?",
+      "teoria": [
+        "T3.8",
+        "T3.9"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "L'error de primer ordre sobre el semieix $y=0$, $x>0$, tendeix a zero",
+          "tipus": "limit",
+          "expressio": "(x**2)**(3/4)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "El quocient proposat sobre el semieix $y=0$, $x>0$, divergeix",
+          "tipus": "limit",
+          "expressio": "(x**2)**(3/4)/x**2",
+          "variable": "x",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "oo",
+          "estat": "ok",
+          "calculat": "oo",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x,y)=x^2+y^2$ és diferenciable i $Df(0,0)=0$, però el quocient indicat val $\\frac{x^2+y^2}{x^2+y^2}=1$ per a tot $(x,y)\\ne(0,0)$. La diferenciabilitat només garanteix un residu $o(\\sqrt{x^2+y^2})$, no necessàriament $o(x^2+y^2)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en $a\\in\\mathring{\\Omega}$. Aleshores $Df(a)=0$ si i només si $D_uf(a)=0$ per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$.",
+      "veredicte": "cert",
+      "concepte": "Diferencial nul·la",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Si $Df(a)=0$, la Proposició 9 implica $D_uf(a)=Df(a)u=0$ per a tot $u\\neq0$. Recíprocament, si totes les derivades direccionals són nul·les, en particular $Df(a)e_j=D_{e_j}f(a)=0$ per a cada vector de la base canònica. Una aplicació lineal que s'anul·la sobre una base és l'aplicació nul·la; per tant, $Df(a)=0$.",
+      "idees_clau": [
+        "Usar $D_uf(a)=Df(a)u$ en les dues implicacions.",
+        "Una aplicació lineal que s'anul·la en tots els vectors no nuls, o en una base, és nul·la."
+      ],
+      "pista": "Per demostrar que una aplicació lineal és nul·la, sobre quants vectors és suficient comprovar que s'anul·la?",
+      "teoria": [
+        "T3.2",
+        "T3.9"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per diferenciabilitat, $D_uf(a)=Df(a)u$. Així, si $Df(a)=0$ totes les direccionals són nul·les; recíprocament, si $Df(a)u=0$ per a tot $u\\ne0$, l'aplicació lineal $Df(a)$ és la transformació nul·la.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ diferenciable en $a\\in\\mathbb{R}^2$. Aleshores existeix $r>0$ tal que, per a tot $p\\in B(a,r)$ amb $p\\neq a$, el punt $(p,f(p))$ no pertany al pla tangent al graf de $f$ en $(a,f(a))$.",
+      "veredicte": "fals",
+      "concepte": "Pla tangent i graf",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Preneu $f(x,y)=x^2-y^2$ i $a=(0,0)$. El pla tangent és $z=0$, i conté els punts $(t,t,f(t,t))=(t,t,0)$ per a tot $t$.",
+      "resolucio": "La funció $f(x,y)=x^2-y^2$ és diferenciable i $\\nabla f(0,0)=(0,0)$. Com que $f(0,0)=0$, el pla tangent al graf en l'origen és $z=0$. Per a tot $t\\neq0$ es té $f(t,t)=t^2-t^2=0$ i, per tant, el punt $(t,t,f(t,t))$ és al pla tangent. Donat $r>0$, si $0<t<r/\\sqrt2$, el punt $p=(t,t)$ és a $B(a,r)$ i és diferent de $a$. Així, cap $r>0$ no satisfà la conclusió.",
+      "idees_clau": [
+        "Escollir una funció diferenciable i escriure'n el pla tangent en el punt.",
+        "Trobar punts $p\\neq a$ tan propers a $a$ com es vulgui amb $(p,f(p))$ en el pla tangent."
+      ],
+      "pista": "Quina equació té el pla tangent, i què vol dir que $(p,f(p))$ hi pertanyi?",
+      "teoria": [
+        "T3.9"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Valor de $f$ sobre la recta $y=x$",
+          "tipus": "igualtat",
+          "expressio": "t**2-t**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada parcial respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**2,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x",
+          "estat": "ok",
+          "calculat": "2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada parcial respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**2,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2*y",
+          "estat": "ok",
+          "calculat": "-2*y",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: si $f\\equiv0$, el pla tangent en qualsevol punt és $z=0$, que coincideix amb tot el graf. Per tant, en qualsevol bola hi ha punts $p\\ne a$ amb $(p,f(p))$ pertanyent al pla tangent.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ i $g:\\Theta\\subseteq\\mathbb{R}^m\\to\\mathbb{R}^p$, amb $f(\\Omega)\\subseteq\\Theta$. Sigui $a\\in\\mathring{\\Omega}$ amb $f(a)\\in\\mathring{\\Theta}$, i suposem que $f$ és diferenciable en $a$ i $g$ és diferenciable en $f(a)$. Per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$ tal que $D_uf(a)\\ne0$, es compleix $D_u(g\\circ f)(a)=D_{D_uf(a)}g(f(a))$.",
+      "veredicte": "cert",
+      "concepte": "Cadena i direccionals",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Per la regla de la cadena, $D(g\\circ f)(a)=Dg(f(a))\\circ Df(a)$. Aplicant la Proposició 9, $D_u(g\\circ f)(a)=D(g\\circ f)(a)u=Dg(f(a))(Df(a)u)$. També per la Proposició 9, $Df(a)u=D_uf(a)$. Com que aquest vector és no nul, és una direcció admissible per a $g$, i $Dg(f(a))(D_uf(a))=D_{D_uf(a)}g(f(a))$.",
+      "idees_clau": [
+        "Aplicar la regla de la cadena a les diferencials.",
+        "Usar $D_uf(a)=Df(a)u$.",
+        "La hipòtesi $D_uf(a)\\ne0$ permet emprar-lo com a direcció per a $g$."
+      ],
+      "pista": "Com es poden escriure amb diferencials tant $D_u(g\\circ f)(a)$ com $D_{D_uf(a)}g(f(a))$?",
+      "teoria": [
+        "T3.9",
+        "T3.21"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la regla de la cadena i la fórmula de les derivades direccionals, $D_u(g\\circ f)(a)=Dg(f(a))Df(a)u=Dg(f(a))D_uf(a)$. Com que $D_uf(a)\\ne0$, l'última expressió és precisament $D_{D_uf(a)}g(f(a))$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Si existeixen totes les derivades direccionals de $f$ en $(0,0)$ i l'aplicació $u\\mapsto D_uf(0,0)$ és lineal, aleshores $f$ és diferenciable en $(0,0)$.",
+      "veredicte": "fals",
+      "concepte": "Direccionals i diferenciabilitat",
+      "trampa": "reciproc",
+      "contraexemple": "Definiu $f(0,0)=0$ i, si $(x,y)\\neq(0,0)$, $f(x,y)=\\frac{x^3y}{x^6+y^2}$. Totes les derivades direccionals a l'origen són nul·les, però $f(x,x^3)=\\frac12$, de manera que $f$ no és contínua ni diferenciable a l'origen.",
+      "resolucio": "Fixem $u=(u_1,u_2)\\neq0$. Si $u_2\\neq0$, aleshores $\\frac{f(tu)-f(0,0)}{t}=\\frac{t u_1^3u_2}{t^4u_1^6+u_2^2}\\to0$. Si $u_2=0$, el quocient és idènticament zero. Així, $D_uf(0,0)=0$ per a tot $u\\neq0$, i l'aplicació $u\\mapsto D_uf(0,0)$ és l'aplicació lineal nul·la. Tanmateix, per a $x\\neq0$, $f(x,x^3)=\\frac{x^6}{2x^6}=\\frac12$, mentre que $f(0,0)=0$. Per tant, $f$ no és contínua a l'origen i, com que la diferenciabilitat implica continuïtat, no hi és diferenciable.",
+      "idees_clau": [
+        "Totes les derivades direccionals valen $0$",
+        "L'aplicació de les direccions als valors és lineal",
+        "Sobre $y=x^3$ la funció val $\\frac12$",
+        "La manca de continuïtat impedeix la diferenciabilitat"
+      ],
+      "pista": "Sobre quins camins que arriben a l'origen donen informació les derivades direccionals?",
+      "teoria": [
+        "T3.1",
+        "T3.9",
+        "T3.14"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada direccional en la direcció $(1,1)$",
+          "tipus": "limit",
+          "expressio": "((t**3)*t/(t**6+t**2))/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Límit de la funció sobre el camí $y=x^3$",
+          "tipus": "limit",
+          "expressio": "(x**3)*(x**3)/(x**6+(x**3)**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1/2",
+          "estat": "ok",
+          "calculat": "1/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: definiu $f(x,y)=1$ si $y=x^2$ i $(x,y)\\ne(0,0)$, i $f(x,y)=0$ altrament. Cada recta per l'origen evita localment la paràbola excepte a l'origen, de manera que $D_uf(0,0)=0$ per a tot $u\\ne0$ i l'aplicació és lineal; però $f(x,x^2)=1$ per a $x\\ne0$, així que $f$ no és contínua ni diferenciable a l'origen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en $a\\in\\mathbb{R}^n$. Per a tot vector unitari $u\\in\\mathbb{R}^n$, es compleix $D_uf(a)=\\|\\nabla f(a)\\|$.",
+      "veredicte": "fals",
+      "concepte": "Màxim creixement",
+      "trampa": "quantificadors",
+      "contraexemple": "Preneu $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=x+2y$, i $a=(0,0)$. Aleshores $\\|\\nabla f(a)\\|=\\sqrt5$, però per al vector unitari $e_1=(1,0)$ es té $D_{e_1}f(a)=1$.",
+      "resolucio": "La funció $f(x,y)=x+2y$ és diferenciable a tot $\\mathbb{R}^2$ i $\\nabla f=(1,2)$, de manera que $\\|\\nabla f(0,0)\\|=\\sqrt5$. En canvi, $D_{(1,0)}f(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=1$. Com que $(1,0)$ és unitari i $1\\neq\\sqrt5$, no es compleix la conclusió. La norma del gradient és el màxim de les derivades direccionals unitàries, no pas el valor en totes les direccions.",
+      "idees_clau": [
+        "Calcular $\\nabla f=(1,2)$",
+        "El vector $(1,0)$ és unitari",
+        "Obtenir $D_{(1,0)}f(0,0)=1\\neq\\sqrt5$"
+      ],
+      "pista": "Com s'escriu $D_uf(a)$ amb el gradient, i com varia quan $u$ gira?",
+      "teoria": [
+        "T3.9",
+        "T3.13"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada direccional en la direcció unitària $(1,0)$",
+          "tipus": "limit",
+          "expressio": "(t+2*0)/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Norma del gradient $(1,2)$",
+          "tipus": "igualtat",
+          "expressio": "sqrt(1**2+2**2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "sqrt(5)",
+          "estat": "ok",
+          "calculat": "sqrt(5)",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: per a $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x$, en $a=0$ i amb el vector unitari $u=-1$, tenim $D_uf(0)=-1$, mentre que $\\|\\nabla f(0)\\|=1$. La igualtat només s'assoleix en una direcció de màxim creixement quan el gradient és no nul.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en $a\\in\\mathring{\\Omega}$. Aleshores, les derivades parcials de $f$ en $a$ determinen totes les derivades direccionals: per a tot $u=(u_1,\\ldots,u_n)\\neq0$, es compleix $D_uf(a)=\\sum_{j=1}^n u_j\\frac{\\partial f}{\\partial x_j}(a)$.",
+      "veredicte": "cert",
+      "concepte": "Direccionals i parcials",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $f$ és diferenciable en $a$, la Proposició 9 dona $D_uf(a)=Df(a)u$. En les bases canòniques, la matriu de $Df(a)$ és $Jf(a)=\\left(\\frac{\\partial f}{\\partial x_1}(a),\\ldots,\\frac{\\partial f}{\\partial x_n}(a)\\right)$. Per tant, $D_uf(a)=Jf(a)u=\\sum_{j=1}^n u_j\\frac{\\partial f}{\\partial x_j}(a)$.",
+      "idees_clau": [
+        "Aplicar $D_uf(a)=Df(a)u$",
+        "Identificar la matriu de $Df(a)$ amb la jacobiana",
+        "Multiplicar la jacobiana pel vector $u$"
+      ],
+      "pista": "Quina és la matriu de l'aplicació lineal $Df(a)$ en les bases canòniques, i què s'obté en aplicar-la a $u$?",
+      "teoria": [
+        "T3.9",
+        "T3.10",
+        "T3.11"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per diferenciabilitat, $D_uf(a)=Df(a)u$. La matriu de $Df(a)$ és la jacobiana, de manera que, per a $u=\\sum_j u_je_j$, la linealitat dona $D_uf(a)=\\sum_j u_j\\frac{\\partial f}{\\partial x_j}(a)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 30126,
+          "input_tokens": 17366,
+          "output_tokens": 4505,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8594,
+          "input_tokens": 15670,
+          "output_tokens": 1132,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 8803,
+          "input_tokens": 17042,
+          "output_tokens": 910,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 37822,
+          "input_tokens": 17833,
+          "output_tokens": 4867,
+          "cached_tokens": 17204
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 4144,
+          "input_tokens": 15607,
+          "output_tokens": 532,
+          "cached_tokens": 15177
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 3319,
+          "input_tokens": 16400,
+          "output_tokens": 273,
+          "cached_tokens": 15205
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427039.4167643
+}

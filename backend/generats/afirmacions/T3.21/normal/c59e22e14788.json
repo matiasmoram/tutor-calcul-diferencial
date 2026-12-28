@@ -1,0 +1,413 @@
+{
+  "id": "c59e22e14788",
+  "font": "T3.21",
+  "tema": 3,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en $a\\in\\mathbb{R}^n$ i $g:\\mathbb{R}^m\\to\\mathbb{R}^p$ diferenciable en $f(a)$. Si $Jf(a)=0$, aleshores $g\\circ f$ és diferenciable en $a$ i $J(g\\circ f)(a)=0$, encara que $Jg(f(a))\\neq0$.",
+      "veredicte": "cert",
+      "concepte": "Jacobiana interior nul·la",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per la regla de la cadena, $g\\circ f$ és diferenciable en $a$ i $J(g\\circ f)(a)=Jg(f(a))Jf(a)$. Com que $Jf(a)=0$, resulta $J(g\\circ f)(a)=Jg(f(a))0=0$. Això no exigeix que $Jg(f(a))$ sigui nul·la.",
+      "idees_clau": [
+        "aplicar la regla de la cadena",
+        "substituir $Jf(a)=0$ en el producte"
+      ],
+      "pista": "Quin factor apareix a la dreta en el producte de jacobianes de la composició?",
+      "teoria": [
+        "T3.21"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la regla de la cadena, $J(g\\circ f)(a)=Jg(f(a))Jf(a)$. Com que $Jf(a)=0$, aquest producte és zero independentment de $Jg(f(a))$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Siguin $f:\\mathbb{R}^n\\to\\mathbb{R}^m$, $a\\in\\mathbb{R}^n$ i una aplicació lineal injectiva $L:\\mathbb{R}^m\\to\\mathbb{R}^p$. Si $L\\circ f$ és diferenciable en $a$, aleshores $f$ és diferenciable en $a$.",
+      "veredicte": "cert",
+      "concepte": "Composició amb una injecció",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $L$ és lineal i injectiva entre espais de dimensió finita, existeix una aplicació lineal $B:\\mathbb{R}^p\\to\\mathbb{R}^m$ tal que $B\\circ L=I_{\\mathbb{R}^m}$. Per tant, $f=B\\circ(L\\circ f)$. L'aplicació $L\\circ f$ és diferenciable en $a$ per hipòtesi i $B$, que és lineal, és diferenciable a tot arreu. Per la regla de la cadena, $f$ és diferenciable en $a$ i $Df(a)=B\\circ D(L\\circ f)(a)$.",
+      "idees_clau": [
+        "Una aplicació lineal injectiva $L$ té una inversa per l'esquerra lineal $B$.",
+        "Escriure $f=B\\circ(L\\circ f)$ i aplicar la regla de la cadena, o aplicar $B$ al residu de $L\\circ f$."
+      ],
+      "pista": "Què permet recuperar els vectors de $\\mathbb{R}^m$ a partir de les seves imatges per una aplicació lineal injectiva?",
+      "teoria": [
+        "T3.21"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que $L$ és lineal i injectiva en dimensió finita, existeix una aplicació lineal $K:\\mathbb{R}^p\\to\\mathbb{R}^m$ tal que $K\\circ L=\\operatorname{Id}_{\\mathbb{R}^m}$. Així, $f=K\\circ(L\\circ f)$ és diferenciable per la regla de la cadena.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ i $g:\\mathbb{R}^2\\to\\mathbb{R}$. Si existeixen totes les derivades parcials de $f$ en $a\\in\\mathbb{R}^2$ i totes les derivades parcials de $g$ en $f(a)$, aleshores $g\\circ f$ és diferenciable en $a$.",
+      "veredicte": "fals",
+      "concepte": "Parcials i composició",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $a=(0,0)$, $f(x,y)=(x,y)$ i $g(x,y)=\\frac{x^2y}{x^2+y^2}$ si $(x,y)\\neq(0,0)$, amb $g(0,0)=0$. Totes les parcials indicades existeixen, però $g\\circ f=g$ no és diferenciable en l'origen.",
+      "resolucio": "La funció $f(x,y)=(x,y)$ és diferenciable i, en particular, té totes les parcials. Per a $g$, com que $g(t,0)=g(0,t)=0$, obtenim $\\partial_xg(0,0)=\\partial_yg(0,0)=0$. Si $g$ fos diferenciable en l'origen, la seva diferencial hauria de ser l'aplicació nul·la. Ara bé, sobre $(x,y)=(t,t)$ es té $g(t,t)=t/2$ i, per $t\\neq0$, $\\frac{|g(t,t)|}{\\|(t,t)\\|}=\\frac{1}{2\\sqrt2}$. Aquest quocient no tendeix a $0$, de manera que $g$ no és diferenciable en $(0,0)$. Com que $g\\circ f=g$, la composició tampoc no ho és.",
+      "idees_clau": [
+        "Les dues parcials de $g$ en l'origen valen $0$.",
+        "La candidata a diferencial de $g$ és l'aplicació nul·la.",
+        "Sobre el camí $(t,t)$, el residu dividit per la norma és constant i no nul.",
+        "La identitat compleix totes les hipòtesis exigides a $f$."
+      ],
+      "pista": "Què has de saber de $f$ i de $g$ per aplicar la regla de la cadena, i què en dona la hipòtesi?",
+      "teoria": [
+        "T3.2",
+        "T3.8",
+        "T3.9",
+        "T3.18",
+        "T3.21"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada parcial de $g$ respecte de $x$ en l'origen",
+          "tipus": "limit",
+          "expressio": "0",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada parcial de $g$ respecte de $y$ en l'origen",
+          "tipus": "limit",
+          "expressio": "0",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Quocient de diferenciabilitat sobre el camí $(t,t)$",
+          "tipus": "limit",
+          "expressio": "Abs((t**2*t)/(t**2+t**2))/sqrt(t**2+t**2)",
+          "variable": "t",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "sqrt(2)/4",
+          "estat": "ok",
+          "calculat": "sqrt(2)/4",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenguem $a=(0,0)$, $f=\\operatorname{Id}$ i $g(x,y)=\\frac{x^2y}{x^4+y^2}$ fora de l'origen, amb $g(0,0)=0$. Les parcials de $g$ a l'origen existeixen i valen zero, però $g(x,x^2)=\\frac12$, de manera que $g\\circ f=g$ no és contínua ni diferenciable a l'origen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ contínua en $a\\in\\mathbb{R}^n$ i $g:\\mathbb{R}^m\\to\\mathbb{R}^p$. Si existeix un entorn obert $V$ de $f(a)$ en el qual $g$ és constant, aleshores $g\\circ f$ és diferenciable en $a$ i $D(g\\circ f)(a)=0$.",
+      "veredicte": "cert",
+      "concepte": "Composició localment constant",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $V$ és un entorn de $f(a)$ i $f$ és contínua en $a$, existeix $\\delta>0$ tal que $\\|x-a\\|<\\delta$ implica $f(x)\\in V$. Com que $g$ és constant en $V$, per a aquests $x$ tenim $(g\\circ f)(x)=g(f(a))=(g\\circ f)(a)$. Així, prenent l'aplicació lineal nul·la, el quocient de diferenciabilitat és exactament $0$ en un entorn perforat d'$a$. Per tant, $g\\circ f$ és diferenciable en $a$ i la seva diferencial és nul·la.",
+      "idees_clau": [
+        "La continuïtat de $f$ fa que els punts propers a $a$ s'enviïn dins de $V$.",
+        "La composició és constant en un entorn d'$a$.",
+        "El residu respecte de l'aplicació lineal nul·la és zero."
+      ],
+      "pista": "Què es pot dir de $g(f(x))$ quan $x$ és prou proper a $a$ perquè $f(x)$ pertanyi a $V$?",
+      "teoria": [
+        "T3.8"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per continuïtat de $f$ en $a$ i perquè $V$ és un entorn de $f(a)$, existeix un entorn d'$a$ que $f$ envia dins de $V$. En aquest entorn, $g\\circ f$ és constant i, per tant, és diferenciable en $a$ amb diferencial nul·la.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $f:\\mathbb{R}\\to\\mathbb{R}$ i $g:\\mathbb{R}\\to\\mathbb{R}$. Si $g\\circ f$ és diferenciable en $a\\in\\mathbb{R}$, aleshores $f$ és diferenciable en $a$ i $g$ és diferenciable en $f(a)$.",
+      "veredicte": "fals",
+      "concepte": "Recíproc de la cadena",
+      "trampa": "reciproc",
+      "contraexemple": "Preneu $a=0$, $f(x)=|x|$ i $g(y)=0$. Aleshores $g\\circ f$ és constant i diferenciable, però $f$ no és diferenciable en $0$.",
+      "resolucio": "Siguin $f(x)=|x|$ i $g(y)=0$. La composició és $(g\\circ f)(x)=0$ per a tot $x$, de manera que és diferenciable en $0$ i té derivada $0$. En canvi, $\\frac{f(t)-f(0)}{t}=\\frac{|t|}{t}$ val $1$ si $t>0$ i $-1$ si $t<0$. El límit quan $t\\to0$ no existeix, i per tant $f$ no és diferenciable en $0$. Així, la diferenciabilitat de la composició no permet recuperar la diferenciabilitat dels factors.",
+      "idees_clau": [
+        "La composició $g\\circ f$ és la funció constant zero.",
+        "El quocient incremental de $f$ és $|t|/t$.",
+        "Els límits laterals del quocient incremental són diferents."
+      ],
+      "pista": "Quina informació sobre $f$ es conserva en compondre-la amb $g$?",
+      "teoria": [
+        "T3.8",
+        "T3.21"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El quocient incremental de $f(x)=|x|$ no té límit en zero",
+          "tipus": "no_limit",
+          "expressio": "Abs(t)/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "",
+          "estat": "ok",
+          "calculat": "no existeix",
+          "detall": ""
+        },
+        {
+          "descripcio": "La composició constant té derivada zero",
+          "tipus": "igualtat",
+          "expressio": "diff(0, x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: sigui $f(x)=|x|$, $g(y)=0$ i $a=0$. Aleshores $g\\circ f$ és constant i diferenciable, però $f$ no és diferenciable en $0$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Siguin $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ diferenciable en $a\\in\\mathbb{R}^2$ i $g:\\mathbb{R}^2\\to\\mathbb{R}^2$ diferenciable en $f(a)$. Aleshores $J(g\\circ f)(a)=Jf(a)\\,Jg(f(a))$.",
+      "veredicte": "fals",
+      "concepte": "Ordre de les jacobianes",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Prenem $a=(0,0)$, $f(x,y)=(x+y,y)$ i $g(u,v)=(u,u+v)$. Són aplicacions lineals, però $Jf(a)Jg(f(a))\\neq J(g\\circ f)(a)$.",
+      "resolucio": "Les dues funcions són lineals i, per tant, diferenciables a tot arreu. Tenim $Jf=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ i $Jg=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}$. Així, $Jf\\,Jg=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$. En canvi, $(g\\circ f)(x,y)=(x+y,x+2y)$ i, per tant, $J(g\\circ f)=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}$. Les matrius són diferents; la regla de la cadena dona l'ordre contrari: $J(g\\circ f)(a)=Jg(f(a))Jf(a)$.",
+      "idees_clau": [
+        "les dues aplicacions lineals són diferenciables",
+        "cal respectar l'ordre $Jg(f(a))Jf(a)$",
+        "els productes $JfJg$ i $JgJf$ no coincideixen"
+      ],
+      "pista": "En quin ordre actuen $Df(a)$ i $Dg(f(a))$ sobre un vector?",
+      "teoria": [
+        "T3.21",
+        "T3.22"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "primera component de la composició",
+          "tipus": "igualtat",
+          "expressio": "x+y",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "x+y",
+          "estat": "ok",
+          "calculat": "x + y",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona component de la composició",
+          "tipus": "igualtat",
+          "expressio": "(x+y)+y",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "x+2*y",
+          "estat": "ok",
+          "calculat": "x + 2*y",
+          "detall": ""
+        },
+        {
+          "descripcio": "entrada superior esquerra de $J(g\\circ f)$",
+          "tipus": "igualtat",
+          "expressio": "diff(x+y,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "entrada superior esquerra del producte proposat $JfJg$",
+          "tipus": "igualtat",
+          "expressio": "1*1+1*1",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "L'ordre correcte és $J(g\\circ f)(a)=Jg(f(a))Jf(a)$. Per exemple, si $f(x,y)=(x,0)$ i $g(s,t)=(t,0)$, aleshores $J(g\\circ f)=0$, però $Jf\\,Jg=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\neq0$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $f,g:\\mathbb{R}^2\\to\\mathbb{R}^2$ diferenciables i sigui $a\\in\\mathbb{R}^2$. Si $J(g\\circ f)(a)=0$, aleshores $Jf(a)=0$ o $Jg(f(a))=0$.",
+      "veredicte": "fals",
+      "concepte": "Jacobiana nul·la d'una composició",
+      "trampa": "reciproc",
+      "contraexemple": "Preneu $f(x,y)=(x,0)$, $g(x,y)=(0,y)$ i $a=(0,0)$. La composició $g\\circ f$ és idènticament nul·la, però cap de les dues jacobianes no ho és.",
+      "resolucio": "Les funcions $f(x,y)=(x,0)$ i $g(x,y)=(0,y)$ són lineals i, per tant, diferenciables. Les seves jacobianes en tot punt són $Jf=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ i $Jg=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$, totes dues no nul·les. En canvi, $(g\\circ f)(x,y)=g(x,0)=(0,0)$ per a tot $(x,y)$, de manera que $J(g\\circ f)(a)=0$. Això concorda amb la regla de la cadena: $Jg\\,Jf=0$.",
+      "idees_clau": [
+        "Donar $f$ i $g$ diferenciables amb jacobianes no nul·les.",
+        "Comprovar que $J(g\\circ f)(a)=0$, component les funcions o multiplicant les matrius."
+      ],
+      "pista": "Quina igualtat entre matrius $2\\times2$ s'obté amb la regla de la cadena, i què en pots deduir?",
+      "teoria": [
+        "T3.21",
+        "T3.22"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Contraexemple: amb $f(x,y)=(x,0)$ i $g(s,t)=(t,0)$, la composició és constant i $J(g\\circ f)=0$. Tanmateix, $Jf=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ i $Jg=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ són totes dues no nul·les.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Siguin $f:\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en $a\\in\\mathbb{R}^n$ i $g:\\mathbb{R}^m\\to\\mathbb{R}^p$ diferenciable en $f(a)$. Per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$, es compleix $D_u(g\\circ f)(a)=Jg(f(a))\\,D_uf(a)$.",
+      "veredicte": "cert",
+      "concepte": "Cadena direccional",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Per la regla de la cadena, $g\\circ f$ és diferenciable en $a$ i $J(g\\circ f)(a)=Jg(f(a))Jf(a)$. Per a una funció diferenciable, la derivada direccional satisfà $D_uh(a)=Jh(a)u$. Per tant, $D_u(g\\circ f)(a)=Jg(f(a))Jf(a)u=Jg(f(a))D_uf(a)$.",
+      "idees_clau": [
+        "Aplicar la regla de la cadena a les jacobianes.",
+        "Usar que $D_uf(a)=Jf(a)u$ per a funcions diferenciables.",
+        "Respectar l'ordre del producte de matrius."
+      ],
+      "pista": "Com es pot expressar cada derivada direccional mitjançant la jacobiana corresponent?",
+      "teoria": [
+        "T3.9",
+        "T3.21"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la regla de la cadena i la fórmula de les derivades direccionals, $D_u(g\\circ f)(a)=J(g\\circ f)(a)u=Jg(f(a))Jf(a)u=Jg(f(a))D_uf(a)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 41330,
+          "input_tokens": 17274,
+          "output_tokens": 4873,
+          "cached_tokens": 17271
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8891,
+          "input_tokens": 15645,
+          "output_tokens": 969,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6173,
+          "input_tokens": 16949,
+          "output_tokens": 533,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 26752,
+          "input_tokens": 17808,
+          "output_tokens": 3511,
+          "cached_tokens": 17112
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Siguin $\\varepsilon>0$, $t_0\\in(-\\varepsilon,\\varepsilon)$, una corba $\\gamma:(-\\varepsilon,\\varepsilon)\\to\\mathbb{R}^n$ diferenciable en $t_0$ i una funció $f:\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en $\\gamma(t_0)$. Si existeix $c\\in\\mathbb{R}$ tal que $f(\\gamma(t))=c$ per a tot $t\\in(-\\varepsilon,\\varepsilon)$, aleshores $\\langle\\nabla f(\\gamma(t_0)),\\gamma'(t_0)\\rangle=0$.",
+            "motius": [
+              "auditoria: la teoria citada no és correcta: La resolució és correcta mitjançant T3.21 i T3.10, però T3.13(iii) només està enunciat als apunts per al cas $n=2$, mentre que l'afirmació considera $n$ arbitrari. Per tant, aquesta cita no és aplicable amb les hipòtesis donades."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 4884,
+          "input_tokens": 15517,
+          "output_tokens": 580,
+          "cached_tokens": 15085
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5172,
+          "input_tokens": 16163,
+          "output_tokens": 460,
+          "cached_tokens": 15113
+        },
+        "acceptades_total": 7
+      },
+      {
+        "ronda": 3,
+        "demanades": 1,
+        "rebudes": 1,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 8858,
+          "input_tokens": 18305,
+          "output_tokens": 1044,
+          "cached_tokens": 17112
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 2639,
+          "input_tokens": 15238,
+          "output_tokens": 231,
+          "cached_tokens": 15085
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 4202,
+          "input_tokens": 15555,
+          "output_tokens": 216,
+          "cached_tokens": 15113
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427157.2135036
+}

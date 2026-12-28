@@ -1,0 +1,396 @@
+{
+  "id": "2185decb5fc7",
+  "font": "T3.25",
+  "tema": 3,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}^m$ diferenciable. Per a qualssevol $a,b\\in\\Omega$ diferents amb $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$ tal que $f(b)-f(a)=Jf(\\xi)(b-a)$.",
+      "veredicte": "fals",
+      "concepte": "Valor mitjà vectorial",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Preneu $f:\\mathbb{R}\\to\\mathbb{R}^2$, $f(t)=(t^2,t^3)$, amb $a=0$ i $b=1$.",
+      "resolucio": "La funció $f$ és diferenciable a $\\mathbb{R}$ i $Jf(t)=(2t,3t^2)^T$. Si existís $\\xi\\in(0,1)$ amb $f(1)-f(0)=Jf(\\xi)(1-0)$, tindríem $(1,1)=(2\\xi,3\\xi^2)$. La primera component imposa $\\xi=1/2$, però aleshores la segona component val $3/4\\neq1$. El teorema del valor mitjà només garanteix la igualtat després de projectar sobre un vector $u$ fixat, i el punt obtingut pot dependre d'$u$.",
+      "idees_clau": [
+        "calcular $Jf(t)=(2t,3t^2)^T$",
+        "la primera component força $\\xi=1/2$",
+        "la segona component dona $3/4\\neq1$"
+      ],
+      "pista": "De què depèn el punt $\\xi$ que dona el teorema del valor mitjà per a funcions vectorials?",
+      "teoria": [
+        "T3.25"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "derivada de la primera component",
+          "tipus": "igualtat",
+          "expressio": "diff(t**2,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*t",
+          "estat": "ok",
+          "calculat": "2*t",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada de la segona component",
+          "tipus": "igualtat",
+          "expressio": "diff(t**3,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*t**2",
+          "estat": "ok",
+          "calculat": "3*t**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "primera component al punt imposat",
+          "tipus": "igualtat",
+          "expressio": "2*(1/2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona component al punt imposat",
+          "tipus": "igualtat",
+          "expressio": "3*(1/2)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3/4",
+          "estat": "ok",
+          "calculat": "3/4",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: prenem $f:\\mathbb{R}\\to\\mathbb{R}^2$, $f(t)=(t^2,t^3)$, $a=0$ i $b=1$. La igualtat exigiria $(1,1)=(2\\xi,3\\xi^2)$; la primera component força $\\xi=1/2$, però aleshores la segona val $3/4\\neq1$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}^m$ diferenciable. Per a qualssevol $a,b\\in\\Omega$ diferents i qualsevol $u\\in\\mathbb{R}^m$, existeix $\\xi\\in\\Omega$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$.",
+      "veredicte": "fals",
+      "concepte": "Segment dins del domini",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $\\Omega=(-2,-1)\\cup(1,2)\\subseteq\\mathbb{R}$ i definiu $f:\\Omega\\to\\mathbb{R}$ per $f(x)=0$ si $x\\in(-2,-1)$ i $f(x)=1$ si $x\\in(1,2)$. Useu $a=-3/2$, $b=3/2$ i $u=1$.",
+      "resolucio": "La funció és constant en un entorn de cada punt d'$\\Omega$, de manera que és diferenciable i $f'(x)=0$ per a tot $x\\in\\Omega$. Per a $a=-3/2$ i $b=3/2$, el membre esquerre és $f(b)-f(a)=1$. En canvi, per a qualsevol $\\xi\\in\\Omega$, el membre dret és $f'(\\xi)(b-a)=0\\cdot3=0$. No hi pot haver cap $\\xi$ amb la igualtat requerida. El segment $[a,b]$ travessa punts que no pertanyen a $\\Omega$, i aquesta hipòtesi és essencial per restringir $f$ a tot el segment.",
+      "idees_clau": [
+        "$f$ és diferenciable i té derivada nul·la a tot $\\Omega$",
+        "$f(b)-f(a)=1$",
+        "el membre dret val $0$ per a qualsevol $\\xi\\in\\Omega$",
+        "$[a,b]$ no està contingut en el domini"
+      ],
+      "pista": "On fa servir la demostració del teorema que el segment $[a,b]$ és dins de $\\Omega$?",
+      "teoria": [
+        "T3.24",
+        "T3.25",
+        "T3.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "derivada al primer component del domini",
+          "tipus": "igualtat",
+          "expressio": "diff(0,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada al segon component del domini",
+          "tipus": "igualtat",
+          "expressio": "diff(1,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "increment de la funció entre els punts escollits",
+          "tipus": "igualtat",
+          "expressio": "1-0",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "terme diferencial per a qualsevol punt del domini",
+          "tipus": "igualtat",
+          "expressio": "0*(3/2-(-3/2))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Prenem $\\Omega=(-2,-1)\\cup(1,2)$ i $f:\\Omega\\to\\mathbb{R}$ igual a $0$ a la primera component i a $1$ a la segona. Amb $a=-3/2$, $b=3/2$ i $u=1$, el membre esquerre és $1$, mentre que $f'(\\xi)(b-a)=0$ per a tot $\\xi\\in\\Omega$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert convex i sigui $f:\\Omega\\to\\mathbb{R}^m$ diferenciable. Si $D_vf(x)=0$ per a tot $x\\in\\Omega$ i tot $v\\in\\mathbb{R}^n\\setminus\\{0\\}$, aleshores $f$ és constant a $\\Omega$.",
+      "veredicte": "cert",
+      "concepte": "Direccionals i constància",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Fixem $a,b\\in\\Omega$. Per convexitat, $[a,b]\\subseteq\\Omega$. Si $a\\neq b$, per a cada $u\\in\\mathbb{R}^m$ el teorema del valor mitjà dona un $\\xi\\in(a,b)$ amb $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$. Com que $D_{b-a}f(\\xi)=Jf(\\xi)(b-a)=0$, resulta $\\langle u,f(b)-f(a)\\rangle=0$. Prenent $u=f(b)-f(a)$ obtenim $\\|f(b)-f(a)\\|^2=0$, i per tant $f(a)=f(b)$.",
+      "idees_clau": [
+        "la convexitat assegura $[a,b]\\subseteq\\Omega$",
+        "la diferenciabilitat dona $D_vf(x)=Jf(x)v$",
+        "aplicar el teorema del valor mitjà amb $v=b-a$",
+        "triar $u=f(b)-f(a)$ per concloure que l'increment és nul"
+      ],
+      "pista": "Quina derivada direccional apareix en el terme $Jf(\\xi)(b-a)$ del teorema del valor mitjà?",
+      "teoria": [
+        "T3.9",
+        "T3.25",
+        "T3.27",
+        "T3.28"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que $f$ és diferenciable, $D_vf(x)=Jf(x)v$; per tant, la hipòtesi implica $Jf(x)=0$ per a tot $x\\in\\Omega$. Aplicant el teorema del valor mitjà sobre el segment $[a,b]\\subseteq\\Omega$ i per a tot $u\\in\\mathbb{R}^m$, obtenim $\\langle u,f(b)-f(a)\\rangle=0$, d'on $f(b)=f(a)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}$ un obert, siguin $a,b\\in\\Omega$ amb $a<b$ i $[a,b]\\subseteq\\Omega$, i sigui $c\\in(a,b)$. Si $f:\\Omega\\to\\mathbb{R}$ és contínua a $\\Omega$ i diferenciable a $\\Omega\\setminus\\{c\\}$, aleshores existeix $\\xi\\in(a,b)\\setminus\\{c\\}$ tal que $f(b)-f(a)=f'(\\xi)(b-a)$.",
+      "veredicte": "fals",
+      "concepte": "Valor mitjà",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $\\Omega=(-2,2)$, $a=-1$, $b=1$, $c=0$ i $f(x)=|x|$. El pendent secant és $0$, però $f'(x)=-1$ si $x<0$ i $f'(x)=1$ si $x>0$.",
+      "resolucio": "La funció $f(x)=|x|$ és contínua a $\\Omega=(-2,2)$ i diferenciable a $\\Omega\\setminus\\{0\\}$. A més, $[-1,1]\\subseteq\\Omega$ i $c=0\\in(-1,1)$. Tanmateix, $f(1)-f(-1)=1-1=0$. Si $\\xi\\in(-1,0)$, aleshores $f'(\\xi)=-1$, mentre que si $\\xi\\in(0,1)$, aleshores $f'(\\xi)=1$. Per tant, $f'(\\xi)(1-(-1))$ val $-2$ o $2$, però mai $0$. No existeix cap $\\xi\\in(-1,1)\\setminus\\{0\\}$ que satisfaci la conclusió.",
+      "idees_clau": [
+        "$f(x)=|x|$ compleix la continuïtat i només falla la diferenciabilitat a $c=0$",
+        "el pendent secant entre $-1$ i $1$ és $0$",
+        "les derivades als dos costats de $0$ valen respectivament $-1$ i $1$"
+      ],
+      "pista": "En quins punts de $(a,b)$ demana diferenciabilitat el teorema del valor mitjà, i per què?",
+      "teoria": [
+        "T3.25"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El pendent secant entre $-1$ i $1$ és zero",
+          "tipus": "igualtat",
+          "expressio": "(Abs(1)-Abs(-1))/(1-(-1))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada del tros $f(x)=-x$ per a $x<0$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada del tros $f(x)=x$ per a $x>0$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x)=|x|$, $\\Omega=\\mathbb{R}$, $a=-1$, $b=1$ i $c=0$. El pendent secant és $0$, però $f'(x)=-1$ si $x<0$ i $f'(x)=1$ si $x>0$, de manera que cap $\\xi\\neq0$ satisfà la igualtat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f=(f_1,\\ldots,f_m):\\Omega\\to\\mathbb{R}^m$ diferenciable. Si $a,b\\in\\Omega$ són diferents i $[a,b]\\subseteq\\Omega$, aleshores existeixen punts $\\xi_1,\\ldots,\\xi_m\\in(a,b)$ tals que, per a cada $i=1,\\ldots,m$, es compleix $f_i(b)-f_i(a)=\\langle\\nabla f_i(\\xi_i),b-a\\rangle$.",
+      "veredicte": "cert",
+      "concepte": "Valor mitjà component",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Fixem $i\\in\\{1,\\ldots,m\\}$ i apliquem el Teorema 25 amb $u=e_i\\in\\mathbb{R}^m$. Existeix $\\xi_i\\in(a,b)$ tal que $\\langle e_i,f(b)-f(a)\\rangle=\\langle e_i,Jf(\\xi_i)(b-a)\\rangle$. El membre esquerre és $f_i(b)-f_i(a)$ i la fila $i$-èsima de $Jf(\\xi_i)$ és $\\nabla f_i(\\xi_i)$. Per tant, $f_i(b)-f_i(a)=\\langle\\nabla f_i(\\xi_i),b-a\\rangle$. Repetint-ho per a cada $i$ obtenim els punts requerits, que no han de coincidir.",
+      "idees_clau": [
+        "aplicar el teorema amb $u=e_i$",
+        "identificar la fila $i$-èsima de la jacobiana amb $\\nabla f_i$"
+      ],
+      "pista": "Què s'obté en el teorema del valor mitjà si es tria successivament cada vector de la base canònica de $\\mathbb{R}^m$?",
+      "teoria": [
+        "T3.25",
+        "T3.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Cada component $f_i:\\Omega\\to\\mathbb{R}$ és diferenciable. Aplicant separadament el teorema del valor mitjà escalar a la restricció de cada $f_i$ al segment $[a,b]$, s'obté un punt $\\xi_i\\in(a,b)$ amb la igualtat indicada.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un punt $a\\in\\mathbb{R}^n$. Entre tots els vectors unitaris $u\\in\\mathbb{R}^n$, existeix un únic vector que maximitza $D_uf(a)$.",
+      "veredicte": "fals",
+      "concepte": "Màxim creixement",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "La funció constant $f(x)=0$ és diferenciable i satisfà $D_uf(a)=0$ per a tot vector unitari $u$; per tant, totes les direccions maximitzen la derivada direccional.",
+      "resolucio": "Considerem $f:\\mathbb{R}^n\\to\\mathbb{R}$ definida per $f(x)=0$ i qualsevol $a\\in\\mathbb{R}^n$. És diferenciable i $Df(a)=0$. Per a qualsevol vector unitari $u$, $D_uf(a)=Df(a)u=0$. Així, el màxim de les derivades direccionals és $0$, però l'assoleixen tots els vectors unitaris. En particular, no hi ha una única direcció maximitzadora. La unicitat només es pot obtenir quan $\\nabla f(a)\\neq0$.",
+      "idees_clau": [
+        "triar una funció amb gradient nul",
+        "totes les derivades direccionals valen $0$",
+        "el màxim existeix però no s'assoleix en una única direcció"
+      ],
+      "pista": "Què passa amb les direccions de màxim creixement quan el gradient en el punt és el vector nul?",
+      "teoria": [
+        "T3.9",
+        "T3.13"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La derivada de la restricció d'una funció constant a qualsevol recta és zero",
+          "tipus": "igualtat",
+          "expressio": "diff(0,t)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: si $f\\equiv0$, aleshores $D_uf(a)=0$ per a qualsevol vector unitari $u$. Així, tots els vectors unitaris maximitzen la derivada direccional i el maximitzador no és únic.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}^m$ diferenciable. Si $a,b\\in\\Omega$ són diferents i $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$ tal que $\\|f(b)-f(a)\\|\\leq\\|Jf(\\xi)\\|_{\\mathrm{op}}\\,\\|b-a\\|$, on $\\|\\cdot\\|$ és la norma euclidiana i $\\|A\\|_{\\mathrm{op}}=\\sup_{\\|v\\|=1}\\|Av\\|$.",
+      "veredicte": "cert",
+      "concepte": "Estimació del valor mitjà",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Posem $d=f(b)-f(a)$. Si $d=0$, la desigualtat és immediata per a qualsevol $\\xi\\in(a,b)$. Si $d\\neq0$, apliquem el teorema del valor mitjà amb $u=d/\\|d\\|$. Existeix $\\xi\\in(a,b)$ tal que $\\|d\\|=\\langle u,Jf(\\xi)(b-a)\\rangle$. Per Cauchy-Schwarz i la definició de norma d'operador, $\\|d\\|\\leq\\|Jf(\\xi)(b-a)\\|\\leq\\|Jf(\\xi)\\|_{\\mathrm{op}}\\|b-a\\|$.",
+      "idees_clau": [
+        "triar $u=(f(b)-f(a))/\\|f(b)-f(a)\\|$ quan l'increment no és nul",
+        "aplicar el teorema del valor mitjà a aquesta projecció",
+        "usar Cauchy-Schwarz i la norma d'operador",
+        "tractar separadament el cas $f(b)=f(a)$"
+      ],
+      "pista": "Quina direcció $u$ transforma $\\langle u,f(b)-f(a)\\rangle$ en la norma de l'increment?",
+      "teoria": [
+        "T1.7",
+        "T2.36",
+        "T3.25"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si $w=f(b)-f(a)\\neq0$, apliquem el teorema del valor mitjà amb $u=w/\\|w\\|$ i obtenim $\\|w\\|=\\langle u,Jf(\\xi)(b-a)\\rangle\\leq\\|Jf(\\xi)\\|_{\\mathrm{op}}\\|b-a\\|$. Si $w=0$, la desigualtat és trivial per a qualsevol $\\xi\\in(a,b)$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 43493,
+          "input_tokens": 16106,
+          "output_tokens": 5747,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7706,
+          "input_tokens": 14499,
+          "output_tokens": 977,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 7106,
+          "input_tokens": 15785,
+          "output_tokens": 676,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 26151,
+          "input_tokens": 16662,
+          "output_tokens": 3219,
+          "cached_tokens": 15944
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 6143,
+          "input_tokens": 14318,
+          "output_tokens": 686,
+          "cached_tokens": 13917
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 11605,
+          "input_tokens": 15146,
+          "output_tokens": 1098,
+          "cached_tokens": 13945
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427143.665276
+}

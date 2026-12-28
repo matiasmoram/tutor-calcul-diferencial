@@ -7,14 +7,12 @@ import sympy as sp
 
 from core.counterexamples.domain.services.deciders.bounds import bound
 from core.counterexamples.domain.services.deciders.context import (
-    HK,
     MISSING_CERTIFICATE,
     A,
     B,
     BadCertificate,
     Ctx,
     H,
-    K,
     Undecided,
     X,
     Y,
@@ -23,14 +21,14 @@ from core.counterexamples.domain.services.deciders.context import (
     parse_expression,
     tex,
 )
-from core.counterexamples.domain.services.deciders.corners import check_no_corner, derivative
+from core.counterexamples.domain.services.deciders.corners import check_every_small_value, check_no_corner, derivative
 from core.counterexamples.domain.services.deciders.directions import (
     generic_limit,
     probe_directions,
     special_directions,
 )
 from core.counterexamples.domain.services.deciders.numeric import number
-from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
+from core.counterexamples.domain.services.deciders.one_variable import SMALL, Limit, compare, joined, limit
 from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS
 from core.counterexamples.domain.values.verdict import VerdictStatus
@@ -263,21 +261,30 @@ def partial_discontinuous(ctx: Ctx) -> tuple[VerdictStatus, str]:
     )
 
 
+_CORNERS = (sp.Abs, sp.sign, sp.floor, sp.Max, sp.Min, sp.Pow, sp.asin, sp.acos)
+
+
+def _slope_along_axis(g: sp.Expr, variable: sp.Symbol, along: sp.Symbol, at_origin: sp.Expr) -> Limit:
+    """The derivative at the origin, along an axis, of the partial derivative of g in the other variable."""
+    check_every_small_value(g, variable, along, _CORNERS)
+    sides: list[Limit] = []
+    for side in (1, -1):
+        on_line = g.subs(along, side * SMALL)
+        slope = limit((on_line.subs(variable, H) - on_line.subs(variable, 0)) / H, H)
+        if slope.value is not None:
+            slope = limit((slope.value - at_origin) / (side * SMALL), SMALL, "+")
+        sides.append(slope)
+    return joined(sides)
+
+
 def mixed_partials(ctx: Ctx) -> tuple[VerdictStatus, str]:
     px, py = ctx.partial("x"), ctx.partial("y")
     if px.exists is False or py.exists is False:
         return "falla", "Calen les dues derivades parcials a l'origen."
     if px.value is None or py.value is None:
         raise Undecided("El verificador no ha pogut calcular alguna derivada parcial.")
-    # d/dy (df/dx) at the origin: df/dx on the axis x = 0 (k != 0), then a quotient in k. Symmetrically the other.
-    fx_axis = limit((at(ctx.g, H, K) - at(ctx.g, 0, K)) / H, H)
-    fy_axis = limit((at(ctx.g, HK, H) - at(ctx.g, HK, 0)) / H, H)
-    if fx_axis.exists is False or fy_axis.exists is False:
-        return "falla", "Alguna derivada parcial no existeix sobre un dels eixos, a prop de l'origen."
-    if fx_axis.value is None or fy_axis.value is None:
-        raise Undecided("El verificador no ha pogut calcular les derivades parcials sobre els eixos.")
-    fyx = limit((fx_axis.value - px.value) / K, K)
-    fxy = limit((fy_axis.value - py.value) / HK, HK)
+    # d/dy (df/dx) at the origin: df/dx on the axis x = 0, at every y near 0, then a quotient in y. Symmetrically the other.
+    fyx, fxy = _slope_along_axis(ctx.g, X, Y, px.value), _slope_along_axis(ctx.g, Y, X, py.value)
     # D_yD_x f = d/dy (df/dx): the order written out, since the notes' d2f/dxdy convention is easy to misread.
     ctx.log(f"D_yD_xf(0,0) = {describe(fyx)}")
     ctx.log(f"D_xD_yf(0,0) = {describe(fxy)}")

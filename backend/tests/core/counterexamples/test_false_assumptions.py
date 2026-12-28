@@ -111,17 +111,35 @@ NEAR_0_FALSE: list[Case] = [
     ("iterats_iguals", "sign(y)*sign(Abs(x)-1/5)", "0", {}),
 ]
 
+# df/dx on the axis x = 0 has to exist at every y near 0, not at a generic one.
+AXIS_TRUE: list[Case] = [
+    ("creuades_diferents", SCHWARZ, "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+x**3*y**3*floor(1+x**2)", "0", {}),
+    ("creuades_diferents", "x*y*sign(x**2-y**2)", "0", {}),
+    ("creuades_diferents", "x*y*(x**2-y**2)/sqrt(x**2+y**2)**2", "0", {}),
+]
+AXIS_FALSE: list[Case] = [
+    ("creuades_diferents", f"{SCHWARZ}+x*y**5*floor(1/(x**2+y**2)+x)", "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+x*y**5*sign(sin(1/(x**2+y**2))+x)", "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+y**5*Abs(x+sin(1/(x**2+y**2)))", "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+y**5*cbrt(x+sin(1/(x**2+y**2)))", "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+y**5*sqrt(x**2+sin(1/(x**2+y**2))**2)", "0", {}),
+    ("creuades_diferents", f"{SCHWARZ}+y**5*acos(cos(x)*cos(1/(x**2+y**2)))", "0", {}),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
     *SLOPES_TRUE,
     *NEAR_0_TRUE,
+    *AXIS_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
     *INFINITE_FALSE,
     *SLOPES_FALSE,
     *NEAR_0_FALSE,
+    *AXIS_FALSE,
 ]
 
 

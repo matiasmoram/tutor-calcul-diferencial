@@ -13,8 +13,6 @@ from core.shared.math.sympy_checks import SYMBOLS, InvalidExpression, parse
 
 X, Y, T, R = SYMBOLS["x"], SYMBOLS["y"], SYMBOLS["t"], SYMBOLS["r"]
 H = sp.Dummy("h", real=True)
-K = sp.Dummy("k", real=True, nonzero=True)
-HK = sp.Dummy("h", real=True, nonzero=True)
 A, B = sp.Dummy("a", real=True), sp.Dummy("b", real=True)
 M = sp.Dummy("m", real=True)
 THETA = sp.Dummy("theta", real=True)

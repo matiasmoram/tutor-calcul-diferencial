@@ -68,7 +68,9 @@ def _crossings(e: sp.Basic, inner_var: sp.Symbol) -> Iterator[sp.Expr | None]:
     """What must keep its sign, or be 0 always, as SMALL changes; None for what has no limit in the inner variable."""
     args = [a for a in e.args if isinstance(a, sp.Expr)]
     if isinstance(e, sp.Pow):
-        args = args[:1]
+        args = [] if e.exp.is_Integer else args[:1]
+    if isinstance(e, (sp.asin, sp.acos)):
+        args = [1 - args[0] ** 2]
     if isinstance(e, (sp.Max, sp.Min)):
         args = [a - b for a, b in combinations(args, 2)]
     for u in args:

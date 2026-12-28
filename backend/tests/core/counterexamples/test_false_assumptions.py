@@ -78,13 +78,32 @@ INFINITE_FALSE: list[Case] = [
     ("discontinua", "10*Abs(x)**(13/6)/(x**2+y**2)", "0", paths(("t/10", _COMPLEX))),
 ]
 
+# The slopes that sympy.solve writes with complex radicals are real.
+SLOPES_TRUE: list[Case] = [
+    ("rectes_mateix_limit", f"x**9/({CUBIC}**2+x**8+y**8)", "0", {}),
+    ("rectes_limit_f0", f"x**9/({OTHER_CUBIC}**2+x**8+y**8)", "0", {}),
+]
+SLOPES_FALSE: list[Case] = [
+    ("rectes_mateix_limit", f"x**8/({CUBIC}**2+x**8+y**8)", "0", {}),
+    ("rectes_mateix_limit", f"x**8/({OTHER_CUBIC}**2+x**8+y**8)", "0", {}),
+    ("rectes_mateix_limit", "x**8/((x**3-3*y**2*x+y**3)**2+x**8+y**8)", "0", {}),
+    ("rectes_mateix_limit", "x**10/((y**4-4*x**2*y**2+x**3*y+x**4)**2+x**10+y**10)", "0", {}),
+    ("rectes_mateix_limit", f"sign{CUBIC}**2", "0", {}),
+    ("rectes_mateix_limit", f"sign{QUINTIC}**2", "0", {}),
+    ("rectes_mateix_limit", f"exp(-{CUBIC}**2/(x**2+y**2)**4)", "0", {}),
+    ("direccionals_existeixen", f"x**8/({OTHER_CUBIC}**2+x**8+y**8)", "0", {}),
+    ("direccionals_lineals", f"x**9/({CUBIC}**2+x**8+y**8)", "0", {}),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
+    *SLOPES_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
     *INFINITE_FALSE,
+    *SLOPES_FALSE,
 ]
 
 

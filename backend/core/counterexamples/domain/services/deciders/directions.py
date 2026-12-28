@@ -49,7 +49,7 @@ _MAX_SPECIAL = 12
 
 
 def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
-    """The real slopes m where f(h, m h) can behave differently from a generic m, and whether they are all there.
+    """The real slopes m where f(h, m h) can behave differently from a generic m, and True when these are all of them.
 
     Away from them, every part of f that matters for the limit has the leading term in h of a generic m. They are the
     real roots of the coefficients (polynomials in m) of the rational functions of h that f is built from. A part that
@@ -90,7 +90,10 @@ def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
             )
         return False  # sin(m), h**m...: zeros or singular values in m that no coefficient shows
 
-    complete = visit(on_line, False)
+    try:
+        complete = visit(on_line, False)
+    except _RootsUnknown:
+        complete = False
     if len(roots) > _MAX_SPECIAL:
         return [], False
     return sorted(roots, key=lambda r: float(r)), complete
@@ -110,18 +113,31 @@ def _settles_on_zero(args: tuple[sp.Basic, ...]) -> bool:
     return all(isinstance(a, sp.Expr) and limit(a, H).value == 0 for a in args)
 
 
+class _RootsUnknown(Exception):
+    """A polynomial in m whose real roots cannot all be written down."""
+
+
 def _coefficient_roots(e: sp.Basic) -> set[sp.Expr] | None:
     """The real roots in m of the coefficients of the numerator and denominator of e, when e is a rational function
-    of h whose coefficients are polynomials in m; None otherwise."""
-    roots: set[sp.Expr] = set()
+    of h whose coefficients are polynomials in m; None otherwise. Raises _RootsUnknown when some may be missing."""
     try:
         num, den = sp.fraction(sp.cancel(sp.together(e)))
-        for part in (num, den):
-            for coeff in sp.Poly(part, H).coeffs():
-                if not coeff.is_polynomial(M):
-                    return None
-                if coeff.has(M):
-                    roots.update(r for r in sp.solve(coeff, M) if isinstance(r, sp.Expr) and r.is_real)
+        coefficients = [c for part in (num, den) for c in sp.Poly(part, H).coeffs()]
     except (sp.PolynomialError, sp.GeneratorsNeeded, NotImplementedError, TypeError, ValueError):
         return None
-    return roots
+    if not all(c.is_polynomial(M) for c in coefficients):
+        return None
+    return {root for c in coefficients if c.has(M) for root in _real_roots(sp.Poly(c, M))}
+
+
+def _real_roots(p: sp.Poly) -> list[sp.Expr]:
+    """All of them, isolated exactly. The three real roots of m^3 - 3m + 1 have complex numbers in their radicals, so the
+    formulas of `sp.solve` do not show that they are real."""
+    if p.domain.is_ZZ or p.domain.is_QQ:
+        return [root for root, _ in p.real_roots(multiple=False)]
+    if p.degree() > 2:
+        raise _RootsUnknown
+    roots = sp.solve(p.as_expr(), M)
+    if any(root.is_real is None for root in roots):
+        raise _RootsUnknown
+    return [root for root in roots if root.is_real]

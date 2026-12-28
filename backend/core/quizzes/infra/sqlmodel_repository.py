@@ -18,6 +18,8 @@ from core.quizzes.domain.values.quiz_practice import GradedQuiz, QuizPractice
 from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
 from core.shared.domain.paging import PageRequest, Period
+from core.shared.llm.client import Stage
+from core.shared.llm_calls.infra.sqlmodel_repository import asked_for
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.paging import page_of, within
 from core.shared.storage.session_provider import ROWS_AT_ONCE, BaseSQLModelRepository, JsonColumn, with_session
@@ -211,6 +213,27 @@ class SQLModelQuizSessionRepository(QuizSessionRepository, BaseSQLModelRepositor
                 )
             )
         session.version += 1
+
+    @with_session
+    async def generations_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        # The calls of a generation are logged under the session that started it. One that opened a stored quiz, or
+        # waited for the generation of another session, has none; a generation that failed left no session.
+        query = select(func.count()).where(
+            QuizSessionRecord.participant_id == participant_id,
+            QuizSessionRecord.created_at >= since,
+            asked_for(col(QuizSessionRecord.id), Stage.QUIZ_GENERATION),
+        )
+        return (await db.exec(query)).one()
+
+    @with_session
+    async def gradings_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        query = (
+            select(func.count())
+            .select_from(QuizSessionRecord)
+            .join(QuizGradingRecord, col(QuizGradingRecord.session_id) == col(QuizSessionRecord.id))
+            .where(QuizSessionRecord.participant_id == participant_id, QuizGradingRecord.created_at >= since)
+        )
+        return (await db.exec(query)).one()
 
 
 def _submission(record: QuizGradingRecord) -> QuizSubmission:

@@ -26,6 +26,8 @@ from core.mistakes.domain.values.mistake_work import MistakeSubmission, MistakeW
 from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
 from core.shared.domain.paging import PageRequest, Period
+from core.shared.llm.client import Stage
+from core.shared.llm_calls.infra.sqlmodel_repository import asked_for
 from core.shared.storage.ownership import owner_check, owner_columns, stored_owner
 from core.shared.storage.paging import page_of, within
 from core.shared.storage.session_provider import ROWS_AT_ONCE, BaseSQLModelRepository, JsonColumn, with_session
@@ -366,3 +368,27 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
         # Called under the session's claim: no other hint of the session is being recorded meanwhile.
         if await db.get(MistakePartHintRecord, (session_id, part)) is None:
             db.add(MistakePartHintRecord(session_id=session_id, part=part, created_at=now))
+
+    @with_session
+    async def generations_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        # The calls of a generation are logged under the session that started it. One that opened a stored document, or
+        # waited for the generation of another session, has none; a generation that failed left no session.
+        query = select(func.count()).where(
+            MistakeSessionRecord.participant_id == participant_id,
+            MistakeSessionRecord.created_at >= since,
+            asked_for(col(MistakeSessionRecord.id), Stage.MISTAKES_GENERATION),
+        )
+        return (await db.exec(query)).one()
+
+    @with_session
+    async def gradings_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        gradings = 0
+        for table in (MistakeGradingRecord, MistakePartGradingRecord):
+            query = (
+                select(func.count())
+                .select_from(MistakeSessionRecord)
+                .join(table, col(table.session_id) == col(MistakeSessionRecord.id))
+                .where(MistakeSessionRecord.participant_id == participant_id, table.created_at >= since)
+            )
+            gradings += (await db.exec(query)).one()
+        return gradings

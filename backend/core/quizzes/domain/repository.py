@@ -5,7 +5,7 @@ from core.quizzes.domain.entities.quiz_session import QuizSession
 from core.quizzes.domain.values.difficulty import Difficulty
 from core.quizzes.domain.values.quiz_id import QuizId
 from core.quizzes.domain.values.quiz_practice import QuizPractice
-from core.shared.domain.ids import SessionId
+from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
 from core.shared.domain.paging import PageRequest, Period
 
@@ -62,3 +62,11 @@ class QuizSessionRepository(ABC):
     @abstractmethod
     async def practice(self, scope: ReviewScope, period: Period) -> list[QuizPractice]:
         """How every session of the scope opened in the period went, without what the student wrote."""
+
+    @abstractmethod
+    async def generations_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The quizzes generated for the participant's sessions since then; None: for the anonymous sessions."""
+
+    @abstractmethod
+    async def gradings_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The gradings of the participant's sessions since then; None: of the anonymous sessions."""

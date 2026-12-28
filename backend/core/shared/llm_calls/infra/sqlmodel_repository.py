@@ -1,7 +1,10 @@
 from sqlalchemy import Column, Index
+from sqlalchemy.orm import Mapped
+from sqlalchemy.sql.expression import Exists
 from sqlmodel import Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
+from core.shared.llm.client import Stage
 from core.shared.llm_calls.domain.llm_call import LLMCall
 from core.shared.llm_calls.domain.repository import LLMCallRepository
 from core.shared.storage.session_provider import BaseSQLModelRepository, JsonColumn, with_session
@@ -26,6 +29,11 @@ class LLMCallRecord(SQLModel, table=True):
     response: dict[str, object] | None = Field(default=None, sa_column=Column(JsonColumn))
     system: str | None = None
     prompt: str | None = None
+
+
+def asked_for(session_id: Mapped[str], stage: Stage) -> Exists:
+    """Whether the session of that id called the model for that stage, for a query over a session table."""
+    return select(LLMCallRecord.id).where(LLMCallRecord.session_id == session_id, LLMCallRecord.stage == stage).exists()
 
 
 class SQLModelLLMCallRepository(LLMCallRepository, BaseSQLModelRepository):

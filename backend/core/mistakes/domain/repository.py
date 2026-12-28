@@ -9,7 +9,7 @@ from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_practice import MistakePractice
 from core.mistakes.domain.values.mistake_work import MistakeWork
-from core.shared.domain.ids import SessionId
+from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
 from core.shared.domain.paging import PageRequest, Period
 
@@ -89,3 +89,11 @@ class MistakeSessionRepository(ABC):
     @abstractmethod
     async def practice(self, scope: ReviewScope, period: Period) -> list[MistakePractice]:
         """How every session of the scope opened in the period went, without what the student wrote."""
+
+    @abstractmethod
+    async def generations_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The documents generated for the participant's sessions since then; None: for the anonymous sessions."""
+
+    @abstractmethod
+    async def gradings_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The gradings of the participant's sessions, each part by itself, since then; None: of the anonymous sessions."""

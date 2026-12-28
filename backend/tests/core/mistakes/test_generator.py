@@ -5,15 +5,20 @@ import pytest
 
 from core.mistakes.application.mistake_exercise_generator import MistakeExerciseGenerator
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider, MistakeGenerations
+from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
 from core.mistakes.domain.exceptions import MistakeGenerationFailedException, MistakeGenerationTimeoutException
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
 from core.mistakes.infra.llm_schemas import generation_schema
-from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
-from core.shared.llm.client import JsonObject, Stage
+from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository, SQLModelMistakeSessionRepository
+from core.shared.domain.ownership import SessionOwner
+from core.shared.llm.client import Stage
+from core.shared.llm.infra.logged_client import LoggedLLMClient
+from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.mistakes.builders import (
+    COURSE,
     FixedClock,
     err,
     exercise_generator,
@@ -23,9 +28,11 @@ from tests.core.mistakes.builders import (
     terr,
     tgen,
     theory_source,
+    verified_script,
 )
 from tests.fakes.llm import ScriptedLLMClient, SlowLLM
 from tests.fakes.single_flight import FullFlight
+from tests.owners import ANNA, BERNAT
 
 
 async def test_generate_regenerates_until_verified(session_provider: SQLModelSessionProvider, tmp_path) -> None:
@@ -63,14 +70,6 @@ async def test_generate_regenerates_until_verified(session_provider: SQLModelSes
     assert files.load() == [sol]
 
 
-def verified_script() -> dict[Stage, list[JsonObject | Exception]]:
-    """One generation that passes validation and verification at the first attempt."""
-    return {
-        Stage.MISTAKES_GENERATION: [gen([err(2, "$x^4 \\ge x^4+y^2$")])],
-        Stage.MISTAKES_VERIFICATION: [{"problemes": [finding(2, "x")], "valoracio": "ok"}],
-    }
-
-
 async def test_a_generation_past_its_deadline_fails() -> None:
     llm = SlowLLM(verified_script(), delay=30)
     generator = MistakeExerciseGenerator(LLMMistakeGenerator(llm), LLMMistakeVerifier(llm), FixedClock(), 0.05)
@@ -94,6 +93,33 @@ async def test_concurrent_requests_share_one_generation(session_provider: SQLMod
     assert llm.calls(Stage.MISTAKES_GENERATION) == 1
     assert len(await repo.of_source("t2-4c", "facil")) == 1
     assert not generations.in_flight(("problema", "t2-4c", "facil", "sencer"))
+
+
+async def test_a_generation_counts_for_the_student_who_started_it(session_provider: SQLModelSessionProvider) -> None:
+    script = ScriptedLLMClient(verified_script()).then(Stage.MISTAKES_GENERATION, *[gen([])] * 3)
+    llm = LoggedLLMClient(script, SQLModelLLMCallRepository(session_provider))
+    sessions, clock = SQLModelMistakeSessionRepository(session_provider), FixedClock()
+    documents = MistakeExerciseProvider(
+        SQLModelMistakeExerciseRepository(session_provider),
+        exercise_generator(llm, clock),
+        generations=FullFlight(callers=2),
+    )
+    starter = MistakeSessionStarter(COURSE, documents, sessions, clock)
+
+    async def start(owner: SessionOwner | None, fresh: bool = False) -> None:
+        await starter.start(
+            MistakeSessionStarterInput(exercise_id="t2-4c", difficulty="facil", owner=owner, fresh=fresh)
+        )
+
+    async def generations(owner: SessionOwner | None, since: float) -> int:
+        return await sessions.generations_since(owner.participant_id if owner else None, since)
+
+    await asyncio.wait_for(asyncio.gather(start(ANNA), start(BERNAT)), 30)  # Bernat waits for Anna's
+    await start(None)  # opens the stored one
+    with pytest.raises(MistakeGenerationFailedException):
+        await start(BERNAT, fresh=True)
+    assert [await generations(owner, clock.now()) for owner in (ANNA, BERNAT, None)] == [1, 0, 0]
+    assert await generations(ANNA, clock.now() + 1) == 0
 
 
 async def test_generate_gives_up_after_max_attempts() -> None:

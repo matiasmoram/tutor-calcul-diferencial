@@ -25,6 +25,7 @@ from core.shared.domain.ids import SessionId
 from core.shared.storage.session_provider import JsonColumn, SQLModelSessionProvider
 from settings import BACKEND_DIR
 from tests.core.mistakes.builders import parted, solution
+from tests.owners import ANNA, BERNAT
 
 
 def session_of(exercise_id: str = "0000000000aa") -> MistakeSession:
@@ -219,3 +220,19 @@ async def test_both_layouts_are_files_in_the_same_tree_and_both_are_imported(
     repo = SQLModelMistakeExerciseRepository(session_provider)
     assert await PregeneratedImporter(files, repo).import_all() == 2
     assert await repo.of_source("t2-4c", "normal", "per_parts") == [parted()]
+
+
+async def test_gradings_are_counted_by_student_and_time(session_provider: SQLModelSessionProvider) -> None:
+    await SQLModelMistakeExerciseRepository(session_provider).save(solution())
+    repo = SQLModelMistakeSessionRepository(session_provider)
+    for owner, at in ((ANNA, 10.0), (BERNAT, 20.0), (None, 20.0)):
+        whole, by_parts = (session_of().model_copy(update={"owner": owner}) for _ in range(2))
+        await repo.add(whole)
+        await repo.save_grading(whole.id, [], empty_grading(), at)
+        await repo.add(by_parts)
+        for part in (1, 2):
+            grading = PartGrading(part=part, hint_used=False, grading=empty_grading())
+            await repo.save_part_grading(by_parts.id, [], grading, at + part)
+    assert await repo.gradings_since(ANNA.participant_id, 10.0) == 3
+    assert await repo.gradings_since(ANNA.participant_id, 12.0) == 1
+    assert await repo.gradings_since(None, 10.0) == 3

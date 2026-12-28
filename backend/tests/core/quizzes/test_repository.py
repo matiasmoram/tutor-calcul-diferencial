@@ -12,6 +12,7 @@ from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository, SQLMo
 from core.shared.domain.ids import SessionId
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.quizzes.builders import QUIZ_ID, quiz
+from tests.owners import ANNA, BERNAT
 
 
 async def test_quizzes_round_trip_and_are_counted_per_source(session_provider: SQLModelSessionProvider) -> None:
@@ -106,3 +107,17 @@ async def test_grading_claims_are_exclusive_owned_and_end_with_the_grading(
     await repo.release_grading(s.id, claimed_at=502.0)
     assert not await repo.claim_grading(s.id, now=504.0, stale_before=204.0)  # graded: never again
     assert not await repo.claim_grading(SessionId.generate(), now=1.0, stale_before=0.0)
+
+
+async def test_gradings_are_counted_by_student_and_time(session_provider: SQLModelSessionProvider) -> None:
+    await SQLModelQuizRepository(session_provider).save(quiz())
+    repo = SQLModelQuizSessionRepository(session_provider)
+    for owner, at in ((ANNA, 10.0), (ANNA, 20.0), (BERNAT, 20.0), (None, 20.0)):
+        s = _session().model_copy(update={"owner": owner})
+        await repo.add(s)
+        s.submit([], _grading(), at)
+        await repo.save(s)
+    await repo.add(_session().model_copy(update={"owner": ANNA}))  # not graded yet
+    assert await repo.gradings_since(ANNA.participant_id, 10.0) == 2
+    assert await repo.gradings_since(ANNA.participant_id, 11.0) == 1
+    assert await repo.gradings_since(None, 10.0) == 1

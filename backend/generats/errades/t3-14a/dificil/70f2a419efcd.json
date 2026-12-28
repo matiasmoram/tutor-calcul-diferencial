@@ -1,0 +1,216 @@
+{
+  "id": "70f2a419efcd",
+  "exercici": "t3-14a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat al punt",
+      "pas": "diferenciable",
+      "fragments": [
+        "Podem escriure $f(x,y)=\\frac12\\log(x^2+y^2)$, de manera que $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$. Aquestes derivades parcials són contínues a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i, pel Teorema 18 del Tema 3, $f$ és diferenciable a $(1,0)$."
+      ],
+      "fragments_errats": [
+        "Podem escriure $f(x,y)=\\frac12\\log(x^2+y^2)$, de manera que $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$. Com que $x^2+y^2\\geq 1$ en un entorn de $(1,0)$, aquestes derivades parcials són contínues en aquest entorn i, pel Teorema 18 del Tema 3, $f$ és diferenciable a $(1,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$x^2+y^2\\geq 1$ en un entorn de $(1,0)$",
+        "inici": 129,
+        "fi": 168,
+        "tipus": "desigualtat",
+        "explicacio": "Cap entorn de $(1,0)$ satisfà aquesta desigualtat en tots els seus punts. En efecte, per a qualsevol radi $r>0$, si $0<\\varepsilon<\\min\\{r,1\\}$, el punt $(1-\\varepsilon,0)$ és dins la bola de radi $r$ i compleix $(1-\\varepsilon)^2<1$.",
+        "correccio": "Cal dir que les derivades parcials són contínues a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ i, en particular, en un entorn de $(1,0)$.",
+        "pista": "Dibuixa una bola petita centrada a $(1,0)$. Quins valors pren el denominador en els seus punts?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les derivades parcials i la conclusió de diferenciabilitat són correctes, però cal substituir la fita falsa $x^2+y^2\\geq 1$ per una fita positiva vàlida en un entorn prou petit de $(1,0)$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $x^2+y^2\\geq 1$ en un entorn de $(1,0)$",
+            "defensa": "La desigualtat val en el punt $(1,0)$, però no en cap entorn seu: per a qualsevol $\\varepsilon\\in(0,1)$, el punt $(1-\\varepsilon,0)$ és arbitràriament proper a $(1,0)$ i compleix $(1-\\varepsilon)^2<1$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat afirmada és falsa. Per justificar la continuïtat de les parcials, n'hi ha prou d'escollir un entorn que no contingui l'origen; per exemple, si $\\|(x,y)-(1,0)\\|<1/2$, aleshores $x>1/2$ i $x^2+y^2>1/4$. Així, la conclusió de diferenciabilitat és correcta, però aquesta justificació concreta conté una afirmació falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15919,
+              "input_tokens": 4761,
+              "output_tokens": 1638,
+              "cached_tokens": 4595
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4234,
+              "input_tokens": 3277,
+              "output_tokens": 523,
+              "cached_tokens": 3048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "i uniformement contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$",
+                "defensa": "La continuïtat de les derivades parcials permet concloure que $f$ és diferenciable en tots els punts del domini, però no implica que $f$ sigui uniformement contínua en tot el domini. De fet, prenent $p_n=(1/n,0)$ i $q_n=(1/(2n),0)$, tenim $\\|p_n-q_n\\|=1/(2n)\\to0$, mentre que $|f(p_n)-f(q_n)|=|\\log(1/n)-\\log(1/(2n))|=\\log 2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La funció no és uniformement contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. A més, el Teorema 18 només dona una condició suficient de diferenciabilitat puntual i no permet deduir uniformitat de la continuïtat en tot el domini."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2513,
+              "input_tokens": 1147,
+              "output_tokens": 195,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de deduir la diferenciabilitat a $(1,0)$ a partir de la continuïtat de les derivades parcials en un entorn del punt. L’afirmació sobre la continuïtat uniforme en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és un afegit innecessari que no se segueix del teorema invocat, de manera que és molt poc natural que aparegui seguint aquest fil.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («uniformement contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$») és artificial: El pas només havia de deduir la diferenciabilitat a $(1,0)$ a partir de la continuïtat de les derivades parcials en un entorn del punt. L’afirmació sobre la continuïtat uniforme en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$ és un afegit innecessari que no se segueix del teorema invocat, de manera que és molt poc natural que aparegui seguint aquest fil. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18694,
+              "input_tokens": 4768,
+              "output_tokens": 2015,
+              "cached_tokens": 4595
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4040,
+              "input_tokens": 3271,
+              "output_tokens": 525,
+              "cached_tokens": 3048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "de manera que coincideix amb la seva aproximació lineal en un entorn del punt.",
+                "defensa": "L'aproximació lineal de $f$ a $(1,0)$ és $L(x,y)=f(1,0)+\\nabla f(1,0)\\cdot(x-1,y)=x-1$. Si prenem punts $(1,y)$ amb $y\\neq0$ arbitràriament propers a $(1,0)$, tenim $L(1,y)=0$, mentre que $f(1,y)=\\frac12\\log(1+y^2)\\neq0$. Per tant, la funció no coincideix amb l'aproximació lineal en cap entorn del punt; la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La diferenciabilitat només garanteix que $f(a+h)=f(a)+Df(a)h+o(\\lVert h\\rVert)$ quan $h\\to0$, no que la funció sigui exactament igual a la seva aproximació lineal en un entorn. La resta del fragment —el càlcul de les parcials, la seva continuïtat fora de l'origen i la conclusió de diferenciabilitat a $(1,0)$— és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3171,
+              "input_tokens": 1134,
+              "output_tokens": 242,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia justificat completament la diferenciabilitat; la frase errònia afegeix una conseqüència innecessària. Tot i que un alumne pot confondre aproximació lineal amb igualtat local, és un afegit força artificial en aquest punt.",
+              "versemblanca": 2,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («coincideix amb la seva aproximació lineal en un entorn del punt») és artificial: El pas ja havia justificat completament la diferenciabilitat; la frase errònia afegeix una conseqüència innecessària. Tot i que un alumne pot confondre aproximació lineal amb igualtat local, és un afegit força artificial en aquest punt. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16571,
+              "input_tokens": 4763,
+              "output_tokens": 1877,
+              "cached_tokens": 4595
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6617,
+              "input_tokens": 3261,
+              "output_tokens": 796,
+              "cached_tokens": 3048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $x^2+y^2\\geq 1$ en un entorn de $(1,0)$",
+                "defensa": "La desigualtat val en el punt $(1,0)$, però no en cap entorn seu: per a qualsevol $\\varepsilon\\in(0,1)$, el punt $(1-\\varepsilon,0)$ és arbitràriament proper a $(1,0)$ i compleix $(1-\\varepsilon)^2<1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat afirmada és falsa. Per justificar la continuïtat de les parcials, n'hi ha prou d'escollir un entorn que no contingui l'origen; per exemple, si $\\|(x,y)-(1,0)\\|<1/2$, aleshores $x>1/2$ i $x^2+y^2>1/4$. Així, la conclusió de diferenciabilitat és correcta, però aquesta justificació concreta conté una afirmació falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3846,
+              "input_tokens": 1130,
+              "output_tokens": 320,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol justificar la continuïtat de les derivades en un entorn de $(1,0)$ comprovant que el denominador no s'hi anul·la. És força versemblant que un alumne confongui el valor $x^2+y^2=1$ al punt amb una cota inferior vàlida en tot un entorn, en lloc d'usar, per exemple, $x^2+y^2>1/2$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Gradient al punt",
+      "pas": "gradient",
+      "fragments": [
+        "Per la definició de gradient, $\\nabla f(x,y)=\\left(\\frac{x}{x^2+y^2},\\frac{y}{x^2+y^2}\\right)$. Així, $\\nabla f(1,0)=\\left(\\frac{1}{1^2+0^2},\\frac{0}{1^2+0^2}\\right)=(1,0)$."
+      ]
+    },
+    {
+      "titol": "Derivada direccional",
+      "pas": "direccional",
+      "fragments": [
+        "Com que $f$ és diferenciable a $(1,0)$, la derivada direccional és el producte escalar del gradient amb el vector donat, sense normalitzar-lo: $D_{\\mathbf v}f(1,0)=\\langle\\nabla f(1,0),\\mathbf v\\rangle=\\langle(1,0),(2,1)\\rangle$. Per tant, $D_{\\mathbf v}f(1,0)=2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: justifica la diferenciabilitat, calcula correctament el gradient i aplica el producte escalar amb el vector donat sense normalitzar-lo.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3342,
+          "input_tokens": 2657,
+          "output_tokens": 432,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1155,
+          "input_tokens": 2751,
+          "output_tokens": 56,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431414.909571
+}

@@ -1,0 +1,220 @@
+{
+  "id": "d098512e13b2",
+  "exercici": "t3-3",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar la definició",
+      "pas": "definicio",
+      "fragments": [
+        "Per a una direcció qualsevol $u=(u_1,u_2)\\neq(0,0)$, apliquem la Definició 1 del Tema 3 i restringim la funció a la recta $t\\mapsto(tu_1,tu_2)$. Com que $f(0,0)=0$, tenim $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}$.",
+        "Per a $t\\neq0$, és $f(tu_1,tu_2)=\\frac{(tu_1)^2(tu_2)}{(tu_1)^2+(tu_2)^2}=\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$. Per tant, $D_uf(0,0)=\\lim_{t\\to0}\\frac{1}{t}\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}$."
+      ]
+    },
+    {
+      "titol": "Simplificar i calcular el límit",
+      "pas": "calcular",
+      "fragments": [
+        "Com que $t\\neq0$ en el quocient incremental, podem simplificar les potències de $t$ i obtenim $\\frac{1}{t}\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}=\\frac{u_1^2u_2}{u_1^2+u_2^2}$. Aquesta expressió no depèn de $t$ i el denominador és no nul perquè $u\\neq(0,0)$.",
+        "Així, el límit existeix per a qualsevol direcció no nul·la i $D_uf(0,0)=\\frac{u_1^2u_2}{u_1^2+u_2^2}$. Si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i, per tant, $D_uf(0,0)=u_1^2u_2$.",
+        "En particular, prenent $u=(1,0)$ i $u=(0,1)$ obtenim $\\partial_xf(0,0)=0$ i $\\partial_yf(0,0)=0$. Tanmateix, l'aplicació $u\\mapsto D_uf(0,0)$ no és lineal, ja que $D_{(1,1)}f(0,0)=\\frac12$ mentre que $D_{(1,0)}f(0,0)+D_{(0,1)}f(0,0)=0$; per tant, $f$ no és diferenciable a l'origen."
+      ],
+      "fragments_errats": [
+        "Com que $t\\neq0$ en el quocient incremental, podem simplificar les potències de $t$ i obtenim $\\frac{1}{t}\\frac{t^3u_1^2u_2}{t^2(u_1^2+u_2^2)}=\\frac{u_1^2u_2}{u_1^2+u_2^2}$. Aquesta expressió no depèn de $t$ i el denominador és no nul perquè $u\\neq(0,0)$.",
+        "Així, el límit existeix per a qualsevol direcció no nul·la i $D_uf(0,0)=\\frac{u_1^2u_2}{u_1^2+u_2^2}$. Si $u$ és unitari, aleshores $u_1^2+u_2^2=1$ i, per tant, $D_uf(0,0)=u_1^2u_2$.",
+        "En particular, prenent $u=(1,0)$ i $u=(0,1)$ obtenim $\\partial_xf(0,0)=0$ i $\\partial_yf(0,0)=0$. Com que l'aplicació $u\\mapsto D_uf(0,0)$ és homogènia i existeixen totes les derivades direccionals, concloem que $f$ és diferenciable a l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "existeixen totes les derivades direccionals, concloem que $f$ és diferenciable a l'origen",
+        "inici": 154,
+        "fi": 243,
+        "tipus": "logica",
+        "explicacio": "L'existència de totes les derivades direccionals i l'homogeneïtat respecte de la direcció no impliquen la diferenciabilitat. En aquest cas, $D_{(1,1)}f(0,0)=\\frac12$, però $D_{(1,0)}f(0,0)+D_{(0,1)}f(0,0)=0$, de manera que l'aplicació de les direccions no és additiva, tot i que hauria de ser lineal si $f$ fos diferenciable.",
+        "correccio": "Cal dir que $u\\mapsto D_uf(0,0)$ no és lineal perquè no és additiva i que, per tant, $f$ no és diferenciable a l'origen.",
+        "pista": "Quins valors obtens en comparar $D_{(1,1)}f(0,0)$ amb $D_{(1,0)}f(0,0)+D_{(0,1)}f(0,0)$ mitjançant la fórmula del fragment [2]?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2, i el càlcul de les derivades parcials del fragment 3, són correctes. L'únic error és la conclusió final de diferenciabilitat.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que l'aplicació $u\\mapsto D_uf(0,0)$ és homogènia i existeixen totes les derivades direccionals, concloem que $f$ és diferenciable a l'origen.",
+            "defensa": "L'existència de totes les derivades direccionals i l'homogeneïtat respecte de la direcció són condicions necessàries, però no suficients, per a la diferenciabilitat. En aquest cas concret, les parcials calculades donarien com a única diferencial possible l'aplicació lineal nul·la. Tanmateix, per a $u=(1,1)$ s'obté $D_uf(0,0)=1/2$, no pas $0$. Equivalentment, l'aplicació $u\\mapsto D_uf(0,0)$ no és lineal. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió de diferenciabilitat no se segueix de les premisses i és falsa. Si $f$ fos diferenciable a l'origen, totes les derivades direccionals vindrien donades per la diferencial lineal; com que les dues parcials són zero, aquesta diferencial seria nul·la. Però $D_{(1,1)}f(0,0)=1/2$. Així, $f$ no és diferenciable a l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12736,
+              "input_tokens": 4462,
+              "output_tokens": 1414,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7618,
+              "input_tokens": 3119,
+              "output_tokens": 986,
+              "cached_tokens": 2461
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "l'aplicació $u\\mapsto D_uf(0,0)$ és lineal, ja que és homogènia respecte dels escalars",
+                "defensa": "L'homogeneïtat respecte dels escalars és necessària per a la linealitat, però no n'assegura l'additivitat. Amb la fórmula obtinguda, $D_{(1,0)}f(0,0)=0$ i $D_{(0,1)}f(0,0)=0$, mentre que $D_{(1,1)}f(0,0)=\\frac12$. Per tant, $D_{(1,1)}f(0,0)\\neq D_{(1,0)}f(0,0)+D_{(0,1)}f(0,0)$, i l'aplicació no és additiva ni lineal. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confon homogeneïtat amb linealitat. La linealitat també exigeix additivitat, que falla per a l'aplicació concreta $u\\mapsto\\frac{u_1^2u_2}{u_1^2+u_2^2}$."
+              },
+              {
+                "fragment": 3,
+                "cita": "per tant, $f$ és diferenciable a l'origen",
+                "defensa": "Encara que totes les derivades direccionals existissin i depenguessin linealment de la direcció, això per si sol no bastaria per concloure la diferenciabilitat. A més, en aquest cas les parcials indiquen que, si $f$ fos diferenciable, la seva diferencial seria zero. Però sobre la trajectòria $(x,y)=(t,t)$ es té $f(t,t)=\\frac{t}{2}$ i $\\frac{|f(t,t)-f(0,0)|}{\\|(t,t)\\|}=\\frac{1}{2\\sqrt2}$ per a $t\\neq0$, que no tendeix a zero. Així, $f$ no és diferenciable a l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa i no se segueix del criteri invocat. L'existència de totes les derivades direccionals, fins i tot si formessin una aplicació lineal, no implica en general diferenciabilitat; concretament, la restricció a la recta $y=x$ mostra que el residu respecte de la diferencial candidata zero no és $o(\\|(x,y)\\|)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4120,
+              "input_tokens": 1816,
+              "output_tokens": 322,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas comprovava si l'aplicació de derivades direccionals podia ser una aplicació lineal, com exigeix la diferenciabilitat. És molt típic que un alumne confongui homogeneïtat amb linealitat i ometi la comprovació de l'additivitat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "hi ha un error NO intencionat al fragment 3: «per tant, $f$ és diferenciable a l'origen» — La conclusió és falsa i no se segueix del criteri invocat. L'existència de totes les derivades direccionals, fins i tot si formessin una aplicació lineal, no implica en general diferenciabilitat; concretament, la restricció a la recta $y=x$ mostra que el residu respecte de la diferencial candidata zero no és $o(\\|(x,y)\\|)$. Si és un pas que depèn del teu error, actualitza'l amb un canvi posterior; si no, tria un altre error."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9866,
+              "input_tokens": 4462,
+              "output_tokens": 990,
+              "cached_tokens": 4302
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3880,
+              "input_tokens": 3162,
+              "output_tokens": 470,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "per tant, $f$ no és contínua a l'origen.",
+                "defensa": "Es podria intentar defensar la conclusió a partir de la no-linealitat de $u\\mapsto D_uf(0,0)$, però aquesta propietat només impedeix la diferenciabilitat, no la continuïtat. De fet, per a $(x,y)\\neq(0,0)$, $|f(x,y)|=\\frac{|x|^2|y|}{x^2+y^2}\\le |y|\\le\\sqrt{x^2+y^2}$, que tendeix a $0=f(0,0)$ quan $(x,y)\\to(0,0)$. Per tant, $f$ sí que és contínua a l'origen i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa i no se segueix de la no-linealitat de l'aplicació de derivades direccionals. Si $f$ fos diferenciable, aquesta aplicació hauria de ser lineal; per tant, el que es pot concloure és que $f$ no és diferenciable a l'origen. En canvi, $f$ és contínua a l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3258,
+              "input_tokens": 1850,
+              "output_tokens": 278,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas usa la manca de linealitat de $u\\mapsto D_uf(0,0)$ per descartar la diferenciabilitat. És força plausible que un alumne confongui diferenciabilitat i continuïtat i apliqui erròniament el recíproc de «diferenciable implica contínua».",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13630,
+              "input_tokens": 4462,
+              "output_tokens": 1607,
+              "cached_tokens": 4302
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4576,
+              "input_tokens": 3117,
+              "output_tokens": 529,
+              "cached_tokens": 2461
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que l'aplicació $u\\mapsto D_uf(0,0)$ és homogènia i existeixen totes les derivades direccionals, concloem que $f$ és diferenciable a l'origen.",
+                "defensa": "L'existència de totes les derivades direccionals i l'homogeneïtat respecte de la direcció són condicions necessàries, però no suficients, per a la diferenciabilitat. En aquest cas concret, les parcials calculades donarien com a única diferencial possible l'aplicació lineal nul·la. Tanmateix, per a $u=(1,1)$ s'obté $D_uf(0,0)=1/2$, no pas $0$. Equivalentment, l'aplicació $u\\mapsto D_uf(0,0)$ no és lineal. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió de diferenciabilitat no se segueix de les premisses i és falsa. Si $f$ fos diferenciable a l'origen, totes les derivades direccionals vindrien donades per la diferencial lineal; com que les dues parcials són zero, aquesta diferencial seria nul·la. Però $D_{(1,1)}f(0,0)=1/2$. Així, $f$ no és diferenciable a l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 1993,
+              "input_tokens": 1818,
+              "output_tokens": 155,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol decidir la diferenciabilitat a partir de les derivades direccionals. És molt típic confondre l’existència de totes aquestes derivades, fins i tot amb homogeneïtat respecte de la direcció, amb l’existència d’una aplicació diferencial lineal.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Aplica adequadament la definició de derivada direccional, simplifica correctament el quocient incremental, obté totes les derivades direccionals i justifica la no diferenciabilitat mitjançant la manca de linealitat respecte de la direcció.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6138,
+          "input_tokens": 2054,
+          "output_tokens": 824,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1701,
+          "input_tokens": 2465,
+          "output_tokens": 136,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431653.9156399
+}

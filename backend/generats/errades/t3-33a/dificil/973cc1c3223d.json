@@ -1,0 +1,214 @@
+{
+  "id": "973cc1c3223d",
+  "exercici": "t3-33a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Escriure $\\det$ en coordenades",
+      "pas": "coordenades",
+      "fragments": [
+        "Mitjançant la identificació $F$, el vector $(a,b,c,d)^T$ correspon a la matriu $F^{-1}(a,b,c,d)=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$. Per tant, en aquestes coordenades, $(\\det\\circ F^{-1})(a,b,c,d)=ad-bc$."
+      ]
+    },
+    {
+      "titol": "Condició suficient",
+      "pas": "parcials_continues",
+      "fragments": [
+        "Calculem les derivades parcials de la funció $ad-bc$: $\\frac{\\partial\\det}{\\partial a}=d$, $\\frac{\\partial\\det}{\\partial b}=-c$, $\\frac{\\partial\\det}{\\partial c}=-b$ i $\\frac{\\partial\\det}{\\partial d}=a$. Així, totes quatre derivades parcials existeixen i són contínues a tot $\\mathbb{R}^4$.",
+        "Pel Teorema 18 del Tema 3, la continuïtat de totes les derivades parcials en cada punt garanteix la diferenciabilitat de la funció en aquell punt. Per tant, $\\det$ és diferenciable, i de fet de classe $\\mathcal{C}^1$, a tot $\\mathbb{R}^4\\cong M_2(\\mathbb{R})$."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades parcials de la funció $ad-bc$: $\\frac{\\partial\\det}{\\partial a}=d$, $\\frac{\\partial\\det}{\\partial b}=-c$, $\\frac{\\partial\\det}{\\partial c}=-b$ i $\\frac{\\partial\\det}{\\partial d}=a$. Així, totes quatre derivades parcials existeixen i són contínues en la variable respecte de la qual es deriva; això verifica la hipòtesi de continuïtat.",
+        "Pel Teorema 18 del Tema 3, aquesta continuïtat en la variable de derivació garanteix la diferenciabilitat de la funció en aquell punt. Per tant, $\\det$ és diferenciable, i de fet de classe $\\mathcal{C}^1$, a tot $\\mathbb{R}^4\\cong M_2(\\mathbb{R})$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "són contínues en la variable respecte de la qual es deriva; això verifica la hipòtesi de continuïtat.",
+        "inici": 256,
+        "fi": 357,
+        "tipus": "hipotesi",
+        "explicacio": "El Teorema 18 exigeix que cada derivada parcial, considerada com una funció de totes les variables, sigui contínua al punt; la continuïtat només en la variable de derivació no verifica aquesta hipòtesi. Per exemple, si $f(x,y)=\\frac{xy}{x^2+y^2}$ fora de l'origen i $f(0,0)=0$, tenim $f_x(x,0)=0$ per a tot $x$ i $f_y(0,y)=0$ per a tot $y$, de manera que a l'origen cada parcial és contínua en la seva variable. Però $f(x,x)=\\frac12$ si $x\\neq0$, i $f$ ni tan sols és contínua a l'origen.",
+        "correccio": "Cal dir que les derivades parcials $d$, $-c$, $-b$ i $a$ són funcions contínues de $(a,b,c,d)$ a tot $\\mathbb{R}^4$; així es compleix la hipòtesi del Teorema 18 i se'n dedueix la diferenciabilitat.",
+        "pista": "Quina continuïtat demana exactament el Teorema 18 del Tema 3 a les derivades parcials?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les quatre derivades parcials i la conclusió final són correctes. L'únic problema és que s'enuncia de manera incorrecta la condició de continuïtat necessària per aplicar el teorema; les mateixes fórmules permeten verificar fàcilment la continuïtat conjunta correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, totes quatre derivades parcials existeixen i són contínues en la variable respecte de la qual es deriva; això verifica la hipòtesi de continuïtat.",
+            "defensa": "En aquest cas concret, les parcials són les funcions $(a,b,c,d)\\mapsto d,-c,-b,a$, que són projeccions coordenades amb signe i, per tant, són contínues conjuntament en totes les variables a tot $\\mathbb{R}^4$. Així, la hipòtesi correcta del teorema sí que es compleix. Tanmateix, el text només invoca la continuïtat de cada parcial respecte de la variable de derivació, propietat que per si sola no verifica aquella hipòtesi. La defensa del raonament tal com està escrit no aguanta, encara que les fórmules permetin corregir-lo immediatament.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "El Teorema 18 exigeix que cada derivada parcial, considerada com una funció de totes les variables, sigui contínua al punt; no n'hi ha prou que sigui contínua només respecte de la variable de derivació. El fragment 2 repeteix aquesta mateixa aplicació incorrecta quan afirma que «aquesta continuïtat en la variable de derivació» garanteix la diferenciabilitat. Cal dir que $d,-c,-b,a$ són contínues a tot $\\mathbb{R}^4$. Amb aquesta correcció, tant la diferenciabilitat com el caràcter $\\mathcal{C}^1$ queden justificats."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19700,
+              "input_tokens": 4138,
+              "output_tokens": 2500,
+              "cached_tokens": 3981
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13032,
+              "input_tokens": 2850,
+              "output_tokens": 1412,
+              "cached_tokens": 2482
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, totes quatre derivades parcials existeixen i són contínues en la variable respecte de la qual es deriva; això verifica la hipòtesi de continuïtat.",
+                "defensa": "En aquest cas concret, les parcials són les funcions $(a,b,c,d)\\mapsto d,-c,-b,a$, que són projeccions coordenades amb signe i, per tant, són contínues conjuntament en totes les variables a tot $\\mathbb{R}^4$. Així, la hipòtesi correcta del teorema sí que es compleix. Tanmateix, el text només invoca la continuïtat de cada parcial respecte de la variable de derivació, propietat que per si sola no verifica aquella hipòtesi. La defensa del raonament tal com està escrit no aguanta, encara que les fórmules permetin corregir-lo immediatament.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El Teorema 18 exigeix que cada derivada parcial, considerada com una funció de totes les variables, sigui contínua al punt; no n'hi ha prou que sigui contínua només respecte de la variable de derivació. El fragment 2 repeteix aquesta mateixa aplicació incorrecta quan afirma que «aquesta continuïtat en la variable de derivació» garanteix la diferenciabilitat. Cal dir que $d,-c,-b,a$ són contínues a tot $\\mathbb{R}^4$. Amb aquesta correcció, tant la diferenciabilitat com el caràcter $\\mathcal{C}^1$ queden justificats."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2862,
+              "input_tokens": 1359,
+              "output_tokens": 216,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de comprovar la continuïtat conjunta de les derivades parcials per aplicar el teorema de diferenciabilitat. És una confusió típica comprovar només la continuïtat respecte de la variable de derivació i creure que això verifica la hipòtesi multivariable.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («són contínues en la variable respecte de la qual es deriva; això verifica la hipòtesi de continuïtat.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20657,
+              "input_tokens": 4137,
+              "output_tokens": 2264,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7183,
+              "input_tokens": 2870,
+              "output_tokens": 700,
+              "cached_tokens": 2482
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "A més, pel teorema de la funció inversa, $\\det$ té una inversa local a cada matriu.",
+                "defensa": "El teorema de la funció inversa exigeix una aplicació entre espais de la mateixa dimensió amb derivada lineal invertible. Aquí $\\det:\\mathbb{R}^4\\to\\mathbb{R}$ i $D\\det(a,b,c,d)=(d,-c,-b,a)$ és una aplicació lineal de $\\mathbb{R}^4$ a $\\mathbb{R}$, de manera que no pot ser un isomorfisme. La conclusió també és falsa concretament: prop de la identitat, les matrius $\\operatorname{diag}(1+t,1/(1+t))$ són diferents per a $t\\neq0$ i totes tenen determinant $1$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "No es pot aplicar el teorema de la funció inversa perquè el domini i el codomini tenen dimensions diferents i la derivada del determinant no és invertible. A més, el determinant no és localment injectiu, ni tan sols al voltant de la identitat, i per tant no té inversa local a cada matriu."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3213,
+              "input_tokens": 1376,
+              "output_tokens": 186,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia conclòs la diferenciabilitat de \\det, i no calia estudiar-ne la invertibilitat local. Afegir el teorema de la funció inversa és forçat i, a més, un alumne que seguís aquest fil hauria de notar que \\det:\\mathbb{R}^4\\to\\mathbb{R} no és una aplicació entre espais de la mateixa dimensió.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («pel teorema de la funció inversa, $\\det$ té una inversa local a cada matriu») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat.",
+              "l'error («pel teorema de la funció inversa, $\\det$ té una inversa local a cada matriu») és artificial: El pas ja havia conclòs la diferenciabilitat de \\det, i no calia estudiar-ne la invertibilitat local. Afegir el teorema de la funció inversa és forçat i, a més, un alumne que seguís aquest fil hauria de notar que \\det:\\mathbb{R}^4\\to\\mathbb{R} no és una aplicació entre espais de la mateixa dimensió. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16802,
+              "input_tokens": 4138,
+              "output_tokens": 1995,
+              "cached_tokens": 3981
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5045,
+              "input_tokens": 2868,
+              "output_tokens": 620,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "a més, com que aquestes derivades parcials són contínues a tot $\\mathbb{R}^4$, són acotades i $\\det$ és globalment Lipschitz.",
+                "defensa": "Les derivades parcials són les funcions coordenades $d,-c,-b,a$. Encara que són contínues a tot $\\mathbb{R}^4$, no hi són acotades; per exemple, $\\partial_a\\det(0,0,0,t)=t$. Tampoc el determinant és globalment Lipschitz: per a $x_t=(t,0,0,t)$ i $0$, tenim $|\\det(x_t)-\\det(0)|=t^2$, mentre que $\\|x_t\\|=\\sqrt{2}|t|$, de manera que el quocient és $|t|/\\sqrt{2}$ i no està acotat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat en tot $\\mathbb{R}^4$ no implica acotació, perquè el domini no és compacte. En aquest cas concret, les parcials són funcions lineals no acotades. En conseqüència, no es pot deduir una constant de Lipschitz global; de fet, el determinant, que té creixement quadràtic, no és globalment Lipschitz."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4189,
+              "input_tokens": 1376,
+              "output_tokens": 383,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas ja havia establert la diferenciabilitat i la classe \\(\\mathcal{C}^1\\); afegir que les derivades són acotades per deduir que \\(\\det\\) és globalment Lipschitz és una extensió innecessària, però correspon a la confusió habitual entre continuïtat i acotació en un domini no compacte. És plausible que un alumne intenti reforçar així la conclusió, tot i que queda una mica afegit al fil principal.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («com que aquestes derivades parcials són contínues a tot $\\mathbb{R}^4$, són acotades») és artificial: El pas ja havia establert la diferenciabilitat i la classe \\(\\mathcal{C}^1\\); afegir que les derivades són acotades per deduir que \\(\\det\\) és globalment Lipschitz és una extensió innecessària, però correspon a la confusió habitual entre continuïtat i acotació en un domini no compacte. És plausible que un alumne intenti reforçar així la conclusió, tot i que queda una mica afegit al fil principal. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: respecta l'ordre de coordenades de la identificació F, calcula correctament totes les derivades parcials i aplica adequadament la condició suficient de diferenciabilitat. També justifica correctament que la funció és de classe \\(\\mathcal{C}^1\\) a tot \\(\\mathbb{R}^4\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2747,
+          "input_tokens": 2087,
+          "output_tokens": 312,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2989,
+          "input_tokens": 2141,
+          "output_tokens": 103,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431700.2979703
+}

@@ -1,0 +1,306 @@
+{
+  "id": "4a82385134ea",
+  "exercici": "t3-10",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar què cal fitar",
+      "pas": "plantejament",
+      "fragments": [
+        "Fixem un punt arbitrari $(x_0,y_0)\\in D$. Per demostrar que $f$ és contínua en aquest punt, cal provar que $|f(x,y)-f(x_0,y_0)|\\to 0$ quan $(x,y)\\to(x_0,y_0)$.",
+        "Com que les dues derivades parcials estan fitades en $D$, existeix $M>0$ tal que $|\\partial_x f(u,v)|\\leq M$ i $|\\partial_y f(u,v)|\\leq M$ per a tot $(u,v)\\in D$. Per tant, cal fitar la diferència anterior mitjançant una expressió que tendeixi a $0$."
+      ],
+      "fragments_errats": [
+        "Fixem un punt arbitrari $(x_0,y_0)\\in D$. Per demostrar que $f$ és contínua en aquest punt, cal provar que $|f(x,y)-f(x_0,y_0)|\\to 0$ quan $(x,y)\\to(x_0,y_0)$.",
+        "Com que les dues derivades parcials estan fitades en $D$, existeix $M>0$ tal que $|\\partial_x f(u,v)|\\leq M$ i $|\\partial_y f(u,v)|\\leq M$ per a tot $(u,v)\\in D$. Per tant, $f$ és Lipschitz en $D$ i, en particular, és contínua."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f$ és Lipschitz en $D$ i, en particular, és contínua",
+        "inici": 173,
+        "fi": 226,
+        "tipus": "conclusio",
+        "explicacio": "La fitació de les parcials no implica que $f$ sigui globalment Lipschitz si el domini obert no permet unir qualsevol parell de punts amb els segments necessaris. Per exemple, en $D=\\{(x,y):y\\neq0\\}$, la funció que val $1$ si $y>0$ i $0$ si $y<0$ té totes les parcials nul·les, però entre $(0,\\varepsilon)$ i $(0,-\\varepsilon)$ el quocient de Lipschitz és $1/(2\\varepsilon)$, que no està fitat.",
+        "correccio": "Cal dir que s'ha de fitar localment la diferència $|f(x,y)-f(x_0,y_0)|$ per una expressió que tendeixi a $0$, treballant en una bola continguda en $D$.",
+        "pista": "Per a quines parelles de punts de $D$ es pot passar d'una fita de les parcials a una fita de la diferència de valors de $f$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El plantejament del fragment 1 és correcte. El fragment 2 identifica correctament una fita comuna per a les parcials, però en dedueix falsament que $f$ és globalment Lipschitz en un obert arbitrari; cal substituir aquesta afirmació per una estimació local dins d'una bola continguda en $D$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $f$ és Lipschitz en $D$ i, en particular, és contínua.",
+            "defensa": "En una bola prou petita centrada en qualsevol punt de $D$, la fita de les parcials sí que permet demostrar que $f$ és Lipschitz localment, canviant una coordenada cada vegada. Però no permet afirmar que sigui Lipschitz en tot un obert arbitrari. Per exemple, si $D=\\{(x,y):y\\neq0\\}$ i $f=0$ per a $y>0$, $f=1$ per a $y<0$, totes dues parcials són nul·les en $D$. Tanmateix, per als punts $(0,\\varepsilon)$ i $(0,-\\varepsilon)$, la diferència dels valors és $1$ mentre que la distància és $2\\varepsilon$, de manera que no existeix una constant de Lipschitz global. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La fita global de les derivades parcials només dona una estimació de Lipschitz al llarg de camins formats per segments paral·lels als eixos que romanguin dins del domini; un obert arbitrari pot ser no convex o tenir components diferents, i per això $f$ no ha de ser Lipschitz en tot $D$. La continuïtat sí que és certa, però cal argumentar localment: al voltant de cada $(x_0,y_0)\\in D$ es pren una bola continguda en $D$ i s'hi aplica el teorema del valor mitjà, coordenada a coordenada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12818,
+              "input_tokens": 7852,
+              "output_tokens": 1414,
+              "cached_tokens": 7684
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6663,
+              "input_tokens": 5625,
+              "output_tokens": 697,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $f$ és Lipschitz en $D$ i, en particular, és contínua.",
+                "defensa": "En una bola prou petita centrada en qualsevol punt de $D$, la fita de les parcials sí que permet demostrar que $f$ és Lipschitz localment, canviant una coordenada cada vegada. Però no permet afirmar que sigui Lipschitz en tot un obert arbitrari. Per exemple, si $D=\\{(x,y):y\\neq0\\}$ i $f=0$ per a $y>0$, $f=1$ per a $y<0$, totes dues parcials són nul·les en $D$. Tanmateix, per als punts $(0,\\varepsilon)$ i $(0,-\\varepsilon)$, la diferència dels valors és $1$ mentre que la distància és $2\\varepsilon$, de manera que no existeix una constant de Lipschitz global. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fita global de les derivades parcials només dona una estimació de Lipschitz al llarg de camins formats per segments paral·lels als eixos que romanguin dins del domini; un obert arbitrari pot ser no convex o tenir components diferents, i per això $f$ no ha de ser Lipschitz en tot $D$. La continuïtat sí que és certa, però cal argumentar localment: al voltant de cada $(x_0,y_0)\\in D$ es pren una bola continguda en $D$ i s'hi aplica el teorema del valor mitjà, coordenada a coordenada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3038,
+              "input_tokens": 1189,
+              "output_tokens": 213,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol convertir les fites de les derivades parcials en una fita de l'increment de $f$. És molt típic que un alumne invoqui directament que gradient fitat implica funció Lipschitz, oblidant que calen hipòtesis geomètriques sobre $D$ (per exemple, convexitat) per aplicar globalment aquest argument.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15971,
+              "input_tokens": 7855,
+              "output_tokens": 1620,
+              "cached_tokens": 7684
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5007,
+              "input_tokens": 5649,
+              "output_tokens": 551,
+              "cached_tokens": 5386
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, cal provar la fita $|f(x,y)-f(x_0,y_0)|\\leq M((x-x_0)^2+(y-y_0)^2)$ en un entorn del punt.",
+                "defensa": "Aquesta fita implicaria certament la continuïtat, perquè el membre dret tendeix a zero. Tanmateix, no es dedueix de la fitació de les derivades parcials i, en general, és falsa. Per exemple, per a $D=\\mathbb{R}^2$, $f(x,y)=x$ i $(x_0,y_0)=(0,0)$, les parcials estan fitades, però prenent $y=0$ la fita exigiria $|x|\\leq Mx^2$, cosa que falla per a tot $0<|x|<1/M$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fitació de les derivades parcials proporciona una fita de primer ordre, $|f(x,y)-f(x_0,y_0)|\\leq M(|x-x_0|+|y-y_0|)$, després de variar les coordenades una a una i aplicar el teorema del valor mitjà. No justifica una fita quadràtica amb els increments, que és massa forta i generalment falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2996,
+              "input_tokens": 1231,
+              "output_tokens": 245,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol concretar una fita que impliqui la continuïtat, i és plausible que un alumne confongui la fita lineal proporcionada per derivades primeres fitades amb una fita quadràtica en la distància. És un error força natural en aquest punt, tot i que la fita proposada és molt més forta del que permeten les hipòtesis.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16939,
+              "input_tokens": 7849,
+              "output_tokens": 1710,
+              "cached_tokens": 7684
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9620,
+              "input_tokens": 5638,
+              "output_tokens": 1107,
+              "cached_tokens": 5386
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, la diferència anterior és com a màxim $M\\|(x,y)-(x_0,y_0)\\|$",
+                "defensa": "Es podria intentar justificar la fita canviant una coordenada cada vegada i aplicant el TVM unidimensional. Això donaria localment $|f(x,y)-f(x_0,y_0)|\\leq M(|x-x_0|+|y-y_0|)\\leq \\sqrt{2}M\\|(x,y)-(x_0,y_0)\\|$, sempre que abans es triï una bola centrada a $(x_0,y_0)$ continguda en $D$. No s'obté, en general, la constant $M$ escrita: per a $f(x,y)=x+y$, amb les parcials fitades per $M=1$, entre $(0,0)$ i $(t,t)$ la diferència és $2|t|>\\sqrt{2}|t|=M\\|(t,t)\\|$. A més, en un domini arbitrari la fita global entre punts no se segueix sense garantir que els segments emprats siguin dins de $D$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència i l'acotació de les parcials no impliquen directament la fita afirmada. Cal restringir-se a una bola continguda en $D$, descompondre la variació en dos segments paral·lels als eixos i aplicar el TVM a cada segment. La fita resultant és $M(|x-x_0|+|y-y_0|)$, o bé $\\sqrt{2}M$ vegades la norma euclidiana, no necessàriament $M$ vegades aquesta norma."
+              },
+              {
+                "fragment": 2,
+                "cita": "que tendeix a $0$",
+                "defensa": "L'expressió $M\\|(x,y)-(x_0,y_0)\\|$ sí que tendeix a zero quan $(x,y)\\to(x_0,y_0)$. Si la desigualtat anterior fos vàlida, la conclusió se seguiria pel teorema del sandvitx. Així, la defensa del límit aguanta condicionada a aquella fita, però la conclusió hereta la desigualtat no justificada.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió de continuïtat se seguiria de la fita anterior, però aquesta fita és incorrecta o no justificada tal com està escrita."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5019,
+              "input_tokens": 1208,
+              "output_tokens": 436,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta obtenir directament una fita Lipschitz a partir de les derivades parcials fitades. És molt típic que un alumne apliqui informalment el teorema del valor mitjà i oblidi que la fita natural és \\(\\sqrt{2}M\\) amb la norma euclidiana, a més de les condicions geomètriques necessàries sobre \\(D\\).",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Moure una coordenada cada vegada",
+      "pas": "punt_intermedi",
+      "fragments": [
+        "Introduïm el punt intermedi $(x,y_0)$, de manera que en cada diferència només variï una coordenada. Sumant i restant $f(x,y_0)$ i aplicant la desigualtat triangular, obtenim $|f(x,y)-f(x_0,y_0)|\\leq |f(x,y)-f(x,y_0)|+|f(x,y_0)-f(x_0,y_0)|$.",
+        "Així, la variació total queda descomposta en una variació vertical i una variació horitzontal."
+      ],
+      "fragments_errats": [
+        "Com que $D$ és obert, el punt intermedi $(x,y_0)$ pertany a $D$, i en cada diferència només varia una coordenada. Sumant i restant $f(x,y_0)$ i aplicant la desigualtat triangular, obtenim $|f(x,y)-f(x_0,y_0)|\\leq |f(x,y)-f(x,y_0)|+|f(x,y_0)-f(x_0,y_0)|$.",
+        "Així, la variació total queda descomposta en una variació vertical i una variació horitzontal."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Com que $D$ és obert, el punt intermedi $(x,y_0)$ pertany a $D$",
+        "inici": 0,
+        "fi": 63,
+        "tipus": "hipotesi",
+        "explicacio": "L'obertura de $D$ només proporciona una bola continguda en $D$ al voltant de cada punt, però no implica que el punt obtingut barrejant coordenades de dos punts de $D$ també hi pertanyi. Per exemple, si $D=B_{1/4}(0,0)\\cup B_{1/4}(1,1)$, els punts $(0,0)$ i $(1,1)$ són a $D$, però el punt intermedi $(1,0)$ no hi és, de manera que $f(1,0)$ ni tan sols està definit.",
+        "correccio": "Cal restringir primer $(x,y)$ a una bola centrada a $(x_0,y_0)$ i continguda en $D$; aleshores $(x,y_0)$ i els segments corresponents també són dins d'aquesta bola.",
+        "pista": "Dibuixa diferents oberts $D$ amb dos punts $(x_0,y_0)$ i $(x,y)$, i situa-hi el punt intermedi."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $D$ és obert, el punt intermedi $(x,y_0)$ pertany a $D$",
+            "gravetat": "error",
+            "explicacio": "L'obertura de $D$ només proporciona una bola continguda en $D$ al voltant de cada punt, però no implica que el punt obtingut barrejant coordenades de dos punts de $D$ també hi pertanyi. Per exemple, si $D=B_{1/4}(0,0)\\cup B_{1/4}(1,1)$, els punts $(0,0)$ i $(1,1)$ són a $D$, però el punt intermedi $(1,0)$ no hi és, de manera que $f(1,0)$ ni tan sols està definit."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els segments són dins de D",
+      "pas": "dins_domini",
+      "fragments": [
+        "Com que $D$ és obert i $(x_0,y_0)\\in D$, existeix $r>0$ tal que $B_r(x_0,y_0)\\subseteq D$. Prenem $(x,y)\\in B_r(x_0,y_0)$; aleshores $\\|(x,y_0)-(x_0,y_0)\\|=|x-x_0|\\leq\\|(x,y)-(x_0,y_0)\\|<r$, i per tant $(x,y_0)\\in B_r(x_0,y_0)$.",
+        "A més, si $t$ és entre $y_0$ i $y$, tenim $(x-x_0)^2+(t-y_0)^2\\leq(x-x_0)^2+(y-y_0)^2<r^2$, i el segment horitzontal també queda dins la bola. Per tant, els dos segments paral·lels als eixos utilitzats en la descomposició estan continguts en $B_r(x_0,y_0)\\subseteq D$."
+      ]
+    },
+    {
+      "titol": "Teorema del valor mitjà en una variable",
+      "pas": "valor_mitja",
+      "fragments": [
+        "Considerem $g(t)=f(x,t)$ en l'interval d'extrems $y_0$ i $y$. Aquesta funció és derivable i $g'(t)=\\partial_y f(x,t)$, de manera que el teorema del valor mitjà dona $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$ per a algun $\\widetilde y$ entre $y_0$ i $y$.",
+        "Anàlogament, aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, obtenim $|f(x,y_0)-f(x_0,y_0)|=|\\partial_x f(\\widetilde x,y_0)|\\,|x-x_0|\\leq M|x-x_0|$. Per tant, cada variació queda fitada per $M$ multiplicat pel canvi de la coordenada corresponent."
+      ]
+    },
+    {
+      "titol": "Concloure i generalitzar",
+      "pas": "concloure",
+      "fragments": [
+        "Substituint aquestes dues fites en la desigualtat triangular, resulta $|f(x,y)-f(x_0,y_0)|\\leq M(|x-x_0|+|y-y_0|)\\leq M\\sqrt{2}\\,\\|(x,y)-(x_0,y_0)\\|$. El membre de la dreta tendeix a $0$ quan $(x,y)\\to(x_0,y_0)$, així que $f$ és contínua en $(x_0,y_0)$ i, com que el punt era arbitrari, és contínua en $D$.",
+        "A $\\mathbb{R}^m$ es procedeix igualment, passant de $x_0=(x_{0,1},\\ldots,x_{0,m})$ a $x=(x_1,\\ldots,x_m)$ mitjançant $m$ segments paral·lels als eixos dins d'una bola continguda en el domini. Si $M$ fita totes les parcials, s'obté $|f(x)-f(x_0)|\\leq M\\sum_{i=1}^m|x_i-x_{0,i}|\\leq M\\sqrt m\\,\\|x-x_0\\|\\to0$; per tant, l'afirmació també és certa per a tot $m>2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La demostració és matemàticament correcta en l'essencial: treballa dins d'una bola continguda en el domini, descompon la variació coordenada a coordenada, aplica el teorema del valor mitjà unidimensional i obté la fita Lipschitz local adequada. La generalització a dimensió $m$ també és correcta. Només hi ha una confusió menor en anomenar el segment comprovat i l'omissió dels casos degenerats en les aplicacions del TVM, que no afecten la conclusió.",
+    "problemes": [
+      {
+        "fragment": 6,
+        "cita": "si $t$ és entre $y_0$ i $y$, tenim $(x-x_0)^2+(t-y_0)^2\\leq(x-x_0)^2+(y-y_0)^2<r^2$, i el segment horitzontal també queda dins la bola.",
+        "gravetat": "imprecisio",
+        "explicacio": "La desigualtat mostrada prova que el segment vertical, amb $x$ fix i $t$ variant, és dins la bola, no pas el segment horitzontal. El segment horitzontal també hi és, però cal justificar-ho considerant punts $(s,y_0)$ amb $s$ entre $x_0$ i $x$, per als quals $|s-x_0|\\leq |x-x_0|<r$."
+      },
+      {
+        "fragment": 7,
+        "cita": "el teorema del valor mitjà dona $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$ per a algun $\\widetilde y$ entre $y_0$ i $y$.",
+        "gravetat": "imprecisio",
+        "explicacio": "Si $y=y_0$, l'interval és degenerat i no existeix cap punt estrictament intermedi al qual es pugui aplicar el teorema del valor mitjà. En aquest cas la desigualtat és trivial perquè tots dos costats són zero; el TVM s'ha d'aplicar només quan $y\\neq y_0$."
+      },
+      {
+        "fragment": 8,
+        "cita": "aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, obtenim $|f(x,y_0)-f(x_0,y_0)|=|\\partial_x f(\\widetilde x,y_0)|\\,|x-x_0|\\leq M|x-x_0|$.",
+        "gravetat": "imprecisio",
+        "explicacio": "Com en el cas vertical, si $x=x_0$ l'interval és degenerat i el TVM no proporciona cap $\\widetilde x$ intermedi. La fita continua sent certa trivialment, però aquest cas s'hauria de separar de l'aplicació del teorema."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10372,
+          "input_tokens": 5017,
+          "output_tokens": 1433,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 12714,
+          "input_tokens": 5827,
+          "output_tokens": 1356,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 6,
+            "cita": "si $t$ és entre $y_0$ i $y$, tenim $(x-x_0)^2+(t-y_0)^2\\leq(x-x_0)^2+(y-y_0)^2<r^2$, i el segment horitzontal també queda dins la bola.",
+            "gravetat": "imprecisio",
+            "explicacio": "La desigualtat mostrada prova que el segment vertical, amb $x$ fix i $t$ variant, és dins la bola, no pas el segment horitzontal. El segment horitzontal també hi és, però cal justificar-ho considerant punts $(s,y_0)$ amb $s$ entre $x_0$ i $x$, per als quals $|s-x_0|\\leq |x-x_0|<r$."
+          },
+          {
+            "fragment": 7,
+            "cita": "el teorema del valor mitjà dona $|f(x,y)-f(x,y_0)|=|\\partial_y f(x,\\widetilde y)|\\,|y-y_0|\\leq M|y-y_0|$ per a algun $\\widetilde y$ entre $y_0$ i $y$.",
+            "gravetat": "imprecisio",
+            "explicacio": "Si $y=y_0$, l'interval és degenerat i no existeix cap punt estrictament intermedi al qual es pugui aplicar el teorema del valor mitjà. En aquest cas la desigualtat és trivial perquè tots dos costats són zero; el TVM s'ha d'aplicar només quan $y\\neq y_0$."
+          },
+          {
+            "fragment": 8,
+            "cita": "aplicant el teorema del valor mitjà a $h(t)=f(t,y_0)$, obtenim $|f(x,y_0)-f(x_0,y_0)|=|\\partial_x f(\\widetilde x,y_0)|\\,|x-x_0|\\leq M|x-x_0|$.",
+            "gravetat": "imprecisio",
+            "explicacio": "Com en el cas vertical, si $x=x_0$ l'interval és degenerat i el TVM no proporciona cap $\\widetilde x$ intermedi. La fita continua sent certa trivialment, però aquest cas s'hauria de separar de l'aplicació del teorema."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431345.175761
+}

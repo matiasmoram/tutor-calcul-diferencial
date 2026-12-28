@@ -1,0 +1,408 @@
+{
+  "id": "e656bc5a30f0",
+  "exercici": "t3-26a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parcials a l'origen",
+      "pas": "parcials_origen",
+      "fragments": [
+        "Per la definició de derivada parcial, $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}2t\\sin\\frac{1}{|t|}$. Com que $\\left|2t\\sin\\frac{1}{|t|}\\right|\\leq 2|t|\\to0$, el lema del sandvitx dona $\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+        "La funció és simètrica, ja que $f(x,y)=f(y,x)$, i per tant $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$. Així, les dues derivades parcials existeixen a l'origen i valen zero."
+      ],
+      "fragments_errats": [
+        "Per la definició de derivada parcial, $\\frac{\\partial f}{\\partial x}(0,0)=\\lim_{t\\to0}\\frac{f(t,0)-f(0,0)}{t}=\\lim_{t\\to0}2t\\sin\\frac{1}{|t|}$. Com que $\\left|2t\\sin\\frac{1}{|t|}\\right|\\leq 2|t|\\to0$, el lema del sandvitx dona $\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+        "La funció és parella respecte de l'origen, ja que $f(x,y)=f(-x,-y)$, i per tant $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$. Així, les dues derivades parcials existeixen a l'origen i valen zero."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f(x,y)=f(-x,-y)$, i per tant $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$",
+        "inici": 50,
+        "fi": 153,
+        "tipus": "logica",
+        "explicacio": "La paritat respecte de l'origen no relaciona les direccions dels dos eixos i, per tant, no permet deduir la parcial respecte de $y$ a partir de la parcial respecte de $x$. Per exemple, $g(x,y)=|y|$ compleix $g(x,y)=g(-x,-y)$ i té $\\frac{\\partial g}{\\partial x}(0,0)=0$, però $\\frac{\\partial g}{\\partial y}(0,0)$ no existeix.",
+        "correccio": "Cal usar la simetria per intercanvi de coordenades: com que $f(x,y)=f(y,x)$, es té $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+        "pista": "A quins punts envia els de l'eix $x$ la simetria que es fa servir?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la parcial respecte de $x$ és correcte. La parcial respecte de $y$ també val zero, però la justificació basada en la simetria respecte de l’origen és invàlida; cal invocar la simetria per intercanvi de variables o repetir el càlcul.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La funció és parella respecte de l'origen, ja que $f(x,y)=f(-x,-y)$, i per tant $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+            "defensa": "Per a aquesta funció concreta, la conclusió és certa: l’expressió depèn només de $x^2+y^2$, de manera que $f(x,y)=f(y,x)$, i aquesta simetria permet identificar les dues parcials a l’origen. Tanmateix, la simetria que s’invoca al text és només $f(x,y)=f(-x,-y)$, i aquesta no relaciona els eixos $x$ i $y$. En general, ni tan sols l’existència de la parcial respecte de $x$ implica la de la parcial respecte de $y$ sota aquesta simetria; per exemple, $g(x,y)=|y|$ compleix $g(x,y)=g(-x,-y)$ i té $\\frac{\\partial g}{\\partial x}(0,0)=0$, però $\\frac{\\partial g}{\\partial y}(0,0)$ no existeix. Per tant, la defensa del pas tal com està escrit no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La implicació emprada és falsa: ser parella respecte de l’origen no permet concloure que les dues derivades parcials siguin iguals. Cal usar la simetria correcta $f(x,y)=f(y,x)$ o calcular directament $\\frac{\\partial f}{\\partial y}(0,0)$ mitjançant el quocient incremental. El valor final és correcte, però no queda justificat pel motiu donat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11799,
+              "input_tokens": 7049,
+              "output_tokens": 1225,
+              "cached_tokens": 6876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7074,
+              "input_tokens": 5135,
+              "output_tokens": 730,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $2t\\sin\\frac{1}{|t|}\\leq 2|t|\\to0$, el lema del sandvitx dona $\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+                "defensa": "Per a aquesta expressió concreta, $|\\sin(1/|t|)|\\leq1$ implica $|2t\\sin(1/|t|)|\\leq2|t|$, o equivalentment $-2|t|\\leq2t\\sin(1/|t|)\\leq2|t|$. Amb aquesta acotació bilateral, el lema del sandvitx sí que prova el límit. Tanmateix, el text només escriu una cota superior, que per si sola no permet concloure que el límit sigui zero. La defensa no aguanta tal com està escrit, tot i que la correcció és immediata.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el lema del sandvitx amb una sola cota superior. Cal escriure $|2t\\sin(1/|t|)|\\leq2|t|$ o bé afegir la cota inferior $-2|t|$. La conclusió és correcta, però no se segueix de la desigualtat escrita."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2131,
+              "input_tokens": 1287,
+              "output_tokens": 143,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol aplicar el lema del sandvitx per provar que el quocient tendeix a zero, però només n’escriu una fita superior i omet la fita inferior o, equivalentment, el valor absolut. És una omissió molt típica en aquest punt del raonament.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$2t\\sin\\frac{1}{|t|}\\leq 2|t|\\to0$, el lema del sandvitx dona») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20328,
+              "input_tokens": 7042,
+              "output_tokens": 2529,
+              "cached_tokens": 6876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6117,
+              "input_tokens": 5168,
+              "output_tokens": 751,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "i el quocient de derivades és $2t\\cos\\frac{1}{|t|}\\to0$, la regla de l'Hôpital dona $\\frac{\\partial f}{\\partial x}(0,0)=0$",
+                "defensa": "Per comprovar l'aplicació de l'Hôpital, derivem separadament a cada costat de zero. Si $t>0$, el quocient és $\\frac{2\\sin(1/t)}{1/t}$ i el quocient de les derivades és $2\\cos(1/t)$, no $2t\\cos(1/t)$. Si $t<0$, és $\\frac{2\\sin(-1/t)}{1/t}$ i el quocient de les derivades és $-2\\cos(1/|t|)$. Aquests quocients oscil·len i no tenen límit. Per tant, la defensa mitjançant l'Hôpital no aguanta, encara que el límit original sí que val $0$ perquè $|2t\\sin(1/|t|)|\\leq 2|t|$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El quocient de derivades està mal calculat i no tendeix a zero, de manera que la regla de l'Hôpital no justifica la conclusió. Cal demostrar el límit per acotació, per exemple amb $|2t\\sin(1/|t|)|\\leq2|t|\\to0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3514,
+              "input_tokens": 1314,
+              "output_tokens": 350,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intenta calcular el límit aplicant la regla de l’Hôpital, i és plausible que un alumne derivi malament el quocient per una combinació d’errors amb la regla de la cadena i les potències de \\(t\\). Tanmateix, la forma inicial no és indeterminada i el resultat concret \\(2t\\cos(1/|t|)\\) és una mica forçat.",
+              "versemblanca": 3,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («el quocient de derivades és $2t\\cos\\frac{1}{|t|}\\to0$») és artificial: El pas intenta calcular el límit aplicant la regla de l’Hôpital, i és plausible que un alumne derivi malament el quocient per una combinació d’errors amb la regla de la cadena i les potències de \\(t\\). Tanmateix, la forma inicial no és indeterminada i el resultat concret \\(2t\\cos(1/|t|)\\) és una mica forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13242,
+              "input_tokens": 7042,
+              "output_tokens": 1558,
+              "cached_tokens": 6876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7367,
+              "input_tokens": 5145,
+              "output_tokens": 828,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La funció és parella respecte de l'origen, ja que $f(x,y)=f(-x,-y)$, i per tant $\\frac{\\partial f}{\\partial y}(0,0)=\\frac{\\partial f}{\\partial x}(0,0)=0$.",
+                "defensa": "Per a aquesta funció concreta, la conclusió és certa: l’expressió depèn només de $x^2+y^2$, de manera que $f(x,y)=f(y,x)$, i aquesta simetria permet identificar les dues parcials a l’origen. Tanmateix, la simetria que s’invoca al text és només $f(x,y)=f(-x,-y)$, i aquesta no relaciona els eixos $x$ i $y$. En general, ni tan sols l’existència de la parcial respecte de $x$ implica la de la parcial respecte de $y$ sota aquesta simetria; per exemple, $g(x,y)=|y|$ compleix $g(x,y)=g(-x,-y)$ i té $\\frac{\\partial g}{\\partial x}(0,0)=0$, però $\\frac{\\partial g}{\\partial y}(0,0)$ no existeix. Per tant, la defensa del pas tal com està escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La implicació emprada és falsa: ser parella respecte de l’origen no permet concloure que les dues derivades parcials siguin iguals. Cal usar la simetria correcta $f(x,y)=f(y,x)$ o calcular directament $\\frac{\\partial f}{\\partial y}(0,0)$ mitjançant el quocient incremental. El valor final és correcte, però no queda justificat pel motiu donat."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2863,
+              "input_tokens": 1311,
+              "output_tokens": 269,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de deduir la derivada respecte de \\(y\\) a partir d’una simetria que intercanviés les variables. És força plausible que un alumne confongui aquesta simetria amb la paritat respecte de l’origen i cregui erròniament que aquesta iguala les dues derivades parcials.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parcials fora de l'origen",
+      "pas": "parcials_fora",
+      "fragments": [
+        "Si $(x,y)\\neq(0,0)$, posem $\\rho=\\sqrt{x^2+y^2}$, de manera que $f(x,y)=2\\rho^2\\sin\\frac1\\rho$ i $\\frac{\\partial\\rho}{\\partial x}=\\frac{x}{\\rho}$. Aplicant les regles del producte i de la cadena, obtenim $\\frac{\\partial f}{\\partial x}=4x\\sin\\frac1\\rho+2\\rho^2\\cos\\frac1\\rho\\left(-\\frac1{\\rho^2}\\right)\\frac{x}{\\rho}=4x\\sin\\frac1\\rho-\\frac{2x}{\\rho}\\cos\\frac1\\rho$.",
+        "Anàlogament, com que $\\frac{\\partial\\rho}{\\partial y}=\\frac{y}{\\rho}$, resulta $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho}\\cos\\frac1\\rho$. Per tant, juntament amb el càlcul a l'origen, les dues derivades parcials existeixen a tot $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)\\neq(0,0)$, posem $\\rho=\\sqrt{x^2+y^2}$, de manera que $f(x,y)=2\\rho^2\\sin\\frac1\\rho$ i $\\frac{\\partial\\rho}{\\partial x}=\\frac{x}{\\rho}$. Aplicant les regles del producte i de la cadena, obtenim $\\frac{\\partial f}{\\partial x}=4x\\sin\\frac1\\rho+2\\rho^2\\cos\\frac1\\rho\\left(-\\frac1{\\rho^2}\\right)\\frac{x}{\\rho}=4x\\sin\\frac1\\rho-\\frac{2x}{\\rho}\\cos\\frac1\\rho$.",
+        "Anàlogament, com que $\\frac{\\partial\\rho}{\\partial y}=\\frac{y}{\\rho}$, resulta $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho}\\cos\\frac1\\rho$. Per tant, juntament amb el càlcul a l'origen, la funció és de classe $C^1$ a tot $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la funció és de classe $C^1$ a tot $\\mathbb{R}^2$",
+        "inici": 205,
+        "fi": 254,
+        "tipus": "conclusio",
+        "explicacio": "L'existència de les dues derivades parcials en tots els punts no implica que aquestes derivades siguin contínues. En efecte, sobre $y=0$ i $x>0$, la fórmula obtinguda dona $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac1x-2\\cos\\frac1x$, que pren límits diferents al llarg de $x=\\frac1{2n\\pi}$ i $x=\\frac1{(2n+1)\\pi}$.",
+        "correccio": "Cal dir que, juntament amb el càlcul a l'origen, les dues derivades parcials existeixen a tot $\\mathbb{R}^2$.",
+        "pista": "Què s'ha comprovat sobre les derivades parcials a l'origen, i què no?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades parcials fora de l'origen són correctes. L'únic error és la conclusió final: es confon l'existència global de les parcials amb la seva continuïtat global.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, juntament amb el càlcul a l'origen, la funció és de classe $C^1$ a tot $\\mathbb{R}^2$.",
+            "defensa": "Els càlculs anteriors demostren que les dues derivades parcials existeixen a tot $\\mathbb{R}^2$, però ser de classe $C^1$ exigeix, a més, que siguin contínues. De fet, sobre $y=0$ i $x>0$ s'obté $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac1x-2\\cos\\frac1x$. Per a $x_n=\\frac1{2n\\pi}$ aquesta expressió val $-2$, mentre que per a $x_n=\\frac1{(2n+1)\\pi}$ val $2$; ambdues successions tendeixen a zero, però la parcial a l'origen val $0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de les derivades parcials a tots els punts no implica que siguin contínues. En aquest cas, $\\frac{\\partial f}{\\partial x}$ no és contínua a l'origen, i per simetria tampoc no ho és $\\frac{\\partial f}{\\partial y}$. Així, $f$ no és de classe $C^1$ a tot $\\mathbb{R}^2$; només es pot concloure en aquest punt que les dues parcials existeixen arreu."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27363,
+              "input_tokens": 7050,
+              "output_tokens": 3249,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5764,
+              "input_tokens": 5440,
+              "output_tokens": 580,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, juntament amb el càlcul a l'origen, l'existència de les dues parcials a tot $\\mathbb{R}^2$ i el teorema que tota funció diferenciable té derivades parcials impliquen que $f$ és diferenciable a tot $\\mathbb{R}^2$.",
+                "defensa": "Fora de l'origen, la conclusió sí que es pot justificar perquè $f$ és una composició i un producte de funcions diferenciables en punts on $\\rho>0$. A l'origen, però, l'existència de les dues derivades parcials no implica diferenciabilitat. En aquest cas concret $f$ és efectivament diferenciable a l'origen, però cal provar-ho estimant el residu, per exemple amb $|f(x,y)|\\leq 2(x^2+y^2)$ i dividint per $\\sqrt{x^2+y^2}$. Per tant, la defensa de la inferència escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica el teorema en el sentit recíproc: que una funció diferenciable tingui derivades parcials no permet deduir que l'existència de les derivades parcials impliqui diferenciabilitat. La conclusió és certa per a aquesta funció, però no queda justificada pel raonament escrit, especialment a l'origen."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2240,
+              "input_tokens": 1646,
+              "output_tokens": 190,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol concloure la diferenciabilitat a partir de l’existència de les derivades parcials, invertint incorrectament la implicació del teorema citat. És un error molt típic: un alumne pot confondre una condició necessària amb una de suficient just en arribar a aquesta conclusió.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («el teorema que tota funció diferenciable té derivades parcials impliquen que $f$ és diferenciable») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7491,
+              "input_tokens": 7042,
+              "output_tokens": 866,
+              "cached_tokens": 6876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4472,
+              "input_tokens": 5406,
+              "output_tokens": 534,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, juntament amb el càlcul a l'origen, la funció és de classe $C^1$ a tot $\\mathbb{R}^2$.",
+                "defensa": "Els càlculs anteriors demostren que les dues derivades parcials existeixen a tot $\\mathbb{R}^2$, però ser de classe $C^1$ exigeix, a més, que siguin contínues. De fet, sobre $y=0$ i $x>0$ s'obté $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac1x-2\\cos\\frac1x$. Per a $x_n=\\frac1{2n\\pi}$ aquesta expressió val $-2$, mentre que per a $x_n=\\frac1{(2n+1)\\pi}$ val $2$; ambdues successions tendeixen a zero, però la parcial a l'origen val $0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de les derivades parcials a tots els punts no implica que siguin contínues. En aquest cas, $\\frac{\\partial f}{\\partial x}$ no és contínua a l'origen, i per simetria tampoc no ho és $\\frac{\\partial f}{\\partial y}$. Així, $f$ no és de classe $C^1$ a tot $\\mathbb{R}^2$; només es pot concloure en aquest punt que les dues parcials existeixen arreu."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2132,
+              "input_tokens": 1610,
+              "output_tokens": 137,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas sintetitza el càlcul de les derivades parcials, i és molt típic concloure erròniament que la seva existència a tot arreu implica que la funció és de classe $C^1$, sense comprovar-ne la continuïtat a l’origen.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26852,
+              "input_tokens": 7043,
+              "output_tokens": 2925,
+              "cached_tokens": 6876
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4728,
+              "input_tokens": 5405,
+              "output_tokens": 501,
+              "cached_tokens": 4854
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho^2}\\cos\\frac1\\rho$",
+                "defensa": "Refent la regla de la cadena, el segon terme és $2\\rho^2\\cos(1/\\rho)\\left(-1/\\rho^2\\right)(y/\\rho)=-2y\\cos(1/\\rho)/\\rho$. Per tant, el denominador correcte és $\\rho$, no $\\rho^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fórmula de la derivada parcial respecte de $y$ és incorrecta. Ha de ser $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho}\\cos\\frac1\\rho$. Malgrat aquest error, la conclusió que les parcials existeixen fora de l'origen continua sent certa, perquè $\\rho>0$ en aquests punts i les regles de derivació aplicades a l'expressió de $f$ en garanteixen l'existència."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3274,
+              "input_tokens": 1626,
+              "output_tokens": 280,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas calcula la derivada respecte de \\(y\\) repetint la regla de la cadena aplicada respecte de \\(x\\). És versemblant que un alumne simplifiqui malament les potències de \\(\\rho\\) i conservi un factor \\(\\rho\\) de més al denominador, tot i que la fórmula anàloga anterior fa l'error força visible.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («resulta $\\frac{\\partial f}{\\partial y}=4y\\sin\\frac1\\rho-\\frac{2y}{\\rho^2}\\cos\\frac1\\rho$») es veu sense entendre el pas: El pas calcula la derivada respecte de \\(y\\) repetint la regla de la cadena aplicada respecte de \\(x\\). És versemblant que un alumne simplifiqui malament les potències de \\(\\rho\\) i conservi un factor \\(\\rho\\) de més al denominador, tot i que la fórmula anàloga anterior fa l'error força visible. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "No continuïtat a l'origen",
+      "pas": "discontinuitat",
+      "fragments": [
+        "Sobre el semieix $y=0$, $x>0$, tenim $\\rho=x$ i, per tant, $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac1x-2\\cos\\frac1x$. El primer terme tendeix a zero perquè $\\left|4x\\sin\\frac1x\\right|\\leq4x\\to0$, però el segon terme oscil·la.",
+        "Considerem $p_n=\\left(\\frac1{2n\\pi},0\\right)$ i $q_n=\\left(\\frac1{(2n+1)\\pi},0\\right)$, que tendeixen a $(0,0)$. Com que els termes amb sinus són nuls, $\\frac{\\partial f}{\\partial x}(p_n)=-2$ i $\\frac{\\partial f}{\\partial x}(q_n)=2$ per a tot $n$.",
+        "Per la caracterització del límit amb successions, aquests dos valors límit diferents impliquen que no existeix $\\lim_{(x,y)\\to(0,0)}\\frac{\\partial f}{\\partial x}(x,y)$; en particular, no pot coincidir amb $\\frac{\\partial f}{\\partial x}(0,0)=0$. Per simetria, passa el mateix amb $\\frac{\\partial f}{\\partial y}$ i, per tant, cap de les dues derivades parcials és contínua a $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Sobre el semieix $y=0$, $x>0$, tenim $\\rho=x$ i, per tant, $\\frac{\\partial f}{\\partial x}(x,0)=4x\\sin\\frac1x-2\\cos\\frac1x$. El primer terme tendeix a zero perquè $\\left|4x\\sin\\frac1x\\right|\\leq4x\\to0$, però el segon terme oscil·la.",
+        "Considerem $p_n=\\left(\\frac1{2n\\pi},0\\right)$ i $q_n=\\left(\\frac1{(2n+1)\\pi},0\\right)$, que tendeixen a $(0,0)$. Com que els termes amb sinus són nuls, $\\frac{\\partial f}{\\partial x}(p_n)=-2$ i $\\frac{\\partial f}{\\partial x}(q_n)=2$ per a tot $n$.",
+        "Per la caracterització del límit amb successions, aquests dos valors límit diferents impliquen que no existeix $\\lim_{(x,y)\\to(0,0)}\\frac{\\partial f}{\\partial x}(x,y)$; en particular, no pot coincidir amb $\\frac{\\partial f}{\\partial x}(0,0)=0$. Per simetria, passa el mateix amb $\\frac{\\partial f}{\\partial y}$ i, per tant, $f$ no és diferenciable a $(0,0)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "per tant, $f$ no és diferenciable a $(0,0)$",
+        "inici": 314,
+        "fi": 357,
+        "tipus": "conclusio",
+        "explicacio": "La discontinuïtat de les derivades parcials no implica que la funció no sigui diferenciable. En aquest cas, la candidata a diferencial és zero i $\\frac{|f(x,y)|}{\\sqrt{x^2+y^2}}\\leq 2\\sqrt{x^2+y^2}\\to0$, de manera que $f$ sí que és diferenciable a l'origen.",
+        "correccio": "Cal concloure que cap de les dues derivades parcials és contínua a $(0,0)$, sense deduir-ne la no diferenciabilitat de $f$.",
+        "pista": "Quin resultat relaciona la continuïtat de les derivades parcials amb la propietat que es conclou, i en quin sentit va la implicació?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "per tant, $f$ no és diferenciable a $(0,0)$",
+            "gravetat": "error",
+            "explicacio": "La discontinuïtat de les derivades parcials no implica que la funció no sigui diferenciable. En aquest cas, la candidata a diferencial és zero i $\\frac{|f(x,y)|}{\\sqrt{x^2+y^2}}\\leq 2\\sqrt{x^2+y^2}\\to0$, de manera que $f$ sí que és diferenciable a l'origen."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula adequadament les derivades parcials a l'origen mitjançant la definició, obté les fórmules correctes fora de l'origen i demostra la manca de continuïtat amb dues successions que produeixen límits diferents.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6487,
+          "input_tokens": 4472,
+          "output_tokens": 1020,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1592,
+          "input_tokens": 5035,
+          "output_tokens": 86,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431594.3064184
+}

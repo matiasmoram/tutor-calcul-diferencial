@@ -1,0 +1,262 @@
+{
+  "id": "f08d1724a90d",
+  "exercici": "t3-25a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat i jacobiana de $G$",
+      "pas": "jacobiana_G",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable. Les components de $G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$ tenen derivades parcials contínues, de manera que, pel Teorema 18 del Tema 3, $G$ també és diferenciable.",
+        "Calculant les parcials de les dues components respecte de $r$ i $\\varphi$, obtenim $JG(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$. Així, $f$ i $G$ són diferenciables i aquesta és la jacobiana de $G$."
+      ]
+    },
+    {
+      "titol": "Primeres fórmules",
+      "pas": "cadena",
+      "fragments": [
+        "Per la regla de la cadena, amb les parcials de $f$ avaluades a $(x,y)=G(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$, tenim $JF(r,\\varphi)=Jf(G(r,\\varphi))JG(r,\\varphi)$. Per tant, $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "Multiplicant les matrius resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Així, obtenim les dues primeres relacions demanades."
+      ],
+      "fragments_errats": [
+        "Per la regla de la cadena, la jacobiana de la composició en un punt és el producte de les jacobianes en aquest mateix punt: $JF(r,\\varphi)=Jf(r,\\varphi)\\,JG(r,\\varphi)$. Per tant, $\\left(\\frac{\\partial F}{\\partial r}\\ \\ \\frac{\\partial F}{\\partial\\varphi}\\right)=\\left(\\frac{\\partial f}{\\partial x}\\ \\ \\frac{\\partial f}{\\partial y}\\right)\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "Multiplicant les matrius resulta $\\frac{\\partial F}{\\partial r}=\\frac{\\partial f}{\\partial x}\\cos\\varphi+\\frac{\\partial f}{\\partial y}\\sin\\varphi$ i $\\frac{\\partial F}{\\partial\\varphi}=-r\\frac{\\partial f}{\\partial x}\\sin\\varphi+r\\frac{\\partial f}{\\partial y}\\cos\\varphi$. Així, obtenim les dues primeres relacions demanades."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la jacobiana de la composició en un punt és el producte de les jacobianes en aquest mateix punt: $JF(r,\\varphi)=Jf(r,\\varphi)\\,JG(r,\\varphi)$",
+        "inici": 27,
+        "fi": 168,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La jacobiana de $f$ s'ha d'avaluar en la imatge $G(r,\\varphi)$, no en $(r,\\varphi)$. Per exemple, si $f(x,y)=x^2$, aleshores $F(r,\\varphi)=r^2\\cos^2\\varphi$ i $\\frac{\\partial F}{\\partial r}(1,\\pi)=2$. En canvi, $Jf(1,\\pi)=(2\\ \\ 0)$ i la fórmula escrita donaria $2\\cos\\pi=-2$.",
+        "correccio": "La regla de la cadena dona $JF(r,\\varphi)=Jf(G(r,\\varphi))\\,JG(r,\\varphi)$, amb les parcials de $f$ avaluades a $(x,y)=(r\\cos\\varphi,r\\sin\\varphi)$.",
+        "pista": "Comprova la fórmula amb una funció $f$ senzilla, calculant primer $F$ explícitament."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "la jacobiana de la composició en un punt és el producte de les jacobianes en aquest mateix punt: $JF(r,\\varphi)=Jf(r,\\varphi)\\,JG(r,\\varphi)$",
+            "gravetat": "error",
+            "explicacio": "La jacobiana de $f$ s'ha d'avaluar en la imatge $G(r,\\varphi)$, no en $(r,\\varphi)$. Per exemple, si $f(x,y)=x^2$, aleshores $F(r,\\varphi)=r^2\\cos^2\\varphi$ i $\\frac{\\partial F}{\\partial r}(1,\\pi)=2$. En canvi, $Jf(1,\\pi)=(2\\ \\ 0)$ i la fórmula escrita donaria $2\\cos\\pi=-2$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aïllar les parcials de $f$",
+      "pas": "invertir",
+      "fragments": [
+        "La matriu del sistema és invertible perquè $\\det JG(r,\\varphi)=r\\cos^2\\varphi+r\\sin^2\\varphi=r>0$, ja que $r\\in\\mathbb{R}^+$. Per tant, podem aïllar de manera única $\\frac{\\partial f}{\\partial x}$ i $\\frac{\\partial f}{\\partial y}$.",
+        "Multiplicant la primera relació per $\\cos\\varphi$ i restant-ne la segona multiplicada per $\\frac{\\sin\\varphi}{r}$, obtenim $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$. Anàlogament, sumant la primera multiplicada per $\\sin\\varphi$ i la segona multiplicada per $\\frac{\\cos\\varphi}{r}$, resulta $\\frac{\\partial f}{\\partial y}=\\sin\\varphi\\frac{\\partial F}{\\partial r}+\\frac{\\cos\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$; així queden aïllades les parcials de $f$."
+      ]
+    },
+    {
+      "titol": "Passar a $x$, $y$",
+      "pas": "cartesianes",
+      "fragments": [
+        "Com que $x=r\\cos\\varphi$ i $y=r\\sin\\varphi$, es compleix $r=\\sqrt{x^2+y^2}$, $\\cos\\varphi=\\frac{x}{\\sqrt{x^2+y^2}}$ i $\\sin\\varphi=\\frac{y}{\\sqrt{x^2+y^2}}$. En particular, $\\frac{\\sin\\varphi}{r}=\\frac{y}{x^2+y^2}$ i $\\frac{\\cos\\varphi}{r}=\\frac{x}{x^2+y^2}$.",
+        "Substituint aquestes expressions en les fórmules anteriors, obtenim $\\frac{\\partial f}{\\partial x}=\\frac{\\partial F}{\\partial r}\\frac{x}{\\sqrt{x^2+y^2}}-\\frac{\\partial F}{\\partial\\varphi}\\frac{y}{x^2+y^2}$ i $\\frac{\\partial f}{\\partial y}=\\frac{\\partial F}{\\partial r}\\frac{y}{\\sqrt{x^2+y^2}}+\\frac{\\partial F}{\\partial\\varphi}\\frac{x}{x^2+y^2}$. Per tant, aquestes són les dues relacions en coordenades cartesianes."
+      ],
+      "fragments_errats": [
+        "Com que $x=r\\cos\\varphi$ i $y=r\\sin\\varphi$, es compleix $r=\\sqrt{x^2+y^2}$, $\\cos\\varphi=\\frac{x}{\\sqrt{x^2+y^2}}$ i $\\sin\\varphi=\\frac{y}{\\sqrt{x^2+y^2}}$. En particular, $\\frac{\\sin\\varphi}{r}=\\frac{y}{x^2+y^2}$ i $\\frac{\\cos\\varphi}{r}=\\frac{x}{x^2+y^2}$.",
+        "Substituint aquestes expressions en les fórmules anteriors, obtenim $\\frac{\\partial f}{\\partial x}=\\frac{\\partial F}{\\partial r}\\frac{x}{\\sqrt{x^2+y^2}}-\\frac{\\partial F}{\\partial\\varphi}\\frac{y}{x^2+y^2}$ i $\\frac{\\partial f}{\\partial y}=\\frac{\\partial F}{\\partial r}\\frac{y}{\\sqrt{x^2+y^2}}+\\frac{\\partial F}{\\partial\\varphi}\\frac{x}{x^2+y^2}$. Per tant, aquestes relacions són vàlides en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "aquestes relacions són vàlides en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$",
+        "inici": 357,
+        "fi": 427,
+        "tipus": "conclusio",
+        "explicacio": "El punt $(1,0)$ pertany al conjunt afirmat, però només es podria representar amb $r=1$ i $\\varphi=0$ o $\\varphi=2\\pi$, valors angulars exclosos del domini de $G$. Per tant, les derivades de $F$ que apareixen a les fórmules no estan definides en cap parell polar del domini associat a aquest punt.",
+        "correccio": "Cal dir que les relacions són vàlides per als punts de la imatge de $G$, és a dir, per a $(x,y)\\in\\mathbb{R}^2\\setminus\\{(t,0):t\\geq 0\\}$.",
+        "pista": "Quins punts del pla són de la forma $G(r,\\varphi)$ amb $r>0$ i $0<\\varphi<2\\pi$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs i les substitucions són correctes, però l’afirmació final sobre el domini de validesa és massa àmplia i exclou indegudament la restricció angular del canvi de coordenades donat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, aquestes relacions són vàlides en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+            "defensa": "Les expressions dels coeficients en funció de $x,y$ tenen denominadors no nuls en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Tanmateix, les derivades de $F$ s’han d’avaluar en un punt $(r,\\varphi)$ del domini $\\mathbb{R}^+\\times(0,2\\pi)$. La imatge de $G$ no conté els punts $(x,0)$ amb $x>0$, perquè aquests requeririen $\\varphi=0$ o $\\varphi=2\\pi$, valors exclosos del domini. Per tant, en aquests punts les fórmules escrites en termes de les parcials de $F$ no estan definides amb el domini donat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió amplia indegudament el domini de validesa. Amb $\\varphi\\in(0,2\\pi)$, les fórmules són vàlides per als punts de $G(\\mathbb{R}^+\\times(0,2\\pi))=\\mathbb{R}^2\\setminus\\bigl(\\{(0,0)\\}\\cup\\{(x,0):x>0\\}\\bigr)$, no en tot el pla punxat. Per incloure el semieix positiu caldria emprar una altra branca angular o justificar una extensió periòdica de $F$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14922,
+              "input_tokens": 7066,
+              "output_tokens": 1601,
+              "cached_tokens": 6898
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6851,
+              "input_tokens": 5755,
+              "output_tokens": 727,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquestes relacions són vàlides en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+                "defensa": "Les expressions dels coeficients en funció de $x,y$ tenen denominadors no nuls en tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Tanmateix, les derivades de $F$ s’han d’avaluar en un punt $(r,\\varphi)$ del domini $\\mathbb{R}^+\\times(0,2\\pi)$. La imatge de $G$ no conté els punts $(x,0)$ amb $x>0$, perquè aquests requeririen $\\varphi=0$ o $\\varphi=2\\pi$, valors exclosos del domini. Per tant, en aquests punts les fórmules escrites en termes de les parcials de $F$ no estan definides amb el domini donat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió amplia indegudament el domini de validesa. Amb $\\varphi\\in(0,2\\pi)$, les fórmules són vàlides per als punts de $G(\\mathbb{R}^+\\times(0,2\\pi))=\\mathbb{R}^2\\setminus\\bigl(\\{(0,0)\\}\\cup\\{(x,0):x>0\\}\\bigr)$, no en tot el pla punxat. Per incloure el semieix positiu caldria emprar una altra branca angular o justificar una extensió periòdica de $F$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4899,
+              "input_tokens": 2155,
+              "output_tokens": 422,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas determina el domini de validesa després de substituir les coordenades polars per cartesianes. És molt típic que un alumne, veient que els únics denominadors s’anul·len a l’origen, conclogui que les fórmules valen a tot \\(\\mathbb{R}^2\\setminus\\{(0,0)\\}\\) sense comprovar el domini de la coordenada angular ni la imatge de la carta polar emprada.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17131,
+              "input_tokens": 7068,
+              "output_tokens": 1896,
+              "cached_tokens": 6898
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8139,
+              "input_tokens": 5752,
+              "output_tokens": 692,
+              "cached_tokens": 4676
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquestes són les dues relacions en coordenades cartesianes per a tot $(x,y)\\neq(0,0)$.",
+                "defensa": "Per a qualsevol punt de la imatge de $G$, les substitucions són correctes. Tanmateix, el punt concret $(1,0)\\neq(0,0)$ exigiria $r=1$ i $\\varphi=0$ o $\\varphi=2\\pi$, però cap d'aquests angles pertany a $(0,2\\pi)$. Per tant, no hi ha cap $(r,\\varphi)$ del domini de $G$ en què es puguin avaluar les derivades de $F$ corresponents a aquest punt. La defensa de l'afirmació \"per a tot $(x,y)\\neq(0,0)$\" no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La imatge de $G:\\mathbb{R}^+\\times(0,2\\pi)\\to\\mathbb{R}^2$ no és tot $\\mathbb{R}^2\\setminus\\{(0,0)\\}$: exclou el semieix real positiu $\\{(x,0):x>0\\}$. Les fórmules obtingudes són vàlides per als punts representats per aquest canvi de coordenades, és a dir, per a $(x,y)\\notin\\{(x,0):x\\geq 0\\}$, amb les derivades de $F$ avaluades en la preimatge corresponent. Per estendre-les a tot punt no nul caldria emprar un altre domini angular o una altra carta polar."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4175,
+              "input_tokens": 2135,
+              "output_tokens": 379,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas transforma les fórmules polars en cartesianes i és natural que l’alumne n’intenti precisar el domini a partir dels denominadors. Estendre-les a tot $(x,y)\\neq(0,0)$ sense comprovar el domini de la parametrizació polar és una sobreextensió força típica.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17916,
+              "input_tokens": 7066,
+              "output_tokens": 1994,
+              "cached_tokens": 6898
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6593,
+              "input_tokens": 5745,
+              "output_tokens": 850,
+              "cached_tokens": 4676
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "En particular, $\\frac{\\sin\\varphi}{r}=\\frac{y}{\\sqrt{x^2+y^2}}$",
+                "defensa": "De $\\sin\\varphi=\\frac{y}{\\sqrt{x^2+y^2}}$ i $r=\\sqrt{x^2+y^2}$ se segueix $\\frac{\\sin\\varphi}{r}=\\frac{y}{\\sqrt{x^2+y^2}\\sqrt{x^2+y^2}}=\\frac{y}{x^2+y^2}$. Com que $r>0$, el denominador no s'anul·la. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès un factor $\\sqrt{x^2+y^2}$ en dividir $\\sin\\varphi$ per $r$. La igualtat correcta és $\\frac{\\sin\\varphi}{r}=\\frac{y}{x^2+y^2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "$\\frac{\\partial f}{\\partial x}=\\frac{\\partial F}{\\partial r}\\frac{x}{\\sqrt{x^2+y^2}}-\\frac{\\partial F}{\\partial\\varphi}\\frac{y}{\\sqrt{x^2+y^2}}$",
+                "defensa": "Si se substitueix literalment l'expressió errònia del fragment 1, $\\frac{\\sin\\varphi}{r}=\\frac{y}{\\sqrt{x^2+y^2}}$, en la fórmula anterior $\\frac{\\partial f}{\\partial x}=\\cos\\varphi\\frac{\\partial F}{\\partial r}-\\frac{\\sin\\varphi}{r}\\frac{\\partial F}{\\partial\\varphi}$, s'obté exactament la igualtat citada. Així, el pas de substitució aguanta condicionat al resultat anterior, però hereta el seu error.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El coeficient de $\\frac{\\partial F}{\\partial\\varphi}$ hauria de ser $-\\frac{y}{x^2+y^2}$, no $-\\frac{y}{\\sqrt{x^2+y^2}}$. Aquesta incorrecció és conseqüència directa de l'error del fragment 1; la fórmula donada per $\\frac{\\partial f}{\\partial y}$, en canvi, és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2631,
+              "input_tokens": 2143,
+              "output_tokens": 201,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas transforma els coeficients trigonomètrics dividits per $r$ en expressions cartesianes. És molt típic que l’alumne oblidi dividir una segona vegada per $r=\\sqrt{x^2+y^2}$ i copiï l’expressió de $\\sin\\varphi$ sense modificar-la.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («En particular, $\\frac{\\sin\\varphi}{r}=\\frac{y}{\\sqrt{x^2+y^2}}$») es veu sense entendre el pas: El pas transforma els coeficients trigonomètrics dividits per $r$ en expressions cartesianes. És molt típic que l’alumne oblidi dividir una segona vegada per $r=\\sqrt{x^2+y^2}$ i copiï l’expressió de $\\sin\\varphi$ sense modificar-la. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica la diferenciabilitat de les funcions, calcula correctament la jacobiana de $G$, aplica la regla de la cadena amb l'ordre i els punts d'avaluació adequats, comprova la invertibilitat mitjançant $\\det JG=r>0$, aïlla correctament les parcials de $f$ i transforma els coeficients a coordenades cartesianes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9221,
+          "input_tokens": 4290,
+          "output_tokens": 1344,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1632,
+          "input_tokens": 5042,
+          "output_tokens": 111,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431617.0592744
+}

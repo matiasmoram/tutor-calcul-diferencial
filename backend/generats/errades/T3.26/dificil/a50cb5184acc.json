@@ -1,0 +1,245 @@
+{
+  "id": "a50cb5184acc",
+  "exercici": "T3.26",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in[a,b]$ tal que $\\nabla f(\\xi)=\\frac{f(b)-f(a)}{\\|b-a\\|^2}(b-a)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "tal que $\\nabla f(\\xi)=\\frac{f(b)-f(a)}{\\|b-a\\|^2}(b-a)$",
+        "inici": 81,
+        "fi": 137,
+        "tipus": "conclusio",
+        "explicacio": "Aquesta conclusió exigeix que el gradient sigui paral·lel al segment, mentre que el teorema només en determina la component en la direcció de $b-a$. Per exemple, si $f(x,y)=x+y$, $a=(0,0)$ i $b=(1,0)$, aleshores $\\nabla f(\\xi)=(1,1)$ per a tot $\\xi$, però el membre dret és $(1,0)$, de manera que no existeix cap $\\xi$ que compleixi la igualtat.",
+        "correccio": "Els apunts afirmen que existeix $\\xi\\in[a,b]$ tal que $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+        "pista": "Quina informació dona sobre un vector el seu producte escalar amb $b-a$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 reprodueix correctament les hipòtesis, però el fragment 2 substitueix la identitat escalar del teorema del valor mitjà per una igualtat vectorial falsa i, a més, introdueix una divisió per zero quan $a=b$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "existeix $\\xi\\in[a,b]$ tal que $\\nabla f(\\xi)=\\frac{f(b)-f(a)}{\\|b-a\\|^2}(b-a)$",
+            "defensa": "La igualtat proposada implicaria que $\\nabla f(\\xi)$ és paral·lel a $b-a$, mentre que el teorema del valor mitjà només en determina la component en la direcció $b-a$. En efecte, prenent $\\Omega=\\mathbb{R}^2$, $f(x,y)=y$, $a=(0,0)$ i $b=(1,0)$, tenim $f(b)-f(a)=0$, de manera que el membre dret és $(0,0)$, però $\\nabla f(\\xi)=(0,1)$ per a tot $\\xi\\in[a,b]$. A més, si $a=b$, expressió admesa per les hipòtesis escrites, el denominador $\\|b-a\\|^2$ és zero. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és falsa i més forta que la del teorema: cal afirmar $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$, no pas que tot el gradient coincideix amb un múltiple de $b-a$. La fórmula escrita també queda indefinida en el cas $a=b$, que no ha estat exclòs."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10626,
+              "input_tokens": 3299,
+              "output_tokens": 1055,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6019,
+              "input_tokens": 1671,
+              "output_tokens": 650,
+              "cached_tokens": 1475
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "existeix $\\xi\\in[a,b]$ tal que $\\nabla f(\\xi)=\\frac{f(b)-f(a)}{\\|b-a\\|^2}(b-a)$",
+                "defensa": "La igualtat proposada implicaria que $\\nabla f(\\xi)$ és paral·lel a $b-a$, mentre que el teorema del valor mitjà només en determina la component en la direcció $b-a$. En efecte, prenent $\\Omega=\\mathbb{R}^2$, $f(x,y)=y$, $a=(0,0)$ i $b=(1,0)$, tenim $f(b)-f(a)=0$, de manera que el membre dret és $(0,0)$, però $\\nabla f(\\xi)=(0,1)$ per a tot $\\xi\\in[a,b]$. A més, si $a=b$, expressió admesa per les hipòtesis escrites, el denominador $\\|b-a\\|^2$ és zero. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és falsa i més forta que la del teorema: cal afirmar $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$, no pas que tot el gradient coincideix amb un múltiple de $b-a$. La fórmula escrita també queda indefinida en el cas $a=b$, que no ha estat exclòs."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4489,
+              "input_tokens": 1109,
+              "output_tokens": 368,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas formulava el teorema del valor mitjà multivariable, i l’alumne ha intentat aïllar \\(\\nabla f(\\xi)\\) a partir del producte escalar, com si aquest en determinés tot el vector i no només la seva component en la direcció \\(b-a\\). És una confusió molt típica en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 17677,
+              "input_tokens": 3300,
+              "output_tokens": 1903,
+              "cached_tokens": 3135
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13542,
+              "input_tokens": 1669,
+              "output_tokens": 1475,
+              "cached_tokens": 1475
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ amb totes les derivades parcials en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+                "defensa": "L'existència de totes les derivades parcials no garanteix la diferenciabilitat. Per exemple, en $\\Omega=\\mathbb{R}^2$, sigui $f(0,0)=0$ i $f(x,y)=\\frac{xy}{x^2+y^2}$ fora de l'origen. Totes dues derivades parcials existeixen a tot arreu i valen zero a l'origen. Tanmateix, prenent $a=(0,0)$ i $b=(1,1)$, tenim $f(b)-f(a)=\\frac12$. En tot punt $\\xi=(t,t)$ del segment, les dues components del gradient són zero, també quan $t=0$, i per tant $\\langle\\nabla f(\\xi),b-a\\rangle=0$. No existeix, doncs, el $\\xi$ afirmat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi que $f$ sigui diferenciable per la hipòtesi estrictament més feble que tingui totes les derivades parcials. Aquesta hipòtesi no permet aplicar el teorema del valor mitjà i fa que l'enunciat sigui fals, com mostra el contraexemple de la defensa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2045,
+              "input_tokens": 1088,
+              "output_tokens": 175,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia el teorema del valor mitjà en diverses variables, que necessita diferenciabilitat per poder aplicar el teorema unidimensional a la restricció de $f$ al segment. Confondre l'existència de totes les derivades parcials amb la diferenciabilitat és un error molt típic en aquest punt.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6551,
+              "input_tokens": 3298,
+              "output_tokens": 817,
+              "cached_tokens": 3135
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6641,
+              "input_tokens": 1664,
+              "output_tokens": 693,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Existeix $\\xi\\in\\Omega$ tal que, per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+                "defensa": "Es podria intentar defensar l'afirmació observant que és certa per a funcions afins, ja que el gradient és constant. Però aquí $f$ és una funció diferenciable arbitrària. Per exemple, si $n=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^2$, l'afirmació exigiria un únic $\\xi$ tal que $b^2-a^2=2\\xi(b-a)$ per a tots $a,b$. Per a $a\\ne b$, això implica $2\\xi=a+b$, cosa impossible simultàniament per a totes les parelles. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'han intercanviat els quantificadors: el teorema afirma que per a cada parella $a,b$ admissible existeix un punt $\\xi$, que pot dependre de $a$ i $b$, no que existeixi un únic $\\xi$ vàlid per a totes les parelles. A més, el teorema garanteix $\\xi\\in[a,b]$, mentre que aquí només s'exigeix $\\xi\\in\\Omega$. L'enunciat resultant és diferent i, en general, fals."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2166,
+              "input_tokens": 1095,
+              "output_tokens": 146,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas enuncia el teorema del valor mitjà i cal fixar primer $a,b$ perquè el punt $\\xi$ depèn del segment. És molt típic que un alumne intercanviï els quantificadors i afirmi erròniament que hi ha un únic $\\xi$ vàlid per a totes les parelles.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («Existeix $\\xi\\in\\Omega$ tal que, per a tot $a,b\\in\\Omega$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Especialització",
+      "pas": "",
+      "fragments": [
+        "Apliquem el teorema del valor mitjà en el cas general amb $m=1$ i $u=1$. Aleshores existeix $\\xi\\in[a,b]$ tal que $\\langle 1,f(b)-f(a)\\rangle=\\langle 1,Jf(\\xi)(b-a)\\rangle$; així, hem establert la igualtat del cas general per a funcions escalars."
+      ]
+    },
+    {
+      "titol": "Identificació",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és escalar, $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$. Per tant, $\\langle1,Jf(\\xi)(b-a)\\rangle=\\langle1,\\langle\\nabla f(\\xi),b-a\\rangle\\rangle=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+        "D'altra banda, $\\langle1,f(b)-f(a)\\rangle=f(b)-f(a)$; en conseqüència, $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$, i això estableix el resultat."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és escalar, $Jf(\\xi)(b-a)=\\langle\\nabla f(\\xi),b-a\\rangle$. Per tant, $\\langle1,Jf(\\xi)(b-a)\\rangle=\\langle1,\\langle\\nabla f(\\xi),b-a\\rangle\\rangle=\\langle\\nabla f(\\xi),b-a\\rangle$.",
+        "D'altra banda, $\\langle1,f(b)-f(a)\\rangle=f(b)-f(a)$; en conseqüència, $f(b)-f(a)=\\langle\\nabla f(\\xi),b-a\\rangle$. Com que $a$ i $b$ eren arbitraris, la igualtat val, amb algun $\\xi$, per a tota parella de punts de $\\Omega$, i això estableix el resultat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "la igualtat val, amb algun $\\xi$, per a tota parella de punts de $\\Omega$",
+        "inici": 151,
+        "fi": 224,
+        "tipus": "quantificador",
+        "explicacio": "Els punts $a$ i $b$ no són del tot arbitraris: el teorema del valor mitjà només s'ha pogut aplicar perquè $[a,b]\\subseteq\\Omega$. Sense aquesta condició la igualtat pot fallar: si $\\Omega=(-2,-1)\\cup(1,2)$ i $f$ val $0$ a $(-2,-1)$ i $1$ a $(1,2)$, aleshores $f'=0$ a tot $\\Omega$, però per a $a=-\\frac32$ i $b=\\frac32$ tenim $f(b)-f(a)=1$, i cap $\\xi\\in\\Omega$ no compleix $1=f'(\\xi)\\cdot3$.",
+        "correccio": "La igualtat queda establerta només per als punts $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, amb $\\xi\\in[a,b]$.",
+        "pista": "On ha de ser el punt $\\xi$ que dona el teorema del valor mitjà, i què cal saber de $a$ i $b$ perquè $f$ hi sigui diferenciable?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la igualtat val, amb algun $\\xi$, per a tota parella de punts de $\\Omega$",
+            "gravetat": "error",
+            "explicacio": "Els punts $a$ i $b$ no són del tot arbitraris: el teorema del valor mitjà només s'ha pogut aplicar perquè $[a,b]\\subseteq\\Omega$. Sense aquesta condició la igualtat pot fallar: si $\\Omega=(-2,-1)\\cup(1,2)$ i $f$ val $0$ a $(-2,-1)$ i $1$ a $(1,2)$, aleshores $f'=0$ a tot $\\Omega$, però per a $a=-\\frac32$ i $b=\\frac32$ tenim $f(b)-f(a)=1$, i cap $\\xi\\in\\Omega$ no compleix $1=f'(\\xi)\\cdot3$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració aplica correctament el cas general amb $m=1$ i $u=1$, identificant el jacobià d'una funció escalar amb el producte escalar amb el gradient.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5799,
+          "input_tokens": 1063,
+          "output_tokens": 713,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2211,
+          "input_tokens": 1305,
+          "output_tokens": 139,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431241.59185
+}

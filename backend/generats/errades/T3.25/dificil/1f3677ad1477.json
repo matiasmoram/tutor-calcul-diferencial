@@ -1,0 +1,162 @@
+{
+  "id": "1f3677ad1477",
+  "exercici": "T3.25",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$, i sigui $u\\in\\mathbb{R}^m$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$ tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$ diferenciable en un obert $\\Omega\\subseteq\\mathbb{R}^n$.",
+        "Per a tot $a,b\\in\\Omega$ tals que $[a,b]\\subseteq\\Omega$, existeix $\\xi\\in(a,b)$ tal que, per a tot $u\\in\\mathbb{R}^m$, $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "existeix $\\xi\\in(a,b)$ tal que, per a tot $u\\in\\mathbb{R}^m$",
+        "inici": 58,
+        "fi": 118,
+        "tipus": "quantificador",
+        "explicacio": "Amb aquest ordre dels quantificadors, un mateix punt $\\xi$ hauria de servir per a tots els vectors $u$. Per exemple, amb $f(t)=(t^2,t^3)$, $a=0$ i $b=1$, el vector $u=(1,0)$ exigeix $1=2\\xi$, és a dir, $\\xi=\\frac12$, mentre que $u=(0,1)$ exigeix $1=3\\xi^2$, és a dir, $\\xi=\\frac1{\\sqrt3}$. Cap punt no compleix les dues condicions.",
+        "correccio": "Primer es fixa $u\\in\\mathbb{R}^m$ i després s'afirma que existeix $\\xi\\in(a,b)$, que pot dependre de $u$, tal que $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$.",
+        "pista": "De quines dades pot dependre el punt $\\xi$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "existeix $\\xi\\in(a,b)$ tal que, per a tot $u\\in\\mathbb{R}^m$",
+            "gravetat": "error",
+            "explicacio": "Amb aquest ordre dels quantificadors, un mateix punt $\\xi$ hauria de servir per a tots els vectors $u$. Per exemple, amb $f(t)=(t^2,t^3)$, $a=0$ i $b=1$, el vector $u=(1,0)$ exigeix $1=2\\xi$, és a dir, $\\xi=\\frac12$, mentre que $u=(0,1)$ exigeix $1=3\\xi^2$, és a dir, $\\xi=\\frac1{\\sqrt3}$. Cap punt no compleix les dues condicions."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construcció auxiliar",
+      "pas": "",
+      "fragments": [
+        "Considerem les funcions $h:[0,1]\\to\\Omega$, $h(t)=(1-t)a+tb$, i $g_u:\\mathbb{R}^m\\to\\mathbb{R}$, $g_u(y)=\\langle u,y\\rangle$. Com que $h([0,1])=[a,b]\\subseteq\\Omega$, la composició $\\varphi=g_u\\circ f\\circ h$ està ben definida i satisfà $\\varphi(t)=\\langle u,f((1-t)a+tb)\\rangle$.",
+        "La funció $\\varphi$ és contínua en $[0,1]$ i derivable en $(0,1)$, perquè $h$, $f$ i $g_u$ són diferenciables als punts corresponents. Així, s'han establert les condicions necessàries per aplicar el teorema del valor mitjà clàssic a $\\varphi$."
+      ]
+    },
+    {
+      "titol": "Pas unidimensional",
+      "pas": "",
+      "fragments": [
+        "Pel teorema del valor mitjà clàssic, existeix $\\eta\\in(0,1)$ tal que $\\varphi(1)-\\varphi(0)=\\varphi'(\\eta)(1-0)=\\varphi'(\\eta)$.",
+        "Com que $h(0)=a$ i $h(1)=b$, tenim $\\varphi(1)-\\varphi(0)=\\langle u,f(b)\\rangle-\\langle u,f(a)\\rangle=\\langle u,f(b)-f(a)\\rangle$. Així, s'ha establert que $\\langle u,f(b)-f(a)\\rangle=\\varphi'(\\eta)$ per a algun $\\eta\\in(0,1)$."
+      ]
+    },
+    {
+      "titol": "Càlcul final",
+      "pas": "",
+      "fragments": [
+        "Per la regla de la cadena i tenint en compte que $Jg_u(y)=(u_1\\ \\cdots\\ u_m)$ i $h'(t)=b-a$, obtenim $\\varphi'(t)=Jg_u(f(h(t)))Jf(h(t))h'(t)=\\langle u,Jf(h(t))(b-a)\\rangle$.",
+        "Prenent $\\xi=h(\\eta)=(1-\\eta)a+\\eta b$, tenim $\\xi\\in(a,b)$ i $\\varphi'(\\eta)=\\langle u,Jf(\\xi)(b-a)\\rangle$. Per tant, queda establerta la igualtat $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "fragments_errats": [
+        "Com que existeixen totes les derivades parcials de $f$ a $\\Omega$ i $h$ és derivable, podem aplicar la regla de la cadena. Tenint en compte que $Jg_u(y)=(u_1\\ \\cdots\\ u_m)$ i $h'(t)=b-a$, obtenim $\\varphi'(t)=Jg_u(f(h(t)))Jf(h(t))h'(t)=\\langle u,Jf(h(t))(b-a)\\rangle$.",
+        "Prenent $\\xi=h(\\eta)=(1-\\eta)a+\\eta b$, tenim $\\xi\\in(a,b)$ i $\\varphi'(\\eta)=\\langle u,Jf(\\xi)(b-a)\\rangle$. Per tant, queda establerta la igualtat $\\langle u,f(b)-f(a)\\rangle=\\langle u,Jf(\\xi)(b-a)\\rangle$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Com que existeixen totes les derivades parcials de $f$ a $\\Omega$ i $h$ és derivable, podem aplicar la regla de la cadena.",
+        "inici": 0,
+        "fi": 122,
+        "tipus": "hipotesi",
+        "explicacio": "La regla de la cadena demana que $f$ sigui diferenciable en $h(t)$; l'existència de les derivades parcials no és suficient. Per exemple, $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $f(0,0)=0$, té derivades parcials en tots els punts, i a l'origen valen $0$. Amb $a=(-1,-1)$, $b=(1,1)$ i $u=1$, tenim $h(t)=(2t-1)(1,1)$ i $\\varphi(t)=\\frac{|2t-1|}{\\sqrt2}$, que no és derivable en $t=\\frac12$, mentre que la fórmula donaria $\\varphi'\\left(\\frac12\\right)=0$.",
+        "correccio": "La regla de la cadena es pot aplicar perquè $f$ és diferenciable a $\\Omega$, per hipòtesi, i $h$ i $g_u$ també són diferenciables.",
+        "pista": "Quines hipòtesis té el teorema que es fa servir per derivar $\\varphi$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que existeixen totes les derivades parcials de $f$ a $\\Omega$ i $h$ és derivable, podem aplicar la regla de la cadena.",
+            "gravetat": "error",
+            "explicacio": "La regla de la cadena demana que $f$ sigui diferenciable en $h(t)$; l'existència de les derivades parcials no és suficient. Per exemple, $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$, amb $f(0,0)=0$, té derivades parcials en tots els punts, i a l'origen valen $0$. Amb $a=(-1,-1)$, $b=(1,1)$ i $u=1$, tenim $h(t)=(2t-1)(1,1)$ i $\\varphi(t)=\\frac{|2t-1|}{\\sqrt2}$, que no és derivable en $t=\\frac12$, mentre que la fórmula donaria $\\varphi'\\left(\\frac12\\right)=0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració n'estableix correctament totes les conclusions. La composició està ben definida, es verifiquen les hipòtesis del teorema del valor mitjà clàssic, la regla de la cadena s'aplica correctament i el punt \\(\\xi=h(\\eta)\\) pertany al segment obert \\((a,b)\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8158,
+          "input_tokens": 1636,
+          "output_tokens": 1088,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 10209,
+          "input_tokens": 2185,
+          "output_tokens": 1047,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Per a tot parell de punts diferents $a,b\\in\\Omega$",
+            "gravetat": "error",
+            "explicacio": "S'afegeix la hipòtesi $a\\ne b$, absent de l'enunciat dels apunts. Això restringeix el quantificador i dona un resultat més feble: no inclou el cas $a=b$. La demostració no necessita aquesta hipòtesi."
+          },
+          {
+            "fragment": 2,
+            "cita": "compact",
+            "gravetat": "imprecisio",
+            "explicacio": "És una paraula residual sense funció matemàtica ni sintàctica en l'enunciat."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 1, fragment 2: «Per a tot parell de punts diferents $a,b\\in\\Omega$» — S'afegeix la hipòtesi $a\\ne b$, absent de l'enunciat dels apunts. Això restringeix el quantificador i dona un resultat més feble: no inclou el cas $a=b$. La demostració no necessita aquesta hipòtesi.",
+          "la demostració no demostra l'enunciat complet"
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 13553,
+          "input_tokens": 1773,
+          "output_tokens": 1748,
+          "cached_tokens": 1571
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5850,
+          "input_tokens": 2231,
+          "output_tokens": 506,
+          "cached_tokens": 1453
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798431243.4613333
+}

@@ -114,7 +114,7 @@ result. Grading holds a claim on the session under a 240 s deadline, and a hint 
 
 Quizzes live in the database (`quizzes`), seeded on every start from `backend/generats/afirmacions/<source>/<difficulty>/`.
 `POST /api/afirmacions/sessions` serves a stored quiz, avoiding `excepte` when there are others. A new one is
-generated only for a caller allowed to (`TUTOR_GENERACIO`, professors only by default), when none is stored or when
+generated only for a caller allowed to (`TUTOR_GENERACIO`: only professors by default, everyone in production), when none is stored or when
 it asks with `nova: true`. For anyone else a source and difficulty with nothing stored is a 409. Concurrent requests
 for the same source and difficulty share one generation.
 

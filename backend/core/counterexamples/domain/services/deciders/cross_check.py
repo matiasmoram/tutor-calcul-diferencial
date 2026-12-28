@@ -16,7 +16,7 @@ from core.counterexamples.domain.values.submission import exp_depth
 
 # A parameter as near 0 as one likes. Any other symbol left in a limit is a parameter with one fixed value.
 SMALL = sp.Dummy("p", positive=True)
-# For SMALL, values below every constant that a formula may have (see `core.shared.math.sizes`).
+# For SMALL, values far below the numbers that a formula may be written with (see `core.shared.math.sizes`).
 _PARAMETER_VALUES = (
     (sp.Rational(3, 7), sp.Rational(1, 7 * 10**20)),
     (sp.Rational(-5, 11), sp.Rational(1, 11 * 10**24)),

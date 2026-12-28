@@ -1,0 +1,219 @@
+{
+  "id": "51afa5f65dad",
+  "exercici": "t2-20",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "On buscar l'exemple",
+      "pas": "on_buscar",
+      "fragments": [
+        "Si $f$ i $g$ fossin fitades per una constant $K>0$, sumant i restant $f(x)g(y)$ tindríem $|f(x)g(x)-f(y)g(y)|\\leq K|g(x)-g(y)|+K|f(x)-f(y)|$. Per la continuïtat uniforme de $f$ i $g$, aquesta estimació implicaria la continuïtat uniforme del producte.",
+        "Cal buscar, doncs, funcions no fitades en un domini no fitat. Per tant, prenem $m=1$, $A=\\mathbb{R}$ i $f(x)=g(x)=x$."
+      ]
+    },
+    {
+      "titol": "Les funcions són uniformement contínues",
+      "pas": "f_uniforme",
+      "fragments": [
+        "Donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$. Si $x,y\\in\\mathbb{R}$ compleixen $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$.",
+        "Com que $g=f$, el mateix raonament és vàlid per a $g$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon$. Si $x,y\\in\\mathbb{R}$ compleixen $|x-y|<\\delta$, aleshores $|f(x)-f(y)|=|x-y|<\\varepsilon$.",
+        "Com que $g=f$, el mateix raonament és vàlid per a $g$. Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$ amb $\\delta=1$ per a tot $\\varepsilon>0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "$f$ i $g$ són uniformement contínues a $\\mathbb{R}$ amb $\\delta=1$ per a tot $\\varepsilon>0$",
+        "inici": 61,
+        "fi": 153,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat uniforme permet que $\\delta$ depengui de $\\varepsilon$; el càlcul anterior només justifica l'elecció $\\delta=\\varepsilon$. De fet, per a $\\varepsilon=1/2$, els punts $x=0$ i $y=3/4$ compleixen $|x-y|<1$, però $|f(x)-f(y)|=3/4\\not<1/2$.",
+        "correccio": "Cal dir: «Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$», emprant per a cada $\\varepsilon>0$ l'elecció $\\delta=\\varepsilon$.",
+        "pista": "Què obtens si fixes $\\delta=1$, tries $\\varepsilon=1/2$ i compares els punts $x=0$ i $y=3/4$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració de la continuïtat uniforme de totes dues funcions és correcta amb $\\delta=\\varepsilon$, però la frase final hi afegeix una elecció falsa de $\\delta$ independent de $\\varepsilon$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$ amb $\\delta=1$ per a tot $\\varepsilon>0$.",
+            "defensa": "La continuïtat uniforme sí que s'ha demostrat correctament amb $\\delta=\\varepsilon$. Tanmateix, $\\delta=1$ no serveix per a tot $\\varepsilon>0$: si $\\varepsilon=\\frac12$, $x=0$ i $y=\\frac34$, aleshores $|x-y|=\\frac34<1$, però $|f(x)-f(y)|=\\frac34\\not<\\frac12$. La defensa de l'elecció universal $\\delta=1$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És falsa l'afirmació que es pot prendre $\\delta=1$ per a qualsevol $\\varepsilon>0$. El valor de $\\delta$ ha de dependre de $\\varepsilon$; per exemple, l'elecció anterior $\\delta=\\varepsilon$ és correcta. La conclusió que $f$ i $g$ són uniformement contínues sí que és vàlida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10871,
+              "input_tokens": 4399,
+              "output_tokens": 1316,
+              "cached_tokens": 4239
+            },
+            "validacio": [
+              "els canvis són massa grans (150 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15168,
+              "input_tokens": 4462,
+              "output_tokens": 1703,
+              "cached_tokens": 4239
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5241,
+              "input_tokens": 2784,
+              "output_tokens": 616,
+              "cached_tokens": 2429
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, $f$ i $g$ són uniformement contínues a $\\mathbb{R}$ amb $\\delta=1$ per a tot $\\varepsilon>0$.",
+                "defensa": "La continuïtat uniforme sí que s'ha demostrat correctament amb $\\delta=\\varepsilon$. Tanmateix, $\\delta=1$ no serveix per a tot $\\varepsilon>0$: si $\\varepsilon=\\frac12$, $x=0$ i $y=\\frac34$, aleshores $|x-y|=\\frac34<1$, però $|f(x)-f(y)|=\\frac34\\not<\\frac12$. La defensa de l'elecció universal $\\delta=1$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És falsa l'afirmació que es pot prendre $\\delta=1$ per a qualsevol $\\varepsilon>0$. El valor de $\\delta$ ha de dependre de $\\varepsilon$; per exemple, l'elecció anterior $\\delta=\\varepsilon$ és correcta. La conclusió que $f$ i $g$ són uniformement contínues sí que és vàlida."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Negar la continuïtat uniforme del producte",
+      "pas": "negacio",
+      "fragments": [
+        "El producte de les funcions triades és $h(x)=f(x)g(x)=x^2$. Per provar que no és uniformement continu, cal trobar un $\\varepsilon>0$ tal que, per a tot $\\delta>0$, existeixin $x,y\\in\\mathbb{R}$ amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "Per tant, fixarem $\\varepsilon=1$ i construirem aquests punts per a qualsevol $\\delta>0$."
+      ],
+      "fragments_errats": [
+        "El producte de les funcions triades és $h(x)=f(x)g(x)=x^2$. Per provar que no és uniformement continu, cal trobar un $\\varepsilon>0$ i uns $x,y\\in\\mathbb{R}$ tals que, per a tot $\\delta>0$, $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "Per tant, fixarem $\\varepsilon=1$ i cercarem dos punts que serveixin per a tot $\\delta>0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "uns $x,y\\in\\mathbb{R}$ tals que, per a tot $\\delta>0$, $|x-y|<\\delta$",
+        "inici": 135,
+        "fi": 204,
+        "tipus": "logica",
+        "explicacio": "El pas situa l'elecció de $x,y$ abans de $\\delta$, de manera que exigeix que els mateixos dos punts compleixin $|x-y|<\\delta$ per a tot $\\delta>0$. Això força $x=y$, però aleshores $|h(x)-h(y)|=0$ i no pot ser major o igual que cap $\\varepsilon>0$.",
+        "correccio": "Cal afirmar que existeix $\\varepsilon>0$ tal que, per a tot $\\delta>0$, es poden triar $x,y\\in\\mathbb{R}$ —dependents de $\\delta$— amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+        "pista": "Si $x$ i $y$ són fixos i diferents, què ocorre en prendre $\\delta=|x-y|/2$? I, si coincideixen, quant val $|h(x)-h(y)|$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació de $h(x)=x^2$ i l'elecció $\\varepsilon=1$ són correctes, però la negació de la continuïtat uniforme intercanvia els quantificadors dels punts i de $\\delta$. Els punts han de poder dependre de $\\delta$; no poden ser una parella fixa vàlida per a tots els $\\delta>0$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per provar que no és uniformement continu, cal trobar un $\\varepsilon>0$ i uns $x,y\\in\\mathbb{R}$ tals que, per a tot $\\delta>0$, $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+            "defensa": "Podria intentar-se que els mateixos punts funcionessin per a tots els $\\delta>0$. Però $|x-y|<\\delta$ per a tot $\\delta>0$ força $|x-y|=0$: si fos positiu, podríem prendre $\\delta=|x-y|/2$. Així, $x=y$ i $|h(x)-h(y)|=0$, cosa incompatible amb qualsevol $\\varepsilon>0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els quantificadors estan mal ordenats. La negació correcta exigeix trobar un $\\varepsilon>0$ tal que, per a cada $\\delta>0$, es puguin triar punts $x,y$ —que poden dependre de $\\delta$— amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$; és a dir, $\\exists\\varepsilon>0\\,\\forall\\delta>0\\,\\exists x,y$. El fragment afirma, en canvi, $\\exists\\varepsilon>0\\,\\exists x,y\\,\\forall\\delta>0$, una condició impossible."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, fixarem $\\varepsilon=1$ i cercarem dos punts que serveixin per a tot $\\delta>0$.",
+            "defensa": "Fixar $\\varepsilon=1$ és una elecció correcta per demostrar que $h(x)=x^2$ no és uniformement contínua. En canvi, no poden existir dos punts fixos que serveixin per a tot $\\delta>0$: la condició de proximitat per a tots els $\\delta$ els obligaria a coincidir, i aleshores la diferència dels valors seria zero. La defensa de la frase completa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La cerca de dos punts fixos per a tots els $\\delta$ hereta l'ordre incorrecte dels quantificadors del fragment 1. Cal cercar, per a cada $\\delta>0$, dos punts que depenguin de $\\delta$. La fixació de $\\varepsilon=1$ sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12681,
+              "input_tokens": 4402,
+              "output_tokens": 1825,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8122,
+              "input_tokens": 2901,
+              "output_tokens": 1159,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per provar que no és uniformement continu, cal trobar un $\\varepsilon>0$ i uns $x,y\\in\\mathbb{R}$ tals que, per a tot $\\delta>0$, $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$.",
+                "defensa": "Podria intentar-se que els mateixos punts funcionessin per a tots els $\\delta>0$. Però $|x-y|<\\delta$ per a tot $\\delta>0$ força $|x-y|=0$: si fos positiu, podríem prendre $\\delta=|x-y|/2$. Així, $x=y$ i $|h(x)-h(y)|=0$, cosa incompatible amb qualsevol $\\varepsilon>0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els quantificadors estan mal ordenats. La negació correcta exigeix trobar un $\\varepsilon>0$ tal que, per a cada $\\delta>0$, es puguin triar punts $x,y$ —que poden dependre de $\\delta$— amb $|x-y|<\\delta$ i $|h(x)-h(y)|\\geq\\varepsilon$; és a dir, $\\exists\\varepsilon>0\\,\\forall\\delta>0\\,\\exists x,y$. El fragment afirma, en canvi, $\\exists\\varepsilon>0\\,\\exists x,y\\,\\forall\\delta>0$, una condició impossible."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, fixarem $\\varepsilon=1$ i cercarem dos punts que serveixin per a tot $\\delta>0$.",
+                "defensa": "Fixar $\\varepsilon=1$ és una elecció correcta per demostrar que $h(x)=x^2$ no és uniformement contínua. En canvi, no poden existir dos punts fixos que serveixin per a tot $\\delta>0$: la condició de proximitat per a tots els $\\delta$ els obligaria a coincidir, i aleshores la diferència dels valors seria zero. La defensa de la frase completa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La cerca de dos punts fixos per a tots els $\\delta$ hereta l'ordre incorrecte dels quantificadors del fragment 1. Cal cercar, per a cada $\\delta>0$, dos punts que depenguin de $\\delta$. La fixació de $\\varepsilon=1$ sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Construir els parells de punts",
+      "pas": "parells",
+      "fragments": [
+        "Sigui $\\delta>0$ qualsevol i prenem $x=\\frac{1}{\\delta}$ i $y=\\frac{1}{\\delta}+\\frac{\\delta}{2}$. Aleshores $|x-y|=\\frac{\\delta}{2}<\\delta$.",
+        "Factoritzant la diferència de quadrats, obtenim $|h(x)-h(y)|=|x^2-y^2|=|x-y|\\,|x+y|=\\frac{\\delta}{2}\\left(\\frac{2}{\\delta}+\\frac{\\delta}{2}\\right)=1+\\frac{\\delta^2}{4}\\geq1$. Per tant, cap $\\delta>0$ serveix per a $\\varepsilon=1$, i $h(x)=x^2$ no és uniformement contínua."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: comprova la continuïtat uniforme de les dues funcions, formula correctament la negació de la continuïtat uniforme i construeix, per a cada δ>0, punts que demostren que el producte no és uniformement continu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5217,
+          "input_tokens": 2046,
+          "output_tokens": 721,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3901,
+          "input_tokens": 2386,
+          "output_tokens": 402,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412075.9545012
+}

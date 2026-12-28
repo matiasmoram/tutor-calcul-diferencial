@@ -1,0 +1,159 @@
+{
+  "id": "8b4562107dcc",
+  "exercici": "t2-9a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a les components",
+      "pas": "components",
+      "fragments": [
+        "En un punt $p\\in\\mathbb{R}^2$, si $F_1$ i $F_2$ són contínues, l'àlgebra de límits dona $\\lim_{q\\to p}F(q)=(F_1(p),F_2(p))=F(p)$. Recíprocament, si $F$ és contínua en $p$, aleshores $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert\\to0$ per a $i=1,2$.",
+        "Per tant, $F$ és contínua en un punt si i només si ho són totes dues components, i el seu conjunt de discontinuïtats és la unió dels conjunts de discontinuïtats de $F_1$ i $F_2$."
+      ],
+      "fragments_errats": [
+        "En un punt $p\\in\\mathbb{R}^2$, si $F_1$ i $F_2$ són contínues, l'àlgebra de límits dona $\\lim_{q\\to p}F(q)=(F_1(p),F_2(p))=F(p)$. Recíprocament, si $F$ és contínua en $p$, aleshores $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert^2\\to0$ per a $i=1,2$.",
+        "Per tant, $F$ és contínua en un punt si i només si ho són totes dues components, i el seu conjunt de discontinuïtats és la unió dels conjunts de discontinuïtats de $F_1$ i $F_2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "aleshores $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert^2\\to0$ per a $i=1,2$",
+        "inici": 172,
+        "fi": 245,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat amb el quadrat de la norma no és vàlida en general. Per exemple, amb $p=(1,1)$ i $q=(1+t,1)$, la diferència de les segones components és d'ordre $|t|$, mentre que $\\lVert F(q)-F(p)\\rVert^2$ és d'ordre $t^2$, de manera que la desigualtat falla per a $t$ prou petit.",
+        "correccio": "Cal escriure $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert\\to0$ per a $i=1,2$.",
+        "pista": "Què obtens en comparar $|v_2|$ amb $\\lVert v\\rVert^2$ per al vector $v=(0,\\varepsilon)$ quan $0<\\varepsilon<1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La reducció a les components i la caracterització final del conjunt de discontinuïtats són correctes, però la demostració de la implicació recíproca conté una desigualtat falsa. És un error local que es corregeix substituint la norma al quadrat per la norma.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert^2\\to0$",
+            "defensa": "Si posem $v=F(q)-F(p)\\in\\mathbb{R}^2$, sempre es compleix $|v_i|\\leq\\lVert v\\rVert$, però no necessàriament $|v_i|\\leq\\lVert v\\rVert^2$. Per exemple, per a $v=(1/2,0)$, resulta $|v_1|=1/2>1/4=\\lVert v\\rVert^2$. Per tant, la desigualtat escrita és falsa, encara que la deducció es pot corregir simplement eliminant el quadrat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat entre una component i el quadrat de la norma és falsa. Cal escriure $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert\\to0$. Amb aquesta correcció sí que queda provat que la continuïtat de $F$ implica la de cadascuna de les components."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14795,
+              "input_tokens": 7067,
+              "output_tokens": 1783,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6743,
+              "input_tokens": 5047,
+              "output_tokens": 688,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert^2\\to0$",
+                "defensa": "Si posem $v=F(q)-F(p)\\in\\mathbb{R}^2$, sempre es compleix $|v_i|\\leq\\lVert v\\rVert$, però no necessàriament $|v_i|\\leq\\lVert v\\rVert^2$. Per exemple, per a $v=(1/2,0)$, resulta $|v_1|=1/2>1/4=\\lVert v\\rVert^2$. Per tant, la desigualtat escrita és falsa, encara que la deducció es pot corregir simplement eliminant el quadrat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat entre una component i el quadrat de la norma és falsa. Cal escriure $|F_i(q)-F_i(p)|\\leq\\lVert F(q)-F(p)\\rVert\\to0$. Amb aquesta correcció sí que queda provat que la continuïtat de $F$ implica la de cadascuna de les components."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat de la primera component",
+      "pas": "F1",
+      "fragments": [
+        "Si $(x,y)\\neq(0,0)$, la funció $F_1(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ és un quocient de funcions contínues amb denominador no nul. Així, $F_1$ és contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+        "A l'origen, de $2|xy|\\leq x^2+y^2$ obtenim $|F_1(x,y)|\\leq\\frac{x^2+y^2}{2\\sqrt{x^2+y^2}}=\\frac12\\sqrt{x^2+y^2}\\to0=F_1(0,0)$. Per tant, $F_1$ és contínua a tot $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Si $(x,y)\\neq(0,0)$, la funció $F_1(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ és un quocient de funcions contínues amb denominador no nul. Així, $F_1$ és contínua a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$.",
+        "A l'origen, sobre cada recta $y=mx$ tenim $F_1(x,mx)=\\frac{mx^2}{|x|\\sqrt{1+m^2}}=\\frac{m|x|}{\\sqrt{1+m^2}}\\to0$, i sobre $x=0$ la funció és nul·la. Com que el límit val $0$ sobre totes les rectes, el límit de $F_1$ a l'origen és $0=F_1(0,0)$. Per tant, $F_1$ és contínua a tot $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Com que el límit val $0$ sobre totes les rectes, el límit de $F_1$ a l'origen és $0=F_1(0,0)$",
+        "inici": 149,
+        "fi": 242,
+        "tipus": "logica",
+        "explicacio": "Que el límit valgui $0$ sobre totes les rectes no implica que el límit existeixi. Per exemple, $h(x,y)=\\frac{x^2y}{x^4+y^2}$ tendeix a $0$ sobre cada recta per l'origen, però sobre $y=x^2$ val $\\frac12$.",
+        "correccio": "Cal una fita vàlida en tots els punts propers a l'origen: de $2|xy|\\leq x^2+y^2$ obtenim $|F_1(x,y)|\\leq\\frac12\\sqrt{x^2+y^2}\\to0=F_1(0,0)$.",
+        "pista": "Per a $h(x,y)=\\frac{x^2y}{x^4+y^2}$, calcula el límit a l'origen sobre $y=mx$ i sobre $y=x^2$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que el límit val $0$ sobre totes les rectes, el límit de $F_1$ a l'origen és $0=F_1(0,0)$",
+            "gravetat": "error",
+            "explicacio": "Que el límit valgui $0$ sobre totes les rectes no implica que el límit existeixi. Per exemple, $h(x,y)=\\frac{x^2y}{x^4+y^2}$ tendeix a $0$ sobre cada recta per l'origen, però sobre $y=x^2$ val $\\frac12$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat de la segona component",
+      "pas": "F2",
+      "fragments": [
+        "Definim $P=\\{(x,y)\\in\\mathbb{R}^2:x+y^2=0\\}$. A $\\mathbb{R}^2\\setminus P$, la funció $F_2(x,y)=\\frac{x}{x+y^2}$ és un quocient de polinomis amb denominador no nul i, per tant, hi és contínua.",
+        "Sigui $(a,b)\\in P$ diferent de l'origen; aleshores $a=-b^2\\neq0$ i, per $t\\neq0$, $F_2(a+t,b)=\\frac{a+t}{a+t+b^2}=\\frac{a+t}{t}$. Aquesta expressió no és fitada quan $t\\to0$, de manera que $F_2$ és discontínua en tots aquests punts de $P$.",
+        "A l'origen, sobre l'eix horitzontal tenim $F_2(x,0)=1$ per a $x\\neq0$, mentre que sobre l'eix vertical tenim $F_2(0,y)=0$ per a $y\\neq0$. Com que els dos límits per camins són diferents, el límit a l'origen no existeix; per tant, $F_2$ és contínua exactament a $\\mathbb{R}^2\\setminus P$ i discontínua a tot $P$."
+      ]
+    },
+    {
+      "titol": "El conjunt de discontinuïtats és tancat",
+      "pas": "tancat",
+      "fragments": [
+        "Com que $F_1$ és contínua a tot arreu i $F_2$ és discontínua exactament a $P$, el conjunt de discontinuïtats de $F$ és $P=\\{(x,y):x+y^2=0\\}$.",
+        "Considerem la funció polinòmica $h:\\mathbb{R}^2\\to\\mathbb{R}$ definida per $h(x,y)=x+y^2$, que és contínua, i observem que $P=h^{-1}(\\{0\\})$. Com que $\\{0\\}$ és tancat a $\\mathbb{R}$, la caracterització de la continuïtat mitjançant antiimatges de tancats implica que $P$ és tancat; per tant, el conjunt de discontinuïtats de $F$ és tancat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Estudia adequadament la continuïtat de cada component, identifica tots els punts de discontinuïtat de $F_2$, inclòs l'origen, i justifica que el conjunt de discontinuïtats és tancat com a antiimatge de $\\{0\\}$ per una funció contínua.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7940,
+          "input_tokens": 4392,
+          "output_tokens": 1167,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2424,
+          "input_tokens": 5060,
+          "output_tokens": 174,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412164.3020754
+}

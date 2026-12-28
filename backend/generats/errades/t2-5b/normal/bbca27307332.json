@@ -1,0 +1,212 @@
+{
+  "id": "bbca27307332",
+  "exercici": "t2-5b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Domini i simplificació",
+      "pas": "domini",
+      "fragments": [
+        "Factoritzem el denominador: $x^2y+xy^2=xy(x+y)$. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:xy(x+y)\\neq0\\}$, és a dir, cal que $x\\neq0$, $y\\neq0$ i $y\\neq-x$.",
+        "En aquest domini podem simplificar $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{y}{x+y}$. Així, les rectes $x=0$, $y=0$ i $y=-x$ no formen part del domini; en particular, l'origen tampoc no hi pertany."
+      ],
+      "fragments_errats": [
+        "Factoritzem el denominador: $x^2y+xy^2=xy(x+y)$. Per tant, el domini és $D=\\{(x,y)\\in\\mathbb{R}^2:xy(x+y)\\neq0\\}$, és a dir, cal que $x\\neq0$, $y\\neq0$ i $y\\neq-x$.",
+        "En aquest domini podem simplificar $f(x,y)=\\frac{xy^2}{xy(x+y)}=\\frac{y}{x+y}$. Així, podem prolongar $f$ als eixos amb els valors de l'expressió simplificada i definir $f(0,0)=0$ per obtenir una extensió contínua; la recta $y=-x$ continua exclosa."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f(0,0)=0$ per obtenir una extensió contínua",
+        "inici": 169,
+        "fi": 213,
+        "tipus": "conclusio",
+        "explicacio": "Per obtenir una extensió contínua a l'origen caldria que els valors de $f$ sobre el domini tendissin al valor assignat. Però els punts $(t,t)$ pertanyen a $D$ per a $t\\neq0$ i en aquests punts $f(t,t)=\\frac12$, que no tendeix a $0$.",
+        "correccio": "La simplificació només és vàlida en el domini original: les rectes $x=0$, $y=0$ i $y=-x$ en queden excloses, i no es pot obtenir una extensió contínua a l'origen.",
+        "pista": "Quin valor pren l'expressió simplificada en els punts $(t,t)$ amb $t\\neq0$, i a quin valor tendeix quan $t\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació del domini i la simplificació són correctes. L'únic error és afirmar que l'assignació proposada produeix una extensió contínua a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, podem prolongar $f$ als eixos amb els valors de l'expressió simplificada i definir $f(0,0)=0$ per obtenir una extensió contínua; la recta $y=-x$ continua exclosa.",
+            "defensa": "L'expressió simplificada permet assignar valors als punts dels eixos diferents de l'origen: si $x=0$ i $y\\neq0$, val $1$, mentre que si $y=0$ i $x\\neq0$, val $0$. Però aquestes dues restriccions tendeixen respectivament a $1$ i $0$ quan ens acostem a l'origen. A més, fins i tot dins del domini original, sobre $y=x$ la funció val $\\frac12$ i sobre $y=2x$ val $\\frac23$. Per tant, no hi ha cap valor que es pugui assignar a l'origen per fer contínua l'extensió. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És possible estendre algebraicament la funció a cada eix fora de l'origen mitjançant $\\frac{y}{x+y}$, però l'extensió obtinguda no és contínua a $(0,0)$. En particular, assignar-hi el valor $0$ no resol la discrepància entre els límits pels diferents camins. La recta $y=-x$ sí que continua exclosa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19989,
+              "input_tokens": 4565,
+              "output_tokens": 2399,
+              "cached_tokens": 4407
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6433,
+              "input_tokens": 2939,
+              "output_tokens": 736,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, podem prolongar $f$ als eixos amb els valors de l'expressió simplificada i definir $f(0,0)=0$ per obtenir una extensió contínua; la recta $y=-x$ continua exclosa.",
+                "defensa": "L'expressió simplificada permet assignar valors als punts dels eixos diferents de l'origen: si $x=0$ i $y\\neq0$, val $1$, mentre que si $y=0$ i $x\\neq0$, val $0$. Però aquestes dues restriccions tendeixen respectivament a $1$ i $0$ quan ens acostem a l'origen. A més, fins i tot dins del domini original, sobre $y=x$ la funció val $\\frac12$ i sobre $y=2x$ val $\\frac23$. Per tant, no hi ha cap valor que es pugui assignar a l'origen per fer contínua l'extensió. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És possible estendre algebraicament la funció a cada eix fora de l'origen mitjançant $\\frac{y}{x+y}$, però l'extensió obtinguda no és contínua a $(0,0)$. En particular, assignar-hi el valor $0$ no resol la discrepància entre els límits pels diferents camins. La recta $y=-x$ sí que continua exclosa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Restringir a les rectes",
+      "pas": "restriccio",
+      "fragments": [
+        "Considerem una recta admissible per l'origen, $y=mx$, amb $m\\neq0,-1$ i $x\\neq0$. Substituint-hi, obtenim $f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m}$.",
+        "La restricció és constant per a cada pendent admissible. Per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m}$ per a tot $m\\neq0,-1$."
+      ],
+      "fragments_errats": [
+        "Considerem una recta admissible per l'origen, $y=mx$, amb $m\\neq0,-1$ i $x\\neq0$. Substituint-hi, obtenim $f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m^2}$.",
+        "La restricció és constant per a cada pendent admissible. Per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$ per a tot $m\\neq0,-1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "obtenim $f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m^2}$",
+        "inici": 98,
+        "fi": 190,
+        "tipus": "calcul",
+        "explicacio": "En dividir el numerador i el denominador de $\\frac{m^2x^3}{mx^3+m^2x^3}$ per $mx^3$, s'obté $\\frac{m}{1+m}$, no pas $\\frac{m}{1+m^2}$. Per exemple, amb $m=2$, la fracció anterior val $\\frac{4}{2+4}=\\frac23$, mentre que l'expressió proposada val $\\frac25$.",
+        "correccio": "La simplificació correcta és $\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m}$ i, per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m}$.",
+        "pista": "Quins valors donen les dues expressions de l'última igualtat quan fixes $m=2$ i cancel·les el factor comú $x^3$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La parametrizació de les rectes admissibles i la substitució inicial són correctes, però hi ha un error algebraic en simplificar la fracció. La constància de cada restricció també és correcta, encara que el valor del límit hereta l'error anterior.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m^2}$.",
+            "defensa": "Les dues primeres igualtats són correctes. Ara bé, com que $m\\neq0$ i $x\\neq0$, es pot dividir numerador i denominador per $mx^3$: $\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m^2}{m+m^2}=\\frac{m}{1+m}$. Per tant, la defensa del valor $\\frac{m}{1+m^2}$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La fracció s'ha simplificat incorrectament: el valor correcte és $\\frac{m}{1+m}$, no $\\frac{m}{1+m^2}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$ per a tot $m\\neq0,-1$.",
+            "defensa": "És cert que la restricció és constant per a cada pendent admissible i, per tant, el seu límit coincideix amb aquesta constant. Tanmateix, la constant calculada al fragment anterior és errònia: refent la simplificació s'obté $f(x,mx)=\\frac{m}{1+m}$. Així, la deducció sobre l'existència del límit aguanta, però el valor indicat no.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El pas hereta l'error de simplificació del fragment 1. El límit correcte és $\\frac{m}{1+m}$ per a tot $m\\neq0,-1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 41835,
+              "input_tokens": 4566,
+              "output_tokens": 4581,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4518,
+              "input_tokens": 3077,
+              "output_tokens": 614,
+              "cached_tokens": 2685
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f(x,mx)=\\frac{x(mx)^2}{x^2(mx)+x(mx)^2}=\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m}{1+m^2}$.",
+                "defensa": "Les dues primeres igualtats són correctes. Ara bé, com que $m\\neq0$ i $x\\neq0$, es pot dividir numerador i denominador per $mx^3$: $\\frac{m^2x^3}{mx^3+m^2x^3}=\\frac{m^2}{m+m^2}=\\frac{m}{1+m}$. Per tant, la defensa del valor $\\frac{m}{1+m^2}$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La fracció s'ha simplificat incorrectament: el valor correcte és $\\frac{m}{1+m}$, no $\\frac{m}{1+m^2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\lim_{x\\to0}f(x,mx)=\\frac{m}{1+m^2}$ per a tot $m\\neq0,-1$.",
+                "defensa": "És cert que la restricció és constant per a cada pendent admissible i, per tant, el seu límit coincideix amb aquesta constant. Tanmateix, la constant calculada al fragment anterior és errònia: refent la simplificació s'obté $f(x,mx)=\\frac{m}{1+m}$. Així, la deducció sobre l'existència del límit aguanta, però el valor indicat no.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El pas hereta l'error de simplificació del fragment 1. El límit correcte és $\\frac{m}{1+m}$ per a tot $m\\neq0,-1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure sobre el límit",
+      "pas": "concloure",
+      "fragments": [
+        "En particular, sobre la recta $y=x$ obtenim $\\lim_{x\\to0}f(x,x)=\\frac12$, mentre que sobre $y=2x$ resulta $\\lim_{x\\to0}f(x,2x)=\\frac23$. Aquests dos valors són diferents.",
+        "A més, $(0,0)$ és un punt d'acumulació del domini, ja que $(t,t)\\in D$ per a tot $t\\neq0$ i $(t,t)\\to(0,0)$ quan $t\\to0$. Per la proposició de límit per camins, si existís el límit global totes les restriccions admissibles haurien de donar el mateix valor; per tant, $\\lim_{(x,y)\\to(0,0)}f(x,y)$ no existeix."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: determina el domini, simplifica només on és lícit, calcula les restriccions a totes les rectes admissibles i exhibeix dos pendents amb límits diferents. Només hi ha una imprecisió lingüística menor al fragment 2.",
+    "problemes": [
+      {
+        "fragment": 2,
+        "cita": "Així, les rectes $x=0$, $y=0$ i $y=-x$ no formen part del domini, llevat que ni tan sols l'origen hi pertany.",
+        "gravetat": "imprecisio",
+        "explicacio": "La locució «llevat que» expressa una excepció i aquí no és coherent. Aquestes tres rectes queden completament fora del domini, inclòs l'origen. Caldria escriure «i ni tan sols l'origen hi pertany» o, més directament, «cap punt d'aquestes rectes pertany al domini»."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4688,
+          "input_tokens": 2291,
+          "output_tokens": 617,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3625,
+          "input_tokens": 2564,
+          "output_tokens": 390,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Així, les rectes $x=0$, $y=0$ i $y=-x$ no formen part del domini, llevat que ni tan sols l'origen hi pertany.",
+            "gravetat": "imprecisio",
+            "explicacio": "La locució «llevat que» expressa una excepció i aquí no és coherent. Aquestes tres rectes queden completament fora del domini, inclòs l'origen. Caldria escriure «i ni tan sols l'origen hi pertany» o, més directament, «cap punt d'aquestes rectes pertany al domini»."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412148.364447
+}

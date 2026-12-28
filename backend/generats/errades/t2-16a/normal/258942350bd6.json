@@ -1,0 +1,201 @@
+{
+  "id": "258942350bd6",
+  "exercici": "t2-16a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Successió minimitzant",
+      "pas": "successio_minimitzant",
+      "fragments": [
+        "Suposem que $A$ i $B$ són no buits i posem $\\delta=d(A,B)$. Per a cada $k\\geq 1$, com que $\\delta+\\frac{1}{k}$ no és una fita inferior del conjunt $\\{d(a,b):a\\in A,\\ b\\in B\\}$, existeixen $a_k\\in A$ i $b_k\\in B$ tals que $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$.",
+        "Pel teorema del sandvitx, aquestes desigualtats impliquen que $d(a_k,b_k)\\to\\delta$. Per tant, hem construït una successió de parelles $(a_k,b_k)\\in A\\times B$ tal que $d(a_k,b_k)\\to d(A,B)$."
+      ],
+      "fragments_errats": [
+        "Suposem que $A$ i $B$ són no buits i posem $\\delta=d(A,B)$. Per a cada $k\\geq 1$, com que $\\delta+\\frac{1}{k}$ no és una fita inferior del conjunt $\\{d(a,b):a\\in A,\\ b\\in B\\}$, existeixen $a_k\\in A$ i $b_k\\in B$ tals que $\\delta<d(a_k,b_k)<\\delta+\\frac{1}{k}$.",
+        "Pel teorema del sandvitx, aquestes desigualtats impliquen que $d(a_k,b_k)\\to\\delta$. Per tant, hem construït una successió de parelles $(a_k,b_k)\\in A\\times B$ tal que $d(a_k,b_k)\\to d(A,B)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "tals que $\\delta<d(a_k,b_k)<\\delta+\\frac{1}{k}$",
+        "inici": 212,
+        "fi": 259,
+        "tipus": "desigualtat",
+        "explicacio": "La propietat de l'ínfim només assegura una distància menor que $\\delta+1/k$, però no que sigui estrictament més gran que $\\delta$. Per exemple, si $A=B=\\{0\\}$, aleshores $\\delta=0$ i l'única distància disponible és $d(0,0)=0$, de manera que no es pot satisfer la desigualtat estricta inferior.",
+        "correccio": "Cal escriure $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$.",
+        "pista": "Si $A=B=\\{0\\}$, quines parelles es poden escollir i quina relació hi ha entre la seva distància i $\\delta$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea de construir una successió minimitzant és correcta, però cal permetre la igualtat amb l'ínfim: $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$. Amb aquesta correcció, el teorema del sandvitx dona immediatament el resultat del fragment 2.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "existeixen $a_k\\in A$ i $b_k\\in B$ tals que $\\delta<d(a_k,b_k)<\\delta+\\frac{1}{k}$",
+            "defensa": "Com que $\\delta+\\frac{1}{k}$ no és una fita inferior, sí que existeix una parella amb $d(a_k,b_k)<\\delta+\\frac{1}{k}$. D'altra banda, com que $\\delta$ és l'ínfim, només es pot garantir $\\delta\\leq d(a_k,b_k)$, no pas la desigualtat estricta. Per exemple, si $A=B=\\{0\\}$, aleshores $\\delta=0$ i totes les distàncies són iguals a $0$, de manera que és impossible tenir $\\delta<d(a_k,b_k)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït incorrectament la desigualtat $\\delta\\leq d(a_k,b_k)$ per $\\delta<d(a_k,b_k)$. L'ínfim pot assolir-se; la tria correcta garanteix $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, hem construït una successió de parelles $(a_k,b_k)\\in A\\times B$ tal que $d(a_k,b_k)\\to d(A,B)$.",
+            "defensa": "Si existissin les parelles amb les desigualtats estrictes afirmades al fragment 1, el teorema del sandvitx provaria correctament la convergència. A més, la successió minimitzant indicada en la conclusió existeix realment si es corregeix la fita inferior a $\\delta\\leq d(a_k,b_k)$. Tanmateix, amb la construcció escrita, aquesta conclusió depèn d'una selecció que pot ser impossible. La defensa del pas com a conseqüència de la construcció anterior no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'aplicació del teorema del sandvitx a les desigualtats escrites és correcta, però l'afirmació que s'ha construït aquesta successió hereta l'error del fragment 1, perquè les parelles exigides allí poden no existir."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15156,
+              "input_tokens": 4902,
+              "output_tokens": 1789,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9020,
+              "input_tokens": 3103,
+              "output_tokens": 1034,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "existeixen $a_k\\in A$ i $b_k\\in B$ tals que $\\delta<d(a_k,b_k)<\\delta+\\frac{1}{k}$",
+                "defensa": "Com que $\\delta+\\frac{1}{k}$ no és una fita inferior, sí que existeix una parella amb $d(a_k,b_k)<\\delta+\\frac{1}{k}$. D'altra banda, com que $\\delta$ és l'ínfim, només es pot garantir $\\delta\\leq d(a_k,b_k)$, no pas la desigualtat estricta. Per exemple, si $A=B=\\{0\\}$, aleshores $\\delta=0$ i totes les distàncies són iguals a $0$, de manera que és impossible tenir $\\delta<d(a_k,b_k)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la desigualtat $\\delta\\leq d(a_k,b_k)$ per $\\delta<d(a_k,b_k)$. L'ínfim pot assolir-se; la tria correcta garanteix $\\delta\\leq d(a_k,b_k)<\\delta+\\frac{1}{k}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, hem construït una successió de parelles $(a_k,b_k)\\in A\\times B$ tal que $d(a_k,b_k)\\to d(A,B)$.",
+                "defensa": "Si existissin les parelles amb les desigualtats estrictes afirmades al fragment 1, el teorema del sandvitx provaria correctament la convergència. A més, la successió minimitzant indicada en la conclusió existeix realment si es corregeix la fita inferior a $\\delta\\leq d(a_k,b_k)$. Tanmateix, amb la construcció escrita, aquesta conclusió depèn d'una selecció que pot ser impossible. La defensa del pas com a conseqüència de la construcció anterior no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'aplicació del teorema del sandvitx a les desigualtats escrites és correcta, però l'afirmació que s'ha construït aquesta successió hereta l'error del fragment 1, perquè les parelles exigides allí poden no existir."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Extreure parcials convergents",
+      "pas": "parcials",
+      "fragments": [
+        "Com que $A$ és compacte, pel teorema de Bolzano-Weierstrass és seqüencialment compacte; per tant, existeixen una parcial $(a_{k_j})_j$ i un punt $a_0\\in A$ tals que $a_{k_j}\\to a_0$.",
+        "Ara considerem la successió corresponent $(b_{k_j})_j\\subseteq B$. Com que $B$ també és compacte, podem extreure'n una parcial $(b_{k_{j_l}})_l$ que convergeix a algun $b_0\\in B$, mentre que la parcial corresponent $(a_{k_{j_l}})_l$ continua convergint a $a_0$.",
+        "Reanomenant els índexs, obtenim una parcial comuna tal que $a_{k_j}\\to a_0\\in A$ i $b_{k_j}\\to b_0\\in B$. Així, $a_0$ i $b_0$ són els punts candidats a assolir la distància entre els dos conjunts."
+      ]
+    },
+    {
+      "titol": "Passar al límit",
+      "pas": "pas_al_limit",
+      "fragments": [
+        "Per la desigualtat triangular, per a qualssevol $a,a',b,b'\\in\\mathbb{R}^n$ es té $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Aplicant-la a les parcials anteriors, obtenim $|d(a_{k_j},b_{k_j})-d(a_0,b_0)|\\leq d(a_{k_j},a_0)+d(b_{k_j},b_0)\\to0$.",
+        "En conseqüència, $d(a_{k_j},b_{k_j})\\to d(a_0,b_0)$. Però aquesta successió també tendeix a $\\delta$, perquè és una parcial de $(d(a_k,b_k))_k$, que tendeix a $\\delta$.",
+        "Per la unicitat del límit, $d(a_0,b_0)=\\delta=d(A,B)$. Per tant, existeixen $a_0\\in A$ i $b_0\\in B$ tals que $d(A,B)=d(a_0,b_0)$."
+      ],
+      "fragments_errats": [
+        "Pel teorema del valor mitjà, com que la funció distància és diferenciable, per a qualssevol $a,a',b,b'\\in\\mathbb{R}^n$ es té $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Aplicant-la a les parcials anteriors, obtenim $|d(a_{k_j},b_{k_j})-d(a_0,b_0)|\\leq d(a_{k_j},a_0)+d(b_{k_j},b_0)\\to0$.",
+        "En conseqüència, $d(a_{k_j},b_{k_j})\\to d(a_0,b_0)$. Però aquesta successió també tendeix a $\\delta$, perquè és una parcial de $(d(a_k,b_k))_k$, que tendeix a $\\delta$.",
+        "Per la unicitat del límit, $d(a_0,b_0)=\\delta=d(A,B)$. Per tant, existeixen $a_0\\in A$ i $b_0\\in B$ tals que $d(A,B)=d(a_0,b_0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "la funció distància és diferenciable",
+        "inici": 37,
+        "fi": 73,
+        "tipus": "hipotesi",
+        "explicacio": "La distància euclidiana, considerada com la funció $D(a,b)=d(a,b)$, no és diferenciable als punts de la diagonal $a=b$. En efecte, la restricció $D(te_1,0)=|t|$ no és diferenciable en $t=0$, de manera que no es pot aplicar el teorema del valor mitjà per justificar la desigualtat per a qualssevol punts.",
+        "correccio": "Cal dir que la desigualtat s'obté de la desigualtat triangular: $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Això permet passar al límit sense suposar que la funció distància sigui diferenciable.",
+        "pista": "Quines són les derivades laterals en $t=0$ de la funció $t\\mapsto d(te_1,0)=|t|$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió és correcta i els fragments 2 i 3 passen adequadament al límit i n'apliquen la unicitat. L'únic problema és la justificació incorrecta de la desigualtat del fragment 1; substituint-la per una deducció a partir de la desigualtat triangular, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Pel teorema del valor mitjà, com que la funció distància és diferenciable, per a qualssevol $a,a',b,b'\\in\\mathbb{R}^n$ es té $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$.",
+            "defensa": "La desigualtat afirmada sí que és certa: aplicant dues vegades la desigualtat triangular s'obté $d(a,b)\\leq d(a,a')+d(a',b')+d(b',b)$ i, intercanviant les dues parelles, se'n dedueix $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Tanmateix, la justificació escrita no aguanta: la funció $(a,b)\\mapsto d(a,b)=\\|a-b\\|$ no és diferenciable als punts amb $a=b$; per exemple, en dimensió una conté el comportament de $|a-b|$ sobre la diagonal. Per tant, no es pot aplicar universalment el teorema del valor mitjà basant-se en la diferenciabilitat afirmada.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És falsa l'afirmació que la funció distància és diferenciable a tot $\\mathbb{R}^n\\times\\mathbb{R}^n$, i per això la invocació del teorema del valor mitjà no justifica el pas per a qualssevol punts. La desigualtat resultant és correcta i permet continuar la prova, però s'ha de justificar mitjançant la desigualtat triangular."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11859,
+              "input_tokens": 4905,
+              "output_tokens": 1288,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6397,
+              "input_tokens": 3609,
+              "output_tokens": 806,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema del valor mitjà, com que la funció distància és diferenciable, per a qualssevol $a,a',b,b'\\in\\mathbb{R}^n$ es té $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$.",
+                "defensa": "La desigualtat afirmada sí que és certa: aplicant dues vegades la desigualtat triangular s'obté $d(a,b)\\leq d(a,a')+d(a',b')+d(b',b)$ i, intercanviant les dues parelles, se'n dedueix $|d(a,b)-d(a',b')|\\leq d(a,a')+d(b,b')$. Tanmateix, la justificació escrita no aguanta: la funció $(a,b)\\mapsto d(a,b)=\\|a-b\\|$ no és diferenciable als punts amb $a=b$; per exemple, en dimensió una conté el comportament de $|a-b|$ sobre la diagonal. Per tant, no es pot aplicar universalment el teorema del valor mitjà basant-se en la diferenciabilitat afirmada.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És falsa l'afirmació que la funció distància és diferenciable a tot $\\mathbb{R}^n\\times\\mathbb{R}^n$, i per això la invocació del teorema del valor mitjà no justifica el pas per a qualssevol punts. La desigualtat resultant és correcta i permet continuar la prova, però s'ha de justificar mitjançant la desigualtat triangular."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Construeix una successió minimitzant, extreu adequadament una parcial comuna mitjançant la compacitat seqüencial de tots dos conjunts, justifica la continuïtat de la distància amb la desigualtat triangular i conclou per unicitat del límit.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4956,
+          "input_tokens": 2452,
+          "output_tokens": 790,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1604,
+          "input_tokens": 2910,
+          "output_tokens": 91,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412086.1937914
+}

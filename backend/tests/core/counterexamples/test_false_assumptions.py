@@ -6,7 +6,7 @@ import sympy as sp
 
 from core.counterexamples.domain.services.deciders import check_property
 from core.counterexamples.domain.services.deciders.context import T
-from core.counterexamples.domain.services.deciders.one_variable import limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.one_variable import SMALL, limit, sign_near_zero
 from core.counterexamples.domain.values.properties import PropertyKind
 from core.counterexamples.domain.values.submission import Certificate, Path, PropertyCheck
 
@@ -95,15 +95,33 @@ SLOPES_FALSE: list[Case] = [
     ("direccionals_lineals", f"x**9/({CUBIC}**2+x**8+y**8)", "0", {}),
 ]
 
+# x = 3/7 is not near 0: what happens there says nothing about an iterated limit.
+NEAR_0_TRUE: list[Case] = [
+    ("iterats_iguals", "sign(y)*Max(0,x**2-1/100)", "0", {}),
+    ("iterats_iguals", "sign(x)*Max(0,Abs(y)-1/7)+x**2", "0", {}),
+    ("iterats_diferents", "x**2/(x**2+y**2)+sign(y)*Max(0,Abs(x)-1/5)", "0", {}),
+    ("algun_iterat_no_existeix", "sign(y)*sign(Abs(x)-1/5)", "0", {}),
+    ("iterats_iguals", "x*y*sign(x+y)", "0", {}),
+]
+NEAR_0_FALSE: list[Case] = [
+    ("algun_iterat_no_existeix", "sign(y)*Max(0,x**2-1/100)", "0", {}),
+    ("algun_iterat_no_existeix", "sign(x)*Max(0,y-1/7)", "0", {}),
+    ("algun_iterat_no_existeix", "sign(y)*(Abs(x-1/4)+x-1/4)", "0", {}),
+    ("algun_iterat_no_existeix", "sign(y)*(Abs(x-1/10**5)+x-1/10**5)", "0", {}),
+    ("iterats_iguals", "sign(y)*sign(Abs(x)-1/5)", "0", {}),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
     *SLOPES_TRUE,
+    *NEAR_0_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
     *INFINITE_FALSE,
     *SLOPES_FALSE,
+    *NEAR_0_FALSE,
 ]
 
 
@@ -137,3 +155,9 @@ def test_a_limit_that_does_not_exist_has_no_value() -> None:
     for e in (1 / T, -1 / T, 1 / T**2, sp.sin(1 / T), sp.sign(T), sp.log(T**2)):
         found = limit(e, T)
         assert found.exists is not True and found.value is None, e
+
+
+def test_the_sides_are_compared_for_a_parameter_near_zero() -> None:
+    far = sp.sign(T) * sp.Max(0, SMALL - sp.Rational(1, 10**6))
+    assert limit(far, T).value == 0
+    assert limit(sp.sign(T) * SMALL, T).exists is False

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.cross_check import (
+    SMALL,
     numerically_elsewhere,
     numerically_unsettled,
     signs,
@@ -54,10 +55,14 @@ _CORNERS = (sp.Abs, sp.sign, sp.floor, sp.Max, sp.Min)
 
 def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
     """The limit as var -> 0. With |u|, sign(u) or floor(u) each side is taken on its own, where most of them are u, -u or
-    a constant."""
+    a constant. The other variables are generic, except SMALL: it is as near 0 as one likes, and var nearer."""
     if not expr.has(*_CORNERS):
         return _limit(expr, var, side)
-    sides = [_limit(_without_jumps(expr.subs(var, s * _T)), _T, "+") for s in signs(side)]
+    return joined([_limit(_without_jumps(expr.subs(var, s * _T)), _T, "+") for s in signs(side)])
+
+
+def joined(sides: list[Limit]) -> Limit:
+    """The limit on both sides from the limit on each one."""
     if len(sides) == 1 or any(s.exists is False for s in sides):
         return next((s for s in sides if s.exists is False), sides[0])
     right, left = sides
@@ -76,8 +81,15 @@ def _without_jumps(e: sp.Expr) -> sp.Expr:
     return out
 
 
+def _nearest(e: sp.Basic) -> sp.Symbol | None:
+    """The variable of e that tends to 0 first; None when e has no such variable, or has a generic one."""
+    if not e.free_symbols or not e.free_symbols <= {_T, SMALL}:
+        return None
+    return _T if _T in e.free_symbols else SMALL
+
+
 def _chosen_near_zero(extreme: sp.Expr) -> sp.Expr:
-    if extreme.free_symbols != {_T}:
+    if _nearest(extreme) is None:
         return extreme
     wanted = 1 if isinstance(extreme, sp.Max) else -1
     chosen, *others = extreme.args
@@ -92,16 +104,20 @@ def _chosen_near_zero(extreme: sp.Expr) -> sp.Expr:
 
 def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
     u = jump.args[0]
-    if not isinstance(u, sp.Expr) or u.free_symbols != {_T}:
+    if not isinstance(u, sp.Expr) or (var := _nearest(u)) is None:
         return jump
     if isinstance(jump, sp.sign):
-        sign = sign_near_zero(u, _T)
+        sign = sign_near_zero(u, var)
         return jump if sign is None else sp.Integer(sign)
-    settled = limit(u, _T, "+").value
-    if settled is None or not settled.is_real or settled.is_integer is None:
+    settled = limit(u, var, "+").value
+    if settled is None:
+        return jump
+    if settled.has(SMALL):  # it moves with SMALL, so it is an integer at none of its values near 0
+        return _constant_near_zero(sp.floor(settled))
+    if not settled.is_real or settled.is_integer is None:
         return jump
     below = sp.floor(settled)
-    sign = sign_near_zero(u - below, _T) if settled.is_integer else 1
+    sign = sign_near_zero(u - below, var) if settled.is_integer else 1
     return jump if sign is None else below + min(sign, 0)
 
 
@@ -238,8 +254,10 @@ _MAX_ORDER = 1000
 def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
     """The sign of e for every small enough t > 0: 1, -1, or 0 when e is identically 0 there. None when it is not decided:
     it may change sign as near 0 as one likes, or the first term of e is not found."""
+    if t not in e.free_symbols and SMALL in e.free_symbols:
+        return sign_near_zero(e, SMALL)
     # t = s^6 covers the same points, and makes sqrt(t) and cbrt(t) powers of s.
-    in_s = sp.powdenest(sp.sympify(e.subs(t, _S**6)))
+    in_s = sp.powdenest(sp.sympify(_without_jumps(e.subs(t, _T)).subs(_T, _S**6)))
     assert isinstance(in_s, sp.Expr)
     if in_s.is_positive:
         return 1
@@ -253,10 +271,16 @@ def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
     if highest.is_negative:
         return -1
     if (lowest_power := _lowest_power(in_s)) is not None:
-        return _sign(lowest_power)
+        return _sign_of_coefficient(lowest_power)
     if (term := _first_term(in_s, _S)) is not None:
-        return None if _may_be_zero(term[1]) else _sign(term[1])
+        return _sign_of_coefficient(term[1])
     return _sign_from_a_limit(in_s)
+
+
+def _sign_of_coefficient(c: sp.Expr) -> int | None:
+    if SMALL in c.free_symbols:
+        return sign_near_zero(c, SMALL)
+    return None if _may_be_zero(c) else _sign(c)
 
 
 def _lowest_power(e: sp.Expr) -> sp.Expr | None:
@@ -266,7 +290,7 @@ def _lowest_power(e: sp.Expr) -> sp.Expr | None:
     for term in sp.Add.make_args(e):
         c, power = term.as_independent(_S, as_Add=False)
         base, q = power.as_base_exp()
-        if c.free_symbols or (power != 1 and (base != _S or not q.is_Rational)):
+        if not c.free_symbols <= {SMALL} or (power != 1 and (base != _S or not q.is_Rational)):
             return None
         q = sp.Integer(0) if power == 1 else q
         coefficients[q] = coefficients.get(q, sp.Integer(0)) + c
@@ -282,8 +306,8 @@ def _sign_from_a_limit(e: sp.Expr) -> int | None:
     order = sp.Integer(round(sp.log(far / near) / sp.log(_CLOSE[0] / _CLOSE[1])))
     for scaled in (e / _S**order, 1 / e) if abs(order) <= _MAX_ORDER else (1 / e,):
         found = limit(scaled, _S, "+")
-        if found.value is not None and found.value.is_nonzero and not _may_be_zero(found.value):
-            return _sign(found.value)
+        if found.value is not None and (sign := _sign_of_coefficient(found.value)):
+            return sign
         if found.towards is not None and _sign(found.towards) == sp.sign(near):
             return _sign(found.towards)
     return None
@@ -291,13 +315,17 @@ def _sign_from_a_limit(e: sp.Expr) -> int | None:
 
 def compare(a: sp.Expr, b: sp.Expr) -> bool | None:
     """True only when sympy simplifies a - b to 0; False when a - b is clearly nonzero at an exact sample point
-    (60 digits, so a perturbation of 1e-15 is seen); None otherwise. No numeric tolerance can make "equal" true."""
+    (60 digits, so a perturbation of 1e-15 is seen); None otherwise. No numeric tolerance can make "equal" true.
+    With SMALL, the two are compared where it is near 0."""
     try:
         d = sp.simplify(a - b)
     except Exception:
         return None
     if d == 0:
         return True
+    if d.free_symbols == {SMALL}:
+        sign = sign_near_zero(d, SMALL)
+        return None if sign is None else sign == 0
     params = sorted(d.free_symbols, key=str)
     for values in _COMPARE_POINTS:
         try:

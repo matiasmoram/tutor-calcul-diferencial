@@ -14,8 +14,9 @@ from core.counterexamples.domain.services.deciders.context import (
     describe,
     tex,
 )
+from core.counterexamples.domain.services.deciders.corners import check_every_small_value
 from core.counterexamples.domain.services.deciders.directions import generic_limit, path_slopes, special_slopes
-from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.one_variable import SMALL, Limit, compare, joined, limit
 from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.services.deciders.sampling import SLOPES
 from core.counterexamples.domain.values.verdict import VerdictStatus
@@ -130,41 +131,20 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     )
 
 
-def _check_jumps(g: sp.Expr, inner_var: sp.Symbol, outer_var: sp.Symbol) -> None:
-    """The inner limit is computed for a generic value of the outer variable, and it may not exist where a sign(u) or a
-    floor(u) jumps: Undecided unless there is no such value near 0."""
-    for jump in g.atoms(sp.sign, sp.floor):
-        settled = limit(jump.args[0], inner_var)  # type: ignore[arg-type]
-        u = settled.value
-        if settled.towards is not None or (u is not None and outer_var not in u.free_symbols):
-            continue
-        if u is None or not all(_never_jumps(jump.func, u.subs(outer_var, s * outer_var), outer_var) for s in (1, -1)):
-            raise Undecided(
-                f"El verificador no pot decidir on fa salts ${sp.latex(jump)}$ a prop dels eixos, i no pot calcular els "
-                "límits iterats."
-            )
-
-
-def _never_jumps(function: type[sp.Basic], u: sp.Expr, var: sp.Symbol) -> bool:
-    """sign(u), or floor(u), is constant for small var > 0."""
-    if function is sp.sign:
-        return sign_near_zero(u, var) is not None
-    settled = limit(u, var, "+").value
-    if settled is None or not settled.is_real:
-        return False
-    return settled.is_integer is False or sign_near_zero(u - sp.floor(settled), var) in (1, -1)
-
-
 def _iterated(ctx: Ctx) -> list[Limit]:
     """Along x last, then along y last."""
     results: list[Limit] = []
     for inner_var, outer_var, label in ((Y, X, "\\lim_{x\\to0}\\lim_{y\\to0}"), (X, Y, "\\lim_{y\\to0}\\lim_{x\\to0}")):
-        _check_jumps(ctx.g, inner_var, outer_var)
-        inner = limit(ctx.g, inner_var)  # the other variable is a generic (nonzero) parameter
-        outer = limit(inner.value, outer_var) if inner.exists is True and inner.value is not None else inner
+        check_every_small_value(ctx.g, inner_var, outer_var, (sp.sign, sp.floor))
+        outer = joined([_inner_then_outer(ctx.g, inner_var, outer_var, s) for s in (1, -1)])
         ctx.log(f"{label} f = {describe(outer)}")
         results.append(outer)
     return results
+
+
+def _inner_then_outer(g: sp.Expr, inner_var: sp.Symbol, outer_var: sp.Symbol, side: int) -> Limit:
+    inner = limit(g.subs(outer_var, side * SMALL), inner_var)
+    return limit(inner.value, SMALL, "+") if inner.value is not None else inner
 
 
 def iterated(ctx: Ctx, equal: bool) -> tuple[VerdictStatus, str]:

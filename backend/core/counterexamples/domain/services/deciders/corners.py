@@ -6,7 +6,7 @@ from itertools import combinations
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import BadCertificate, T, Undecided, at
-from core.counterexamples.domain.services.deciders.one_variable import limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.one_variable import SMALL, limit, sign_near_zero
 
 
 def derivative(g: sp.Expr, variable: sp.Symbol) -> sp.Expr:
@@ -48,3 +48,42 @@ def _gaps(g: sp.Expr, variable: sp.Symbol, path: tuple[sp.Expr, sp.Expr]) -> Ite
                 yield args[0] - settled if settled is not None and settled.is_integer else None
         else:
             yield args[0]
+
+
+def check_every_small_value(
+    g: sp.Expr, inner_var: sp.Symbol, outer_var: sp.Symbol, kinds: tuple[type[sp.Basic], ...]
+) -> None:
+    """A limit in inner_var is computed for outer_var = +-SMALL, and it may be another one at the values where a corner or
+    a jump is crossed: Undecided unless there are none of them near 0."""
+    for e in g.atoms(*kinds):
+        for side in (1, -1):
+            if not all(_same_near_zero(u) for u in _crossings(e.subs(outer_var, side * SMALL), inner_var)):
+                raise Undecided(
+                    f"El verificador no pot decidir on fa salts o angles ${sp.latex(e)}$ a prop dels eixos, i no pot fer "
+                    "el límit en una variable per a cada valor de l'altra."
+                )
+
+
+def _crossings(e: sp.Basic, inner_var: sp.Symbol) -> Iterator[sp.Expr | None]:
+    """What must keep its sign, or be 0 always, as SMALL changes; None for what has no limit in the inner variable."""
+    args = [a for a in e.args if isinstance(a, sp.Expr)]
+    if isinstance(e, sp.Pow):
+        args = args[:1]
+    if isinstance(e, (sp.Max, sp.Min)):
+        args = [a - b for a, b in combinations(args, 2)]
+    for u in args:
+        settled = limit(u, inner_var)
+        if settled.towards is not None:
+            continue
+        if settled.value is None or not isinstance(e, sp.floor) or not settled.value.has(SMALL):
+            yield settled.value
+            continue
+        end = limit(settled.value, SMALL, "+").value
+        if end is None or end.is_integer is None:
+            yield None
+        elif end.is_integer:
+            yield settled.value - end
+
+
+def _same_near_zero(u: sp.Expr | None) -> bool:
+    return u is not None and (SMALL not in u.free_symbols or sign_near_zero(u, SMALL) is not None)

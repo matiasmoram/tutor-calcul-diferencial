@@ -1,0 +1,123 @@
+{
+  "id": "286b98c34f83",
+  "exercici": "t6-3e",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "El conjunt del lligam $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$ és tancat i fitat, ja que és l'esfera de radi $\\sqrt2$. Pel teorema de Heine-Borel, $S$ és compacte.",
+        "La funció $f(x,y,z)=x-y+z$ és contínua perquè és lineal. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $S$."
+      ],
+      "fragments_errats": [
+        "El conjunt del lligam $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$ és tancat i fitat, ja que és una esfera i, a més, $|x|+|y|+|z|\\leq\\sqrt2$ per a tots els seus punts. Pel teorema de Heine-Borel, $S$ és compacte.",
+        "La funció $f(x,y,z)=x-y+z$ és contínua perquè és lineal. Per tant, pel teorema de Weierstrass, $f$ assoleix un màxim i un mínim absoluts sobre $S$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$|x|+|y|+|z|\\leq\\sqrt2$ per a tots els seus punts",
+        "inici": 117,
+        "fi": 166,
+        "tipus": "desigualtat",
+        "explicacio": "El punt $(\\sqrt{2/3},\\sqrt{2/3},\\sqrt{2/3})$ pertany a $S$ perquè la suma dels quadrats és $2$, però hi compleix $|x|+|y|+|z|=\\sqrt6>\\sqrt2$. S'ha confós la norma euclidiana amb la suma dels valors absoluts de les coordenades.",
+        "correccio": "Cal dir que $S$ és l'esfera de radi $\\sqrt2$ i que, per tant, és tancada i fitada.",
+        "pista": "Comprova les afirmacions sobre $S$ en alguns punts concrets, com ara $(1,-1,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La justificació conté una desigualtat falsa, però les conclusions principals són correctes: $S$ és tancat i fitat, per tant compacte, i la continuïtat de $f$ permet aplicar Weierstrass per garantir l'existència dels extrems absoluts. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$|x|+|y|+|z|\\leq\\sqrt2$ per a tots els seus punts.",
+            "defensa": "Sobre $S$ només se sap directament que $\\sqrt{x^2+y^2+z^2}=\\sqrt2$. La norma $1$ no queda fitada superiorment per la norma euclidiana amb la mateixa constant: al punt $(\\sqrt{2/3},\\sqrt{2/3},\\sqrt{2/3})\\in S$ es té $|x|+|y|+|z|=\\sqrt6>\\sqrt2$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat indicada és falsa. Una fita correcta seria $|x|+|y|+|z|\\leq\\sqrt3\\sqrt{x^2+y^2+z^2}=\\sqrt6$. Això no invalida la conclusió que $S$ és fitat: de $x^2+y^2+z^2=2$ se segueix directament que la norma euclidiana de tots els seus punts és $\\sqrt2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10636,
+              "input_tokens": 4468,
+              "output_tokens": 1311,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4331,
+              "input_tokens": 2929,
+              "output_tokens": 518,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$|x|+|y|+|z|\\leq\\sqrt2$ per a tots els seus punts.",
+                "defensa": "Sobre $S$ només se sap directament que $\\sqrt{x^2+y^2+z^2}=\\sqrt2$. La norma $1$ no queda fitada superiorment per la norma euclidiana amb la mateixa constant: al punt $(\\sqrt{2/3},\\sqrt{2/3},\\sqrt{2/3})\\in S$ es té $|x|+|y|+|z|=\\sqrt6>\\sqrt2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat indicada és falsa. Una fita correcta seria $|x|+|y|+|z|\\leq\\sqrt3\\sqrt{x^2+y^2+z^2}=\\sqrt6$. Això no invalida la conclusió que $S$ és fitat: de $x^2+y^2+z^2=2$ se segueix directament que la norma euclidiana de tots els seus punts és $\\sqrt2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar $f$",
+      "pas": "fitar",
+      "fragments": [
+        "Podem escriure $f$ com el producte escalar $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. Per la desigualtat de Cauchy-Schwarz, $|f(x,y,z)|\\leq\\|(1,-1,1)\\|\\,\\|(x,y,z)\\|$.",
+        "Sobre el lligam tenim $\\|(x,y,z)\\|=\\sqrt{x^2+y^2+z^2}=\\sqrt2$, mentre que $\\|(1,-1,1)\\|=\\sqrt3$. Així, $|f(x,y,z)|\\leq\\sqrt3\\sqrt2=\\sqrt6$, és a dir, $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$."
+      ]
+    },
+    {
+      "titol": "Punts on s'assoleix la fita",
+      "pas": "igualtat",
+      "fragments": [
+        "La igualtat en Cauchy-Schwarz s'assoleix exactament quan els vectors són proporcionals, de manera que ha de ser $(x,y,z)=t(1,-1,1)$. En imposar el lligam obtenim $t^2+(-t)^2+t^2=3t^2=2$, i per tant $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$.",
+        "Si $t=\\frac{\\sqrt6}{3}$, aleshores $f(t,-t,t)=3t=\\sqrt6$; si $t=-\\frac{\\sqrt6}{3}$, aleshores $f(t,-t,t)=3t=-\\sqrt6$. Per tant, el màxim absolut és $\\sqrt6$ i s'assoleix a $\\frac{\\sqrt6}{3}(1,-1,1)$, mentre que el mínim absolut és $-\\sqrt6$ i s'assoleix a $-\\frac{\\sqrt6}{3}(1,-1,1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica l'existència dels extrems mitjançant compactesa i continuïtat, aplica correctament la desigualtat de Cauchy-Schwarz i comprova els casos d'igualtat per identificar tant els valors extrems com els punts on s'assoleixen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4173,
+          "input_tokens": 2292,
+          "output_tokens": 584,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1436,
+          "input_tokens": 2614,
+          "output_tokens": 90,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798408643.384528
+}

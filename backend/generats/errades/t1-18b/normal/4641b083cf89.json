@@ -1,0 +1,166 @@
+{
+  "id": "4641b083cf89",
+  "exercici": "t1-18b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Quina inclusió sempre és certa",
+      "pas": "inclusio_certa",
+      "fragments": [
+        "Com que $V=A\\cap B$, tenim $V\\subseteq A$ i $V\\subseteq B$. Si $x\\in\\overline V$, tota bola centrada en $x$ talla $V$ i, per tant, també talla tant $A$ com $B$.",
+        "Així, $x\\in\\overline A\\cap\\overline B$ i sempre es compleix $\\overline V\\subseteq\\overline A\\cap\\overline B$; per tant, la inclusió que ha de fallar en el contraexemple és la contrària."
+      ],
+      "fragments_errats": [
+        "Com que $V=A\\cap B$, tenim $V\\subseteq A$ i $V\\subseteq B$. Si $x\\in\\overline A\\cap\\overline B$, tota bola centrada en $x$ talla tant $A$ com $B$ i, per tant, també talla $V$.",
+        "Així, $x\\in\\overline A\\cap\\overline B$ i sempre es compleix $\\overline A\\cap\\overline B\\subseteq\\overline V$; per tant, la inclusió que ha de fallar en el contraexemple és la contrària."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Si $x\\in\\overline A\\cap\\overline B$, tota bola centrada en $x$ talla tant $A$ com $B$ i, per tant, també talla $V$.",
+        "inici": 60,
+        "fi": 175,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Que una bola talli $A$ i també $B$ no implica que talli $A\\cap B$, perquè els dos punts d'intersecció poden ser diferents. Per exemple, amb $A=(0,1)$, $B=(1,2)$ i $x=1$, tota bola centrada en $1$ talla tots dos conjunts, però no talla $V=A\\cap B=\\varnothing$.",
+        "correccio": "Cal partir de $x\\in\\overline V$: aleshores tota bola centrada en $x$ talla $V\\subseteq A$ i $V\\subseteq B$, i se'n dedueix $\\overline V\\subseteq\\overline A\\cap\\overline B$.",
+        "pista": "Per a $A=(0,1)$ i $B=(1,2)$, quins punts d'una bola petita centrada en $1$ pertanyen a $A$, a $B$ i a $A\\cap B$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El raonament confon que una bola talli separadament dos conjunts amb el fet que talli la seva intersecció. Això inverteix la inclusió que és sempre certa i, en conseqüència, també la que ha de fallar al contraexemple.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $x\\in\\overline A\\cap\\overline B$, tota bola centrada en $x$ talla tant $A$ com $B$ i, per tant, també talla $V$.",
+            "defensa": "D'una banda, tota bola centrada en $x$ talla $A$ i, de l'altra, talla $B$; però pot fer-ho en punts diferents. Per exemple, si $A=(0,1)$, $B=(1,2)$ i $x=1$, qualsevol bola centrada en $1$ talla tots dos conjunts, però cap bola talla $V=A\\cap B=\\varnothing$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Que una bola tingui algun punt d'$A$ i algun punt de $B$ no implica que contingui un punt que pertanyi simultàniament a $A$ i a $B$. La deducció correcta parteix de $x\\in\\overline V$: com que $V\\subseteq A$ i $V\\subseteq B$, tota bola que talla $V$ talla també $A$ i $B$."
+          },
+          {
+            "fragment": 2,
+            "cita": "sempre es compleix $\\overline A\\cap\\overline B\\subseteq\\overline V$; per tant, la inclusió que ha de fallar en el contraexemple és la contrària.",
+            "defensa": "Aquesta conclusió seguiria del pas anterior si fos cert que tota bola que talla separadament $A$ i $B$ talla $A\\cap B$. Tanmateix, amb $A=(0,1)$ i $B=(1,2)$ s'obté $\\overline A\\cap\\overline B=\\{1\\}$ i $\\overline V=\\varnothing$, de manera que la inclusió afirmada falla. La inclusió contrària, $\\overline V\\subseteq\\overline A\\cap\\overline B$, és la que sempre és certa. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La inclusió i la identificació de quina ha de fallar estan invertides com a conseqüència directa del raonament incorrecte del fragment 1. Sempre es compleix $\\overline{A\\cap B}\\subseteq\\overline A\\cap\\overline B$, i el contraexemple ha de fer fallar la inclusió recíproca."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19808,
+              "input_tokens": 4261,
+              "output_tokens": 2491,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6207,
+              "input_tokens": 2726,
+              "output_tokens": 772,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $x\\in\\overline A\\cap\\overline B$, tota bola centrada en $x$ talla tant $A$ com $B$ i, per tant, també talla $V$.",
+                "defensa": "D'una banda, tota bola centrada en $x$ talla $A$ i, de l'altra, talla $B$; però pot fer-ho en punts diferents. Per exemple, si $A=(0,1)$, $B=(1,2)$ i $x=1$, qualsevol bola centrada en $1$ talla tots dos conjunts, però cap bola talla $V=A\\cap B=\\varnothing$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Que una bola tingui algun punt d'$A$ i algun punt de $B$ no implica que contingui un punt que pertanyi simultàniament a $A$ i a $B$. La deducció correcta parteix de $x\\in\\overline V$: com que $V\\subseteq A$ i $V\\subseteq B$, tota bola que talla $V$ talla també $A$ i $B$."
+              },
+              {
+                "fragment": 2,
+                "cita": "sempre es compleix $\\overline A\\cap\\overline B\\subseteq\\overline V$; per tant, la inclusió que ha de fallar en el contraexemple és la contrària.",
+                "defensa": "Aquesta conclusió seguiria del pas anterior si fos cert que tota bola que talla separadament $A$ i $B$ talla $A\\cap B$. Tanmateix, amb $A=(0,1)$ i $B=(1,2)$ s'obté $\\overline A\\cap\\overline B=\\{1\\}$ i $\\overline V=\\varnothing$, de manera que la inclusió afirmada falla. La inclusió contrària, $\\overline V\\subseteq\\overline A\\cap\\overline B$, és la que sempre és certa. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La inclusió i la identificació de quina ha de fallar estan invertides com a conseqüència directa del raonament incorrecte del fragment 1. Sempre es compleix $\\overline{A\\cap B}\\subseteq\\overline A\\cap\\overline B$, i el contraexemple ha de fer fallar la inclusió recíproca."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar els conjunts",
+      "pas": "contraexemple",
+      "fragments": [
+        "Prenem, a $\\mathbb{R}$, els conjunts $A=(0,1)$ i $B=(1,2)$. Són disjunts, però el punt $1$ és adherent a tots dos.",
+        "Per tant, $V=A\\cap B=\\varnothing$, mentre que les clausures d'$A$ i de $B$ tenen el punt $1$ en comú."
+      ],
+      "fragments_errats": [
+        "Com que n'hi ha prou que $V$ sigui buit, serveix qualsevol parella de conjunts disjunts no buits. Prenem, a $\\mathbb{R}$, els conjunts $A=(0,1)$ i $B=(2,3)$.",
+        "Per tant, $V=A\\cap B=\\varnothing$, mentre que les clausures d'$A$ i de $B$ no són buides."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Com que n'hi ha prou que $V$ sigui buit, serveix qualsevol parella de conjunts disjunts no buits",
+        "inici": 0,
+        "fi": 96,
+        "tipus": "logica",
+        "explicacio": "Si $V=\\varnothing$, aleshores $\\overline V=\\varnothing$, i la igualtat només falla si $\\overline A\\cap\\overline B\\neq\\varnothing$. Amb $A=(0,1)$ i $B=(2,3)$ tenim $\\overline A\\cap\\overline B=[0,1]\\cap[2,3]=\\varnothing=\\overline V$, de manera que la igualtat es compleix i no hi ha contraexemple.",
+        "correccio": "Cal que els conjunts siguin disjunts i que, a més, algun punt sigui adherent a tots dos. Per exemple, amb $A=(0,1)$ i $B=(1,2)$ tenim $V=\\varnothing$ i $1\\in\\overline A\\cap\\overline B$.",
+        "pista": "Calcula $\\overline V$ i $\\overline A\\cap\\overline B$ per a $A=(0,1)$ i $B=(2,3)$, i compara'ls."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que n'hi ha prou que $V$ sigui buit, serveix qualsevol parella de conjunts disjunts no buits",
+            "gravetat": "error",
+            "explicacio": "Si $V=\\varnothing$, aleshores $\\overline V=\\varnothing$, i la igualtat només falla si $\\overline A\\cap\\overline B\\neq\\varnothing$. Amb $A=(0,1)$ i $B=(2,3)$ tenim $\\overline A\\cap\\overline B=[0,1]\\cap[2,3]=\\varnothing=\\overline V$, de manera que la igualtat es compleix i no hi ha contraexemple."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar el contraexemple",
+      "pas": "verificar",
+      "fragments": [
+        "Com que $V=\\varnothing$, cap bola pot tallar $V$ i, per la definició de clausura, $\\overline V=\\overline\\varnothing=\\varnothing$.",
+        "D'altra banda, la clausura d'un interval obert conté també els seus extrems, de manera que $\\overline A=[0,1]$ i $\\overline B=[1,2]$. Així, $\\overline A\\cap\\overline B=[0,1]\\cap[1,2]=\\{1\\}\\neq\\varnothing=\\overline V$, i queda provat que la igualtat és falsa."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Justifica la inclusió que sempre es compleix, tria un contraexemple adequat i calcula correctament les interseccions i les clausures.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3305,
+          "input_tokens": 2115,
+          "output_tokens": 401,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2074,
+          "input_tokens": 2261,
+          "output_tokens": 57,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412441.0689683
+}

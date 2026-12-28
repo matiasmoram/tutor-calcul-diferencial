@@ -23,7 +23,9 @@ from core.access.infra.sqlmodel_repository import (
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
+from core.course.domain.services.course_map import CourseMap
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
+from core.proofs.domain.entities.proof import ProofCatalog
 from core.quizzes.application.quiz_provider import QuizGenerations
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.exceptions import DomainException
@@ -41,12 +43,14 @@ class AppState:
     config: Config
     sessions: SQLModelSessionProvider
     course: Course
+    course_map: CourseMap  # the knowledge graph, as a student may see it
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model
     sympy: SympyCheckPool  # one long-lived pool of sympy worker processes for the whole server
     counterexamples: SpecCatalog
     verdict_cache: VerdictCache  # the counterexample verdicts already decided, shared by every request
+    proofs: ProofCatalog
     quiz_generations: QuizGenerations  # one generation per source and difficulty at a time, process-wide
     mistake_generations: MistakeGenerations  # the same for "Troba l'error" documents
     export_limiter: RateLimiter  # export pages per scope
@@ -64,8 +68,16 @@ def get_course(state: AppState = Depends(get_state)) -> Course:
     return state.course
 
 
+def get_course_map(state: AppState = Depends(get_state)) -> CourseMap:
+    return state.course_map
+
+
 def get_counterexamples(state: AppState = Depends(get_state)) -> SpecCatalog:
     return state.counterexamples
+
+
+def get_proofs(state: AppState = Depends(get_state)) -> ProofCatalog:
+    return state.proofs
 
 
 def get_session_provider(state: AppState = Depends(get_state)) -> SQLModelSessionProvider:

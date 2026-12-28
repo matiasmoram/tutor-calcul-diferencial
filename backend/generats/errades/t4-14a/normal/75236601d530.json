@@ -1,0 +1,197 @@
+{
+  "id": "75236601d530",
+  "exercici": "t4-14a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Determinant jacobià",
+      "pas": "jacobia",
+      "fragments": [
+        "Les components de $F(x,y)=(x+f(y),y+f(x))$ són de classe $\\mathcal{C}^1$, ja que $f\\in\\mathcal{C}^1(\\mathbb{R})$. Així, $F\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i la seva matriu jacobiana és $JF(x,y)=\\begin{pmatrix}1&f'(y)\\\\f'(x)&1\\end{pmatrix}$.",
+        "El determinant val $\\det JF(x,y)=1-f'(x)f'(y)$ i, emprant la fita uniforme de la derivada, $\\det JF(x,y)\\geq 1-|f'(x)|\\,|f'(y)|\\geq 1-k^2>0$. Per tant, el determinant jacobià de $F$ és estrictament positiu en tot punt de $\\mathbb{R}^2$."
+      ]
+    },
+    {
+      "titol": "Injectivitat global",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $F(x,y)=F(x',y')$. Igualant les dues coordenades obtenim $x-x'=f(y')-f(y)$ i $y-y'=f(x')-f(x)$.",
+        "Pel teorema del valor mitjà i la hipòtesi $|f'|\\leq k$, per a qualssevol $s,t\\in\\mathbb{R}$ es compleix $|f(s)-f(t)|\\leq k|s-t|$. En conseqüència, $|x-x'|\\leq k|y-y'|=k|f(x')-f(x)|\\leq k^2|x-x'|$.",
+        "Com que $k^2<1$, la desigualtat anterior implica $|x-x'|=0$, de manera que $x=x'$. Aleshores $y-y'=f(x')-f(x)=0$ i, per tant, $F$ és injectiva."
+      ],
+      "fragments_errats": [
+        "Suposem que $F(x,y)=F(x',y')$. Igualant les dues coordenades obtenim $x-x'=f(y')-f(y)$ i $y-y'=f(x')-f(x)$.",
+        "Pel teorema del valor mitjà, hi ha un mateix $\\xi$ situat entre $x$ i $x'$ i entre $y$ i $y'$ tal que $f(x')-f(x)=f'(\\xi)(x'-x)$ i $f(y')-f(y)=f'(\\xi)(y'-y)$. En conseqüència, $|x-x'|\\leq k|y-y'|=k|f(x')-f(x)|\\leq k^2|x-x'|$.",
+        "Com que $k^2<1$, la desigualtat anterior implica $|x-x'|=0$, de manera que $x=x'$. Aleshores $y-y'=f(x')-f(x)=0$ i, per tant, $F$ és injectiva."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "hi ha un mateix $\\xi$ situat entre $x$ i $x'$ i entre $y$ i $y'$",
+        "inici": 29,
+        "fi": 93,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema del valor mitjà s'ha d'aplicar per separat als intervals determinats per $x,x'$ i per $y,y'$, i pot produir dos punts intermedis diferents; no assegura que coincideixin. Per exemple, per a $f(t)=\\frac12\\arctan t$, que compleix $|f'|\\leq\\frac12$, els punts intermedis corresponents als intervals $[0,1]$ i $[2,3]$ no poden ser el mateix perquè els intervals són disjunts.",
+        "correccio": "Cal introduir $\\xi_1$ entre $y$ i $y'$ i $\\xi_2$ entre $x$ i $x'$. Les fites $|f'(\\xi_1)|\\leq k$ i $|f'(\\xi_2)|\\leq k$ permeten obtenir igualment $|x-x'|\\leq k|y-y'|\\leq k^2|x-x'|$.",
+        "pista": "Aplica el teorema del valor mitjà per separat a $f(y')-f(y)$ i a $f(x')-f(x)$: quants punts intermedis introdueixes i en quin interval es troba cadascun?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració de la injectivitat és essencialment correcta, però conté una afirmació falsa sobre l'aplicació del teorema del valor mitjà. Substituint el punt comú $\\xi$ per dos punts possiblement diferents, la cadena de desigualtats i la conclusió són vàlides.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel teorema del valor mitjà, hi ha un mateix $\\xi$ situat entre $x$ i $x'$ i entre $y$ i $y'$ tal que $f(x')-f(x)=f'(\\xi)(x'-x)$ i $f(y')-f(y)=f'(\\xi)(y'-y)$.",
+            "defensa": "El teorema del valor mitjà es pot aplicar separadament als intervals entre $x,x'$ i entre $y,y'$, però en general proporciona dos punts diferents, $\\xi_x$ i $\\xi_y$. No garanteix que els intervals s'intersequin ni que es pugui triar un únic punt per a totes dues igualtats. De fet, amb $f=0$, $(x,y)=(x',y')=(0,1)$ satisfà $F(x,y)=F(x',y')$, però cap punt pertany simultàniament als intervals degenerats $\\{0\\}$ i $\\{1\\}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència d'un mateix $\\xi$ no es dedueix del teorema del valor mitjà i pot ser falsa. Cal introduir dos punts, $\\xi_x$ entre $x$ i $x'$ i $\\xi_y$ entre $y$ i $y'$. Amb aquesta correcció, les fites $|f(x')-f(x)|\\leq k|x'-x|$ i $|f(y')-f(y)|\\leq k|y'-y|$ continuen sent vàlides, de manera que la desigualtat posterior i la conclusió d'injectivitat queden correctament justificades."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28628,
+              "input_tokens": 6983,
+              "output_tokens": 3444,
+              "cached_tokens": 6820
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9168,
+              "input_tokens": 5013,
+              "output_tokens": 998,
+              "cached_tokens": 4488
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema del valor mitjà, hi ha un mateix $\\xi$ situat entre $x$ i $x'$ i entre $y$ i $y'$ tal que $f(x')-f(x)=f'(\\xi)(x'-x)$ i $f(y')-f(y)=f'(\\xi)(y'-y)$.",
+                "defensa": "El teorema del valor mitjà es pot aplicar separadament als intervals entre $x,x'$ i entre $y,y'$, però en general proporciona dos punts diferents, $\\xi_x$ i $\\xi_y$. No garanteix que els intervals s'intersequin ni que es pugui triar un únic punt per a totes dues igualtats. De fet, amb $f=0$, $(x,y)=(x',y')=(0,1)$ satisfà $F(x,y)=F(x',y')$, però cap punt pertany simultàniament als intervals degenerats $\\{0\\}$ i $\\{1\\}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència d'un mateix $\\xi$ no es dedueix del teorema del valor mitjà i pot ser falsa. Cal introduir dos punts, $\\xi_x$ entre $x$ i $x'$ i $\\xi_y$ entre $y$ i $y'$. Amb aquesta correcció, les fites $|f(x')-f(x)|\\leq k|x'-x|$ i $|f(y')-f(y)|\\leq k|y'-y|$ continuen sent vàlides, de manera que la desigualtat posterior i la conclusió d'injectivitat queden correctament justificades."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Exhaustivitat",
+      "pas": "exhaustivitat",
+      "fragments": [
+        "Fixem $(u,v)\\in\\mathbb{R}^2$. El sistema $F(x,y)=(u,v)$ equival a $x+f(y)=u$ i $y+f(x)=v$, d'on $y=v-f(x)$ i $x=u-f(v-f(x))$.",
+        "Definim $\\varphi:\\mathbb{R}\\to\\mathbb{R}$ per $\\varphi(x)=u-f(v-f(x))$. Per la regla de la cadena, $\\varphi'(x)=f'(v-f(x))f'(x)$ i, per tant, $|\\varphi'(x)|\\leq k^2<1$.",
+        "Pel teorema del valor mitjà, $|\\varphi(x)-\\varphi(x')|\\leq k^2|x-x'|$; si $k=0$, es pot prendre qualsevol constant de $(0,1)$. Així, $\\varphi$ és contractiva sobre l'espai complet $\\mathbb{R}$ i el teorema del punt fix proporciona un únic $x^*$ tal que $\\varphi(x^*)=x^*$.",
+        "Prenent $y^*=v-f(x^*)$, tenim $y^*+f(x^*)=v$ i, com que $x^*=u-f(y^*)$, també $x^*+f(y^*)=u$. Per tant, $F(x^*,y^*)=(u,v)$ i $F$ és exhaustiva."
+      ],
+      "fragments_errats": [
+        "Fixem $(u,v)\\in\\mathbb{R}^2$. El sistema $F(x,y)=(u,v)$ equival a $x+f(y)=u$ i $y+f(x)=v$, d'on $y=v-f(x)$ i $x=u-f(v-f(x))$.",
+        "Definim $\\varphi:\\mathbb{R}\\to\\mathbb{R}$ per $\\varphi(x)=u-f(v-f(x))$. Per la regla de la cadena, $\\varphi'(x)=f'(v-f(x))f'(x)$ i, per tant, $|\\varphi'(x)|\\leq k^2<1$.",
+        "Pel teorema del valor mitjà, $|\\varphi(x)-\\varphi(x')|\\leq k^2|x-x'|$; si $k=0$, es pot prendre qualsevol constant de $(0,1)$. Així, $\\varphi$ és contractiva sobre l'interval complet $[u-1,u+1]$ i el teorema del punt fix proporciona un únic $x^*$ tal que $\\varphi(x^*)=x^*$.",
+        "Prenent $y^*=v-f(x^*)$, tenim $y^*+f(x^*)=v$ i, com que $x^*=u-f(y^*)$, també $x^*+f(y^*)=u$. Per tant, $F(x^*,y^*)=(u,v)$ i $F$ és exhaustiva."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "contractiva sobre l'interval complet $[u-1,u+1]$",
+        "inici": 146,
+        "fi": 194,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Per aplicar el teorema del punt fix a $[u-1,u+1]$, cal que $\\varphi$ sigui una aplicació d'aquest interval en si mateix, cosa que no s'ha provat i que pot fallar. Per exemple, si $f\\equiv 2$ i $u=0$, aleshores $\\varphi(x)=-2$ per a tot $x$, de manera que $\\varphi([-1,1])=\\{-2\\}\\not\\subseteq[-1,1]$.",
+        "correccio": "Cal dir que $\\varphi$ és contractiva sobre l'espai complet $\\mathbb{R}$; com que $\\varphi:\\mathbb{R}\\to\\mathbb{R}$, el teorema del punt fix s'hi pot aplicar.",
+        "pista": "Pren $f\\equiv 2$ i $u=0$, calcula $\\varphi([-1,1])$ i compara aquest conjunt amb $[-1,1]$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La reducció del sistema, el càlcul de la derivada i la fita contractiva global són correctes. L'únic problema és l'elecció injustificada de l'interval $[u-1,u+1]$ per aplicar-hi el teorema del punt fix. Substituint aquest interval per $\\mathbb{R}$, l'existència de $x^*$ i la demostració posterior de l'exhaustivitat queden justificades.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Així, $\\varphi$ és contractiva sobre l'interval complet $[u-1,u+1]$ i el teorema del punt fix proporciona un únic $x^*$ tal que $\\varphi(x^*)=x^*$.",
+            "defensa": "La fita $|\\varphi(x)-\\varphi(x')|\\leq k^2|x-x'|$ és vàlida globalment i $\\varphi:\\mathbb{R}\\to\\mathbb{R}$, de manera que el teorema del punt fix sí que es podria aplicar directament a l'espai complet $\\mathbb{R}$. Tanmateix, tal com està escrit, s'aplica a $[u-1,u+1]$ sense comprovar que $\\varphi([u-1,u+1])\\subseteq [u-1,u+1]$. Aquesta inclusió pot fallar: si $f\\equiv 2$, aleshores $k=0$ i $\\varphi(x)=u-2$, que no pertany a $[u-1,u+1]$. Per tant, la defensa de l'aplicació sobre aquest interval no aguanta, encara que la conclusió es pugui obtenir aplicant el mateix teorema sobre $\\mathbb{R}$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema del punt fix exigeix una aplicació contractiva de l'espai complet en ell mateix. No s'ha justificat que la restricció de $\\varphi$ a $[u-1,u+1]$ sigui una autoaplicació, i en general no ho és. Cal aplicar el teorema a $\\mathbb{R}$, que és complet i sobre el qual $\\varphi:\\mathbb{R}\\to\\mathbb{R}$ és contractiva."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10932,
+              "input_tokens": 6986,
+              "output_tokens": 1337,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 10875,
+              "input_tokens": 5332,
+              "output_tokens": 1207,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Així, $\\varphi$ és contractiva sobre l'interval complet $[u-1,u+1]$ i el teorema del punt fix proporciona un únic $x^*$ tal que $\\varphi(x^*)=x^*$.",
+                "defensa": "La fita $|\\varphi(x)-\\varphi(x')|\\leq k^2|x-x'|$ és vàlida globalment i $\\varphi:\\mathbb{R}\\to\\mathbb{R}$, de manera que el teorema del punt fix sí que es podria aplicar directament a l'espai complet $\\mathbb{R}$. Tanmateix, tal com està escrit, s'aplica a $[u-1,u+1]$ sense comprovar que $\\varphi([u-1,u+1])\\subseteq [u-1,u+1]$. Aquesta inclusió pot fallar: si $f\\equiv 2$, aleshores $k=0$ i $\\varphi(x)=u-2$, que no pertany a $[u-1,u+1]$. Per tant, la defensa de l'aplicació sobre aquest interval no aguanta, encara que la conclusió es pugui obtenir aplicant el mateix teorema sobre $\\mathbb{R}$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema del punt fix exigeix una aplicació contractiva de l'espai complet en ell mateix. No s'ha justificat que la restricció de $\\varphi$ a $[u-1,u+1]$ sigui una autoaplicació, i en general no ho és. Cal aplicar el teorema a $\\mathbb{R}$, que és complet i sobre el qual $\\varphi:\\mathbb{R}\\to\\mathbb{R}$ és contractiva."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La inversa global és $\\mathcal{C}^1$",
+      "pas": "regularitat_inversa",
+      "fragments": [
+        "Per la injectivitat i l'exhaustivitat demostrades, $F:\\mathbb{R}^2\\to\\mathbb{R}^2$ és bijectiva i, per tant, existeix la inversa global $F^{-1}$. A més, per a tot $a\\in\\mathbb{R}^2$ tenim $\\det JF(a)\\geq 1-k^2>0$.",
+        "Donat $(u_0,v_0)=F(a)$, el teorema de la funció inversa, aplicat a $F$ en $a$, dona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ tals que $F|_U:U\\to V$ té una inversa de classe $\\mathcal{C}^1$. Per la injectivitat global de $F$, aquesta inversa local coincideix amb la restricció $F^{-1}|_V$.",
+        "Això prova que $F^{-1}$ és de classe $\\mathcal{C}^1$ en un entorn de cada punt de $\\mathbb{R}^2$. Per tant, $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i $F$ és un difeomorfisme $\\mathcal{C}^1$ de $\\mathbb{R}^2$ en $\\mathbb{R}^2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa i correcta. Es justifiquen la regularitat i la no-anul·lació del determinant jacobià, la injectivitat mitjançant el teorema del valor mitjà, l'exhaustivitat mitjançant el teorema del punt fix i, finalment, la regularitat de la inversa global aplicant localment el teorema de la funció inversa.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7683,
+          "input_tokens": 4105,
+          "output_tokens": 1308,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2490,
+          "input_tokens": 4981,
+          "output_tokens": 231,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411242.1109738
+}

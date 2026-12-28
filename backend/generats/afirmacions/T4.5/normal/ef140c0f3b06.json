@@ -1,0 +1,369 @@
+{
+  "id": "ef140c0f3b06",
+  "font": "T4.5",
+  "tema": 4,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ i $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$. Aleshores existeixen un entorn obert $U\\subseteq\\Omega$ de $a$ i constants $\\alpha,\\beta>0$ tals que $\\alpha\\|x-y\\|\\leq\\|f(x)-f(y)\\|\\leq\\beta\\|x-y\\|$ per a tots $x,y\\in U$.",
+      "veredicte": "cert",
+      "concepte": "Fitacions locals",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Posem $c=1/\\|(Df(a))^{-1}\\|>0$. Per la fitació inferior local, prenent $\\varepsilon=c/2$, existeix un entorn $U_1$ de $a$ on $\\|f(x)-f(y)\\|\\geq(c/2)\\|x-y\\|$. Per la fitació superior local, prenent, per exemple, $\\varepsilon=1$, existeix un entorn $U_2$ de $a$ on $\\|f(x)-f(y)\\|\\leq(\\|Df(a)\\|+1)\\|x-y\\|$. En un entorn obert $U\\subseteq U_1\\cap U_2$, serveixen $\\alpha=c/2$ i $\\beta=\\|Df(a)\\|+1$.",
+      "idees_clau": [
+        "La invertibilitat de $Df(a)$ proporciona una constant inferior positiva.",
+        "La regularitat $\\mathcal{C}^1$ permet comparar $f(x)-f(y)$ per a dos punts propers.",
+        "Cal intersectar els entorns on valen les dues fitacions."
+      ],
+      "pista": "Quines dues parts de la proposició de fitacions permeten controlar separadament $\\|f(x)-f(y)\\|$ per dalt i per baix?",
+      "teoria": [
+        "T4.4",
+        "T4.5"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la continuïtat de $Df$ i la invertibilitat de $Df(a)$, les fitacions locals donen, reduint si cal l'entorn, $\\|f(x)-f(y)\\|\\geq \\frac{1}{2\\|Df(a)^{-1}\\|}\\|x-y\\|$ i $\\|f(x)-f(y)\\|\\leq (\\|Df(a)\\|+1)\\|x-y\\|$. Així es poden prendre aquestes constants com $\\alpha$ i $\\beta$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ i $a\\in\\Omega$ tal que $\\det Jf(a)\\neq0$. Aleshores la imatge total $f(\\Omega)$ és un obert de $\\mathbb{R}^n$.",
+      "veredicte": "fals",
+      "concepte": "Imatge oberta",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "En dimensió $1$, prenem $\\Omega=(-1,1)$, $f(x)=x^2$ i $a=1/2$. Tenim $f'(a)=1\\neq0$, però $f(\\Omega)=[0,1)$, que no és obert.",
+      "resolucio": "La funció $f:(-1,1)\\to\\mathbb{R}$ definida per $f(x)=x^2$ és de classe $\\mathcal{C}^{\\infty}$. En el punt $a=1/2$ es té $f'(a)=2a=1\\neq0$, de manera que compleix la hipòtesi. No obstant això, $f((-1,1))=[0,1)$: el valor $0$ s'assoleix en $x=0$, i s'assoleixen exactament els valors menors que $1$ i no negatius. Aquest conjunt no és obert perquè no conté cap interval obert centrat en $0$. El teorema només assegura que $f(U)$ és obert per a algun entorn adequat $U$ de $a$.",
+      "idees_clau": [
+        "La derivada en $a=1/2$ és no nul·la.",
+        "La imatge total és $[0,1)$.",
+        "La conclusió d'obertura del teorema és local."
+      ],
+      "pista": "El teorema afirma que és oberta la imatge de tot el domini o només la d'un entorn prou petit del punt?",
+      "teoria": [
+        "T4.5",
+        "T4.7",
+        "T4.8"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Fórmula de la derivada",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x",
+          "estat": "ok",
+          "calculat": "2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la derivada en el punt a=1/2",
+          "tipus": "igualtat",
+          "expressio": "2*(1/2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $n=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^2$. En $a=1$ tenim $f'(1)=2\\neq0$, però $f(\\Omega)=[0,\\infty)$ no és obert.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ i $a\\in\\Omega$ tal que $\\det Jf(a)\\neq 0$. Aleshores $a$ és un punt aïllat del conjunt $f^{-1}(\\{f(a)\\})$; és a dir, existeix un entorn obert $U\\subseteq\\Omega$ de $a$ tal que $f^{-1}(\\{f(a)\\})\\cap U=\\{a\\}$.",
+      "veredicte": "cert",
+      "concepte": "Fibres locals",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel teorema de la funció inversa, existeix un entorn obert $U\\subseteq\\Omega$ de $a$ tal que $f|_U$ és injectiva. Si $x\\in f^{-1}(\\{f(a)\\})\\cap U$, aleshores $x,a\\in U$ i $f(x)=f(a)$. Per la injectivitat de $f|_U$, se'n dedueix $x=a$. Com que $a$ pertany clarament a aquesta intersecció, resulta $f^{-1}(\\{f(a)\\})\\cap U=\\{a\\}$.",
+      "idees_clau": [
+        "Aplicar el teorema de la funció inversa en $a$",
+        "Obtenir injectivitat en un entorn de $a$",
+        "Usar $f(x)=f(a)$ per concloure $x=a$ localment"
+      ],
+      "pista": "Què implica la injectivitat local sobre les solucions properes de l'equació $f(x)=f(a)$?",
+      "teoria": [
+        "T4.5"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel teorema de la funció inversa existeix un entorn obert $U$ de $a$ on $f|_U$ és injectiva. Per tant, si $x\\in U$ i $f(x)=f(a)$, necessàriament $x=a$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, $f:\\Omega\\to\\mathbb{R}^n$ una funció de classe $\\mathcal{C}^1$ i $a\\in\\Omega$. Si $\\det Jf(a)=0$, aleshores no existeixen entorns oberts $U\\subseteq\\Omega$ de $a$ i $V\\subseteq\\mathbb{R}^n$ de $f(a)$ tals que $f|_U:U\\to V$ sigui un homeomorfisme.",
+      "veredicte": "fals",
+      "concepte": "Inversa local contínua",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3$, i $a=0$. Tenim $f'(0)=0$, però $f|_{(-1,1)}:(-1,1)\\to(-1,1)$ és un homeomorfisme amb inversa $f^{-1}(y)=\\sqrt[3]{y}$.",
+      "resolucio": "Considerem $f(x)=x^3$ i $a=0$. És una funció de classe $\\mathcal{C}^1$ i $f'(0)=0$, de manera que la hipòtesi de l'enunciat es compleix. Tanmateix, $f$ és estrictament creixent i envia bijectivament $U=(-1,1)$ sobre $V=(-1,1)$. Tant $f|_U$ com la seva inversa $y\\mapsto\\sqrt[3]{y}$ són contínues. Per tant, $f|_U:U\\to V$ és un homeomorfisme, malgrat que el jacobià sigui singular a $0$. El que falla és que la inversa no és diferenciable a $0$, no pas la seva continuïtat.",
+      "idees_clau": [
+        "$f'(0)=0$ per a $f(x)=x^3$",
+        "$x^3$ és estrictament creixent i bijectiva entre $(-1,1)$ i $(-1,1)$",
+        "La inversa $\\sqrt[3]{y}$ és contínua"
+      ],
+      "pista": "Quina regularitat de la inversa fa servir l'argument que dona $\\det Jf(a)\\neq0$?",
+      "teoria": [
+        "T4.5",
+        "T4.9"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Derivada de $f(x)=x^3$ a l'origen",
+          "tipus": "limit",
+          "expressio": "h**3/h",
+          "variable": "h",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^3$, és un homeomorfisme global amb inversa $f^{-1}(y)=\\sqrt[3]{y}$, però $f'(0)=0$. Així, es poden prendre $U=V=\\mathbb{R}$ i $a=0$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ una funció de classe $\\mathcal{C}^1$ tal que $\\det Jf(x,y)\\neq 0$ per a tot $(x,y)\\in\\mathbb{R}^2$. Aleshores $f$ és injectiva.",
+      "veredicte": "fals",
+      "concepte": "Inversió global",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "La funció $f(x,y)=(e^x\\cos y,e^x\\sin y)$ té $\\det Jf(x,y)=e^{2x}>0$ arreu, però $f(0,0)=f(0,2\\pi)=(1,0)$.",
+      "resolucio": "Considerem $f(x,y)=(e^x\\cos y,e^x\\sin y)$, que és de classe $\\mathcal{C}^{\\infty}$. La seva jacobiana és $Jf(x,y)=\\begin{pmatrix}e^x\\cos y&-e^x\\sin y\\\\ e^x\\sin y&e^x\\cos y\\end{pmatrix}$ i, per tant, $\\det Jf(x,y)=e^{2x}(\\cos^2y+\\sin^2y)=e^{2x}>0$. Així, compleix la hipòtesi en tots els punts. Tanmateix, $f(0,0)=(1,0)=f(0,2\\pi)$ i $(0,0)\\neq(0,2\\pi)$, de manera que no és injectiva. El teorema de la funció inversa només garanteix injectivitat local.",
+      "idees_clau": [
+        "El determinant jacobià val $e^{2x}$ i no s'anul·la.",
+        "La periodicitat en la variable $y$ produeix punts diferents amb la mateixa imatge."
+      ],
+      "pista": "En quin conjunt garanteix la injectivitat el teorema de la funció inversa?",
+      "teoria": [
+        "T4.3",
+        "T4.5",
+        "T4.6"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Càlcul del determinant jacobià",
+          "tipus": "igualtat",
+          "expressio": "diff(exp(x)*cos(y),x)*diff(exp(x)*sin(y),y)-diff(exp(x)*cos(y),y)*diff(exp(x)*sin(y),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "exp(2*x)",
+          "estat": "ok",
+          "calculat": "exp(2*x)",
+          "detall": ""
+        },
+        {
+          "descripcio": "Coincidència de les primeres components en els punts indicats",
+          "tipus": "igualtat",
+          "expressio": "exp(0)*cos(0)-exp(0)*cos(2*pi)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Coincidència de les segones components en els punts indicats",
+          "tipus": "igualtat",
+          "expressio": "exp(0)*sin(0)-exp(0)*sin(2*pi)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x,y)=e^x(\\cos y,\\sin y)$ satisfà $\\det Jf(x,y)=e^{2x}>0$ arreu, però $f(x,y+2\\pi)=f(x,y)$, de manera que no és injectiva.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}\\to\\mathbb{R}$ una funció diferenciable en un punt $a\\in\\mathbb{R}$. Si $f'(a)\\neq 0$, aleshores existeix un interval obert $I$ que conté $a$ tal que $f|_I$ és injectiva.",
+      "veredicte": "fals",
+      "concepte": "Injectivitat local",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $a=0$ i $f(0)=0$, mentre que $f(x)=x+2x^2\\sin(1/x)$ si $x\\neq 0$. Es té $f'(0)=1$, però $f$ no és injectiva en cap interval que contingui $0$.",
+      "resolucio": "Per a $h\\neq0$, $f(h)/h=1+2h\\sin(1/h)\\to1$, i per tant $f'(0)=1\\neq0$. Si $x\\neq0$, $f'(x)=1+4x\\sin(1/x)-2\\cos(1/x)$. Per a $p_k=1/(2\\pi k)$, $k\\geq1$, tenim $f'(p_k)=-1$, mentre que per a $q_k=1/((2k+1)\\pi)$, $k\\geq0$, tenim $f'(q_k)=3$. Ambdues successions tendeixen a $0$. Si $f$ fos injectiva en algun interval que contingués $0$, com que és contínua, hi seria estrictament monòtona. Si fos creixent, les seves derivades serien no negatives; si fos decreixent, serien no positives. Les dues successions de signes ho contradiuen.",
+      "idees_clau": [
+        "Cal comprovar que $f'(0)=1$.",
+        "La derivada pren valors negatius i positius arbitràriament a prop de $0$.",
+        "Una funció contínua i injectiva en un interval és estrictament monòtona."
+      ],
+      "pista": "Quina regularitat demana el teorema de la funció inversa prop de $a$, i quina en dona la hipòtesi?",
+      "teoria": [
+        "T4.2",
+        "T4.5"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Càlcul de la derivada en l'origen",
+          "tipus": "limit",
+          "expressio": "(h+2*h**2*sin(1/h))/h",
+          "variable": "h",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Derivada de la fórmula fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(x+2*x**2*sin(1/x),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1+4*x*sin(1/x)-2*cos(1/x)",
+          "estat": "ok",
+          "calculat": "4*x*sin(1/x) - 2*cos(1/x) + 1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor negatiu de la derivada en un punt",
+          "tipus": "igualtat",
+          "expressio": "1+4*(1/(2*pi))*sin(1/(1/(2*pi)))-2*cos(1/(1/(2*pi)))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor positiu de la derivada en un punt",
+          "tipus": "igualtat",
+          "expressio": "1+4*(1/(3*pi))*sin(1/(1/(3*pi)))-2*cos(1/(1/(3*pi)))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3",
+          "estat": "ok",
+          "calculat": "3",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple amb $a=0$: definiu $f(0)=0$ i $f(x)=x+x^3\\sin(1/x^2)$ si $x\\neq0$. Tenim $f'(0)=1$, però en $x_k=(2\\pi k)^{-1/2}\\to0$ resulta $f'(x_k)=-1$; si fos injectiva en algun interval al voltant de $0$, seria estrictament monòtona, fet incompatible alhora amb $f'(0)>0$ i aquests valors negatius de la derivada.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $U,V\\subseteq\\mathbb{R}^n$ oberts i $f:U\\to V$ una bijecció. Si tant $f$ com $f^{-1}$ són de classe $\\mathcal{C}^1$, aleshores $\\det Jf(x)\\neq0$ per a tot $x\\in U$.",
+      "veredicte": "cert",
+      "concepte": "Difeomorfismes locals",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $f^{-1}\\circ f=\\operatorname{Id}_U$, la regla de la cadena dona $D(f^{-1})(f(x))\\,Df(x)=I_n$ per a tot $x\\in U$. Per tant, $Df(x)$ té inversa, concretament $D(f^{-1})(f(x))$. En conseqüència, $\\det Jf(x)\\neq0$ per a tot $x\\in U$.",
+      "idees_clau": [
+        "Cal derivar la identitat $f^{-1}\\circ f=\\operatorname{Id}$.",
+        "El producte de les dues diferencials és la identitat.",
+        "Una matriu amb inversa té determinant no nul."
+      ],
+      "pista": "Què s'obté en aplicar la regla de la cadena a la identitat $f^{-1}(f(x))=x$?",
+      "teoria": [
+        "T4.5",
+        "T4.9",
+        "T4.10"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "De $f^{-1}\\circ f=\\operatorname{Id}$ i la regla de la cadena s'obté $Df^{-1}(f(x))Df(x)=I$. Per tant, $Df(x)$ és invertible i $\\det Jf(x)\\neq0$ per a tot $x\\in U$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 38924,
+          "input_tokens": 19337,
+          "output_tokens": 5542,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 8413,
+          "input_tokens": 17563,
+          "output_tokens": 1147,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 12939,
+          "input_tokens": 18970,
+          "output_tokens": 1372,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 34386,
+          "input_tokens": 19852,
+          "output_tokens": 4369,
+          "cached_tokens": 19175
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 5473,
+          "input_tokens": 17524,
+          "output_tokens": 594,
+          "cached_tokens": 17022
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 8354,
+          "input_tokens": 18430,
+          "output_tokens": 242,
+          "cached_tokens": 17050
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427178.468183
+}

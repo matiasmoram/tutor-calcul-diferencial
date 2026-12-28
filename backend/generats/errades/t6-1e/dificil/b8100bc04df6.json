@@ -1,0 +1,192 @@
+{
+  "id": "b8100bc04df6",
+  "exercici": "t6-1e",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir al pla",
+      "pas": "pla",
+      "fragments": [
+        "Com que la circumferència és al pla $z=3$, els seus punts tenen la forma $(x,y,3)$. La distància al centre $(-1,1,3)$ ha de ser $R$, de manera que $(x+1)^2+(y-1)^2=R^2$.",
+        "Per tant, la circumferència és el conjunt dels punts $(x,y,3)$ que satisfan $(x+1)^2+(y-1)^2=R^2$."
+      ],
+      "fragments_errats": [
+        "Com que la circumferència és al pla $z=3$, els seus punts tenen la forma $(x,y,3)$. La distància al centre $(-1,1,3)$ ha de ser $R$, cosa que és equivalent a $((x+1)^2+(y-1)^2-R^2)(z-3)=0$.",
+        "Per tant, la circumferència és el conjunt dels punts $(x,y,3)$ que satisfan $((x+1)^2+(y-1)^2-R^2)(z-3)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "cosa que és equivalent a $((x+1)^2+(y-1)^2-R^2)(z-3)=0$",
+        "inici": 133,
+        "fi": 188,
+        "tipus": "logica",
+        "explicacio": "Que un producte sigui zero només exigeix que ho sigui un dels dos factors, no tots dos alhora. En el pla $z=3$ el segon factor sempre és zero, de manera que tots els punts del pla compleixen l'equació: per exemple, el centre $(-1,1,3)$, que és a distància $0$ del centre i no a distància $R>0$.",
+        "correccio": "Dins del pla $z=3$, la condició de distància ha de ser $(x+1)^2+(y-1)^2=R^2$.",
+        "pista": "Quan és zero un producte de dos factors?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La reducció identifica correctament que els punts tenen tercera coordenada igual a 3, però l'equació introduïda no imposa la distància $R$: descriu tot el pla en lloc de la circumferència. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "La distància al centre $(-1,1,3)$ ha de ser $R$, cosa que és equivalent a $((x+1)^2+(y-1)^2-R^2)(z-3)=0$.",
+            "defensa": "Per als punts $(x,y,3)$, la distància al centre és $\\sqrt{(x+1)^2+(y-1)^2}$. Com que $R>0$, aquesta distància és $R$ si i només si $(x+1)^2+(y-1)^2-R^2=0$. En canvi, el producte proposat és sempre zero perquè $z-3=0$. Per exemple, el centre $(-1,1,3)$ satisfà l'equació del producte, però la seva distància al centre és $0\\neq R$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'equació amb el producte no és equivalent a la condició de distància: sobre el pla $z=3$ és una identitat i no imposa que el punt sigui a distància $R$. La condició correcta és $(x+1)^2+(y-1)^2=R^2$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, la circumferència és el conjunt dels punts $(x,y,3)$ que satisfan $((x+1)^2+(y-1)^2-R^2)(z-3)=0$.",
+            "defensa": "Si s'acceptés l'equivalència errònia del fragment anterior, aquesta conclusió se'n seguiria formalment. Tanmateix, per a qualsevol punt $(x,y,3)$ el factor $z-3$ és zero, de manera que l'equació és satisfeta per tot el pla $z=3$, no només per la circumferència. La defensa de la descripció geomètrica no aguanta, tot i que el pas hereta directament l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El conjunt descrit és tot el pla $z=3$, ja que l'equació del producte s'hi compleix automàticament. La conclusió falsa és conseqüència directa de l'equivalència incorrecta del fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16762,
+              "input_tokens": 3635,
+              "output_tokens": 1894,
+              "cached_tokens": 3479
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6363,
+              "input_tokens": 2291,
+              "output_tokens": 806,
+              "cached_tokens": 2085
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "La distància al centre $(-1,1,3)$ ha de ser $R$, cosa que és equivalent a $((x+1)^2+(y-1)^2-R^2)(z-3)=0$.",
+                "defensa": "Per als punts $(x,y,3)$, la distància al centre és $\\sqrt{(x+1)^2+(y-1)^2}$. Com que $R>0$, aquesta distància és $R$ si i només si $(x+1)^2+(y-1)^2-R^2=0$. En canvi, el producte proposat és sempre zero perquè $z-3=0$. Per exemple, el centre $(-1,1,3)$ satisfà l'equació del producte, però la seva distància al centre és $0\\neq R$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'equació amb el producte no és equivalent a la condició de distància: sobre el pla $z=3$ és una identitat i no imposa que el punt sigui a distància $R$. La condició correcta és $(x+1)^2+(y-1)^2=R^2$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, la circumferència és el conjunt dels punts $(x,y,3)$ que satisfan $((x+1)^2+(y-1)^2-R^2)(z-3)=0$.",
+                "defensa": "Si s'acceptés l'equivalència errònia del fragment anterior, aquesta conclusió se'n seguiria formalment. Tanmateix, per a qualsevol punt $(x,y,3)$ el factor $z-3$ és zero, de manera que l'equació és satisfeta per tot el pla $z=3$, no només per la circumferència. La defensa de la descripció geomètrica no aguanta, tot i que el pas hereta directament l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El conjunt descrit és tot el pla $z=3$, ja que l'equació del producte s'hi compleix automàticament. La conclusió falsa és conseqüència directa de l'equivalència incorrecta del fragment 1."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar",
+      "pas": "parametritzar",
+      "fragments": [
+        "Parametritzem les dues coordenades lliures mitjançant $x+1=R\\cos t$ i $y-1=R\\sin t$. Així, obtenim $\\gamma(t)=(-1+R\\cos t,\\,1+R\\sin t,\\,3)$, amb $t\\in[0,2\\pi]$.",
+        "Aquesta aplicació és de classe $\\mathcal{C}^1$ i $\\gamma'(t)=(-R\\sin t,\\,R\\cos t,\\,0)$. Com que $\\|\\gamma'(t)\\|=\\sqrt{R^2\\sin^2t+R^2\\cos^2t}=R>0$, tenim $\\gamma'(t)\\neq0$ per a tot $t$ i la parametrització és regular."
+      ],
+      "fragments_errats": [
+        "Parametritzem les dues coordenades lliures mitjançant $x+1=R\\cos t$ i $y-1=R\\sin t$. Així, obtenim $\\gamma(t)=(-1+R\\cos t,\\,1+R\\sin t,\\,3)$, amb $t\\in[0,2\\pi]$.",
+        "Aquesta aplicació és de classe $\\mathcal{C}^1$ i $\\gamma'(t)=(-R\\sin t,\\,R\\cos t,\\,0)$. Com que $\\|\\gamma'(t)\\|=\\sqrt{R^2\\sin^2t+R^2\\cos^2t}=R>0$, tenim $\\gamma'(t)\\neq0$ per a tot $t$ i la parametrització és regular i, per tant, injectiva en tot l'interval."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "la parametrització és regular i, per tant, injectiva en tot l'interval",
+        "inici": 187,
+        "fi": 257,
+        "tipus": "conclusio",
+        "explicacio": "Que $\\gamma'(t)\\neq0$ garanteix la regularitat local, però no implica que la parametrització sigui globalment injectiva. En efecte, $\\gamma(0)=\\gamma(2\\pi)=(-1+R,1,3)$, tot i que la derivada no s'anul·la.",
+        "correccio": "Hauria de dir només que $\\gamma'(t)\\neq0$ per a tot $t$ i que, per tant, la parametrització és regular.",
+        "pista": "Compara els valors de $\\gamma$ en els dos extrems de l'interval $[0,2\\pi]$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització, la seva classe \\(\\mathcal{C}^1\\), el càlcul de la derivada i la regularitat són correctes. L'únic error és deduir-ne injectivitat global, que falla als extrems \\(0\\) i \\(2\\pi\\). Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la parametrització és regular i, per tant, injectiva en tot l'interval.",
+            "defensa": "La derivada no s'anul·la perquè \\(\\|\\gamma'(t)\\|=R>0\\), de manera que la parametrització és regular. Això, però, no implica injectivitat global. En aquest cas concret, \\(\\gamma(0)=(-1+R,1,3)=\\gamma(2\\pi)\\), tot i que \\(0\\neq2\\pi\\). Per tant, la defensa de la injectivitat en tot \\([0,2\\pi]\\) no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La regularitat només garanteix que la derivada no s'anul·la; no implica que la parametrització sigui injectiva globalment. De fet, els dos extrems de l'interval representen el mateix punt. Això no invalida la parametrització de la circumferència, però sí l'afirmació d'injectivitat en tot l'interval."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12723,
+              "input_tokens": 3635,
+              "output_tokens": 1274,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3625,
+              "input_tokens": 2466,
+              "output_tokens": 425,
+              "cached_tokens": 2085
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la parametrització és regular i, per tant, injectiva en tot l'interval.",
+                "defensa": "La derivada no s'anul·la perquè \\(\\|\\gamma'(t)\\|=R>0\\), de manera que la parametrització és regular. Això, però, no implica injectivitat global. En aquest cas concret, \\(\\gamma(0)=(-1+R,1,3)=\\gamma(2\\pi)\\), tot i que \\(0\\neq2\\pi\\). Per tant, la defensa de la injectivitat en tot \\([0,2\\pi]\\) no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regularitat només garanteix que la derivada no s'anul·la; no implica que la parametrització sigui injectiva globalment. De fet, els dos extrems de l'interval representen el mateix punt. Això no invalida la parametrització de la circumferència, però sí l'afirmació d'injectivitat en tot l'interval."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: identifica adequadament l'equació de la circumferència en el pla $z=3$, en dona la parametrització trigonomètrica amb el centre i el radi correctes, i comprova que és de classe $\\mathcal{C}^1$ i regular perquè $\\|\\gamma'(t)\\|=R>0$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 254930,
+          "input_tokens": 1684,
+          "output_tokens": 322,
+          "cached_tokens": 1681
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3154,
+          "input_tokens": 1762,
+          "output_tokens": 104,
+          "cached_tokens": 1403
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389379.5498817
+}

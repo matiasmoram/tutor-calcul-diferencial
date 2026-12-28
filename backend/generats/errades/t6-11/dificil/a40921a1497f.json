@@ -1,0 +1,307 @@
+{
+  "id": "a40921a1497f",
+  "exercici": "t6-11",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència i parametrització",
+      "pas": "existencia_param",
+      "fragments": [
+        "La circumferència $C=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ és tancada i fitada i, pel teorema de Heine-Borel, és compacta. Com que $f(x,y)=x^3-3xy^2$ és un polinomi i, per tant, és contínua, el teorema de Weierstrass garanteix que $f|_C$ assoleix un màxim i un mínim absoluts.",
+        "Parametritzem la circumferència mitjançant $(x,y)=(\\cos t,\\sin t)$, amb $t\\in[0,2\\pi]$. Aleshores, emprant la fórmula de l'angle triple, obtenim $f(\\cos t,\\sin t)=\\cos^3t-3\\cos t\\sin^2t=4\\cos^3t-3\\cos t=\\cos 3t$; per tant, el problema es redueix a trobar els extrems de $F(t)=\\cos 3t$."
+      ],
+      "fragments_errats": [
+        "La circumferència $C=\\{(x,y)\\in\\mathbb{R}^2:x^2+y^2=1\\}$ és tancada i fitada i, pel teorema de Heine-Borel, és compacta. Com que $f(x,y)=x^3-3xy^2$ és un polinomi i, per tant, és contínua, el teorema de Weierstrass garanteix que $f|_C$ assoleix un màxim i un mínim absoluts, i que cadascun s'assoleix en un únic punt.",
+        "Parametritzem la circumferència mitjançant $(x,y)=(\\cos t,\\sin t)$, amb $t\\in[0,2\\pi]$. Aleshores, emprant la fórmula de l'angle triple, obtenim $f(\\cos t,\\sin t)=\\cos^3t-3\\cos t\\sin^2t=4\\cos^3t-3\\cos t=\\cos 3t$; per tant, el problema es redueix a trobar els extrems de $F(t)=\\cos 3t$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "cadascun s'assoleix en un únic punt",
+        "inici": 281,
+        "fi": 316,
+        "tipus": "conclusio",
+        "explicacio": "El teorema de Weierstrass garanteix l'existència dels extrems absoluts, però no la unicitat dels punts on s'assoleixen. De fet, amb la parametrització del fragment següent, $F(0)=F(2\\pi/3)=1$, mentre que aquests angles corresponen als punts diferents $(1,0)$ i $(-1/2,\\sqrt3/2)$.",
+        "correccio": "Cal dir únicament que $f|_C$ assoleix un màxim i un mínim absoluts, sense afirmar que s'assoleixen en un únic punt.",
+        "pista": "Què garanteix exactament el teorema de Weierstrass?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La justificació de l’existència dels extrems i tota la parametrització del fragment 2 són correctes. L’únic error és afirmar que cada extrem s’assoleix en un únic punt. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "el teorema de Weierstrass garanteix que $f|_C$ assoleix un màxim i un mínim absoluts, i que cadascun s'assoleix en un únic punt.",
+            "defensa": "Weierstrass garanteix l’existència dels extrems absoluts, però no la unicitat dels punts on s’assoleixen. A més, en aquest cas concret la unicitat és falsa: $f(1,0)=f(-1/2,\\sqrt3/2)=f(-1/2,-\\sqrt3/2)=1$, i anàlogament el valor $-1$ s’assoleix en tres punts. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S’afegeix una conclusió de unicitat que no forma part del teorema de Weierstrass i que és falsa per a aquesta funció sobre la circumferència: tant el màxim com el mínim absoluts s’assoleixen en tres punts diferents."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19721,
+              "input_tokens": 8107,
+              "output_tokens": 1997,
+              "cached_tokens": 7936
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6251,
+              "input_tokens": 6543,
+              "output_tokens": 606,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "el teorema de Weierstrass garanteix que $f|_C$ assoleix un màxim i un mínim absoluts, i que cadascun s'assoleix en un únic punt.",
+                "defensa": "Weierstrass garanteix l’existència dels extrems absoluts, però no la unicitat dels punts on s’assoleixen. A més, en aquest cas concret la unicitat és falsa: $f(1,0)=f(-1/2,\\sqrt3/2)=f(-1/2,-\\sqrt3/2)=1$, i anàlogament el valor $-1$ s’assoleix en tres punts. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S’afegeix una conclusió de unicitat que no forma part del teorema de Weierstrass i que és falsa per a aquesta funció sobre la circumferència: tant el màxim com el mínim absoluts s’assoleixen en tres punts diferents."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Extrems de la funció d'una variable",
+      "pas": "extrems",
+      "fragments": [
+        "Com que $-1\\leq\\cos 3t\\leq1$, el màxim absolut de $F$ és $1$ i el mínim absolut és $-1$. En l'interval $[0,2\\pi)$, $\\cos 3t=1$ equival a $3t=2k\\pi$, de manera que $t\\in\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+        "D'altra banda, $\\cos 3t=-1$ equival a $3t=(2k+1)\\pi$, i això dona $t\\in\\left\\{\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}\\right\\}$. Per tant, aquests són, respectivament, tots els angles on s'assoleixen el màxim $1$ i el mínim $-1$."
+      ],
+      "fragments_errats": [
+        "Com que $-1\\leq\\cos 3t\\leq1$, el màxim absolut de $F$ és $1$ i el mínim absolut és $-1$. En l'interval $[0,2\\pi)$, $\\cos 3t=1$ equival a $3t=2k\\pi$, de manera que $t\\in\\left\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\right\\}$.",
+        "D'altra banda, $\\cos 3t=-1$ equival a $3t=(2k+1)\\pi$, i això dona $t\\in\\left\\{\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}\\right\\}$. Com que $F$ té període $2\\pi/3$, els tres angles de cada llista representen un únic punt de la circumferència."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "els tres angles de cada llista representen un únic punt de la circumferència",
+        "inici": 154,
+        "fi": 230,
+        "tipus": "logica",
+        "explicacio": "La periodicitat de $F(t)=\\cos 3t$ no implica que la parametrització $(\\cos t,\\sin t)$ tingui el mateix període. Per exemple, $t=0$ i $t=2\\pi/3$ donen el mateix valor $F=1$, però representen els punts diferents $(1,0)$ i $(-1/2,\\sqrt3/2)$.",
+        "correccio": "Hauria de dir: «Per tant, aquests són, respectivament, tots els angles on s'assoleixen el màxim $1$ i el mínim $-1$».",
+        "pista": "Quin és el període de $F(t)=\\cos 3t$, i quin és el de la parametrització $(\\cos t,\\sin t)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El càlcul dels valors extrems i de tots els angles on s'assoleixen és correcte. L'únic error és identificar angles separats per $2\\pi/3$ com si representessin el mateix punt de la circumferència. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $F$ té període $2\\pi/3$, els tres angles de cada llista representen un únic punt de la circumferència.",
+            "defensa": "És cert que $F(t)=\\cos 3t$ té període $2\\pi/3$, de manera que els tres angles de cada llista donen el mateix valor de $F$. Tanmateix, els punts de la circumferència venen determinats per la parametrització $(\\cos t,\\sin t)$, que té període $2\\pi$, no $2\\pi/3$. Per exemple, els angles $0$, $2\\pi/3$ i $4\\pi/3$ donen respectivament $(1,0)$, $(-1/2,\\sqrt3/2)$ i $(-1/2,-\\sqrt3/2)$, que són tres punts diferents. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es confon el període de la funció de valors $F(t)$ amb el període de la parametrització de la circumferència. Els tres angles de cada llista produeixen el mateix valor extrem, però corresponen a tres punts diferents de la circumferència; per tant, no es poden identificar com un únic punt."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24220,
+              "input_tokens": 8110,
+              "output_tokens": 2810,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6194,
+              "input_tokens": 6762,
+              "output_tokens": 657,
+              "cached_tokens": 6201
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $-1\\leq\\cos 3t\\leq1$ i $F$ és contínua, la seva imatge és tot l'interval $[-1,1]$",
+                "defensa": "En aquest cas concret, la conclusió és certa: $F(0)=1$ i $F(\\pi/3)=-1$; com que $F$ és contínua, el teorema del valor intermedi implica que pren tots els valors entre $-1$ i $1$. Juntament amb $-1\\leq F(t)\\leq1$, això prova que la imatge és exactament $[-1,1]$. Per tant, la defensa aguanta, però cal explicitar que s'assoleixen els dos extrems.",
+                "com_es_veu": "raonant",
+                "gravetat": "imprecisio",
+                "explicacio": "La continuïtat i la fita $-1\\leq F\\leq1$, per si soles, no impliquen que la imatge sigui tot $[-1,1]$; per exemple, una funció constant satisfaria aquestes dues propietats. Aquí la conclusió és correcta perquè $F$ assoleix $1$ i $-1$, i la continuïtat permet aplicar el teorema del valor intermedi."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («$F$ és contínua, la seva imatge és tot l'interval $[-1,1]$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18714,
+              "input_tokens": 8215,
+              "output_tokens": 2339,
+              "cached_tokens": 7936
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9731,
+              "input_tokens": 6709,
+              "output_tokens": 1014,
+              "cached_tokens": 6201
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquests són, respectivament, tots els angles on s'assoleixen el màxim $1$ i el mínim $-1$.",
+                "defensa": "L'interval $[0,\\frac{2\\pi}{3})$ és un període fonamental de $F$, de manera que $t=0$ i $t=\\frac{\\pi}{3}$ són representants correctes dels angles de màxim i de mínim. Tanmateix, el domini original és $[0,2\\pi]$, i cal traslladar aquests representants per múltiples de $\\frac{2\\pi}{3}$. Això produeix més angles, de manera que la defensa de l'afirmació que els dos angles indicats són \"tots\" no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han trobat només els representants dins d'un període fonamental, però no tots els angles del domini original. En $[0,2\\pi)$, el màxim s'assoleix per $t\\in\\{0,\\frac{2\\pi}{3},\\frac{4\\pi}{3}\\}$ i el mínim per $t\\in\\{\\frac{\\pi}{3},\\pi,\\frac{5\\pi}{3}\\}$. Si es manté el domini tancat $[0,2\\pi]$ de la parametrització, també cal incloure $t=2\\pi$ entre els angles de màxim, tot i que representa el mateix punt de la circumferència que $t=0$."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («per trobar tots els angles n'hi ha prou amb $t\\in[0,\\frac{2\\pi}{3})$») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14821,
+              "input_tokens": 8219,
+              "output_tokens": 1728,
+              "cached_tokens": 7936
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4351,
+              "input_tokens": 6735,
+              "output_tokens": 488,
+              "cached_tokens": 6201
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $F$ té període $2\\pi/3$, els tres angles de cada llista representen un únic punt de la circumferència.",
+                "defensa": "És cert que $F(t)=\\cos 3t$ té període $2\\pi/3$, de manera que els tres angles de cada llista donen el mateix valor de $F$. Tanmateix, els punts de la circumferència venen determinats per la parametrització $(\\cos t,\\sin t)$, que té període $2\\pi$, no $2\\pi/3$. Per exemple, els angles $0$, $2\\pi/3$ i $4\\pi/3$ donen respectivament $(1,0)$, $(-1/2,\\sqrt3/2)$ i $(-1/2,-\\sqrt3/2)$, que són tres punts diferents. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confon el període de la funció de valors $F(t)$ amb el període de la parametrització de la circumferència. Els tres angles de cada llista produeixen el mateix valor extrem, però corresponen a tres punts diferents de la circumferència; per tant, no es poden identificar com un únic punt."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tornar als punts del pla",
+      "pas": "punts",
+      "fragments": [
+        "Substituint els angles del màxim en $(x,y)=(\\cos t,\\sin t)$, obtenim $(1,0)$, $\\left(-\\frac12,\\frac{\\sqrt3}{2}\\right)$ i $\\left(-\\frac12,-\\frac{\\sqrt3}{2}\\right)$. Per tant, el màxim absolut és $1$ i s'assoleix exactament en aquests tres punts.",
+        "Per als angles del mínim obtenim $\\left(\\frac12,\\frac{\\sqrt3}{2}\\right)$, $(-1,0)$ i $\\left(\\frac12,-\\frac{\\sqrt3}{2}\\right)$. Així, el mínim absolut és $-1$ i s'assoleix exactament en aquests tres punts."
+      ],
+      "fragments_errats": [
+        "Substituint els angles del màxim en $(x,y)=(\\cos t,\\sin t)$, obtenim $(1,0)$, $\\left(-\\frac12,\\frac{\\sqrt3}{2}\\right)$ i $\\left(-\\frac12,-\\frac{\\sqrt3}{2}\\right)$. Per tant, el màxim absolut és $1$ i s'assoleix exactament en aquests tres punts.",
+        "Per als angles del mínim obtenim $\\left(\\frac12,\\frac{\\sqrt3}{2}\\right)$, $(-1,0)$ i $\\left(\\frac12,-\\frac{\\sqrt3}{2}\\right)$. Així, el mínim absolut sobre $C$ és $-1$ i, pel teorema de Weierstrass, aquests tres punts són també mínims locals de $f$ a $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "pel teorema de Weierstrass, aquests tres punts són també mínims locals de $f$ a $\\mathbb{R}^2$",
+        "inici": 171,
+        "fi": 265,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Weierstrass només garanteix extrems de la restricció de $f$ al compacte $C$, no extrems locals de $f$ en tot el pla. Si $p$ és un dels tres punts amb $f(p)=-1$, aleshores els punts $q=(1+\\varepsilon)p$, amb $\\varepsilon>0$ petit, són arbitràriament propers a $p$ i, per l'homogeneïtat cúbica, $f(q)=-(1+\\varepsilon)^3<-1$; per tant, $p$ no és un mínim local de $f$ a $\\mathbb{R}^2$.",
+        "correccio": "Hauria de dir: «Així, el mínim absolut és $-1$ i s'assoleix exactament en aquests tres punts.»",
+        "pista": "A quina funció i a quin conjunt s'ha aplicat aquí el teorema de Weierstrass?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La conversió dels angles en punts i la identificació dels màxims i mínims absoluts sobre $C$ són correctes. L'únic error és afirmar que els punts de mínim condicionat són també mínims locals en $\\mathbb{R}^2$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, el mínim absolut sobre $C$ és $-1$ i, pel teorema de Weierstrass, aquests tres punts són també mínims locals de $f$ a $\\mathbb{R}^2$.",
+            "defensa": "El teorema de Weierstrass garanteix l'existència d'extrems absoluts de la restricció $f|_C$, però no permet concloure que siguin extrems locals en l'espai ambient. De fet, si $p$ és qualsevol dels tres punts indicats, llavors $f(p)=-1$ i, per homogeneïtat de grau $3$, $f((1+\\varepsilon)p)=(1+\\varepsilon)^3f(p)=-(1+\\varepsilon)^3<-1=f(p)$ per a tot $\\varepsilon>0$. Com que $(1+\\varepsilon)p$ pot ser arbitràriament pròxim a $p$, aquest punt no és un mínim local de $f$ a $\\mathbb{R}^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Els tres punts són mínims absoluts de $f$ condicionats a la circumferència $C$ i, per tant, mínims locals condicionats, però no són mínims locals de la funció $f$ en $\\mathbb{R}^2$. Weierstrass només assegura l'existència d'extrems sobre el compacte $C$; no converteix els extrems condicionats en extrems lliures."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21968,
+              "input_tokens": 8106,
+              "output_tokens": 2272,
+              "cached_tokens": 7936
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5345,
+              "input_tokens": 6928,
+              "output_tokens": 666,
+              "cached_tokens": 6201
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, el mínim absolut sobre $C$ és $-1$ i, pel teorema de Weierstrass, aquests tres punts són també mínims locals de $f$ a $\\mathbb{R}^2$.",
+                "defensa": "El teorema de Weierstrass garanteix l'existència d'extrems absoluts de la restricció $f|_C$, però no permet concloure que siguin extrems locals en l'espai ambient. De fet, si $p$ és qualsevol dels tres punts indicats, llavors $f(p)=-1$ i, per homogeneïtat de grau $3$, $f((1+\\varepsilon)p)=(1+\\varepsilon)^3f(p)=-(1+\\varepsilon)^3<-1=f(p)$ per a tot $\\varepsilon>0$. Com que $(1+\\varepsilon)p$ pot ser arbitràriament pròxim a $p$, aquest punt no és un mínim local de $f$ a $\\mathbb{R}^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Els tres punts són mínims absoluts de $f$ condicionats a la circumferència $C$ i, per tant, mínims locals condicionats, però no són mínims locals de la funció $f$ en $\\mathbb{R}^2$. Weierstrass només assegura l'existència d'extrems sobre el compacte $C$; no converteix els extrems condicionats en extrems lliures."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Justifica l'existència dels extrems absoluts, parametritza adequadament la circumferència, aplica correctament la identitat de l'angle triple i identifica tots els angles i punts on s'assoleixen el màxim i el mínim absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4858,
+          "input_tokens": 5807,
+          "output_tokens": 721,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1520,
+          "input_tokens": 6205,
+          "output_tokens": 86,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389908.669459
+}

@@ -1,0 +1,207 @@
+{
+  "id": "9be883636a80",
+  "exercici": "t3-18",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les rectes eviten $A$ prop de l'origen",
+      "pas": "rectes_fora",
+      "fragments": [
+        "Fixem una direcció $u=(u_1,u_2)\\neq(0,0)$ i considerem els punts de la recta $(tu_1,tu_2)$. Si $u_2=0$, aquests punts tenen $y=0$ i no pertanyen a $A$; si $u_1=0$, per pertànyer-hi caldria $0<tu_2<0$, que és impossible.",
+        "Si $u_1u_2\\neq0$ i $(tu_1,tu_2)\\in A$, hauríem de tenir $0<tu_2<t^2u_1^2$, i per tant $|u_2|<|t|u_1^2$. Aquesta desigualtat és falsa sempre que $0<|t|<\\frac{|u_2|}{u_1^2}$.",
+        "Així, per a qualsevol direcció $u\\neq0$, existeix un entorn de $t=0$ en què $(tu_1,tu_2)\\notin A$ i, per tant, $f(tu_1,tu_2)=1$."
+      ]
+    },
+    {
+      "titol": "Calcular les direccionals",
+      "pas": "calcular_direccionals",
+      "fragments": [
+        "Com que $(0,0)\\notin A$, tenim $f(0,0)=1$. Per la definició de derivada direccional i pel comportament anterior sobre cada recta, per a tot $u\\neq0$ obtenim $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{1-1}{t}=0$.",
+        "Per tant, existeixen totes les derivades direccionals de $f$ a l'origen i totes valen $0$."
+      ],
+      "fragments_errats": [
+        "Com que $(0,0)\\notin A$, tenim $f(0,0)=1$. Per la definició de derivada direccional i pel comportament anterior sobre cada recta, per a tot $u\\neq0$ obtenim $D_uf(0,0)=\\lim_{t\\to0}\\frac{f(tu_1,tu_2)-f(0,0)}{t}=\\lim_{t\\to0}\\frac{1-1}{t}=0$.",
+        "Per tant, existeixen totes les derivades direccionals de $f$ a l'origen i totes valen $0$; això implica que $f$ és contínua a l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "això implica que $f$ és contínua a l'origen",
+        "inici": 91,
+        "fi": 134,
+        "tipus": "logica",
+        "explicacio": "L'existència de totes les derivades direccionals, encara que coincideixin, només descriu el comportament sobre rectes i no implica continuïtat. En el camí $(x,x^2/2)$, amb $x\\neq0$, es té $f(x,x^2/2)=0$, mentre que $f(0,0)=1$, de manera que $f$ no és contínua a l'origen.",
+        "correccio": "Cal concloure únicament que existeixen totes les derivades direccionals de $f$ a l'origen i que totes valen $0$.",
+        "pista": "Calcula el valor de $f$ sobre el camí $y=x^2/2$ i compara el seu límit amb $f(0,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de totes les derivades direccionals és correcte. L'únic error és concloure'n que la funció és contínua a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "això implica que $f$ és contínua a l'origen.",
+            "defensa": "Es podria intentar defensar la conclusió a partir del fet que totes les derivades direccionals existeixen i valen el mateix, però això només controla $f$ sobre rectes. En aquest cas concret, pel camí $(x,x^2/2)$ amb $x\\neq0$ es té $0<x^2/2<x^2$, de manera que $(x,x^2/2)\\in A$ i $f(x,x^2/2)=0$, mentre que $f(0,0)=1$. Per tant, $f$ no és contínua a l'origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'existència de totes les derivades direccionals, encara que totes valguin $0$, no implica la continuïtat. De fet, aquesta mateixa funció és discontínua a l'origen, perquè al llarg del camí $y=x^2/2$ pren constantment el valor $0$ fora de l'origen, però a l'origen val $1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20894,
+              "input_tokens": 7118,
+              "output_tokens": 2266,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (197 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10580,
+              "input_tokens": 7181,
+              "output_tokens": 1275,
+              "cached_tokens": 6962
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3808,
+              "input_tokens": 5377,
+              "output_tokens": 423,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "això implica que $f$ és contínua a l'origen.",
+                "defensa": "Es podria intentar defensar la conclusió a partir del fet que totes les derivades direccionals existeixen i valen el mateix, però això només controla $f$ sobre rectes. En aquest cas concret, pel camí $(x,x^2/2)$ amb $x\\neq0$ es té $0<x^2/2<x^2$, de manera que $(x,x^2/2)\\in A$ i $f(x,x^2/2)=0$, mentre que $f(0,0)=1$. Per tant, $f$ no és contínua a l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'existència de totes les derivades direccionals, encara que totes valguin $0$, no implica la continuïtat. De fet, aquesta mateixa funció és discontínua a l'origen, perquè al llarg del camí $y=x^2/2$ pren constantment el valor $0$ fora de l'origen, però a l'origen val $1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Quina hauria de ser la diferencial",
+      "pas": "candidat_diferencial",
+      "fragments": [
+        "Suposem que $f$ fos diferenciable a $(0,0)$. Per la Proposició 9 del Tema 3, hauria de complir-se $D_uf(0,0)=Df(0,0)u$ per a tot $u\\neq0$.",
+        "Com que totes les derivades direccionals són nul·les, l'aplicació lineal $Df(0,0)$ s'hauria d'anul·lar sobre tots els vectors i, en conseqüència, seria $Df(0,0)=0$.",
+        "Així, la definició de diferenciabilitat exigiria que $\\lim_{(x,y)\\to(0,0)}\\frac{|f(x,y)-1|}{\\sqrt{x^2+y^2}}=0$."
+      ]
+    },
+    {
+      "titol": "Un camí dins de $A$",
+      "pas": "cami_dins_A",
+      "fragments": [
+        "Considerem el camí $y=\\frac{x^2}{2}$ amb $x\\neq0$. Com que $0<\\frac{x^2}{2}<x^2$, tots els seus punts pertanyen a $A$ i, per tant, $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "Sobre aquest camí, el quocient de diferenciabilitat és $\\frac{\\left|f\\left(x,\\frac{x^2}{2}\\right)-1\\right|}{\\left\\|\\left(x,\\frac{x^2}{2}\\right)\\right\\|}=\\frac{1}{\\sqrt{x^2+\\frac{x^4}{4}}}=\\frac{1}{|x|\\sqrt{1+\\frac{x^2}{4}}}\\longrightarrow+\\infty$ quan $x\\to0$.",
+        "Aquest quocient no tendeix a $0$, de manera que no es compleix la definició de diferenciabilitat. Per tant, malgrat que totes les derivades direccionals a l'origen existeixen i valen $0$, $f$ no és diferenciable en $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Considerem el camí $y=\\frac{x^2}{2}$ amb $x\\neq0$. Com que $0<\\frac{x^2}{2}<x^2$, tots els seus punts pertanyen a $A$ i, per tant, $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "Sobre aquest camí, el quocient de diferenciabilitat és $\\frac{\\left|f\\left(x,\\frac{x^2}{2}\\right)-1\\right|}{\\left\\|\\left(x,\\frac{x^2}{2}\\right)\\right\\|}=\\frac{1}{\\sqrt{x^2+\\frac{x^4}{4}}}=\\frac{1}{|x|\\sqrt{1+\\frac{x^2}{4}}}\\longrightarrow+\\infty$ quan $x\\to0$.",
+        "El quocient tendeix a $+\\infty$ quan $(x,y)\\to(0,0)$, de manera que no es compleix la definició de diferenciabilitat. Per tant, malgrat que totes les derivades direccionals a l'origen existeixen i valen $0$, $f$ no és diferenciable en $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 11,
+        "cita": "El quocient tendeix a $+\\infty$ quan $(x,y)\\to(0,0)$",
+        "inici": 0,
+        "fi": 52,
+        "tipus": "conclusio",
+        "explicacio": "El càlcul només mostra que el quocient tendeix a $+\\infty$ sobre el camí $y=x^2/2$, no quan $(x,y)$ s'acosta arbitràriament a l'origen. Sobre $y=0$ tenim $f(x,0)=1$ i el quocient val $0$, de manera que el límit global no és $+\\infty$.",
+        "correccio": "Cal dir que, com que sobre el camí $y=x^2/2$ el quocient no tendeix a $0$, el límit exigit per la definició de diferenciabilitat no pot ser $0$.",
+        "pista": "Quin valor pren el quocient de diferenciabilitat sobre el camí $y=0$ amb $x\\neq0$, i com es compara amb el valor obtingut sobre $y=x^2/2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció del camí i el càlcul del quocient són correctes, i la conclusió final que $f$ no és diferenciable també és correcta. Només cal substituir l'afirmació d'un límit global igual a $+\\infty$ per l'afirmació que, al llarg del camí considerat, el quocient tendeix a $+\\infty$ i, per això, el límit global no pot ser $0$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "El quocient tendeix a $+\\infty$ quan $(x,y)\\to(0,0)$",
+            "defensa": "El fragment 2 només prova la tendència a $+\\infty$ al llarg del camí $y=x^2/2$. No es pot estendre a tots els camins: per exemple, sobre $y=0$ tenim $f(x,0)=1$ i el quocient és $0$ per a tot $x\\neq0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que el quocient tingui límit global $+\\infty$ quan $(x,y)\\to(0,0)$, ja que val $0$ sobre camins continguts en $A^c$, com ara $y=0$. El que sí que s'ha demostrat és que tendeix a $+\\infty$ al llarg de $y=x^2/2$; això basta per concloure que el límit global no és $0$ i, per tant, que $f$ no és diferenciable."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25453,
+              "input_tokens": 7124,
+              "output_tokens": 3036,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4638,
+              "input_tokens": 5814,
+              "output_tokens": 519,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "El quocient tendeix a $+\\infty$ quan $(x,y)\\to(0,0)$",
+                "defensa": "El fragment 2 només prova la tendència a $+\\infty$ al llarg del camí $y=x^2/2$. No es pot estendre a tots els camins: per exemple, sobre $y=0$ tenim $f(x,0)=1$ i el quocient és $0$ per a tot $x\\neq0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que el quocient tingui límit global $+\\infty$ quan $(x,y)\\to(0,0)$, ja que val $0$ sobre camins continguts en $A^c$, com ara $y=0$. El que sí que s'ha demostrat és que tendeix a $+\\infty$ al llarg de $y=x^2/2$; això basta per concloure que el límit global no és $0$ i, per tant, que $f$ no és diferenciable."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica que cada recta per l'origen evita $A$ en un entorn de l'origen, calcula correctament totes les derivades direccionals com a $0$ i demostra la no diferenciabilitat mitjançant el camí $y=\\frac{x^2}{2}$, sobre el qual el quocient de diferenciabilitat tendeix a $+\\infty$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6081,
+          "input_tokens": 4510,
+          "output_tokens": 1010,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1695,
+          "input_tokens": 5116,
+          "output_tokens": 115,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411620.5557568
+}

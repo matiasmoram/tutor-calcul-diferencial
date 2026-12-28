@@ -1,0 +1,267 @@
+{
+  "id": "0b7ea3a3681e",
+  "exercici": "t6-6",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Les corbes no es tallen",
+      "pas": "no_es_tallen",
+      "fragments": [
+        "Per a qualsevol punt $(x,y)$ de l’el·lipse $E=\\{(x,y):x^2+4y^2=4\\}$, tenim $|x|\\leq 2$ i $|y|\\leq 1$. Així, $x+y\\leq 3<4$, de manera que l’el·lipse i la recta no es tallen.",
+        "El conjunt $E$ és tancat i fitat i, pel teorema de Heine-Borel, és compacte. Com que la distància d’un punt $(x,y)$ a la recta $x+y=4$ és $\\frac{|x+y-4|}{\\sqrt2}$, el teorema de Weierstrass garanteix que aquesta funció contínua assoleix un mínim sobre $E$.",
+        "Com que $x+y<4$ a tota l’el·lipse, podem eliminar el valor absolut i escriure la distància com $\\frac{4-(x+y)}{\\sqrt2}$. Per tant, cal maximitzar $x+y$ sobre $E$."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol punt $(x,y)$ de l’el·lipse $E=\\{(x,y):x^2+4y^2=4\\}$, tenim $|x|\\leq 2$ i $|y|\\leq 1$. Per Cauchy-Schwarz, $x+y\\leq \\sqrt{x^2+4y^2}=2<4$, de manera que l’el·lipse i la recta no es tallen.",
+        "El conjunt $E$ és tancat i fitat i, pel teorema de Heine-Borel, és compacte. Com que la distància d’un punt $(x,y)$ a la recta $x+y=4$ és $\\frac{|x+y-4|}{\\sqrt2}$, el teorema de Weierstrass garanteix que aquesta funció contínua assoleix un mínim sobre $E$.",
+        "Com que $x+y<4$ a tota l’el·lipse, podem eliminar el valor absolut i escriure la distància com $\\frac{4-(x+y)}{\\sqrt2}$. Per tant, la distància és com a mínim $\\sqrt2$ i cal maximitzar $x+y$ sobre $E$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "Per Cauchy-Schwarz, $x+y\\leq \\sqrt{x^2+4y^2}=2<4$",
+        "inici": 102,
+        "fi": 151,
+        "tipus": "desigualtat",
+        "explicacio": "Aquesta aplicació de Cauchy-Schwarz no té en compte el pes diferent de $y$ en $x^2+4y^2$. De fet, $P=(4/\\sqrt5,1/\\sqrt5)$ pertany a $E$ i compleix $x+y=\\sqrt5>2$, de manera que tampoc és certa la cota inferior $d\\geq\\sqrt2$.",
+        "correccio": "Cal dir $x+y\\leq3<4$ a partir de les cotes coordenades. Alternativament, Cauchy-Schwarz aplicat a $(x,2y)\\cdot(1,1/2)$ dona la cota correcta $x+y\\leq\\sqrt5<4$; després només cal afirmar que s’ha de maximitzar $x+y$ sobre $E$.",
+        "pista": "A quins dos vectors s'aplica la desigualtat de Cauchy-Schwarz, i quina norma té cadascun?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'argument de compacitat, existència del mínim, eliminació del valor absolut i reducció a maximitzar $x+y$ és correcte. L'error és l'aplicació de Cauchy-Schwarz, que produeix una fita falsa i, com a conseqüència, una cota inferior falsa per a la distància. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per Cauchy-Schwarz, $x+y\\leq \\sqrt{x^2+4y^2}=2<4$",
+            "defensa": "Aplicada correctament, Cauchy-Schwarz dona $x+y=(x,2y)\\cdot(1,\\frac12)\\leq\\sqrt{x^2+4y^2}\\sqrt{1+\\frac14}=\\sqrt5$, no pas $2$. De fet, el punt $(\\frac4{\\sqrt5},\\frac1{\\sqrt5})\\in E$ compleix $x+y=\\sqrt5>2$. La conclusió que $x+y<4$ i que les corbes no es tallen sí que és certa, perquè $x+y\\leq\\sqrt5<4$ (o, més elementalment, $x+y\\leq3<4$), però la desigualtat escrita és falsa. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha omès el factor $\\sqrt5/2$ en aplicar Cauchy-Schwarz. La fita correcta obtinguda així és $x+y\\leq\\sqrt5$, no $x+y\\leq2$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, la distància és com a mínim $\\sqrt2$",
+            "defensa": "Si fos certa la fita anterior $x+y\\leq2$, aleshores $\\frac{4-(x+y)}{\\sqrt2}\\geq\\frac2{\\sqrt2}=\\sqrt2$, de manera que el pas estaria ben deduït. Tanmateix, aquesta fita prové de l'error del fragment 1. En realitat, al punt $(\\frac4{\\sqrt5},\\frac1{\\sqrt5})$ la distància a la recta és $\\frac{4-\\sqrt5}{\\sqrt2}<\\sqrt2$. La defensa només aguanta sota la premissa errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La cota inferior $\\sqrt2$ hereta la desigualtat falsa $x+y\\leq2$ del fragment 1 i és falsa. La distància mínima correcta és $\\frac{4-\\sqrt5}{\\sqrt2}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32331,
+              "input_tokens": 5338,
+              "output_tokens": 3396,
+              "cached_tokens": 5171
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7379,
+              "input_tokens": 3676,
+              "output_tokens": 926,
+              "cached_tokens": 3321
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per Cauchy-Schwarz, $x+y\\leq \\sqrt{x^2+4y^2}=2<4$",
+                "defensa": "Aplicada correctament, Cauchy-Schwarz dona $x+y=(x,2y)\\cdot(1,\\frac12)\\leq\\sqrt{x^2+4y^2}\\sqrt{1+\\frac14}=\\sqrt5$, no pas $2$. De fet, el punt $(\\frac4{\\sqrt5},\\frac1{\\sqrt5})\\in E$ compleix $x+y=\\sqrt5>2$. La conclusió que $x+y<4$ i que les corbes no es tallen sí que és certa, perquè $x+y\\leq\\sqrt5<4$ (o, més elementalment, $x+y\\leq3<4$), però la desigualtat escrita és falsa. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha omès el factor $\\sqrt5/2$ en aplicar Cauchy-Schwarz. La fita correcta obtinguda així és $x+y\\leq\\sqrt5$, no $x+y\\leq2$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, la distància és com a mínim $\\sqrt2$",
+                "defensa": "Si fos certa la fita anterior $x+y\\leq2$, aleshores $\\frac{4-(x+y)}{\\sqrt2}\\geq\\frac2{\\sqrt2}=\\sqrt2$, de manera que el pas estaria ben deduït. Tanmateix, aquesta fita prové de l'error del fragment 1. En realitat, al punt $(\\frac4{\\sqrt5},\\frac1{\\sqrt5})$ la distància a la recta és $\\frac{4-\\sqrt5}{\\sqrt2}<\\sqrt2$. La defensa només aguanta sota la premissa errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La cota inferior $\\sqrt2$ hereta la desigualtat falsa $x+y\\leq2$ del fragment 1 i és falsa. La distància mínima correcta és $\\frac{4-\\sqrt5}{\\sqrt2}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Extrems de $x+y$ sobre l'el·lipse",
+      "pas": "maxim_suma",
+      "fragments": [
+        "Considerem $f(x,y)=x+y$ amb la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi(x,y)=(2x,8y)\\neq(0,0)$ sobre $E$, podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "Les equacions de Lagrange són $(1,1)=\\lambda(2x,8y)$, és a dir, $1=2\\lambda x$ i $1=8\\lambda y$. Comparant-les obtenim $x=4y$.",
+        "Substituint-ho en la restricció resulta $16y^2+4y^2=4$, de manera que $y=\\pm\\frac{1}{\\sqrt5}$ i $x=\\pm\\frac{4}{\\sqrt5}$, amb signes iguals. Els valors de $x+y$ són $\\pm\\sqrt5$; per tant, el màxim és $\\sqrt5$, assolit a $\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$."
+      ],
+      "fragments_errats": [
+        "Considerem $f(x,y)=x+y$ amb la restricció $\\Phi(x,y)=x^2+4y^2-4=0$. Com que $\\nabla\\Phi(x,y)=(2x,8y)\\neq(0,0)$ sobre $E$, podem aplicar el teorema dels multiplicadors de Lagrange.",
+        "Les equacions de Lagrange són $(1,1)=\\lambda(2x,8y)$, és a dir, $1=2\\lambda x$ i $1=8\\lambda y$. Comparant-les obtenim $x=4y$.",
+        "Substituint-ho en la restricció resulta $16y^2+4y^2=4$, de manera que $y=\\pm\\frac{1}{\\sqrt5}$ i $x=\\pm\\frac{4}{\\sqrt5}$, amb signes iguals. Els valors de $x+y$ són $\\pm\\sqrt5$; per tant, el màxim és $\\sqrt5$, assolit a $\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, que és també un màxim local de $f$ en $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "també un màxim local de $f$ en $\\mathbb{R}^2$",
+        "inici": 276,
+        "fi": 321,
+        "tipus": "conclusio",
+        "explicacio": "El càlcul de Lagrange només permet concloure que el punt és un màxim de $f$ restringida a l’el·lipse, no pas en tot $\\mathbb{R}^2$. En efecte, si $P=(4/\\sqrt5,1/\\sqrt5)$ i $h>0$, el punt $P+(h,0)$ és arbitràriament proper a $P$ i compleix $f(P+(h,0))=f(P)+h>f(P)$.",
+        "correccio": "Cal dir que el màxim de $f$ condicionat a $E$ és $\\sqrt5$, assolit a $\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, sense afirmar que sigui un màxim local en l’espai ambient.",
+        "pista": "Amb quins punts cal comparar el valor de $f$ per justificar cada afirmació sobre el punt trobat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El procediment de Lagrange, els punts candidats i el valor màxim condicionat $\\sqrt5$ són correctes. L’únic error és afirmar que el punt també és un màxim local sense restriccions en $\\mathbb{R}^2$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "que és també un màxim local de $f$ en $\\mathbb{R}^2$",
+            "defensa": "Es podria defensar si es referís a un màxim local condicionat a l’el·lipse, però l’afirmació especifica $\\mathbb{R}^2$. En el punt $p=\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, per a qualsevol $\\varepsilon>0$, el punt $p+(\\varepsilon,0)$ és arbitràriament proper a $p$ i satisfà $f(p+(\\varepsilon,0))=f(p)+\\varepsilon>f(p)$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El punt trobat és un màxim global —i, per tant, local— de la restricció de $f$ a l’el·lipse, però no és un màxim local de $f(x,y)=x+y$ en $\\mathbb{R}^2$. De fet, una funció lineal no constant no té màxims locals en $\\mathbb{R}^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10551,
+              "input_tokens": 5344,
+              "output_tokens": 1122,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4763,
+              "input_tokens": 3926,
+              "output_tokens": 511,
+              "cached_tokens": 3321
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "que és també un màxim local de $f$ en $\\mathbb{R}^2$",
+                "defensa": "Es podria defensar si es referís a un màxim local condicionat a l’el·lipse, però l’afirmació especifica $\\mathbb{R}^2$. En el punt $p=\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, per a qualsevol $\\varepsilon>0$, el punt $p+(\\varepsilon,0)$ és arbitràriament proper a $p$ i satisfà $f(p+(\\varepsilon,0))=f(p)+\\varepsilon>f(p)$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El punt trobat és un màxim global —i, per tant, local— de la restricció de $f$ a l’el·lipse, però no és un màxim local de $f(x,y)=x+y$ en $\\mathbb{R}^2$. De fet, una funció lineal no constant no té màxims locals en $\\mathbb{R}^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la distància",
+      "pas": "distancia",
+      "fragments": [
+        "Substituint el màxim de $x+y$ en la fórmula anterior, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}{2}\\approx1.25$.",
+        "Si $P=\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, el peu de la perpendicular sobre la recta té la forma $Q=P+t(1,1)$. Imposant que $Q$ compleixi $x+y=4$, resulta $\\sqrt5+2t=4$ i, per tant, $t=\\frac{4-\\sqrt5}{2}$.",
+        "Així, la distància és $d=\\frac{4-\\sqrt5}{\\sqrt2}$ i s’assoleix entre $P$ i $Q=\\left(\\frac{4}{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac{1}{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$."
+      ],
+      "fragments_errats": [
+        "Substituint el màxim de $x+y$ en la fórmula anterior, obtenim $d=\\frac{4-\\sqrt5}{\\sqrt2}=\\frac{4\\sqrt2-\\sqrt{10}}{2}\\approx1.25$.",
+        "Si $P=\\left(\\frac{4}{\\sqrt5},\\frac{1}{\\sqrt5}\\right)$, per Cauchy-Schwarz, tot $R$ de la recta compleix $\\|R-P\\|\\leq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$; per tant, el punt més proper té la forma $Q=P+t(1,1)$. Imposant que $Q$ compleixi $x+y=4$, resulta $\\sqrt5+2t=4$ i, per tant, $t=\\frac{4-\\sqrt5}{2}$.",
+        "Així, la distància és $d=\\frac{4-\\sqrt5}{\\sqrt2}$ i s’assoleix entre $P$ i $Q=\\left(\\frac{4}{\\sqrt5}+\\frac{4-\\sqrt5}{2},\\frac{1}{\\sqrt5}+\\frac{4-\\sqrt5}{2}\\right)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "tot $R$ de la recta compleix $\\|R-P\\|\\leq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$",
+        "inici": 75,
+        "fi": 149,
+        "tipus": "desigualtat",
+        "explicacio": "Cauchy-Schwarz dona $|(R-P)\\cdot(1,1)|\\leq\\sqrt2\\,\\|R-P\\|$, de manera que la desigualtat escrita té el sentit contrari. A més, per a tot $R$ de la recta, $(R-P)\\cdot(1,1)=4-\\sqrt5$; per tant, s'obté una fita inferior per a $\\|R-P\\|$, amb igualtat quan $R-P$ és paral·lel a $(1,1)$.",
+        "correccio": "Cal escriure $\\|R-P\\|\\geq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}=\\frac{4-\\sqrt5}{\\sqrt2}$; la igualtat s'assoleix quan el punt més proper té la forma $Q=P+t(1,1)$.",
+        "pista": "Escriu la desigualtat de Cauchy-Schwarz per als vectors $R-P$ i $(1,1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El valor de la distància i els punts $P$ i $Q$ són correctes. L'únic problema és la desigualtat invertida i, consegüentment, la justificació incorrecta del peu perpendicular al fragment 2; corregint-ne el sentit, l'argument queda complet. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per Cauchy-Schwarz, tot $R$ de la recta compleix $\\|R-P\\|\\leq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$; per tant, el punt més proper té la forma $Q=P+t(1,1)$",
+            "defensa": "Cauchy-Schwarz dona $|(R-P)\\cdot(1,1)|\\leq\\|R-P\\|\\sqrt2$, és a dir, $\\|R-P\\|\\geq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$, amb la desigualtat en el sentit contrari. Concretament, qualsevol punt de la recta es pot escriure com $R=Q+s(1,-1)$, on $Q=P+t(1,1)$ és el peu perpendicular. Aleshores $\\|R-P\\|^2=2t^2+2s^2$, mentre que el membre dret al quadrat és $2t^2$; per a $s\\neq0$, la desigualtat escrita és falsa. La defensa no aguanta. Amb el signe correcte, la igualtat es dona precisament quan $R-P$ és paral·lel a $(1,1)$, i així sí que es justifica la forma de $Q$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La desigualtat de Cauchy-Schwarz està invertida. A més, la conclusió sobre la forma del punt més proper no se segueix de la desigualtat escrita. Cal usar $\\|R-P\\|\\geq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$ i observar que, com que $R$ és a la recta, el numerador és constant; el mínim s'assoleix en el cas d'igualtat, quan $R-P$ és paral·lel al vector normal $(1,1)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29346,
+              "input_tokens": 5335,
+              "output_tokens": 2988,
+              "cached_tokens": 5171
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6729,
+              "input_tokens": 4173,
+              "output_tokens": 740,
+              "cached_tokens": 3321
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per Cauchy-Schwarz, tot $R$ de la recta compleix $\\|R-P\\|\\leq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$; per tant, el punt més proper té la forma $Q=P+t(1,1)$",
+                "defensa": "Cauchy-Schwarz dona $|(R-P)\\cdot(1,1)|\\leq\\|R-P\\|\\sqrt2$, és a dir, $\\|R-P\\|\\geq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$, amb la desigualtat en el sentit contrari. Concretament, qualsevol punt de la recta es pot escriure com $R=Q+s(1,-1)$, on $Q=P+t(1,1)$ és el peu perpendicular. Aleshores $\\|R-P\\|^2=2t^2+2s^2$, mentre que el membre dret al quadrat és $2t^2$; per a $s\\neq0$, la desigualtat escrita és falsa. La defensa no aguanta. Amb el signe correcte, la igualtat es dona precisament quan $R-P$ és paral·lel a $(1,1)$, i així sí que es justifica la forma de $Q$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La desigualtat de Cauchy-Schwarz està invertida. A més, la conclusió sobre la forma del punt més proper no se segueix de la desigualtat escrita. Cal usar $\\|R-P\\|\\geq\\frac{|(R-P)\\cdot(1,1)|}{\\sqrt2}$ i observar que, com que $R$ és a la recta, el numerador és constant; el mínim s'assoleix en el cas d'igualtat, quan $R-P$ és paral·lel al vector normal $(1,1)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Es comprova que les corbes no es tallen, es justifica l’existència del mínim, es redueix el problema a maximitzar $x+y$ sobre l’el·lipse, s’aplica correctament el mètode de Lagrange i es calculen tant la distància mínima com els punts on s’assoleix.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8237,
+          "input_tokens": 2928,
+          "output_tokens": 1189,
+          "cached_tokens": 2925
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1668,
+          "input_tokens": 3443,
+          "output_tokens": 103,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798390008.652651
+}

@@ -11,17 +11,21 @@ from core.shared.domain.ids import TheoryItemId
 from core.tutoring.domain.values.plan import Plan
 from core.tutoring.domain.values.session_state import SessionState
 
+# One side of a fraction typed with a slash: a number, a letter with its power, a root or a parenthesis. What goes on
+# after it (x/2^3, 9/8.5, a date) is another value, so it is left as typed.
+_SIDE = r"(\d+|[A-Za-z](?:\^(?:\d|\{\d+\}))?|\\sqrt\s*(?:\d|\{[^{}]*\})|\([^()]*\))"
+_SLASH_FRACTION = re.compile(rf"(?<![\w}}^./]){_SIDE}\s*/\s*{_SIDE}(?!\s*[\^!/_({{]|\w|[.,]\d)")
+
 
 def with_leak_gates(ex: Exercise, plan: Plan, after: SessionState, student_texts: Sequence[str]) -> Plan:
-    """`after`: the state this turn leads to."""
+    """`after`: the state this turn leads to. What a higher level already told the student is not a leak."""
     allow_result = plan.may_state_result or after.result_confirmed
     opened = [*after.completed, *after.shown]
+    level = max(plan.hint_level, after.level_per_step.get(plan.target_step or "", 0))
     return plan.model_copy(
         update={
-            "forbidden_patterns": _forbidden_patterns(
-                ex, plan.target_step, plan.hint_level, allow_result, opened, student_texts
-            ),
-            "forbidden_texts": _forbidden_texts(ex, plan.target_step, plan.hint_level, allow_result, opened),
+            "forbidden_patterns": _forbidden_patterns(ex, plan.target_step, level, allow_result, opened, student_texts),
+            "forbidden_texts": _forbidden_texts(ex, plan.target_step, level, allow_result, opened),
         }
     )
 
@@ -60,7 +64,16 @@ def _allowed_texts(
         texts.append(ex.step(target).detail)
     if allow_result:
         texts.append(ex.result.value)
-    return [*texts, *student_texts]
+    return [*texts, *student_texts, *map(_with_latex_fractions, student_texts)]
+
+
+def _with_latex_fractions(text: str) -> str:
+    """The student types 9/8 and the tutor writes \\frac{9}{8}: repeating it gives nothing away."""
+    return _SLASH_FRACTION.sub(lambda m: rf"\frac{{{_unwrapped(m[1])}}}{{{_unwrapped(m[2])}}}", text)
+
+
+def _unwrapped(side: str) -> str:
+    return side[1:-1] if side.startswith("(") else side
 
 
 def _forbidden_texts(
@@ -80,10 +93,14 @@ def allowed_content(ex: Exercise, plan: Plan, completed: Sequence[str], shown: S
     parts: list[str] = []
     done = [ex.step(s) for s in dict.fromkeys([*completed, *shown])]
     if done:
-        parts.append("Passos que l'alumne JA té resolts (pots referir-t'hi):")
+        # A closing opens the whole solution, whoever did each step.
+        closing = plan.action == "tancar"
+        parts.append("Passos de la solució:" if closing else "Passos que l'alumne JA té resolts (pots referir-t'hi):")
         parts += [f"  - {s.title}: {s.detail}" for s in done]
-    # A concept is explained in general: with the next step in sight, the writer steers the answer to it.
-    if plan.target_step and plan.action != "explicar_concepte":
+    # To a student on track the question is answered with what they wrote: with the next step in sight, the writer steers
+    # the answer to it.
+    answers_only = plan.action == "explicar_concepte" and plan.hint_level == 0
+    if plan.target_step and not answers_only:
         s = ex.step(plan.target_step)
         parts.append(f"PAS OBJECTIU: {s.title}")
         if plan.hint_level >= 1:
@@ -101,8 +118,10 @@ def allowed_content(ex: Exercise, plan: Plan, completed: Sequence[str], shown: S
     return "\n".join(parts) if parts else "(cap contingut de la solució)"
 
 
-def allowed_theory(course: Course, ex: Exercise, plan: Plan, completed: Sequence[str]) -> list[TheoryItem]:
-    """Theory items the reply stage may see and cite this turn.
+def allowed_theory(
+    course: Course, ex: Exercise, plan: Plan, completed: Sequence[str], reached: int = 0
+) -> list[TheoryItem]:
+    """Theory items the reply stage may see and cite this turn. `reached`: the hint level already given on the step.
 
     Naming a theorem names the strategy, so a step's theory follows the same gate as its idea (hint level >= 2).
     Items that solve this very exercise are never included."""
@@ -111,7 +130,7 @@ def allowed_theory(course: Course, ex: Exercise, plan: Plan, completed: Sequence
         refs += [r for s in ex.steps for r in s.theory]
     else:
         refs += [r for s in completed for r in ex.step(s).theory]
-        if plan.target_step and plan.hint_level >= 2:
+        if plan.target_step and max(plan.hint_level, reached) >= 2:
             refs += ex.step(plan.target_step).theory
     refs += [TheoryRef(t) for t in plan.extra_theory]
     reserved = course.reserved_ids(ex)

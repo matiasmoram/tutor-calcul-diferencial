@@ -1,0 +1,441 @@
+{
+  "id": "be2b9bc238c1",
+  "font": "T2.29",
+  "tema": 2,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $d$ i $\\rho$ distàncies equivalents sobre un conjunt $M$, i siguin $d'$ i $\\sigma$ distàncies equivalents sobre un conjunt $N$. Si $K\\subseteq M$ és compacte respecte de $d$ i $f:(K,d)\\to(N,d')$ és contínua, aleshores $f:(K,\\rho)\\to(N,\\sigma)$ és uniformement contínua.",
+      "veredicte": "cert",
+      "concepte": "Canvi de distàncies",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $d$ i $\\rho$ són equivalents, la identitat $\\operatorname{Id}:(M,d)\\to(M,\\rho)$ és un homeomorfisme. Per tant, $K$ també és compacte respecte de $\\rho$. L'equivalència de les dues parelles de distàncies implica que $f:(K,\\rho)\\to(N,\\sigma)$ continua essent contínua, ja que és composició de $f:(K,d)\\to(N,d')$ amb les identitats contínues corresponents. Aplicant Heine–Cantor al domini compacte $(K,\\rho)$, obtenim que aquesta funció és uniformement contínua.",
+      "idees_clau": [
+        "les distàncies equivalents determinen la mateixa topologia",
+        "la compacitat es conserva per homeomorfismes",
+        "la continuïtat de $f$ es conserva en canviar per distàncies equivalents",
+        "Heine–Cantor s'aplica a $(K,\\rho)$"
+      ],
+      "pista": "Quines de les propietats implicades depenen només dels oberts, i quina propietat addicional s'obté sobre un domini compacte?",
+      "teoria": [
+        "T2.19",
+        "T2.21",
+        "T2.29",
+        "T2.39"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Les equivalències de distàncies fan que les identitats corresponents siguin homeomorfismes; per tant, $K$ també és compacte per a $\\rho$ i $f:(K,\\rho)\\to(N,\\sigma)$ és contínua. Pel teorema de Heine–Cantor, és uniformement contínua.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $K\\subseteq\\mathbb{R}$ un conjunt fitat, amb la distància euclidiana induïda. Si $f:K\\to\\mathbb{R}$ és contínua i fitada, aleshores $f$ és uniformement contínua.",
+      "veredicte": "fals",
+      "concepte": "Compacitat i uniformitat",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $K=(0,1]$ i $f(x)=\\sin(1/x)$. La funció és contínua i fitada, però no és uniformement contínua.",
+      "resolucio": "El conjunt $K=(0,1]$ és fitat però no compacte. La funció $f(x)=\\sin(1/x)$ és contínua en $K$ i compleix $|f(x)|\\leq1$. Per a $n\\geq1$, posem $x_n=\\frac{2}{\\pi(4n+1)}$ i $y_n=\\frac{2}{\\pi(4n+3)}$. Aleshores $x_n,y_n\\in K$, $|x_n-y_n|\\to0$, però $f(x_n)=\\sin(2\\pi n+\\pi/2)=1$ i $f(y_n)=\\sin(2\\pi n+3\\pi/2)=-1$. Per tant, $|f(x_n)-f(y_n)|=2$ per a tot $n$, cosa incompatible amb la continuïtat uniforme.",
+      "idees_clau": [
+        "$K$ és fitat però no compacte",
+        "$f$ és contínua i té imatge dins de $[-1,1]$",
+        "les successions $x_n$ i $y_n$ s'apropen entre si",
+        "les imatges romanen a distància $2$"
+      ],
+      "pista": "Quines hipòtesis del teorema de Heine-Cantor es compleixen aquí? Com es comporten els parells de punts propers a la vora de $K$?",
+      "teoria": [
+        "T2.25",
+        "T2.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La distància entre les dues successions tendeix a zero",
+          "tipus": "limit",
+          "expressio": "Abs(2/(pi*(4*n+1))-2/(pi*(4*n+3)))",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $K=(0,1)$ i $f(x)=\\sin(1/x)$, que és contínua i fitada. Prenent $x_n=1/(2\\pi n+\\pi/2)$ i $y_n=1/(2\\pi n+3\\pi/2)$, tenim $|x_n-y_n|\\to0$ però $|f(x_n)-f(y_n)|=2$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Tota funció contínua $f:\\mathbb{R}\\to\\mathbb{R}$, considerant en ambdós espais la distància euclidiana, és uniformement contínua.",
+      "veredicte": "fals",
+      "concepte": "Compacitat del domini",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "La funció $f(x)=x^2$ és contínua a $\\mathbb{R}$, però no és uniformement contínua: per a $x_n=n$ i $y_n=n+1/n$, la distància entre els punts tendeix a $0$ mentre que $|f(y_n)-f(x_n)|\\to2$.",
+      "resolucio": "Prenem $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=x^2$, que és contínua. Siguin $x_n=n$ i $y_n=n+1/n$. Aleshores $|y_n-x_n|=1/n\\to0$, però $|f(y_n)-f(x_n)|=(n+1/n)^2-n^2=2+1/n^2\\to2$. Si $f$ fos uniformement contínua, per a $\\epsilon=1$ existiria $\\delta>0$ que controlaria simultàniament tots els parells de punts. Per a $n$ prou gran tindríem $|y_n-x_n|<\\delta$ però $|f(y_n)-f(x_n)|>1$, contradicció. El domini $\\mathbb{R}$ no és compacte, de manera que Heine–Cantor no és aplicable.",
+      "idees_clau": [
+        "$f(x)=x^2$ és contínua a $\\mathbb{R}$.",
+        "Els punts $n$ i $n+1/n$ s'apropen entre si.",
+        "Les seves imatges romanen separades per una quantitat que tendeix a $2$."
+      ],
+      "pista": "En la definició de continuïtat uniforme, de què pot dependre $\\delta$?",
+      "teoria": [
+        "T2.25",
+        "T2.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La distància entre els punts $n$ i $n+1/n$ tendeix a zero.",
+          "tipus": "limit",
+          "expressio": "(n+1/n)-n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La diferència entre les imatges tendeix a $2$.",
+          "tipus": "limit",
+          "expressio": "(n+1/n)**2-n**2",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x)=x^2$ és contínua, però amb $x_n=n$ i $y_n=n+1/n$ tenim $|x_n-y_n|\\to0$ mentre que $|f(x_n)-f(y_n)|=2+1/n^2\\not\\to0$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $(f_n)_n$ una successió de funcions contínues $f_n:[0,1]\\to\\mathbb{R}$, amb les distàncies euclidianes. Si $(f_n)_n$ convergeix puntualment a una funció $f:[0,1]\\to\\mathbb{R}$, aleshores $f$ és uniformement contínua.",
+      "veredicte": "fals",
+      "concepte": "Convergència puntual",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $f_n(x)=x^n$. El límit puntual és $f(x)=0$ si $0\\leq x<1$ i $f(1)=1$, que no és uniformement contínua.",
+      "resolucio": "Cada funció $f_n(x)=x^n$ és contínua en el compacte $[0,1]$ i, per Heine–Cantor, és uniformement contínua. Si $0\\leq x<1$, aleshores $x^n\\to0$, mentre que $f_n(1)=1$ per a tot $n$. Així, el límit puntual és $f(x)=0$ per a $x<1$ i $f(1)=1$. Prenent $x_n=1-1/n$ i $y_n=1$ per a $n\\geq2$, tenim $|x_n-y_n|=1/n\\to0$, però $|f(x_n)-f(y_n)|=1$. Per tant, $f$ no és uniformement contínua.",
+      "idees_clau": [
+        "cada $f_n$ és contínua i uniformement contínua",
+        "el límit puntual val $0$ a $[0,1)$ i $1$ a $1$",
+        "els punts $1-1/n$ s'apropen a $1$"
+      ],
+      "pista": "Quina diferència hi ha entre controlar l'error per a cada punt separadament i controlar-lo simultàniament en tot el domini?",
+      "teoria": [
+        "T2.25",
+        "T2.28",
+        "T2.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Límit de $f_n(1/2)$",
+          "tipus": "limit",
+          "expressio": "(1/2)**n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de $f_n(1)$ per a tot $n$",
+          "tipus": "igualtat",
+          "expressio": "1**n",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "La distància entre $1-1/n$ i $1$ tendeix a zero",
+          "tipus": "limit",
+          "expressio": "Abs((1-1/n)-1)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Prenem $f_n(x)=x^n$. Convergeix puntualment a $f(x)=0$ si $x<1$ i $f(1)=1$; amb $x_n=1-1/n$ i $y_n=1$, tenim $|x_n-y_n|\\to0$ però $|f(x_n)-f(y_n)|=1$, de manera que $f$ no és uniformement contínua.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $(M,d)$ i $(N,d')$ espais mètrics. Si $f:M\\to N$ és uniformement contínua, aleshores, per a tota successió de Cauchy $(x_n)_n$ de $M$, la successió $(f(x_n))_n$ és de Cauchy a $N$.",
+      "veredicte": "cert",
+      "concepte": "Successions de Cauchy",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Fixem $\\epsilon>0$. Per la continuïtat uniforme de $f$, existeix $\\delta>0$ tal que $d(x,y)<\\delta$ implica $d'(f(x),f(y))<\\epsilon$ per a tots $x,y\\in M$. Com que $(x_n)_n$ és de Cauchy, existeix $n_0$ tal que $d(x_n,x_m)<\\delta$ sempre que $n,m\\geq n_0$. Per tant, $d'(f(x_n),f(x_m))<\\epsilon$ per a tots $n,m\\geq n_0$. Això és precisament que $(f(x_n))_n$ sigui de Cauchy.",
+      "idees_clau": [
+        "Usar el $\\delta$ global de la continuïtat uniforme.",
+        "Aplicar la definició de successió de Cauchy amb aquest $\\delta$."
+      ],
+      "pista": "En la definició de successió de Cauchy apareixen dos termes de la successió; quina forma de continuïtat permet controlar-ne les imatges amb un únic $\\delta$?",
+      "teoria": [
+        "T2.25"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Donat $\\epsilon>0$, la continuïtat uniforme proporciona $\\delta>0$. Com que $(x_n)$ és de Cauchy, existeix $N$ tal que $m,n\\geq N$ implica $d(x_m,x_n)<\\delta$, i per tant $d'(f(x_m),f(x_n))<\\epsilon$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Siguin $(M,d)$ i $(N,d')$ espais mètrics, $K\\subseteq M$ compacte i $f:K\\to N$ una funció. Si $f(K)$ és compacte, aleshores $f$ és uniformement contínua.",
+      "veredicte": "fals",
+      "concepte": "Hipòtesi de continuïtat",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Preneu $K=[0,1]$ i $N=\\mathbb{R}$ amb les distàncies euclidianes, i definiu $f(0)=0$ i $f(x)=1$ per a $x>0$. La imatge és el compacte $\\{0,1\\}$, però $f$ no és uniformement contínua.",
+      "resolucio": "El conjunt $K=[0,1]$ és compacte i $f(K)=\\{0,1\\}$ també és compacte. Considereu $x_n=0$ i $y_n=1/n$. Aleshores $|x_n-y_n|=1/n\\to0$, mentre que $|f(x_n)-f(y_n)|=|0-1|=1$. En particular, per a $\\epsilon=1/2$, qualsevol $\\delta>0$ és vulnerat prenent $n$ prou gran perquè $1/n<\\delta$. Així, $f$ no és uniformement contínua.",
+      "idees_clau": [
+        "$[0,1]$ i $\\{0,1\\}$ són compactes.",
+        "Els punts $0$ i $1/n$ s'apropen arbitràriament.",
+        "Les seves imatges romanen a distància $1$."
+      ],
+      "pista": "Quina hipòtesi del teorema de Heine-Cantor fa referència a $f$, i què en diu l'enunciat?",
+      "teoria": [
+        "T2.25",
+        "T2.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "La distància entre $0$ i $1/n$ tendeix a zero.",
+          "tipus": "limit",
+          "expressio": "1/n",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "La distància entre les imatges és constantment igual a $1$.",
+          "tipus": "igualtat",
+          "expressio": "Abs(1-0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: en $K=[0,1]$, definim $f(x)=1$ si $x\\in\\mathbb{Q}$ i $f(x)=0$ altrament; aleshores $f(K)=\\{0,1\\}$ és compacte. Tanmateix, $x_n=0$ i $y_n=\\sqrt{2}/n$ satisfan $|x_n-y_n|\\to0$ però $|f(x_n)-f(y_n)|=1$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $(M,d)$ i $(N,d')$ espais mètrics, $K\\subseteq M$ compacte i $f:K\\to N$ contínua. Si $(x_n)_n$ i $(y_n)_n$ són successions de punts de $K$ tals que $d(x_n,y_n)\\to 0$, aleshores $d'(f(x_n),f(y_n))\\to 0$.",
+      "veredicte": "cert",
+      "concepte": "Heine–Cantor seqüencial",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel teorema de Heine–Cantor, $f$ és uniformement contínua. Fixem $\\epsilon>0$. Existeix $\\delta>0$ tal que, per a tot $x,y\\in K$, si $d(x,y)<\\delta$, llavors $d'(f(x),f(y))<\\epsilon$. Com que $d(x_n,y_n)\\to0$, existeix $n_0$ tal que $d(x_n,y_n)<\\delta$ per a tot $n\\geq n_0$. Per tant, $d'(f(x_n),f(y_n))<\\epsilon$ per a tot $n\\geq n_0$, i això prova el límit afirmat.",
+      "idees_clau": [
+        "Aplicar Heine–Cantor per obtenir continuïtat uniforme.",
+        "El mateix $\\delta$ serveix per a tots els punts de $K$.",
+        "Usar que $d(x_n,y_n)\\to0$."
+      ],
+      "pista": "Quina propietat de $f$ permet controlar les imatges de dos punts pròxims sense saber on són dins de $K$?",
+      "teoria": [
+        "T2.25",
+        "T2.29"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per Heine–Cantor, $f$ és uniformement contínua en $K$. Així, per a cada $\\epsilon>0$ existeix $\\delta>0$ i, com que $d(x_n,y_n)\\to0$, eventualment $d'(f(x_n),f(y_n))<\\epsilon$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Tota funció contínua $f:[0,1]\\to\\mathbb{R}$, considerant les distàncies euclidianes, és de Lipschitz.",
+      "veredicte": "fals",
+      "concepte": "Continuïtat i Lipschitz",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "La funció $f(x)=\\sqrt{x}$ és contínua a $[0,1]$ i, per Heine–Cantor, uniformement contínua, però no és de Lipschitz perquè $|f(t)-f(0)|/|t-0|=1/\\sqrt{t}$ no és fitat quan $t\\to0^+$.",
+      "resolucio": "Prenem $f:[0,1]\\to\\mathbb{R}$, $f(x)=\\sqrt{x}$, que és contínua. Si fos de Lipschitz, existiria $C>0$ tal que $|\\sqrt{x}-\\sqrt{y}|<C|x-y|$ per a tot $x,y\\in[0,1]$. Posant $x=t>0$ i $y=0$, obtindríem $1/\\sqrt{t}<C$. Tanmateix, $1/\\sqrt{t}\\to+\\infty$ quan $t\\to0^+$. Així, cap constant $C$ no pot satisfer la desigualtat. La compacitat garanteix continuïtat uniforme, però no la propietat de Lipschitz.",
+      "idees_clau": [
+        "$\\sqrt{x}$ és contínua en el compacte $[0,1]$.",
+        "El quocient incremental entre $0$ i $t$ és $1/\\sqrt{t}$.",
+        "Aquest quocient no és fitat prop de $0$."
+      ],
+      "pista": "Què mesura el quocient $|f(x)-f(y)|/|x-y|$, i què n'exigeix la definició de funció de Lipschitz?",
+      "teoria": [
+        "T2.26",
+        "T2.28",
+        "T2.29"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "El quocient de Lipschitz entre $0$ i $t$ divergeix quan $t\\to0^+$.",
+          "tipus": "limit",
+          "expressio": "sqrt(t)/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "oo",
+          "estat": "ok",
+          "calculat": "oo",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x)=\\sqrt{x}$ és contínua en $[0,1]$, però no és Lipschitz, ja que $|f(x)-f(0)|/|x-0|=1/\\sqrt{x}$ no està fitat quan $x\\to0^+$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 36844,
+          "input_tokens": 12306,
+          "output_tokens": 4686,
+          "cached_tokens": 0
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $(f_j)_{j\\in\\mathbb{N}}$ una successió de funcions contínues $f_j:[0,1]\\to\\mathbb{R}$. Per a tot $\\epsilon>0$ existeix $\\delta>0$ tal que, per a tot $j\\in\\mathbb{N}$ i per a tots $x,y\\in[0,1]$, si $|x-y|<\\delta$, aleshores $|f_j(x)-f_j(y)|<\\epsilon$.",
+            "motius": [
+              "auditoria: la resolució o el contraexemple no és correcte: Segons la definició T2.26, que exigeix estrictament $|f(x)-f(y)|<C|x-y|$, no és cert que $f_j(x)=jx$ sigui de Lipschitz amb constant $j$: per a $x\\neq y$ hi ha igualtat. A més, tal com està escrita T2.26, prenent $x=y$ s'obté $0<0$, de manera que cap funció satisfà literalment la definició. El contraexemple i l'argument principal sobre la manca d'un $\\delta$ comú sí que són correctes, però aquesta afirmació auxiliar i l'aplicació de T2.26 no ho són.",
+              "auditoria: la teoria citada no és correcta: Segons la definició T2.26, que exigeix estrictament $|f(x)-f(y)|<C|x-y|$, no és cert que $f_j(x)=jx$ sigui de Lipschitz amb constant $j$: per a $x\\neq y$ hi ha igualtat. A més, tal com està escrita T2.26, prenent $x=y$ s'obté $0<0$, de manera que cap funció satisfà literalment la definició. El contraexemple i l'argument principal sobre la manca d'un $\\delta$ comú sí que són correctes, però aquesta afirmació auxiliar i l'aplicació de T2.26 no ho són."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7395,
+          "input_tokens": 10759,
+          "output_tokens": 831,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 12460,
+          "input_tokens": 12199,
+          "output_tokens": 1302,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 28643,
+          "input_tokens": 13073,
+          "output_tokens": 3732,
+          "cached_tokens": 12144
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $(K,d)$ un espai mètric. Si tota funció contínua $f:K\\to\\mathbb{R}$ és uniformement contínua, aleshores $K$ és compacte.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: descriu pràcticament el contraexemple emprat, és a dir, un espai mètric infinit amb distància discreta igual a 1 entre punts diferents."
+            ]
+          },
+          {
+            "enunciat": "Siguin $(M,d)$ i $(N,d')$ espais mètrics, $K\\subseteq M$ compacte i $f:K\\to N$ contínua i injectiva. Aleshores la inversa $f^{-1}:f(K)\\to K$, amb les distàncies induïdes, és uniformement contínua.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: proporciona explícitament l'estratègia de demostració de l'afirmació —provar la continuïtat de la inversa i aplicar Heine–Cantor— i, per tant, revela que el veredicte és cert."
+            ]
+          },
+          {
+            "enunciat": "Siguin $(M,d)$ un espai mètric, $K\\subseteq M$ compacte i $f:K\\to\\mathbb{R}$ contínua. Si $f(x)>0$ per a tot $x\\in K$, aleshores existeix una constant $c>0$ tal que $f(x)\\geq c$ per a tot $x\\in K$.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: assenyala directament que el mínim s'assoleix i que, com que tots els valors són positius, aquest mínim no pot ser zero; això revela el veredicte i gairebé tota la demostració."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7258,
+          "input_tokens": 10650,
+          "output_tokens": 699,
+          "cached_tokens": 10321
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 14632,
+          "input_tokens": 11640,
+          "output_tokens": 1223,
+          "cached_tokens": 10349
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 3,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 34855,
+          "input_tokens": 13089,
+          "output_tokens": 4334,
+          "cached_tokens": 12144
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 6428,
+          "input_tokens": 10621,
+          "output_tokens": 711,
+          "cached_tokens": 10321
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 4156,
+          "input_tokens": 11437,
+          "output_tokens": 326,
+          "cached_tokens": 10349
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427065.0399132
+}

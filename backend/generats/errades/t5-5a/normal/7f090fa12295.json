@@ -1,0 +1,226 @@
+{
+  "id": "7f090fa12295",
+  "exercici": "t5-5a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x=0$ i $f_y=0$. Tenim $f_x=4x^3-4x+4y$ i $f_y=4y^3-4y+4x$.",
+        "Sumant les dues equacions obtenim $4(x^3+y^3)=4(x+y)(x^2-xy+y^2)=0$. Com que $x^2-xy+y^2=(x-y/2)^2+3y^2/4$ només s'anul·la a l'origen, en tots els casos resulta $y=-x$.",
+        "Substituint $y=-x$ en $f_x=0$, queda $4x^3-8x=4x(x^2-2)=0$, de manera que $x=0$ o $x=\\pm\\sqrt2$. Per tant, els punts crítics són $(0,0)$, $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$."
+      ]
+    },
+    {
+      "titol": "Calcular la hessiana als punts crítics",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones són $f_{xx}=12x^2-4$ i $f_{yy}=12y^2-4$. Seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=4$ i $f_{yx}=\\frac{\\partial}{\\partial x}(f_y)=4$, que també coincideixen pel teorema de Schwarz.",
+        "Així, la matriu hessiana és $Hf(x,y)=\\begin{pmatrix}12x^2-4&4\\\\4&12y^2-4\\end{pmatrix}$. En els punts $(\\pm\\sqrt2,\\mp\\sqrt2)$ val $\\begin{pmatrix}20&4\\\\4&20\\end{pmatrix}$, amb determinant $20^2-4^2=384>0$ i traça $40>0$.",
+        "A l'origen tenim $Hf(0,0)=\\begin{pmatrix}-4&4\\\\4&-4\\end{pmatrix}$, de manera que $\\det Hf(0,0)=16-16=0$ i $\\operatorname{tr}Hf(0,0)=-8$. Per tant, la hessiana és no degenerada als dos primers punts i degenerada a $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Les derivades segones són $f_{xx}=12x^2-4$ i $f_{yy}=12y^2-4$. Seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=4$ i $f_{yx}=\\frac{\\partial}{\\partial x}(f_y)=4$, que també coincideixen pel teorema de Schwarz.",
+        "Així, la matriu hessiana és $Hf(x,y)=\\begin{pmatrix}12x^2-4&4\\\\4&12y^2-4\\end{pmatrix}$. En els punts $(\\pm\\sqrt2,\\mp\\sqrt2)$ val $\\begin{pmatrix}20&4\\\\4&20\\end{pmatrix}$, amb determinant $20^2-4^2=384>0$ i traça $40>0$.",
+        "A l'origen tenim $Hf(0,0)=\\begin{pmatrix}-4&4\\\\4&-4\\end{pmatrix}$, de manera que $\\det Hf(0,0)=16-16=0$ i $\\operatorname{tr}Hf(0,0)=-8$. Per tant, la hessiana és no degenerada als dos primers punts i definida negativa a $(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "definida negativa a $(0,0)$",
+        "inici": 200,
+        "fi": 227,
+        "tipus": "conclusio",
+        "explicacio": "Per concloure que una matriu simètrica amb traça negativa és definida negativa també cal que el determinant sigui estrictament positiu, però aquí és zero. De fet, per a $v=(1,1)$ es té $v^T Hf(0,0)v=0$, així que la hessiana és semidefinida negativa i degenerada, no definida negativa.",
+        "correccio": "Ha de dir que la hessiana és no degenerada als dos primers punts i degenerada a $(0,0)$.",
+        "pista": "Calcula $v^T Hf(0,0)v$ per a $v=(1,1)$ i compara el resultat amb la condició que defineix una forma quadràtica definida negativa."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de totes les derivades segones, de les hessianes, dels determinants i de les traces són correctes. L'únic error és qualificar com a definida negativa la hessiana de l'origen, que és semidefinida negativa.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "definida negativa a $(0,0)$",
+            "defensa": "Per a un vector $v=(a,b)$, la forma quadràtica associada és $q(v)=-4a^2+8ab-4b^2=-4(a-b)^2\\leq 0$. Tanmateix, per a qualsevol vector no nul de la forma $v=(a,a)$, tenim $q(v)=0$. Per tant, la defensa no aguanta: la forma no és definida negativa, sinó semidefinida negativa.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Una matriu definida negativa ha de donar $q(v)<0$ per a tot $v\\neq0$ i, en particular, ha de ser no degenerada. Aquí el determinant és zero i el vector $(1,1)$ pertany al nucli. Així, la hessiana a l'origen és semidefinida negativa i degenerada; el criteri de la hessiana no permet classificar-hi el punt crític."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12244,
+              "input_tokens": 6762,
+              "output_tokens": 1261,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6213,
+              "input_tokens": 4910,
+              "output_tokens": 665,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "definida negativa a $(0,0)$",
+                "defensa": "Per a un vector $v=(a,b)$, la forma quadràtica associada és $q(v)=-4a^2+8ab-4b^2=-4(a-b)^2\\leq 0$. Tanmateix, per a qualsevol vector no nul de la forma $v=(a,a)$, tenim $q(v)=0$. Per tant, la defensa no aguanta: la forma no és definida negativa, sinó semidefinida negativa.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Una matriu definida negativa ha de donar $q(v)<0$ per a tot $v\\neq0$ i, en particular, ha de ser no degenerada. Aquí el determinant és zero i el vector $(1,1)$ pertany al nucli. Així, la hessiana a l'origen és semidefinida negativa i degenerada; el criteri de la hessiana no permet classificar-hi el punt crític."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar on la hessiana decideix",
+      "pas": "classificar_no_degenerats",
+      "fragments": [
+        "Als punts $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$, el determinant i la traça de la hessiana són positius, de manera que la forma hessiana és definida positiva. Pel teorema de les condicions suficients d'extrem, tots dos punts són mínims locals estrictes.",
+        "En qualsevol d'aquests dos punts, $x^2=y^2=2$, $x^4=y^4=4$ i $xy=-2$, i per això $f=4+4-4-8-4=-8$. A més, si $r^2=x^2+y^2$, aleshores $x^4+y^4\\geq r^4/2$ i $-2x^2-2y^2+4xy\\geq-4r^2$, de manera que $f(x,y)\\geq r^4/2-4r^2\\to+\\infty$.",
+        "Per coercivitat i el teorema de Weierstrass, $f$ assoleix un mínim absolut, que ha de ser un dels punts crítics; com que a l'origen val $f(0,0)=0$, el valor més petit entre aquests punts és $-8$. Per tant, $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ són mínims absoluts, amb valor $f=-8$."
+      ],
+      "fragments_errats": [
+        "Als punts $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$, el determinant i la traça de la hessiana són positius, de manera que la forma hessiana és definida positiva. Pel teorema de les condicions suficients d'extrem, tots dos punts són mínims locals estrictes.",
+        "En qualsevol d'aquests dos punts, $x^2=y^2=2$, $x^4=y^4=4$ i $xy=-2$, i per això $f=4+4-4-8-4=-8$. A més, si $r^2=x^2+y^2$, aleshores $x^4+y^4\\geq r^4/2$ i $-2x^2-2y^2+4xy\\geq-4r^2$, de manera que $f(x,y)\\geq r^4/2-4r^2\\to+\\infty$.",
+        "Per coercivitat i el teorema de Weierstrass, $f$ assoleix un mínim absolut, que ha de ser un dels punts crítics; com que a l'origen val $f(0,0)=0$, el valor més petit entre aquests punts és $-8$. Per tant, $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ són mínims absoluts, amb valor $f=-8$, mentre que, com que $f(0,0)=0>-8$, l'origen és un màxim local."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "com que $f(0,0)=0>-8$, l'origen és un màxim local",
+        "inici": 297,
+        "fi": 346,
+        "tipus": "conclusio",
+        "explicacio": "Comparar els valors de $f$ només en els punts crítics permet identificar el mínim absolut un cop se sap que existeix, però no permet classificar localment l'origen. De fet, $f(t,t)=2t^4>0=f(0,0)$ per a qualsevol $t\\neq0$, de manera que hi ha punts arbitràriament propers amb un valor superior i l'origen no és un màxim local.",
+        "correccio": "Cal concloure només que $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ són mínims absoluts amb valor $-8$; la classificació de l'origen queda pendent d'un estudi directe.",
+        "pista": "Quin valor pren $f(t,t)$ per a $t\\neq0$ petit, i com es compara amb $f(0,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2, i la determinació dels mínims absoluts del fragment 3, són correctes. L'únic error és la classificació final de l'origen com a màxim local.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "mentre que, com que $f(0,0)=0>-8$, l'origen és un màxim local.",
+            "defensa": "El fet que $f(0,0)=0$ sigui superior al mínim absolut $-8$ no impedeix, per si sol, que l'origen sigui un màxim local. A més, sobre $y=0$ es té $f(x,0)=x^4-2x^2<0=f(0,0)$ per a $0<|x|<\\sqrt2$, cosa compatible amb un màxim local. Tanmateix, sobre $y=x$ resulta $f(x,x)=2x^4>0=f(0,0)$ per a tot $x\\neq0$. Així, arbitràriament a prop de l'origen hi ha punts amb valors superiors a $f(0,0)$, i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Comparar el valor de l'origen amb el mínim absolut no permet concloure que sigui un màxim local. De fet, $f(x,x)=2x^4>0=f(0,0)$ per a $x\\neq0$, mentre que $f(x,0)<0$ quan $0<|x|<\\sqrt2$; per tant, l'origen no és un màxim local, sinó un punt de sella."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15771,
+              "input_tokens": 6760,
+              "output_tokens": 1604,
+              "cached_tokens": 6598
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6900,
+              "input_tokens": 5232,
+              "output_tokens": 753,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema de les condicions suficients d'extrem, tots dos punts són mínims absoluts estrictes.",
+                "defensa": "La hessiana concreta és definida positiva perquè té determinant i traça positius, de manera que el teorema de les condicions suficients permet concloure que cadascun dels dos punts és un mínim local estricte. Tanmateix, aquest teorema no permet concloure directament que siguin mínims absoluts. A més, com que els dos punts són diferents i en tots dos $f=-8$, cap d'ells no pot ser un mínim absolut estricte en el sentit global. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La conclusió és més forta que la proporcionada pel teorema: una hessiana definida positiva en un punt crític només garanteix un mínim local estricte, no un mínim absolut. L'absolutesa es justifica correctament més endavant mitjançant la coercivitat i l'estudi de tots els punts crítics. A més, els dos mínims absoluts tenen el mateix valor, de manera que no són estrictes globalment."
+              }
+            ],
+            "discrepancies": [
+              "l'error («tots dos punts són mínims absoluts estrictes») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28149,
+              "input_tokens": 6867,
+              "output_tokens": 2992,
+              "cached_tokens": 6598
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5665,
+              "input_tokens": 5255,
+              "output_tokens": 710,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "mentre que, com que $f(0,0)=0>-8$, l'origen és un màxim local.",
+                "defensa": "El fet que $f(0,0)=0$ sigui superior al mínim absolut $-8$ no impedeix, per si sol, que l'origen sigui un màxim local. A més, sobre $y=0$ es té $f(x,0)=x^4-2x^2<0=f(0,0)$ per a $0<|x|<\\sqrt2$, cosa compatible amb un màxim local. Tanmateix, sobre $y=x$ resulta $f(x,x)=2x^4>0=f(0,0)$ per a tot $x\\neq0$. Així, arbitràriament a prop de l'origen hi ha punts amb valors superiors a $f(0,0)$, i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Comparar el valor de l'origen amb el mínim absolut no permet concloure que sigui un màxim local. De fet, $f(x,x)=2x^4>0=f(0,0)$ per a $x\\neq0$, mentre que $f(x,0)<0$ quan $0<|x|<\\sqrt2$; per tant, l'origen no és un màxim local, sinó un punt de sella."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar l'origen (cas degenerat)",
+      "pas": "origen",
+      "fragments": [
+        "Com que $\\det Hf(0,0)=0$, el criteri de la hessiana no permet classificar l'origen i cal estudiar directament el signe respecte de $f(0,0)=0$. Sobre l'eix $y=0$ tenim $f(x,0)=x^4-2x^2=x^2(x^2-2)<0$ quan $0<|x|<\\sqrt2$.",
+        "En canvi, sobre la diagonal $y=x$ resulta $f(x,x)=2x^4>0$ per a tot $x\\neq0$. Com que qualsevol bola centrada a l'origen conté punts prou petits d'aquestes dues rectes, hi ha punts amb $f<0=f(0,0)$ i punts amb $f>0=f(0,0)$; per tant, $(0,0)$ és un punt de sella."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Troba tots els punts crítics, calcula correctament la hessiana, classifica els dos punts no degenerats com a mínims locals estrictes i absoluts, i demostra mitjançant dues direccions que l'origen és un punt de sella. També justifica adequadament la coercivitat i l'existència del mínim absolut.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 12705,
+          "input_tokens": 3916,
+          "output_tokens": 1821,
+          "cached_tokens": 3913
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3956,
+          "input_tokens": 4747,
+          "output_tokens": 388,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410135.81047
+}

@@ -1,0 +1,197 @@
+{
+  "id": "e6d219219190",
+  "exercici": "t3-32",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Usar que $f$ s'anul·la a la diagonal",
+      "pas": "diagonal",
+      "fragments": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(t,t)$. Com que $g(t)=0$ per a tot $t$, tenim $g'(0)=0$.",
+        "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "fragments_errats": [
+        "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(|t|,|t|)$. Com que $g(t)=0$ per a tot $t$, tenim $g'(0)=0$.",
+        "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$. Per tant, $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "podem aplicar la regla de la cadena a $g(t)=f(|t|,|t|)$",
+        "inici": 62,
+        "fi": 117,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La corba interior $t\\mapsto(|t|,|t|)$ no és diferenciable a $t=0$, perquè els seus quocients incrementals laterals són diferents. Per tant, no es pot aplicar la regla de la cadena en aquest punt, i els factors $1$ del fragment següent no queden justificats per aquesta composició.",
+        "correccio": "Cal considerar $g(t)=f(t,t)$, ja que $t\\mapsto(t,t)$ és diferenciable i té derivada $(1,1)$ a l'origen.",
+        "pista": "Quins vectors s'obtenen calculant separadament els quocients incrementals laterals de $t\\mapsto(|t|,|t|)$ a $t=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió sobre la suma de les derivades parcials és correcta, però la parametrització escollida no permet aplicar la regla de la cadena en l'origen. Substituint $f(|t|,|t|)$ per $f(t,t)$, tot l'argument queda justificat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(|t|,|t|)$.",
+            "defensa": "La funció exterior $f$ és diferenciable, però la funció interior $t\\mapsto(|t|,|t|)$ no és diferenciable en $t=0$. Per tant, no es compleixen les hipòtesis de la regla de la cadena en aquest punt. És cert que $g(t)=0$ i, en conseqüència, que $g'(0)=0$, però això no legitima l'aplicació de la regla de la cadena. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "No es pot aplicar la regla de la cadena a aquesta composició en $t=0$, perquè el valor absolut no és diferenciable en aquest punt. Cal parametritzar la diagonal mitjançant $t\\mapsto(t,t)$, que sí que és diferenciable."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$.",
+            "defensa": "La relació final $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$ és certa amb les dades de l'enunciat i s'obté aplicant la regla de la cadena a $t\\mapsto f(t,t)$. Tanmateix, per a la funció escrita $g(t)=f(|t|,|t|)$ no es pot assignar una derivada igual a $1$ a cadascun dels valors absoluts en $0$. Així, la fórmula mostrada no se segueix de la regla de la cadena tal com s'afirma. La defensa del resultat aguanta, però la justificació escrita no.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El càlcul hereta l'aplicació invàlida de la regla de la cadena del fragment anterior. Encara que la conclusió sigui correcta, la igualtat amb les parcials multiplicades per $1$ no queda justificada per a la parametrització amb valors absoluts."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23647,
+              "input_tokens": 5945,
+              "output_tokens": 2753,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 13128,
+              "input_tokens": 4346,
+              "output_tokens": 1636,
+              "cached_tokens": 4093
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$, és diferenciable i podem aplicar la regla de la cadena a $g(t)=f(|t|,|t|)$.",
+                "defensa": "La funció exterior $f$ és diferenciable, però la funció interior $t\\mapsto(|t|,|t|)$ no és diferenciable en $t=0$. Per tant, no es compleixen les hipòtesis de la regla de la cadena en aquest punt. És cert que $g(t)=0$ i, en conseqüència, que $g'(0)=0$, però això no legitima l'aplicació de la regla de la cadena. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No es pot aplicar la regla de la cadena a aquesta composició en $t=0$, perquè el valor absolut no és diferenciable en aquest punt. Cal parametritzar la diagonal mitjançant $t\\mapsto(t,t)$, que sí que és diferenciable."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per la regla de la cadena, $0=g'(0)=\\frac{\\partial f}{\\partial x}(0,0)\\cdot 1+\\frac{\\partial f}{\\partial y}(0,0)\\cdot 1$.",
+                "defensa": "La relació final $\\frac{\\partial f}{\\partial x}(0,0)+\\frac{\\partial f}{\\partial y}(0,0)=0$ és certa amb les dades de l'enunciat i s'obté aplicant la regla de la cadena a $t\\mapsto f(t,t)$. Tanmateix, per a la funció escrita $g(t)=f(|t|,|t|)$ no es pot assignar una derivada igual a $1$ a cadascun dels valors absoluts en $0$. Així, la fórmula mostrada no se segueix de la regla de la cadena tal com s'afirma. La defensa del resultat aguanta, però la justificació escrita no.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El càlcul hereta l'aplicació invàlida de la regla de la cadena del fragment anterior. Encara que la conclusió sigui correcta, la igualtat amb les parcials multiplicades per $1$ no queda justificada per a la parametrització amb valors absoluts."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular el gradient",
+      "pas": "gradient",
+      "fragments": [
+        "Com que $\\frac{\\partial f}{\\partial x}(0,0)=1$, la relació anterior dona $\\frac{\\partial f}{\\partial y}(0,0)=-\\frac{\\partial f}{\\partial x}(0,0)=-1$. Així, $\\nabla f(0,0)=(1,-1)$."
+      ]
+    },
+    {
+      "titol": "Direcció de màxim creixement",
+      "pas": "maxim",
+      "fragments": [
+        "Per a qualsevol vector unitari $\\mathbf{v}$, la diferenciabilitat de $f$ implica $D_{\\mathbf{v}}f(0,0)=\\langle\\nabla f(0,0),\\mathbf{v}\\rangle$. Per la desigualtat de Cauchy-Schwarz, $D_{\\mathbf{v}}f(0,0)\\leq\\|\\nabla f(0,0)\\|\\,\\|\\mathbf{v}\\|=\\sqrt{1^2+(-1)^2}=\\sqrt{2}$.",
+        "La igualtat s'assoleix quan $\\mathbf{v}$ té el mateix sentit que el gradient. Per tant, $\\mathbf{v}=\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\frac{1}{\\sqrt{2}}(1,-1)$, i la derivada direccional màxima val $\\sqrt{2}$."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol vector unitari $\\mathbf{v}$, la diferenciabilitat de $f$ implica $D_{\\mathbf{v}}f(0,0)=\\langle\\nabla f(0,0),\\mathbf{v}\\rangle$. Per la desigualtat de Cauchy-Schwarz, $D_{\\mathbf{v}}f(0,0)\\leq\\|\\nabla f(0,0)\\|\\,\\|\\mathbf{v}\\|=\\sqrt{1^2+(-1)^2}=\\sqrt{2}$.",
+        "La igualtat s'assoleix quan $\\mathbf{v}$ és paral·lel al gradient. Per tant, $\\mathbf{v}=\\pm\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\pm\\frac{1}{\\sqrt{2}}(1,-1)$, i la derivada direccional màxima val $\\sqrt{2}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "La igualtat s'assoleix quan $\\mathbf{v}$ és paral·lel al gradient",
+        "inici": 0,
+        "fi": 65,
+        "tipus": "desigualtat",
+        "explicacio": "La igualtat en la fita superior $\\langle\\nabla f,\\mathbf{v}\\rangle\\leq\\|\\nabla f\\|\\,\\|\\mathbf{v}\\|$ exigeix que els vectors tinguin el mateix sentit, no només que siguin paral·lels. Per a $\\mathbf{v}=-\\frac{1}{\\sqrt{2}}(1,-1)$, el producte escalar val $-\\sqrt{2}$, de manera que aquesta direcció dona el mínim i no el màxim.",
+        "correccio": "Cal dir que la igualtat s'assoleix quan $\\mathbf{v}$ té el mateix sentit que el gradient i, per tant, $\\mathbf{v}=\\frac{1}{\\sqrt{2}}(1,-1)$.",
+        "pista": "Quin valor pren $\\langle(1,-1),\\mathbf{v}\\rangle$ per a cadascun dels dos vectors unitaris paral·lels a $(1,-1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 i el valor màxim $\\sqrt{2}$ són correctes. L'únic error és incloure també la direcció oposada entre les direccions de màxim creixement.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La igualtat s'assoleix quan $\\mathbf{v}$ és paral·lel al gradient. Per tant, $\\mathbf{v}=\\pm\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\pm\\frac{1}{\\sqrt{2}}(1,-1)$",
+            "defensa": "Per als dos vectors proposats, si $\\mathbf{v}=\\frac{1}{\\sqrt{2}}(1,-1)$, aleshores $D_{\\mathbf v}f(0,0)=\\sqrt{2}$; però si $\\mathbf{v}=-\\frac{1}{\\sqrt{2}}(1,-1)$, aleshores $D_{\\mathbf v}f(0,0)=-\\sqrt{2}$. La igualtat en la cota superior només s'assoleix quan el vector té el mateix sentit que el gradient, no pas el sentit contrari. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "En la desigualtat $\\langle\\nabla f,\\mathbf v\\rangle\\leq\\|\\nabla f\\|\\,\\|\\mathbf v\\|$, la igualtat superior exigeix que $\\mathbf v$ sigui un múltiple positiu del gradient. El signe negatiu dona la direcció de decreixement màxim i el valor mínim $-\\sqrt{2}$. Per tant, l'única direcció unitària que maximitza la derivada és $\\mathbf v=\\frac{1}{\\sqrt{2}}(1,-1)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10660,
+              "input_tokens": 5937,
+              "output_tokens": 1245,
+              "cached_tokens": 5772
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4567,
+              "input_tokens": 4628,
+              "output_tokens": 568,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La igualtat s'assoleix quan $\\mathbf{v}$ és paral·lel al gradient. Per tant, $\\mathbf{v}=\\pm\\frac{\\nabla f(0,0)}{\\|\\nabla f(0,0)\\|}=\\pm\\frac{1}{\\sqrt{2}}(1,-1)$",
+                "defensa": "Per als dos vectors proposats, si $\\mathbf{v}=\\frac{1}{\\sqrt{2}}(1,-1)$, aleshores $D_{\\mathbf v}f(0,0)=\\sqrt{2}$; però si $\\mathbf{v}=-\\frac{1}{\\sqrt{2}}(1,-1)$, aleshores $D_{\\mathbf v}f(0,0)=-\\sqrt{2}$. La igualtat en la cota superior només s'assoleix quan el vector té el mateix sentit que el gradient, no pas el sentit contrari. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "En la desigualtat $\\langle\\nabla f,\\mathbf v\\rangle\\leq\\|\\nabla f\\|\\,\\|\\mathbf v\\|$, la igualtat superior exigeix que $\\mathbf v$ sigui un múltiple positiu del gradient. El signe negatiu dona la direcció de decreixement màxim i el valor mínim $-\\sqrt{2}$. Per tant, l'única direcció unitària que maximitza la derivada és $\\mathbf v=\\frac{1}{\\sqrt{2}}(1,-1)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Aplica adequadament la regla de la cadena a la restricció diagonal, determina el gradient i usa Cauchy-Schwarz per obtenir la direcció unitària de màxim creixement i el valor màxim de la derivada direccional.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3276,
+          "input_tokens": 3693,
+          "output_tokens": 494,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1475,
+          "input_tokens": 3921,
+          "output_tokens": 82,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411746.5248463
+}

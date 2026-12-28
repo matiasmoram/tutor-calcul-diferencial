@@ -1,7 +1,7 @@
 """The diagnosis stage's reading of the student's last message. Its keys and enum values are the LLM contract
 (Catalan): they are what the model is asked for, and what the stored traces contain."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -38,23 +38,25 @@ class StepStatus(BaseModel):
 
 
 class Diagnosis(BaseModel):
+    """In the order the model writes it: the mistakes before the steps, or a step is credited before its mistake is seen."""
+
     model_config = ConfigDict(serialize_by_alias=True, frozen=True)
 
     evidence: str = Field(validation_alias=catalan_alias("evidencia", "evidence"), serialization_alias="evidencia")
     student_summary: str = Field(
         validation_alias=catalan_alias("resum_alumne", "student_summary"), serialization_alias="resum_alumne"
     )
-    step_states: list[StepStatus] = Field(
-        validation_alias=catalan_alias("estat_passos", "step_states"), serialization_alias="estat_passos"
-    )
-    current_step: str = Field(
-        validation_alias=catalan_alias("pas_actual", "current_step"), serialization_alias="pas_actual"
-    )
     detected_mistakes: list[str] = Field(
         validation_alias=catalan_alias("errors_detectats", "detected_mistakes"), serialization_alias="errors_detectats"
     )
     other_mistake: str = Field(
         validation_alias=catalan_alias("error_altre", "other_mistake"), serialization_alias="error_altre"
+    )
+    step_states: list[StepStatus] = Field(
+        validation_alias=catalan_alias("estat_passos", "step_states"), serialization_alias="estat_passos"
+    )
+    current_step: str = Field(
+        validation_alias=catalan_alias("pas_actual", "current_step"), serialization_alias="pas_actual"
     )
     proposed_result: ProposedResult = Field(
         validation_alias=catalan_alias("resultat_proposat", "proposed_result"), serialization_alias="resultat_proposat"
@@ -79,6 +81,12 @@ class Diagnosis(BaseModel):
 
     def step_quotes(self) -> dict[str, str]:
         return {s.step_id: s.quote for s in self.step_states}
+
+    def refuted(self, known: Mapping[str, StepState]) -> "Diagnosis":
+        """What is left when the guard does not confirm it: how the student feels and the words they wrote, with the
+        steps as they were `known` before this message and no result."""
+        steps = [s.model_copy(update={"state": known.get(s.step_id, "no_iniciat")}) for s in self.step_states]
+        return self.model_copy(update={"step_states": steps, "proposed_result": "cap", "result_justified": False})
 
     def normalized(self, step_ids: Sequence[str], theory_ids: Sequence[str]) -> "Diagnosis":
         """The step list complete and ordered, whatever the model returned; theory limited to `theory_ids`."""

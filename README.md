@@ -2,7 +2,7 @@
 
 A web application for the course Càlcul Diferencial (FME-UPC). It covers the whole problem collection (Temes 1–6,
 333 exercises) and the course notes (188 numbered definitions, theorems and other items). A student picks an exercise and explains their work, and the
-tutor guides them with questions and graded hints, citing the notes, without giving the solution away. Four further
+tutor guides them with questions and graded hints, citing the notes, without giving the solution away. Five further
 practice modes reuse the same content. The interface is in Catalan; code and documentation are in English.
 
 ## Modes
@@ -10,12 +10,14 @@ practice modes reuse the same content. The interface is in Catalan; code and doc
 | Mode | Route | What the student does | Model use | Status | Spec |
 |---|---|---|---|---|---|
 | Tutor socràtic | `#/exercicis` | Explains their work on one exercise, typed or as a photo of the notebook | Diagnosis, reply and guard on every turn | Available | [docs/tutor.md](docs/tutor.md) |
-| Troba l'error | `#/errades` | Highlights and explains the errors planted in a worked solution or in a result of the notes, one part at a time (Pas a pas) or in the whole text (Document sencer) | Documents generated and verified in advance; one grading call per submission, or per part | Available | [docs/troba-l-error.md](docs/troba-l-error.md) |
+| Troba l'error | `#/errades` | Highlights and explains the errors planted in a worked solution or in a result of the notes, one part at a time | Documents generated and verified in advance; one grading call per part | Available | [docs/troba-l-error.md](docs/troba-l-error.md) |
 | Cert o fals | `#/afirmacions` | Decides whether 6–10 statements are true or false and justifies each one | Quizzes generated and verified in advance; grading plus sympy | Available | [docs/cert-o-fals.md](docs/cert-o-fals.md) |
 | Contraexemples | `#/contraexemples` | Writes a function whose properties at the origin look incompatible, with certificates | None: sympy only | Available | [docs/contraexemples.md](docs/contraexemples.md) |
-| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Beta | [docs/visualitzador.md](docs/visualitzador.md) |
+| Ordena la demostració | `#/ordena` | Rebuilds a proof of the notes from its shuffled lines, some of them wrong | None: marked in code | Available | [docs/ordena.md](docs/ordena.md) |
+| Visualitzador | `#/visual` | Plots and analyses functions of two variables, opened from an exercise statement | None: runs in the browser | Available | [docs/visualitzador.md](docs/visualitzador.md) |
 
-`#/teoria` lists the notes item by item, each linked to its page in the PDF. `#/professor` and `#/professor/estadistiques` are the professors' review
+`#/teoria` lists the notes item by item, each linked to its page in the PDF, and `#/teoria/mapa` shows what each result
+rests on and what to know before an exercise ([docs/graf.md](docs/graf.md)). `#/professor` and `#/professor/estadistiques` are the professors' review
 of tutor sessions.
 
 ## Design principles
@@ -63,7 +65,8 @@ student message
 4. GUARD       a) code: leak regexes, sympy equivalence with forbidden formulas, unknown LaTeX,
                   closing question, length, citations outside the allowed items
                b) LLM judge with the full solution (only when a passes)
-   Rejected: rewrite with the reasons (3 drafts at most), then an authored fallback.
+   Rejected: rewrite with the reasons (3 drafts at most), then the last one with faults of degree
+                  only, or an authored fallback.
    │
    ▼
 turn stored atomically (session state + trace) → reply + cited theory items to the student
@@ -85,6 +88,7 @@ adapters, SQLModel repositories, file sources).
 | `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
 | `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter`, `QuizSessionExporter` |
 | `counterexamples` | Contraexemples | `SubmissionGrader` |
+| `proofs` | Ordena la demostració | `OrderChecker`, `AnswerChecker` |
 | `shared` | Kernel: ids, exceptions, clock, contract aliases; the LLM port, provider clients and call log; async storage; the LaTeX-to-sympy CAS, sympy checks and worker pool | — |
 
 Dependencies point inwards: `domain` imports no framework, SDK or database code; `application` sees only domain types
@@ -109,7 +113,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 
 | Area | Endpoints |
 |---|---|
-| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/config` |
+| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/mapa/{node}`, `GET /api/config` |
 | Tutor | `POST /api/sessions` `{exercici_id}`; `POST /api/sessions/{id}/missatges` `{text, origen}` → `{missatge, referencies, trace}`; `POST /api/sessions/{id}/transcripcio` `{imatge}` |
 | Tutor, professors | `GET /api/professor/sessions`, `GET /api/professor/sessions/{id}` |
 | Statistics, professors | `GET /api/professor/estadistiques` ([docs/statistics.md](docs/statistics.md)) |
@@ -117,6 +121,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 | Troba l'error | `GET /api/errades/teoria`, `GET /api/errades/disponibles` (both take `?format=sencer\|per_parts`), `POST /api/errades/sessions`, `GET /api/errades/sessions/{id}`, `POST /api/errades/sessions/{id}/correccio`, `POST /api/errades/sessions/{id}/parts/{part}/pista`, `POST /api/errades/sessions/{id}/parts/{part}/correccio` |
 | Cert o fals | `GET /api/afirmacions/fonts`, `POST /api/afirmacions/sessions`, `GET /api/afirmacions/sessions/{id}`, `POST /api/afirmacions/sessions/{id}/pista/{statement_id}`, `POST /api/afirmacions/sessions/{id}/correccio` |
 | Contraexemples | `GET /api/contraexemples`, `GET /api/contraexemples/{id}`, `POST /api/contraexemples/{id}/comprova` |
+| Ordena la demostració | `GET /api/ordena`, `GET /api/ordena/{id}`, `POST /api/ordena/{id}/comprova`, `POST /api/ordena/{id}/preguntes/{num}` |
 | Entrance | `POST /lti/launch`, the LTI 1.1 launch of a learning platform; `DELETE /api/acces` to leave ([docs/access.md](docs/access.md)) |
 | Operations | `GET /health`; `/pdf/...` serves the course PDFs |
 
@@ -168,12 +173,15 @@ other.
 Content and live-model tools (the last three need an API key):
 
 - `scripts/check_fitxes.py`: structure, theory references and leak patterns of the solution sheets.
+- `scripts/build_graph.py`: rebuilds the knowledge graph of the course ([docs/graf.md](docs/graf.md)). No key needed.
 - `scripts/check_cas.py`: self-test of the sympy leak checker over every sheet.
 - `scripts/tutor_cli.py`: a professor's download of their activity's record ([docs/export.md](docs/export.md)).
 - `scripts/check_provider.py`: one real call of each kind (strict JSON, plain text, image) per configured model.
 - `scripts/lamb_assistants.py`: creates, updates and checks the tutor's assistants in LAMB.
 - `scripts/eval/smoke_turn.py`: one real tutor turn against the configured provider, with its trace.
 - `scripts/eval/simulate.py`: simulated students (personas) against the real tutor, with a separate leak judge.
+- `scripts/eval/locate_mistakes.py`: whether the diagnosis finds known mistakes, and accepts the right work.
+- `scripts/eval/guard_replay.py`: recorded turns answered again by the current writer and judge.
 - `scripts/eval/model_study.py`: the same scripted conversations under several model configurations.
 
 ## Configuration
@@ -207,6 +215,8 @@ backend/
   exercicis/            solution sheets, one YAML file per tema
   teoria/               the course notes as numbered items, one YAML file per tema
   contraexemples/       counterexample challenges (reptes.yaml)
+  demostracions/        proofs of the notes cut into lines, one YAML file per tema
+  graf/                 the knowledge graph of the course: its vocabulary, the proposed edges and the built graph
   generats/             pre-generated "Troba l'error" documents and "Cert o fals" quizzes
   tests/                mirrors core/, apps/ and scripts/
 frontend/               static UI: index.html, app.js and the scripts of each mode

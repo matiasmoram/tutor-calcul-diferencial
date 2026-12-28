@@ -1,0 +1,150 @@
+{
+  "id": "3efd5d645dd0",
+  "exercici": "t3-28",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Derivar $\\phi$",
+      "pas": "derivar_phi",
+      "fragments": [
+        "Considerem la corba $\\gamma(t)=x_0+tv$, que compleix $\\gamma'(t)=v$. Aplicant la regla de la cadena a $\\phi=f\\circ\\gamma$, obtenim $\\phi'(t)=Df(x_0+tv)\\,v=\\nabla f(x_0+tv)\\cdot v$.",
+        "Per tant, $\\phi'(t)=\\sum_{i=1}^n\\frac{\\partial f}{\\partial x_i}(x_0+tv)v_i$."
+      ]
+    },
+    {
+      "titol": "Condició per ser creixent",
+      "pas": "condicio",
+      "fragments": [
+        "Com que $f$ és de classe $\\mathcal{C}^1$, les seves derivades parcials són contínues; per tant, la funció $\\phi'(t)=\\nabla f(x_0+tv)\\cdot v$ també és contínua.",
+        "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)>0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de la derivada, $\\phi$ és estrictament creixent en aquest entorn de $0$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és de classe $\\mathcal{C}^1$, les seves derivades parcials són contínues; per tant, la funció $\\phi'(t)=\\nabla f(x_0+tv)\\cdot v$ també és contínua.",
+        "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\neq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\neq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de la derivada, $\\phi$ és estrictament creixent en aquest entorn de $0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\neq0$",
+        "inici": 0,
+        "fi": 63,
+        "tipus": "hipotesi",
+        "explicacio": "Que $\\phi'(0)$ sigui no nul·la no determina que sigui positiva, de manera que la funció també podria ser estrictament decreixent. Per exemple, amb $f(x)=x$, $x_0=0$ i $v=-1$, tenim $\\phi'(t)=-1\\neq0$, però $\\phi(t)=-t$ és decreixent.",
+        "correccio": "Cal exigir $\\phi'(0)=\\nabla f(x_0)\\cdot v>0$; aleshores, per continuïtat, $\\phi'(t)>0$ en un entorn de $0$ i $\\phi$ hi és estrictament creixent.",
+        "pista": "Per a $f(x)=x$, $x_0=0$ i $v=-1$, calcula $\\phi'(0)$ i compara els valors de $\\phi(-1)$, $\\phi(0)$ i $\\phi(1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2, l'argument de continuïtat és vàlid, però la condició imposada a $v$ és insuficient per concloure que $\\phi$ és creixent: cal exigir $\\phi'(0)>0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\neq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\neq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de la derivada, $\\phi$ és estrictament creixent en aquest entorn de $0$.",
+            "defensa": "La continuïtat de $\\phi'$ i la condició $\\phi'(0)\\neq0$ sí que garanteixen que $\\phi'$ conserva el signe en algun entorn de $0$. Si $\\phi'(0)>0$, aleshores $\\phi'>0$ i $\\phi$ és estrictament creixent; però, si $\\phi'(0)<0$, aleshores $\\phi'<0$ i $\\phi$ és estrictament decreixent. Per exemple, prenent $v=-\\nabla f(x_0)$ s'obté $\\phi'(0)=-\\|\\nabla f(x_0)\\|^2<0$. Per tant, la defensa de la conclusió de creixement no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és $\\nabla f(x_0)\\cdot v>0$, no simplement que sigui diferent de zero. La no-anul·lació només permet concloure que la derivada manté un signe constant a prop de $0$; aquest signe pot ser negatiu, cas en què $\\phi$ és estrictament decreixent."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13461,
+              "input_tokens": 4924,
+              "output_tokens": 1586,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4209,
+              "input_tokens": 3432,
+              "output_tokens": 603,
+              "cached_tokens": 3081
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si triem $v$ de manera que $\\phi'(0)=\\nabla f(x_0)\\cdot v\\neq0$, per continuïtat existeix $\\delta>0$ tal que $\\phi'(t)\\neq0$ per a tot $t\\in(-\\delta,\\delta)$. Així, pel criteri de la derivada, $\\phi$ és estrictament creixent en aquest entorn de $0$.",
+                "defensa": "La continuïtat de $\\phi'$ i la condició $\\phi'(0)\\neq0$ sí que garanteixen que $\\phi'$ conserva el signe en algun entorn de $0$. Si $\\phi'(0)>0$, aleshores $\\phi'>0$ i $\\phi$ és estrictament creixent; però, si $\\phi'(0)<0$, aleshores $\\phi'<0$ i $\\phi$ és estrictament decreixent. Per exemple, prenent $v=-\\nabla f(x_0)$ s'obté $\\phi'(0)=-\\|\\nabla f(x_0)\\|^2<0$. Per tant, la defensa de la conclusió de creixement no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és $\\nabla f(x_0)\\cdot v>0$, no simplement que sigui diferent de zero. La no-anul·lació només permet concloure que la derivada manté un signe constant a prop de $0$; aquest signe pot ser negatiu, cas en què $\\phi$ és estrictament decreixent."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar el vector",
+      "pas": "triar_v",
+      "fragments": [
+        "Com que $Df(x_0)\\neq 0$, també tenim $\\nabla f(x_0)\\neq 0$. Triem $v=\\nabla f(x_0)$, que és la direcció de màxim creixement.",
+        "Aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot\\nabla f(x_0)=\\|\\nabla f(x_0)\\|^2>0$. Per tant, $v=\\nabla f(x_0)$ compleix la condició i fa que $\\phi$ sigui estrictament creixent en un entorn de $0$; de fet, serveix qualsevol $v$ tal que $\\nabla f(x_0)\\cdot v>0$, i la hipòtesi $f(x_0)=0$ no és necessària."
+      ],
+      "fragments_errats": [
+        "Com que $Df(x_0)\\neq 0$, també tenim $\\nabla f(x_0)\\neq 0$. Triem $v=\\nabla f(x_0)$, que és la direcció de màxim creixement.",
+        "Aleshores $\\phi'(0)=\\nabla f(x_0)\\cdot\\nabla f(x_0)=\\|\\nabla f(x_0)\\|^2>0$. Per tant, $v=\\nabla f(x_0)$ compleix la condició i fa que $\\phi$ sigui estrictament creixent en un entorn de $0$; de fet, serveix qualsevol $v$ tal que $\\nabla f(x_0)\\cdot v>0$, i la hipòtesi $f(x_0)=0$ és imprescindible perquè això sigui cert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "la hipòtesi $f(x_0)=0$ és imprescindible",
+        "inici": 256,
+        "fi": 296,
+        "tipus": "hipotesi",
+        "explicacio": "L'argument només fa servir que $f$ és de classe $\\mathcal{C}^1$ i que $\\nabla f(x_0)\\neq0$; el valor $f(x_0)$ no hi intervé. Per exemple, amb $f(x)=x+1$, $x_0=0$ i $v=1$ tenim $f(x_0)=1\\neq0$, però $\\phi(t)=t+1$ és estrictament creixent.",
+        "correccio": "Cal dir que la hipòtesi $f(x_0)=0$ no és necessària: serveix qualsevol $v$ tal que $\\nabla f(x_0)\\cdot v>0$, sigui quin sigui el valor $f(x_0)$.",
+        "pista": "Pren $f(x)=x+1$, $x_0=0$ i $v=1$: calcula $f(x_0)$, $\\phi'(0)$ i els valors de $\\phi$ en $-1$, $0$ i $1$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t3",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la hipòtesi $f(x_0)=0$ és imprescindible",
+            "gravetat": "error",
+            "explicacio": "L'argument només fa servir que $f$ és de classe $\\mathcal{C}^1$ i que $\\nabla f(x_0)\\neq0$; el valor $f(x_0)$ no hi intervé. Per exemple, amb $f(x)=x+1$, $x_0=0$ i $v=1$ tenim $f(x_0)=1\\neq0$, però $\\phi(t)=t+1$ és estrictament creixent."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: aplica adequadament la regla de la cadena, justifica la continuïtat de \\(\\phi'\\), usa aquesta continuïtat per obtenir positivitat en un entorn de \\(0\\), i tria \\(v=\\nabla f(x_0)\\), que satisfà \\(\\phi'(0)=\\|\\nabla f(x_0)\\|^2>0\\). També identifica correctament tots els vectors possibles i observa que la hipòtesi \\(f(x_0)=0\\) és innecessària.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3383,
+          "input_tokens": 2689,
+          "output_tokens": 499,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2190,
+          "input_tokens": 2920,
+          "output_tokens": 195,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411698.4416087
+}

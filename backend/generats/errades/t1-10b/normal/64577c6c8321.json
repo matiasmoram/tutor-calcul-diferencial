@@ -1,0 +1,261 @@
+{
+  "id": "64577c6c8321",
+  "exercici": "t1-10b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "A està contingut a la clausura",
+      "pas": "conte_A",
+      "fragments": [
+        "Sigui $x\\in A$. Per a tot $r>0$, el centre pertany a la seva bola, de manera que $x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$.",
+        "Per la definició de clausura, això implica que $x\\in\\overline{A}$. Així, $A\\subseteq\\overline{A}$."
+      ],
+      "fragments_errats": [
+        "Sigui $x\\in A$. Per a tot $r>0$, el centre pertany a la seva bola, de manera que $x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\subseteq A$.",
+        "Per la definició d'interior, això implica que $x\\in\\mathring{A}$. Així, $A\\subseteq\\mathring{A}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "per tant, $B_r(x)\\subseteq A$",
+        "inici": 104,
+        "fi": 133,
+        "tipus": "logica",
+        "explicacio": "Del fet que el centre $x$ pertanyi tant a $B_r(x)$ com a $A$ només se segueix que la intersecció és no buida, no que tota la bola estigui continguda en $A$. Per exemple, si $A=\\{0\\}\\subset\\mathbb{R}$, $x=0$ i $r=1$, aleshores $0\\in B_1(0)\\cap A$, però $B_1(0)\\nsubseteq A$.",
+        "correccio": "Cal dir que $B_r(x)\\cap A\\neq\\varnothing$ per a tot $r>0$ i concloure, per la definició de clausura, que $x\\in\\overline{A}$; així, $A\\subseteq\\overline{A}$.",
+        "pista": "Pren $A=\\{0\\}\\subset\\mathbb{R}$, $x=0$ i $r=1$: quins punts de $B_1(0)$ no pertanyen a $A$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La resolució confon la condició de clausura, segons la qual totes les boles centrades en $x$ han de tallar $A$, amb la condició d'interior, segons la qual alguna bola centrada en $x$ ha d'estar continguda en $A$. Així, no demostra la inclusió anunciada.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\subseteq A$.",
+            "defensa": "De $x\\in A$ i del fet que el centre pertany a la seva bola se segueix correctament que $x\\in B_r(x)\\cap A$, i per tant que aquesta intersecció és no buida. Tanmateix, la pertinença d'un sol punt a $B_r(x)\\cap A$ no implica que tots els punts de $B_r(x)$ pertanyin a $A$. Per exemple, si $A=\\{x\\}$, cap bola oberta de radi positiu centrada en $x$ està continguda en $A$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió $B_r(x)\\subseteq A$ no se segueix de $x\\in B_r(x)\\cap A$ i és falsa en general. El que cal concloure és $B_r(x)\\cap A\\neq\\varnothing$ per a tot $r>0$ i, per la definició de clausura, $x\\in\\overline{A}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per la definició d'interior, això implica que $x\\in\\mathring{A}$. Així, $A\\subseteq\\mathring{A}$.",
+            "defensa": "Si fos cert, com s'ha afirmat al fragment anterior, que per a tot $r>0$ es té $B_r(x)\\subseteq A$, aleshores en particular existiria una bola centrada en $x$ continguda en $A$ i, com que $x\\in A$, la definició d'interior donaria $x\\in\\mathring{A}$. Per tant, el pas és formalment correcte sota la premissa anterior, però hereta la falsedat d'aquella premissa. La defensa aguanta només condicionadament.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió $A\\subseteq\\mathring{A}$ depèn de la inclusió falsa del fragment 1 i no és certa per a un conjunt arbitrari; equivaldria a afirmar que tot conjunt és obert. A més, no estableix l'objectiu $A\\subseteq\\overline{A}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6781,
+              "input_tokens": 4921,
+              "output_tokens": 835,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5846,
+              "input_tokens": 3171,
+              "output_tokens": 578,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la definició de conjunt derivat, això implica que $x\\in A'$. Així, $A\\subseteq A'$.",
+                "defensa": "Del fragment anterior sabem que tota bola centrada en $x$ talla $A$, però el punt d'intersecció exhibit és el mateix $x$. Per pertànyer a $A'$, cal que tota bola centrada en $x$ contingui algun punt de $A$ diferent de $x$. Per exemple, si $A=\\{0\\}$, totes les boles centrades en $0$ tallen $A$, però $0$ no és punt d'acumulació i $A'=\\varnothing$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Es confon la definició de clausura amb la de conjunt derivat. La propietat demostrada implica $x\\in\\overline{A}$, no necessàriament $x\\in A'$. En conseqüència, la inclusió correcta és $A\\subseteq\\overline{A}$; la inclusió $A\\subseteq A'$ és falsa quan $A$ té punts aïllats."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Per la definició de conjunt derivat, això implica que $x\\in A'$.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10848,
+              "input_tokens": 5036,
+              "output_tokens": 1406,
+              "cached_tokens": 4761
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5935,
+              "input_tokens": 3174,
+              "output_tokens": 772,
+              "cached_tokens": 2993
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\subseteq A$.",
+                "defensa": "De $x\\in A$ i del fet que el centre pertany a la seva bola se segueix correctament que $x\\in B_r(x)\\cap A$, i per tant que aquesta intersecció és no buida. Tanmateix, la pertinença d'un sol punt a $B_r(x)\\cap A$ no implica que tots els punts de $B_r(x)$ pertanyin a $A$. Per exemple, si $A=\\{x\\}$, cap bola oberta de radi positiu centrada en $x$ està continguda en $A$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió $B_r(x)\\subseteq A$ no se segueix de $x\\in B_r(x)\\cap A$ i és falsa en general. El que cal concloure és $B_r(x)\\cap A\\neq\\varnothing$ per a tot $r>0$ i, per la definició de clausura, $x\\in\\overline{A}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per la definició d'interior, això implica que $x\\in\\mathring{A}$. Així, $A\\subseteq\\mathring{A}$.",
+                "defensa": "Si fos cert, com s'ha afirmat al fragment anterior, que per a tot $r>0$ es té $B_r(x)\\subseteq A$, aleshores en particular existiria una bola centrada en $x$ continguda en $A$ i, com que $x\\in A$, la definició d'interior donaria $x\\in\\mathring{A}$. Per tant, el pas és formalment correcte sota la premissa anterior, però hereta la falsedat d'aquella premissa. La defensa aguanta només condicionadament.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $A\\subseteq\\mathring{A}$ depèn de la inclusió falsa del fragment 1 i no és certa per a un conjunt arbitrari; equivaldria a afirmar que tot conjunt és obert. A més, no estableix l'objectiu $A\\subseteq\\overline{A}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La clausura és tancada",
+      "pas": "clausura_tancada",
+      "fragments": [
+        "Sigui $x\\notin\\overline{A}$. Negant la definició de clausura, existeix $r>0$ tal que $B_r(x)\\cap A=\\varnothing$.",
+        "Per a qualsevol $y\\in B_r(x)$, prenem $s=r-d(x,y)>0$. Si $z\\in B_s(y)$, per la desigualtat triangular tenim $d(z,x)\\leq d(z,y)+d(y,x)<s+d(x,y)=r$, i per tant $B_s(y)\\subseteq B_r(x)$.",
+        "Així, $B_s(y)\\cap A=\\varnothing$ i $y\\notin\\overline{A}$; per tant, $B_r(x)\\subseteq(\\overline{A})^c$. Com que cada punt de $(\\overline{A})^c$ té una bola continguda en aquest complementari, $(\\overline{A})^c$ és obert i, així, $\\overline{A}$ és tancat."
+      ],
+      "fragments_errats": [
+        "Sigui $x\\notin\\overline{A}$. Negant la definició de clausura, existeix $r>0$ tal que $B_r(x)\\cap A=\\varnothing$.",
+        "Per a qualsevol $y\\in B_r(x)$, prenem $s=r-d(x,y)>0$. Si $z\\in B_s(y)$, per la desigualtat triangular tenim $d(z,x)\\leq d(z,y)+d(y,x)<s+d(x,y)=r$, i per tant $\\overline{B}_s(y)\\subseteq B_r(x)$.",
+        "Així, $\\overline{B}_s(y)\\cap A=\\varnothing$ i $y\\notin\\overline{A}$; per tant, $B_r(x)\\subseteq(\\overline{A})^c$. Com que cada punt de $(\\overline{A})^c$ té una bola continguda en aquest complementari, $(\\overline{A})^c$ és obert i, així, $\\overline{A}$ és tancat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "per tant $\\overline{B}_s(y)\\subseteq B_r(x)$",
+        "inici": 149,
+        "fi": 193,
+        "tipus": "desigualtat",
+        "explicacio": "El càlcul només considera punts amb $d(z,y)<s$, és a dir, punts de la bola oberta, i no justifica la inclusió de la bola tancada. Per exemple, a $\\mathbb{R}$, si $x=y=0$ i $r=s=1$, els punts $1$ i $-1$ pertanyen a $\\overline{B}_1(0)$ però no a $B_1(0)$.",
+        "correccio": "Cal afirmar $B_s(y)\\subseteq B_r(x)$ i deduir-ne $B_s(y)\\cap A=\\varnothing$.",
+        "pista": "A $\\mathbb{R}$, pren $x=y=0$ i $r=s=1$ i compara la pertinença del punt $1$ a $\\overline{B}_1(0)$ i a $B_1(0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'estratègia és correcta i demostra que el complementari de la clausura és obert, però s'ha escrit una bola tancada on només es pot garantir la inclusió de la bola oberta. Substituint $\\overline{B}_s(y)$ per $B_s(y)$ als fragments 2 i 3, la demostració és correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i per tant $\\overline{B}_s(y)\\subseteq B_r(x)$.",
+            "defensa": "El càlcul escrit només considera $z\\in B_s(y)$, és a dir, $d(z,y)<s$, i demostra correctament $B_s(y)\\subseteq B_r(x)$. Per justificar la inclusió de la bola tancada caldria considerar també els punts amb $d(z,y)=s$; per a aquests només s'obté $d(z,x)\\leq s+d(x,y)=r$, no pas $d(z,x)<r$. Per exemple, a $\\mathbb{R}$, si $x=y=0$ i $r=s=1$, aleshores $1\\in\\overline{B}_1(0)$ però $1\\notin B_1(0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La inclusió correcta és $B_s(y)\\subseteq B_r(x)$, no necessàriament $\\overline{B}_s(y)\\subseteq B_r(x)$. S'ha confós la bola oberta considerada en el càlcul amb la bola tancada de la conclusió."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, $\\overline{B}_s(y)\\cap A=\\varnothing$",
+            "defensa": "Aquesta afirmació se seguiria de la inclusió anterior $\\overline{B}_s(y)\\subseteq B_r(x)$ i de $B_r(x)\\cap A=\\varnothing$. Tanmateix, la inclusió anterior és falsa i les dades no exclouen que $A$ contingui punts de la frontera de $B_s(y)$. Per exemple, a $\\mathbb{R}$ es poden prendre $x=y=0$, $r=s=1$ i $A=\\{1\\}$: aleshores $B_1(0)\\cap A=\\varnothing$, però $\\overline{B}_1(0)\\cap A\\neq\\varnothing$. Com a deducció de la inclusió afirmada, el pas seria formalment correcte, però hereta l'error anterior; la defensa substantiva no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La disjunció de la bola tancada amb $A$ hereta la inclusió errònia del fragment 2. N'hi ha prou amb emprar la inclusió correcta $B_s(y)\\subseteq B_r(x)$ per obtenir $B_s(y)\\cap A=\\varnothing$ i concloure $y\\notin\\overline{A}$. La resta de l'argument queda aleshores justificada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16360,
+              "input_tokens": 4923,
+              "output_tokens": 1957,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «per tant $\\overline{B}_s(y)\\subseteq B_r(x)$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8662,
+              "input_tokens": 5016,
+              "output_tokens": 971,
+              "cached_tokens": 4764
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6972,
+              "input_tokens": 3417,
+              "output_tokens": 991,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i per tant $\\overline{B}_s(y)\\subseteq B_r(x)$.",
+                "defensa": "El càlcul escrit només considera $z\\in B_s(y)$, és a dir, $d(z,y)<s$, i demostra correctament $B_s(y)\\subseteq B_r(x)$. Per justificar la inclusió de la bola tancada caldria considerar també els punts amb $d(z,y)=s$; per a aquests només s'obté $d(z,x)\\leq s+d(x,y)=r$, no pas $d(z,x)<r$. Per exemple, a $\\mathbb{R}$, si $x=y=0$ i $r=s=1$, aleshores $1\\in\\overline{B}_1(0)$ però $1\\notin B_1(0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió correcta és $B_s(y)\\subseteq B_r(x)$, no necessàriament $\\overline{B}_s(y)\\subseteq B_r(x)$. S'ha confós la bola oberta considerada en el càlcul amb la bola tancada de la conclusió."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, $\\overline{B}_s(y)\\cap A=\\varnothing$",
+                "defensa": "Aquesta afirmació se seguiria de la inclusió anterior $\\overline{B}_s(y)\\subseteq B_r(x)$ i de $B_r(x)\\cap A=\\varnothing$. Tanmateix, la inclusió anterior és falsa i les dades no exclouen que $A$ contingui punts de la frontera de $B_s(y)$. Per exemple, a $\\mathbb{R}$ es poden prendre $x=y=0$, $r=s=1$ i $A=\\{1\\}$: aleshores $B_1(0)\\cap A=\\varnothing$, però $\\overline{B}_1(0)\\cap A\\neq\\varnothing$. Com a deducció de la inclusió afirmada, el pas seria formalment correcte, però hereta l'error anterior; la defensa substantiva no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La disjunció de la bola tancada amb $A$ hereta la inclusió errònia del fragment 2. N'hi ha prou amb emprar la inclusió correcta $B_s(y)\\subseteq B_r(x)$ per obtenir $B_s(y)\\cap A=\\varnothing$ i concloure $y\\notin\\overline{A}$. La resta de l'argument queda aleshores justificada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Minimalitat",
+      "pas": "minimalitat",
+      "fragments": [
+        "Sigui $C$ un conjunt tancat tal que $A\\subseteq C$, i considerem $x\\notin C$. Com que $C^c$ és obert, existeix $r>0$ tal que $B_r(x)\\subseteq C^c$.",
+        "De $A\\subseteq C$ se'n dedueix $C^c\\subseteq A^c$, de manera que $B_r(x)\\subseteq A^c$ i, per tant, $B_r(x)\\cap A=\\varnothing$. Per la definició de clausura, això implica que $x\\notin\\overline{A}$.",
+        "Hem provat que $C^c\\subseteq(\\overline{A})^c$, i prenent complementaris obtenim $\\overline{A}\\subseteq C$. Així, $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Demostra que $A\\subseteq\\overline{A}$, que $\\overline{A}$ és tancat i que està contingut en qualsevol conjunt tancat que contingui $A$. Tots els passos estan justificats adequadament.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4694,
+          "input_tokens": 2604,
+          "output_tokens": 708,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2016,
+          "input_tokens": 2927,
+          "output_tokens": 143,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412359.652995
+}

@@ -1,0 +1,197 @@
+{
+  "id": "761c96d866d7",
+  "exercici": "t1-15",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Partir d'un recobriment arbitrari",
+      "pas": "recobriment",
+      "fragments": [
+        "Sigui $K=\\{x_n\\mid n\\in\\mathbb{N}\\}\\cup\\{x_0\\}$ i considerem un recobriment per oberts arbitrari $K\\subseteq\\bigcup_{i\\in I}U_i$. Com que $x_0\\in K$, existeix $i_0\\in I$ tal que $x_0\\in U_{i_0}$.",
+        "Com que $U_{i_0}$ és obert, existeix $r>0$ tal que $B_r(x_0)\\subseteq U_{i_0}$. Per tant, un dels oberts del recobriment conté una bola de centre $x_0$ i radi $r$."
+      ]
+    },
+    {
+      "titol": "Un sol obert conté la cua",
+      "pas": "cua",
+      "fragments": [
+        "Com que $x_n\\to x_0$, aplicant la definició de convergència amb $\\varepsilon=r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r$ per a tot $n\\geq n_0$.",
+        "Aquesta desigualtat equival a $x_n\\in B_r(x_0)$ per a tot $n\\geq n_0$. Així, $x_n\\in B_r(x_0)\\subseteq U_{i_0}$ per a tot $n\\geq n_0$, i un únic obert conté tota la cua de la successió."
+      ],
+      "fragments_errats": [
+        "Com que $x_n\\to x_0$, aplicant la definició de convergència amb $\\varepsilon=r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r/n$ per a tot $n\\geq n_0$.",
+        "Aquesta desigualtat equival a $x_n\\in B_{r/n}(x_0)$ per a tot $n\\geq n_0$. Així, $x_n\\in B_{r/n}(x_0)\\subseteq U_{i_0}$ per a tot $n\\geq n_0$, i un únic obert conté tota la cua de la successió."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r/n$ per a tot $n\\geq n_0$",
+        "inici": 80,
+        "fi": 154,
+        "tipus": "desigualtat",
+        "explicacio": "La convergència amb la tolerància fixa $\\varepsilon=r$ només proporciona $d(x_n,x_0)<r$ eventualment, no la fita dependent de $n$ donada per $r/n$. Per exemple, a $\\mathbb{R}$, si $x_n=1/\\sqrt n$ i $x_0=0$, aleshores $x_n\\to0$, però $1/\\sqrt n<r/n$ equival a $\\sqrt n<r$ i falla per a tot $n>r^2$.",
+        "correccio": "Cal dir que existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r$ per a tot $n\\geq n_0$ i, per tant, que $x_n\\in B_r(x_0)\\subseteq U_{i_0}$ per a aquests índexs.",
+        "pista": "Per a la successió $x_n=1/\\sqrt n$ amb límit $0$, com es comparen $1/\\sqrt n$ i $r/n$ quan $n>r^2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea global és adequada, però s'aplica incorrectament la definició de convergència en pretendre obtenir la cota variable $r/n$. La demostració es corregeix substituint arreu $r/n$ per $r$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "aplicant la definició de convergència amb $\\varepsilon=r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r/n$ per a tot $n\\geq n_0$",
+            "defensa": "La definició de convergència aplicada amb $\\varepsilon=r$ només garanteix que $d(x_n,x_0)<r$ eventualment. No permet substituir aquesta cota fixa per la cota variable i més exigent $r/n$. Per exemple, a $\\mathbb{R}$, si $x_n=1/\\sqrt n$, $x_0=0$ i $r=1$, aleshores $x_n\\to0$, però $1/\\sqrt n<1/n$ és fals per a tot $n>1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'atribueix a la convergència una velocitat que no està garantida. Cal concloure $d(x_n,x_0)<r$ per a tot $n\\geq n_0$, no pas $d(x_n,x_0)<r/n$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Aquesta desigualtat equival a $x_n\\in B_{r/n}(x_0)$ per a tot $n\\geq n_0$. Així, $x_n\\in B_{r/n}(x_0)\\subseteq U_{i_0}$ per a tot $n\\geq n_0$",
+            "defensa": "Si s'acceptés la desigualtat anterior, l'equivalència amb la pertinença a $B_{r/n}(x_0)$ seria correcta. A més, per a $n\\geq1$ tenim $r/n\\leq r$, de manera que $B_{r/n}(x_0)\\subseteq B_r(x_0)\\subseteq U_{i_0}$. Per tant, el pas deductiu aguanta condicionat a l'afirmació errònia del fragment 1, tot i que la pertinença a $B_{r/n}(x_0)$ no està realment garantida.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La pertinença eventual a les boles $B_{r/n}(x_0)$ hereta la cota injustificada del fragment 1. La conclusió que $U_{i_0}$ conté tota la cua sí que és certa, però s'hauria d'obtenir directament de $x_n\\in B_r(x_0)\\subseteq U_{i_0}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 31332,
+              "input_tokens": 4912,
+              "output_tokens": 3518,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11141,
+              "input_tokens": 3422,
+              "output_tokens": 1232,
+              "cached_tokens": 3021
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "aplicant la definició de convergència amb $\\varepsilon=2r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r$ per a tot $n\\geq n_0$",
+                "defensa": "Com que la successió convergeix a $x_0$, certament existeix algun índex a partir del qual $d(x_n,x_0)<r$. Tanmateix, l'aplicació concreta amb $\\varepsilon=2r$ només proporciona $d(x_n,x_0)<2r$, que no implica $d(x_n,x_0)<r$. Per obtenir la desigualtat escrita cal aplicar la definició amb $\\varepsilon=r$. Per tant, la defensa del pas tal com està escrit no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït incorrectament la tolerància en la definició de convergència: de $\\varepsilon=2r$ se segueix eventualment $d(x_n,x_0)<2r$, no $d(x_n,x_0)<r$. Cal reemplaçar $\\varepsilon=2r$ per $\\varepsilon=r$. El fragment 2 sí que se segueix correctament de la desigualtat $d(x_n,x_0)<r$ escrita al fragment 1."
+              }
+            ],
+            "discrepancies": [
+              "l'error («amb $\\varepsilon=2r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21664,
+              "input_tokens": 5042,
+              "output_tokens": 2468,
+              "cached_tokens": 4751
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8827,
+              "input_tokens": 3427,
+              "output_tokens": 1039,
+              "cached_tokens": 3021
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "aplicant la definició de convergència amb $\\varepsilon=r$ existeix $n_0\\in\\mathbb{N}$ tal que $d(x_n,x_0)<r/n$ per a tot $n\\geq n_0$",
+                "defensa": "La definició de convergència aplicada amb $\\varepsilon=r$ només garanteix que $d(x_n,x_0)<r$ eventualment. No permet substituir aquesta cota fixa per la cota variable i més exigent $r/n$. Per exemple, a $\\mathbb{R}$, si $x_n=1/\\sqrt n$, $x_0=0$ i $r=1$, aleshores $x_n\\to0$, però $1/\\sqrt n<1/n$ és fals per a tot $n>1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'atribueix a la convergència una velocitat que no està garantida. Cal concloure $d(x_n,x_0)<r$ per a tot $n\\geq n_0$, no pas $d(x_n,x_0)<r/n$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Aquesta desigualtat equival a $x_n\\in B_{r/n}(x_0)$ per a tot $n\\geq n_0$. Així, $x_n\\in B_{r/n}(x_0)\\subseteq U_{i_0}$ per a tot $n\\geq n_0$",
+                "defensa": "Si s'acceptés la desigualtat anterior, l'equivalència amb la pertinença a $B_{r/n}(x_0)$ seria correcta. A més, per a $n\\geq1$ tenim $r/n\\leq r$, de manera que $B_{r/n}(x_0)\\subseteq B_r(x_0)\\subseteq U_{i_0}$. Per tant, el pas deductiu aguanta condicionat a l'afirmació errònia del fragment 1, tot i que la pertinença a $B_{r/n}(x_0)$ no està realment garantida.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La pertinença eventual a les boles $B_{r/n}(x_0)$ hereta la cota injustificada del fragment 1. La conclusió que $U_{i_0}$ conté tota la cua sí que és certa, però s'hauria d'obtenir directament de $x_n\\in B_r(x_0)\\subseteq U_{i_0}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cobrir la resta i concloure",
+      "pas": "finits",
+      "fragments": [
+        "Només queden els termes $x_1,\\ldots,x_{n_0-1}$; per a cada $n=1,\\ldots,n_0-1$, com que el recobriment cobreix $K$, podem triar $i_n\\in I$ tal que $x_n\\in U_{i_n}$.",
+        "La cua i $x_0$ estan continguts en $U_{i_0}$, mentre que els termes anteriors estan coberts pels oberts escollits, de manera que $K\\subseteq U_{i_0}\\cup U_{i_1}\\cup\\cdots\\cup U_{i_{n_0-1}}$. Aquesta unió és finita i, com que el recobriment inicial era arbitrari, $K$ és compacte."
+      ],
+      "fragments_errats": [
+        "Només queden els termes $x_1,\\ldots,x_{n_0-1}$; com que el recobriment cobreix $K$ i aquests termes són un nombre finit, podem triar un índex $i_1\\in I$ tal que $x_n\\in U_{i_1}$ per a tot $n=1,\\ldots,n_0-1$.",
+        "La cua i $x_0$ estan continguts en $U_{i_0}$, mentre que els termes anteriors estan coberts per l'obert escollit, de manera que $K\\subseteq U_{i_0}\\cup U_{i_1}$. Aquesta unió és finita i, com que el recobriment inicial era arbitrari, $K$ és compacte."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "podem triar un índex $i_1\\in I$ tal que $x_n\\in U_{i_1}$ per a tot $n=1,\\ldots,n_0-1$",
+        "inici": 121,
+        "fi": 206,
+        "tipus": "logica",
+        "explicacio": "Que el recobriment cobreixi cada terme no implica que tots els termes inicials pertanyin a un mateix obert. Per exemple, per a $x_n=1/n$ i $x_0=0$, podem cobrir la cua amb $(-0.21,0.21)$ i els punts $1,1/2,1/3,1/4$ amb quatre intervals petits disjunts; cap obert del recobriment conté tots quatre punts.",
+        "correccio": "Per a cada $n=1,\\ldots,n_0-1$ cal triar un índex $i_n\\in I$, que pot ser diferent per a cada terme, tal que $x_n\\in U_{i_n}$.",
+        "pista": "Per a $x_n=1/n$, pren el recobriment format per $(-0.21,0.21)$ i quatre intervals disjunts al voltant de $1$, $1/2$, $1/3$ i $1/4$: a quin obert pertany cada terme?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "podem triar un índex $i_1\\in I$ tal que $x_n\\in U_{i_1}$ per a tot $n=1,\\ldots,n_0-1$",
+            "gravetat": "error",
+            "explicacio": "Que el recobriment cobreixi cada terme no implica que tots els termes inicials pertanyin a un mateix obert. Per exemple, per a $x_n=1/n$ i $x_0=0$, podem cobrir la cua amb $(-0.21,0.21)$ i els punts $1,1/2,1/3,1/4$ amb quatre intervals petits disjunts; cap obert del recobriment conté tots quatre punts."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La demostració és correcta i completa: parteix d'un recobriment obert arbitrari, usa l'obert que conté el límit per cobrir tota la cua de la successió i cobreix individualment els finitament molts termes restants. Així obté un subrecobriment finit i conclou correctament que $K$ és compacte.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3729,
+          "input_tokens": 2626,
+          "output_tokens": 521,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1592,
+          "input_tokens": 2904,
+          "output_tokens": 94,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412429.1350446
+}

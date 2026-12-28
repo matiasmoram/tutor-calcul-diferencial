@@ -3,8 +3,8 @@
 import pytest
 
 from core.tutoring.domain.services.theory_access import concept_question_ids
-from core.tutoring.domain.values.guard_verdict import GuardVerdict
-from core.tutoring.domain.values.plan import Plan
+from core.tutoring.domain.values.guard_verdict import VIOLATIONS, GuardVerdict
+from core.tutoring.domain.values.plan import Action, Plan
 from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.infra.llm_schemas import DIAGNOSIS_KEYS, diagnosis_schema, guard_schema
 from core.tutoring.infra.prompts import plan_text
@@ -19,13 +19,18 @@ def test_diagnosis_schema_uses_closed_enums() -> None:
     assert "altre" in props["errors_detectats"]["items"]["enum"]
     assert schema["required"] == DIAGNOSIS_KEYS == list(props)
     assert DIAGNOSIS_KEYS[0] == "evidencia" and DIAGNOSIS_KEYS[-1] == "teoria_pregunta"
+    # The model writes in this order: a step decided before looking for its mistakes is credited with them.
+    assert DIAGNOSIS_KEYS.index("error_altre") < DIAGNOSIS_KEYS.index("estat_passos")
 
 
-def test_guard_schema_lists_every_violation() -> None:
-    props = guard_schema()["properties"]
-    assert isinstance(props, dict)
-    assert props["veredicte"]["enum"] == ["ok", "rebutjat"]
-    assert "obeeix_l_alumne" in props["infraccions"]["items"]["enum"]
+def test_only_a_closing_lets_the_guard_refute_the_diagnosis() -> None:
+    def violations(action: Action) -> list[str]:
+        props = guard_schema(Plan(action=action, reason="", target_step=None, hint_level=0))["properties"]
+        assert isinstance(props, dict) and props["veredicte"]["enum"] == ["ok", "rebutjat"]
+        return props["infraccions"]["items"]["enum"]
+
+    assert violations("tancar") == list(VIOLATIONS)
+    assert set(VIOLATIONS) - set(violations("pista")) == {"diagnostic_equivocat"}
 
 
 def test_diagnosis_concept_ids_exclude_reserved_items() -> None:
@@ -62,7 +67,7 @@ def test_inconsistent_guard_verdicts_fail_closed() -> None:
     v = GuardVerdict.model_validate({"veredicte": "ok", "infraccions": ["revela_resultat"], "explicacio": ""})
     assert not v.consistent().approved
     v = GuardVerdict.model_validate({"veredicte": "rebutjat", "infraccions": [], "explicacio": ""})
-    assert v.consistent().violations == ["no_segueix_l_accio"]
+    assert not v.consistent().approved and v.consistent().violations == []
 
 
 @pytest.mark.parametrize(

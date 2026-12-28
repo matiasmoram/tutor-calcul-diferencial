@@ -1,0 +1,364 @@
+{
+  "id": "6de0330027b2",
+  "font": "T2.33",
+  "tema": 2,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $\\|\\cdot\\|_a$ una norma sobre $\\mathbb{R}^n$, $\\|\\cdot\\|_b$ una norma sobre $\\mathbb{R}^m$ i $T:\\mathbb{R}^n\\to\\mathbb{R}^m$ una aplicació lineal injectiva, amb $n,m\\geq 1$. Existeixen constants $c,C>0$ tals que $c\\|x\\|_a\\leq\\|T(x)\\|_b\\leq C\\|x\\|_a$ per a tot $x\\in\\mathbb{R}^n$.",
+      "veredicte": "cert",
+      "concepte": "Normes i aplicacions lineals",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Sigui $S=\\{u\\in\\mathbb{R}^n:\\|u\\|_a=1\\}$. Per l'equivalència de normes, $S$ és compacte, i la funció $u\\mapsto\\|T(u)\\|_b$ és contínua. Per Weierstrass, assoleix en $S$ un mínim $c$ i un màxim $C$. Com que $T$ és injectiva, $T(u)\\neq0$ per a tot $u\\in S$, i per tant $c>0$. Si $x\\neq0$, aplicant aquestes fites a $u=x/\\|x\\|_a$ obtenim $c\\|x\\|_a\\leq\\|T(x)\\|_b\\leq C\\|x\\|_a$. Per a $x=0$ és immediat.",
+      "idees_clau": [
+        "La injectivitat garanteix que $\\|T(x)\\|_b=0$ només si $x=0$.",
+        "Obtenir les dues constants: amb Weierstrass a l'esfera unitat i l'homogeneïtat, o veient que $x\\mapsto\\|T(x)\\|_b$ és una norma sobre $\\mathbb{R}^n$ i aplicant l'equivalència de normes."
+      ],
+      "pista": "Què es pot dir del màxim i del mínim de $\\|T(u)\\|_b$ quan $u$ recorre l'esfera $\\|u\\|_a=1$?",
+      "teoria": [
+        "T2.23",
+        "T2.27",
+        "T2.33"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Sobre l'esfera compacta \\(S=\\{x:\\|x\\|_a=1\\}\\), la funció contínua \\(x\\mapsto\\|T(x)\\|_b\\) assoleix un màxim \\(C\\) i un mínim \\(c>0\\), aquest darrer perquè \\(T\\) és injectiva. Per homogeneïtat, les dues desigualtats s'estenen a tot \\(x\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "En qualsevol espai vectorial real $V$, dues normes qualssevol $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ són equivalents: existeixen $\\lambda,\\mu>0$ tals que $\\lambda\\|v\\|_b\\leq\\|v\\|_a\\leq\\mu\\|v\\|_b$ per a tot $v\\in V$.",
+      "veredicte": "fals",
+      "concepte": "Dimensió i normes",
+      "trampa": "generalitzacio",
+      "contraexemple": "A $V=C([0,1])$, preneu $\\|f\\|_\\infty=\\max_{t\\in[0,1]}|f(t)|$ i $\\|f\\|_1=\\int_0^1|f(t)|\\,dt$. Per a $f_n(t)=t^n$, es té $\\|f_n\\|_\\infty=1$ i $\\|f_n\\|_1=1/(n+1)$.",
+      "resolucio": "Les dues expressions defineixen normes sobre $C([0,1])$. Per a $f_n(t)=t^n$, com que $0\\leq t^n\\leq1$ i $f_n(1)=1$, tenim $\\|f_n\\|_\\infty=1$. D'altra banda, $\\|f_n\\|_1=\\int_0^1t^n\\,dt=1/(n+1)$. Si fossin equivalents, existiria $\\lambda>0$ tal que $\\lambda\\|f\\|_\\infty\\leq\\|f\\|_1$ per a tota $f$. Aplicant-ho a $f_n$, resultaria $\\lambda\\leq1/(n+1)$ per a tot $n$, impossible perquè $1/(n+1)\\to0$.",
+      "idees_clau": [
+        "escollir un espai vectorial de dimensió infinita",
+        "comprovar que $\\|f_n\\|_\\infty=1$",
+        "calcular $\\|f_n\\|_1=1/(n+1)$",
+        "deduir que no pot existir una constant d'equivalència positiva"
+      ],
+      "pista": "Quin pas de la demostració per a $\\mathbb{R}^n$ depèn de la dimensió de l'espai?",
+      "teoria": [
+        "T2.32",
+        "T2.33"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "el valor de la norma integral de $t^n$ tendeix a zero",
+          "tipus": "limit",
+          "expressio": "1/(n+1)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "A \\(V=\\mathbb{R}[X]\\), si \\(p=\\sum_k a_kX^k\\), posem \\(\\|p\\|_a=\\sum_k2^k|a_k|\\) i \\(\\|p\\|_b=\\sum_k|a_k|\\). Per a \\(p=X^k\\), el quocient \\(\\|p\\|_a/\\|p\\|_b=2^k\\) no és fitat, de manera que les normes no són equivalents.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $d$ i $d'$ dues distàncies equivalents sobre un conjunt $M$. Si $(M,d)$ és complet, aleshores $(M,d')$ també és complet.",
+      "veredicte": "fals",
+      "concepte": "Distàncies equivalents i completesa",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "A $M=\\mathbb{R}$, preneu $d(x,y)=|x-y|$ i $d'(x,y)=|\\arctan x-\\arctan y|$. Són equivalents i $(\\mathbb{R},d)$ és complet, però la successió $x_n=n$ és de Cauchy per a $d'$ i no convergeix.",
+      "resolucio": "Com que $\\arctan$ és injectiva, $d'$ és una distància. La identitat $(\\mathbb{R},d)\\to(\\mathbb{R},d')$ és contínua perquè $\\arctan$ ho és, i la inversa també: si $\\arctan x_n\\to\\arctan x$, la continuïtat de la tangent a $(-\\pi/2,\\pi/2)$ dona $x_n\\to x$. Per tant, $d$ i $d'$ són equivalents, i $(\\mathbb{R},d)$ és complet. Ara bé, si $x_n=n$, aleshores $\\arctan n\\to\\pi/2$ i $d'(x_n,x_m)=|\\arctan n-\\arctan m|$ és tan petita com vulguem per a $n$ i $m$ prou grans: la successió és de Cauchy per a $d'$. Si convergís a algun $x\\in\\mathbb{R}$ per a $d'$, tindríem $\\arctan x=\\pi/2$, que és impossible. Així, $(\\mathbb{R},d')$ no és complet.",
+      "idees_clau": [
+        "Donar dues distàncies concretes i justificar que són equivalents.",
+        "Trobar una successió de Cauchy per a $d'$.",
+        "Aquesta successió no convergeix en $(M,d')$."
+      ],
+      "pista": "Què conserva una identitat contínua en tots dos sentits: les successions convergents, les de Cauchy, o totes dues?",
+      "teoria": [
+        "T1.20",
+        "T1.22",
+        "T1.23",
+        "T2.39"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Límit de $\\arctan n$",
+          "tipus": "limit",
+          "expressio": "atan(n)",
+          "variable": "n",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "pi/2",
+          "estat": "ok",
+          "calculat": "pi/2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Prenem \\(M=(0,1)\\), \\(d(x,y)=|\\log(x/(1-x))-\\log(y/(1-y))|\\) i \\(d'(x,y)=|x-y|\\). Les distàncies indueixen la mateixa topologia i \\((M,d)\\) és isomètric a \\(\\mathbb{R}\\), però \\((M,d')\\) no és complet, ja que \\(1/k\\) és de Cauchy i el seu límit \\(0\\) no pertany a \\(M\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ dues normes sobre $\\mathbb{R}^n$. Una successió $(x_k)$ convergeix a $x\\in\\mathbb{R}^n$ respecte de $\\|\\cdot\\|_a$ si i només si hi convergeix respecte de $\\|\\cdot\\|_b$; a més, $(x_k)$ és de Cauchy per a una norma si i només si ho és per a l'altra.",
+      "veredicte": "cert",
+      "concepte": "Convergència i normes",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel teorema d'equivalència de normes, existeixen $\\lambda,\\mu>0$ tals que $\\lambda\\|v\\|_a\\leq\\|v\\|_b\\leq\\mu\\|v\\|_a$ per a tot $v\\in\\mathbb{R}^n$. Aplicant-ho a $v=x_k-x$, obtenim que $\\|x_k-x\\|_a\\to0$ si i només si $\\|x_k-x\\|_b\\to0$. Aplicant les mateixes desigualtats a $v=x_k-x_j$, la condició de Cauchy per a una norma implica la condició de Cauchy per a l'altra, en tots dos sentits.",
+      "idees_clau": [
+        "usar les dues desigualtats de l'equivalència de normes",
+        "aplicar-les a $x_k-x$ per estudiar la convergència",
+        "aplicar-les a $x_k-x_j$ per estudiar la condició de Cauchy"
+      ],
+      "pista": "Què s'obté si s'apliquen les constants d'equivalència als vectors $x_k-x$ i $x_k-x_j$?",
+      "teoria": [
+        "T2.32",
+        "T2.33"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per equivalència de normes existeixen \\(\\lambda,\\mu>0\\) amb \\(\\lambda\\|z\\|_b\\leq\\|z\\|_a\\leq\\mu\\|z\\|_b\\). Aplicant-ho a \\(z=x_k-x\\) i a \\(z=x_k-x_j\\), s'obtenen respectivament l'equivalència de la convergència i de la propietat de Cauchy.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ dues normes sobre $\\mathbb{R}^n$. Si totes dues tenen les mateixes successions convergents i els mateixos límits, aleshores existeix una constant $c>0$ tal que $\\|x\\|_a=c\\|x\\|_b$ per a tot $x\\in\\mathbb{R}^n$.",
+      "veredicte": "fals",
+      "concepte": "Normes proporcionals",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "A $\\mathbb{R}^2$, les normes $\\|(x,y)\\|_1=|x|+|y|$ i $\\|(x,y)\\|_\\infty=\\max\\{|x|,|y|\\}$ tenen les mateixes successions convergents, però no són proporcionals.",
+      "resolucio": "Pel teorema d'equivalència de normes, $\\|\\cdot\\|_1$ i $\\|\\cdot\\|_\\infty$ tenen les mateixes successions convergents i els mateixos límits. Suposem que $\\|v\\|_1=c\\|v\\|_\\infty$ per a tot $v$. Amb $v=(1,0)$ obtenim $1=c$, perquè totes dues normes valen $1$. Però amb $v=(1,1)$ obtenim $2=c$, ja que $\\|(1,1)\\|_1=2$ i $\\|(1,1)\\|_\\infty=1$. Això és una contradicció.",
+      "idees_clau": [
+        "l'equivalència de normes garanteix les mateixes successions convergents",
+        "comparar les normes sobre $(1,0)$",
+        "comparar-les sobre $(1,1)$"
+      ],
+      "pista": "Quant val el quocient $\\|x\\|_a/\\|x\\|_b$ en diverses direccions per a les normes que coneixes, i què n'exigeix la conclusió?",
+      "teoria": [
+        "T2.32",
+        "T2.33",
+        "T2.34"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "valors de les dues normes en $(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "Abs(1)+Abs(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "Max(Abs(1),Abs(0))",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "valor de la norma $1$ en $(1,1)$",
+          "tipus": "igualtat",
+          "expressio": "Abs(1)+Abs(1)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2",
+          "estat": "ok",
+          "calculat": "2",
+          "detall": ""
+        },
+        {
+          "descripcio": "valor de la norma infinit en $(1,1)$",
+          "tipus": "igualtat",
+          "expressio": "Max(Abs(1),Abs(1))",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "A \\(\\mathbb{R}^2\\), les normes euclidiana i del màxim tenen les mateixes successions convergents i els mateixos límits perquè són equivalents, però no són proporcionals: sobre \\((1,0)\\) totes dues valen \\(1\\), mentre que sobre \\((1,1)\\) valen \\(\\sqrt2\\) i \\(1\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Siguin $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ dues normes sobre $\\mathbb{R}^n$. La funció $F:(\\mathbb{R}^n,\\|\\cdot\\|_b)\\to\\mathbb{R}$ definida per $F(x)=\\|x\\|_a$ és uniformement contínua.",
+      "veredicte": "cert",
+      "concepte": "Continuïtat de la norma",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Per la desigualtat triangular inversa, $|\\|x\\|_a-\\|y\\|_a|\\leq\\|x-y\\|_a$. Pel teorema d'equivalència de normes, existeix $C>0$ tal que $\\|v\\|_a\\leq C\\|v\\|_b$ per a tot $v\\in\\mathbb{R}^n$. Per tant, $|F(x)-F(y)|\\leq C\\|x-y\\|_b$. Donat $\\varepsilon>0$, prenent $\\delta=\\varepsilon/C$, si $\\|x-y\\|_b<\\delta$ aleshores $|F(x)-F(y)|<\\varepsilon$.",
+      "idees_clau": [
+        "usar la desigualtat triangular inversa",
+        "comparar $\\|x-y\\|_a$ amb $\\|x-y\\|_b$",
+        "obtenir una estimació global independent dels punts",
+        "triar $\\delta=\\varepsilon/C$"
+      ],
+      "pista": "Com podeu controlar $|\\|x\\|_a-\\|y\\|_a|$ primer amb la norma $a$ i després amb la norma $b$?",
+      "teoria": [
+        "T2.25",
+        "T2.28",
+        "T2.32",
+        "T2.33"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per la desigualtat triangular inversa i l'equivalència de normes, existeix \\(C>0\\) tal que \\(|F(x)-F(y)|\\leq\\|x-y\\|_a\\leq C\\|x-y\\|_b\\). Així, \\(F\\) és Lipschitz i, per tant, uniformement contínua.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $\\|\\cdot\\|_a$ i $\\|\\cdot\\|_b$ dues normes equivalents sobre $\\mathbb{R}^n$. Per a tot $r>0$ existeix $s>0$ tal que $\\{x\\in\\mathbb{R}^n:\\|x\\|_a<r\\}=\\{x\\in\\mathbb{R}^n:\\|x\\|_b<s\\}$.",
+      "veredicte": "fals",
+      "concepte": "Boles de normes equivalents",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "A $\\mathbb{R}^2$, preneu $\\|(x,y)\\|_a=|x|+|y|$, $\\|(x,y)\\|_b=\\sqrt{x^2+y^2}$ i $r=1$. No hi ha cap $s>0$ per al qual les dues boles obertes coincideixin.",
+      "resolucio": "Les normes $\\|\\cdot\\|_1$ i $\\|\\cdot\\|_2$ són equivalents a $\\mathbb{R}^2$. Si les boles de l'enunciat coincidissin per a $r=1$, les seves interseccions amb l'eix $x$ també coincidirien. Aquestes interseccions són, respectivament, $\\{(t,0):|t|<1\\}$ i $\\{(t,0):|t|<s\\}$, de manera que necessàriament $s=1$. Però per a $p=(3/5,3/5)$ tenim $\\|p\\|_2=3\\sqrt{2}/5<1$ i $\\|p\\|_1=6/5>1$. Així, $p$ pertany a la bola euclidiana de radi $1$ però no a la bola de la norma $1$ de radi $1$, i les boles no coincideixen.",
+      "idees_clau": [
+        "Les normes $\\|\\cdot\\|_1$ i $\\|\\cdot\\|_2$ són equivalents.",
+        "La intersecció amb un eix força que $s=1$.",
+        "El punt $(3/5,3/5)$ pertany només a una de les dues boles."
+      ],
+      "pista": "Quina forma tenen les boles centrades a l'origen de les normes que coneixes a $\\mathbb{R}^2$?",
+      "teoria": [
+        "T2.32",
+        "T2.33",
+        "T2.34"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "norma 1 sobre l'eix horitzontal",
+          "tipus": "igualtat",
+          "expressio": "Abs(t)+Abs(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "Abs(t)",
+          "estat": "ok",
+          "calculat": "Abs(t)",
+          "detall": ""
+        },
+        {
+          "descripcio": "norma euclidiana sobre l'eix horitzontal",
+          "tipus": "igualtat",
+          "expressio": "sqrt(t**2+0**2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "Abs(t)",
+          "estat": "ok",
+          "calculat": "Abs(t)",
+          "detall": ""
+        },
+        {
+          "descripcio": "norma 1 del punt diagonal escollit",
+          "tipus": "igualtat",
+          "expressio": "Abs(3/5)+Abs(3/5)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "6/5",
+          "estat": "ok",
+          "calculat": "6/5",
+          "detall": ""
+        },
+        {
+          "descripcio": "norma euclidiana del punt diagonal escollit",
+          "tipus": "igualtat",
+          "expressio": "sqrt((3/5)**2+(3/5)**2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "3*sqrt(2)/5",
+          "estat": "ok",
+          "calculat": "3*sqrt(2)/5",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "A \\(\\mathbb{R}^2\\), prenem \\(\\|\\cdot\\|_a=\\|\\cdot\\|_2\\), \\(\\|\\cdot\\|_b=\\|\\cdot\\|_\\infty\\) i \\(r=1\\). La igualtat de les boles obligaria \\(s=1\\) mirant l'eix coordenat, però \\((0.8,0.8)\\) pertany a la bola de la norma màxim i no a l'euclidiana.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 34141,
+          "input_tokens": 12968,
+          "output_tokens": 4848,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 6546,
+          "input_tokens": 11485,
+          "output_tokens": 951,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 9202,
+          "input_tokens": 12883,
+          "output_tokens": 883,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 35389,
+          "input_tokens": 13444,
+          "output_tokens": 4413,
+          "cached_tokens": 12806
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 5258,
+          "input_tokens": 11337,
+          "output_tokens": 614,
+          "cached_tokens": 10983
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5637,
+          "input_tokens": 12279,
+          "output_tokens": 527,
+          "cached_tokens": 11011
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798426831.2724407
+}

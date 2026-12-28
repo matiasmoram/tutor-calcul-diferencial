@@ -1,0 +1,181 @@
+{
+  "id": "b835aa5c00e7",
+  "exercici": "t6-1b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar una gràfica",
+      "pas": "grafica",
+      "fragments": [
+        "Com que la corba és la gràfica de $f(x)=2^x-2x$, prenem l'abscissa com a paràmetre, tal com indica la Proposició 8 del Tema 6. Per tant, $\\gamma(t)=(t,f(t))=(t,2^t-2t)$."
+      ],
+      "fragments_errats": [
+        "Com que la corba és la gràfica de $f(x)=2^x-2x$, prenem l'ordenada com a paràmetre, tal com indica la Proposició 8 del Tema 6. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "prenem l'ordenada com a paràmetre, tal com indica la Proposició 8 del Tema 6",
+        "inici": 49,
+        "fi": 125,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La Proposició 8 del Tema 6 permet parametritzar la gràfica prenent com a paràmetre la variable independent, no intercanviant les dues coordenades. De fet, per a $t=2$ la corba proposada dona $(0,2)$, que no pertany a la gràfica perquè $f(0)=1\\neq2$.",
+        "correccio": "Cal prendre l'abscissa com a paràmetre i escriure $\\gamma(t)=(t,f(t))=(t,2^t-2t)$.",
+        "pista": "Dona un valor concret a $t$ i comprova si el punt obtingut és de la gràfica de $f$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització proposada intercanvia les dues coordenades i, per tant, no descriu la gràfica demanada. Cal escriure $\\gamma(t)=(t,2^t-2t)$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "prenem l'ordenada com a paràmetre, tal com indica la Proposició 8 del Tema 6. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$.",
+            "defensa": "Es podria parametritzar una corba mitjançant l'ordenada si fos possible expressar l'abscissa adequadament en funció d'aquesta, però aquí $(f(t),t)$ intercanvia les coordenades de la gràfica. En efecte, per $t=2$ dona $(0,2)$, que no pertany a la gràfica original perquè $f(0)=1\\neq2$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La gràfica de $y=f(x)$ es parametritza directament prenent l'abscissa com a paràmetre: $\\gamma(t)=(t,f(t))$. La corba escrita, $(f(t),t)$, és la reflexió de la gràfica respecte de la recta $y=x$ i no parametritza en general la corba demanada. La Proposició 8 tampoc no indica que calgui prendre l'ordenada com a paràmetre."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8874,
+              "input_tokens": 3967,
+              "output_tokens": 1055,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6717,
+              "input_tokens": 2490,
+              "output_tokens": 721,
+              "cached_tokens": 2333
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "prenem l'ordenada com a paràmetre, tal com indica la Proposició 8 del Tema 6. Per tant, $\\gamma(t)=(f(t),t)=(2^t-2t,t)$.",
+                "defensa": "Es podria parametritzar una corba mitjançant l'ordenada si fos possible expressar l'abscissa adequadament en funció d'aquesta, però aquí $(f(t),t)$ intercanvia les coordenades de la gràfica. En efecte, per $t=2$ dona $(0,2)$, que no pertany a la gràfica original perquè $f(0)=1\\neq2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La gràfica de $y=f(x)$ es parametritza directament prenent l'abscissa com a paràmetre: $\\gamma(t)=(t,f(t))$. La corba escrita, $(f(t),t)$, és la reflexió de la gràfica respecte de la recta $y=x$ i no parametritza en general la corba demanada. La Proposició 8 tampoc no indica que calgui prendre l'ordenada com a paràmetre."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar l'interval",
+      "pas": "interval",
+      "fragments": [
+        "Comprovem els extrems: $f(0)=2^0-2\\cdot0=1$ i $f(3)=2^3-2\\cdot3=8-6=2$. Així, $\\gamma(0)=(0,1)$ i $\\gamma(3)=(3,2)$, de manera que l'interval és $t\\in[0,3]$."
+      ]
+    },
+    {
+      "titol": "Comprovar que és $\\mathcal{C}^1$ i regular",
+      "pas": "regularitat",
+      "fragments": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^{\\infty}$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$."
+      ],
+      "fragments_errats": [
+        "Les dues components de $\\gamma$ són de classe $\\mathcal{C}^{\\infty}$, i derivant component a component obtenim $\\gamma'(t)=(1,2^t\\ln 2-2)$.",
+        "Com que la primera component de $\\gamma'(t)$ és sempre $1$, tenim $\\gamma'(t)\\neq(0,0)$ i $\\operatorname{rang}D\\gamma(t)=1$ per a tot $t\\in[0,3]$. Per tant, $\\gamma(t)=(t,2^t-2t)$, amb $t\\in[0,3]$, és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i de velocitat unitària i, en particular, de classe $\\mathcal{C}^1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "de velocitat unitària",
+        "inici": 264,
+        "fi": 285,
+        "tipus": "conclusio",
+        "explicacio": "Que $\\gamma'(t)\\neq(0,0)$ garanteix regularitat, però no que la velocitat tingui norma $1$. De fet, $\\|\\gamma'(0)\\|=\\sqrt{1+(\\ln 2-2)^2}>1$, de manera que el paràmetre no és la longitud d'arc.",
+        "correccio": "Cal concloure només que és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i, en particular, de classe $\\mathcal{C}^1$.",
+        "pista": "Quines propietats de $\\gamma$ s'han justificat en aquesta part i quines només s'han afirmat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La derivada, la regularitat, el rang i la classe de diferenciabilitat estan ben justificats. L'únic error és afirmar que la velocitat és unitària. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i de velocitat unitària",
+            "defensa": "La velocitat és $\\|\\gamma'(t)\\|=\\sqrt{1+(2^t\\ln 2-2)^2}$. Encara que la primera component de la derivada sigui $1$, això només garanteix que la norma és almenys $1$, no que sigui sempre igual a $1$. Per exemple, en $t=0$ val $\\sqrt{1+(\\ln 2-2)^2}>1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La parametrització és regular i de classe $\\mathcal{C}^{\\infty}$, però no és de velocitat unitària: la norma de $\\gamma'(t)$ no és constantment igual a $1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8294,
+              "input_tokens": 3978,
+              "output_tokens": 992,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4159,
+              "input_tokens": 2781,
+              "output_tokens": 362,
+              "cached_tokens": 2336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "és una parametrització regular de classe $\\mathcal{C}^{\\infty}$ i de velocitat unitària",
+                "defensa": "La velocitat és $\\|\\gamma'(t)\\|=\\sqrt{1+(2^t\\ln 2-2)^2}$. Encara que la primera component de la derivada sigui $1$, això només garanteix que la norma és almenys $1$, no que sigui sempre igual a $1$. Per exemple, en $t=0$ val $\\sqrt{1+(\\ln 2-2)^2}>1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La parametrització és regular i de classe $\\mathcal{C}^{\\infty}$, però no és de velocitat unitària: la norma de $\\gamma'(t)$ no és constantment igual a $1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: parametritza naturalment la gràfica, determina l'interval a partir dels extrems, calcula correctament la derivada i justifica tant la regularitat com la classe \\(\\mathcal{C}^{\\infty}\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2628,
+          "input_tokens": 1938,
+          "output_tokens": 378,
+          "cached_tokens": 1935
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1739,
+          "input_tokens": 2062,
+          "output_tokens": 78,
+          "cached_tokens": 1654
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389591.8596416
+}

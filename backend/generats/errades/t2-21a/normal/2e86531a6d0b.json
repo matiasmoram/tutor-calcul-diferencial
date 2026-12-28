@@ -1,0 +1,182 @@
+{
+  "id": "2e86531a6d0b",
+  "exercici": "t2-21a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "L'adherència d'$A$ és compacta",
+      "pas": "clausura_compacta",
+      "fragments": [
+        "Com que $A$ és fitat, existeixen $x\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B(x,L)\\subseteq\\overline B(x,L)$. Com que la bola tancada $\\overline B(x,L)$ és un conjunt tancat que conté $A$, tenim $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$, de manera que $\\overline A$ és fitat.",
+        "A més, per definició, $\\overline A$ és tancat. Per tant, pel teorema de Heine-Borel, $\\overline A$ és compacte."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és fitat, existeixen $x\\in\\mathbb{R}^m$ i $L>0$ tals que $A\\subseteq B(x,L)\\subseteq\\overline B(x,L)$. Com que la bola tancada $\\overline B(x,L)$ és un conjunt tancat que conté $A$, tenim $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L)$, de manera que $\\overline A$ és fitat.",
+        "A més, per definició, $\\overline A$ és tancat. Per tant, pel teorema de Heine-Borel, $\\overline A$ és compacte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "tenim $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L)$",
+        "inici": 194,
+        "fi": 254,
+        "tipus": "logica",
+        "explicacio": "La inclusió $\\overline B(x,L)\\subseteq B(x,L)$ és falsa perquè la primera bola conté els punts a distància exactament $L$ de $x$, mentre que la segona no. Per exemple, si $u$ és unitari, $x+Lu$ pertany a $\\overline B(x,L)$ però no a $B(x,L)$.",
+        "correccio": "Cal escriure $\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)$, que sí que prova que $\\overline A$ és fitat.",
+        "pista": "Si $u$ és un vector unitari, a quines de les boles $\\overline B(x,L)$ i $B(x,L)$ pertany el punt $x+Lu$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La idea general és correcta: l'adherència és tancada i fitada i, per Heine-Borel, compacta. Només cal corregir la inclusió falsa entre la bola tancada i la bola oberta del mateix radi, substituint l'última bola per una de radi més gran.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L)",
+            "defensa": "La primera inclusió sí que és correcta, perquè \\(\\overline B(x,L)\\) és un tancat que conté \\(A\\). En canvi, la segona no es pot defensar: per exemple, si \\(m\\geq 1\\), el punt \\(x+Le_1\\) pertany a \\(\\overline B(x,L)\\), però no a \\(B(x,L)\\). La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És falsa la inclusió de la bola tancada de radi \\(L\\) dins la bola oberta del mateix radi; la inclusió correcta és \\(B(x,L)\\subseteq\\overline B(x,L)\\). Per justificar que \\(\\overline A\\) és fitat, es pot escriure \\(\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)\\). La conclusió que \\(\\overline A\\) és fitat és certa, però la cadena concreta emprada per justificar-la conté aquesta inclusió falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14199,
+              "input_tokens": 4876,
+              "output_tokens": 1557,
+              "cached_tokens": 4714
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6074,
+              "input_tokens": 3345,
+              "output_tokens": 680,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L)",
+                "defensa": "La primera inclusió sí que és correcta, perquè \\(\\overline B(x,L)\\) és un tancat que conté \\(A\\). En canvi, la segona no es pot defensar: per exemple, si \\(m\\geq 1\\), el punt \\(x+Le_1\\) pertany a \\(\\overline B(x,L)\\), però no a \\(B(x,L)\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És falsa la inclusió de la bola tancada de radi \\(L\\) dins la bola oberta del mateix radi; la inclusió correcta és \\(B(x,L)\\subseteq\\overline B(x,L)\\). Per justificar que \\(\\overline A\\) és fitat, es pot escriure \\(\\overline A\\subseteq\\overline B(x,L)\\subseteq B(x,L+1)\\). La conclusió que \\(\\overline A\\) és fitat és certa, però la cadena concreta emprada per justificar-la conté aquesta inclusió falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La imatge és tancada",
+      "pas": "imatge",
+      "fragments": [
+        "Com que $F$ és contínua i $\\overline A$ és compacte, la imatge contínua d'un compacte també és compacta; així, $F(\\overline A)$ és compacte.",
+        "Tot subconjunt compacte de $\\mathbb{R}^n$ és tancat. Per tant, $F(\\overline A)$ és tancat."
+      ]
+    },
+    {
+      "titol": "Concloure la inclusió",
+      "pas": "concloure",
+      "fragments": [
+        "De la inclusió $A\\subseteq\\overline A$ es dedueix que $F(A)\\subseteq F(\\overline A)$. Prenent clausures i usant que aquesta operació conserva les inclusions, obtenim $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$.",
+        "Com que $F(\\overline A)$ és tancat, es compleix $\\overline{F(\\overline A)}=F(\\overline A)$. Per tant, $\\overline{F(A)}\\subseteq F(\\overline A)$."
+      ],
+      "fragments_errats": [
+        "De la inclusió $A\\subseteq\\overline A$ es dedueix que $F(A)\\subseteq F(\\overline A)$. Prenent clausures i usant que aquesta operació conserva les inclusions, obtenim $\\overline{F(A)}\\subseteq\\overline{F(\\overline A)}$.",
+        "Com que $F(\\overline A)$ és tancat, es compleix $\\overline{F(\\overline A)}=F(\\overline A)$. Si $A\\neq\\overline A$, la inclusió és estricta: $\\overline{F(A)}\\subsetneq F(\\overline A)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Si $A\\neq\\overline A$, la inclusió és estricta",
+        "inici": 92,
+        "fi": 138,
+        "tipus": "logica",
+        "explicacio": "Una funció no conserva necessàriament les inclusions estrictes. Per exemple, si $A=(0,1)$ i $F$ és constant, aleshores $A\\neq\\overline A$, però $\\overline{F(A)}=F(\\overline A)$ és un conjunt amb un sol punt.",
+        "correccio": "Només cal concloure que $\\overline{F(A)}\\subseteq F(\\overline A)$; no se'n dedueix que la inclusió sigui estricta.",
+        "pista": "Què obtens a cada costat de la inclusió prenent $A=(0,1)$ i una funció $F$ constant?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La deducció de la inclusió no estricta és correcta. L'únic error és afirmar, sense que se'n compleixin hipòtesis suficients, que és estricta quan $A$ no és tancat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $A\\neq\\overline A$, la inclusió és estricta: $\\overline{F(A)}\\subsetneq F(\\overline A)$.",
+            "defensa": "Es podria intentar defensar l'estrictesa dient que $\\overline A$ conté punts que no pertanyen a $A$, però això no obliga que les seves imatges aportin punts nous fora de $\\overline{F(A)}$. Per exemple, si $A=(0,1)\\subseteq\\mathbb R$ i $F$ és la identitat, aleshores $A\\neq\\overline A=[0,1]$, però $\\overline{F(A)}=[0,1]=F(\\overline A)$. També qualsevol funció constant dona igualtat. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $A\\neq\\overline A$ no se'n dedueix que la inclusió sigui estricta. La continuïtat i la fitació només permeten concloure $\\overline{F(A)}\\subseteq F(\\overline A)$; en general pot haver-hi igualtat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23685,
+              "input_tokens": 4871,
+              "output_tokens": 2481,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4831,
+              "input_tokens": 3578,
+              "output_tokens": 456,
+              "cached_tokens": 3102
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $A\\neq\\overline A$, la inclusió és estricta: $\\overline{F(A)}\\subsetneq F(\\overline A)$.",
+                "defensa": "Es podria intentar defensar l'estrictesa dient que $\\overline A$ conté punts que no pertanyen a $A$, però això no obliga que les seves imatges aportin punts nous fora de $\\overline{F(A)}$. Per exemple, si $A=(0,1)\\subseteq\\mathbb R$ i $F$ és la identitat, aleshores $A\\neq\\overline A=[0,1]$, però $\\overline{F(A)}=[0,1]=F(\\overline A)$. També qualsevol funció constant dona igualtat. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $A\\neq\\overline A$ no se'n dedueix que la inclusió sigui estricta. La continuïtat i la fitació només permeten concloure $\\overline{F(A)}\\subseteq F(\\overline A)$; en general pot haver-hi igualtat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica que \\overline A és fitat i tancat, aplica Heine-Borel per obtenir-ne la compacitat, usa la continuïtat de F per concloure que F(\\overline A) és compacte i, per tant, tancat, i finalment aplica la monotonia de la clausura per demostrar la inclusió requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3168,
+          "input_tokens": 2714,
+          "output_tokens": 420,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1872,
+          "input_tokens": 2867,
+          "output_tokens": 102,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412093.376843
+}

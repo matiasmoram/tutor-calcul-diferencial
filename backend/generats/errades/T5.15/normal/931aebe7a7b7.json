@@ -1,0 +1,222 @@
+{
+  "id": "931aebe7a7b7",
+  "exercici": "T5.15",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Si $f\\in\\mathcal{C}^r(\\Omega)$ i $\\mathbf{a}\\in\\Omega$, aleshores $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$."
+      ],
+      "fragments_errats": [
+        "Si $f$ té derivades parcials fins a ordre $r$ en $\\mathbf{a}$ i $\\mathbf{a}\\in\\Omega$, aleshores $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "té derivades parcials fins a ordre $r$ en $\\mathbf{a}$",
+        "inici": 7,
+        "fi": 61,
+        "tipus": "hipotesi",
+        "explicacio": "L’existència de derivades parcials fins a ordre $r$ en un punt no implica una aproximació de Taylor amb residu $o(\\|\\mathbf{x}-\\mathbf{a}\\|^r)$. Per a $r=1$, prenguem $f(x,y)=x^3/(x^2+y^2)$ fora de l’origen i $f(0,0)=0$: les parcials a l’origen són $D_1f(0,0)=1$ i $D_2f(0,0)=0$, però al llarg de $(t,t)$ el quocient del residu respecte de $P_1(x,y)=x$ no tendeix a zero.",
+        "correccio": "Els apunts exigeixen que $f\\in\\mathcal{C}^r(\\Omega)$, és a dir, que les derivades d’ordre fins a $r$ existeixin i siguin contínues a tot $\\Omega$.",
+        "pista": "Per a $r=1$, calcula les parcials a l’origen de $f(x,y)=x^3/(x^2+y^2)$, amb $f(0,0)=0$, forma $P_1$ i avalua el quocient del residu sobre el camí $(x,y)=(t,t)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat conserva la conclusió del corol·lari, però afebleix de manera essencial la hipòtesi de regularitat i esdevé fals.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Si $f$ té derivades parcials fins a ordre $r$ en $\\mathbf{a}$",
+            "defensa": "Es podria intentar defensar l'enunciat pensant que aquestes derivades permeten construir $P_r$, però la seva mera existència en un únic punt no garanteix l'aproximació de Taylor. Per exemple, per a $r=1$, sigui $f(0,0)=0$ i $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ fora de l'origen. Les dues derivades parcials en $(0,0)$ existeixen i són zero, de manera que $P_1=0$, però al llarg de $y=x$ es té $\\frac{f(x,x)}{\\|(x,x)\\|}=\\frac12$, i el límit no és zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi $f\\in\\mathcal C^r(\\Omega)$ per la hipòtesi molt més feble que existeixin les derivades parcials fins a ordre $r$ només en $\\mathbf a$. Aquesta existència puntual no implica ni tan sols diferenciabilitat per a $r=1$ i, per tant, no assegura que el residu respecte de $P_r$ sigui $o(\\|\\mathbf x-\\mathbf a\\|^r)$. L'enunciat resultant és fals."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 25032,
+              "input_tokens": 5094,
+              "output_tokens": 2707,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9649,
+              "input_tokens": 2573,
+              "output_tokens": 1155,
+              "cached_tokens": 2414
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Tenim $f\\in\\mathcal{C}^r(\\Omega)$ i $\\mathbf{a}\\in\\Omega$ si i només si $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$.",
+                "defensa": "La implicació directa sí que és el corol·lari: si $f\\in\\mathcal{C}^r(\\Omega)$ i $\\mathbf a\\in\\Omega$, el límit és zero. Tanmateix, la recíproca no es pot defensar. Per exemple, per a $r\\geq 1$, prenent $\\Omega=(-2,2)$, $a=0$ i $f(x)=|x-1|$, en un entorn de $0$ tenim $f(x)=1-x=P_r(x)$, de manera que el quocient és zero, però $f$ no és ni tan sols de classe $\\mathcal C^1(\\Omega)$ perquè no és derivable en $x=1$. Per tant, la defensa de l'equivalència no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la implicació del corol·lari per una equivalència. El límit només descriu el comportament local de $f$ al voltant de $\\mathbf a$ i no implica que $f\\in\\mathcal C^r(\\Omega)$ a tot l'obert $\\Omega$; en general, tampoc constitueix per si sol una caracterització de la regularitat $\\mathcal C^r$. L'enunciat correcte és: si $f\\in\\mathcal C^r(\\Omega)$ i $\\mathbf a\\in\\Omega$, aleshores el límit és zero."
+              }
+            ],
+            "discrepancies": [
+              "l'error («$f\\in\\mathcal{C}^r(\\Omega)$ i $\\mathbf{a}\\in\\Omega$ si i només si $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 18801,
+              "input_tokens": 5264,
+              "output_tokens": 2185,
+              "cached_tokens": 4938
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4851,
+              "input_tokens": 2575,
+              "output_tokens": 567,
+              "cached_tokens": 2414
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Si $f$ té derivades parcials fins a ordre $r$ en $\\mathbf{a}$",
+                "defensa": "Es podria intentar defensar l'enunciat pensant que aquestes derivades permeten construir $P_r$, però la seva mera existència en un únic punt no garanteix l'aproximació de Taylor. Per exemple, per a $r=1$, sigui $f(0,0)=0$ i $f(x,y)=\\frac{xy}{\\sqrt{x^2+y^2}}$ fora de l'origen. Les dues derivades parcials en $(0,0)$ existeixen i són zero, de manera que $P_1=0$, però al llarg de $y=x$ es té $\\frac{f(x,x)}{\\|(x,x)\\|}=\\frac12$, i el límit no és zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi $f\\in\\mathcal C^r(\\Omega)$ per la hipòtesi molt més feble que existeixin les derivades parcials fins a ordre $r$ només en $\\mathbf a$. Aquesta existència puntual no implica ni tan sols diferenciabilitat per a $r=1$ i, per tant, no assegura que el residu respecte de $P_r$ sigui $o(\\|\\mathbf x-\\mathbf a\\|^r)$. L'enunciat resultant és fals."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas d'ordre dos",
+      "pas": "",
+      "fragments": [
+        "Suposem primer que $f\\in\\mathcal{C}^2(\\Omega)$. Pel teorema de Taylor, per a $\\mathbf{x}$ prou proper a $\\mathbf{a}$ existeix $\\xi_{\\mathbf{x}}\\in(\\mathbf{a},\\mathbf{x})$ tal que $f(\\mathbf{x})-P_1(\\mathbf{x})=R_2(\\mathbf{x})$, on $\\displaystyle R_2(\\mathbf{x})=\\frac12\\sum_{i,j=1}^n D_{ij}f(\\xi_{\\mathbf{x}})(x_i-a_i)(x_j-a_j)$.",
+        "Fixats $\\mathbf{x}=(x_1,\\ldots,x_n)$ i $\\mathbf{a}=(a_1,\\ldots,a_n)$, definim $\\displaystyle T_2(\\cdot)=\\frac12\\sum_{i,j=1}^n D_{ij}f(\\cdot)(x_i-a_i)(x_j-a_j)$. Aleshores $P_2(\\mathbf{x})=P_1(\\mathbf{x})+T_2(\\mathbf{a})$ i $R_2(\\mathbf{x})=T_2(\\xi_{\\mathbf{x}})$.",
+        "Per tant, $f(\\mathbf{x})-P_2(\\mathbf{x})=R_2(\\mathbf{x})-T_2(\\mathbf{a})=T_2(\\xi_{\\mathbf{x}})-T_2(\\mathbf{a})$. Així, hem establert la identitat que expressa el residu respecte de $P_2$ mitjançant la variació de $T_2$."
+      ]
+    },
+    {
+      "titol": "Pas al límit",
+      "pas": "",
+      "fragments": [
+        "Dividint la identitat anterior per $\\|\\mathbf{x}-\\mathbf{a}\\|^2$, obtenim $\\displaystyle \\frac{f(\\mathbf{x})-P_2(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}=\\frac12\\sum_{i,j=1}^n\\bigl(D_{ij}f(\\xi_{\\mathbf{x}})-D_{ij}f(\\mathbf{a})\\bigr)\\frac{x_i-a_i}{\\|\\mathbf{x}-\\mathbf{a}\\|}\\frac{x_j-a_j}{\\|\\mathbf{x}-\\mathbf{a}\\|}$.",
+        "Com que $\\xi_{\\mathbf{x}}\\to\\mathbf{a}$ i $D_{ij}f$ és contínua, tenim $D_{ij}f(\\xi_{\\mathbf{x}})-D_{ij}f(\\mathbf{a})\\to0$; a més, $\\displaystyle\\frac{|x_i-a_i|}{\\|\\mathbf{x}-\\mathbf{a}\\|}\\leq1$. Com que la suma és finita, el membre de la dreta tendeix a zero i, així, hem establert el resultat per a $r=2$."
+      ]
+    },
+    {
+      "titol": "Ordre general",
+      "pas": "",
+      "fragments": [
+        "Per a $f\\in\\mathcal{C}^r(\\Omega)$, apliquem el mateix argument al desenvolupament de Taylor d'ordre $r-1$. Existeix $\\xi_{\\mathbf{x}}\\in(\\mathbf{a},\\mathbf{x})$ tal que $f(\\mathbf{x})-P_{r-1}(\\mathbf{x})=T_r(\\xi_{\\mathbf{x}})$, on $\\displaystyle T_r(\\cdot)=\\frac1{r!}\\sum_{i_1,\\ldots,i_r=1}^n D_{i_1\\cdots i_r}f(\\cdot)\\prod_{k=1}^r(x_{i_k}-a_{i_k})$.",
+        "Com que $P_r(\\mathbf{x})=P_{r-1}(\\mathbf{x})+T_r(\\mathbf{a})$, resulta $f(\\mathbf{x})-P_r(\\mathbf{x})=T_r(\\xi_{\\mathbf{x}})-T_r(\\mathbf{a})$. En dividir per $\\|\\mathbf{x}-\\mathbf{a}\\|^r$, obtenim $\\displaystyle\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=\\frac1{r!}\\sum_{i_1,\\ldots,i_r=1}^n\\bigl(D_{i_1\\cdots i_r}f(\\xi_{\\mathbf{x}})-D_{i_1\\cdots i_r}f(\\mathbf{a})\\bigr)\\prod_{k=1}^r\\frac{x_{i_k}-a_{i_k}}{\\|\\mathbf{x}-\\mathbf{a}\\|}$.",
+        "Cada factor del producte té valor absolut menor o igual que $1$, mentre que $D_{i_1\\cdots i_r}f(\\xi_{\\mathbf{x}})-D_{i_1\\cdots i_r}f(\\mathbf{a})\\to0$ per la continuïtat de les derivades d'ordre $r$. Com que la suma és finita, hem establert que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$."
+      ],
+      "fragments_errats": [
+        "Per a $f\\in\\mathcal{C}^r(\\Omega)$, apliquem el mateix argument al desenvolupament de Taylor d'ordre $r-1$. Existeix $\\xi_{\\mathbf{x}}\\in(\\mathbf{a},\\mathbf{x})$ tal que $f(\\mathbf{x})-P_{r-1}(\\mathbf{x})=T_r(\\xi_{\\mathbf{x}})$, on $\\displaystyle T_r(\\cdot)=\\frac1{r!}\\sum_{i_1,\\ldots,i_r=1}^n D_{i_1\\cdots i_r}f(\\cdot)\\prod_{k=1}^r(x_{i_k}-a_{i_k})$.",
+        "Com que $P_r(\\mathbf{x})=P_{r-1}(\\mathbf{x})+T_r(\\mathbf{a})$, resulta $f(\\mathbf{x})-P_r(\\mathbf{x})=T_r(\\xi_{\\mathbf{x}})-T_r(\\mathbf{a})$. En dividir per $\\|\\mathbf{x}-\\mathbf{a}\\|^r$, obtenim $\\displaystyle\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=\\frac1{r!}\\sum_{i_1,\\ldots,i_r=1}^n\\bigl(D_{i_1\\cdots i_r}f(\\xi_{\\mathbf{x}})-D_{i_1\\cdots i_r}f(\\mathbf{a})\\bigr)\\prod_{k=1}^r\\frac{x_{i_k}-a_{i_k}}{\\|\\mathbf{x}-\\mathbf{a}\\|}$.",
+        "Cada factor del producte té valor absolut menor o igual que $1$, mentre que $D_{i_1\\cdots i_r}f(\\xi_{\\mathbf{x}})-D_{i_1\\cdots i_r}f(\\mathbf{a})\\to0$ per la continuïtat de les derivades d'ordre $r$. Com que la suma és finita, hem establert, uniformement respecte de $\\mathbf{a}\\in\\Omega$, que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "uniformement respecte de $\\mathbf{a}\\in\\Omega$",
+        "inici": 241,
+        "fi": 287,
+        "tipus": "conclusio",
+        "explicacio": "La continuïtat de les derivades d'ordre $r$ només proporciona la convergència per a cada $\\mathbf{a}$ fixat, no pas uniformement en tot $\\Omega$. Per exemple, si $r=1$, $\\Omega=\\mathbb{R}$ i $f(x)=x^3$, prenent $x=a+h$ amb $h>0$ s'obté $\\frac{f(a+h)-P_{1,a}(a+h)}{|h|}=3ah+h^2$, que no tendeix uniformement a zero quan $a$ recorre $\\mathbb{R}$.",
+        "correccio": "Els apunts conclouen únicament que, per a cada $\\mathbf{a}\\in\\Omega$ fixat, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$.",
+        "pista": "Per a $f(x)=x^3$ i $r=1$, què val el quocient del residu quan $x=a+h$ amb $h>0$, i com es comporta si es fixa $h$ i es fa variar $a\\in\\mathbb{R}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La generalització del càlcul a ordre $r$ és correcta i prova el límit per a cada $\\mathbf a$ fix. L'únic problema és que al final s'afegeix una uniformitat respecte de $\\mathbf a\\in\\Omega$ que ni es dedueix de l'argument ni és certa sota les hipòtesis donades.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "hem establert, uniformement respecte de $\\mathbf{a}\\in\\Omega$, que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$",
+            "defensa": "L'argument anterior sí que prova el límit per a cada punt fix $\\mathbf{a}$: la continuïtat de les derivades d'ordre $r$ en aquest punt fa que les diferències tendeixin a zero. Tanmateix, no proporciona cap control uniforme quan $\\mathbf{a}$ varia per tot $\\Omega$. De fet, la conclusió uniforme és falsa en general. Per exemple, per a $r=1$, $\\Omega=(0,\\infty)$ i $f(x)=1/x$, prenent $a=t$ i $x=2t$ amb $t\\to0^+$, tenim $P_1(x)=f(t)+f'(t)(x-t)=0$ i, per tant, $|f(x)-P_1(x)|/|x-a|=1/(2t^2)$, que no tendeix a zero. La defensa no aguanta pel que fa a la uniformitat, tot i que el límit puntual sí que queda demostrat.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La hipòtesi $f\\in\\mathcal C^r(\\Omega)$ només garanteix la continuïtat puntual de les derivades d'ordre $r$, no la uniformitat del residu respecte de tots els centres $\\mathbf a\\in\\Omega$. Cal eliminar «uniformement respecte de $\\mathbf a\\in\\Omega$». Per obtenir una afirmació uniforme caldrien hipòtesis addicionals adequades, com ara uniformitat de la continuïtat de les derivades d'ordre $r$ sobre el conjunt de centres considerat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15594,
+              "input_tokens": 5100,
+              "output_tokens": 1792,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7469,
+              "input_tokens": 3708,
+              "output_tokens": 908,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "hem establert, uniformement respecte de $\\mathbf{a}\\in\\Omega$, que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-P_r(\\mathbf{x})}{\\|\\mathbf{x}-\\mathbf{a}\\|^r}=0$",
+                "defensa": "L'argument anterior sí que prova el límit per a cada punt fix $\\mathbf{a}$: la continuïtat de les derivades d'ordre $r$ en aquest punt fa que les diferències tendeixin a zero. Tanmateix, no proporciona cap control uniforme quan $\\mathbf{a}$ varia per tot $\\Omega$. De fet, la conclusió uniforme és falsa en general. Per exemple, per a $r=1$, $\\Omega=(0,\\infty)$ i $f(x)=1/x$, prenent $a=t$ i $x=2t$ amb $t\\to0^+$, tenim $P_1(x)=f(t)+f'(t)(x-t)=0$ i, per tant, $|f(x)-P_1(x)|/|x-a|=1/(2t^2)$, que no tendeix a zero. La defensa no aguanta pel que fa a la uniformitat, tot i que el límit puntual sí que queda demostrat.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La hipòtesi $f\\in\\mathcal C^r(\\Omega)$ només garanteix la continuïtat puntual de les derivades d'ordre $r$, no la uniformitat del residu respecte de tots els centres $\\mathbf a\\in\\Omega$. Cal eliminar «uniformement respecte de $\\mathbf a\\in\\Omega$». Per obtenir una afirmació uniforme caldrien hipòtesis addicionals adequades, com ara uniformitat de la continuïtat de les derivades d'ordre $r$ sobre el conjunt de centres considerat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts. La demostració reprodueix correctament el cas $r=2$ i, a més, desenvolupa de manera vàlida la generalització a ordre $r$: aplica Taylor d’ordre $r-1$, compara $T_r(\\xi_{\\mathbf{x}})$ amb $T_r(\\mathbf{a})$ i usa la continuïtat de les derivades d’ordre $r$ i l’acotació dels factors normalitzats. No hi ha diferències matemàtiques errònies ni passos invàlids.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 12974,
+          "input_tokens": 2005,
+          "output_tokens": 1986,
+          "cached_tokens": 2002
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4737,
+          "input_tokens": 3132,
+          "output_tokens": 431,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410012.0059447
+}

@@ -1,0 +1,249 @@
+{
+  "id": "19b04a9b059c",
+  "exercici": "t6-10b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts crítics a l'interior",
+      "pas": "interior",
+      "fragments": [
+        "A l'interior del quadrat tenim $x+y\\in(\\pi,2\\pi)$ i $x-y\\in(-\\frac{\\pi}{2},\\frac{\\pi}{2})$. Com que $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$, la condició $\\nabla f=(0,0)$ equival a $\\cos(x+y)=0$ i $\\sin(x-y)=0$; per tant, $x+y=\\frac{3\\pi}{2}$ i $x-y=0$, d'on s'obté l'únic punt crític interior $\\left(\\frac{3\\pi}{4},\\frac{3\\pi}{4}\\right)$.",
+        "En aquest punt, $f\\left(\\frac{3\\pi}{4},\\frac{3\\pi}{4}\\right)=\\sin\\left(\\frac{3\\pi}{2}\\right)+\\cos(0)=0$. A més, en les direccions $(t,t)$ i $(t,-t)$ els increments donen, per a $t\\neq0$ petit, $1-\\cos(2t)>0$ i $\\cos(2t)-1<0$, respectivament, de manera que és un punt de sella i no un extrem.",
+        "La funció és contínua i el quadrat és compacte, així que pel teorema de Weierstrass existeixen màxim i mínim absoluts. Com que l'únic punt crític interior és de sella, per la Proposició 23 del Tema 5 els extrems absoluts s'han de trobar a la frontera."
+      ],
+      "fragments_errats": [
+        "A l'interior del quadrat tenim $x+y\\in(\\pi,2\\pi)$ i $x-y\\in(-\\frac{\\pi}{2},\\frac{\\pi}{2})$. Com que $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$, la condició $\\nabla f=(0,0)$ equival a $\\cos(x+y)=0$ i $\\sin(x-y)=0$; per tant, $x+y=\\frac{3\\pi}{2}$ i $x-y=0$, d'on s'obté l'únic punt crític interior $\\left(\\frac{3\\pi}{4},\\frac{3\\pi}{4}\\right)$.",
+        "En aquest punt, $f\\left(\\frac{3\\pi}{4},\\frac{3\\pi}{4}\\right)=\\sin\\left(\\frac{3\\pi}{2}\\right)+\\cos(0)=0$. A més, en les direccions $(t,t)$ i $(t,2t)$ els increments donen, per a $t\\neq0$ petit, $1-\\cos(2t)>0$ i $\\cos t-\\cos(3t)<0$, respectivament, de manera que és un punt de sella i no un extrem.",
+        "La funció és contínua i el quadrat és compacte, així que pel teorema de Weierstrass existeixen màxim i mínim absoluts. Com que l'únic punt crític interior és de sella, per la Proposició 23 del Tema 5 els extrems absoluts s'han de trobar a la frontera."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "i $\\cos t-\\cos(3t)<0$",
+        "inici": 208,
+        "fi": 229,
+        "tipus": "desigualtat",
+        "explicacio": "En la direcció $(t,2t)$, l'increment és efectivament $\\cos t-\\cos(3t)=2\\sin(2t)\\sin t$, però és positiu per a tot $t\\neq0$ prou petit, no pas negatiu. Per tant, les dues direccions indicades donen increments positius i no permeten justificar que el punt sigui de sella.",
+        "correccio": "Cal mantenir la direcció $(t,-t)$, en la qual l'increment és $\\cos(2t)-1<0$ per a $t\\neq0$ petit; juntament amb l'increment $1-\\cos(2t)>0$ en la direcció $(t,t)$, això prova que és un punt de sella.",
+        "pista": "Torna a calcular l'increment de $f$ en cada direcció i estudia'n el signe per a $t\\neq0$ petit."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La determinació de l'únic punt crític interior i l'aplicació final de Weierstrass i de la condició necessària d'extrem són correctes. Tanmateix, la justificació que el punt crític és de sella conté una desigualtat falsa; la conclusió és certa, però cal substituir la segona direcció per una que produeixi increments negatius. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "A més, en les direccions $(t,t)$ i $(t,2t)$ els increments donen, per a $t\\neq0$ petit, $1-\\cos(2t)>0$ i $\\cos t-\\cos(3t)<0$, respectivament, de manera que és un punt de sella i no un extrem.",
+            "defensa": "Per a $p=(3\\pi/4,3\\pi/4)$, al llarg de $p+(t,t)$ l'increment és efectivament $1-\\cos(2t)\\geq0$. Però al llarg de $p+(t,2t)$ és $\\cos t-\\cos(3t)=2\\sin(2t)\\sin t$, que és estrictament positiu per a tot $t\\neq0$ prou petit, tant positiu com negatiu. Per tant, la segona desigualtat és falsa i aquestes dues direccions no demostren que hi hagi increments de signes oposats. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha assignat el signe incorrecte a $\\cos t-\\cos(3t)$ prop de $t=0$, de manera que la conclusió de punt de sella no queda justificada amb les direccions escollides. El punt sí que és de sella, però cal prendre, per exemple, la direcció $(t,-t)$: l'increment és $\\cos(2t)-1\\leq0$, mentre que en la direcció $(t,t)$ és $1-\\cos(2t)\\geq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26184,
+              "input_tokens": 8442,
+              "output_tokens": 2961,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11585,
+              "input_tokens": 6775,
+              "output_tokens": 1360,
+              "cached_tokens": 6329
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "A més, en les direccions $(t,t)$ i $(t,2t)$ els increments donen, respectivament, $1-\\cos(2t)\\geq 0$ i $\\cos t-\\cos(3t)\\leq 0$, de manera que és un punt de sella i no un extrem.",
+                "defensa": "Per a $p=(3\\pi/4,3\\pi/4)$, al llarg de $p+(t,t)$ l'increment és efectivament $1-\\cos(2t)\\geq0$. Però al llarg de $p+(t,2t)$ és $\\cos t-\\cos(3t)=2\\sin(2t)\\sin t$, que és estrictament positiu per a tot $t\\neq0$ prou petit, tant positiu com negatiu. Per tant, la segona desigualtat és falsa i aquestes dues direccions no demostren que hi hagi increments de signes oposats. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha assignat el signe incorrecte a $\\cos t-\\cos(3t)$ prop de $t=0$, de manera que la conclusió de punt de sella no queda justificada amb les direccions escollides. El punt sí que és de sella, però cal prendre, per exemple, la direcció $(t,-t)$: l'increment és $\\cos(2t)-1\\leq0$, mentre que en la direcció $(t,t)$ és $1-\\cos(2t)\\geq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Els quatre costats",
+      "pas": "costats",
+      "fragments": [
+        "En el costat $x=\\frac{\\pi}{2}$ queda $f\\left(\\frac{\\pi}{2},y\\right)=\\cos y+\\sin y$, amb derivada $\\cos y-\\sin y<0$ per a $y\\in(\\frac{\\pi}{2},\\pi)$. Així, decreix des del valor $1$ fins al valor $-1$.",
+        "En el costat $x=\\pi$ tenim $f(\\pi,y)=-\\sin y-\\cos y$, i la seva derivada és $\\sin y-\\cos y>0$ per a $y\\in(\\frac{\\pi}{2},\\pi)$. Per tant, creix des de $-1$ fins a $1$.",
+        "En el costat $y=\\frac{\\pi}{2}$ resulta $f\\left(x,\\frac{\\pi}{2}\\right)=\\cos x+\\sin x$, amb derivada $\\cos x-\\sin x<0$. Així, també decreix de $1$ a $-1$.",
+        "Finalment, en el costat $y=\\pi$ obtenim $f(x,\\pi)=-\\sin x-\\cos x$, amb derivada $\\sin x-\\cos x>0$, i per tant creix de $-1$ a $1$. Així, els valors extrems de la frontera són $f\\left(\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)=f(\\pi,\\pi)=1$ i $f\\left(\\frac{\\pi}{2},\\pi\\right)=f\\left(\\pi,\\frac{\\pi}{2}\\right)=-1$."
+      ],
+      "fragments_errats": [
+        "En el costat $x=\\frac{\\pi}{2}$ queda $f\\left(\\frac{\\pi}{2},y\\right)=\\cos y+\\sin y$, amb derivada $\\cos y-\\sin y<0$ per a $y\\in(\\frac{\\pi}{2},\\pi)$. Així, decreix des del valor $1$ fins al valor $-1$.",
+        "En el costat $x=\\pi$ tenim $f(\\pi,y)=-\\sin y-\\cos y$, i la seva derivada, $\\sin y-\\cos y$, és contínua i positiva als extrems de l'interval. Per tant, creix des de $-1$ fins a $1$.",
+        "En el costat $y=\\frac{\\pi}{2}$ resulta $f\\left(x,\\frac{\\pi}{2}\\right)=\\cos x+\\sin x$, amb derivada $\\cos x-\\sin x<0$. Així, també decreix de $1$ a $-1$.",
+        "Finalment, en el costat $y=\\pi$ obtenim $f(x,\\pi)=-\\sin x-\\cos x$, amb derivada $\\sin x-\\cos x>0$, i per tant creix de $-1$ a $1$. Així, els valors extrems de la frontera són $f\\left(\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)=f(\\pi,\\pi)=1$ i $f\\left(\\frac{\\pi}{2},\\pi\\right)=f\\left(\\pi,\\frac{\\pi}{2}\\right)=-1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "la seva derivada, $\\sin y-\\cos y$, és contínua i positiva als extrems de l'interval",
+        "inici": 56,
+        "fi": 139,
+        "tipus": "hipotesi",
+        "explicacio": "La continuïtat de la derivada i la seva positivitat als extrems no impliquen que sigui positiva a tot l'interval, que és la hipòtesi necessària per deduir que la funció creix. Per exemple, $q(y)=(y-3\\pi/4)^2-\\pi^2/64$ és contínua i positiva als extrems de $[\\pi/2,\\pi]$, però és negativa en $y=3\\pi/4$, de manera que una primitiva seva decreix prop d'aquest punt.",
+        "correccio": "Cal dir que $\\sin y-\\cos y>0$ per a tot $y\\in(\\frac{\\pi}{2},\\pi)$; aleshores la restricció és estrictament creixent en tot l'interval.",
+        "pista": "En quins punts d'un costat ha de ser positiva la derivada per poder concloure que la restricció hi creix?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Tots els càlculs i valors dels quatre costats són correctes. L'únic problema és la justificació lògicament insuficient de la monotonia en el costat $x=\\pi$; aquesta monotonia és certa i queda demostrada comprovant directament el signe de la derivada en tot l'interval. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la seva derivada, $\\sin y-\\cos y$, és contínua i positiva als extrems de l'interval. Per tant, creix des de $-1$ fins a $1$.",
+            "defensa": "En aquest cas concret, per a $y\\in(\\frac{\\pi}{2},\\pi)$ tenim $\\sin y>0$ i $\\cos y<0$, de manera que $\\sin y-\\cos y>0$ en tot l'interval; per tant, la funció sí que és estrictament creixent i els valors indicats són correctes. Tanmateix, la continuïtat de la derivada i la seva positivitat només als extrems no impliquen que sigui positiva a l'interior. Així, la conclusió es pot justificar amb l'expressió concreta de la derivada, però no mitjançant l'argument escrit; la defensa de la inferència tal com està formulada no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica un criteri de monotonia invàlid: una funció contínua pot ser positiva als dos extrems i negativa en punts interiors. Cal comprovar que $\\sin y-\\cos y>0$ per a tot $y\\in(\\frac{\\pi}{2},\\pi)$. El resultat final del fragment és cert, però no se segueix de la justificació donada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38457,
+              "input_tokens": 8442,
+              "output_tokens": 4148,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9542,
+              "input_tokens": 7123,
+              "output_tokens": 1050,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la seva derivada, $\\sin y-\\cos y$, és contínua i positiva als extrems de l'interval. Per tant, creix des de $-1$ fins a $1$.",
+                "defensa": "En aquest cas concret, per a $y\\in(\\frac{\\pi}{2},\\pi)$ tenim $\\sin y>0$ i $\\cos y<0$, de manera que $\\sin y-\\cos y>0$ en tot l'interval; per tant, la funció sí que és estrictament creixent i els valors indicats són correctes. Tanmateix, la continuïtat de la derivada i la seva positivitat només als extrems no impliquen que sigui positiva a l'interior. Així, la conclusió es pot justificar amb l'expressió concreta de la derivada, però no mitjançant l'argument escrit; la defensa de la inferència tal com està formulada no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica un criteri de monotonia invàlid: una funció contínua pot ser positiva als dos extrems i negativa en punts interiors. Cal comprovar que $\\sin y-\\cos y>0$ per a tot $y\\in(\\frac{\\pi}{2},\\pi)$. El resultat final del fragment és cert, però no se segueix de la justificació donada."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "Comparant el valor $0$ del punt crític interior amb els valors $1$ i $-1$ de la frontera, el màxim absolut és $1$, assolit en $\\left(\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ i $(\\pi,\\pi)$. Per tant, el mínim absolut és $-1$, assolit en $\\left(\\frac{\\pi}{2},\\pi\\right)$ i $\\left(\\pi,\\frac{\\pi}{2}\\right)$."
+      ],
+      "fragments_errats": [
+        "Comparant el valor $0$ del punt crític interior amb els valors $1$ i $-1$ de la frontera, el màxim absolut és $1$, assolit en $\\left(\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ i $(\\pi,\\pi)$. Per tant, el mínim absolut és $-1$, assolit en $\\left(\\frac{\\pi}{2},\\pi\\right)$ i $\\left(\\pi,\\frac{\\pi}{2}\\right)$. A més, com que ja hem examinat tots els candidats, qualsevol valor diferent de $0$ només s'assoleix a la frontera."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "qualsevol valor diferent de $0$ només s'assoleix a la frontera",
+        "inici": 351,
+        "fi": 413,
+        "tipus": "conclusio",
+        "explicacio": "L'estudi dels candidats permet localitzar els extrems absoluts, però no determina on s'assoleixen els altres valors de la funció. Per exemple, el punt interior $\\left(\\frac{2\\pi}{3},\\frac{2\\pi}{3}\\right)$ dona $f=1-\\frac{\\sqrt{3}}{2}\\neq 0$, de manera que hi ha valors no nuls assolits a l'interior.",
+        "correccio": "Cal acabar després d'indicar el mínim absolut i els punts on s'assoleix; no es pot concloure que els altres valors només s'assoleixin a la frontera.",
+        "pista": "Què permet saber la llista de candidats sobre els valors de $f$ als altres punts del quadrat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La determinació del màxim i del mínim absoluts, inclosos tots els punts on s'assoleixen, és correcta. Només és incorrecta l'afirmació final, aliena a la conclusió sobre els extrems. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "A més, com que ja hem examinat tots els candidats, qualsevol valor diferent de $0$ només s'assoleix a la frontera.",
+            "defensa": "Es podria intentar interpretar «qualsevol valor» com «qualsevol valor candidat a extrem absolut»; amb aquesta lectura, els candidats de valor $1$ i $-1$ són a la frontera. Però el text afirma literalment que qualsevol valor no nul de la funció només s'assoleix a la frontera. Això és fals: el punt interior $(2\\pi/3,2\\pi/3)$ compleix $f(2\\pi/3,2\\pi/3)=\\sin(4\\pi/3)+\\cos(0)=1-\\sqrt{3}/2\\neq0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Haver examinat tots els candidats a extrem només permet determinar els extrems absoluts; no permet concloure on s'assoleixen tots els altres valors. De fet, hi ha molts punts interiors on $f$ pren valors diferents de $0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13185,
+              "input_tokens": 8431,
+              "output_tokens": 1321,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5839,
+              "input_tokens": 7253,
+              "output_tokens": 584,
+              "cached_tokens": 6323
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "A més, com que ja hem examinat tots els candidats, qualsevol valor diferent de $0$ només s'assoleix a la frontera.",
+                "defensa": "Es podria intentar interpretar «qualsevol valor» com «qualsevol valor candidat a extrem absolut»; amb aquesta lectura, els candidats de valor $1$ i $-1$ són a la frontera. Però el text afirma literalment que qualsevol valor no nul de la funció només s'assoleix a la frontera. Això és fals: el punt interior $(2\\pi/3,2\\pi/3)$ compleix $f(2\\pi/3,2\\pi/3)=\\sin(4\\pi/3)+\\cos(0)=1-\\sqrt{3}/2\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Haver examinat tots els candidats a extrem només permet determinar els extrems absoluts; no permet concloure on s'assoleixen tots els altres valors. De fet, hi ha molts punts interiors on $f$ pren valors diferents de $0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Identifica l'únic punt crític interior i justifica que és de sella, aplica adequadament el teorema de Weierstrass i estudia correctament la monotonia als quatre costats. Finalment, compara tots els candidats i determina tant els valors dels extrems absoluts com tots els punts on s'assoleixen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 9213,
+          "input_tokens": 5930,
+          "output_tokens": 1429,
+          "cached_tokens": 5927
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2968,
+          "input_tokens": 6553,
+          "output_tokens": 271,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389924.1986897
+}

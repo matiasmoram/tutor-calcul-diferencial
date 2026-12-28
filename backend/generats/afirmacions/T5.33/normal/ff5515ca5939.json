@@ -1,0 +1,552 @@
+{
+  "id": "ff5515ca5939",
+  "font": "T5.33",
+  "tema": 5,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2$ i sigui $\\mathbf{a}\\in\\mathbb{R}^2$. Si $q_{Hf(\\mathbf{a})}$ és definida positiva, aleshores $\\mathbf{a}$ és un mínim local estricte de $f$.",
+      "veredicte": "fals",
+      "concepte": "Criteri de la hessiana",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $f(x,y)=x+x^2+y^2$ i $\\mathbf{a}=(0,0)$. La hessiana és $2I$, però l'origen no és crític ni és un mínim local.",
+      "resolucio": "La funció $f(x,y)=x+x^2+y^2$ és de classe $\\mathcal{C}^2$ i $Hf(0,0)=2I$, de manera que $\\mathbf{u}^THf(0,0)\\mathbf{u}=2(u^2+v^2)>0$ per a tot $(u,v)\\neq(0,0)$. Tanmateix, $Df(0,0)=(1,0)\\neq(0,0)$, així que falta la hipòtesi de punt crític. En efecte, per a $0<t<1$, $f(-t,0)=t^2-t<0=f(0,0)$. Hi ha, doncs, punts arbitràriament pròxims a l'origen amb valor menor, i l'origen no és un mínim local.",
+      "idees_clau": [
+        "la hessiana és $2I$ i és definida positiva",
+        "$Df(0,0)\\neq0$",
+        "sobre $(-t,0)$ es té $f(-t,0)<f(0,0)$ per a $0<t<1$"
+      ],
+      "pista": "La hessiana controla el terme quadràtic, però què passa si el terme lineal del desenvolupament de Taylor no s'anul·la?",
+      "teoria": [
+        "T5.22",
+        "T5.33"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "càlcul conjunt de les derivades primeres",
+          "tipus": "igualtat",
+          "expressio": "(diff(x+x**2+y**2,x)-(1+2*x))**2+(diff(x+x**2+y**2,y)-2*y)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "comprovació de totes les entrades de la hessiana",
+          "tipus": "igualtat",
+          "expressio": "(diff(x+x**2+y**2,x,2)-2)**2+(diff(x+x**2+y**2,y,2)-2)**2+diff(x+x**2+y**2,x,y)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "variació de primer ordre sobre el camí $(-t,0)$",
+          "tipus": "limit",
+          "expressio": "((-t)+(-t)**2)/t",
+          "variable": "t",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x,y)=x^2+y^2+x$ i $\\mathbf a=(0,0)$. La hessiana és $2I$, definida positiva, però $Df(\\mathbf a)=(1,0)\\neq0$ i $f(-t,0)=t^2-t<0=f(\\mathbf a)$ per a $0<t<1$, de manera que $\\mathbf a$ no és un mínim local.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ una funció de classe $\\mathcal{C}^2$ i sigui $\\mathbf{a}\\in\\mathbb{R}^2$ un punt crític. Si $\\det Hf(\\mathbf{a})<0$, aleshores $\\mathbf{a}$ és un punt de sella de $f$.",
+      "veredicte": "cert",
+      "concepte": "Determinant de la hessiana",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Com que $f\\in\\mathcal{C}^2$, la matriu $Hf(\\mathbf{a})$ és simètrica. En dimensió dos, $\\det Hf(\\mathbf{a})<0$ implica que els seus dos valors propis tenen signes oposats. Per tant, la forma quadràtica $q_{Hf(\\mathbf{a})}$ és indefinida. Com que $\\mathbf{a}$ és un punt crític, l'apartat (iii) del Teorema 33 implica que $\\mathbf{a}$ és un punt de sella.",
+      "idees_clau": [
+        "la hessiana és simètrica",
+        "determinant negatiu implica valors propis de signes oposats",
+        "la forma quadràtica és indefinida",
+        "aplicació del Teorema 33(iii)"
+      ],
+      "pista": "Què diu el signe del producte dels dos valors propis d'una matriu simètrica $2\\times2$?",
+      "teoria": [
+        "T5.25",
+        "T5.29",
+        "T5.30",
+        "T5.32",
+        "T5.33"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que la hessiana és simètrica i té determinant negatiu, els seus dos valors propis tenen signes oposats; per tant, la forma quadràtica hessiana és indefinida. Com que $\\mathbf a$ és crític, el teorema de condicions suficients implica que és un punt de sella.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$. Si $\\mathbf{a}$ és un mínim local estricte de $f$, aleshores $q_{Hf(\\mathbf{a})}$ és definida positiva.",
+      "veredicte": "fals",
+      "concepte": "Hessiana i mínims",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=x^4+y^4$, i $\\mathbf{a}=(0,0)$. L'origen és un mínim estricte, però $Hf(0,0)$ és la matriu nul·la.",
+      "resolucio": "La funció $f(x,y)=x^4+y^4$ és de classe $\\mathcal{C}^2$ i $Df(0,0)=(0,0)$, de manera que l'origen és crític. A més, $f(x,y)>0=f(0,0)$ per a tot $(x,y)\\neq(0,0)$; per tant, $(0,0)$ és un mínim absolut estricte. D'altra banda, $f_{xx}=12x^2$, $f_{yy}=12y^2$ i $f_{xy}=0$, de manera que $Hf(0,0)=0$. Així, $q_{Hf(0,0)}(\\mathbf{u})=0$ per a tot $\\mathbf{u}$ i no és definida positiva.",
+      "idees_clau": [
+        "$Df(0,0)=0$",
+        "$x^4+y^4>0$ fora de l'origen",
+        "la hessiana a l'origen és nul·la"
+      ],
+      "pista": "Què determina el signe de $f(\\mathbf{x})-f(\\mathbf{a})$ quan el terme quadràtic de Taylor s'anul·la?",
+      "teoria": [
+        "T5.21",
+        "T5.22",
+        "T5.33",
+        "T5.34"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "càlcul conjunt de les derivades primeres",
+          "tipus": "igualtat",
+          "expressio": "diff(x**4+y**4,x)**2+diff(x**4+y**4,y)**2",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "16*x**6+16*y**6",
+          "estat": "ok",
+          "calculat": "16*x**6 + 16*y**6",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona derivada respecte de x",
+          "tipus": "igualtat",
+          "expressio": "diff(x**4+y**4,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "12*x**2",
+          "estat": "ok",
+          "calculat": "12*x**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "segona derivada respecte de y",
+          "tipus": "igualtat",
+          "expressio": "diff(x**4+y**4,y,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "12*y**2",
+          "estat": "ok",
+          "calculat": "12*y**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada creuada",
+          "tipus": "igualtat",
+          "expressio": "diff(x**4+y**4,x,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x)=x^4$ en $\\mathbb R$ i $a=0$. El punt és un mínim local estricte i crític, però $Hf(0)=(f''(0))=(0)$, que és semidefinida positiva però no definida positiva.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$. Si $q_{Hf(\\mathbf{a})}$ és semidefinida positiva, aleshores $\\mathbf{a}$ és un mínim local de $f$.",
+      "veredicte": "fals",
+      "concepte": "Hessiana semidefinida",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $f:\\mathbb{R}^2\\to\\mathbb{R}$ definida per $f(x,y)=x^2-y^4$ i $\\mathbf{a}=(0,0)$. La hessiana en l'origen és semidefinida positiva, però $f(0,y)=-y^4<0=f(0,0)$ per a $y\\neq0$.",
+      "resolucio": "La funció $f(x,y)=x^2-y^4$ és de classe $\\mathcal{C}^2$ a $\\mathbb{R}^2$. Com que $f_x(x,y)=2x$ i $f_y(x,y)=-4y^3$, tenim $Df(0,0)=(0,0)$, de manera que l'origen és un punt crític. A més, $Hf(0,0)=\\begin{pmatrix}2&0\\\\0&0\\end{pmatrix}$ i, per a tot $(u,v)\\in\\mathbb{R}^2$, $q_{Hf(0,0)}(u,v)=2u^2\\geq0$; per tant, la forma hessiana és semidefinida positiva. Tanmateix, en qualsevol entorn de l'origen hi ha punts $(0,y)$ amb $y\\neq0$, i en aquests punts $f(0,y)=-y^4<0=f(0,0)$. Així, $(0,0)$ no és un mínim local.",
+      "idees_clau": [
+        "L'origen és un punt crític perquè $Df(0,0)=(0,0)$.",
+        "La hessiana és $\\operatorname{diag}(2,0)$ i la seva forma quadràtica és semidefinida positiva.",
+        "Sobre l'eix $x=0$, $f(0,y)=-y^4<f(0,0)$ per a $y\\neq0$."
+      ],
+      "pista": "Quina informació proporciona la hessiana en les direccions on la seva forma quadràtica val zero? Poden decidir-hi els termes d'ordre superior?",
+      "teoria": [
+        "T5.27",
+        "T5.32",
+        "T5.33",
+        "T5.34"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Càlcul de la derivada parcial respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**4,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x",
+          "estat": "ok",
+          "calculat": "2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Càlcul de la derivada parcial respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**4,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-4*y**3",
+          "estat": "ok",
+          "calculat": "-4*y**3",
+          "detall": ""
+        },
+        {
+          "descripcio": "Forma quadràtica hessiana en l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2-y**4,x,2)*u**2+2*diff(diff(x**2-y**4,x),y)*u*v+2*v**2*0",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*u**2",
+          "estat": "ok",
+          "calculat": "2*u**2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Restricció de la funció a l'eix $x=0$",
+          "tipus": "igualtat",
+          "expressio": "0**2-y**4",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-y**4",
+          "estat": "ok",
+          "calculat": "-y**4",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x,y)=x^2-y^4$ en l'origen. És un punt crític i $Hf(0,0)=\\operatorname{diag}(2,0)$ és semidefinida positiva, però $f(0,y)=-y^4<0=f(0,0)$, així que l'origen no és un mínim local.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$. Si $Hf(\\mathbf{a})$ té almenys un valor propi negatiu, aleshores $\\mathbf{a}$ és un màxim local de $f$.",
+      "veredicte": "fals",
+      "concepte": "Valors propis de l'hessiana",
+      "trampa": "informacio_parcial",
+      "contraexemple": "Prenem $f:\\mathbb{R}^2\\to\\mathbb{R}$, $f(x,y)=-x^2+y^4$, i $\\mathbf{a}=(0,0)$. L'hessiana té el valor propi negatiu $-2$, però l'origen és un punt de sella.",
+      "resolucio": "La funció és de classe $\\mathcal{C}^2$ i $Df(x,y)=(-2x,4y^3)$, de manera que $Df(0,0)=(0,0)$. A més, $Hf(0,0)=\\begin{pmatrix}-2&0\\\\0&0\\end{pmatrix}$, que té el valor propi negatiu $-2$. Tanmateix, per a tot $t\\neq0$, $f(t,0)=-t^2<0=f(0,0)$ i $f(0,t)=t^4>0=f(0,0)$. Per tant, en qualsevol entorn de l'origen hi ha valors menors i majors que $f(0,0)$: l'origen és un punt de sella i no és un màxim local.",
+      "idees_clau": [
+        "$Df(0,0)=0$",
+        "$Hf(0,0)=\\operatorname{diag}(-2,0)$ té un valor propi negatiu",
+        "sobre l'eix $x$ la funció és negativa",
+        "sobre l'eix $y$ la funció és positiva"
+      ],
+      "pista": "Quina informació proporciona un valor propi negatiu sobre una direcció, i què pot passar en les direccions corresponents a valors propis nuls?",
+      "teoria": [
+        "T5.22",
+        "T5.25",
+        "T5.29",
+        "T5.32",
+        "T5.33"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Càlcul de la derivada parcial respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y**4,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2*x",
+          "estat": "ok",
+          "calculat": "-2*x",
+          "detall": ""
+        },
+        {
+          "descripcio": "Càlcul de la derivada parcial respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y**4,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "4*y**3",
+          "estat": "ok",
+          "calculat": "4*y**3",
+          "detall": ""
+        },
+        {
+          "descripcio": "Càlcul de la segona derivada respecte de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y**4,x,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-2",
+          "estat": "ok",
+          "calculat": "-2",
+          "detall": ""
+        },
+        {
+          "descripcio": "Càlcul de la segona derivada respecte de $y$",
+          "tipus": "igualtat",
+          "expressio": "diff(-x**2+y**4,y,2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "12*y**2",
+          "estat": "ok",
+          "calculat": "12*y**2",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(x,y)=-x^2+y^2$ en $\\mathbf a=(0,0)$. La hessiana té valors propis $-2$ i $2$, però l'origen és un punt de sella, no un màxim local, ja que $f(0,y)>0$ i $f(x,0)<0$ fora de l'origen.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f\\in\\mathcal{C}^2(\\Omega)$. Si $\\mathbf{a}\\in\\Omega$ és un mínim local de $f$, aleshores $q_{Hf(\\mathbf{a})}$ és semidefinida positiva.",
+      "veredicte": "cert",
+      "concepte": "Condició necessària d'extrem",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $f$ és diferenciable i $\\mathbf{a}$ és un mínim local interior, la proposició de la condició necessària d'extrem dona $Df(\\mathbf{a})=0$. Per tant, $\\mathbf{a}$ és un punt crític. Aplicant l'apartat (iv) del Teorema 33, obtenim $\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}\\geq0$ per a tot $\\mathbf{v}\\in\\mathbb{R}^n$. Així, $q_{Hf(\\mathbf{a})}$ és semidefinida positiva.",
+      "idees_clau": [
+        "Un mínim local interior és un punt crític.",
+        "Obtenir $\\mathbf{v}^THf(\\mathbf{a})\\mathbf{v}\\geq0$ per a tot $\\mathbf{v}$, amb el Teorema 33 o estudiant $g(t)=f(\\mathbf{a}+t\\mathbf{v})$ en $t=0$."
+      ],
+      "pista": "La hipòtesi de punt crític cal imposar-la explícitament, o es dedueix del fet que el punt és un mínim local interior?",
+      "teoria": [
+        "T5.23",
+        "T5.27",
+        "T5.33"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que $f$ és diferenciable i $\\mathbf a$ és un mínim local interior, necessàriament $Df(\\mathbf a)=0$. Restringint $f$ a qualsevol recta que passi per $\\mathbf a$, la segona derivada en aquesta direcció és no negativa; per tant, $\\mathbf v^T Hf(\\mathbf a)\\mathbf v\\geq0$ per a tot $\\mathbf v$.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Tota funció $f:\\mathbb{R}\\to\\mathbb{R}$ de classe $\\mathcal{C}^{\\infty}$ és analítica en cada punt de $\\mathbb{R}$.",
+      "veredicte": "fals",
+      "concepte": "Regularitat i analiticitat",
+      "trampa": "reciproc",
+      "contraexemple": "La funció $f(x)=e^{-1/x^2}$ si $x\\neq0$ i $f(0)=0$ és de classe $\\mathcal{C}^{\\infty}$, però no és analítica a l'origen.",
+      "resolucio": "Per a $x\\neq0$, cada derivada de $f(x)=e^{-1/x^2}$ té la forma $P_k(1/x)e^{-1/x^2}$, amb $P_k$ un polinomi. Com que $e^{-1/x^2}$ tendeix a zero més ràpidament que qualsevol potència de $1/|x|$, totes aquestes derivades tendeixen a zero quan $x\\to0$. Definint $f^{(k)}(0)=0$, s'obté inductivament que $f\\in\\mathcal{C}^{\\infty}(\\mathbb{R})$ i que $f^{(k)}(0)=0$ per a tot $k$. Si fos analítica a $0$, la seva sèrie de Taylor seria idènticament nul·la en un entorn de $0$. Però $f(x)=e^{-1/x^2}>0$ per a tot $x\\neq0$, contradicció.",
+      "idees_clau": [
+        "totes les derivades a l'origen són zero",
+        "l'exponencial domina qualsevol potència",
+        "la sèrie de Taylor a l'origen és nul·la",
+        "la funció és positiva fora de l'origen"
+      ],
+      "pista": "Què ha de passar amb el residu de Taylor perquè $f$ coincideixi amb la seva sèrie prop d'un punt?",
+      "teoria": [
+        "T5.18",
+        "T5.20"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "continuïtat de la funció a l'origen",
+          "tipus": "limit",
+          "expressio": "exp(-1/x**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada del tros definit fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(exp(-1/x**2),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*exp(-1/x**2)/x**3",
+          "estat": "ok",
+          "calculat": "2*exp(-1/x**2)/x**3",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada a l'origen mitjançant el quocient incremental",
+          "tipus": "limit",
+          "expressio": "exp(-1/h**2)/h",
+          "variable": "h",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "continuïtat de la primera derivada estesa a l'origen",
+          "tipus": "limit",
+          "expressio": "2*exp(-1/x**2)/x**3",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: $f(0)=0$ i $f(x)=e^{-1/x^2}$ si $x\\neq0$. Aquesta funció és de classe $\\mathcal C^\\infty$ i totes les derivades en zero són nul·les, de manera que la seva sèrie de Taylor en zero és idènticament nul·la, però $f(x)>0$ per a $x\\neq0$; per tant, no és analítica en zero.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un punt crític de $f$. Si $Hf(\\mathbf{a})$ és la matriu nul·la, aleshores $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{a}}\\frac{f(\\mathbf{x})-f(\\mathbf{a})}{\\|\\mathbf{x}-\\mathbf{a}\\|^2}=0$.",
+      "veredicte": "cert",
+      "concepte": "Taylor en punt degenerat",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel corol·lari de Taylor amb hipòtesi $\\mathcal{C}^2$, $f(\\mathbf{x})-P_2(\\mathbf{x})=o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$. Com que $\\mathbf{a}$ és crític, el terme lineal de $P_2$ és nul; com que $Hf(\\mathbf{a})=0$, també ho és el terme quadràtic. Per tant, $P_2(\\mathbf{x})=f(\\mathbf{a})$, i dividir la igualtat asimptòtica per $\\|\\mathbf{x}-\\mathbf{a}\\|^2$ dona el límit afirmat.",
+      "idees_clau": [
+        "aplicar Taylor d'ordre dos",
+        "el terme lineal s'anul·la perquè $Df(\\mathbf{a})=0$",
+        "el terme quadràtic s'anul·la perquè $Hf(\\mathbf{a})=0$",
+        "el residu és $o(\\|\\mathbf{x}-\\mathbf{a}\\|^2)$"
+      ],
+      "pista": "Quin és el polinomi de Taylor de grau dos quan tant la diferencial com l'hessiana s'anul·len en el punt?",
+      "teoria": [
+        "T5.15",
+        "T5.22",
+        "T5.32"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Pel desenvolupament de Taylor d'ordre dos, $f(\\mathbf a+\\mathbf h)-f(\\mathbf a)=Df(\\mathbf a)\\mathbf h+\\frac12\\mathbf h^T Hf(\\mathbf a)\\mathbf h+o(\\|\\mathbf h\\|^2)$. Els dos termes explícits són nuls per les hipòtesis, i dividir per $\\|\\mathbf h\\|^2$ dona límit zero.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 36318,
+          "input_tokens": 16259,
+          "output_tokens": 4848,
+          "cached_tokens": 0
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 9882,
+          "input_tokens": 14191,
+          "output_tokens": 1054,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6629,
+          "input_tokens": 15579,
+          "output_tokens": 674,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 5
+      },
+      {
+        "ronda": 2,
+        "demanades": 3,
+        "rebudes": 3,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 31835,
+          "input_tokens": 16690,
+          "output_tokens": 4203,
+          "cached_tokens": 16097
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal{C}^2(\\Omega)$ i sigui $\\mathbf{a}\\in\\Omega$ un màxim local de $f$. Si $\\det Hf(\\mathbf{a})\\neq0$, aleshores $q_{Hf(\\mathbf{a})}$ és definida negativa.",
+            "motius": [
+              "auditoria: la resolució o el contraexemple no és correcte: La resolució aplica directament el Teorema 33(v), però aquest exigeix que \\(\\mathbf{a}\\) sigui un punt crític. Cal justificar abans, mitjançant la Proposició 23, que com que \\(f\\) és diferenciable i \\(\\mathbf{a}\\) és un màxim local en un obert, aleshores \\(Df(\\mathbf{a})=0\\). La conclusió és correcta, però falta comprovar explícitament aquesta hipòtesi del teorema."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 5448,
+          "input_tokens": 14098,
+          "output_tokens": 608,
+          "cached_tokens": 13734
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6848,
+          "input_tokens": 14874,
+          "output_tokens": 689,
+          "cached_tokens": 13762
+        },
+        "acceptades_total": 7
+      },
+      {
+        "ronda": 3,
+        "demanades": 1,
+        "rebudes": 1,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 13912,
+          "input_tokens": 17162,
+          "output_tokens": 1741,
+          "cached_tokens": 16097
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 2485,
+          "input_tokens": 13885,
+          "output_tokens": 161,
+          "cached_tokens": 13734
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 2329,
+          "input_tokens": 14316,
+          "output_tokens": 93,
+          "cached_tokens": 13762
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427305.9812465
+}

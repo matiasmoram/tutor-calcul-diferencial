@@ -1,0 +1,448 @@
+{
+  "id": "56f624b4afbf",
+  "font": "T5.6",
+  "tema": 5,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f\\in\\mathcal C^r(\\Omega)$ i sigui $\\mathbf a\\in\\Omega$, on $r\\geq3$ és senar. Suposem que totes les derivades parcials de $f$ d'ordres $1,\\ldots,r-1$ s'anul·len en $\\mathbf a$ i que el polinomi homogeni $Q_r(\\mathbf u)=\\frac{1}{r!}\\sum_{i_1,\\ldots,i_r=1}^nD_{i_1,\\ldots,i_r}f(\\mathbf a)u_{i_1}\\cdots u_{i_r}$ no és idènticament nul. Aleshores $\\mathbf a$ és un punt de sella de $f$.",
+      "veredicte": "cert",
+      "concepte": "Taylor i punt de sella",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Com que $Q_r$ no és nul, existeix $\\mathbf u$ amb $Q_r(\\mathbf u)\\neq0$. Pel desenvolupament de Taylor, $f(\\mathbf a+t\\mathbf u)-f(\\mathbf a)=t^rQ_r(\\mathbf u)+o(|t|^r)$. Per a $|t|$ prou petit, el signe d'aquesta diferència és el de $t^rQ_r(\\mathbf u)$. Com que $r$ és senar, els valors corresponents a $t>0$ i $t<0$ tenen signes oposats. A més, les derivades primeres s'anul·len, de manera que $\\mathbf a$ és crític. Així, en tota bola centrada en $\\mathbf a$ hi ha valors més grans i més petits que $f(\\mathbf a)$, i $\\mathbf a$ és un punt de sella.",
+      "idees_clau": [
+        "triar $\\mathbf u$ amb $Q_r(\\mathbf u)\\neq0$",
+        "usar el residu $o(|t|^r)$ sobre la recta $\\mathbf a+t\\mathbf u$",
+        "un terme homogeni de grau senar canvia de signe",
+        "les derivades primeres nul·les fan que el punt sigui crític"
+      ],
+      "pista": "Què passa amb el terme principal de Taylor quan compares les direccions $\\mathbf u$ i $-\\mathbf u$?",
+      "teoria": [
+        "T5.15",
+        "T5.22",
+        "T5.25"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per Taylor, \\(f(\\mathbf a+\\mathbf u)-f(\\mathbf a)=Q_r(\\mathbf u)+o(\\|\\mathbf u\\|^r)\\). Com que \\(r\\) és senar, \\(Q_r(-\\mathbf u)=-Q_r(\\mathbf u)\\); triant \\(\\mathbf v\\) amb \\(Q_r(\\mathbf v)\\neq0\\), els increments en les direccions \\(\\mathbf v\\) i \\(-\\mathbf v\\) tenen signes oposats prou a prop de \\(\\mathbf a\\), que és crític.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Sigui $f:\\mathbb{R}\\to\\mathbb{R}$ una funció de classe $\\mathcal C^2$ i sigui $P_2$ el seu polinomi de Taylor de grau $2$ en $0$. Aleshores existeixen constants $C>0$ i $\\delta>0$ tals que $|f(x)-P_2(x)|\\leq C|x|^3$ per a tot $|x|<\\delta$.",
+      "veredicte": "fals",
+      "concepte": "Residu de Taylor",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "La funció $f(x)=|x|^{5/2}$ és de classe $\\mathcal C^2$, té $P_2=0$, però $|f(x)-P_2(x)|/|x|^3=|x|^{-1/2}$ no és acotat prop de $0$.",
+      "resolucio": "Prenem $f(x)=|x|^{5/2}$. Per a $x\\neq0$, $f'(x)=\\frac52|x|^{3/2}\\operatorname{sgn}(x)$ i $f''(x)=\\frac{15}{4}|x|^{1/2}$. Els quocients incrementals en $0$ donen $f'(0)=f''(0)=0$, i $f''(x)\\to0$, de manera que $f\\in\\mathcal C^2(\\mathbb R)$. Així, $P_2(x)=0$. Tanmateix, $|f(x)-P_2(x)|/|x|^3=|x|^{-1/2}\\to+\\infty$. Per tant, no poden existir les constants $C$ i $\\delta$ afirmades; la hipòtesi $\\mathcal C^2$ només garanteix un residu $o(|x|^2)$.",
+      "idees_clau": [
+        "$f(x)=|x|^{5/2}$ és $\\mathcal C^2$",
+        "$f(0)=f'(0)=f''(0)=0$ i, per tant, $P_2=0$",
+        "el quocient $|f(x)-P_2(x)|/|x|^3$ és no acotat"
+      ],
+      "pista": "Quin resultat dona un residu d'ordre $|x|^3$, i quina classe de regularitat demana?",
+      "teoria": [
+        "T5.15"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "càlcul de $f'(0)$",
+          "tipus": "limit",
+          "expressio": "Abs(x)**(5/2)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "càlcul de $f''(0)$ mitjançant el quocient incremental de $f'$",
+          "tipus": "limit",
+          "expressio": "(5/2)*Abs(x)**(3/2)*sign(x)/x",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "continuïtat de la segona derivada en $0$",
+          "tipus": "limit",
+          "expressio": "(15/4)*sqrt(Abs(x))",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "el residu dividit per $|x|^3$ no és acotat",
+          "tipus": "limit",
+          "expressio": "Abs(x)**(5/2)/Abs(x)**3",
+          "variable": "x",
+          "punt": "0",
+          "costat": "dreta",
+          "valor": "oo",
+          "estat": "ok",
+          "calculat": "oo",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: \\(f(x)=|x|^{5/2}\\) és de classe \\(\\mathcal C^2\\) i \\(P_2=0\\). La desigualtat exigiria \\(|x|^{5/2}\\le C|x|^3\\), és a dir, \\(|x|^{-1/2}\\le C\\), cosa impossible quan \\(x\\to0\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$. Fixem $i,j\\in\\{1,\\ldots,n\\}$. Si $D_if$, $D_jf$ i $D_jD_if$ existeixen en $\\Omega$ i $D_jD_if$ és contínua en $\\Omega$, aleshores $D_iD_jf$ existeix en $\\Omega$ i $D_iD_jf=D_jD_if$ en tot $\\Omega$.",
+      "veredicte": "cert",
+      "concepte": "Schwarz fort",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Fixem arbitràriament $\\mathbf{a}\\in\\Omega$. Les hipòtesis són precisament les de la versió forta del teorema de Schwarz aplicades a $\\mathbf{a}$: l'existència de $D_if$, $D_jf$ i $D_jD_if$ en $\\Omega$, juntament amb la continuïtat de $D_jD_if$, implica que $D_iD_jf(\\mathbf{a})$ existeix i és igual a $D_jD_if(\\mathbf{a})$. Com que $\\mathbf{a}$ era arbitrari, $D_iD_jf$ existeix en tot $\\Omega$ i ambdues funcions coincideixen.",
+      "idees_clau": [
+        "aplicar la versió forta de Schwarz",
+        "el punt $\\mathbf{a}$ és arbitrari"
+      ],
+      "pista": "Hi ha alguna versió de Schwarz que permeti deduir l'existència d'una derivada creuada a partir de la continuïtat de l'altra?",
+      "teoria": [
+        "T5.7"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "És la versió forta del teorema de Schwarz: aplicada en cada \\(\\mathbf a\\in\\Omega\\), la continuïtat de \\(D_jD_if\\) implica que \\(D_iD_jf(\\mathbf a)\\) existeix i coincideix amb \\(D_jD_if(\\mathbf a)\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$. Si existeixen en $(0,0)$ les dues derivades creuades $\\partial_y(\\partial_xf)(0,0)$ i $\\partial_x(\\partial_yf)(0,0)$, aleshores són iguals.",
+      "veredicte": "fals",
+      "concepte": "Teorema de Schwarz",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $f(x,y)=\\frac{xy(x^2-y^2)}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$. Les dues derivades creuades existeixen a l'origen, però valen $-1$ i $1$.",
+      "resolucio": "Per a $y\\neq0$, $\\partial_xf(0,y)=\\lim_{x\\to0}\\frac{f(x,y)-f(0,y)}{x}=\\lim_{x\\to0}\\frac{y(x^2-y^2)}{x^2+y^2}=-y$; també $\\partial_xf(0,0)=0$. Per tant, $\\partial_y(\\partial_xf)(0,0)=\\lim_{y\\to0}\\frac{-y}{y}=-1$. Anàlogament, per a $x\\neq0$, $\\partial_yf(x,0)=\\lim_{y\\to0}\\frac{f(x,y)-f(x,0)}{y}=x$, i $\\partial_yf(0,0)=0$. Així, $\\partial_x(\\partial_yf)(0,0)=\\lim_{x\\to0}\\frac{x}{x}=1$. Les dues derivades existeixen però no coincideixen; manca la hipòtesi de continuïtat de Schwarz.",
+      "idees_clau": [
+        "calcular $\\partial_xf(0,y)=-y$",
+        "obtenir $\\partial_y(\\partial_xf)(0,0)=-1$",
+        "calcular $\\partial_yf(x,0)=x$",
+        "obtenir $\\partial_x(\\partial_yf)(0,0)=1$"
+      ],
+      "pista": "Quina hipòtesi del teorema de Schwarz va més enllà de l'existència de les derivades, i on es fa servir?",
+      "teoria": [
+        "T5.5",
+        "T5.6"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "càlcul de la derivada parcial respecte de $x$ sobre l'eix $x=0$",
+          "tipus": "limit",
+          "expressio": "y*(x**2-y**2)/(x**2+y**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "-y",
+          "estat": "ok",
+          "calculat": "-y",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada respecte de $y$ de $-y$",
+          "tipus": "igualtat",
+          "expressio": "diff(-y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        },
+        {
+          "descripcio": "càlcul de la derivada parcial respecte de $y$ sobre l'eix $y=0$",
+          "tipus": "limit",
+          "expressio": "x*(x**2-y**2)/(x**2+y**2)",
+          "variable": "y",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "x",
+          "estat": "ok",
+          "calculat": "x",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada respecte de $x$ de $x$",
+          "tipus": "igualtat",
+          "expressio": "diff(x,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Per a \\(f(x,y)=\\frac{xy(x^2-y^2)}{x^2+y^2}\\) fora de l'origen i \\(f(0,0)=0\\), es té \\(\\partial_xf(0,y)=-y\\) i \\(\\partial_yf(x,0)=x\\). Per tant, \\(\\partial_y(\\partial_xf)(0,0)=-1\\) mentre que \\(\\partial_x(\\partial_yf)(0,0)=1\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ una funció tal que existeixen $\\partial_y(\\partial_xf)(0,0)$ i $\\partial_x(\\partial_yf)(0,0)$ i són iguals. Aleshores totes dues derivades creuades són contínues en $(0,0)$.",
+      "veredicte": "fals",
+      "concepte": "Continuïtat de derivades",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $f(x,y)=\\frac{x^2y^2}{x^2+y^2}$ si $(x,y)\\neq(0,0)$ i $f(0,0)=0$. Les dues derivades creuades a l'origen valen $0$, però fora de l'origen valen $\\frac{8x^3y^3}{(x^2+y^2)^3}$, que sobre $y=x$ val $1$.",
+      "resolucio": "Per a tot $y$, $\\partial_xf(0,y)=0$, perquè per a $y\\neq0$ el quocient incremental és $\\frac{hy^2}{h^2+y^2}\\to0$, i el cas $y=0$ és immediat. Així, $\\partial_y(\\partial_xf)(0,0)=0$; per simetria, també $\\partial_x(\\partial_yf)(0,0)=0$. Si $(x,y)\\neq(0,0)$, derivant la fórmula obtenim $\\partial_y(\\partial_xf)(x,y)=\\frac{8x^3y^3}{(x^2+y^2)^3}$, i la mateixa expressió per a l'altra derivada creuada. Sobre el camí $y=x\\neq0$, aquesta expressió és $1$, mentre que a l'origen val $0$. Per tant, cap de les dues derivades creuades és contínua a l'origen.",
+      "idees_clau": [
+        "les dues derivades creuades a l'origen valen $0$",
+        "fora de l'origen les derivades creuades valen $\\frac{8x^3y^3}{(x^2+y^2)^3}$",
+        "sobre $y=x$ el valor és $1$"
+      ],
+      "pista": "Què cal saber dels valors de les derivades creuades fora de l'origen per parlar-ne de la continuïtat?",
+      "teoria": [
+        "T5.6"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "derivada respecte de $x$ fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(x**2*y**2/(x**2+y**2),x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "2*x*y**4/(x**2+y**2)**2",
+          "estat": "ok",
+          "calculat": "2*x*y**4/(x**4 + 2*x**2*y**2 + y**4)",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada creuada fora de l'origen",
+          "tipus": "igualtat",
+          "expressio": "diff(2*x*y**4/(x**2+y**2)**2,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "8*x**3*y**3/(x**2+y**2)**3",
+          "estat": "ok",
+          "calculat": "8*x**3*y**3/(x**2 + y**2)**3",
+          "detall": ""
+        },
+        {
+          "descripcio": "valor de la derivada creuada sobre el camí $y=x$",
+          "tipus": "limit",
+          "expressio": "8*x**3*x**3/(x**2+x**2)**3",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "derivada parcial respecte de $x$ sobre l'eix $x=0$",
+          "tipus": "limit",
+          "expressio": "x*y**2/(x**2+y**2)",
+          "variable": "x",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Prenent \\(g(x)=x^2\\sin(1/x)\\) si \\(x\\neq0\\), \\(g(0)=0\\), i \\(f(x,y)=g(x)y\\), ambdues derivades creuades existeixen i valen \\(g'(x)\\), de manera que coincideixen a l'origen. Tanmateix, \\(g'(x)=2x\\sin(1/x)-\\cos(1/x)\\) per a \\(x\\neq0\\) i \\(g'(0)=0\\), així que no són contínues a \\((0,0)\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $f:\\mathbb{R}^2\\to\\mathbb{R}$ una funció tal que $\\partial_xf$, $\\partial_yf$, $\\partial_y(\\partial_xf)$ i $\\partial_x(\\partial_yf)$ existeixen en tot $\\mathbb{R}^2$. Si les dues derivades creuades són contínues en un entorn de $(0,0)$, aleshores $\\partial_y(\\partial_xf)=\\partial_x(\\partial_yf)$ en tot $\\mathbb{R}^2$.",
+      "veredicte": "fals",
+      "concepte": "Igualtat de derivades creuades",
+      "trampa": "conclusio_mes_forta",
+      "contraexemple": "Prenem $f(x,y)=\\frac{(x-1)y((x-1)^2-y^2)}{(x-1)^2+y^2}$ si $(x,y)\\neq(1,0)$, i $f(1,0)=0$. Les derivades creuades són contínues prop de $(0,0)$, però en $(1,0)$ valen $-1$ i $1$.",
+      "resolucio": "Fora de $(1,0)$, la funció és racional amb denominador no nul i, per tant, és $\\mathcal C^\\infty$. En $(1,0)$, $f(1+h,0)=f(1,k)=0$, de manera que $f_x(1,0)=f_y(1,0)=0$. Per a $y\\neq0$, $f_x(1,y)=\\lim_{h\\to0}f(1+h,y)/h=-y$, i aquesta igualtat també val per a $y=0$; així, $\\partial_y(\\partial_xf)(1,0)=-1$. Anàlogament, $f_y(x,0)=x-1$, també en $x=1$, i $\\partial_x(\\partial_yf)(1,0)=1$. Totes les derivades exigides existeixen, però no coincideixen en $(1,0)$. En canvi, en $B((0,0),1/2)$ el denominador no s'anul·la, i les derivades creuades hi són contínues.",
+      "idees_clau": [
+        "la funció és suau fora de $(1,0)$",
+        "$f_x(1,y)=-y$ i $f_y(x,0)=x-1$",
+        "les derivades creuades en $(1,0)$ valen $-1$ i $1$"
+      ],
+      "pista": "En quins punts permet aplicar el teorema de Schwarz la hipòtesi de l'enunciat?",
+      "teoria": [
+        "T5.5",
+        "T5.6"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "càlcul de $f_x(1,y)$",
+          "tipus": "limit",
+          "expressio": "h*y*(h**2-y**2)/(h**2+y**2)/h",
+          "variable": "h",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "-y",
+          "estat": "ok",
+          "calculat": "-y",
+          "detall": ""
+        },
+        {
+          "descripcio": "valor de $\\partial_y(\\partial_xf)(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "diff(-y,y)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        },
+        {
+          "descripcio": "càlcul de $f_y(x,0)$",
+          "tipus": "limit",
+          "expressio": "(x-1)*k*((x-1)**2-k**2)/((x-1)**2+k**2)/k",
+          "variable": "k",
+          "punt": "0",
+          "costat": "ambdos",
+          "valor": "x-1",
+          "estat": "ok",
+          "calculat": "x - 1",
+          "detall": ""
+        },
+        {
+          "descripcio": "valor de $\\partial_x(\\partial_yf)(1,0)$",
+          "tipus": "igualtat",
+          "expressio": "diff(x-1,x)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Traslladem el contraexemple de derivades creuades diferents al punt \\(p=(2,0)\\) i multipliquem-lo per una funció \\(\\mathcal C^\\infty\\) que valgui \\(1\\) prop de \\(p\\) i \\(0\\) prop de l'origen. Les derivades creuades existeixen arreu i són contínues i iguals prop de \\((0,0)\\), però a \\(p\\) conserven els valors diferents \\(-1\\) i \\(1\\).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert i sigui $f:\\Omega\\to\\mathbb{R}$ una funció de classe $\\mathcal C^2$. Aleshores la matriu hessiana $Hf(\\mathbf a)$ és simètrica per a tot $\\mathbf a\\in\\Omega$.",
+      "veredicte": "cert",
+      "concepte": "Simetria de l'hessiana",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Fixem $\\mathbf a\\in\\Omega$. Com que $f\\in\\mathcal C^2(\\Omega)$, totes les derivades parcials primeres i segones existeixen i les segones són contínues en $\\Omega$. Si $i\\neq j$, el teorema de Schwarz dona $D_iD_jf(\\mathbf a)=D_jD_if(\\mathbf a)$. Si $i=j$, la igualtat és tautològica. Per tant, les entrades $(i,j)$ i $(j,i)$ de $Hf(\\mathbf a)$ coincideixen per a tots $i,j$, i la matriu és simètrica.",
+      "idees_clau": [
+        "ser $\\mathcal C^2$ garanteix existència i continuïtat de les derivades segones",
+        "aplicació de Schwarz quan $i\\neq j$",
+        "el cas $i=j$ és tautològic"
+      ],
+      "pista": "Quines hipòtesis del teorema de Schwarz queden garantides automàticament per la regularitat $\\mathcal C^2$?",
+      "teoria": [
+        "T5.3",
+        "T5.6",
+        "T5.32"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Com que \\(f\\in\\mathcal C^2\\), totes les derivades parcials segones són contínues. El teorema de Schwarz dona \\(D_iD_jf(\\mathbf a)=D_jD_if(\\mathbf a)\\) per a cada parell \\(i,j\\), i per tant l'hessiana és simètrica.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 31566,
+          "input_tokens": 15051,
+          "output_tokens": 5121,
+          "cached_tokens": 0
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Sigui $\\Omega\\subseteq\\mathbb{R}^n$ un obert, sigui $f:\\Omega\\to\\mathbb{R}$ i siguin $i,j\\in\\{1,\\ldots,n\\}$. Suposem que $D_if$, $D_jf$, $D_iD_jf$ i $D_jD_if$ existeixen en $\\Omega$. Si $D_iD_jf$ i $D_jD_if$ són contínues en un punt $\\mathbf{a}\\in\\Omega$, aleshores $D_iD_jf(\\mathbf{a})=D_jD_if(\\mathbf{a})$.",
+            "motius": [
+              "auditoria: la resolució o el contraexemple no és correcte: La demostració amb l’increment rectangular només és vàlida quan $i\\neq j$; si $i=j$, no hi ha cap rectangle en dues direccions independents. Cal separar aquest cas i observar que la conclusió és tautològica. A més, T5.6 exigeix que les derivades creuades siguin contínues en un entorn de $\\mathbf a$, mentre que l’afirmació només en suposa la continuïtat en el punt; per tant, T5.6 no es pot aplicar directament, encara que l’argument donat demostra el resultat més fort per a $i\\neq j$.",
+              "auditoria: la teoria citada no és correcta: La demostració amb l’increment rectangular només és vàlida quan $i\\neq j$; si $i=j$, no hi ha cap rectangle en dues direccions independents. Cal separar aquest cas i observar que la conclusió és tautològica. A més, T5.6 exigeix que les derivades creuades siguin contínues en un entorn de $\\mathbf a$, mentre que l’afirmació només en suposa la continuïtat en el punt; per tant, T5.6 no es pot aplicar directament, encara que l’argument donat demostra el resultat més fort per a $i\\neq j$."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 14390,
+          "input_tokens": 13094,
+          "output_tokens": 1829,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 12579,
+          "input_tokens": 14681,
+          "output_tokens": 1334,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 42698,
+          "input_tokens": 15929,
+          "output_tokens": 5767,
+          "cached_tokens": 14889
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 12370,
+          "input_tokens": 13079,
+          "output_tokens": 1399,
+          "cached_tokens": 12526
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 6416,
+          "input_tokens": 14303,
+          "output_tokens": 615,
+          "cached_tokens": 12554
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798427262.3264506
+}

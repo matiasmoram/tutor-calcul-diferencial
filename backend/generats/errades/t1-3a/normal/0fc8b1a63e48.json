@@ -1,0 +1,245 @@
+{
+  "id": "0fc8b1a63e48",
+  "exercici": "t1-3a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat",
+      "pas": "positivitat",
+      "fragments": [
+        "Per a tot $x=(x_1,\\ldots,x_n)\\in\\mathbb{R}^n$, cada terme compleix $x_i^2\\geq 0$, de manera que $\\|x\\|_2=\\sqrt{\\sum_{i=1}^n x_i^2}\\geq 0$.",
+        "A més, $\\|x\\|_2=0$ equival a $\\sum_{i=1}^n x_i^2=0$ i, com que tots els sumands són no negatius, això passa si i només si $x_i=0$ per a tot $i$. Per tant, $\\|x\\|_2\\geq 0$ i $\\|x\\|_2=0\\iff x=0$."
+      ],
+      "fragments_errats": [
+        "Per a tot $x=(x_1,\\ldots,x_n)\\in\\mathbb{R}^n$, cada terme compleix $x_i^2\\geq 0$, de manera que $\\|x\\|_2=\\sqrt{\\sum_{i=1}^n x_i^2}\\geq 0$.",
+        "A més, $\\|x\\|_2=0$ equival a $\\sum_{i=1}^n x_i^2=0$ i, com que tots els sumands són no negatius, això passa si i només si $x_i=0$ per a algun $i$. Per tant, $\\|x\\|_2\\geq 0$ i $\\|x\\|_2=0\\iff x_i=0$ per a algun $i$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "això passa si i només si $x_i=0$ per a algun $i$",
+        "inici": 97,
+        "fi": 145,
+        "tipus": "logica",
+        "explicacio": "Que una suma de termes no negatius sigui zero obliga que tots els termes siguin zero, no només un. Per exemple, per a $x=(0,1)\\in\\mathbb{R}^2$ hi ha una coordenada nul·la, però $\\sum_i x_i^2=1$ i $\\|x\\|_2=1$.",
+        "correccio": "Cal dir que $\\sum_{i=1}^n x_i^2=0$ si i només si $x_i=0$ per a tot $i$; per tant, $\\|x\\|_2=0\\iff x=0$.",
+        "pista": "Per a $x=(0,1)\\in\\mathbb{R}^2$, quantes coordenades són nul·les i quin valor tenen $\\sum_i x_i^2$ i $\\|x\\|_2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La no-negativitat està ben demostrada, però la caracterització del cas nul és incorrecta: cal que totes les coordenades siguin zero, no només alguna.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "això passa si i només si $x_i=0$ per a algun $i$",
+            "defensa": "Una suma de quadrats no negatius és zero si i només si tots els quadrats són zero. Que una sola coordenada sigui zero no basta: per exemple, si $n\\geq 2$, per a $x=(0,1,0,\\ldots,0)$ hi ha algun $i$ amb $x_i=0$, però $\\sum_{i=1}^n x_i^2=1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat erròniament «per a tot $i$» per «per a algun $i$». La conclusió correcta és $\\|x\\|_2=0\\iff x_i=0$ per a tot $i$, és a dir, $\\|x\\|_2=0\\iff x=0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\|x\\|_2\\geq 0$ i $\\|x\\|_2=0\\iff x_i=0$ per a algun $i$.",
+            "defensa": "La no-negativitat és correcta, i l'equivalència final reprodueix fidelment l'equivalència afirmada just abans; per tant, el pas se segueix del que s'havia escrit. Tanmateix, hereta l'error anterior i és falsa quan $n\\geq 2$. La defensa aguanta només com a deducció de la premissa errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La caracterització final dels vectors de norma nul·la és falsa perquè hereta el quantificador incorrecte del pas anterior. Cal concloure $\\|x\\|_2=0\\iff x_i=0$ per a tot $i$, equivalentment $x=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23720,
+              "input_tokens": 6175,
+              "output_tokens": 2868,
+              "cached_tokens": 6015
+            },
+            "validacio": [
+              "els canvis són massa grans (168 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14544,
+              "input_tokens": 6238,
+              "output_tokens": 1651,
+              "cached_tokens": 6015
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8330,
+              "input_tokens": 4143,
+              "output_tokens": 891,
+              "cached_tokens": 3884
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "això passa si i només si $x_i=0$ per a algun $i$",
+                "defensa": "Una suma de quadrats no negatius és zero si i només si tots els quadrats són zero. Que una sola coordenada sigui zero no basta: per exemple, si $n\\geq 2$, per a $x=(0,1,0,\\ldots,0)$ hi ha algun $i$ amb $x_i=0$, però $\\sum_{i=1}^n x_i^2=1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat erròniament «per a tot $i$» per «per a algun $i$». La conclusió correcta és $\\|x\\|_2=0\\iff x_i=0$ per a tot $i$, és a dir, $\\|x\\|_2=0\\iff x=0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\|x\\|_2\\geq 0$ i $\\|x\\|_2=0\\iff x_i=0$ per a algun $i$.",
+                "defensa": "La no-negativitat és correcta, i l'equivalència final reprodueix fidelment l'equivalència afirmada just abans; per tant, el pas se segueix del que s'havia escrit. Tanmateix, hereta l'error anterior i és falsa quan $n\\geq 2$. La defensa aguanta només com a deducció de la premissa errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La caracterització final dels vectors de norma nul·la és falsa perquè hereta el quantificador incorrecte del pas anterior. Cal concloure $\\|x\\|_2=0\\iff x_i=0$ per a tot $i$, equivalentment $x=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Homogeneïtat",
+      "pas": "homogeneitat",
+      "fragments": [
+        "Per a qualsevol $\\lambda\\in\\mathbb{R}$ i qualsevol $x\\in\\mathbb{R}^n$, tenim $\\|\\lambda x\\|_2=\\sqrt{\\sum_{i=1}^n(\\lambda x_i)^2}=\\sqrt{\\lambda^2\\sum_{i=1}^n x_i^2}$.",
+        "Com que $\\sqrt{\\lambda^2}=|\\lambda|$, obtenim $\\|\\lambda x\\|_2=|\\lambda|\\sqrt{\\sum_{i=1}^n x_i^2}=|\\lambda|\\,\\|x\\|_2$. Així, la funció compleix la propietat d'homogeneïtat."
+      ]
+    },
+    {
+      "titol": "Desigualtat triangular",
+      "pas": "triangular",
+      "fragments": [
+        "Considerem el producte escalar ordinari $\\langle x,y\\rangle=\\sum_{i=1}^n x_i y_i$, que indueix la funció donada perquè $\\|x\\|_2=\\sqrt{\\langle x,x\\rangle}$. En desenvolupar el quadrat, obtenim $\\|x+y\\|_2^2=\\|x\\|_2^2+2\\sum_{i=1}^n x_i y_i+\\|y\\|_2^2$.",
+        "Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n x_i y_i=\\langle x,y\\rangle\\leq|\\langle x,y\\rangle|\\leq\\|x\\|_2\\|y\\|_2$. Per consegüent, $\\|x+y\\|_2^2\\leq\\|x\\|_2^2+2\\|x\\|_2\\|y\\|_2+\\|y\\|_2^2=(\\|x\\|_2+\\|y\\|_2)^2$.",
+        "Com que $\\|x+y\\|_2$ i $\\|x\\|_2+\\|y\\|_2$ són no negatius, podem prendre arrels en la desigualtat anterior. Per tant, $\\|x+y\\|_2\\leq\\|x\\|_2+\\|y\\|_2$ i, per la Definició 3 del Tema 1, $\\|\\cdot\\|_2$ és una norma a $\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "Considerem el producte escalar ordinari $\\langle x,y\\rangle=\\sum_{i=1}^n x_i y_i$, que indueix la funció donada perquè $\\|x\\|_2=\\sqrt{\\langle x,x\\rangle}$. En desenvolupar el quadrat, obtenim $\\|x+y\\|_2^2=\\|x\\|_2^2+2\\sum_{i=1}^n x_i y_i+\\|y\\|_2^2$.",
+        "Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n x_i y_i=\\langle x,y\\rangle\\leq\\|x\\|_2^2$. Per consegüent, $\\|x+y\\|_2^2\\leq 3\\|x\\|_2^2+\\|y\\|_2^2$.",
+        "Com que $\\|x+y\\|_2$ i $\\|x\\|_2+\\|y\\|_2$ són no negatius, podem prendre arrels en la desigualtat anterior. Per tant, $\\|x+y\\|_2\\leq\\|x\\|_2+\\|y\\|_2$ i, per la Definició 3 del Tema 1, $\\|\\cdot\\|_2$ és una norma a $\\mathbb{R}^n$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n x_i y_i=\\langle x,y\\rangle\\leq\\|x\\|_2^2$.",
+        "inici": 0,
+        "fi": 93,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Cauchy-Schwarz fita $|\\langle x,y\\rangle|$ pel producte $\\|x\\|_2\\|y\\|_2$, no pas sempre per $\\|x\\|_2^2$. Per exemple, amb $x=e_1$ i $y=2e_1$ s'obté $\\langle x,y\\rangle=2>1=\\|x\\|_2^2$, i la fita posterior també falla.",
+        "correccio": "Cal escriure $\\langle x,y\\rangle\\leq|\\langle x,y\\rangle|\\leq\\|x\\|_2\\|y\\|_2$ i deduir $\\|x+y\\|_2^2\\leq(\\|x\\|_2+\\|y\\|_2)^2$.",
+        "pista": "Quins valors prenen els dos membres de la fita atribuïda a Cauchy-Schwarz quan $x=e_1$ i $y=2e_1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i el context anterior són correctes. La demostració falla en el fragment 2 perquè Cauchy-Schwarz s'aplica amb un segon membre incorrecte, i el fragment 3 tampoc no dedueix vàlidament la desigualtat triangular de la fita obtinguda.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n x_i y_i=\\langle x,y\\rangle\\leq\\|x\\|_2^2$.",
+            "defensa": "Cauchy-Schwarz dona $|\\langle x,y\\rangle|\\leq\\|x\\|_2\\|y\\|_2$ i, per tant, $\\langle x,y\\rangle\\leq\\|x\\|_2\\|y\\|_2$, no pas necessàriament $\\langle x,y\\rangle\\leq\\|x\\|_2^2$. Per exemple, a $\\mathbb{R}$, amb $x=1$ i $y=2$, tenim $\\langle x,y\\rangle=2>1=\\|x\\|_2^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament Cauchy-Schwarz: el segon membre correcte és $\\|x\\|_2\\|y\\|_2$. La fita escrita és falsa quan, per exemple, $x$ i $y$ tenen la mateixa direcció i $\\|y\\|_2>\\|x\\|_2$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per consegüent, $\\|x+y\\|_2^2\\leq 3\\|x\\|_2^2+\\|y\\|_2^2$.",
+            "defensa": "Substituint formalment la fita anterior $\\sum_i x_i y_i\\leq\\|x\\|_2^2$ en el desenvolupament del fragment 1, sí que s'obté $\\|x+y\\|_2^2\\leq\\|x\\|_2^2+2\\|x\\|_2^2+\\|y\\|_2^2$. Per tant, el càlcul se segueix de la fita anterior, però aquesta fita és errònia. De fet, amb $x=1$ i $y=2$, la desigualtat resultant seria $9\\leq7$, que és falsa. La defensa només aguanta com a conseqüència formal de l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La deducció algebraica és correcta sota la fita precedent, però hereta l'aplicació incorrecta de Cauchy-Schwarz i produeix una desigualtat que no és certa en general."
+          },
+          {
+            "fragment": 3,
+            "cita": "Com que $\\|x+y\\|_2$ i $\\|x\\|_2+\\|y\\|_2$ són no negatius, podem prendre arrels en la desigualtat anterior. Per tant, $\\|x+y\\|_2\\leq\\|x\\|_2+\\|y\\|_2$",
+            "defensa": "Encara que s'acceptés la desigualtat anterior, prendre arrels només donaria $\\|x+y\\|_2\\leq\\sqrt{3\\|x\\|_2^2+\\|y\\|_2^2}$. Per arribar al segon membre desitjat caldria justificar $3\\|x\\|_2^2+\\|y\\|_2^2\\leq(\\|x\\|_2+\\|y\\|_2)^2$, però això equival a $\\|x\\|_2\\leq\\|y\\|_2$ quan $\\|x\\|_2>0$ i no és cert en general; per exemple, falla si $y=0$ i $x\\neq0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió triangular no se segueix de la desigualtat anterior. En prendre arrels, el membre dret seria $\\sqrt{3\\|x\\|_2^2+\\|y\\|_2^2}$, no $\\|x\\|_2+\\|y\\|_2$. Calia haver emprat la fita correcta $\\langle x,y\\rangle\\leq\\|x\\|_2\\|y\\|_2$, que produeix directament $(\\|x\\|_2+\\|y\\|_2)^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18587,
+              "input_tokens": 6179,
+              "output_tokens": 2287,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 11108,
+              "input_tokens": 4603,
+              "output_tokens": 1484,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per la desigualtat de Cauchy-Schwarz, $\\sum_{i=1}^n x_i y_i=\\langle x,y\\rangle\\leq\\|x\\|_2^2$.",
+                "defensa": "Cauchy-Schwarz dona $|\\langle x,y\\rangle|\\leq\\|x\\|_2\\|y\\|_2$ i, per tant, $\\langle x,y\\rangle\\leq\\|x\\|_2\\|y\\|_2$, no pas necessàriament $\\langle x,y\\rangle\\leq\\|x\\|_2^2$. Per exemple, a $\\mathbb{R}$, amb $x=1$ i $y=2$, tenim $\\langle x,y\\rangle=2>1=\\|x\\|_2^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament Cauchy-Schwarz: el segon membre correcte és $\\|x\\|_2\\|y\\|_2$. La fita escrita és falsa quan, per exemple, $x$ i $y$ tenen la mateixa direcció i $\\|y\\|_2>\\|x\\|_2$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per consegüent, $\\|x+y\\|_2^2\\leq 3\\|x\\|_2^2+\\|y\\|_2^2$.",
+                "defensa": "Substituint formalment la fita anterior $\\sum_i x_i y_i\\leq\\|x\\|_2^2$ en el desenvolupament del fragment 1, sí que s'obté $\\|x+y\\|_2^2\\leq\\|x\\|_2^2+2\\|x\\|_2^2+\\|y\\|_2^2$. Per tant, el càlcul se segueix de la fita anterior, però aquesta fita és errònia. De fet, amb $x=1$ i $y=2$, la desigualtat resultant seria $9\\leq7$, que és falsa. La defensa només aguanta com a conseqüència formal de l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La deducció algebraica és correcta sota la fita precedent, però hereta l'aplicació incorrecta de Cauchy-Schwarz i produeix una desigualtat que no és certa en general."
+              },
+              {
+                "fragment": 3,
+                "cita": "Com que $\\|x+y\\|_2$ i $\\|x\\|_2+\\|y\\|_2$ són no negatius, podem prendre arrels en la desigualtat anterior. Per tant, $\\|x+y\\|_2\\leq\\|x\\|_2+\\|y\\|_2$",
+                "defensa": "Encara que s'acceptés la desigualtat anterior, prendre arrels només donaria $\\|x+y\\|_2\\leq\\sqrt{3\\|x\\|_2^2+\\|y\\|_2^2}$. Per arribar al segon membre desitjat caldria justificar $3\\|x\\|_2^2+\\|y\\|_2^2\\leq(\\|x\\|_2+\\|y\\|_2)^2$, però això equival a $\\|x\\|_2\\leq\\|y\\|_2$ quan $\\|x\\|_2>0$ i no és cert en general; per exemple, falla si $y=0$ i $x\\neq0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió triangular no se segueix de la desigualtat anterior. En prendre arrels, el membre dret seria $\\sqrt{3\\|x\\|_2^2+\\|y\\|_2^2}$, no $\\|x\\|_2+\\|y\\|_2$. Calia haver emprat la fita correcta $\\langle x,y\\rangle\\leq\\|x\\|_2\\|y\\|_2$, que produeix directament $(\\|x\\|_2+\\|y\\|_2)^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Verifica la positivitat i la definitud, l'homogeneïtat amb el valor absolut de l'escalar i la desigualtat triangular mitjançant Cauchy-Schwarz, comprovant també la no-negativitat necessària per prendre arrels.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4883,
+          "input_tokens": 3490,
+          "output_tokens": 799,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1774,
+          "input_tokens": 3965,
+          "output_tokens": 81,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412526.7695382
+}

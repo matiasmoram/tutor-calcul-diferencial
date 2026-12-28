@@ -1,0 +1,200 @@
+{
+  "id": "13bed0fe825e",
+  "exercici": "t4-18",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,u)=(xz^3+y^2u^3-1,\\,2xy^3+u^2z)$, de manera que el sistema equival a $\\Phi(x,y,z,u)=0$.",
+        "Avaluant en el punt, obtenim $\\Phi(0,1,0,1)=(0\\cdot0^3+1^2\\cdot1^3-1,\\,2\\cdot0\\cdot1^3+1^2\\cdot0)=(0,0)$. Per tant, $(0,1,0,1)$ és una solució del sistema."
+      ]
+    },
+    {
+      "titol": "Menor respecte de $(x,y)$",
+      "pas": "menor_xy",
+      "fragments": [
+        "La matriu de derivades de $\\Phi$ respecte de les variables que volem definir, $(x,y)$, és $\\frac{\\partial\\Phi}{\\partial(x,y)}(x,y,z,u)=\\begin{pmatrix}z^3&2yu^3\\\\2y^3&6xy^2\\end{pmatrix}$.",
+        "En el punt donat resulta $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$, i el seu determinant és $0\\cdot0-2\\cdot2=-4\\neq0$. Així, el menor respecte de $(x,y)$ és invertible en aquest punt."
+      ],
+      "fragments_errats": [
+        "La matriu de derivades de $\\Phi$ respecte de les variables que volem definir, $(x,y)$, és $\\frac{\\partial\\Phi}{\\partial(x,y)}(x,y,z,u)=\\begin{pmatrix}z^3&2yu^3\\\\2y^3&6xy^2\\end{pmatrix}$.",
+        "En el punt donat resulta $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$, i el seu determinant és $0\\cdot0-2\\cdot2=-4\\neq0$. Així, el menor respecte de $(x,y)$ és invertible en aquest punt, amb inversa $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "amb inversa $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$",
+        "inici": 225,
+        "fi": 275,
+        "tipus": "calcul",
+        "explicacio": "La matriu no coincideix amb la seva inversa, ja que el seu producte per ella mateixa és $\\begin{pmatrix}4&0\\\\0&4\\end{pmatrix}=4I$, i no $I$. La inversa correcta és $\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$.",
+        "correccio": "Hauria de dir que el menor és invertible en aquest punt i que la seva inversa és $\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$.",
+        "pista": "Quina matriu obtens en multiplicar la matriu proposada com a inversa pel menor calculat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la matriu de derivades, la seva avaluació al punt i el determinant són correctes. Només és incorrecta la matriu que s'afirma que n'és la inversa.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "amb inversa $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$",
+            "defensa": "Si $A=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$, aleshores $A^2=\\begin{pmatrix}4&0\\\\0&4\\end{pmatrix}=4I$, no pas $I$. Per tant, $A$ no és la seva pròpia inversa; la inversa correcta és $A^{-1}=\\frac14A=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La matriu indicada com a inversa és incorrecta. Tot i que el menor és efectivament invertible perquè té determinant $-4\\neq0$, la seva inversa és $\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24510,
+              "input_tokens": 8926,
+              "output_tokens": 2854,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3241,
+              "input_tokens": 6811,
+              "output_tokens": 379,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "amb inversa $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$",
+                "defensa": "Si $A=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$, aleshores $A^2=\\begin{pmatrix}4&0\\\\0&4\\end{pmatrix}=4I$, no pas $I$. Per tant, $A$ no és la seva pròpia inversa; la inversa correcta és $A^{-1}=\\frac14A=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La matriu indicada com a inversa és incorrecta. Tot i que el menor és efectivament invertible perquè té determinant $-4\\neq0$, la seva inversa és $\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Existència de $g$",
+      "pas": "implicita",
+      "fragments": [
+        "Com que les components de $\\Phi$ són polinomis, tenim $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. A més, $\\Phi(0,1,0,1)=0$ i el determinant de $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)$ no és nul.",
+        "Pel teorema de la funció implícita, existeixen un entorn obert $\\Omega$ de $(0,1)$ i una funció $g=(g_1,g_2):\\Omega\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^{\\infty}$ tals que $g(0,1)=(0,1)$ i $\\Phi(g_1(z,u),g_2(z,u),z,u)=0$ per a tot $(z,u)\\in\\Omega$. Per tant, el sistema defineix localment $x=g_1(z,u)$ i $y=g_2(z,u)$ com a funcions diferenciables de $(z,u)$."
+      ]
+    },
+    {
+      "titol": "Diferencial de $g$ al punt",
+      "pas": "diferencial_g",
+      "fragments": [
+        "La matriu de derivades de $\\Phi$ respecte de les variables independents $(z,u)$ és $\\frac{\\partial\\Phi}{\\partial(z,u)}(x,y,z,u)=\\begin{pmatrix}3xz^2&3y^2u^2\\\\u^2&2uz\\end{pmatrix}$, i en el punt val $\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}$.",
+        "Derivant $\\Phi(g(z,u),z,u)=0$ mitjançant la regla de la cadena, obtenim $\\frac{\\partial\\Phi}{\\partial(x,y)}Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$. En conseqüència, $Dg(0,1)=-\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)$.",
+        "Com que $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$, resulta $Dg(0,1)=-\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$. Per tant, aquesta és la diferencial de $g$ en $(0,1)$."
+      ],
+      "fragments_errats": [
+        "La matriu de derivades de $\\Phi$ respecte de les variables independents $(z,u)$ és $\\frac{\\partial\\Phi}{\\partial(z,u)}(x,y,z,u)=\\begin{pmatrix}3xz^2&3y^2u^2\\\\u^2&2uz\\end{pmatrix}$, i en el punt val $\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}$.",
+        "Derivant $\\Phi(g(z,u),z,u)=0$ només respecte de $z$ mitjançant la regla de la cadena, obtenim $\\frac{\\partial\\Phi}{\\partial(x,y)}Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$. En conseqüència, $Dg(0,1)=-\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)$.",
+        "Com que $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$, resulta $Dg(0,1)=-\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$. Per tant, aquesta és la diferencial de $g$ en $(0,1)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "només respecte de $z$ mitjançant la regla de la cadena",
+        "inici": 30,
+        "fi": 84,
+        "tipus": "logica",
+        "explicacio": "Derivar només respecte de $z$ dona l'equació per a la primera columna: $\\frac{\\partial\\Phi}{\\partial(x,y)}\\frac{\\partial g}{\\partial z}+\\frac{\\partial\\Phi}{\\partial z}=0$. Això no proporciona cap informació sobre $\\frac{\\partial g}{\\partial u}$ i, per tant, no permet deduir la igualtat matricial completa ni calcular tot $Dg(0,1)$.",
+        "correccio": "Cal derivar la identitat respecte de totes dues variables, $z$ i $u$, o bé prendre'n la diferencial total; així s'obté $\\frac{\\partial\\Phi}{\\partial(x,y)}Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$.",
+        "pista": "Quina equació s'obté en derivar la identitat al llarg del camí $t\\mapsto(t,1)$, i quines columnes de $Dg(0,1)$ hi intervenen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de les matrius i de $Dg(0,1)$ és correcte. L'únic problema és que el fragment 2 afirma derivar només respecte de $z$, quan la fórmula matricial completa requereix derivar respecte de $(z,u)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Derivant $\\Phi(g(z,u),z,u)=0$ només respecte de $z$ mitjançant la regla de la cadena, obtenim $\\frac{\\partial\\Phi}{\\partial(x,y)}Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$.",
+            "defensa": "La igualtat matricial escrita és correcta si es deriva respecte de totes dues variables independents $(z,u)$. Tanmateix, derivant només respecte de $z$ s'obté únicament l'equació vectorial $\\frac{\\partial\\Phi}{\\partial(x,y)}\\frac{\\partial g}{\\partial z}+\\frac{\\partial\\Phi}{\\partial z}=0$, que determina només la primera columna de $Dg$. Per obtenir la matriu completa cal derivar també respecte de $u$. Per tant, la defensa no aguanta tal com està redactat el pas.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'equació matricial amb $Dg$ i $\\frac{\\partial\\Phi}{\\partial(z,u)}$ no se segueix de derivar només respecte de $z$; cal diferenciar respecte del vector $(z,u)$, és a dir, respecte de totes dues variables. La fórmula final utilitzada és correcta, però la derivació indicada no la justifica."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15611,
+              "input_tokens": 8930,
+              "output_tokens": 1707,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4970,
+              "input_tokens": 7403,
+              "output_tokens": 592,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Derivant $\\Phi(g(z,u),z,u)=0$ només respecte de $z$ mitjançant la regla de la cadena, obtenim $\\frac{\\partial\\Phi}{\\partial(x,y)}Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$.",
+                "defensa": "La igualtat matricial escrita és correcta si es deriva respecte de totes dues variables independents $(z,u)$. Tanmateix, derivant només respecte de $z$ s'obté únicament l'equació vectorial $\\frac{\\partial\\Phi}{\\partial(x,y)}\\frac{\\partial g}{\\partial z}+\\frac{\\partial\\Phi}{\\partial z}=0$, que determina només la primera columna de $Dg$. Per obtenir la matriu completa cal derivar també respecte de $u$. Per tant, la defensa no aguanta tal com està redactat el pas.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'equació matricial amb $Dg$ i $\\frac{\\partial\\Phi}{\\partial(z,u)}$ no se segueix de derivar només respecte de $z$; cal diferenciar respecte del vector $(z,u)$, és a dir, respecte de totes dues variables. La fórmula final utilitzada és correcta, però la derivació indicada no la justifica."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Inversa local de $g$",
+      "pas": "inversa_g",
+      "fragments": [
+        "La funció $g:\\Omega\\to\\mathbb{R}^2$ és de classe $\\mathcal{C}^{\\infty}$ i $\\Omega$ és obert. A més, $\\det Dg(0,1)=\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\frac34\\neq0$.",
+        "Pel teorema de la funció inversa, existeix un entorn obert $U\\subseteq\\Omega$ de $(0,1)$ tal que $g|_U$ és injectiva, $g(U)$ és un obert que conté $g(0,1)=(0,1)$ i $(g|_U)^{-1}:g(U)\\to U$ és de classe $\\mathcal{C}^{\\infty}$. Per tant, $g$ té una inversa local diferenciable al voltant de $(0,1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Comprova que el punt és solució, verifica la invertibilitat del menor respecte de $(x,y)$, aplica correctament el teorema de la funció implícita, calcula $Dg(0,1)$ amb el signe i l'ordre matricial correctes, i aplica el teorema de la funció inversa amb totes les hipòtesis justificades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8179,
+          "input_tokens": 6000,
+          "output_tokens": 1365,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1930,
+          "input_tokens": 6916,
+          "output_tokens": 110,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411161.3604622
+}

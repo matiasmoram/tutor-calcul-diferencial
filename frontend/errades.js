@@ -3,11 +3,8 @@
 /* "Troba l'error": a document with hidden errors. Two activities share this view:
    - problema: a worked solution of an exercise ("Resolucions");
    - teoria: a result of the notes (statement + proof) with errors in the statement and in the proof ("Teoremes").
-   And two layouts (`format`):
-   - sencer: the whole document at once; the student highlights spans, comments why they're wrong, and submits once;
-   - per_parts ("Pas a pas"): the document split into parts, some of them with exactly one error each. The student
-     reviews one flawed part at a time (earlier parts shown correct, later ones only by title), submits it and sees
-     its correction before moving on.
+   The document is split into parts, some of them with exactly one error each. The student reviews one flawed part at a
+   time (earlier parts shown correct, later ones only by title), submits it and sees its correction before moving on.
    The page is a workspace: the sheet (the document), the desk (the notes, each beside its paragraph; under 900 px,
    under it) and a bar at the bottom. Shares el(), math(), tex(), api(), statement(), crumbs(), show(), workspace(),
    numeros(), indexTema(), theoryCard() and the difficulty helpers with app.js. The pieces at the beginning (segments,
@@ -107,7 +104,7 @@ function generant(text, passos) {
 }
 
 /* The session this tab has open in each activity, by source and difficulty: a reload or a return to the page goes on with
-   the same work instead of another document. In sessionStorage under "sessio:" (a new entry from Atenea clears it, app.js). */
+   the same work instead of another document. In sessionStorage: a new entry from Atenea clears it (app.js). */
 const feinaKey = (clau) => `sessio:feina:${clau}`;
 
 function llegeixFeina(clau) {
@@ -141,32 +138,25 @@ function suau() { return matchMedia("(prefers-reduced-motion: reduce)").matches 
 
 /* ---------- Troba l'error ---------- */
 
-const ERRORS_PER_DIFICULTAT = { facil: 1, normal: 2, dificil: 3 };
-// Pas a pas: parts to review = min(errors, parts of the document), and a document has at least 2 parts.
+// Parts to review = min(errors, parts of the document), and a document has at least 2 parts.
 const PARTS_PER_DIFICULTAT = { facil: "1 part", normal: "2 parts", dificil: "fins a 3 parts" };
-const FORMATS = [
-  { id: "per_parts", label: "Pas a pas", desc: "Revisa una part cada cop, amb la correcció després de cada una." },
-  { id: "sencer", label: "Document sencer", desc: "Revisa tot el text; la correcció arriba al final." },
-];
 const TIPUS_ERROR = {
   calcul: "Càlcul", logica: "Lògica", hipotesi: "Hipòtesi", teorema_mal_aplicat: "Teorema mal aplicat",
   conclusio: "Conclusió", desigualtat: "Desigualtat", quantificador: "Quantificador", implicacio: "Implicació",
   pas_injustificat: "Pas injustificat", cas_oblidat: "Cas oblidat", definicio: "Definició",
 };
-// In a whole document the hints come after the correction and cost nothing.
-const COM_ES_PUNTUA = {
-  per_parts: "Trobar un error val el 30 %; explicar-lo bé, la resta. Cada marca en un pas correcte resta 10 punts i cada pista, un 15 %.",
-  sencer: "Trobar un error val el 30 %; explicar-lo bé, la resta. Cada marca en un pas correcte resta 10 punts.",
-};
+const COM_ES_PUNTUA = "Trobar un error val el 30 %; explicar-lo bé, la resta. Cada marca en un pas correcte resta 10 punts i cada pista, un 15 %.";
 const CORRECCIO_AUTOMATICA = "Correcció automàtica: es pot equivocar.";
 const MARCA_MAX = 1500;  // characters of an explanation the server accepts (annotation.py)
 const ESTRET = matchMedia("(max-width: 900px)");  // each note under its paragraph; the same breakpoint as activities.css
+// With the study dock open, its column takes the place of the desk of the notes.
+const notesSotaText = () => ESTRET.matches || $("#view-errades").classList.contains("dock-open");
 
 const E = {
   font: "problema", llista: null, ex: null, item: null, dificultat: "normal", sessionId: null, sol: null,
-  format: "per_parts", dispFmt: { per_parts: {}, sencer: {} }, disp: {}, avis: null,
-  pp: null,  // Pas a pas: the parts seen so far, their results and hints, the part under review
-  anotacions: [], actiu: null, resultat: null, revelats: new Set(), pistes: new Set(), seq: 0,
+  disp: {},  // {difficulty: ready documents}
+  pp: null,  // the parts seen so far, their results and hints, the part under review
+  anotacions: [], actiu: null, resultat: null, seq: 0,
   notes: [],  // the notes on screen, in order: on the desk or under their paragraphs
   req: 0, busy: false,  // req numbers each document load: only the latest one may touch the page
   espera: "",  // what the bar says while a request of this document runs
@@ -178,99 +168,27 @@ const E = {
 const cpToU16 = (s, cp) => { let i = 0; for (let k = 0; k < cp && i < s.length; k++) i += s.codePointAt(i) > 0xffff ? 2 : 1; return i; };
 const u16ToCp = (s, i) => Array.from(s.slice(0, i)).length;
 
-/* ---------- layouts ---------- */
-
-// The layout of the document on screen comes from the server's answer, not from the request.
-const perParts = () => E.sol?.format === "per_parts";
-
 function textFrag(n) {
-  // Text of the markable fragment n (document-wide numbering): in Pas a pas, only the part under review.
-  if (!perParts()) return E.sol.fragments[n - 1];
+  // Text of the fragment n (document-wide numbering) of the part under review.
   const a = E.pp.actual;
   return a.fragments[n - a.primer_fragment];
 }
 
-const FORMAT_KEY = "errades.format";
-let formatMemoria = "per_parts";  // where the storage is not available, the choice lasts this page
+const erFeina = () => `errades:${(E.item || E.ex).id}:per_parts`;
 
-function formatGuardat() {
-  try {
-    const f = localStorage.getItem(FORMAT_KEY);
-    if (FORMATS.some((x) => x.id === f)) return f;
-  } catch { /* storage unavailable */ }
-  return formatMemoria;
-}
-
-function guardaFormat(f) {
-  formatMemoria = f;
-  try { localStorage.setItem(FORMAT_KEY, f); } catch { /* storage unavailable */ }
-}
-
-const nomFormat = (id) => FORMATS.find((f) => f.id === id).label;
-const altreFormat = (id) => (id === "per_parts" ? "sencer" : "per_parts");
-const teDocuments = (f) => Object.values(E.dispFmt[f] || {}).some(Boolean);
-const aquestaFont = () => (E.font === "teoria" ? "Aquest resultat" : "Aquest exercici");
-
-async function perFormats(demana) {
-  // {format: what `demana(format)` answers}. A layout the server can't list counts as none ready (null); if it can
-  // list none of them, that is the page's error.
-  const all = await Promise.allSettled(FORMATS.map((f) => demana(f.id)));
-  if (all.every((r) => r.status === "rejected")) throw all[0].reason;
-  return Object.fromEntries(FORMATS.map((f, i) => [f.id, all[i].status === "fulfilled" ? all[i].value : null]));
-}
-
-function textLlest(dispFmt, format) {
-  // What a row says is ready: the difficulties in the chosen layout, or else the ones in the other.
-  const aqui = dificultatsPreparades(dispFmt?.[format]);
-  if (aqui) return aqui;
-  const alla = dificultatsPreparades(dispFmt?.[altreFormat(format)]);
-  return alla ? `${nomFormat(altreFormat(format))}: ${alla}` : "";
-}
-
-function triaFormat() {
-  // The remembered layout, unless this source has none ready in it, nothing may be generated and the other layout
-  // has some: then the other one, with a notice. The remembered choice only changes on an explicit click.
-  const pref = formatGuardat();
-  const altre = altreFormat(pref);
-  E.format = pref;
-  E.avis = null;
-  if (!teDocuments(pref) && !POT_GENERAR && teDocuments(altre)) {
-    E.format = altre;
-    E.avis = `${aquestaFont()} només té «${nomFormat(altre)}».`;
-  }
-  triaDocuments();
-}
-
-const erFeina = () => `errades:${(E.item || E.ex).id}:${E.format}`;
-
-function triaDocuments() {
-  // What is ready in the layout, and the difficulty: the one this tab was on, if there is any.
-  E.disp = E.dispFmt[E.format];
+function triaDocuments(disp) {
+  // What is ready, and the difficulty: the one this tab was on, if there is any.
+  E.disp = disp || {};
   E.dificultat = triaDificultat(E.disp, llegeixFeina(erFeina()).dificultat || E.dificultat);
-}
-
-function canviaFormat(f) {
-  guardaFormat(f);
-  E.format = f;
-  E.avis = null;
-  triaDocuments();
-  renderShell();
-  $("#er-controls .er-formats [aria-checked=true]")?.focus({ preventScroll: true });
-  carregar({ repren: true });
-}
-
-function selectorFormat(actual, onPick) {
-  return segments({ label: "Format", cls: "er-formats", actual, onPick, ocupat: () => E.busy,
-    options: FORMATS.map((f) => ({ id: f.id, label: f.label, title: f.desc })) });
 }
 
 /* ---------- choosing what to review ---------- */
 
-let erTeoria = {};  // format -> /api/errades/teoria
+let erTeoria = null;  // what is ready of the notes, by topic
 
-async function getErradesTeoria(format) {
-  erTeoria[format] ??= await api(`/api/errades/teoria?format=${format}`);
-  return erTeoria[format];
+async function getErradesTeoria() {
+  erTeoria ??= (await api("/api/errades/teoria?format=per_parts")).temes;
+  return erTeoria;
 }
 
 const PESTANYES = {
@@ -284,56 +202,40 @@ function viewErradesTeoriaLlista() { return viewErradesTria("teoria"); }
 function viewResolucions() { return viewErradesTria("problemes"); }
 
 async function viewErradesTria(tab) {
-  // One page, two tabs. Each has an address; what is ready depends on the layout chosen above.
+  // One page, two tabs, each with its address.
   pestanya = tab;
   show("llistes");
   crumbs([["Inici", "#/"], ["Troba l'error", "#/errades"], [PESTANYES[tab].label, null]]);
   const req = routeReq;
   const cos = el("div", { class: "er-tria" }, carregant());
-  let pinta = null;
-  const formats = segments({ label: "Format", cls: "er-formats", actual: formatGuardat(),
-    options: FORMATS.map((f) => ({ id: f.id, label: f.label, title: f.desc })),
-    onPick: (f) => { guardaFormat(f); if (pinta) cos.replaceChildren(...pinta(f)); } });
   $("#view-llistes").replaceChildren(
-    el("header", { class: "page-head" },
-      el("h1", { class: "title", text: "Troba l'error" }), el("div", { class: "tools" }, formats)),
+    el("header", { class: "page-head" }, el("h1", { class: "title", text: "Troba l'error" })),
     el("p", { class: "lede", text: "Marca els errors sobre el text i explica per què ho són." }),
     el("nav", { class: "tabs page-tabs", "aria-label": "Què vols revisar" }, ...Object.entries(PESTANYES).map(([id, p]) =>
       el("a", { href: p.href, title: p.desc, ...(id === tab ? { "aria-current": "page" } : {}), text: p.label }))),
     cos);
-  pinta = await (tab === "teoria" ? llistaTeoremes() : llistaResolucions());
-  if (req !== routeReq) return;
-  cos.replaceChildren(...pinta(formatGuardat()));
+  const temes = await (tab === "teoria" ? llistaTeoremes() : llistaResolucions());
+  if (req === routeReq) cos.replaceChildren(...temes);
 }
 
 async function llistaTeoremes() {
-  erTeoria = {};  // availability changes as documents are generated
-  const dades = await perFormats(getErradesTeoria);
-  const disp = {};  // item -> {format: {difficulty: n}}
-  for (const f of FORMATS) {
-    for (const it of dades[f.id]?.temes.flatMap((t) => t.items) || []) (disp[it.id] ??= {})[f.id] = it.disponibles;
-  }
-  const temes = (dades.sencer || dades.per_parts).temes.filter((t) => t.items.length);
-  return (format) => temes.map((t) => el("section", { class: "index-topic" }, titolTema(t),
+  erTeoria = null;  // availability changes as documents are generated
+  const temes = (await getErradesTeoria()).filter((t) => t.items.length);
+  return temes.map((t) => el("section", { class: "index-topic" }, titolTema(t),
     el("div", { class: "picks" }, ...t.items.map((it) => fila({
       href: `#/errades/teoria/${it.id}`, etiqueta: etiquetaCurta(it.etiqueta), nom: it.nom,
-      llest: textLlest(disp[it.id], format), buit: "Encara no hi ha cap document" })))));
+      llest: dificultatsPreparades(it.disponibles), buit: "Encara no hi ha cap document" })))));
 }
 
 async function llistaResolucions() {
   // The index of the collection, with the problems that have something to open.
-  const [llistes, dades] = await Promise.all([getLlistes(),
-    perFormats((f) => api(`/api/errades/disponibles?format=${f}`))]);
+  const [llistes, disp] = await Promise.all([getLlistes(), documentsPreparats()]);
   const senceres = await Promise.all(llistes.map((l) => getLlista(l.id)));
-  const dispProblema = (p) => Object.fromEntries(FORMATS.map((f) => {
-    const suma = {};
-    for (const id of p.exercicis) for (const [d, n] of Object.entries(dades[f.id]?.[id] || {})) suma[d] = (suma[d] || 0) + n;
-    return [f.id, suma];
-  }));
-  return (format) => senceres.map((l) => indexTema(l, {
+  const llestos = (p) => DIFICULTATS.filter((d) => p.exercicis.some((id) => disp[id]?.[d.id])).map((d) => d.label).join(", ");
+  return senceres.map((l) => indexTema(l, {
     href: `#/errades/${l.id}`,
     items: l.problemes.map((p) => {
-      const llest = textLlest(dispProblema(p), format);
+      const llest = llestos(p);
       return { text: String(p.num), title: llest || "Encara no hi ha cap document",
         ...(llest || POT_GENERAR ? { href: `#/errades/${l.id}/p${p.num}` } : {}) };
     }),
@@ -351,7 +253,9 @@ function obreTaula() {
   E.req++;
   E.busy = false;
   E.espera = "";
-  if (!(perParts() ? E.pp && !E.pp.actual : E.resultat)) E.sol = null;
+  if (!totRevisat()) E.sol = null;
+  tancaEstudi();
+  posaNotes.dock = false;
   $("#view-errades").replaceChildren(el("div", { class: "marks-scroll" },
     el("div", { class: "marks-grid" }, el("section", { class: "marks-sheet" }, el("div", { class: "work-col" }, carregant())))));
 }
@@ -364,11 +268,10 @@ async function viewErrades(llistaId, exId) {
   const ex = l.exercicis.find((e) => e.id === exId);
   if (!ex) throw new Error("Aquest exercici no existeix.");
   crumbs([["Inici", "#/"], ["Troba l'error", "#/errades"], [`Exercici ${ex.etiqueta}`, null]]);
-  const dades = await perFormats((f) => api(`/api/errades/disponibles?format=${f}`));
+  const disp = await documentsPreparats();
   if (req !== routeReq) return;
-  Object.assign(E, { font: "problema", llista: l, ex, item: null,
-    dispFmt: Object.fromEntries(FORMATS.map((f) => [f.id, dades[f.id]?.[ex.id] || {}])) });
-  triaFormat();
+  Object.assign(E, { font: "problema", llista: l, ex, item: null });
+  triaDocuments(disp[ex.id]);
   renderShell();
   await carregar({ repren: true });
 }
@@ -376,24 +279,21 @@ async function viewErrades(llistaId, exId) {
 async function viewErradesTeoria(itemId) {
   obreTaula();
   const req = routeReq;
-  const troba = (data) => data?.temes.flatMap((t) => t.items).find((it) => it.id === itemId);
-  const dades = await perFormats(getErradesTeoria);
+  const temes = await getErradesTeoria();
   if (req !== routeReq) return;
-  const item = troba(dades.sencer) || troba(dades.per_parts);
+  const item = temes.flatMap((t) => t.items).find((it) => it.id === itemId);
   if (!item) throw new Error("Aquest resultat no és als apunts.");
   crumbs([["Inici", "#/"], ["Troba l'error", "#/errades"], [item.etiqueta, null]]);
-  Object.assign(E, { font: "teoria", llista: null, ex: null, item,
-    dispFmt: Object.fromEntries(FORMATS.map((f) => [f.id, troba(dades[f.id])?.disponibles || {}])) });
-  triaFormat();
+  Object.assign(E, { font: "teoria", llista: null, ex: null, item });
+  triaDocuments(item.disponibles);
   renderShell();
   await carregar({ repren: true });
 }
 
 function renderShell() {
   const teoria = E.font === "teoria";
-  const parts = E.format === "per_parts";
   const dificultats = segments({ label: "Dificultat", cls: "er-dificultats", actual: E.dificultat, ocupat: () => E.busy,
-    options: opcionsDificultat(E.disp, (d) => parts ? PARTS_PER_DIFICULTAT[d.id] : compta(ERRORS_PER_DIFICULTAT[d.id], "error", "errors")),
+    options: opcionsDificultat(E.disp, (d) => PARTS_PER_DIFICULTAT[d.id]),
     onPick: (id) => { E.dificultat = id; carregar({ repren: true }); } });
   const nova = el("button", { type: "button", class: "btn small", id: "er-nova", text: "Un altre document" });
   nova.addEventListener("click", unAltre);
@@ -408,6 +308,10 @@ function renderShell() {
         E.item.nom ? math(el("span", { text: ` ${E.item.nom}` })) : null)
     : el("h1", { class: "doc-title", text: `Exercici ${E.ex.etiqueta}` });
 
+  // The study dock is of the exercise, not of the document: another document leaves it as it is.
+  estudi ||= muntaEstudi({ host: $("#view-errades"), tema: (E.item || E.ex).tema, visual: teoria ? null : graficDe(E.ex),
+    reservat: teoria ? E.item.id : null });
+  const dock = $("#view-errades > .dock");
   $("#view-errades").replaceChildren(
     el("div", { class: "marks-scroll", id: "er-scroll" },
       el("div", { class: "marks-grid" },
@@ -419,8 +323,8 @@ function renderShell() {
             teoria ? null : el("section", { class: "doc-statement" },
               el("h2", { class: "doc-sec", text: "Enunciat" }), el("div", { class: "course" }, statement(E.ex, E.ex.format === "latex", true))),
             el("div", { class: "doc-help hidden", id: "er-help" }),
-            el("div", { class: "tools", id: "er-controls" }, selectorFormat(E.format, canviaFormat), dificultats),
-            el("div", { class: "doc-notice", id: "er-avis", role: "status" }, E.avis ? el("p", { text: E.avis }) : null),
+            el("div", { class: "tools", id: "er-controls" }, dificultats),
+            el("div", { class: "doc-notice", id: "er-avis", role: "status" }),
             el("div", { class: "parts-nav hidden", id: "er-parts" }),
             el("section", { class: "result-block hidden", id: "er-result", tabindex: "-1", "aria-label": "Resultat" }),
             el("div", { class: "paper-wrap", id: "er-paper-wrap" },
@@ -430,7 +334,9 @@ function renderShell() {
         el("aside", { class: "marks-desk", id: "er-rail", "aria-label": "Marques" }))),
     el("div", { class: "marks-bar hidden", id: "er-bar" },
       el("div", { class: "work-col" }, el("div", { class: "marks-status", id: "er-status", role: "status" })),
-      el("div", { class: "marks-actions", id: "er-actions" })));
+      // In the bar, and not at the top of the sheet: at hand wherever the student is reading.
+      el("div", { class: "marks-actions" }, el("span", { class: "dock-tools" }, ...estudi.botons()), el("div", { class: "marks-actions-own", id: "er-actions" }))), dock);
+  estudi.pintaBotons();
 
   // Keep the selection alive (pointerdown also covers touch, where mousedown arrives too late).
   $("#er-mark").addEventListener("mousedown", (e) => e.preventDefault());
@@ -471,12 +377,11 @@ function unAltre() {
   if (E.busy) return;
   if ((E.disp[E.dificultat] || 0) > 1) return deixaAMitges() ? carregar() : undefined;
   if (!E.sol) return oferirGenerar();
-  const acabat = perParts() ? !E.pp.actual : E.resultat;
   const altres = DIFICULTATS.filter((d) => E.disp[d.id] && d.id !== E.dificultat).map((d) => d.label);
   $("#er-avis").replaceChildren(
     el("p", { text: "No n'hi ha cap altre amb aquesta dificultat." }),
     ...(altres.length ? [el("p", { text: `Dificultats disponibles: ${altres.join(", ")}.` })] : []),
-    ...(acabat && E.disp[E.dificultat] ? [boto("Torna a fer aquest", () => { if (!E.busy) carregar(); })] : []),
+    ...(totRevisat() && E.disp[E.dificultat] ? [boto("Torna a fer aquest", () => { if (!E.busy) carregar(); })] : []),
     ...(POT_GENERAR ? [botoGenera()] : []));
   $("#er-avis").scrollIntoView({ block: "nearest", behavior: suau() });
 }
@@ -485,13 +390,16 @@ function unAltre() {
 
 function resetDoc() {
   Object.assign(E, { sessionId: null, sol: null, pp: null, anotacions: [], actiu: null, resultat: null,
-    revelats: new Set(), pistes: new Set(), notes: [], espera: "" });
+    notes: [], espera: "" });
+  estudi?.acaba(false);
   $("#er-nova").classList.remove("hidden");
   for (const id of ["er-help", "er-parts", "er-result", "er-original"]) $(`#${id}`).classList.add("hidden");
   $("#er-mark").classList.add("hidden");
   posaNotes();
   renderBar();
 }
+
+const totRevisat = () => !!E.pp && !E.pp.actual;  // nothing left to review
 
 function deixaAMitges() {
   // Another document takes the place of the one on screen: whoever is halfway through it is asked first.
@@ -515,15 +423,6 @@ function oferirGenerar() {
   erBusy(false);
   resetDoc();
   const paper = $("#er-paper");
-  const other = altreFormat(E.format);
-  if (!POT_GENERAR && !teDocuments(E.format) && teDocuments(other)) {
-    // Nothing at all in this layout and nothing may be generated: offer the layout that has documents.
-    const obre = el("button", { type: "button", class: "btn primary", text: `Obre «${nomFormat(other)}»` });
-    obre.addEventListener("click", () => canviaFormat(other));
-    paper.replaceChildren(el("div", { class: "empty" },
-      el("p", { text: `${aquestaFont()} encara no té «${nomFormat(E.format)}».` }), obre));
-    return;
-  }
   const ready = DIFICULTATS.filter((d) => E.disp[d.id]).map((d) => d.label);
   const teoria = E.font === "teoria";
   paper.replaceChildren(el("div", { class: "empty" },
@@ -544,7 +443,7 @@ async function carregar({ nova = false, repren = false } = {}) {
   const hash = location.hash;
   const anterior = E.sol?.id || null;
   resetDoc();
-  if (!E.avis) $("#er-avis").replaceChildren();
+  $("#er-avis").replaceChildren();
   const paper = $("#er-paper");
   const [espera, atura] = nova ? generant("Generant un document nou… Sol trigar entre mig minut i un minut i mig.",
     "Primer s'escriu la resolució correcta, després s'hi amaguen els errors i, al final, es comprova que ho siguin de debò.") : [carregant(), () => {}];
@@ -556,21 +455,20 @@ async function carregar({ nova = false, repren = false } = {}) {
     if (erStale(req, hash)) return;
     const data = deixada || await api("/api/errades/sessions", {
       method: "POST",
-      body: JSON.stringify({ ...font, dificultat: E.dificultat, format: E.format, nova, excepte: anterior }),
+      body: JSON.stringify({ ...font, dificultat: E.dificultat, format: "per_parts", nova, excepte: anterior }),
     });
     if (erStale(req, hash)) return;
     desaFeina(feina, E.dificultat, data.session_id);
     E.sessionId = data.session_id;
     E.sol = data.solucio;
     if (data.generada_ara) E.disp[E.dificultat] = (E.disp[E.dificultat] || 0) + 1;
-    if (perParts()) iniciPerParts();
+    iniciaParts();
     if (deixada) recupera(deixada);
     E.represa = !!deixada;
     if (!E.resultat) E.anotacions = llegeixMarques();
     $("#er-scroll").scrollTop = 0;
     renderDoc();
-    if (E.resultat && perParts()) vesAPart(E.resultat.part);
-    else if (E.resultat) acaba(E.resultat.original);
+    if (E.resultat) vesAPart(E.resultat.part);
   } catch (err) {
     if (erStale(req, hash)) return;
     const ready = DIFICULTATS.filter((d) => E.disp[d.id]).map((d) => d.label);
@@ -592,6 +490,8 @@ async function carregar({ nova = false, repren = false } = {}) {
 }
 
 function renderDoc() {
+  // First: whether the result under review is still the answer key decides if its citations are links.
+  estudi?.acaba(!!E.pp.final);
   renderHelp();
   renderPaper();
   renderPartsNav();
@@ -602,20 +502,16 @@ function renderDoc() {
 
 function renderHelp() {
   const box = $("#er-help");
-  const ajuda = perParts()
-    ? "Cada part per revisar té un error: selecciona'l i explica per què ho és."
-    : `Selecciona cada error i explica per què ho és.${E.font === "teoria" ? " Almenys un és a l'enunciat." : ""}`;
-  box.replaceChildren(el("p", { text: ajuda }),
-    el("details", { class: "how" }, el("summary", { text: "Com es puntua" }),
-      el("p", { text: COM_ES_PUNTUA[perParts() ? "per_parts" : "sencer"] })));
+  box.replaceChildren(el("p", { text: "Cada part per revisar té un error: selecciona'l i explica per què ho és." }),
+    el("details", { class: "how" }, el("summary", { text: "Com es puntua" }), el("p", { text: COM_ES_PUNTUA })));
   box.classList.remove("hidden");
 }
 
 /* ---------- unsent marks: a reload of the tab does not lose them ---------- */
 
-// By document and part, in sessionStorage (a new entry from Atenea clears everything under "esborrany:", app.js). They
+// By document and part, in sessionStorage (a new entry from Atenea clears it, app.js). They
 // come back only if the same document opens and each one still quotes its text.
-const marquesKey = () => `esborrany:errades:${E.sol.id}:${perParts() ? E.pp.actual?.part : 0}`;
+const marquesKey = () => `esborrany:errades:${E.sol.id}:${E.pp.actual?.part}`;
 
 function desaMarques() {
   try {
@@ -679,23 +575,6 @@ function fragNode(text, n, markable) {
   return p;
 }
 
-function renderPaper() {
-  if (perParts()) return renderParts();
-  const paper = $("#er-paper");
-  const nEn = E.sol.n_enunciat || 0;
-  const frags = E.sol.fragments.map((text, i) => fragNode(text, i + 1, true));
-  if (nEn) {
-    // Theory: the statement first, then the proof (headings sit outside the fragments, so they can't be selected).
-    frags.splice(nEn, 0, el("h2", { class: "doc-sec", text: "Demostració" }));
-    frags.unshift(el("h2", { class: "doc-sec", text: "Enunciat" }));
-  }
-  paper.replaceChildren(...frags);
-  paintHighlights();
-}
-
-// In Pas a pas a graded part always shows its error; in the whole document only the ones the student asks for.
-const revelat = (id) => perParts() || E.revelats.has(id);
-
 const MARQUES_CSS = ["hl", "hl-wrong", "hl-right", "hl-partial", "active", "err-missed"];
 
 function paintHighlights(r = E.resultat) {
@@ -713,12 +592,12 @@ function paintHighlights(r = E.resultat) {
       }
     });
   };
-  // Missed errors (after the correction, once shown) go underneath the student's highlights.
+  // Missed errors (after the correction) go underneath the student's highlights.
   if (r) {
     for (const err of r.errors) {
       const text = textFrag(err.fragment);
       const found = r.anotacions.some((a) => a.error === err.id);
-      if (!found && revelat(err.id)) mark(err.fragment, cpToU16(text, err.inici), cpToU16(text, err.fi), ["err-missed"]);
+      if (!found) mark(err.fragment, cpToU16(text, err.inici), cpToU16(text, err.fi), ["err-missed"]);
     }
   }
   for (const a of E.anotacions) {
@@ -733,9 +612,9 @@ function paintHighlights(r = E.resultat) {
   });
 }
 
-/* ---------- Pas a pas: one flawed part at a time ---------- */
+/* ---------- one flawed part at a time ---------- */
 
-function iniciPerParts() {
+function iniciaParts() {
   E.pp = {
     textos: new Map(),  // part -> its correct fragments, as they become visible
     fets: new Map(),    // part -> { r: its grading, anotacions: the marks it graded }
@@ -755,11 +634,10 @@ function absorbeix(parts) {
 }
 
 function anotaCorreccio(r) {
-  // The correction of what is on screen (in Pas a pas, of the part under review): the unsent marks are no longer needed.
+  // The correction of the part under review: the unsent marks are no longer needed.
   oblidaMarques();
   E.resultat = r;
   E.actiu = null;
-  if (!perParts()) return;
   E.pp.fets.set(r.part, { r, anotacions: E.anotacions });
   if (r.correcte) E.pp.textos.set(r.part, r.correcte);
   E.pp.final = r.final;
@@ -791,7 +669,7 @@ function recupera(deixada) {
     return { id: a.id, fragment: a.fragment, s16, e16, cita: text.slice(s16, e16), comentari: a.comentari };
   });
   for (const [part, pista] of Object.entries(deixada.pistes)) E.pp.pistes.set(Number(part), pista);
-  for (const p of perParts() ? deixada.parts : [deixada]) {
+  for (const p of deixada.parts) {
     if (!p.resultat) break;
     if (E.resultat) avanca();
     E.anotacions = marques(p.anotacions);
@@ -820,7 +698,7 @@ function liniaCorreccio(err) {
     ambCites(el("p", {}, el("span", { class: "er-fix-label", text: "Correcció: " }), math(el("span", { text: err.correccio })))));
 }
 
-function renderParts() {
+function renderPaper() {
   const paper = $("#er-paper");
   const pp = E.pp;
   const actual = pp.actual ? pp.actual.part : Infinity;  // the final screen shows every part
@@ -869,8 +747,7 @@ function vesAPart(part, focus = false) {
 
 function renderPartsNav() {
   const box = $("#er-parts");
-  box.classList.toggle("hidden", !perParts());
-  if (!perParts()) return box.replaceChildren();
+  box.classList.remove("hidden");
   const actual = E.pp.actual?.part;
   const nav = numeros("Parts", E.sol.parts.map((p) => ({ text: String(p.part), onClick: () => vesAPart(p.part, true) })),
     actual ? String(actual) : null);
@@ -978,7 +855,7 @@ function onSelection() {
   const fragA = (a || (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement))?.closest?.(".frag");
   if (!fragA) { btn.classList.add("hidden"); return; }
   const toks = [...fragA.querySelectorAll(".tok")];
-  // Only tokenized fragments take marks (in Pas a pas, the part under review).
+  // Only tokenized fragments take marks: those of the part under review.
   if (!toks.length) { btn.classList.add("hidden"); return; }
   a ??= toks[0];
   // A selection running into the next paragraph is clipped to the first one.
@@ -1129,17 +1006,6 @@ function renderBar() {
   bar.classList.toggle("hidden", !E.sol);
   if (!E.sol) return barra([], []);
   if (E.espera) return barra([el("span", { class: "loading-line", text: E.espera })], []);
-  if (perParts()) return renderBarParts();
-  if (E.resultat) return barra([el("strong", { text: nota100(E.resultat.nota) }), el("span", { text: trobats(E.resultat) })], accionsFinals());
-  const marcats = E.anotacions.length;
-  const sense = E.anotacions.filter((a) => !a.comentari.trim()).length;
-  const submit = boto("Envia les marques", enviar, "btn primary");
-  submit.disabled = marcats === 0;
-  barra([el("span", { text: `${compta(E.sol.n_errors, "error", "errors")}, ${compta(marcats, "marca", "marques")}` }),
-    sense ? el("span", { class: "warn-text", text: `${sense} sense explicació` }) : null], [submit]);
-}
-
-function renderBarParts() {
   const pp = E.pp;
   const r = E.resultat;
   if (!pp.actual) {
@@ -1168,29 +1034,6 @@ function renderBarParts() {
   [pista, submit]);
 }
 
-async function enviar() {
-  if (E.busy || !E.sessionId) return;
-  const req = E.req;
-  const hash = location.hash;
-  espera("Corregint…");
-  try {
-    const resultat = await api(`/api/errades/sessions/${E.sessionId}/correccio`, {
-      method: "POST",
-      body: JSON.stringify({ anotacions: payloadAnotacions() }),
-    });
-    if (erStale(req, hash)) return;
-    if (E.represa) return await mostraCorregit();
-    E.espera = "";
-    anotaCorreccio(resultat);
-    renderDoc();
-    acaba(resultat.original);
-  } catch (err) {
-    if (!erStale(req, hash)) fallada(err);
-  } finally {
-    if (req === E.req) erBusy(false);
-  }
-}
-
 /* ---------- the result ---------- */
 
 function acaba(original) {
@@ -1204,20 +1047,15 @@ function acaba(original) {
 }
 
 function renderResult() {
-  // Only when nothing is left to review. In Pas a pas, the nota of each part; in a whole document, of each error.
+  // Only when nothing is left to review: the nota of the document and of each part.
   const box = $("#er-result");
-  const r = perParts() ? (E.pp.actual ? null : E.pp.final) : E.resultat;
+  const r = totRevisat() ? E.pp.final : null;
   box.classList.toggle("hidden", !r);
   if (!r) return box.replaceChildren();
-  const files = perParts()
-    ? r.parts.map((p) => {
-        const fet = E.pp.fets.get(p.part);
-        return [`Part ${p.part}`, fet ? verdicte(...estatPart(fet.r).slice(0, 2)) : verdicte("neutral", "Corregida"), p.pista ? "amb pista" : "", nota100(p.nota)];
-      })
-    : r.errors.map((err, k) => {
-        const best = millor(r, err);
-        return [`Error ${k + 1}`, verdicte(...estatError(best)), "", nota100(Math.round(100 * (best?.punts || 0)))];
-      });
+  const files = r.parts.map((p) => {
+    const fet = E.pp.fets.get(p.part);
+    return [`Part ${p.part}`, fet ? verdicte(...estatPart(fet.r).slice(0, 2)) : verdicte("neutral", "Corregida"), p.pista ? "amb pista" : "", nota100(p.nota)];
+  });
   box.replaceChildren(
     el("p", { class: "score", text: nota100(r.nota) }),
     el("div", { class: "result-body-text" },
@@ -1225,7 +1063,7 @@ function renderResult() {
       r.falsos_positius ? el("p", { text: `${falsos(r.falsos_positius)} (−${10 * r.falsos_positius} punts)` }) : null,
       r.resum ? ambCites(math(el("p", { text: r.resum }))) : null),
     el("table", { class: "score-table" },
-      el("caption", { class: "sr", text: perParts() ? "Nota de cada part" : "Nota de cada error" }),
+      el("caption", { class: "sr", text: "Nota de cada part" }),
       el("tbody", {}, ...files.map(([nom, v, pista, nota]) => el("tr", {},
         el("th", { scope: "row", text: nom }), el("td", {}, v), el("td", { class: "muted", text: pista }), el("td", { class: "num", text: nota }))))),
     el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA }));
@@ -1263,7 +1101,7 @@ function estatError(best) {
 
 function renderRail() {
   if (!E.sol) E.notes = [];
-  else if (perParts() && !E.pp.actual) E.notes = [...E.pp.fets.values()].flatMap((f) => notesResultat(f.r, f.anotacions));
+  else if (totRevisat()) E.notes = [...E.pp.fets.values()].flatMap((f) => notesResultat(f.r, f.anotacions));
   else E.notes = E.resultat ? notesResultat(E.resultat, E.anotacions) : notesAnotacions();
   if (E.sol && !E.resultat && !E.notes.length) {
     E.notes = [el("div", { class: "notes-empty" },
@@ -1283,7 +1121,7 @@ function posaNotes() {
   const focus = E.notes.some((n) => n.contains(document.activeElement)) ? document.activeElement : null;
   const [ini, fi] = focus?.matches("textarea") ? [focus.selectionStart, focus.selectionEnd] : [];
   $("#er-paper-wrap").querySelectorAll(".frag-notes").forEach((s) => s.remove());
-  if (!ESTRET.matches) rail.replaceChildren(...E.notes);
+  if (!notesSotaText()) rail.replaceChildren(...E.notes);
   else {
     const desk = [];
     for (const n of E.notes) {
@@ -1332,31 +1170,18 @@ const ambCites = (node) => linkCitations(node, (E.item || E.ex).tema);
 
 function notesResultat(r, anotacions) {
   const cards = [];
-  for (const [k, err] of r.errors.entries()) {
+  for (const err of r.errors) {
     const best = millor(r, err);
     const mine = best && anotacions.find((a) => a.id === best.id);
-    const found = !!best;
     const card = el("section", { class: "note", "data-frag": String(err.fragment), "data-card": `err-${err.id}` },
-      el("p", { class: "note-title", text: `${perParts() ? `Part ${r.part}` : `Error ${k + 1}`}. ${TIPUS_ERROR[err.tipus] || err.tipus}` }),
-      verdicte(...estatError(best)));
-
-    if (found || revelat(err.id)) {
-      card.append(quote(err.cita),
-        math(el("p", { text: err.explicacio })),
-        el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Correcció" }), math(el("p", { text: err.correccio }))));
-      if (mine && mine.comentari.trim()) {
-        card.append(el("div", { class: "note-block" }, el("span", { class: "note-label", text: "La teva explicació" }),
-          math(el("p", { class: "note-student", text: mine.comentari }))));
-      }
-      if (best?.feedback) card.append(math(el("p", { text: best.feedback })));
-    } else {
-      card.append(el("p", { class: "muted", text: `És al paràgraf ${err.fragment}.` }));
-      if (E.pistes.has(err.id)) card.append(math(el("p", { class: "hint-text", text: err.pista })));
-      // Free here: the nota is already given.
-      const pista = E.pistes.has(err.id) ? null : boto("Pista", () => { E.pistes.add(err.id); renderRail(); focusNota(err.id); }, "btn small");
-      const mostra = boto("Mostra l'error", () => { E.revelats.add(err.id); paintHighlights(); renderRail(); focusNota(err.id); }, "btn small");
-      card.append(el("div", { class: "note-actions" }, pista, mostra));
-    }
+      el("p", { class: "note-title", text: `Part ${r.part}. ${TIPUS_ERROR[err.tipus] || err.tipus}` }),
+      verdicte(...estatError(best)),
+      quote(err.cita),
+      math(el("p", { text: err.explicacio })),
+      el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Correcció" }), math(el("p", { text: err.correccio }))),
+      mine?.comentari.trim() ? el("div", { class: "note-block" }, el("span", { class: "note-label", text: "La teva explicació" }),
+        math(el("p", { class: "note-student", text: mine.comentari }))) : null,
+      best?.feedback ? math(el("p", { text: best.feedback })) : null);
     cards.push(card);
   }
   for (const a of r.anotacions.filter((x) => x.error === "cap")) {
@@ -1374,20 +1199,12 @@ function notesResultat(r, anotacions) {
   return cards.map(ambCites);
 }
 
-function focusNota(errId) {
-  // The button that was pressed has gone: the focus stays in its note.
-  const n = E.notes.find((x) => x.dataset.card === `err-${errId}`);
-  if (!n) return;
-  n.tabIndex = -1;
-  (n.querySelector("button") || n).focus({ preventScroll: true });
-}
-
 function alignRail() {
   // On the desk each note sits next to its paragraph, pushed down to avoid overlaps (like doc comments).
   const rail = $("#er-rail");
   const paper = $("#er-paper");
   if (!rail || !paper) return;
-  if (ESTRET.matches) {
+  if (notesSotaText()) {
     for (const n of E.notes) n.style.top = "";
     rail.style.minHeight = "";
     return;
@@ -1408,5 +1225,12 @@ function alignRail() {
 
 window.addEventListener("resize", () => requestAnimationFrame(alignRail));
 ESTRET.addEventListener("change", posaNotes);
+$("#view-errades").addEventListener("dockchange", (e) => {
+  // Only when the dock opens or closes: a change of tab moves nothing.
+  const obert = !!e.detail.open;
+  if (obert === posaNotes.dock) return;
+  posaNotes.dock = obert;
+  posaNotes();
+});
 // The fonts change the height of the paragraphs after the first paint.
 document.fonts?.ready.then(() => alignRail());

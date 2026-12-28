@@ -1,0 +1,142 @@
+{
+  "id": "3923ad356e5b",
+  "exercici": "t5-8a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Calculem les derivades parcials: $f_x(x,y)=3(x-y)^2+2(x+y)$ i $f_y(x,y)=-3(x-y)^2+2(x+y)$. Els punts crítics satisfan simultàniament $f_x=0$ i $f_y=0$.",
+        "Sumant les dues equacions obtenim $4(x+y)=0$, mentre que restant la segona de la primera obtenim $6(x-y)^2=0$. Això implica $x=-y$ i $x=y$, respectivament.",
+        "Les dues igualtats només es compleixen si $x=y=0$. Per tant, l'únic punt crític és $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Provar el criteri de la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Derivant novament, obtenim $f_{xx}(x,y)=6(x-y)+2$ i, seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-6(x-y)+2$. També tenim $f_{yy}(x,y)=6(x-y)+2$.",
+        "Avaluant a l'origen, resulta $Hf(0,0)=\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}$. El seu determinant és $2\\cdot2-2^2=0$ i la seva traça és $2+2=4$.",
+        "Els valors propis són, doncs, $0$ i $4$, de manera que la forma quadràtica hessiana és semidefinida positiva, però no definida positiva. Per tant, el criteri de la hessiana no permet classificar l'origen."
+      ],
+      "fragments_errats": [
+        "Derivant novament, obtenim $f_{xx}(x,y)=6(x-y)+2$ i, seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=-6(x-y)+2$. També tenim $f_{yy}(x,y)=6(x-y)+2$.",
+        "Avaluant a l'origen, resulta $Hf(0,0)=\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}$. El seu determinant és $2\\cdot2-2^2=0$ i la seva traça és $2+2=4$.",
+        "Els valors propis són, doncs, $0$ i $4$, de manera que la forma quadràtica hessiana és definida positiva, perquè els dos valors propis són no negatius. Per tant, el criteri de la hessiana permet classificar l'origen com a mínim local estricte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "la forma quadràtica hessiana és definida positiva, perquè els dos valors propis són no negatius",
+        "inici": 55,
+        "fi": 150,
+        "tipus": "logica",
+        "explicacio": "Que els valors propis siguin no negatius només implica que la forma és semidefinida positiva. Com que hi ha un valor propi zero, per al vector no nul $(1,-1)$ es té $q(1,-1)=0$, mentre que ser definida positiva exigiria $q(v)>0$ per a tot $v\\neq0$.",
+        "correccio": "La forma quadràtica hessiana és semidefinida positiva, però no definida positiva; per tant, el criteri de la hessiana no permet classificar l'origen.",
+        "pista": "Calcula el valor de la forma quadràtica de la hessiana en el vector $(1,-1)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades segones, de la hessiana, del determinant, de la traça i dels valors propis són correctes. L'error és interpretar els valors propis $0$ i $4$ com a definició positiva; la hessiana és semidefinida positiva i el criteri no permet classificar el punt.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Els valors propis són, doncs, $0$ i $4$, de manera que la forma quadràtica hessiana és definida positiva, perquè els dos valors propis són no negatius.",
+            "defensa": "Els valors propis $0$ i $4$ són correctes. Tanmateix, perquè la forma sigui definida positiva cal que tots dos siguin estrictament positius. De fet, la forma quadràtica és $q(u,v)=2u^2+4uv+2v^2=2(u+v)^2$ i s'anul·la, per exemple, en el vector no nul $(1,-1)$. Per tant, només és semidefinida positiva. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es confonen les formes definida positiva i semidefinida positiva. Tenir valors propis no negatius només garanteix semidefinició positiva; el valor propi nul impedeix que la hessiana sigui definida positiva."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, el criteri de la hessiana permet classificar l'origen com a mínim local estricte.",
+            "defensa": "Si la hessiana fos definida positiva en aquest punt crític, el criteri sí que permetria concloure que l'origen és un mínim local estricte. Així, aquesta deducció és formalment correcta sota la classificació anterior, però hereta que aquesta classificació és falsa. Amb una hessiana semidefinida positiva, el criteri no decideix. La defensa aguanta només assumint l'error anterior.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió depèn de la classificació errònia anterior. Una hessiana semidefinida positiva no és una condició suficient de mínim local, ni menys encara de mínim local estricte; cal continuar amb un estudi directe."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9763,
+              "input_tokens": 5744,
+              "output_tokens": 1149,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8339,
+              "input_tokens": 4046,
+              "output_tokens": 796,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Els valors propis són, doncs, $0$ i $4$, de manera que la forma quadràtica hessiana és definida positiva, perquè els dos valors propis són no negatius.",
+                "defensa": "Els valors propis $0$ i $4$ són correctes. Tanmateix, perquè la forma sigui definida positiva cal que tots dos siguin estrictament positius. De fet, la forma quadràtica és $q(u,v)=2u^2+4uv+2v^2=2(u+v)^2$ i s'anul·la, per exemple, en el vector no nul $(1,-1)$. Per tant, només és semidefinida positiva. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confonen les formes definida positiva i semidefinida positiva. Tenir valors propis no negatius només garanteix semidefinició positiva; el valor propi nul impedeix que la hessiana sigui definida positiva."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, el criteri de la hessiana permet classificar l'origen com a mínim local estricte.",
+                "defensa": "Si la hessiana fos definida positiva en aquest punt crític, el criteri sí que permetria concloure que l'origen és un mínim local estricte. Així, aquesta deducció és formalment correcta sota la classificació anterior, però hereta que aquesta classificació és falsa. Amb una hessiana semidefinida positiva, el criteri no decideix. La defensa aguanta només assumint l'error anterior.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió depèn de la classificació errònia anterior. Una hessiana semidefinida positiva no és una condició suficient de mínim local, ni menys encara de mínim local estricte; cal continuar amb un estudi directe."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar $f$ sobre la direcció degenerada",
+      "pas": "estudi_directe",
+      "fragments": [
+        "Considerem la direcció degenerada, corresponent al vector propi de valor propi zero, i restringim la funció a la recta $y=-x$. Aleshores $f(x,-x)=(x-(-x))^3+(x+(-x))^2=(2x)^3=8x^3$.",
+        "Per a $x>0$ tenim $f(x,-x)>0$, mentre que per a $x<0$ tenim $f(x,-x)<0$, i $f(0,0)=0$. Com que podem prendre valors positius i negatius de $x$ arbitràriament petits, qualsevol bola centrada a l'origen conté punts on la funció és major que zero i punts on és menor que zero.",
+        "Així, d'acord amb la definició de punt de sella, $(0,0)$ és un punt de sella."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Calcula bé les derivades parcials, determina que l'únic punt crític és $(0,0)$, obté correctament la hessiana semidefinida positiva i reconeix que el criteri és inconcloent. Finalment, la restricció a $y=-x$ mostra valors de signe oposat arbitràriament propers a l'origen, cosa que justifica que és un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5282,
+          "input_tokens": 3185,
+          "output_tokens": 695,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1658,
+          "input_tokens": 3549,
+          "output_tokens": 126,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413144.0201795
+}

@@ -1,0 +1,203 @@
+{
+  "id": "7f0e1af7b0ad",
+  "exercici": "t5-7a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Desenvolupem la funció: $f(x,y)=y^2-4x^2y+3x^4$. Per tant, les derivades parcials són $f_x(x,y)=-8xy+12x^3=4x(3x^2-2y)$ i $f_y(x,y)=2y-4x^2$.",
+        "Per trobar els punts crítics imposem $f_x=f_y=0$. De $f_y=0$ obtenim $y=2x^2$ i, substituint-ho a la primera equació, resulta $f_x(x,2x^2)=4x(3x^2-4x^2)=-4x^3=0$.",
+        "Això implica $x=0$ i aleshores $y=2x^2=0$. Per tant, l'origen $(0,0)$ és l'únic punt crític de $f$."
+      ],
+      "fragments_errats": [
+        "Desenvolupem la funció: $f(x,y)=y^2-4x^2y+3x^4$. Per tant, les derivades parcials són $f_x(x,y)=-8xy+12x^3=4x(3x^2-2y)$ i $f_y(x,y)=2y-4x^2$.",
+        "Per trobar els punts crítics imposem $f_x=f_y=0$. De $f_y=0$ obtenim $y=2x^2$ i, substituint-ho a la primera equació, resulta $f_x(x,2x^2)=4x(3x^2-4x^2)=-4x^3=0$.",
+        "Això implica $x=0$ i aleshores $y=2x^2=0$. Per tant, com que l'origen $(0,0)$ és l'únic punt crític de $f$, és un mínim local."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "l'origen $(0,0)$ és l'únic punt crític de $f$, és un mínim local",
+        "inici": 61,
+        "fi": 125,
+        "tipus": "logica",
+        "explicacio": "Que l'origen sigui l'únic punt crític no implica que sigui un mínim local. De fet, $f(0,0)=0$, però $f(x,2x^2)=-x^4<0$ per a qualsevol $x\\neq0$, i aquests punts poden ser arbitràriament propers a l'origen.",
+        "correccio": "Hauria de dir: «Per tant, l'origen $(0,0)$ és l'únic punt crític de $f$.» El seu caràcter encara s'ha d'estudiar.",
+        "pista": "Quins valors prenen $f(0,0)$ i $f(x,2x^2)$ quan $x\\neq0$ és tan petit com es vulgui?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El desenvolupament, les derivades parcials i la resolució del sistema són correctes i demostren que l'origen és l'únic punt crític. Tanmateix, la classificació final és incorrecta: cal estudiar el signe de la funció prop de l'origen, i aquest estudi mostra que és un punt de sella.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, com que l'origen $(0,0)$ és l'únic punt crític de $f$, és un mínim local.",
+            "defensa": "Ser l'únic punt crític no implica, per si sol, que sigui un mínim local. A més, amb aquesta funció concreta, $f(x,2x^2)=(2x^2-3x^2)(2x^2-x^2)=-x^4<0=f(0,0)$ per a $x\\neq0$, mentre que $f(0,y)=y^2>0=f(0,0)$ per a $y\\neq0$. Hi ha, doncs, punts arbitràriament propers a l'origen amb valors menors i majors que $f(0,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió no se segueix de la unicitat del punt crític i és falsa: l'origen no és un mínim local, sinó un punt de sella."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38274,
+              "input_tokens": 5525,
+              "output_tokens": 4302,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3944,
+              "input_tokens": 3634,
+              "output_tokens": 465,
+              "cached_tokens": 3336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, com que l'origen $(0,0)$ és l'únic punt crític de $f$, és un mínim local.",
+                "defensa": "Ser l'únic punt crític no implica, per si sol, que sigui un mínim local. A més, amb aquesta funció concreta, $f(x,2x^2)=(2x^2-3x^2)(2x^2-x^2)=-x^4<0=f(0,0)$ per a $x\\neq0$, mentre que $f(0,y)=y^2>0=f(0,0)$ per a $y\\neq0$. Hi ha, doncs, punts arbitràriament propers a l'origen amb valors menors i majors que $f(0,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió no se segueix de la unicitat del punt crític i és falsa: l'origen no és un mínim local, sinó un punt de sella."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Provar el criteri de la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Calculem les derivades parcials segones: $f_{xx}(x,y)=36x^2-8y$, $f_{xy}(x,y)=\\frac{\\partial}{\\partial y}(f_x)=-8x$ i $f_{yy}(x,y)=2$. Com que $f$ és de classe $\\mathcal{C}^2$, també tenim $f_{yx}=f_{xy}=-8x$.",
+        "A l'origen, la matriu hessiana és $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$. La seva forma quadràtica és $q(u,v)=2v^2\\geq 0$, i els seus valors propis són $0$ i $2$, de manera que és semidefinida positiva però no definida positiva.",
+        "El teorema de condicions suficients d'extrem no permet concloure que hi hagi un mínim, perquè la hessiana semidefinida positiva no és una condició suficient. Per tant, el criteri de la hessiana no decideix el caràcter de l'origen, tot i que descarta que sigui un màxim local."
+      ]
+    },
+    {
+      "titol": "Estudiar el signe de $f$ a prop de l'origen",
+      "pas": "estudi_directe",
+      "fragments": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2$ obtenim $f(x,2x^2)=(2x^2-3x^2)(2x^2-x^2)=-x^4<0$ per a $x\\neq0$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\neq0$.",
+        "Per a qualsevol $\\varepsilon>0$ podem prendre valors no nuls prou petits de $x$ i $y$ perquè els punts $(x,2x^2)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, i en aquests punts la funció pren, respectivament, valors menors i majors que $f(0,0)=0$. Per tant, segons la definició de punt de sella, l'origen és un punt de sella de $f$."
+      ],
+      "fragments_errats": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2+x$ obtenim $f(x,2x^2+x)=(x-x^2)(x+x^2)=x^4-x^2<0$ per a $0<|x|<1$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\neq0$.",
+        "Per a qualsevol $\\varepsilon>0$ podem prendre valors no nuls prou petits de $x$ i $y$ perquè els punts $(x,2x^2+x)$ i $(0,y)$ pertanyin a $B((0,0),\\varepsilon)$, i en aquests punts la funció pren, respectivament, valors menors i majors que $f(0,0)=0$. Per tant, segons la definició de punt de sella, l'origen és un punt de sella de $f$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "obtenim $f(x,2x^2+x)=(x-x^2)(x+x^2)=x^4-x^2<0$",
+        "inici": 41,
+        "fi": 87,
+        "tipus": "calcul",
+        "explicacio": "El producte de dos binomis conjugats està calculat amb el signe invertit: $(x-x^2)(x+x^2)=x^2-x^4$, no pas $x^4-x^2$. Per a $0<|x|<1$ aquest valor és positiu, de manera que la corba proposada no proporciona els valors negatius necessaris per justificar el punt de sella.",
+        "correccio": "Sobre aquesta corba cal dir que $f(x,2x^2+x)=x^2-x^4>0$ per a $0<|x|<1$. Per obtenir valors negatius es pot prendre la corba $y=2x^2$, on $f(x,2x^2)=-x^4<0$ per a $x\\neq0$.",
+        "pista": "Avalua $f$, amb la fórmula de l'enunciat, en el punt de la corba $y=2x^2+x$ que té $x=\\frac12$, i compara el resultat amb el que diu el text."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 estudia correctament el signe entre les dues paràboles. Tanmateix, en el fragment 2 hi ha un error de signe en el producte, i això invalida l'elecció concreta de punts negatius emprada en el fragment 3. La conclusió final és correcta, però no queda justificada amb la corba escollida; es corregiria substituint-la, per exemple, per $y=2x^2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "sobre la corba $y=2x^2+x$ obtenim $f(x,2x^2+x)=(x-x^2)(x+x^2)=x^4-x^2<0$ per a $0<|x|<1$",
+            "defensa": "Substituint $y=2x^2+x$, els factors són correctament $y-3x^2=x-x^2$ i $y-x^2=x+x^2$. Tanmateix, el seu producte és $(x-x^2)(x+x^2)=x^2-x^4=x^2(1-x^2)$, que és estrictament positiu quan $0<|x|<1$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat el signe en multiplicar els factors. Sobre aquesta corba, per a $0<|x|<1$, la funció pren valors positius, no negatius. Així, aquesta corba no proporciona els punts amb $f<0$ que es pretenien trobar."
+          },
+          {
+            "fragment": 3,
+            "cita": "en aquests punts la funció pren, respectivament, valors menors i majors que $f(0,0)=0$",
+            "defensa": "Els punts $(x,2x^2+x)$ i $(0,y)$ es poden fer tan pròxims a l'origen com es vulgui. A més, $f(0,y)=y^2>0$ per a $y\\neq0$. Però, per a $0<|x|<1$, també es té $f(x,2x^2+x)=x^2-x^4>0$, de manera que el primer punt no dona un valor menor que zero. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'afirmació que els primers punts donen valors menors que $f(0,0)$ hereta l'error de signe del fragment 2. Per tant, els punts concrets triats no justifiquen la conclusió de punt de sella, encara que aquesta conclusió sigui certa i es pugui demostrar, per exemple, prenent $(x,2x^2)$, on $f=-x^4<0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 34481,
+              "input_tokens": 5534,
+              "output_tokens": 3760,
+              "cached_tokens": 5368
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8351,
+              "input_tokens": 4214,
+              "output_tokens": 1004,
+              "cached_tokens": 3336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "sobre la corba $y=2x^2+x$ obtenim $f(x,2x^2+x)=(x-x^2)(x+x^2)=x^4-x^2<0$ per a $0<|x|<1$",
+                "defensa": "Substituint $y=2x^2+x$, els factors són correctament $y-3x^2=x-x^2$ i $y-x^2=x+x^2$. Tanmateix, el seu producte és $(x-x^2)(x+x^2)=x^2-x^4=x^2(1-x^2)$, que és estrictament positiu quan $0<|x|<1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat el signe en multiplicar els factors. Sobre aquesta corba, per a $0<|x|<1$, la funció pren valors positius, no negatius. Així, aquesta corba no proporciona els punts amb $f<0$ que es pretenien trobar."
+              },
+              {
+                "fragment": 3,
+                "cita": "en aquests punts la funció pren, respectivament, valors menors i majors que $f(0,0)=0$",
+                "defensa": "Els punts $(x,2x^2+x)$ i $(0,y)$ es poden fer tan pròxims a l'origen com es vulgui. A més, $f(0,y)=y^2>0$ per a $y\\neq0$. Però, per a $0<|x|<1$, també es té $f(x,2x^2+x)=x^2-x^4>0$, de manera que el primer punt no dona un valor menor que zero. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació que els primers punts donen valors menors que $f(0,0)$ hereta l'error de signe del fragment 2. Per tant, els punts concrets triats no justifiquen la conclusió de punt de sella, encara que aquesta conclusió sigui certa i es pugui demostrar, per exemple, prenent $(x,2x^2)$, on $f=-x^4<0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa, rigorosa i correcta. Calcula bé l'únic punt crític, aplica adequadament el criteri de la hessiana reconeixent que és inconcloent i justifica directament, mitjançant punts arbitàriament propers amb valors de signes oposats, que l'origen és un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8190,
+          "input_tokens": 2947,
+          "output_tokens": 1057,
+          "cached_tokens": 2944
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2029,
+          "input_tokens": 3520,
+          "output_tokens": 175,
+          "cached_tokens": 2666
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410131.6643608
+}

@@ -1,0 +1,166 @@
+{
+  "id": "19abefbb81e5",
+  "exercici": "T1.37",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric connex i sigui $A\\subseteq M$.",
+        "Si $A$ és obert i tancat alhora, aleshores $A=M$ o bé $A=\\varnothing$."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric complet i sigui $A\\subseteq M$.",
+        "Si $A$ és obert i tancat alhora, aleshores $A=M$ o bé $A=\\varnothing$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "un espai mètric complet",
+        "inici": 14,
+        "fi": 37,
+        "tipus": "hipotesi",
+        "explicacio": "La completesa no impedeix que l'espai es parteixi en dos oberts. Per exemple, $M=\\{0,1\\}$ amb la distància usual és complet, perquè tota successió de Cauchy hi és constant a partir d'un terme, però $A=\\{0\\}$ és obert i tancat i no és ni $M$ ni el conjunt buit.",
+        "correccio": "Els apunts exigeixen que $(M,d)$ sigui un espai mètric connex.",
+        "pista": "Pren $M=\\{0,1\\}$ amb la distància usual i $A=\\{0\\}$, i comprova una per una les hipòtesis i la conclusió de l'enunciat."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "un espai mètric complet",
+            "gravetat": "error",
+            "explicacio": "La completesa no impedeix que l'espai es parteixi en dos oberts. Per exemple, $M=\\{0,1\\}$ amb la distància usual és complet, perquè tota successió de Cauchy hi és constant a partir d'un terme, però $A=\\{0\\}$ és obert i tancat i no és ni $M$ ni el conjunt buit."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Consideració del complementari",
+      "pas": "",
+      "fragments": [
+        "Com que $A$ és tancat, el seu complementari $A^c=M\\setminus A$ és obert; a més, $A$ també és obert per hipòtesi.",
+        "Els conjunts $A$ i $A^c$ són disjunts i satisfan $M=A\\cup A^c$. Així, s'ha establert que $M$ és la unió de dos oberts disjunts."
+      ],
+      "fragments_errats": [
+        "Com que $A$ és tancat, el seu complementari $A^c=M\\setminus A$ és obert; a més, $A$ també és obert per hipòtesi.",
+        "Els conjunts $A$ i $A^c$ són disjunts i no buits i satisfan $M=A\\cup A^c$. Així, s'ha establert que $M$ és la unió de dos oberts disjunts no buits."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Els conjunts $A$ i $A^c$ són disjunts i no buits",
+        "inici": 0,
+        "fi": 48,
+        "tipus": "pas_injustificat",
+        "explicacio": "De les hipòtesis no se segueix que $A$ i $A^c$ siguin tots dos no buits. Per exemple, si $A=\\varnothing$, aleshores $A^c=M$, mentre que si $A=M$, aleshores $A^c=\\varnothing$; precisament aquests són els casos que la demostració ha de conservar.",
+        "correccio": "Els apunts només estableixen que $A$ i $A^c$ són oberts, disjunts i que la seva unió és $M$; després, la connexitat implica que un dels dos és buit.",
+        "pista": "Quins conjunts s'obtenen en calcular $A^c$ separadament per a $A=\\varnothing$ i per a $A=M$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 introdueix injustificadament la no-buidor de $A$ i $A^c$, i la conclusió posterior n'hereta l'error.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Els conjunts $A$ i $A^c$ són disjunts i no buits i satisfan $M=A\\cup A^c$.",
+            "defensa": "Que siguin disjunts i que la seva unió sigui $M$ se segueix de la definició de complementari. Tanmateix, no es pot defensar que tots dos siguin no buits: les hipòtesis admeten precisament els casos $A=\\varnothing$ i $A=M$, en els quals un dels dos conjunts és buit. No s'ha introduït cap suposició addicional que exclogui aquests casos. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma sense justificació que $A$ i $A^c$ són no buits. Aquesta afirmació no se segueix de les hipòtesis i és falsa en els casos $A=\\varnothing$ o $A=M$. Per obtenir una contradicció caldria suposar que $A$ no és ni buit ni tot $M$, o bé separar explícitament aquests casos."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, s'ha establert que $M$ és la unió de dos oberts disjunts no buits.",
+            "defensa": "La conclusió seria correcta si fos certa l'afirmació anterior que $A$ i $A^c$ són no buits: pel fragment 1 són oberts, i per les propietats del complementari són disjunts i tenen unió $M$. Però la no-buidor prové exclusivament de l'error anterior, de manera que no s'ha establert realment aquesta descomposició. La defensa només aguanta condicionalment a la premissa errònia anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Aquesta conclusió hereta l'afirmació injustificada que els dos conjunts són no buits. Sense una hipòtesi addicional, no s'ha demostrat que $M$ sigui la unió de dos oberts disjunts no buits."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10014,
+              "input_tokens": 3178,
+              "output_tokens": 1115,
+              "cached_tokens": 3018
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8811,
+              "input_tokens": 1695,
+              "output_tokens": 919,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Els conjunts $A$ i $A^c$ són disjunts i no buits i satisfan $M=A\\cup A^c$.",
+                "defensa": "Que siguin disjunts i que la seva unió sigui $M$ se segueix de la definició de complementari. Tanmateix, no es pot defensar que tots dos siguin no buits: les hipòtesis admeten precisament els casos $A=\\varnothing$ i $A=M$, en els quals un dels dos conjunts és buit. No s'ha introduït cap suposició addicional que exclogui aquests casos. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma sense justificació que $A$ i $A^c$ són no buits. Aquesta afirmació no se segueix de les hipòtesis i és falsa en els casos $A=\\varnothing$ o $A=M$. Per obtenir una contradicció caldria suposar que $A$ no és ni buit ni tot $M$, o bé separar explícitament aquests casos."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, s'ha establert que $M$ és la unió de dos oberts disjunts no buits.",
+                "defensa": "La conclusió seria correcta si fos certa l'afirmació anterior que $A$ i $A^c$ són no buits: pel fragment 1 són oberts, i per les propietats del complementari són disjunts i tenen unió $M$. Però la no-buidor prové exclusivament de l'error anterior, de manera que no s'ha establert realment aquesta descomposició. La defensa només aguanta condicionalment a la premissa errònia anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Aquesta conclusió hereta l'afirmació injustificada que els dos conjunts són no buits. Sense una hipòtesi addicional, no s'ha demostrat que $M$ sigui la unió de dos oberts disjunts no buits."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicació de la hipòtesi",
+      "pas": "",
+      "fragments": [
+        "Com que $M$ és connex, no pot ser unió de dos oberts disjunts no buits; per tant, $A=\\varnothing$ o bé $A^c=\\varnothing$.",
+        "Si $A^c=\\varnothing$, aleshores $A=M$. Així, s'ha establert que $A=\\varnothing$ o bé $A=M$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és correcta i completa. S'utilitza adequadament que el complementari d'un tancat és obert i la connexitat de $M$ per concloure que un dels dos oberts disjunts $A$ i $A^c$ ha de ser buit.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 3981,
+          "input_tokens": 1040,
+          "output_tokens": 401,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1351,
+          "input_tokens": 1188,
+          "output_tokens": 91,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412314.711382
+}

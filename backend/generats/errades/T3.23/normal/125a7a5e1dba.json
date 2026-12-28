@@ -1,0 +1,236 @@
+{
+  "id": "125a7a5e1dba",
+  "exercici": "T3.23",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $f,g:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciables en $a\\in\\mathring{\\Omega}$ i sigui $\\lambda\\in\\mathbb{R}$. Aleshores, $f+g$ i $\\lambda f$ són diferenciables en $a$, i $D(f+g)(a)=Df(a)+Dg(a)$ i $D(\\lambda f)(a)=\\lambda Df(a)$.",
+        "La funció $fg$ és diferenciable en $a$ i $J(fg)(a)=g(a)Jf(a)+f(a)Jg(a)$. Si $g(a)\\neq0$, aleshores $\\dfrac{f}{g}$ és diferenciable en $a$ i $\\displaystyle J\\left(\\frac{f}{g}\\right)(a)=\\frac{g(a)Jf(a)-f(a)Jg(a)}{g(a)^2}$."
+      ],
+      "fragments_errats": [
+        "Siguin $f,g:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ diferenciables en $a\\in\\mathring{\\Omega}$ i sigui $\\lambda\\in\\mathbb{R}$. Aleshores, $f+g$ i $\\lambda f$ són de classe $\\mathcal{C}^1$ en un entorn de $a$, i $D(f+g)(a)=Df(a)+Dg(a)$ i $D(\\lambda f)(a)=\\lambda Df(a)$.",
+        "La funció $fg$ és diferenciable en $a$ i $J(fg)(a)=g(a)Jf(a)+f(a)Jg(a)$. Si $g(a)\\neq0$, aleshores $\\dfrac{f}{g}$ és diferenciable en $a$ i $\\displaystyle J\\left(\\frac{f}{g}\\right)(a)=\\frac{g(a)Jf(a)-f(a)Jg(a)}{g(a)^2}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "són de classe $\\mathcal{C}^1$ en un entorn de $a$",
+        "inici": 159,
+        "fi": 208,
+        "tipus": "conclusio",
+        "explicacio": "Prenem $\\Omega=\\mathbb{R}$, $a=0$, $g=0$, $\\lambda=1$ i $f(0)=0$, $f(x)=x^2\\sin(1/x)$ si $x\\neq0$. La funció $f$ és diferenciable en $0$, però $f'(x)=2x\\sin(1/x)-\\cos(1/x)$ per a $x\\neq0$ no té límit en $0$; per tant, $f+g=\\lambda f=f$ no és de classe $\\mathcal{C}^1$ en cap entorn de $0$.",
+        "correccio": "Els apunts conclouen únicament que $f+g$ i $\\lambda f$ són diferenciables en $a$.",
+        "pista": "Per a $f(0)=0$ i $f(x)=x^2\\sin(1/x)$ quan $x\\neq0$, calcula $f'(0)$ i compara'l amb el comportament de $f'(x)$ quan $x\\to0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 conté una conclusió de regularitat injustificada, tot i que les fórmules de les diferencials en $a$ són correctes. El fragment 2 coincideix amb les afirmacions correctes sobre el producte i el quocient.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f+g$ i $\\lambda f$ són de classe $\\mathcal{C}^1$ en un entorn de $a$",
+            "defensa": "De la diferenciabilitat de $f$ i $g$ únicament en $a$ sí que se segueix que $f+g$ i $\\lambda f$ són diferenciables en $a$, però no que siguin diferenciables en tot un entorn ni que hi tinguin derivades contínues. Per exemple, en dimensió 1, prenent $a=0$, $g=0$, $\\lambda=1$ i $f(0)=0$, $f(x)=x^2\\sin(1/x^2)$ per a $x\\neq0$, la funció $f$ és diferenciable en $0$, però $f'(x)=2x\\sin(1/x^2)-\\frac{2}{x}\\cos(1/x^2)$ per a $x\\neq0$ no és contínua en $0$. Per tant, $f+g=f$ no és de classe $\\mathcal{C}^1$ en cap entorn de $0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha reforçat indegudament la conclusió dels apunts: les hipòtesis només garanteixen que $f+g$ i $\\lambda f$ són diferenciables en $a$, amb les fórmules indicades per a les diferencials. No garanteixen regularitat $\\mathcal{C}^1$ en un entorn de $a$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15881,
+              "input_tokens": 4811,
+              "output_tokens": 1899,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3983,
+              "input_tokens": 2327,
+              "output_tokens": 447,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\displaystyle J\\left(\\frac{f}{g}\\right)(a)=\\frac{g(a)Jf(a)+f(a)Jg(a)}{g(a)^2}$",
+                "defensa": "Com que $g(a)\\neq 0$ i $g$ és diferenciable, $1/g$ és diferenciable localment. Aplicant les regles del producte i de la funció recíproca, $J(1/g)(a)=-Jg(a)/g(a)^2$, i per tant $J(f/g)(a)=Jf(a)/g(a)-f(a)Jg(a)/g(a)^2=[g(a)Jf(a)-f(a)Jg(a)]/g(a)^2$. Així, el signe positiu escrit davant de $f(a)Jg(a)$ no es pot defensar; la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La regla del quocient té un signe menys al numerador. La fórmula correcta és $J(f/g)(a)=\\frac{g(a)Jf(a)-f(a)Jg(a)}{g(a)^2}$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («i $\\displaystyle J\\left(\\frac{f}{g}\\right)(a)=\\frac{g(a)Jf(a)+f(a)Jg(a)}{g(a)^2}$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 9721,
+              "input_tokens": 4947,
+              "output_tokens": 1305,
+              "cached_tokens": 4654
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5201,
+              "input_tokens": 2340,
+              "output_tokens": 678,
+              "cached_tokens": 2034
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$f+g$ i $\\lambda f$ són de classe $\\mathcal{C}^1$ en un entorn de $a$",
+                "defensa": "De la diferenciabilitat de $f$ i $g$ únicament en $a$ sí que se segueix que $f+g$ i $\\lambda f$ són diferenciables en $a$, però no que siguin diferenciables en tot un entorn ni que hi tinguin derivades contínues. Per exemple, en dimensió 1, prenent $a=0$, $g=0$, $\\lambda=1$ i $f(0)=0$, $f(x)=x^2\\sin(1/x^2)$ per a $x\\neq0$, la funció $f$ és diferenciable en $0$, però $f'(x)=2x\\sin(1/x^2)-\\frac{2}{x}\\cos(1/x^2)$ per a $x\\neq0$ no és contínua en $0$. Per tant, $f+g=f$ no és de classe $\\mathcal{C}^1$ en cap entorn de $0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha reforçat indegudament la conclusió dels apunts: les hipòtesis només garanteixen que $f+g$ i $\\lambda f$ són diferenciables en $a$, amb les fórmules indicades per a les diferencials. No garanteixen regularitat $\\mathcal{C}^1$ en un entorn de $a$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Per la diferenciabilitat de $f$ i $g$ en $a$, per a $h\\to0$ amb $a+h\\in\\Omega$ podem escriure $f(a+h)=f(a)+Jf(a)h+r_f(h)$ i $g(a+h)=g(a)+Jg(a)h+r_g(h)$, on $\\displaystyle \\frac{|r_f(h)|}{\\|h\\|}\\to0$ i $\\displaystyle \\frac{|r_g(h)|}{\\|h\\|}\\to0$.",
+        "En particular, $|f(a+h)-f(a)|\\leq\\|Jf(a)\\|\\,\\|h\\|+|r_f(h)|\\to0$, i anàlogament $g(a+h)\\to g(a)$. Així, han quedat establertes les expansions de diferenciabilitat i la continuïtat de $f$ i $g$ en $a$."
+      ]
+    },
+    {
+      "titol": "Primer cas",
+      "pas": "",
+      "fragments": [
+        "Definim $D(f+g)(a)=Df(a)+Dg(a)$, que és una aplicació lineal. Utilitzant les expansions anteriors, obtenim $(f+g)(a+h)-(f+g)(a)-(Jf(a)+Jg(a))h=r_f(h)+r_g(h)$.",
+        "Com que $\\displaystyle \\frac{|r_f(h)+r_g(h)|}{\\|h\\|}\\leq\\frac{|r_f(h)|}{\\|h\\|}+\\frac{|r_g(h)|}{\\|h\\|}\\to0$, la funció $f+g$ és diferenciable en $a$. Per tant, ha quedat establert que $D(f+g)(a)=Df(a)+Dg(a)$."
+      ]
+    },
+    {
+      "titol": "Segon cas",
+      "pas": "",
+      "fragments": [
+        "L'aplicació $\\lambda Df(a)$ és lineal i $(\\lambda f)(a+h)-(\\lambda f)(a)-\\lambda Jf(a)h=\\lambda r_f(h)$. Com que $\\displaystyle \\frac{|\\lambda r_f(h)|}{\\|h\\|}=|\\lambda|\\frac{|r_f(h)|}{\\|h\\|}\\to0$, ha quedat establert que $\\lambda f$ és diferenciable en $a$ i $D(\\lambda f)(a)=\\lambda Df(a)$."
+      ],
+      "fragments_errats": [
+        "L'aplicació $\\lambda Df(a)$ és lineal i $(\\lambda f)(a+h)-(\\lambda f)(a)-\\lambda Jf(a)h=\\lambda r_f(h)$. Com que $\\displaystyle \\frac{|\\lambda r_f(h)|}{|\\lambda|\\|h\\|}=\\frac{|r_f(h)|}{\\|h\\|}\\to0$, ha quedat establert que $\\lambda f$ és diferenciable en $a$ i $D(\\lambda f)(a)=\\lambda Df(a)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Com que $\\displaystyle \\frac{|\\lambda r_f(h)|}{|\\lambda|\\|h\\|}=\\frac{|r_f(h)|}{\\|h\\|}\\to0$, ha quedat establert",
+        "inici": 105,
+        "fi": 216,
+        "tipus": "cas_oblidat",
+        "explicacio": "El quocient utilitzat divideix per $|\\lambda|$ i, per tant, només està definit quan $\\lambda\\neq0$. Com que l'enunciat permet $\\lambda=0$, aquest cas queda sense demostrar, encara que $0f$ sigui efectivament la funció constant zero i, doncs, diferenciable.",
+        "correccio": "Cal dividir només per $\\|h\\|$: $\\frac{|\\lambda r_f(h)|}{\\|h\\|}=|\\lambda|\\frac{|r_f(h)|}{\\|h\\|}\\to0$, una estimació vàlida també per a $\\lambda=0$.",
+        "pista": "Substitueix $\\lambda=0$ en el quocient emprat per justificar que el residu és $o(\\|h\\|)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració és correcta per a $\\lambda\\neq0$, però conté una divisió no vàlida quan $\\lambda=0$. Amb la reformulació indicada, queda demostrada la conclusió per a tot $\\lambda\\in\\mathbb{R}$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\displaystyle \\frac{|\\lambda r_f(h)|}{|\\lambda|\\|h\\|}=\\frac{|r_f(h)|}{\\|h\\|}\\to0$, ha quedat establert que $\\lambda f$ és diferenciable en $a$ i $D(\\lambda f)(a)=\\lambda Df(a)$.",
+            "defensa": "Si $\\lambda\\neq0$, la simplificació és correcta i prova que el residu $\\lambda r_f(h)$ és $o(\\|h\\|)$. Si $\\lambda=0$, però, el primer quocient és $0/0$ i no està definit. La conclusió continua essent certa en aquest cas, perquè $\\lambda f$ és la funció nul·la i el residu $\\lambda r_f(h)$ és exactament zero, però aquest argument separat no s'ha escrit. Per tant, la defensa no aguanta per a tot $\\lambda\\in\\mathbb{R}$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha dividit per $|\\lambda|$ sense distingir el cas $\\lambda=0$. Com que l'enunciat permet qualsevol $\\lambda\\in\\mathbb{R}$, la prova escrita no cobreix aquest cas. Cal tractar $\\lambda=0$ separadament o usar directament $\\frac{|\\lambda r_f(h)|}{\\|h\\|}=|\\lambda|\\frac{|r_f(h)|}{\\|h\\|}\\to0$, una expressió vàlida per a tot $\\lambda$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11038,
+              "input_tokens": 4809,
+              "output_tokens": 1388,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4025,
+              "input_tokens": 2810,
+              "output_tokens": 529,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $\\displaystyle \\frac{|\\lambda r_f(h)|}{|\\lambda|\\|h\\|}=\\frac{|r_f(h)|}{\\|h\\|}\\to0$, ha quedat establert que $\\lambda f$ és diferenciable en $a$ i $D(\\lambda f)(a)=\\lambda Df(a)$.",
+                "defensa": "Si $\\lambda\\neq0$, la simplificació és correcta i prova que el residu $\\lambda r_f(h)$ és $o(\\|h\\|)$. Si $\\lambda=0$, però, el primer quocient és $0/0$ i no està definit. La conclusió continua essent certa en aquest cas, perquè $\\lambda f$ és la funció nul·la i el residu $\\lambda r_f(h)$ és exactament zero, però aquest argument separat no s'ha escrit. Per tant, la defensa no aguanta per a tot $\\lambda\\in\\mathbb{R}$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha dividit per $|\\lambda|$ sense distingir el cas $\\lambda=0$. Com que l'enunciat permet qualsevol $\\lambda\\in\\mathbb{R}$, la prova escrita no cobreix aquest cas. Cal tractar $\\lambda=0$ separadament o usar directament $\\frac{|\\lambda r_f(h)|}{\\|h\\|}=|\\lambda|\\frac{|r_f(h)|}{\\|h\\|}\\to0$, una expressió vàlida per a tot $\\lambda$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tercer cas",
+      "pas": "",
+      "fragments": [
+        "Multiplicant les expansions de $f$ i $g$, resulta $(fg)(a+h)=f(a)g(a)+\\bigl(g(a)Jf(a)+f(a)Jg(a)\\bigr)h+R(h)$, on $R(h)=f(a)r_g(h)+g(a)r_f(h)+\\bigl(Jf(a)h+r_f(h)\\bigr)\\bigl(Jg(a)h+r_g(h)\\bigr)$.",
+        "Els dos primers sumands de $R(h)$ són $o(\\|h\\|)$, mentre que $Jf(a)h+r_f(h)=O(\\|h\\|)$ i $Jg(a)h+r_g(h)=O(\\|h\\|)$; per tant, el seu producte és $O(\\|h\\|^2)=o(\\|h\\|)$. Així, $R(h)=o(\\|h\\|)$ i ha quedat establert que $fg$ és diferenciable en $a$ amb $J(fg)(a)=g(a)Jf(a)+f(a)Jg(a)$."
+      ]
+    },
+    {
+      "titol": "Quart cas",
+      "pas": "",
+      "fragments": [
+        "Suposem que $g(a)\\neq0$. Com que $g(a+h)\\to g(a)$, tenim $g(a+h)\\neq0$ per a $h$ prou petit; si $\\Delta(h)=Jg(a)h+r_g(h)$, aleshores $g(a+h)=g(a)+\\Delta(h)$ i $\\Delta(h)=O(\\|h\\|)$.",
+        "Es compleix $\\displaystyle \\frac{1}{g(a+h)}-\\frac{1}{g(a)}+\\frac{Jg(a)h}{g(a)^2}=-\\frac{r_g(h)}{g(a)^2}+\\frac{\\Delta(h)^2}{g(a)^2\\bigl(g(a)+\\Delta(h)\\bigr)}=o(\\|h\\|)$. Per tant, $1/g$ és diferenciable en $a$ i $\\displaystyle J\\left(\\frac1g\\right)(a)=-\\frac{Jg(a)}{g(a)^2}$.",
+        "Aplicant el cas del producte a $f$ i $1/g$, obtenim $\\displaystyle J\\left(\\frac{f}{g}\\right)(a)=\\frac{Jf(a)}{g(a)}-\\frac{f(a)Jg(a)}{g(a)^2}=\\frac{g(a)Jf(a)-f(a)Jg(a)}{g(a)^2}$. Així, ha quedat establerta la diferenciabilitat de $f/g$ en $a$ i la fórmula indicada."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració prova correctament les quatre propietats. Les expansions amb residus, les estimacions d’ordre, el desenvolupament del recíproc i l’aplicació final de la regla del producte són vàlids.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 16330,
+          "input_tokens": 1622,
+          "output_tokens": 2400,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4124,
+          "input_tokens": 2858,
+          "output_tokens": 429,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411497.47735
+}

@@ -1,0 +1,376 @@
+{
+  "id": "c844fa758a53",
+  "font": "T2.23",
+  "tema": 2,
+  "dificultat": "normal",
+  "afirmacions": [
+    {
+      "id": "a1",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt compacte no buit, $f:K\\to\\mathbb{R}$ una funció contínua, $M=\\max_{x\\in K}f(x)$ i $A=\\{x\\in K:f(x)=M\\}$. Si una successió $(x_k)_k\\subseteq K$ compleix $f(x_k)\\to M$, aleshores $\\operatorname{dist}(x_k,A)\\to0$, on $\\operatorname{dist}(x,A)=\\inf_{a\\in A}\\|x-a\\|_2$.",
+      "veredicte": "cert",
+      "concepte": "Successions maximitzants",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Per Weierstrass, $M$ existeix i $A$ és no buit. Si la conclusió fallés, existirien $\\varepsilon>0$ i una parcial $(x_{k_\\ell})_\\ell$ amb $\\operatorname{dist}(x_{k_\\ell},A)\\geq\\varepsilon$. Per compacitat, una subparcial convergeix a algun $x^*\\in K$. Per continuïtat, $f(x^*)=M$, de manera que $x^*\\in A$. Però aleshores $\\operatorname{dist}(x_{k_\\ell},A)\\leq\\|x_{k_\\ell}-x^*\\|_2\\to0$ al llarg d'aquesta subparcial, contradicció.",
+      "idees_clau": [
+        "Weierstrass garanteix que $A$ és no buit",
+        "si les distàncies no tendeixen a zero, se'n pot extreure una parcial separada d'$A$",
+        "la compacitat proporciona una subparcial convergent",
+        "la continuïtat força que el límit pertanyi a $A$"
+      ],
+      "pista": "Què es pot fer amb una parcial de punts que es mantingués a una distància positiva del conjunt on s'assoleix el màxim?",
+      "teoria": [
+        "T2.17",
+        "T2.23"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Si no fos així, hi hauria una parcial amb distància a A almenys ε>0; per compacitat tindria una subparcial convergent a x*∈K. La continuïtat donaria f(x*)=M, és a dir, x*∈A, contradient que les distàncies no tendeixin a zero.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a2",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt no buit i $f:K\\to\\mathbb{R}$ una funció contínua. Si $f$ ateny un màxim i un mínim absoluts en $K$, aleshores $K$ és compacte.",
+      "veredicte": "fals",
+      "concepte": "Recíproc de Weierstrass",
+      "trampa": "reciproc",
+      "contraexemple": "Prenem $K=\\mathbb{R}$ i $f(x)=\\sin x$. La funció és contínua i ateny el màxim $1$ i el mínim $-1$, però $K$ no és compacte.",
+      "resolucio": "La funció $f:\\mathbb{R}\\to\\mathbb{R}$, $f(x)=\\sin x$, és contínua. Com que $-1\\leq\\sin x\\leq1$, el seu màxim absolut és $1$, assolit, per exemple, a $x=\\pi/2$, i el seu mínim absolut és $-1$, assolit a $x=-\\pi/2$. En canvi, $K=\\mathbb{R}$ no és compacte perquè no és fitat. Per tant, que una funció contínua concreta assoleixi els seus extrems no obliga el seu domini a ser compacte.",
+      "idees_clau": [
+        "$\\sin x$ és contínua en $\\mathbb{R}$",
+        "assoleix els valors $1$ i $-1$",
+        "$\\mathbb{R}$ no és compacte"
+      ],
+      "pista": "Què se sap de $f$ i de $K$ per la hipòtesi, i què faria falta per deduir que $K$ és tancat i fitat?",
+      "teoria": [
+        "T2.23"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Valor màxim de la funció en $x=\\pi/2$",
+          "tipus": "igualtat",
+          "expressio": "sin(pi/2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor mínim de la funció en $x=-\\pi/2$",
+          "tipus": "igualtat",
+          "expressio": "sin(-pi/2)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "-1",
+          "estat": "ok",
+          "calculat": "-1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: K=ℝ i f(x)=0. La funció és contínua i ateny tant el màxim com el mínim absoluts, però K no és compacte.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a3",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt compacte no buit i $f:K\\to\\mathbb{R}$ una funció fitada. Aleshores $f$ ateny el màxim i el mínim en $K$.",
+      "veredicte": "fals",
+      "concepte": "Extrems en compactes",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $K=[0,1]$ i $f:K\\to\\mathbb{R}$ definida per $f(x)=x$ si $0\\leq x<1$ i $f(1)=0$. La funció és fitada, però no ateny el seu suprem, que és $1$.",
+      "resolucio": "El conjunt $K=[0,1]$ és compacte i no buit. A més, $0\\leq f(x)<1$ per a tot $x\\in K$, de manera que $f$ és fitada. Com que $f(1)=0$ i $f(x)=x<1$ quan $x<1$, no existeix cap $x\\in K$ tal que $f(x)=1$. Tanmateix, $f(1-1/n)=1-1/n\\to1$, i per tant $\\sup f(K)=1$. Així, $f$ no ateny el màxim. La hipòtesi de continuïtat del teorema de Weierstrass no es pot substituir pel simple fet que $f$ sigui fitada.",
+      "idees_clau": [
+        "$[0,1]$ és compacte",
+        "la funció és fitada",
+        "el suprem és $1$",
+        "cap punt del domini té imatge $1$"
+      ],
+      "pista": "On fa servir la demostració del teorema de Weierstrass que $f$ és contínua?",
+      "teoria": [
+        "T2.14",
+        "T2.23"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Límit de la branca $f(x)=x$ quan $x$ tendeix a $1$ per l'esquerra",
+          "tipus": "limit",
+          "expressio": "x",
+          "variable": "x",
+          "punt": "1",
+          "costat": "esquerra",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor assignat a la funció en $x=1$",
+          "tipus": "igualtat",
+          "expressio": "0",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: K=[0,1] i f(x)=x si x<1, mentre que f(1)=0. És fitada i té suprem 1, però no l'ateny; la compacitat no basta sense continuïtat.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a4",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt compacte, connex i no buit, i $f:K\\to\\mathbb{R}$ una funció contínua. Si $m=\\min_{x\\in K}f(x)$ i $M=\\max_{x\\in K}f(x)$, aleshores $f(K)=[m,M]$.",
+      "veredicte": "cert",
+      "concepte": "Imatge d'un compacte connex",
+      "trampa": "cert_resultat",
+      "contraexemple": "",
+      "resolucio": "Pel teorema de Weierstrass, els nombres $m$ i $M$ existeixen i hi ha $x_m,x_M\\in K$ amb $f(x_m)=m$ i $f(x_M)=M$. Per definició dels extrems, $f(K)\\subseteq[m,M]$. Si $m<c<M$, el teorema del valor intermedi, aplicat al conjunt connex $K$, dona algun $\\xi\\in K$ tal que $f(\\xi)=c$. Els extrems $m$ i $M$ també pertanyen a $f(K)$; per tant, $[m,M]\\subseteq f(K)$ i resulta $f(K)=[m,M]$.",
+      "idees_clau": [
+        "Weierstrass garanteix i fa assolibles $m$ i $M$",
+        "la imatge queda continguda en $[m,M]$",
+        "la connexitat i el valor intermedi omplen tots els valors entre els extrems"
+      ],
+      "pista": "Un cop assolits els dos extrems, quina hipòtesi garanteix que també s'assoleixin tots els valors intermedis?",
+      "teoria": [
+        "T2.23",
+        "T2.24"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Per Weierstrass, m i M existeixen i s'atenyen. Com que la imatge contínua d'un connex és connexa, f(K) és un interval que conté m i M i està contingut en [m,M]; per tant, f(K)=[m,M].",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a5",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt tancat no buit i $f:K\\to\\mathbb{R}$ una funció contínua i fitada. Aleshores $f$ ateny un màxim i un mínim absoluts en $K$.",
+      "veredicte": "fals",
+      "concepte": "Extrems en tancats",
+      "trampa": "hipotesi_eliminada",
+      "contraexemple": "Prenem $K=[0,+\\infty)\\subseteq\\mathbb{R}$ i $f(x)=e^{-x}$. La funció és contínua i fitada, però no ateny el seu ínfim, que és $0$.",
+      "resolucio": "El conjunt $K=[0,+\\infty)$ és tancat i no buit, i $f(x)=e^{-x}$ és contínua en $K$. A més, $0<e^{-x}\\leq1$ per a tot $x\\in K$, de manera que $f$ és fitada i ateny el màxim $1$ en $x=0$. D'altra banda, $\\lim_{x\\to+\\infty}e^{-x}=0$, així que $\\inf_{x\\in K}f(x)=0$. Com que $e^{-x}>0$ per a tot $x\\in K$, aquest ínfim no s'ateny. Per tant, $f$ no té mínim absolut en $K$.",
+      "idees_clau": [
+        "$[0,+\\infty)$ és tancat però no compacte",
+        "$f(x)=e^{-x}$ és contínua i fitada",
+        "l'ínfim és $0$, però no s'ateny"
+      ],
+      "pista": "Quina part de la compacitat controla el comportament d'una funció al llarg de successions que s'allunyen indefinidament?",
+      "teoria": [
+        "T2.23"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Límit de la funció quan $x$ tendeix a infinit",
+          "tipus": "limit",
+          "expressio": "exp(-x)",
+          "variable": "x",
+          "punt": "oo",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Valor de la funció en l'origen",
+          "tipus": "igualtat",
+          "expressio": "exp(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: K=ℝ i f(x)=arctan(x). K és tancat i f és contínua i fitada, però ni π/2 ni −π/2 s'atenyen, de manera que no hi ha màxim ni mínim absoluts.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a6",
+      "enunciat": "Sigui $n\\geq1$ i sigui $f:\\mathbb{R}^n\\to\\mathbb{R}$ una funció contínua tal que, per a tot $A\\in\\mathbb{R}$, existeix $R>0$ amb la propietat que $\\|x\\|_2>R$ implica $f(x)>A$. Aleshores $f$ ateny un mínim absolut en $\\mathbb{R}^n$.",
+      "veredicte": "cert",
+      "concepte": "Funcions coercives",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "Apliquem la hipòtesi amb $A=f(0)$ i obtenim $R>0$ tal que $\\|x\\|_2>R$ implica $f(x)>f(0)$. La bola tancada $K=\\{x:\\|x\\|_2\\leq R\\}$ és compacta. Per Weierstrass, existeix $x^*\\in K$ que minimitza $f$ en $K$. Com que $0\\in K$, tenim $f(x^*)\\leq f(0)$. Si $x\\notin K$, aleshores $f(x)>f(0)\\geq f(x^*)$. Per tant, $x^*$ és un mínim absolut de $f$ en tot $\\mathbb{R}^n$.",
+      "idees_clau": [
+        "fora d'una bola prou gran, $f(x)>f(0)$",
+        "la bola tancada és compacta",
+        "Weierstrass dona un mínim dins la bola",
+        "cap punt exterior pot millorar aquest mínim"
+      ],
+      "pista": "Com pots reduir la cerca del mínim en tot $\\mathbb{R}^n$ a la cerca dins d'un conjunt compacte?",
+      "teoria": [
+        "T2.23"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "Prenent A=f(0), existeix R tal que f(x)>f(0) fora de la bola tancada de radi R. Per Weierstrass, f assoleix un mínim en aquesta bola, i aquest també és global perquè el seu valor és com a màxim f(0).",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a7",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt compacte no buit i $f:K\\to\\mathbb{R}$ una funció contínua tal que $f(x)\\neq0$ per a tot $x\\in K$. Aleshores existeix una constant $c>0$ tal que $|f(x)|\\geq c$ per a tot $x\\in K$.",
+      "veredicte": "cert",
+      "concepte": "Separació uniforme del zero",
+      "trampa": "cert_demostracio",
+      "contraexemple": "",
+      "resolucio": "La funció $g:K\\to\\mathbb{R}$ definida per $g(x)=|f(x)|$ és contínua. Pel teorema de Weierstrass, existeix $x_0\\in K$ tal que $g(x_0)=\\min_{x\\in K}g(x)$. Com que $f(x_0)\\neq0$, tenim $c:=g(x_0)=|f(x_0)|>0$. Per la definició de mínim, $|f(x)|=g(x)\\geq c$ per a tot $x\\in K$.",
+      "idees_clau": [
+        "$|f|$ és contínua",
+        "Weierstrass garanteix un mínim",
+        "el mínim és estrictament positiu perquè $f$ no s'anul·la"
+      ],
+      "pista": "Què proporciona el teorema de Weierstrass quan s'aplica a la funció $|f|$?",
+      "teoria": [
+        "T2.20",
+        "T2.23"
+      ],
+      "comprovacions": [],
+      "verificacio": {
+        "solucionador": "La funció |f| és contínua i, per Weierstrass, assoleix un mínim c en K. Com que f no s'anul·la en cap punt, aquest mínim satisfà c>0 i |f(x)|≥c per a tot x∈K.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    },
+    {
+      "id": "a8",
+      "enunciat": "Siguin $K\\subseteq\\mathbb{R}^n$ un conjunt compacte no buit i $F=(f_1,f_2):K\\to\\mathbb{R}^2$ una funció contínua. Aleshores existeixen $x_m,x_M\\in K$ tals que, per a tot $x\\in K$ i $j\\in\\{1,2\\}$, es compleix $f_j(x_m)\\leq f_j(x)\\leq f_j(x_M)$.",
+      "veredicte": "fals",
+      "concepte": "Extrems vectorials",
+      "trampa": "generalitzacio",
+      "contraexemple": "Prenem $K=[0,1]$ i $F(x)=(x,1-x)$. Els màxims de les dues components s'assoleixen en punts diferents.",
+      "resolucio": "El conjunt $K=[0,1]$ és compacte i no buit, i $F(x)=(x,1-x)$ és contínua. Si existís $x_M\\in K$ que maximitzés simultàniament les dues components, de $f_1(x_M)\\geq f_1(1)$ obtindríem $x_M\\geq1$ i, per tant, $x_M=1$. En canvi, de $f_2(x_M)\\geq f_2(0)$ obtindríem $1-x_M\\geq1$ i, per tant, $x_M=0$. Això és contradictori. Cada component ateny els seus extrems, però no necessàriament en un mateix punt.",
+      "idees_clau": [
+        "les components $x$ i $1-x$ són contínues",
+        "la primera component es maximitza en $x=1$",
+        "la segona component es maximitza en $x=0$"
+      ],
+      "pista": "Quins punts dona el teorema de Weierstrass aplicat a $f_1$, i quins aplicat a $f_2$?",
+      "teoria": [
+        "T2.21",
+        "T2.23"
+      ],
+      "comprovacions": [
+        {
+          "descripcio": "Segona component en $x=1$",
+          "tipus": "igualtat",
+          "expressio": "1-(1)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "0",
+          "estat": "ok",
+          "calculat": "0",
+          "detall": ""
+        },
+        {
+          "descripcio": "Segona component en $x=0$",
+          "tipus": "igualtat",
+          "expressio": "1-(0)",
+          "variable": "",
+          "punt": "",
+          "costat": "ambdos",
+          "valor": "1",
+          "estat": "ok",
+          "calculat": "1",
+          "detall": ""
+        }
+      ],
+      "verificacio": {
+        "solucionador": "Contraexemple: K=[0,1] i F(x)=(x,1−x). Un mínim simultani exigiria x_m=0 per a la primera component i x_m=1 per a la segona, cosa impossible.",
+        "confianca": "alta",
+        "ronda": 1
+      }
+    }
+  ],
+  "verificacio": {
+    "rondes": [
+      {
+        "ronda": 1,
+        "demanades": 5,
+        "rebudes": 5,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 34639,
+          "input_tokens": 12237,
+          "output_tokens": 4508,
+          "cached_tokens": 0
+        },
+        "rebutjades": [
+          {
+            "enunciat": "Tota funció contínua $f:\\mathbb{R}\\to\\mathbb{R}$ és uniformement contínua.",
+            "motius": [
+              "auditoria: la pista revela la resposta: La pista no és neutra: la referència explícita als quadrats de nombres grans revela essencialment el contraexemple $f(x)=x^2$ emprat en la resolució."
+            ]
+          }
+        ],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 5082,
+          "input_tokens": 10657,
+          "output_tokens": 661,
+          "cached_tokens": 0
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5920,
+          "input_tokens": 11886,
+          "output_tokens": 599,
+          "cached_tokens": 0
+        },
+        "acceptades_total": 4
+      },
+      {
+        "ronda": 2,
+        "demanades": 4,
+        "rebudes": 4,
+        "generacio": {
+          "model": "lamb_assistant.392",
+          "latency_ms": 28118,
+          "input_tokens": 12699,
+          "output_tokens": 3875,
+          "cached_tokens": 12075
+        },
+        "rebutjades": [],
+        "solucionador": {
+          "model": "lamb_assistant.393",
+          "latency_ms": 7395,
+          "input_tokens": 10742,
+          "output_tokens": 795,
+          "cached_tokens": 10252
+        },
+        "auditoria": {
+          "model": "lamb_assistant.394",
+          "latency_ms": 5225,
+          "input_tokens": 11757,
+          "output_tokens": 482,
+          "cached_tokens": 10280
+        },
+        "acceptades_total": 8
+      }
+    ]
+  },
+  "creat": 1798426947.0066397
+}

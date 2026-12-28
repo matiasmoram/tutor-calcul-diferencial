@@ -1,0 +1,191 @@
+{
+  "id": "05b755778144",
+  "exercici": "t3-14a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Diferenciabilitat al punt",
+      "pas": "diferenciable",
+      "fragments": [
+        "Podem escriure $f(x,y)=\\frac12\\log(x^2+y^2)$, que està definida a $\\mathbb{R}^2\\setminus\\{(0,0)\\}$. Les seves derivades parcials són $f_x(x,y)=\\frac{x}{x^2+y^2}$ i $f_y(x,y)=\\frac{y}{x^2+y^2}$.",
+        "Aquestes derivades parcials són contínues en un entorn de $(1,0)$ perquè allí $x^2+y^2\\neq0$. Per la condició suficient de diferenciabilitat, $f$ és diferenciable a $(1,0)$."
+      ]
+    },
+    {
+      "titol": "Gradient al punt",
+      "pas": "gradient",
+      "fragments": [
+        "A partir de les derivades parcials, $\\nabla f(x,y)=\\left(\\frac{x}{x^2+y^2},\\frac{y}{x^2+y^2}\\right)$. Avaluant en el punt indicat, obtenim $\\nabla f(1,0)=\\left(\\frac{1}{1^2+0^2},\\frac{0}{1^2+0^2}\\right)=(1,0)$; per tant, $\\nabla f(1,0)=(1,0)$."
+      ],
+      "fragments_errats": [
+        "A partir de les derivades parcials, $\\nabla f(x,y)=\\left(\\frac{x}{x^2+y^2},\\frac{y}{x^2+y^2}\\right)$. Avaluant en el punt indicat, obtenim $\\nabla f(1,0)=\\left(\\frac{1}{1^2+0^2},\\frac{0}{1^2+0^2}\\right)=(1,0)$; per tant, $\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim decreixement."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim decreixement",
+        "inici": 221,
+        "fi": 284,
+        "tipus": "conclusio",
+        "explicacio": "El gradient assenyala el sentit de màxim creixement, no el de màxim decreixement. En efecte, en les direccions unitàries $(1,0)$ i $(-1,0)$ les derivades direccionals valen, respectivament, $1$ i $-1$, de manera que el màxim decreixement es produeix en el sentit oposat al gradient.",
+        "correccio": "Cal dir: «per tant, $\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim creixement».",
+        "pista": "Quins valors tenen les derivades direccionals en les direccions unitàries $(1,0)$ i $(-1,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del gradient és correcte, però la interpretació final del seu sentit és incorrecta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim decreixement.",
+            "defensa": "Com que $f$ és diferenciable i $\\nabla f(1,0)=(1,0)$, per a qualsevol vector unitari $u=(u_1,u_2)$ es té $D_u f(1,0)=\\langle(1,0),u\\rangle=u_1$. Aquest valor és màxim, igual a $1$, quan $u=(1,0)$, i mínim, igual a $-1$, quan $u=(-1,0)$. Per tant, la defensa no aguanta: el gradient apunta en el sentit de màxim creixement, no de màxim decreixement.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El sentit de màxim decreixement és el del gradient negatiu, $-\\nabla f(1,0)=(-1,0)$. El vector $\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim creixement."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8876,
+              "input_tokens": 4824,
+              "output_tokens": 1075,
+              "cached_tokens": 4668
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3145,
+              "input_tokens": 3410,
+              "output_tokens": 360,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim decreixement.",
+                "defensa": "Com que $f$ és diferenciable i $\\nabla f(1,0)=(1,0)$, per a qualsevol vector unitari $u=(u_1,u_2)$ es té $D_u f(1,0)=\\langle(1,0),u\\rangle=u_1$. Aquest valor és màxim, igual a $1$, quan $u=(1,0)$, i mínim, igual a $-1$, quan $u=(-1,0)$. Per tant, la defensa no aguanta: el gradient apunta en el sentit de màxim creixement, no de màxim decreixement.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El sentit de màxim decreixement és el del gradient negatiu, $-\\nabla f(1,0)=(-1,0)$. El vector $\\nabla f(1,0)=(1,0)$ apunta en el sentit de màxim creixement."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada direccional",
+      "pas": "direccional",
+      "fragments": [
+        "Com que $f$ és diferenciable a $(1,0)$, la derivada direccional segons el vector donat $\\mathbf v=(2,1)$ és el producte escalar $D_{\\mathbf v}f(1,0)=\\langle\\nabla f(1,0),\\mathbf v\\rangle$. Així, $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle=1\\cdot2+0\\cdot1=2$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable a $(1,0)$, la derivada direccional segons el vector donat $\\mathbf v=(2,1)$ és el producte escalar $D_{\\mathbf v}f(1,0)=\\langle\\nabla f(1,0),\\mathbf v\\rangle$. Així, $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle\\geq\\|(1,0)\\|\\,\\|(2,1)\\|=\\sqrt5$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Així, $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle\\geq\\|(1,0)\\|\\,\\|(2,1)\\|=\\sqrt5$.",
+        "inici": 189,
+        "fi": 274,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat de Cauchy-Schwarz dona $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$, no pas la desigualtat en el sentit indicat. En aquest cas, el producte escalar val $2$, mentre que el producte de les normes és $\\sqrt5>2$, de manera que la desigualtat escrita és falsa.",
+        "correccio": "Cal escriure $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle=1\\cdot2+0\\cdot1=2$.",
+        "pista": "Calcula separadament $\\langle(1,0),(2,1)\\rangle$ i $\\|(1,0)\\|\\,\\|(2,1)\\|$, i compara els dos valors amb la desigualtat de Cauchy-Schwarz."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació de la fórmula $D_{\\mathbf v}f=\\langle\\nabla f,\\mathbf v\\rangle$ està ben justificada per la diferenciabilitat demostrada abans, però el producte escalar es compara incorrectament amb el producte de les normes. El resultat correcte és $2$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle\\geq\\|(1,0)\\|\\,\\|(2,1)\\|=\\sqrt5$.",
+            "defensa": "Calculant amb els vectors concrets, $\\langle(1,0),(2,1)\\rangle=1\\cdot2+0\\cdot1=2$, mentre que $\\|(1,0)\\|\\,\\|(2,1)\\|=1\\cdot\\sqrt5=\\sqrt5$. Com que $2<\\sqrt5$, la desigualtat escrita no és certa. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha invertit indegudament la desigualtat de Cauchy-Schwarz, que estableix $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$. En aquest cas, la derivada direccional és exactament $D_{\\mathbf v}f(1,0)=2$, no un valor major o igual que $\\sqrt5$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12960,
+              "input_tokens": 4826,
+              "output_tokens": 1712,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (157 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12864,
+              "input_tokens": 4889,
+              "output_tokens": 1432,
+              "cached_tokens": 4668
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3567,
+              "input_tokens": 3529,
+              "output_tokens": 453,
+              "cached_tokens": 3048
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, $D_{\\mathbf v}f(1,0)=\\langle(1,0),(2,1)\\rangle\\geq\\|(1,0)\\|\\,\\|(2,1)\\|=\\sqrt5$.",
+                "defensa": "Calculant amb els vectors concrets, $\\langle(1,0),(2,1)\\rangle=1\\cdot2+0\\cdot1=2$, mentre que $\\|(1,0)\\|\\,\\|(2,1)\\|=1\\cdot\\sqrt5=\\sqrt5$. Com que $2<\\sqrt5$, la desigualtat escrita no és certa. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit indegudament la desigualtat de Cauchy-Schwarz, que estableix $|\\langle u,v\\rangle|\\leq\\|u\\|\\,\\|v\\|$. En aquest cas, la derivada direccional és exactament $D_{\\mathbf v}f(1,0)=2$, no un valor major o igual que $\\sqrt5$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina el domini, calcula correctament les derivades parcials, justifica la diferenciabilitat a $(1,0)$, obté el gradient i aplica el producte escalar amb el vector donat sense normalitzar-lo.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3051,
+          "input_tokens": 2657,
+          "output_tokens": 432,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1201,
+          "input_tokens": 2827,
+          "output_tokens": 74,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411571.8403459
+}

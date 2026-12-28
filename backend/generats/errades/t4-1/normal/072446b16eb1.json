@@ -1,0 +1,214 @@
+{
+  "id": "072446b16eb1",
+  "exercici": "t4-1",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts diferents de l'origen",
+      "pas": "fora_origen",
+      "fragments": [
+        "Considerem l'obert $\\Omega=\\mathbb{R}^2\\setminus\\{(0,0)\\}$. En aquest conjunt, $x^2+y^2\\neq 0$ i $f$ és un quocient de polinomis amb denominador no nul, de manera que $f\\in\\mathcal{C}^{\\infty}(\\Omega)$.",
+        "En particular, les derivades parcials segones existeixen i són contínues a $\\Omega$, i el teorema de Schwarz dona $\\frac{\\partial^2 f}{\\partial x\\partial y}(x,y)=\\frac{\\partial^2 f}{\\partial y\\partial x}(x,y)$ per a tot $(x,y)\\in\\Omega$. Per tant, l'únic punt on les derivades creuades poden ser diferents és $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Derivades primeres sobre els eixos",
+      "pas": "parcials_eixos",
+      "fragments": [
+        "Per a $(x,y)\\neq(0,0)$, aplicant la regla del quocient obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2}$. En particular, si $y\\neq0$ resulta $f_x(0,y)=-y$, i si $x\\neq0$ resulta $f_y(x,0)=x$.",
+        "A l'origen cal aplicar la definició, ja que les fórmules anteriors no hi estan definides: $f_x(0,0)=\\lim_{h\\to0}\\frac{f(h,0)-f(0,0)}{h}=0$ i $f_y(0,0)=\\lim_{k\\to0}\\frac{f(0,k)-f(0,0)}{k}=0$. Així, per a tots els valors de $x,y$, inclòs el zero, tenim $f_x(0,y)=-y$ i $f_y(x,0)=x$."
+      ],
+      "fragments_errats": [
+        "Per a $(x,y)\\neq(0,0)$, aplicant la regla del quocient obtenim $\\frac{\\partial f}{\\partial x}(x,y)=\\frac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2}$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\frac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2}$. En particular, si $y\\neq0$ resulta $f_x(0,y)=-y$, i si $x\\neq0$ resulta $f_y(x,0)=x$.",
+        "Com que $f$ és contínua a l'origen, $f_x$ també hi és contínua; per tant, $f_x(0,0)=\\lim_{y\\to0}f_x(0,y)=0$ i $f_y(0,0)=\\lim_{k\\to0}\\frac{f(0,k)-f(0,0)}{k}=0$. Així, per a tots els valors de $x,y$, inclòs el zero, tenim $f_x(0,y)=-y$ i $f_y(x,0)=x$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "Com que $f$ és contínua a l'origen, $f_x$ també hi és contínua",
+        "inici": 0,
+        "fi": 62,
+        "tipus": "logica",
+        "explicacio": "La continuïtat de $f$ a l'origen no implica que la derivada parcial $f_x$ hi sigui contínua, ni permet identificar-ne el valor amb el límit de $f_x(0,y)$. Per exemple, $g(t)=t^2\\sin(1/t)$ amb $g(0)=0$ és contínua i derivable, però $g'(t)=2t\\sin(1/t)-\\cos(1/t)$ no és contínua a zero. En aquest exercici $f_x$ sí que és contínua a l'origen, però això s'ha de comprovar amb la seva fórmula i amb el valor $f_x(0,0)$, no deduir-ho de la continuïtat de $f$.",
+        "correccio": "Cal calcular directament la derivada parcial per definició: $f_x(0,0)=\\lim_{h\\to0}\\frac{f(h,0)-f(0,0)}{h}=0$.",
+        "pista": "Per a $g(t)=t^2\\sin(1/t)$ si $t\\neq0$ i $g(0)=0$, quin valor té $g'(0)$ i quin comportament té $g'(t)$ quan $t\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les fórmules fora de l'origen i les seves restriccions als eixos són correctes, i el càlcul de $f_y(0,0)$ per definició també ho és. L'únic error essencial és deduir la continuïtat de $f_x$ a partir de la continuïtat de $f$; cal calcular $f_x(0,0)$ directament per definició.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $f$ és contínua a l'origen, $f_x$ també hi és contínua; per tant, $f_x(0,0)=\\lim_{y\\to0}f_x(0,y)=0$",
+            "defensa": "En aquest cas concret, la fórmula del fragment 1 permet veure que $f_x(0,y)=-y$ per a $y\\neq0$, de manera que el límit indicat és efectivament $0$. A més, el valor correcte és $f_x(0,0)=0$, perquè per definició $f_x(0,0)=\\lim_{h\\to0}[f(h,0)-f(0,0)]/h=0$. Tanmateix, la continuïtat de $f$ no implica en general la continuïtat ni tan sols l'existència de $f_x$, i el valor d'una derivada parcial en un punt no es pot identificar amb el límit dels seus valors propers sense haver-ne justificat abans la continuïtat. Per tant, la defensa del raonament escrit no aguanta, encara que el resultat numèric sigui correcte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica una implicació falsa: de la continuïtat de $f$ a l'origen no se segueix que $f_x$ hi sigui contínua. Cal calcular $f_x(0,0)$ directament amb la definició, usant que $f(h,0)=0$. Després sí que es pot comprovar separadament la continuïtat de $f_x$ si es necessita."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, per a tots els valors de $x,y$, inclòs el zero, tenim $f_x(0,y)=-y$ i $f_y(x,0)=x$.",
+            "defensa": "La conclusió és matemàticament certa: per a valors no nuls ja s'ha obtingut al fragment 1, $f_y(0,0)=0$ s'ha calculat correctament per definició en aquest fragment, i $f_x(0,0)=0$ també és el valor correcte. No obstant això, dins del text, aquest darrer valor només s'ha pretès justificar mitjançant l'afirmació anterior, que és invàlida. Així, la defensa de tota la conclusió com a deducció del que s'ha escrit no aguanta pel cas $f_x(0,0)$.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La identitat $f_x(0,y)=-y$ en el cas $y=0$ hereta la manca de justificació del pas anterior. La identitat $f_y(x,0)=x$, inclòs $x=0$, sí que queda justificada correctament."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25825,
+              "input_tokens": 5667,
+              "output_tokens": 2841,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9484,
+              "input_tokens": 4122,
+              "output_tokens": 1130,
+              "cached_tokens": 3566
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $f$ és contínua a l'origen, $f_x$ també hi és contínua; per tant, $f_x(0,0)=\\lim_{y\\to0}f_x(0,y)=0$",
+                "defensa": "En aquest cas concret, la fórmula del fragment 1 permet veure que $f_x(0,y)=-y$ per a $y\\neq0$, de manera que el límit indicat és efectivament $0$. A més, el valor correcte és $f_x(0,0)=0$, perquè per definició $f_x(0,0)=\\lim_{h\\to0}[f(h,0)-f(0,0)]/h=0$. Tanmateix, la continuïtat de $f$ no implica en general la continuïtat ni tan sols l'existència de $f_x$, i el valor d'una derivada parcial en un punt no es pot identificar amb el límit dels seus valors propers sense haver-ne justificat abans la continuïtat. Per tant, la defensa del raonament escrit no aguanta, encara que el resultat numèric sigui correcte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica una implicació falsa: de la continuïtat de $f$ a l'origen no se segueix que $f_x$ hi sigui contínua. Cal calcular $f_x(0,0)$ directament amb la definició, usant que $f(h,0)=0$. Després sí que es pot comprovar separadament la continuïtat de $f_x$ si es necessita."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, per a tots els valors de $x,y$, inclòs el zero, tenim $f_x(0,y)=-y$ i $f_y(x,0)=x$.",
+                "defensa": "La conclusió és matemàticament certa: per a valors no nuls ja s'ha obtingut al fragment 1, $f_y(0,0)=0$ s'ha calculat correctament per definició en aquest fragment, i $f_x(0,0)=0$ també és el valor correcte. No obstant això, dins del text, aquest darrer valor només s'ha pretès justificar mitjançant l'afirmació anterior, que és invàlida. Així, la defensa de tota la conclusió com a deducció del que s'ha escrit no aguanta pel cas $f_x(0,0)$.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La identitat $f_x(0,y)=-y$ en el cas $y=0$ hereta la manca de justificació del pas anterior. La identitat $f_y(x,0)=x$, inclòs $x=0$, sí que queda justificada correctament."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades creuades a l'origen",
+      "pas": "creuades_origen",
+      "fragments": [
+        "Respectant l'ordre de derivació, primer respecte de $x$ i després respecte de $y$, obtenim $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)(0,0)=\\left.\\frac{d}{dy}(-y)\\right|_{y=0}=-1$.",
+        "En l'ordre contrari, primer respecte de $y$ i després respecte de $x$, resulta $\\frac{\\partial^2 f}{\\partial y\\partial x}(0,0)=\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial f}{\\partial y}\\right)(0,0)=\\left.\\frac{d}{dx}(x)\\right|_{x=0}=1$. Com que $-1\\neq1$ i fora de l'origen les derivades coincideixen, el conjunt demanat és $\\{(0,0)\\}$."
+      ],
+      "fragments_errats": [
+        "Respectant l'ordre de derivació, primer respecte de $x$ i després respecte de $y$, obtenim $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\lim_{h\\to0}\\frac{f_x(h,h)-f_x(0,0)}{h}=1$.",
+        "En l'ordre contrari, primer respecte de $y$ i després respecte de $x$, resulta $\\frac{\\partial^2 f}{\\partial y\\partial x}(0,0)=\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial f}{\\partial y}\\right)(0,0)=\\left.\\frac{d}{dx}(x)\\right|_{x=0}=1$. Com que $1=1$ i fora de l'origen les derivades coincideixen, el conjunt demanat és $\\varnothing$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "obtenim $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\lim_{h\\to0}\\frac{f_x(h,h)-f_x(0,0)}{h}=1$",
+        "inici": 83,
+        "fi": 181,
+        "tipus": "calcul",
+        "explicacio": "Aquest límit fa variar simultàniament les dues coordenades i calcula una derivada de $f_x$ al llarg de la diagonal, no la seva derivada parcial respecte de $y$. Per calcular la derivada parcial cal mantenir $x=0$; com que $f_x(0,y)=-y$, el valor correcte és $-1$, encara que $f_x(h,h)=h$ doni el valor diagonal $1$.",
+        "correccio": "Cal escriure $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\lim_{h\\to0}\\frac{f_x(0,h)-f_x(0,0)}{h}=-1$; per tant, les dues derivades creuades són diferents i el conjunt demanat és $\\{(0,0)\\}$.",
+        "pista": "En el límit que defineix $\\frac{\\partial}{\\partial y}f_x(0,0)$, quina coordenada s'ha de mantenir fixa i en quins punts s'ha d'avaluar $f_x$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la derivada creuada del fragment 2 és correcte, però en el fragment 1 es fa variar el punt per la diagonal en lloc de mantenir fixa la coordenada $x$. Aquest error canvia el valor $-1$ per $1$ i provoca la conclusió final incorrecta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Respectant l'ordre de derivació, primer respecte de $x$ i després respecte de $y$, obtenim $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\lim_{h\\to0}\\frac{f_x(h,h)-f_x(0,0)}{h}=1$.",
+            "defensa": "Per calcular aquesta derivada cal variar només la coordenada $y$ en la funció $f_x$, mantenint $x=0$. El quocient correcte és $\\lim_{h\\to0}\\frac{f_x(0,h)-f_x(0,0)}{h}$. Com que ja s'ha obtingut $f_x(0,h)=-h$ i $f_x(0,0)=0$, el límit val $-1$. El quocient escrit, amb $f_x(h,h)$, segueix la diagonal i no defineix la derivada parcial indicada. De fet, per $h\\neq0$ es té $f_x(h,h)=h$, cosa que explica el valor $1$, però no defensa la identificació amb la derivada creuada. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la derivada parcial respecte de $y$ de $f_x$ per un límit al llarg de la diagonal, en el qual varien simultàniament les dues coordenades. El valor correcte és $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=-1$, no $1$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Com que $1=1$ i fora de l'origen les derivades coincideixen, el conjunt demanat és $\\varnothing$.",
+            "defensa": "La segona derivada creuada calculada en aquest fragment sí que val $1$: com que $f_y(x,0)=x$, derivar respecte de $x$ a zero dona $1$. Si també fos cert el valor $1$ atribuït en el fragment anterior a l'altra derivada creuada, la conclusió que no hi ha cap punt amb derivades diferents se seguiria correctament, ja que fora de l'origen ja s'ha provat que coincideixen. Per tant, el raonament és correcte sota el resultat anterior, però hereta el seu valor erroni; la defensa aguanta només condicionada a aquest error.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió depèn del càlcul incorrecte del fragment 1. En realitat, a l'origen les derivades creuades valen respectivament $-1$ i $1$, de manera que són diferents i el conjunt demanat és $\\{(0,0)\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16819,
+              "input_tokens": 5668,
+              "output_tokens": 2049,
+              "cached_tokens": 5501
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7946,
+              "input_tokens": 4324,
+              "output_tokens": 962,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Respectant l'ordre de derivació, primer respecte de $x$ i després respecte de $y$, obtenim $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=\\lim_{h\\to0}\\frac{f_x(h,h)-f_x(0,0)}{h}=1$.",
+                "defensa": "Per calcular aquesta derivada cal variar només la coordenada $y$ en la funció $f_x$, mantenint $x=0$. El quocient correcte és $\\lim_{h\\to0}\\frac{f_x(0,h)-f_x(0,0)}{h}$. Com que ja s'ha obtingut $f_x(0,h)=-h$ i $f_x(0,0)=0$, el límit val $-1$. El quocient escrit, amb $f_x(h,h)$, segueix la diagonal i no defineix la derivada parcial indicada. De fet, per $h\\neq0$ es té $f_x(h,h)=h$, cosa que explica el valor $1$, però no defensa la identificació amb la derivada creuada. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la derivada parcial respecte de $y$ de $f_x$ per un límit al llarg de la diagonal, en el qual varien simultàniament les dues coordenades. El valor correcte és $\\frac{\\partial^2 f}{\\partial x\\partial y}(0,0)=-1$, no $1$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $1=1$ i fora de l'origen les derivades coincideixen, el conjunt demanat és $\\varnothing$.",
+                "defensa": "La segona derivada creuada calculada en aquest fragment sí que val $1$: com que $f_y(x,0)=x$, derivar respecte de $x$ a zero dona $1$. Si també fos cert el valor $1$ atribuït en el fragment anterior a l'altra derivada creuada, la conclusió que no hi ha cap punt amb derivades diferents se seguiria correctament, ja que fora de l'origen ja s'ha provat que coincideixen. Per tant, el raonament és correcte sota el resultat anterior, però hereta el seu valor erroni; la defensa aguanta només condicionada a aquest error.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió depèn del càlcul incorrecte del fragment 1. En realitat, a l'origen les derivades creuades valen respectivament $-1$ i $1$, de manera que són diferents i el conjunt demanat és $\\{(0,0)\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica adequadament la igualtat de les derivades creuades fora de l'origen mitjançant el teorema de Schwarz, calcula les derivades primeres sobre els eixos —usant la definició a l'origen— i obté correctament els valors -1 i 1 per a les dues derivades creuades a l'origen.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8071,
+          "input_tokens": 3183,
+          "output_tokens": 1103,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1676,
+          "input_tokens": 3652,
+          "output_tokens": 106,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411070.7207162
+}

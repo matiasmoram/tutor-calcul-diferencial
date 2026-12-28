@@ -1,0 +1,203 @@
+{
+  "id": "9bead03f0c08",
+  "exercici": "t2-15a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Triar el criteri",
+      "pas": "criteri",
+      "fragments": [
+        "Com que $A\\subseteq\\mathbb{R}^4$, podem aplicar el teorema de Heine-Borel, segons el qual un subconjunt de $\\mathbb{R}^4$ és compacte si i només si és tancat i fitat. Per tant, cal comprovar que $A$ té aquestes dues propietats."
+      ]
+    },
+    {
+      "titol": "$A$ és tancat",
+      "pas": "tancat",
+      "fragments": [
+        "Les funcions $2x^2+y^2-z^2$, $y^2+2z^2$, $|z|$ i $|t|$ són contínues a $\\mathbb{R}^4$, perquè s'obtenen mitjançant operacions entre funcions contínues.",
+        "Podem escriure la igualtat $2x^2+y^2-z^2=2$ com les dues desigualtats $2x^2+y^2-z^2\\geq 2$ i $2\\geq 2x^2+y^2-z^2$. Així, pel corol·lari de les desigualtats entre funcions contínues, els quatre conjunts definits per aquestes dues condicions, per $10\\geq y^2+2z^2$ i per $|z|\\geq |t|$ són tancats.",
+        "El conjunt $A$ és la intersecció d'aquests quatre conjunts, i una intersecció de conjunts tancats és tancada. Per tant, $A$ és tancat."
+      ]
+    },
+    {
+      "titol": "$A$ és fitat",
+      "pas": "fitat",
+      "fragments": [
+        "Si $(x,y,z,t)\\in A$, de $y^2+2z^2\\leq 10$ i del fet que els dos sumands són no negatius obtenim $y^2\\leq 10$ i $2z^2\\leq 10$, és a dir, $z^2\\leq 5$.",
+        "La condició $|t|\\leq |z|$ implica $t^2\\leq z^2\\leq 5$. A més, de $2x^2+y^2-z^2=2$ deduïm $2x^2=2-y^2+z^2\\leq 2+5=7$, i per tant $x^2\\leq \\frac{7}{2}$.",
+        "En conseqüència, $\\|(x,y,z,t)\\|^2=x^2+y^2+z^2+t^2\\leq \\frac{7}{2}+10+5+5=\\frac{47}{2}$. Així, $A\\subseteq B_{\\sqrt{47/2}+1}(0)$ i, per tant, $A$ és fitat."
+      ],
+      "fragments_errats": [
+        "Si $(x,y,z,t)\\in A$, de $y^2+2z^2\\leq 10$ i del fet que els dos sumands són no negatius obtenim $y^2\\leq 10$ i $2z^2\\leq 10$, és a dir, $z^2\\leq 5$.",
+        "La condició $|t|\\leq |z|$ implica $0\\leq t\\leq z\\leq \\sqrt{5}$, i per tant $t^2\\leq z^2\\leq 5$. A més, de $2x^2+y^2-z^2=2$ deduïm $2x^2=2-y^2+z^2\\leq 2+5=7$, i per tant $x^2\\leq \\frac{7}{2}$.",
+        "En conseqüència, $\\|(x,y,z,t)\\|^2=x^2+y^2+z^2+t^2\\leq \\frac{7}{2}+10+5+5=\\frac{47}{2}$. Així, $A\\subseteq B_{\\sqrt{47/2}+1}(0)$ i, per tant, $A$ és fitat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$|t|\\leq |z|$ implica $0\\leq t\\leq z\\leq \\sqrt{5}$",
+        "inici": 12,
+        "fi": 62,
+        "tipus": "logica",
+        "explicacio": "La desigualtat entre valors absoluts no determina ni el signe de $t$ ni el de $z$. Per exemple, $(\\sqrt{3/2},0,1,-1)\\in A$, perquè compleix les tres condicions de l'enunciat, però no compleix $0\\leq t$.",
+        "correccio": "Cal dir directament que $|t|\\leq |z|$ implica $t^2\\leq z^2\\leq 5$.",
+        "pista": "Comprova una per una les condicions que defineixen $A$ per al punt $(\\sqrt{3/2},0,1,-1)$ i compara després els signes de $t$ i $z$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració de la fitació és correcta en essència i arriba a una bola que conté $A$. L'únic error és la cadena d'ordre amb signe del fragment 2; substituint-la per $|t|\\leq|z|\\leq\\sqrt{5}$, la resta del raonament queda correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La condició $|t|\\leq |z|$ implica $0\\leq t\\leq z\\leq \\sqrt{5}$",
+            "defensa": "La desigualtat $|t|\\leq |z|$ només compara els valors absoluts i no força que $t$ ni $z$ siguin no negatius, ni tampoc que $t\\leq z$. Per exemple, $(\\sqrt{3/2},0,-1,-1)\\in A$: compleix $2x^2+y^2-z^2=2$, $y^2+2z^2=2\\leq10$ i $|t|=|z|$, però no compleix $0\\leq t$ ni $0\\leq z$. La defensa no aguanta. Tanmateix, la conclusió posterior $t^2\\leq z^2\\leq5$ sí que és correcta, perquè es dedueix directament de $|t|\\leq|z|$ elevant al quadrat.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'introdueixen injustificadament signes positius i un ordre entre $t$ i $z$. El pas correcte és $|t|\\leq|z|\\leq\\sqrt{5}$, o directament $t^2\\leq z^2\\leq5$. L'error no afecta la fita final, ja que aquesta desigualtat quadràtica és igualment vàlida."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32120,
+              "input_tokens": 5199,
+              "output_tokens": 3935,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6138,
+              "input_tokens": 3858,
+              "output_tokens": 670,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La condició $|t|\\leq |z|$ implica $0\\leq t\\leq z\\leq \\sqrt{5}$",
+                "defensa": "La desigualtat $|t|\\leq |z|$ només compara els valors absoluts i no força que $t$ ni $z$ siguin no negatius, ni tampoc que $t\\leq z$. Per exemple, $(\\sqrt{3/2},0,-1,-1)\\in A$: compleix $2x^2+y^2-z^2=2$, $y^2+2z^2=2\\leq10$ i $|t|=|z|$, però no compleix $0\\leq t$ ni $0\\leq z$. La defensa no aguanta. Tanmateix, la conclusió posterior $t^2\\leq z^2\\leq5$ sí que és correcta, perquè es dedueix directament de $|t|\\leq|z|$ elevant al quadrat.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'introdueixen injustificadament signes positius i un ordre entre $t$ i $z$. El pas correcte és $|t|\\leq|z|\\leq\\sqrt{5}$, o directament $t^2\\leq z^2\\leq5$. L'error no afecta la fita final, ja que aquesta desigualtat quadràtica és igualment vàlida."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "Hem provat que $A$ és tancat i fitat a $\\mathbb{R}^4$. Per tant, pel teorema de Heine-Borel, $A$ és compacte."
+      ],
+      "fragments_errats": [
+        "Hem provat que $A$ és tancat i fitat a $\\mathbb{R}^4$. Per tant, pel teorema de Heine-Borel, $A$ és compacte i convex."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "$A$ és compacte i convex.",
+        "inici": 93,
+        "fi": 118,
+        "tipus": "conclusio",
+        "explicacio": "La convexitat no se segueix del teorema de Heine-Borel i, de fet, és falsa. Els punts $(1,0,0,0)$ i $(-1,0,0,0)$ pertanyen a $A$, però el seu punt mitjà $(0,0,0,0)$ no compleix $2x^2+y^2-z^2=2$.",
+        "correccio": "La conclusió correcta és: «Per tant, pel teorema de Heine-Borel, $A$ és compacte.»",
+        "pista": "Què obtens en comprovar les condicions que defineixen $A$ per als punts $(1,0,0,0)$, $(-1,0,0,0)$ i el seu punt mitjà?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La compacitat queda correctament establerta per Heine-Borel, però cal eliminar l'afirmació que $A$ és convex, perquè és falsa.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per tant, pel teorema de Heine-Borel, $A$ és compacte i convex.",
+            "defensa": "De ser tancat i fitat a $\\mathbb{R}^4$, Heine-Borel permet concloure que $A$ és compacte, però no que sigui convex. De fet, $(1,0,0,0)$ i $(-1,0,0,0)$ pertanyen a $A$, ja que satisfan totes les condicions, mentre que el seu punt mitjà $(0,0,0,0)$ no hi pertany perquè $2\\cdot0^2+0^2-0^2\\neq2$. Per tant, la defensa de la convexitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió de compacitat és correcta, però la convexitat ni es dedueix del teorema de Heine-Borel ni és certa en aquest cas. Els punts $(1,0,0,0)$ i $(-1,0,0,0)$ són a $A$, però el seu punt mitjà no hi és; així doncs, $A$ no és convex."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11286,
+              "input_tokens": 5189,
+              "output_tokens": 1283,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (63 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9799,
+              "input_tokens": 5252,
+              "output_tokens": 1073,
+              "cached_tokens": 5034
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4133,
+              "input_tokens": 3873,
+              "output_tokens": 444,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per tant, pel teorema de Heine-Borel, $A$ és compacte i convex.",
+                "defensa": "De ser tancat i fitat a $\\mathbb{R}^4$, Heine-Borel permet concloure que $A$ és compacte, però no que sigui convex. De fet, $(1,0,0,0)$ i $(-1,0,0,0)$ pertanyen a $A$, ja que satisfan totes les condicions, mentre que el seu punt mitjà $(0,0,0,0)$ no hi pertany perquè $2\\cdot0^2+0^2-0^2\\neq2$. Per tant, la defensa de la convexitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió de compacitat és correcta, però la convexitat ni es dedueix del teorema de Heine-Borel ni és certa en aquest cas. Els punts $(1,0,0,0)$ i $(-1,0,0,0)$ són a $A$, però el seu punt mitjà no hi és; així doncs, $A$ no és convex."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica que $A$ és tancat mitjançant la continuïtat de les funcions i la intersecció de quatre conjunts tancats; després obté fites vàlides per a totes les coordenades i conclou que $A$ és fitat. Finalment, aplica correctament el teorema de Heine-Borel.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6189,
+          "input_tokens": 2780,
+          "output_tokens": 876,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1699,
+          "input_tokens": 3194,
+          "output_tokens": 103,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412052.4513638
+}

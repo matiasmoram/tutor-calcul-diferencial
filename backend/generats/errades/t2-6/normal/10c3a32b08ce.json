@@ -1,0 +1,226 @@
+{
+  "id": "10c3a32b08ce",
+  "exercici": "t2-6",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Restricció a les rectes per l'origen",
+      "pas": "rectes",
+      "fragments": [
+        "A la recta vertical $x=0$, la condició $0<y<x^2$ esdevé $0<y<0$, que és impossible; per tant, $f(0,y)=1$. Igualment, sobre $y=0$ no es compleix $0<0$, de manera que $f(x,0)=1$.",
+        "Considerem ara una recta $y=mx$ amb $m>0$. Perquè $(x,mx)\\in A$ cal que $mx>0$, és a dir, $x>0$, i que $mx<x^2$; dividint per $x>0$, obtenim $m<x$, i per tant $|x|>|m|$.",
+        "Si $m<0$, la desigualtat $mx>0$ implica $x<0$, i de $mx<x^2$, dividint per $x<0$ i invertint la desigualtat, resulta $m>x$. Això també implica $|x|>|m|$.",
+        "Així, per a qualsevol $m\\neq0$, si $0<|x|<|m|$ aleshores $(x,mx)\\notin A$ i $f(x,mx)=1$; juntament amb els casos $x=0$ i $y=0$, obtenim que el límit de la restricció de $f$ a qualsevol recta per l'origen val $1$."
+      ],
+      "fragments_errats": [
+        "A la recta vertical $x=0$, la condició $0<y<x^2$ esdevé $0<y<0$, que és impossible; per tant, $f(0,y)=1$. Igualment, sobre $y=0$ no es compleix $0<0$, de manera que $f(x,0)=1$.",
+        "Considerem ara una recta $y=mx$ amb $m>0$. Perquè $(x,mx)\\in A$ cal que $mx>0$, és a dir, $x>0$, i que $mx<x^2$; dividint per $x>0$, obtenim $m<x$, i per tant $|x|>|m|$.",
+        "Si $m<0$, la desigualtat $mx>0$ implica $x<0$, i de $mx<x^2$, dividint per $x<0$ i invertint la desigualtat, resulta $m>x$. Això també implica $|x|>|m|$.",
+        "Així, per a qualsevol $m\\neq0$, si $0<|x|<|m|$ aleshores $(x,mx)\\notin A$ i $f(x,mx)=1$; juntament amb els casos $x=0$ i $y=0$, obtenim que existeix un mateix $\\delta>0$, independent de la recta, tal que $f=1$ en tots els punts de qualsevol recta situats a distància menor que $\\delta$ de l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "existeix un mateix $\\delta>0$, independent de la recta",
+        "inici": 140,
+        "fi": 194,
+        "tipus": "conclusio",
+        "explicacio": "El radi obtingut per a la recta $y=mx$ depèn de $m$ i es fa arbitràriament petit quan $m\\to0$, de manera que no se'n pot deduir un radi uniforme. Donat $\\delta>0$, si $0<t<\\min\\{1,\\delta/2\\}$, el punt $(t,t^2/2)$ és a la recta $y=(t/2)x$, és a distància menor que $\\delta$ de l'origen i pertany a $A$, de manera que allí $f=0$.",
+        "correccio": "Cal concloure només que, per a cada recta fixada, hi ha un entorn de l'origen que pot dependre de la recta on la restricció val $1$; per tant, el límit de la restricció a cada recta és $1$.",
+        "pista": "Fixat $\\delta>0$, tria $0<t<\\min\\{1,\\delta/2\\}$ i estudia el punt $(t,t^2/2)$: a quina recta per l'origen pertany, quina distància té a l'origen i quin valor hi pren $f$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1–3 i la primera implicació del fragment 4 són correctes. S'ha demostrat que cada recta disposa d'un entorn, dependent de la recta, on la restricció val $1$. L'únic error és reforçar indegudament aquesta conclusió afirmant que el radi es pot triar uniformement per a totes les rectes.",
+        "problemes": [
+          {
+            "fragment": 4,
+            "cita": "obtenim que existeix un mateix $\\delta>0$, independent de la recta, tal que $f=1$ en tots els punts de qualsevol recta situats a distància menor que $\\delta$ de l'origen.",
+            "defensa": "Per a cada recta fixa $y=mx$ sí que es pot triar un radi propi: com que la distància de $(x,mx)$ a l'origen és $|x|\\sqrt{1+m^2}$, per exemple $\\delta_m=|m|\\sqrt{1+m^2}$ garanteix que $0<|x|<|m|$. Tanmateix, aquests radis depenen de $m$ i tendeixen a zero quan $m\\to0$. De fet, per a qualsevol $\\delta>0$ es pot prendre $x\\neq0$ prou petit perquè $(x,x^2/2)$ tingui distància menor que $\\delta$; aquest punt pertany a la recta $y=(x/2)X$, però satisfà $0<x^2/2<x^2$, de manera que pertany a $A$ i $f=0$. La defensa de l'existència d'un mateix $\\delta$ independent de la recta no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Del fet que cada recta tingui un entorn propi on $f=1$ no se'n dedueix l'existència d'un entorn uniforme per a totes les rectes. No hi ha cap $\\delta>0$ independent de la recta amb aquesta propietat, perquè $A$ conté punts arbitràriament pròxims a l'origen, com $(x,x^2/2)$. El que sí que queda justificat és que, per a cada recta fixada, la restricció de $f$ té límit $1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15223,
+              "input_tokens": 5167,
+              "output_tokens": 1747,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8016,
+              "input_tokens": 3588,
+              "output_tokens": 940,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "obtenim que existeix un mateix $\\delta>0$, independent de la recta, tal que $f=1$ en tots els punts de qualsevol recta situats a distància menor que $\\delta$ de l'origen.",
+                "defensa": "Per a cada recta fixa $y=mx$ sí que es pot triar un radi propi: com que la distància de $(x,mx)$ a l'origen és $|x|\\sqrt{1+m^2}$, per exemple $\\delta_m=|m|\\sqrt{1+m^2}$ garanteix que $0<|x|<|m|$. Tanmateix, aquests radis depenen de $m$ i tendeixen a zero quan $m\\to0$. De fet, per a qualsevol $\\delta>0$ es pot prendre $x\\neq0$ prou petit perquè $(x,x^2/2)$ tingui distància menor que $\\delta$; aquest punt pertany a la recta $y=(x/2)X$, però satisfà $0<x^2/2<x^2$, de manera que pertany a $A$ i $f=0$. La defensa de l'existència d'un mateix $\\delta$ independent de la recta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Del fet que cada recta tingui un entorn propi on $f=1$ no se'n dedueix l'existència d'un entorn uniforme per a totes les rectes. No hi ha cap $\\delta>0$ independent de la recta amb aquesta propietat, perquè $A$ conté punts arbitràriament pròxims a l'origen, com $(x,x^2/2)$. El que sí que queda justificat és que, per a cada recta fixada, la restricció de $f$ té límit $1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Un camí per dins d'A",
+      "pas": "cami_dins_A",
+      "fragments": [
+        "Considerem el camí parabòlic $y=\\frac{x^2}{2}$. Per a tot $x\\neq0$ es compleix $0<\\frac{x^2}{2}<x^2$, de manera que $\\left(x,\\frac{x^2}{2}\\right)\\in A$ i $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "Per tant, $\\displaystyle\\lim_{x\\to0}f\\left(x,\\frac{x^2}{2}\\right)=0$."
+      ],
+      "fragments_errats": [
+        "Considerem el camí parabòlic $y=\\frac{x^2}{2}$. Per a tot $x\\neq0$ es compleix $0<\\frac{x^2}{2}<x^2$, de manera que $\\left(x,\\frac{x^2}{2}\\right)\\in A$ i $f\\left(x,\\frac{x^2}{2}\\right)=0$.",
+        "Per tant, $f$ és contínua en $(0,0)$ i $f(0,0)=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$f$ és contínua en $(0,0)$",
+        "inici": 10,
+        "fi": 36,
+        "tipus": "conclusio",
+        "explicacio": "Conèixer els valors de $f$ sobre un únic camí no permet afirmar que $f$ sigui contínua a l'origen. A més, $(0,0)\\notin A$ implica $f(0,0)=1$, mentre que sobre la paràbola els valors són $0$, de manera que la continuïtat és impossible.",
+        "correccio": "Hauria de dir: «Per tant, $\\displaystyle\\lim_{x\\to0}f\\left(x,\\frac{x^2}{2}\\right)=0$».",
+        "pista": "Calcula $f(0,0)$ directament amb la definició i compara'l amb els valors de $f$ sobre la paràbola quan $x\\neq0$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 identifica correctament un camí contingut en $A$ fora de l'origen. La conclusió del fragment 2 és, però, exactament la contrària de la correcta: $f(0,0)=1$ i $f$ no és contínua a l'origen.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $f$ és contínua en $(0,0)$ i $f(0,0)=0$.",
+            "defensa": "De la definició d'$A$, $(0,0)\\notin A$, perquè la condició $0<0<0$ és falsa. Per tant, la definició de $f$ dona $f(0,0)=1$, no pas $0$. A més, pel fragment anterior, per a tot $x\\neq0$ es té $f\\left(x,\\frac{x^2}{2}\\right)=0$; així, aquests valors no convergeixen a $f(0,0)=1$ quan $x\\to0$. La defensa no aguanta: ni el valor assignat a l'origen ni l'afirmació de continuïtat són correctes.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El punt $(0,0)$ no pertany a $A$, de manera que $f(0,0)=1$. Tanmateix, al llarg del camí $y=\\frac{x^2}{2}$, els valors de $f$ són constantment $0$ fora de l'origen. Això demostra que $f$ no és contínua en $(0,0)$; de fet, aquest camí servirà per mostrar que el límit doble no existeix."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 35298,
+              "input_tokens": 5158,
+              "output_tokens": 4018,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «dels punts $x=1/n$ deduïm que $\\displaystyle\\lim_{x\\to0}f\\left(x,\\frac{x^2}{2}\\right)=0$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 35218,
+              "input_tokens": 5274,
+              "output_tokens": 4153,
+              "cached_tokens": 4997
+            },
+            "validacio": [
+              "els canvis són massa grans (132 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23961,
+              "input_tokens": 5221,
+              "output_tokens": 2528,
+              "cached_tokens": 4997
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5593,
+              "input_tokens": 3673,
+              "output_tokens": 637,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $f$ és contínua en $(0,0)$ i $f(0,0)=0$.",
+                "defensa": "De la definició d'$A$, $(0,0)\\notin A$, perquè la condició $0<0<0$ és falsa. Per tant, la definició de $f$ dona $f(0,0)=1$, no pas $0$. A més, pel fragment anterior, per a tot $x\\neq0$ es té $f\\left(x,\\frac{x^2}{2}\\right)=0$; així, aquests valors no convergeixen a $f(0,0)=1$ quan $x\\to0$. La defensa no aguanta: ni el valor assignat a l'origen ni l'afirmació de continuïtat són correctes.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El punt $(0,0)$ no pertany a $A$, de manera que $f(0,0)=1$. Tanmateix, al llarg del camí $y=\\frac{x^2}{2}$, els valors de $f$ són constantment $0$ fora de l'origen. Això demostra que $f$ no és contínua en $(0,0)$; de fet, aquest camí servirà per mostrar que el límit doble no existeix."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure la no existència",
+      "pas": "concloure",
+      "fragments": [
+        "Si existís $\\displaystyle\\lim_{(x,y)\\to(0,0)}f(x,y)=L$, per la Proposició 10 del Tema 2 sobre límits per camins, el límit sobre qualsevol camí continu que arribi a l'origen hauria de valer $L$. Sobre $y=0$ obtenim $L=1$, mentre que sobre $y=\\frac{x^2}{2}$ obtenim $L=0$.",
+        "Com que $0\\neq1$, això contradiu la unicitat del límit establerta per la Proposició 8 del Tema 2. Per tant, $\\displaystyle\\lim_{(x,y)\\to(0,0)}f(x,y)$ no existeix."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Estudia totes les rectes per l'origen, inclosa la vertical, i troba correctament un camí parabòlic sobre el qual el límit és diferent. Només hi ha una lleu sobreformulació de l'abast de la proposició citada.",
+    "problemes": [
+      {
+        "fragment": 7,
+        "cita": "per la Proposició 10 del Tema 2 sobre límits per camins, el límit sobre qualsevol camí continu que arribi a l'origen hauria de valer $L$",
+        "gravetat": "imprecisio",
+        "explicacio": "La Proposició 10 citada només formula el resultat per a camins que són gràfiques de la forma $(x,g(x))$, amb $g$ contínua, no pas explícitament per a qualsevol camí continu parametritzat. Això no invalida la demostració, perquè els dos camins utilitzats, $y=0$ i $y=\\frac{x^2}{2}$, sí que tenen la forma coberta per la proposició."
+      }
+    ],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5735,
+          "input_tokens": 2770,
+          "output_tokens": 834,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 7140,
+          "input_tokens": 3155,
+          "output_tokens": 676,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 7,
+            "cita": "per la Proposició 10 del Tema 2 sobre límits per camins, el límit sobre qualsevol camí continu que arribi a l'origen hauria de valer $L$",
+            "gravetat": "imprecisio",
+            "explicacio": "La Proposició 10 citada només formula el resultat per a camins que són gràfiques de la forma $(x,g(x))$, amb $g$ contínua, no pas explícitament per a qualsevol camí continu parametritzat. Això no invalida la demostració, perquè els dos camins utilitzats, $y=0$ i $y=\\frac{x^2}{2}$, sí que tenen la forma coberta per la proposició."
+          }
+        ],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412213.8324199
+}

@@ -1,0 +1,134 @@
+{
+  "id": "060a95de7613",
+  "exercici": "t5-6",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics segons $k$",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $f$ és diferenciable, els punts crítics satisfan $f_x(x,y)=x+ky=0$ i $f_y(x,y)=kx+y=0$. La matriu d'aquest sistema homogeni és $\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$ i el seu determinant val $1-k^2$.",
+        "Si $k\\neq\\pm1$, el determinant és no nul i el sistema només té la solució $(0,0)$. Si $k=1$, les dues equacions es redueixen a $x+y=0$, mentre que, si $k=-1$, es redueixen a $x-y=0$.",
+        "Per tant, per a $k\\neq\\pm1$ l'únic punt crític és $(0,0)$; per a $k=1$ ho són tots els punts de la recta $y=-x$, i per a $k=-1$ tots els de la recta $y=x$."
+      ]
+    },
+    {
+      "titol": "Calcular la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Derivant primer respecte de $x$ i després respecte de $y$, obtenim $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=k$; anàlogament, $f_{yx}=k$, i les derivades pures són $f_{xx}=f_{yy}=1$. Així, la hessiana és constant i ve donada per $Hf(x,y)=\\begin{pmatrix}1&k\\\\k&1\\end{pmatrix}$.",
+        "El seu determinant i la seva traça són, respectivament, $\\det Hf=1-k^2$ i $\\operatorname{tr}Hf=1+1=2>0$. Per tant, la hessiana té determinant $1-k^2$ i traça positiva igual a $2$."
+      ]
+    },
+    {
+      "titol": "Classificar l'origen quan $k\\neq\\pm1$",
+      "pas": "classificar_no_degenerat",
+      "fragments": [
+        "Si $|k|<1$, tenim $\\det Hf=1-k^2>0$ i $\\operatorname{tr}Hf=2>0$, de manera que la hessiana és definida positiva. Pel teorema de condicions suficients d'extrem, $(0,0)$ és un mínim local estricte.",
+        "A més, podem escriure $f(x,y)=\\frac14\\bigl((1+k)(x+y)^2+(1-k)(x-y)^2\\bigr)$. Com que $1+k>0$ i $1-k>0$, resulta $f(x,y)\\geq0=f(0,0)$, amb igualtat només a $(0,0)$; per tant, quan $|k|<1$, l'origen és també un mínim absolut estricte.",
+        "Si $|k|>1$, aleshores $\\det Hf=1-k^2<0$, de manera que la hessiana és indefinida. En efecte, $f(t,t)=(1+k)t^2$ i $f(t,-t)=(1-k)t^2$ tenen signes oposats per a $t\\neq0$; així, quan $|k|>1$, l'origen és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Si $|k|<1$, tenim $\\det Hf=1-k^2>0$ i $\\operatorname{tr}Hf=2>0$, de manera que la hessiana és definida positiva. Pel teorema de condicions suficients d'extrem, $(0,0)$ és un mínim local estricte.",
+        "A més, podem escriure $f(x,y)=\\frac14\\bigl((1+k)(x+y)^2+(1-k)(x-y)^2\\bigr)$. Com que $1+k>0$ i $1-k>0$, resulta $f(x,y)\\geq0=f(0,0)$, amb igualtat només a $(0,0)$; per tant, quan $|k|<1$, l'origen és també un mínim absolut estricte.",
+        "El cas $k>1$ és l'únic que queda; si $k>1$, aleshores $\\det Hf=1-k^2<0$, de manera que la hessiana és indefinida. En efecte, $f(t,t)=(1+k)t^2$ i $f(t,-t)=(1-k)t^2$ tenen signes oposats per a $t\\neq0$; així, quan $k>1$, l'origen és un punt de sella."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 8,
+        "cita": "El cas $k>1$ és l'únic que queda",
+        "inici": 0,
+        "fi": 32,
+        "tipus": "conclusio",
+        "explicacio": "Després d'estudiar $|k|<1$, no només queda el cas $k>1$, sinó també $k<-1$. Per exemple, $k=-2$ compleix $k\\neq\\pm1$ i dona $\\det Hf=1-(-2)^2=-3<0$, de manera que també correspon al cas de hessiana indefinida.",
+        "correccio": "Cal mantenir el cas $|k|>1$: tant si $k>1$ com si $k<-1$, la hessiana és indefinida i l'origen és un punt de sella.",
+        "pista": "Pren $k=-2$: en quin dels casos considerats queda inclòs i quin signe té $1-k^2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els fragments 1 i 2 classifiquen correctament el cas $|k|<1$. El fragment 3 classifica correctament $k>1$, però afirma erròniament que és l'únic cas pendent i deixa sense tractar $k<-1$, on l'origen també és un punt de sella.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "El cas $k>1$ és l'únic que queda",
+            "defensa": "Després d'estudiar $|k|<1$ i sota la hipòtesi general $k\\neq\\pm1$, els valors pendents són tant $k>1$ com $k<-1$. Per exemple, $k=-2$ no pertany al cas anterior i tampoc no és $\\pm1$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'omet tot el cas $k<-1$. En aquest cas també es té $\\det Hf=1-k^2<0$, la hessiana és indefinida i l'origen és un punt de sella. De fet, per a $t\\neq0$, $f(t,t)=(1+k)t^2<0$ i $f(t,-t)=(1-k)t^2>0$. La classificació posterior per a $k>1$ és correcta, però no completa l'estudi de tots els valors $k\\neq\\pm1$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23124,
+              "input_tokens": 6464,
+              "output_tokens": 2737,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4459,
+              "input_tokens": 4694,
+              "output_tokens": 509,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "El cas $k>1$ és l'únic que queda",
+                "defensa": "Després d'estudiar $|k|<1$ i sota la hipòtesi general $k\\neq\\pm1$, els valors pendents són tant $k>1$ com $k<-1$. Per exemple, $k=-2$ no pertany al cas anterior i tampoc no és $\\pm1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'omet tot el cas $k<-1$. En aquest cas també es té $\\det Hf=1-k^2<0$, la hessiana és indefinida i l'origen és un punt de sella. De fet, per a $t\\neq0$, $f(t,t)=(1+k)t^2<0$ i $f(t,-t)=(1-k)t^2>0$. La classificació posterior per a $k>1$ és correcta, però no completa l'estudi de tots els valors $k\\neq\\pm1$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar els casos $k=\\pm1$",
+      "pas": "casos_degenerats",
+      "fragments": [
+        "Si $k=1$, tenim $f(x,y)=\\frac12(x^2+2xy+y^2)=\\frac12(x+y)^2\\geq0$, i $f(x,y)=0$ exactament quan $y=-x$. Per tant, tots els punts crítics de la recta $y=-x$ són mínims absoluts i, en particular, mínims locals.",
+        "Aquests mínims no són estrictes, perquè en qualsevol bola centrada en un punt de la recta $y=-x$ hi ha altres punts de la mateixa recta amb valor $f=0$. Així, per a $k=1$ tots els punts crítics són mínims no estrictes.",
+        "Si $k=-1$, resulta $f(x,y)=\\frac12(x^2-2xy+y^2)=\\frac12(x-y)^2\\geq0$, amb igualtat exactament sobre la recta $y=x$. Com que qualsevol entorn d'un punt d'aquesta recta conté altres punts crítics amb el mateix valor, per a $k=-1$ tots els punts de $y=x$ són mínims locals i absoluts no estrictes."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Determina adequadament els punts crítics per a tots els valors de k, calcula i classifica la hessiana, i tracta correctament els casos degenerats k=\\pm1, inclosa la distinció entre mínims estrictes i no estrictes.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7946,
+          "input_tokens": 3533,
+          "output_tokens": 1205,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1609,
+          "input_tokens": 4255,
+          "output_tokens": 88,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413108.3984554
+}

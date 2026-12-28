@@ -1,0 +1,246 @@
+{
+  "id": "b27bd1ab21ef",
+  "exercici": "t4-9a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Regularitat i jacobiana",
+      "pas": "jacobiana",
+      "fragments": [
+        "Les components de $F(r,\\varphi)=(r\\cos\\varphi,r\\sin\\varphi)$ són productes de funcions de classe $\\mathcal{C}^\\infty$, de manera que $F\\in\\mathcal{C}^\\infty((0,\\infty)\\times\\mathbb{R})$. La seva matriu jacobiana és $JF(r,\\varphi)=\\begin{pmatrix}\\cos\\varphi&-r\\sin\\varphi\\\\ \\sin\\varphi&r\\cos\\varphi\\end{pmatrix}$.",
+        "Calculant-ne el determinant, obtenim $\\det JF(r,\\varphi)=r\\cos^2\\varphi+r\\sin^2\\varphi=r$. Com que $r>0$ en tot el domini, per tant, $\\det JF(r,\\varphi)>0$ en cada punt."
+      ]
+    },
+    {
+      "titol": "Difeomorfisme local",
+      "pas": "difeo_local",
+      "fragments": [
+        "Sigui $p=(r,\\varphi)\\in(0,\\infty)\\times\\mathbb{R}$ qualsevol; com que $F$ és de classe $\\mathcal{C}^\\infty$ i $\\det JF(p)=r\\neq0$, podem aplicar el teorema de la funció inversa. Així, existeix un entorn obert $U_p$ de $p$ tal que $F|_{U_p}:U_p\\to F(U_p)$ és bijectiva, $F(U_p)$ és obert i la seva inversa és de classe $\\mathcal{C}^\\infty$.",
+        "Com que aquest raonament és vàlid per a qualsevol punt $p$ del domini, per tant, $F$ és un difeomorfisme local de classe $\\mathcal{C}^\\infty$ en tot punt de $(0,\\infty)\\times\\mathbb{R}$."
+      ],
+      "fragments_errats": [
+        "Sigui $p=(r,\\varphi)\\in(0,\\infty)\\times\\mathbb{R}$ qualsevol; com que $F$ és de classe $\\mathcal{C}^\\infty$ i $\\det JF(p)=r\\neq0$, podem aplicar el teorema de la funció inversa. Així, podem prendre $U_p=(0,\\infty)\\times\\mathbb{R}$, de manera que $F|_{U_p}:U_p\\to F(U_p)$ és bijectiva, $F(U_p)$ és obert i la seva inversa és de classe $\\mathcal{C}^\\infty$.",
+        "Com que aquest raonament és vàlid per a qualsevol punt $p$ del domini, per tant, $F$ és un difeomorfisme global de classe $\\mathcal{C}^\\infty$ sobre la seva imatge."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "podem prendre $U_p=(0,\\infty)\\times\\mathbb{R}$",
+        "inici": 184,
+        "fi": 230,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només proporciona algun entorn obert de $p$ on la restricció és bijectiva, no permet prendre tot el domini. De fet, $F(r,\\varphi+2\\pi)=F(r,\\varphi)$, de manera que $F$ no és injectiva en $(0,\\infty)\\times\\mathbb{R}$ i no pot ser-hi un difeomorfisme global.",
+        "correccio": "Cal afirmar que existeix un entorn obert $U_p$ de cada $p$ tal que $F|_{U_p}$ és un difeomorfisme sobre $F(U_p)$; per tant, $F$ és un difeomorfisme local en tot punt.",
+        "pista": "Què obtens en comparar $F(r,\\varphi)$ amb $F(r,\\varphi+2\\pi)$ per a un $r>0$ fix?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La regularitat i el determinant no nul permeten concloure únicament que $F$ és un difeomorfisme local en cada punt. La solució confon aquesta conclusió local amb una invertibilitat global, que és falsa per la periodicitat de l'angle.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Així, podem prendre $U_p=(0,\\infty)\\times\\mathbb{R}$, de manera que $F|_{U_p}:U_p\\to F(U_p)$ és bijectiva",
+            "defensa": "El teorema de la funció inversa només garanteix l'existència d'algun entorn obert de $p$ on la restricció és invertible; cal comprovar separadament si es pot prendre tot el domini. En aquest cas, per a qualsevol $r>0$ i qualsevol $\\varphi$, els punts diferents $(r,\\varphi)$ i $(r,\\varphi+2\\pi)$ pertanyen al domini i satisfan $F(r,\\varphi)=F(r,\\varphi+2\\pi)$. Per tant, la restricció al domini sencer no és injectiva ni bijectiva. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica indegudament el teorema de la funció inversa com si garantís invertibilitat global. El teorema només proporciona un entorn obert prou petit de cada punt. No es pot prendre $U_p=(0,\\infty)\\times\\mathbb{R}$ perquè $F$ és $2\\pi$-periòdica en la variable angular."
+          },
+          {
+            "fragment": 2,
+            "cita": "$F$ és un difeomorfisme global de classe $\\mathcal{C}^\\infty$ sobre la seva imatge.",
+            "defensa": "Per ser un difeomorfisme global sobre la imatge, $F$ hauria de ser bijectiva entre tot el domini i aquesta imatge. Tanmateix, $F(r,\\varphi)=F(r,\\varphi+2\\pi)$ per a punts diferents del domini, de manera que no és injectiva. La conclusió només semblaria seguir si fos certa la bijectivitat global afirmada erròniament al fragment anterior. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió global és falsa i hereta directament l'error del fragment 1. El fet que $F$ sigui localment invertible en cada punt no implica que sigui globalment injectiva; aquí la periodicitat angular ho impedeix."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13683,
+              "input_tokens": 8009,
+              "output_tokens": 1446,
+              "cached_tokens": 7851
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6611,
+              "input_tokens": 5853,
+              "output_tokens": 816,
+              "cached_tokens": 5379
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Així, podem prendre $U_p=(0,\\infty)\\times\\mathbb{R}$, de manera que $F|_{U_p}:U_p\\to F(U_p)$ és bijectiva",
+                "defensa": "El teorema de la funció inversa només garanteix l'existència d'algun entorn obert de $p$ on la restricció és invertible; cal comprovar separadament si es pot prendre tot el domini. En aquest cas, per a qualsevol $r>0$ i qualsevol $\\varphi$, els punts diferents $(r,\\varphi)$ i $(r,\\varphi+2\\pi)$ pertanyen al domini i satisfan $F(r,\\varphi)=F(r,\\varphi+2\\pi)$. Per tant, la restricció al domini sencer no és injectiva ni bijectiva. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica indegudament el teorema de la funció inversa com si garantís invertibilitat global. El teorema només proporciona un entorn obert prou petit de cada punt. No es pot prendre $U_p=(0,\\infty)\\times\\mathbb{R}$ perquè $F$ és $2\\pi$-periòdica en la variable angular."
+              },
+              {
+                "fragment": 2,
+                "cita": "$F$ és un difeomorfisme global de classe $\\mathcal{C}^\\infty$ sobre la seva imatge.",
+                "defensa": "Per ser un difeomorfisme global sobre la imatge, $F$ hauria de ser bijectiva entre tot el domini i aquesta imatge. Tanmateix, $F(r,\\varphi)=F(r,\\varphi+2\\pi)$ per a punts diferents del domini, de manera que no és injectiva. La conclusió només semblaria seguir si fos certa la bijectivitat global afirmada erròniament al fragment anterior. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió global és falsa i hereta directament l'error del fragment 1. El fet que $F$ sigui localment invertible en cada punt no implica que sigui globalment injectiva; aquí la periodicitat angular ho impedeix."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Quan dos punts tenen la mateixa imatge",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $F(r,\\varphi)=F(r',\\varphi')$. Prenent normes euclidianes, obtenim $r=\\|F(r,\\varphi)\\|=\\|F(r',\\varphi')\\|=r'$, ja que $r,r'>0$.",
+        "Un cop sabem que $r=r'$, la igualtat de les imatges implica $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$, cosa que equival a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$. Per tant, $F(r,\\varphi)=F(r',\\varphi')$ si i només si $r=r'$ i $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$; en particular, $F(r,\\varphi+2\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini."
+      ],
+      "fragments_errats": [
+        "Suposem que $F(r,\\varphi)=F(r',\\varphi')$. Prenent normes euclidianes, obtenim $r=\\|F(r,\\varphi)\\|=\\|F(r',\\varphi')\\|=r'$, ja que $r,r'>0$.",
+        "Un cop sabem que $r=r'$, la igualtat de les imatges implica $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$, cosa que equival a $\\sin(\\varphi-\\varphi')=0$. Per tant, $F(r,\\varphi)=F(r',\\varphi')$ si i només si $r=r'$ i $\\varphi-\\varphi'\\in\\pi\\mathbb{Z}$; en particular, $F(r,\\varphi+\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "cosa que equival a $\\sin(\\varphi-\\varphi')=0$.",
+        "inici": 117,
+        "fi": 163,
+        "tipus": "logica",
+        "explicacio": "La condició $\\sin(\\varphi-\\varphi')=0$ només diu que els angles difereixen en un múltiple de $\\pi$, però no distingeix direccions iguals de direccions oposades. Per exemple, amb $\\varphi=0$ i $\\varphi'=\\pi$ aquesta condició es compleix, però $(\\cos0,\\sin0)=(1,0)$ i $(\\cos\\pi,\\sin\\pi)=(-1,0)$ no coincideixen.",
+        "correccio": "La igualtat $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$ equival a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$; per tant, la periodicitat rellevant és $2\\pi$, no $\\pi$.",
+        "pista": "Quins vectors s'obtenen prenent $\\varphi=0$ i $\\varphi'=\\pi$, i quin valor té $\\sin(\\varphi-\\varphi')$ en aquest cas?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. Al fragment 2 es confon la condició $\\sin(\\varphi-\\varphi')=0$ amb la igualtat de les dues direccions, fet que introdueix erròniament múltiples senars de $\\pi$. Cal substituir $\\pi\\mathbb{Z}$ per $2\\pi\\mathbb{Z}$ i usar $F(r,\\varphi+2\\pi)=F(r,\\varphi)$ per provar la manca d'injectivitat.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "cosa que equival a $\\sin(\\varphi-\\varphi')=0$.",
+            "defensa": "De la igualtat dels dos parells s'obté alhora $\\cos\\varphi=\\cos\\varphi'$ i $\\sin\\varphi=\\sin\\varphi'$. Això implica $\\sin(\\varphi-\\varphi')=0$, però el recíproc no és cert: si $\\varphi'=\\varphi+\\pi$, aleshores $\\sin(\\varphi-\\varphi')=0$, però $(\\cos\\varphi',\\sin\\varphi')=-(\\cos\\varphi,\\sin\\varphi)$. Per tant, la defensa no aguanta; l'equivalència correcta és $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la igualtat simultània del cosinus i del sinus per una condició necessària però no suficient. La igualtat $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$ equival a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$, no pas a $\\sin(\\varphi-\\varphi')=0$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $F(r,\\varphi)=F(r',\\varphi')$ si i només si $r=r'$ i $\\varphi-\\varphi'\\in\\pi\\mathbb{Z}$; en particular, $F(r,\\varphi+\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini.",
+            "defensa": "La caracterització amb $\\pi\\mathbb{Z}$ hereta l'equivalència anterior. En concret, $F(r,\\varphi+\\pi)=(-r\\cos\\varphi,-r\\sin\\varphi)=-F(r,\\varphi)$, que no és igual a $F(r,\\varphi)$ perquè $r>0$. Així, el testimoni proposat per demostrar la manca d'injectivitat és fals. La conclusió final que $F$ no és injectiva sí que és certa, però s'ha de justificar amb $F(r,\\varphi+2\\pi)=F(r,\\varphi)$. La defensa només aguanta per a aquesta conclusió final, no per a la caracterització ni per al testimoni escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Com a conseqüència de l'equivalència errònia anterior, s'obté una caracterització falsa i s'afirma una periodicitat de període $\\pi$ que $F$ no té. La periodicitat correcta és de període $2\\pi$. Tot i això, la conclusió que $F$ no és injectiva és correcta emprant angles que difereixen en $2\\pi$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12269,
+              "input_tokens": 8011,
+              "output_tokens": 1335,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3232,
+              "input_tokens": 6078,
+              "output_tokens": 241,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («Suposem que $\\|F(r,\\varphi)\\|=\\|F(r',\\varphi')\\|$.») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 14979,
+              "input_tokens": 8118,
+              "output_tokens": 2003,
+              "cached_tokens": 7851
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8968,
+              "input_tokens": 6067,
+              "output_tokens": 1185,
+              "cached_tokens": 5379
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "cosa que equival a $\\sin(\\varphi-\\varphi')=0$.",
+                "defensa": "De la igualtat dels dos parells s'obté alhora $\\cos\\varphi=\\cos\\varphi'$ i $\\sin\\varphi=\\sin\\varphi'$. Això implica $\\sin(\\varphi-\\varphi')=0$, però el recíproc no és cert: si $\\varphi'=\\varphi+\\pi$, aleshores $\\sin(\\varphi-\\varphi')=0$, però $(\\cos\\varphi',\\sin\\varphi')=-(\\cos\\varphi,\\sin\\varphi)$. Per tant, la defensa no aguanta; l'equivalència correcta és $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la igualtat simultània del cosinus i del sinus per una condició necessària però no suficient. La igualtat $(\\cos\\varphi,\\sin\\varphi)=(\\cos\\varphi',\\sin\\varphi')$ equival a $\\varphi-\\varphi'\\in2\\pi\\mathbb{Z}$, no pas a $\\sin(\\varphi-\\varphi')=0$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $F(r,\\varphi)=F(r',\\varphi')$ si i només si $r=r'$ i $\\varphi-\\varphi'\\in\\pi\\mathbb{Z}$; en particular, $F(r,\\varphi+\\pi)=F(r,\\varphi)$ i $F$ no és injectiva en tot el domini.",
+                "defensa": "La caracterització amb $\\pi\\mathbb{Z}$ hereta l'equivalència anterior. En concret, $F(r,\\varphi+\\pi)=(-r\\cos\\varphi,-r\\sin\\varphi)=-F(r,\\varphi)$, que no és igual a $F(r,\\varphi)$ perquè $r>0$. Així, el testimoni proposat per demostrar la manca d'injectivitat és fals. La conclusió final que $F$ no és injectiva sí que és certa, però s'ha de justificar amb $F(r,\\varphi+2\\pi)=F(r,\\varphi)$. La defensa només aguanta per a aquesta conclusió final, no per a la caracterització ni per al testimoni escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Com a conseqüència de l'equivalència errònia anterior, s'obté una caracterització falsa i s'afirma una periodicitat de període $\\pi$ que $F$ no té. La periodicitat correcta és de període $2\\pi$. Tot i això, la conclusió que $F$ no és injectiva és correcta emprant angles que difereixen en $2\\pi$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Oberts màxims",
+      "pas": "oberts_maxims",
+      "fragments": [
+        "Per a cada $\\alpha\\in\\mathbb{R}$, considerem l'obert $U_\\alpha=(0,\\infty)\\times(\\alpha,\\alpha+2\\pi)$. Si dos punts de $U_\\alpha$ tenen la mateixa imatge, els seus angles difereixen en un múltiple de $2\\pi$, però també en valor absolut menys de $2\\pi$; per tant, els angles i els radis coincideixen, i $F|_{U_\\alpha}$ és injectiva.",
+        "Tota direcció del pla diferent de la d'angle $\\alpha$ té un únic representant a $(\\alpha,\\alpha+2\\pi)$, mentre que l'origen no s'assoleix perquè $r>0$. Així, $F(U_\\alpha)=\\mathbb{R}^2\\setminus\\{(t\\cos\\alpha,t\\sin\\alpha)\\mid t\\geq0\\}$ i, com que $F$ és $\\mathcal{C}^\\infty$, injectiva i té $\\det JF\\neq0$, la restricció $F|_{U_\\alpha}$ és un difeomorfisme de classe $\\mathcal{C}^\\infty$ sobre aquesta imatge.",
+        "Per comprovar la maximalitat, sigui $W$ un obert amb $U_\\alpha\\subsetneq W$ i triem $(r_0,\\varphi_0)\\in W\\setminus U_\\alpha$. Si $\\varphi_0\\not\\equiv\\alpha\\pmod{2\\pi}$, existeix un únic $\\varphi_1\\in(\\alpha,\\alpha+2\\pi)$ congruent amb $\\varphi_0$ mòdul $2\\pi$; com que $\\varphi_1\\neq\\varphi_0$, els punts diferents $(r_0,\\varphi_0)$ i $(r_0,\\varphi_1)$ pertanyen a $W$ i tenen la mateixa imatge.",
+        "Si $\\varphi_0=\\alpha+2k\\pi$, l'obertura de $W$ permet prendre $\\varepsilon>0$ petit de manera que $(r_0,\\varphi_0-\\varepsilon)\\in W\\setminus U_\\alpha$ quan $k\\leq0$, o bé $(r_0,\\varphi_0+\\varepsilon)\\in W\\setminus U_\\alpha$ quan $k\\geq1$; aquest nou angle no és congruent amb $\\alpha$ i es redueix al cas anterior. Per tant, $F|_W$ no és injectiva i cada $U_\\alpha$ és un obert màxim amb la propietat demanada; per a $\\alpha=0$ s'obté el pla menys la semirecta positiva de l'eix $x$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Calcula bé la jacobiana i el determinant, aplica correctament el teorema de la funció inversa, caracteritza la manca d'injectivitat global, identifica les restriccions difeomorfes i justifica adequadament la maximalitat dels oberts $U_\\alpha$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 11294,
+          "input_tokens": 5001,
+          "output_tokens": 1853,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3088,
+          "input_tokens": 6010,
+          "output_tokens": 258,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411344.5530522
+}

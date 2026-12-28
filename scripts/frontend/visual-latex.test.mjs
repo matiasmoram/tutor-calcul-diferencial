@@ -36,14 +36,18 @@ const EXPECTED = {
   "t4-9a": { map: ["r*cos(φ)", "r*sin(φ)"], constraints: ["0 < r"] },
   "t4-11c": { constraints: ["abs(y) > abs(x)"] },
   "t4-16a": { map: ["u^3-3*u*v^2", "3*u^2*v-v^3"], labels: ["u", "v"] },
-  "t4-25": { constraints: ["x^2+y+cos(x*y) = 1"], mode: "regio" },
+  "t4-10": { map: ["u+v", "v-u^2"], curves: ["u+v = 2", "u = 0", "v = 0"], labels: ["u", "v"] },
+  "t4-24c": { f: "x^2-2*y+3", a: undefined },  // the origin of f∘γ is t = 0
+  "t4-25": { constraints: ["x^2+y+cos(x*y) = 1"], a: [0, 0], mode: "regio" },
   "t4-27": { constraints: ["x*y = log(x/y)"], mode: "regio" },
   "t5-1e": { f: "x^y", a: [1, 1], mode: "derivades" },
   "t5-6": { f: "1/2*(x^2+y^2)+k*x*y", mode: "extrems" },
+  "t5-9a": { mode: "nivells" },  // "Dibuixeu C₀, la corba de nivell 0"
   "t5-13b": { a: [-1, -1] },
   "t6-3a": { f: "x", constraints: ["x^2+2*y^2 = 3"], mode: "extrems" },
-  "t6-5": { constraints: ["x^2-4*y = 0"], mode: "regio" },
-  "t6-6": { constraints: ["x+y = 4", "x^2+4*y^2 = 4"] },
+  // The distance between two curves: two objects, not the set of the points of both (which is empty in t6-6).
+  "t6-5": { constraints: [], curves: ["x^2-4*y = 0"], mode: "regio" },
+  "t6-6": { constraints: [], curves: ["x+y = 4", "x^2+4*y^2 = 4"], mode: "regio" },
   "t6-8": { f: "x-x^2-y^2", constraints: ["x^2+y^2 < 1"] },
   "t6-9": { constraints: ["x > 0", "x*y <= 8", "1 <= y", "y <= x^2"] },
   "t6-10b": { constraints: ["pi/2 <= x", "x <= pi", "pi/2 <= y", "y <= pi"], mode: "extrems" },
@@ -76,6 +80,24 @@ test("functions by cases: never the branch of a curve as if it were the function
   assert.deepEqual(p.pieces, [{ f: "1+x^2", when: ["y = 0"] }, { f: "0" }]);
   assert.deepEqual(read("t2-2i").pieces, [{ f: "0", when: ["x = -y^2"] }, { f: "x/(x+y^2)" }]);
   assert.deepEqual(read("t2-10").pieces[0], { f: "0", when: ["x^2+y^2-1 = 0"] });
+});
+
+test("a map with components by cases keeps their values apart (t2-9a)", () => {
+  const F = read("t2-9a").mapPieces.map((p) => Vis.piecewise(p));
+  assert.deepEqual(F.map((c) => c.f(0, 0)), [0, 0]);
+  assert.equal(F[1].f(-0.25, 0.5), 0);
+  assert.equal(F[0].f(3, 4), 12 / 5);
+});
+
+test("statements of Cert o fals: the function they define, and nothing for an abstract f", () => {
+  const quiz = (enunciat, tema) => Vis.latex.forExercise({ enunciat, tema, id: "" });
+  const split = quiz(String.raw`La funció $f:\mathbb{R}^2\to\mathbb{R}$ definida per $f(x,y)=\frac{x^2y}{x^2+y^2}$ si $(x,y)\neq(0,0)$ i $f(0,0)=0$ és contínua a tot $\mathbb{R}^2$.`, 2);
+  assert.deepEqual([split.f, split.a, split.fa], ["x^2*y/(x^2+y^2)", [0, 0], 0]);
+  assert.equal(quiz(String.raw`Sigui $f(x,y)=\mathrm{e}^x\sin(xy)$. Aleshores $\dfrac{\partial^3 f}{\partial x^2\partial y}(0,0)=2$.`, 5).f, "e^x*sin(x*y)");
+  assert.deepEqual(quiz(String.raw`La funció $f(x,y)=(x^3-3xy^2,\,3x^2y-y^3)$ és injectiva en algun entorn de cada punt.`, 4).map, ["x^3-3*x*y^2", "3*x^2*y-y^3"]);
+  assert.equal(quiz(String.raw`Aleshores $f$ és lineal, és a dir, existeixen $\alpha,\beta\in\mathbb{R}$ amb $f(x,y)=\alpha x+\beta y$ per a tot $(x,y)$.`, 3), null);
+  assert.equal(quiz(String.raw`Sigui $A\subseteq\mathbb{R}$ amb la distància euclidiana $d(x,y)=|x-y|$ restringida a $A$.`, 1), null);
+  assert.equal(quiz(String.raw`Si per a qualsevol recta de la forma $y = mx$ el límit $\lim_{x\to0} f(x, mx)$ val $0$, aleshores existeix el límit doble.`, 2), null);
 });
 
 test("an indicator function reads its set (t3-18, t2-6)", () => {

@@ -1,0 +1,269 @@
+{
+  "id": "1a5bf3f5299a",
+  "exercici": "T2.10",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i sigui $(a,b)\\in D'$. Si $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, aleshores, per a tota funció real i contínua $g$ definida en un entorn d'$a$ tal que $g(a)=b$, es compleix que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "fragments_errats": [
+        "Sigui $F:D\\subseteq\\mathbb{R}^2\\longrightarrow\\mathbb{R}^m$ i sigui $(a,b)\\in D'$. Si $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, aleshores, per a tota funció real $g$ definida en un entorn d'$a$ tal que $g(a)=b$, es compleix que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "funció real $g$ definida en un entorn d'$a$",
+        "inici": 153,
+        "fi": 196,
+        "tipus": "hipotesi",
+        "explicacio": "Sense la continuïtat de $g$ en $a$, el camí $(x,g(x))$ no ha d'aproximar-se a $(a,b)$. Prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$, $F(x,y)=y$ i $g(0)=0$, $g(x)=1$ si $x\\neq0$, tenim $F(x,y)\\to0$ quan $(x,y)\\to(0,0)$, però $F(x,g(x))=1$ per a $x\\neq0$.",
+        "correccio": "Els apunts exigeixen que $g$ sigui contínua en un entorn d'$a$ i que $g(a)=b$.",
+        "pista": "Quin límit obtens per a $F(x,g(x))$ si $F(x,y)=y$, $a=b=0$, $g(0)=0$ i $g(x)=1$ quan $x\\neq0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè omet la continuïtat de $g$, una hipòtesi essencial de la proposició de límit per camins.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per a tota funció real $g$ definida en un entorn d'$a$ tal que $g(a)=b$",
+            "defensa": "La condició $g(a)=b$ no garanteix que $g(x)\\to b$ quan $x\\to a$. Per exemple, prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$, $F(x,y)=y$ i $g(0)=0$, $g(x)=1$ per a $x\\ne0$, tenim $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$ i $g(0)=0$, però $F(x,g(x))=1$ per a $x\\ne0$, de manera que el límit pel camí és $1$, no $0$. La defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha eliminat la hipòtesi que $g$ sigui contínua. Sense continuïtat en $a$ —o, almenys, sense exigir que $g(x)\\to b$ quan $x\\to a$— el punt $(x,g(x))$ no té per què tendir a $(a,b)$, i la conclusió és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7203,
+              "input_tokens": 4172,
+              "output_tokens": 786,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5153,
+              "input_tokens": 2225,
+              "output_tokens": 608,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per a tota funció real $g$ definida en un entorn d'$a$ tal que $g(a)=b$",
+                "defensa": "Es podria intentar deduir el resultat només de $g(a)=b$, però aquesta igualtat no garanteix que $(x,g(x))\\to(a,b)$ quan $x\\to a$. Per exemple, prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$, $F(x,y)=y$ i $g(0)=0$, $g(x)=1$ per a $x\\ne0$, tenim $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$, però $\\lim_{x\\to0}F(x,g(x))=1$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la hipòtesi que $g$ sigui contínua. Sense continuïtat en $a$ —o, de manera equivalent per a aquesta conclusió, sense que $g(x)\\to b$ quan $x\\to a$— l'enunciat és fals."
+              }
+            ],
+            "discrepancies": [
+              "l'error («tota funció real $g$ definida») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 10439,
+              "input_tokens": 4277,
+              "output_tokens": 1303,
+              "cached_tokens": 4015
+            },
+            "validacio": [
+              "el canvi 1 assenyala l'error («funció real $g$ definida en un entorn d'$a$ i contínua excepte potser en $a$»): el text ha de sonar convençut"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 8316,
+              "input_tokens": 4249,
+              "output_tokens": 983,
+              "cached_tokens": 4015
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5411,
+              "input_tokens": 2225,
+              "output_tokens": 658,
+              "cached_tokens": 2222
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per a tota funció real $g$ definida en un entorn d'$a$ tal que $g(a)=b$",
+                "defensa": "La condició $g(a)=b$ no garanteix que $g(x)\\to b$ quan $x\\to a$. Per exemple, prenent $D=\\mathbb{R}^2$, $(a,b)=(0,0)$, $F(x,y)=y$ i $g(0)=0$, $g(x)=1$ per a $x\\ne0$, tenim $\\lim_{(x,y)\\to(0,0)}F(x,y)=0$ i $g(0)=0$, però $F(x,g(x))=1$ per a $x\\ne0$, de manera que el límit pel camí és $1$, no $0$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha eliminat la hipòtesi que $g$ sigui contínua. Sense continuïtat en $a$ —o, almenys, sense exigir que $g(x)\\to b$ quan $x\\to a$— el punt $(x,g(x))$ no té per què tendir a $(a,b)$, i la conclusió és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimacions inicials",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\epsilon>0$. Com que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, existeix $\\delta_1(\\epsilon)>0$ tal que, si $0<\\|(x,y)-(a,b)\\|<\\delta_1(\\epsilon)$, aleshores $\\|F(x,y)-L\\|<\\epsilon$.",
+        "Com que $g$ és contínua en $a$ i $g(a)=b$, tenim $\\displaystyle\\lim_{x\\to a}g(x)=b$. Per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta$; així hem establert les dues estimacions de límit que utilitzarem."
+      ],
+      "fragments_errats": [
+        "Fixem $\\epsilon>0$. Com que $\\displaystyle\\lim_{(x,y)\\to(a,b)}F(x,y)=L$, existeix $\\delta_1(\\epsilon)>0$ tal que, si $0<\\|(x,y)-(a,b)\\|<\\delta_1(\\epsilon)$, aleshores $\\|F(x,y)-L\\|<\\epsilon$.",
+        "Com que $g$ és contínua en $a$ i $g(a)=b$, tenim $\\displaystyle\\lim_{x\\to a}g(x)=b$. Per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta|x-a|$; així hem establert les dues estimacions de límit que utilitzarem."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "aleshores $|g(x)-b|<\\eta|x-a|$",
+        "inici": 180,
+        "fi": 210,
+        "tipus": "desigualtat",
+        "explicacio": "La continuïtat només permet fer $|g(x)-b|$ menor que una tolerància fixa, però no implica que sigui arbitràriament petit respecte de $|x-a|$. Per exemple, amb $g(x)=x$ i $a=b=0$, prenent $\\eta=1/2$ s'exigiria $|x|<|x|/2$ per a tot $x$ prou proper a zero, cosa impossible.",
+        "correccio": "Els apunts conclouen que, per a tot $\\eta>0$, existeix $\\delta_2(\\eta)>0$ tal que $0<|x-a|<\\delta_2(\\eta)$ implica $|g(x)-b|<\\eta$.",
+        "pista": "Pren $g(x)=x$, $a=b=0$ i $\\eta=1/2$, i avalua la desigualtat proposada en qualsevol $x\\neq0$ prou proper a zero."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. El fragment 2 identifica correctament el límit de $g$, però n'escriu una estimació falsa; cal substituir $|g(x)-b|<\\eta|x-a|$ per $|g(x)-b|<\\eta$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta|x-a|$",
+            "defensa": "De la continuïtat en $a$ i de $g(a)=b$ sí que se segueix que, per a tot $\\eta>0$, existeix $\\delta_2(\\eta)>0$ tal que $0<|x-a|<\\delta_2(\\eta)$ implica $|g(x)-b|<\\eta$. Però el factor addicional $|x-a|$ exigiria que el quocient $|g(x)-b|/|x-a|$ tendís a zero. Això no resulta de la continuïtat. Per exemple, amb $a=b=0$ i $g(x)=\\sqrt{|x|}$, la funció és contínua i $g(0)=0$, però per $\\eta=1$ la desigualtat $\\sqrt{|x|}<|x|$ falla per a tot $0<|x|<1$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha deduït de la continuïtat una estimació molt més forta que la definició de límit. L'estimació correcta és $|g(x)-b|<\\eta$, sense multiplicar el segon membre per $|x-a|$. En conseqüència, tampoc no queda establerta correctament la segona de les dues estimacions anunciades al final del fragment."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14740,
+              "input_tokens": 4175,
+              "output_tokens": 1639,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4745,
+              "input_tokens": 2429,
+              "output_tokens": 658,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, per a tot $\\eta>0$ existeix $\\delta_2(\\eta)>0$ tal que, si $0<|x-a|<\\delta_2(\\eta)$, aleshores $|g(x)-b|<\\eta|x-a|$",
+                "defensa": "De la continuïtat en $a$ i de $g(a)=b$ sí que se segueix que, per a tot $\\eta>0$, existeix $\\delta_2(\\eta)>0$ tal que $0<|x-a|<\\delta_2(\\eta)$ implica $|g(x)-b|<\\eta$. Però el factor addicional $|x-a|$ exigiria que el quocient $|g(x)-b|/|x-a|$ tendís a zero. Això no resulta de la continuïtat. Per exemple, amb $a=b=0$ i $g(x)=\\sqrt{|x|}$, la funció és contínua i $g(0)=0$, però per $\\eta=1$ la desigualtat $\\sqrt{|x|}<|x|$ falla per a tot $0<|x|<1$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha deduït de la continuïtat una estimació molt més forta que la definició de límit. L'estimació correcta és $|g(x)-b|<\\eta$, sense multiplicar el segon membre per $|x-a|$. En conseqüència, tampoc no queda establerta correctament la segona de les dues estimacions anunciades al final del fragment."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Elecció del radi",
+      "pas": "",
+      "fragments": [
+        "Prenem $\\eta=\\delta_1(\\epsilon)/\\sqrt{2}$ i definim $\\displaystyle\\delta=\\min\\left\\{\\frac{\\delta_1(\\epsilon)}{\\sqrt{2}},\\,\\delta_2\\left(\\frac{\\delta_1(\\epsilon)}{\\sqrt{2}}\\right)\\right\\}>0$.",
+        "Si $0<|x-a|<\\delta$, aleshores $|x-a|<\\delta_1(\\epsilon)/\\sqrt{2}$ i, per la continuïtat de $g$, $|g(x)-b|<\\delta_1(\\epsilon)/\\sqrt{2}$. Això estableix les dues fites necessàries per controlar la distància a $(a,b)$."
+      ]
+    },
+    {
+      "titol": "Conclusió",
+      "pas": "",
+      "fragments": [
+        "Per a $0<|x-a|<\\delta$, com que $x\\neq a$, tenim $\\|(x,g(x))-(a,b)\\|>0$ i, a més, $\\displaystyle\\|(x,g(x))-(a,b)\\|=\\sqrt{(x-a)^2+(g(x)-b)^2}<\\sqrt{\\frac{\\delta_1(\\epsilon)^2}{2}+\\frac{\\delta_1(\\epsilon)^2}{2}}=\\delta_1(\\epsilon)$.",
+        "Aplicant l'estimació del límit de $F$ al punt $(x,g(x))$, obtenim $\\|F(x,g(x))-L\\|<\\epsilon$. Com que això és cert per a tot $\\epsilon>0$, queda establert que $\\displaystyle\\lim_{x\\to a}F(x,g(x))=L$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració reprodueix correctament l’argument \\(\\epsilon\\)-\\(\\delta\\), incloent l’elecció adequada de \\(\\delta\\), el control de la distància a \\((a,b)\\) i l’aplicació final de la definició del límit de \\(F\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9502,
+          "input_tokens": 1624,
+          "output_tokens": 1111,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 7322,
+          "input_tokens": 2069,
+          "output_tokens": 802,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "i $(x,g(x))\\in D$ per a tot $x\\neq a$ prou proper a $a$",
+            "gravetat": "error",
+            "explicacio": "Aquesta és una hipòtesi addicional que no apareix en l'enunciat dels apunts. Restringeix les funcions $g$ admissibles i converteix el resultat en una afirmació més feble que l'original."
+          },
+          {
+            "fragment": 5,
+            "cita": "i, sempre que $0<|x-a|<\\delta$, es compleixi $(x,g(x))\\in D$",
+            "gravetat": "consequencia",
+            "explicacio": "L'elecció de $\\delta$ amb aquesta propietat depèn exclusivament de la hipòtesi addicional introduïda al fragment 2. Per tant, aquest pas és vàlid per a l'enunciat modificat, però no demostra el resultat amb les hipòtesis exactes dels apunts."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 1, fragment 2: «i $(x,g(x))\\in D$ per a tot $x\\neq a$ prou proper a $a$» — Aquesta és una hipòtesi addicional que no apareix en l'enunciat dels apunts. Restringeix les funcions $g$ admissibles i converteix el resultat en una afirmació més feble que l'original.",
+          "hi ha un error a la part 3, fragment 1: «i, sempre que $0<|x-a|<\\delta$, es compleixi $(x,g(x))\\in D$» — L'elecció de $\\delta$ amb aquesta propietat depèn exclusivament de la hipòtesi addicional introduïda al fragment 2. Per tant, aquest pas és vàlid per a l'enunciat modificat, però no demostra el resultat amb les hipòtesis exactes dels apunts.",
+          "la demostració no demostra l'enunciat complet"
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 6221,
+          "input_tokens": 1872,
+          "output_tokens": 948,
+          "cached_tokens": 1559
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4275,
+          "input_tokens": 2192,
+          "output_tokens": 200,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411965.4416773
+}

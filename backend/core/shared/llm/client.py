@@ -52,7 +52,7 @@ class LLMProviderError(LLMError):
 
 
 class LLMQuotaExhaustedError(LLMProviderError):
-    """The account has no credit or quota left (OpenAI 429 `insufficient_quota`). Unlike a rate limit it does not
+    """The account has no credit or quota left (OpenAI 429 of type `insufficient_quota`). Unlike a rate limit it does not
     clear by waiting: never retried."""
 
     def __init__(self, detail: str) -> None:

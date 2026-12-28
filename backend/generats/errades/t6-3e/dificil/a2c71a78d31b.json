@@ -1,0 +1,291 @@
+{
+  "id": "a2c71a78d31b",
+  "exercici": "t6-3e",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Existència dels extrems",
+      "pas": "existencia",
+      "fragments": [
+        "El lligam defineix l'esfera $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$, que és tancada i fitada i, pel teorema de Heine-Borel, és compacta.",
+        "Com que $f(x,y,z)=x-y+z$ és contínua, el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $S$. Per tant, els dos extrems absoluts existeixen."
+      ],
+      "fragments_errats": [
+        "El lligam defineix l'esfera $S=\\{(x,y,z)\\in\\mathbb{R}^3:x^2+y^2+z^2=2\\}$, que és tancada i fitada i, pel teorema de Heine-Borel, és compacta.",
+        "Com que $f(x,y,z)=x-y+z$ té restriccions contínues als tres eixos coordenats, $f$ és contínua sobre $S$ i el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $S$. Per tant, els dos extrems absoluts existeixen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$f(x,y,z)=x-y+z$ té restriccions contínues als tres eixos coordenats, $f$ és contínua sobre $S$",
+        "inici": 8,
+        "fi": 103,
+        "tipus": "hipotesi",
+        "explicacio": "La continuïtat de les restriccions als eixos coordenats no implica la continuïtat sobre tota l'esfera, que és la hipòtesi necessària per aplicar Weierstrass. Per exemple, la funció que val $0$ a $(1,1,0)$ i $1$ a la resta de punts té restriccions constants als tres eixos, però és discontínua a $(1,1,0)\\in S$.",
+        "correccio": "Cal dir que $f(x,y,z)=x-y+z$ és contínua a tot $\\mathbb{R}^3$ perquè és una funció lineal; per tant, la seva restricció a $S$ és contínua i s'hi pot aplicar el teorema de Weierstrass.",
+        "pista": "Quines hipòtesis demana el teorema de Weierstrass, i com s'ha justificat cadascuna?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'existència dels extrems està ben encaminada: $S$ és compacta i Weierstrass és aplicable. Només falla la justificació de la continuïtat de $f$, tot i que aquesta continuïtat és certa i es dedueix immediatament del fet que $f$ és lineal. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $f(x,y,z)=x-y+z$ té restriccions contínues als tres eixos coordenats, $f$ és contínua sobre $S$",
+            "defensa": "En aquest cas concret, $f(x,y,z)=x-y+z$ sí que és contínua a tot $\\mathbb{R}^3$, perquè és una funció lineal, o una suma de funcions coordenades contínues. Tanmateix, la continuïtat de les restriccions d'una funció als tres eixos coordenats no implica, en general, que la funció sigui contínua sobre l'esfera ni a tot l'espai. Per tant, la conclusió és certa per la fórmula concreta de $f$, però la justificació escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'utilitza un criteri fals de continuïtat: conèixer la continuïtat només sobre els tres eixos no permet deduir la continuïtat sobre $S$. Cal justificar-la directament observant que $f$ és lineal. Un cop feta aquesta correcció, l'aplicació posterior del teorema de Weierstrass és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22508,
+              "input_tokens": 4505,
+              "output_tokens": 2397,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6857,
+              "input_tokens": 2908,
+              "output_tokens": 784,
+              "cached_tokens": 2689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $f(x,y,z)=x-y+z$ és contínua a l'interior de $S$, el teorema de Weierstrass garanteix que assoleix un màxim i un mínim absoluts sobre $S$.",
+                "defensa": "La funció $f(x,y,z)=x-y+z$ és lineal i, per tant, contínua a tot $\\mathbb{R}^3$; en particular, és contínua sobre $S$. Així, juntament amb la compacitat de $S$ demostrada al fragment 1, Weierstrass sí que garanteix els extrems. La defensa aguanta per a aquesta funció concreta, però no gràcies a la continuïtat afirmada només a l'interior de $S$.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "Weierstrass requereix que la funció sigui contínua sobre el compacte $S$, no només a l'interior de $S$. A més, l'interior de l'esfera $S$ com a subconjunt de $\\mathbb{R}^3$ és buit, de manera que l'afirmació escrita és vacuosa. Caldria dir que $f$ és contínua a tot $\\mathbb{R}^3$ i, en particular, sobre $S$. La conclusió, tanmateix, és correcta perquè $f$ és lineal."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 2 («és contínua a l'interior de $S$, el teorema de Weierstrass garanteix») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21447,
+              "input_tokens": 4609,
+              "output_tokens": 2402,
+              "cached_tokens": 4332
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7121,
+              "input_tokens": 2921,
+              "output_tokens": 772,
+              "cached_tokens": 2689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $f(x,y,z)=x-y+z$ té restriccions contínues als tres eixos coordenats, $f$ és contínua sobre $S$",
+                "defensa": "En aquest cas concret, $f(x,y,z)=x-y+z$ sí que és contínua a tot $\\mathbb{R}^3$, perquè és una funció lineal, o una suma de funcions coordenades contínues. Tanmateix, la continuïtat de les restriccions d'una funció als tres eixos coordenats no implica, en general, que la funció sigui contínua sobre l'esfera ni a tot l'espai. Per tant, la conclusió és certa per la fórmula concreta de $f$, però la justificació escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'utilitza un criteri fals de continuïtat: conèixer la continuïtat només sobre els tres eixos no permet deduir la continuïtat sobre $S$. Cal justificar-la directament observant que $f$ és lineal. Un cop feta aquesta correcció, l'aplicació posterior del teorema de Weierstrass és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Fitar $f$",
+      "pas": "fitar",
+      "fragments": [
+        "Podem escriure $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. Per la desigualtat de Cauchy-Schwarz, $|f(x,y,z)|\\leq\\|(1,-1,1)\\|\\,\\|(x,y,z)\\|$.",
+        "Sobre l'esfera es compleix $\\|(x,y,z)\\|=\\sqrt{x^2+y^2+z^2}=\\sqrt2$, mentre que $\\|(1,-1,1)\\|=\\sqrt3$. Així, $|f(x,y,z)|\\leq\\sqrt6$, és a dir, $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$."
+      ],
+      "fragments_errats": [
+        "Podem escriure $f(x,y,z)=\\langle(1,-1,1),(x,y,z)\\rangle$. Per la desigualtat de Cauchy-Schwarz, $|f(x,y,z)|\\leq\\|(1,-1,1)\\|\\,\\|(x,y,z)\\|$.",
+        "Sobre l'esfera es compleix $\\|(x,y,z)\\|=\\sqrt{x^2+y^2+z^2}=\\sqrt2$, mentre que $\\|(1,-1,1)\\|=\\sqrt3$. Així, $|f(x,y,z)|\\leq\\sqrt6$, és a dir, $-\\sqrt6< f(x,y,z)<\\sqrt6$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "és a dir, $-\\sqrt6< f(x,y,z)<\\sqrt6$",
+        "inici": 132,
+        "fi": 168,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat de Cauchy-Schwarz no és necessàriament estricta: hi ha igualtat quan els vectors són proporcionals. En concret, per a $(x,y,z)=\\sqrt{2/3}(1,-1,1)$ es compleix el lligam i s'obté $f(x,y,z)=\\sqrt6$, que contradiu la desigualtat estricta.",
+        "correccio": "Ha de dir $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$; no es pot passar a desigualtats estrictes sense excloure el cas d'igualtat de Cauchy-Schwarz.",
+        "pista": "Quan hi ha igualtat en la desigualtat de Cauchy-Schwarz?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'aplicació de Cauchy-Schwarz i els càlculs de les normes són correctes. L'únic error és convertir la fita no estricta en desigualtats estrictes, excloent indegudament els valors que després resulten assolibles. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, $|f(x,y,z)|\\leq\\sqrt6$, és a dir, $-\\sqrt6< f(x,y,z)<\\sqrt6$.",
+            "defensa": "De $|f(x,y,z)|\\leq\\sqrt6$ només es dedueix $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$. Es podria defensar la desigualtat estricta si la igualtat fos impossible sobre l'esfera, però no ho és: el punt $(x,y,z)=\\sqrt{\\frac23}(1,-1,1)$ pertany a l'esfera i hi compleix $f(x,y,z)=\\sqrt6$; el punt oposat dona $f=-\\sqrt6$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'han substituït incorrectament les desigualtats no estrictes per desigualtats estrictes. Les fites $\\pm\\sqrt6$ sí que s'assoleixen sobre l'esfera, de manera que l'afirmació final és falsa. Cal escriure $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12985,
+              "input_tokens": 4504,
+              "output_tokens": 1481,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "els canvis són massa grans (157 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9606,
+              "input_tokens": 4567,
+              "output_tokens": 967,
+              "cached_tokens": 4332
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4747,
+              "input_tokens": 3054,
+              "output_tokens": 506,
+              "cached_tokens": 2689
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, $|f(x,y,z)|\\leq\\sqrt6$, és a dir, $-\\sqrt6< f(x,y,z)<\\sqrt6$.",
+                "defensa": "De $|f(x,y,z)|\\leq\\sqrt6$ només es dedueix $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$. Es podria defensar la desigualtat estricta si la igualtat fos impossible sobre l'esfera, però no ho és: el punt $(x,y,z)=\\sqrt{\\frac23}(1,-1,1)$ pertany a l'esfera i hi compleix $f(x,y,z)=\\sqrt6$; el punt oposat dona $f=-\\sqrt6$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'han substituït incorrectament les desigualtats no estrictes per desigualtats estrictes. Les fites $\\pm\\sqrt6$ sí que s'assoleixen sobre l'esfera, de manera que l'afirmació final és falsa. Cal escriure $-\\sqrt6\\leq f(x,y,z)\\leq\\sqrt6$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts on s'assoleix la fita",
+      "pas": "igualtat",
+      "fragments": [
+        "La igualtat en Cauchy-Schwarz s'assoleix si i només si els vectors són proporcionals, de manera que ha de ser $(x,y,z)=t(1,-1,1)$. Imposant el lligam obtenim $3t^2=2$ i, per tant, $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$.",
+        "Si $t=\\frac{\\sqrt6}{3}$, el punt és $\\frac{\\sqrt6}{3}(1,-1,1)=\\left(\\sqrt{\\frac23},-\\sqrt{\\frac23},\\sqrt{\\frac23}\\right)$ i $f=3t=\\sqrt6$. Per tant, aquest punt és on s'assoleix el màxim absolut $\\sqrt6$.",
+        "Si $t=-\\frac{\\sqrt6}{3}$, el punt és $-\\frac{\\sqrt6}{3}(1,-1,1)$ i $f=3t=-\\sqrt6$. Així, en aquest punt s'assoleix el mínim absolut $-\\sqrt6$."
+      ],
+      "fragments_errats": [
+        "La igualtat en Cauchy-Schwarz s'assoleix si i només si els vectors són proporcionals, de manera que ha de ser $(x,y,z)=t(1,-1,1)$. Imposant el lligam obtenim $3t^2=2$ i, per tant, $t=\\pm\\sqrt{\\frac23}=\\pm\\frac{\\sqrt6}{3}$.",
+        "Si $t=\\frac{\\sqrt6}{3}$, el punt és $\\frac{\\sqrt6}{3}(1,-1,1)=\\left(\\sqrt{\\frac23},-\\sqrt{\\frac23},\\sqrt{\\frac23}\\right)$ i $f=3t=\\sqrt6$. Per tant, aquest punt és un màxim absolut sobre $S$ i també un màxim local de $f$ a $\\mathbb{R}^3$, de valor $\\sqrt6$.",
+        "Si $t=-\\frac{\\sqrt6}{3}$, el punt és $-\\frac{\\sqrt6}{3}(1,-1,1)$ i $f=3t=-\\sqrt6$. Així, en aquest punt s'assoleix el mínim absolut $-\\sqrt6$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "també un màxim local de $f$ a $\\mathbb{R}^3$",
+        "inici": 193,
+        "fi": 237,
+        "tipus": "conclusio",
+        "explicacio": "Ser màxim absolut de la restricció de $f$ a $S$ no implica ser un màxim local de $f$ en l'espai ambient. Si $p=\\frac{\\sqrt6}{3}(1,-1,1)$, aleshores $f(p+s(1,-1,1))=\\sqrt6+3s>\\sqrt6$ per a qualsevol $s>0$, per petit que sigui.",
+        "correccio": "Cal dir únicament que aquest punt és el màxim absolut de $f$ sobre $S$, de valor $\\sqrt6$; no és un màxim local de $f$ a $\\mathbb{R}^3$.",
+        "pista": "Amb quins punts cal comparar el valor de $f$ per justificar cada afirmació sobre el punt trobat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La determinació dels punts i dels valors màxim i mínim absoluts sobre l'esfera és correcta. L'únic error és afirmar que el punt de màxim condicionat també és un màxim local de la funció sense restriccions a $\\mathbb{R}^3$. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i també un màxim local de $f$ a $\\mathbb{R}^3$",
+            "defensa": "El punt sí que és un màxim absolut de la restricció $f|_S$, però cal comprovar separadament l'afirmació sobre $\\mathbb{R}^3$. Si $p=\\frac{\\sqrt6}{3}(1,-1,1)$, per a qualsevol $\\varepsilon>0$ el punt $p+\\varepsilon(1,-1,1)$ és arbitràriament pròxim a $p$ i satisfà $f(p+\\varepsilon(1,-1,1))=f(p)+3\\varepsilon=\\sqrt6+3\\varepsilon>\\sqrt6$. Per tant, la defensa no aguanta: $p$ no és un màxim local de $f$ a $\\mathbb{R}^3$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós un màxim condicionat a l'esfera $S$ amb un màxim local en tot $\\mathbb{R}^3$. La funció lineal no constant $f(x,y,z)=x-y+z$ no té cap màxim local a $\\mathbb{R}^3$; en la direcció $(1,-1,1)$ augmenta estrictament."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16608,
+              "input_tokens": 4510,
+              "output_tokens": 1723,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4408,
+              "input_tokens": 3321,
+              "output_tokens": 518,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i també un màxim local de $f$ a $\\mathbb{R}^3$",
+                "defensa": "El punt sí que és un màxim absolut de la restricció $f|_S$, però cal comprovar separadament l'afirmació sobre $\\mathbb{R}^3$. Si $p=\\frac{\\sqrt6}{3}(1,-1,1)$, per a qualsevol $\\varepsilon>0$ el punt $p+\\varepsilon(1,-1,1)$ és arbitràriament pròxim a $p$ i satisfà $f(p+\\varepsilon(1,-1,1))=f(p)+3\\varepsilon=\\sqrt6+3\\varepsilon>\\sqrt6$. Per tant, la defensa no aguanta: $p$ no és un màxim local de $f$ a $\\mathbb{R}^3$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós un màxim condicionat a l'esfera $S$ amb un màxim local en tot $\\mathbb{R}^3$. La funció lineal no constant $f(x,y,z)=x-y+z$ no té cap màxim local a $\\mathbb{R}^3$; en la direcció $(1,-1,1)$ augmenta estrictament."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Justifica l'existència dels extrems mitjançant compactesa i continuïtat, aplica correctament la desigualtat de Cauchy-Schwarz i determina els punts on s'assoleixen les dues fites.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3765,
+          "input_tokens": 2292,
+          "output_tokens": 573,
+          "cached_tokens": 2289
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1476,
+          "input_tokens": 2608,
+          "output_tokens": 72,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389656.4827597
+}

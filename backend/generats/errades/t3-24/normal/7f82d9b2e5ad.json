@@ -1,0 +1,213 @@
+{
+  "id": "7f82d9b2e5ad",
+  "exercici": "t3-24",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Veure-ho com una composició",
+      "pas": "composicio",
+      "fragments": [
+        "Definim la funció interior $g:\\mathbb{R}^2\\to\\mathbb{R}$ per $g(x,y)=2x+3y$. Aleshores, $\\varphi=f\\circ g$, ja que $(f\\circ g)(x,y)=f(2x+3y)$.",
+        "Com que $g_x=2$ i $g_y=3$ són constants i, per tant, contínues, $g$ és diferenciable pel Teorema 18 del Tema 3; a més, $f$ és diferenciable per hipòtesi. Així, $\\varphi$ és la composició de les funcions diferenciables $g$ i $f$."
+      ],
+      "fragments_errats": [
+        "Definim la funció interior $g:\\mathbb{R}^2\\to\\mathbb{R}$ per $g(x,y)=2x+3y$. Aleshores, $\\varphi=f\\circ g$, ja que $(f\\circ g)(x,y)=f(2x+3y)$.",
+        "Com que $g_x=2$ i $g_y=3$ són constants i, per tant, contínues, $g$ és diferenciable pel Teorema 18 del Tema 3; a més, $f$ és diferenciable per hipòtesi. Així, les derivades parcials de $\\varphi$ són contínues i, pel Teorema 18 del Tema 3, $\\varphi$ és diferenciable."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "les derivades parcials de $\\varphi$ són contínues",
+        "inici": 160,
+        "fi": 209,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Que $f$ sigui diferenciable no implica que $f'$ sigui contínua, de manera que tampoc se segueix que les parcials de $\\varphi$ siguin contínues. Per exemple, si $f(0)=0$ i $f(t)=t^2\\sin(1/t)$ per a $t\\ne0$, aleshores $f$ és diferenciable però $f'$ és discontínua a $0$, i $\\varphi_x=2f'(2x+3y)$ és discontínua a l'origen; per tant, no es pot aplicar el Teorema 18 amb aquesta justificació.",
+        "correccio": "Hauria de dir: «Així, $\\varphi$ és la composició de les funcions diferenciables $g$ i $f$.» La diferenciabilitat de $\\varphi$ se segueix de la regla de la cadena, sense afirmar que les seves parcials siguin contínues.",
+        "pista": "Pren $f(0)=0$ i $f(t)=t^2\\sin(1/t)$ per a $t\\ne0$: què obtens en calcular $f'$ i estudiar $\\varphi_x(x,0)$ quan $x\\to0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació de la composició i la diferenciabilitat de $g$ són correctes. L'únic problema és la justificació final: $\\varphi$ és diferenciable per la regla de la cadena, no perquè s'hagi provat que les seves parcials siguin contínues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, les derivades parcials de $\\varphi$ són contínues i, pel Teorema 18 del Tema 3, $\\varphi$ és diferenciable.",
+            "defensa": "De la diferenciabilitat de $f$ i de $g$ sí que es pot concloure que $\\varphi=f\\circ g$ és diferenciable, però mitjançant la regla de la cadena. En canvi, la diferenciabilitat de $f$ no implica que $f'$ sigui contínua. Per exemple, si $f(0)=0$ i $f(t)=t^2\\sin(1/t^2)$ per a $t\\ne0$, aleshores $f$ és diferenciable però $f'$ no és contínua en $0$; com que $\\varphi_x(x,y)=2f'(2x+3y)$, aquesta parcial tampoc no és contínua als punts amb $2x+3y=0$. Per tant, la defensa de la continuïtat de les parcials i de l'aplicació del Teorema 18 no aguanta, encara que la conclusió final de diferenciabilitat sigui certa per un altre teorema.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma sense justificació, i en general falsament, que les derivades parcials de $\\varphi$ són contínues. La hipòtesi només diu que $f$ és diferenciable, no que $f'$ sigui contínua. Per això no es pot aplicar el Teorema 18 a $\\varphi$. La diferenciabilitat de $\\varphi$ s'ha d'obtenir aplicant la regla de la cadena a les funcions diferenciables $g$ i $f$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10642,
+              "input_tokens": 4347,
+              "output_tokens": 1410,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4460,
+              "input_tokens": 2785,
+              "output_tokens": 535,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, pel Teorema 18 del Tema 3, $\\varphi$ és diferenciable.",
+                "defensa": "Amb les dades disponibles, $g$ és diferenciable a tot $\\mathbb{R}^2$ i $f$ és diferenciable a tot $\\mathbb{R}$; per tant, la conclusió que $\\varphi=f\\circ g$ és diferenciable sí que és certa aplicant la regla de la cadena (Teorema 21). Tanmateix, el Teorema 18 no és un teorema sobre composicions: per aplicar-lo directament a $\\varphi$ caldria haver-ne establert l'existència de les derivades parcials i la seva continuïtat, cosa que no s'ha fet i que tampoc es dedueix de la mera diferenciabilitat de $f$. La defensa de l'aplicació concreta del Teorema 18 no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'invoca un teorema inadequat per justificar la diferenciabilitat de la composició. El resultat és cert, però s'ha de deduir del Teorema 21 (regla de la cadena), aplicat a les funcions diferenciables $g$ i $f$, no del Teorema 18."
+              }
+            ],
+            "discrepancies": [
+              "l'error («pel Teorema 18 del Tema 3, $\\varphi$ és diferenciable») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15597,
+              "input_tokens": 4461,
+              "output_tokens": 1943,
+              "cached_tokens": 4181
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5364,
+              "input_tokens": 2800,
+              "output_tokens": 767,
+              "cached_tokens": 2548
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, les derivades parcials de $\\varphi$ són contínues i, pel Teorema 18 del Tema 3, $\\varphi$ és diferenciable.",
+                "defensa": "De la diferenciabilitat de $f$ i de $g$ sí que es pot concloure que $\\varphi=f\\circ g$ és diferenciable, però mitjançant la regla de la cadena. En canvi, la diferenciabilitat de $f$ no implica que $f'$ sigui contínua. Per exemple, si $f(0)=0$ i $f(t)=t^2\\sin(1/t^2)$ per a $t\\ne0$, aleshores $f$ és diferenciable però $f'$ no és contínua en $0$; com que $\\varphi_x(x,y)=2f'(2x+3y)$, aquesta parcial tampoc no és contínua als punts amb $2x+3y=0$. Per tant, la defensa de la continuïtat de les parcials i de l'aplicació del Teorema 18 no aguanta, encara que la conclusió final de diferenciabilitat sigui certa per un altre teorema.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma sense justificació, i en general falsament, que les derivades parcials de $\\varphi$ són contínues. La hipòtesi només diu que $f$ és diferenciable, no que $f'$ sigui contínua. Per això no es pot aplicar el Teorema 18 a $\\varphi$. La diferenciabilitat de $\\varphi$ s'ha d'obtenir aplicant la regla de la cadena a les funcions diferenciables $g$ i $f$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar la regla de la cadena",
+      "pas": "parcials",
+      "fragments": [
+        "Per la regla de la cadena, $J\\varphi(x,y)=f'(g(x,y))Jg(x,y)=f'(2x+3y)\\begin{pmatrix}2&3\\end{pmatrix}$.",
+        "Per tant, $\\varphi_x(x,y)=2f'(2x+3y)$ i $\\varphi_y(x,y)=3f'(2x+3y)$."
+      ],
+      "fragments_errats": [
+        "Per la regla de la cadena, $J\\varphi(x,y)=f'(g(x,y))Jg(x,y)=f'(2x+3y)\\begin{pmatrix}2&3\\end{pmatrix}$.",
+        "Per tant, $\\varphi_x(x,y)=2f'(2x+3y)$ i $\\varphi_y(x,y)\\geq\\varphi_x(x,y)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "i $\\varphi_y(x,y)\\geq\\varphi_x(x,y)$",
+        "inici": 38,
+        "fi": 74,
+        "tipus": "desigualtat",
+        "explicacio": "La comparació dels coeficients $3>2$ no permet ordenar les parcials, perquè el factor comú $f'(2x+3y)$ pot ser negatiu. Per exemple, si $f(t)=-t$, aleshores $\\varphi_x=-2$ i $\\varphi_y=-3$, de manera que la desigualtat afirmada és falsa.",
+        "correccio": "Cal dir $\\varphi_y(x,y)=3f'(2x+3y)$, sense deduir cap ordre entre les dues derivades parcials.",
+        "pista": "Pren $f(t)=-t$, calcula les dues derivades parcials i compara'n els valors."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul del jacobià i de $\\varphi_x$ és correcte, però la conclusió sobre $\\varphi_y$ és falsa en general. Cal escriure $\\varphi_y(x,y)=3f'(2x+3y)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$\\varphi_y(x,y)\\geq\\varphi_x(x,y)$",
+            "defensa": "Del jacobià del fragment [1] s'obté $\\varphi_x=2f'(2x+3y)$ i $\\varphi_y=3f'(2x+3y)$. La desigualtat equivaldria a $3f'(2x+3y)\\geq2f'(2x+3y)$, és a dir, $f'(2x+3y)\\geq0$, però aquesta condició no està assumida. Per exemple, si $f(t)=-t$, aleshores $\\varphi_y=-3$ i $\\varphi_x=-2$, de manera que $-3\\geq-2$ és fals. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La regla de la cadena dona $\\varphi_y(x,y)=3f'(2x+3y)$, no una desigualtat universal entre les dues parcials. L'ordre entre $\\varphi_y$ i $\\varphi_x$ depèn del signe de $f'(2x+3y)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16185,
+              "input_tokens": 4346,
+              "output_tokens": 1716,
+              "cached_tokens": 4181
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3742,
+              "input_tokens": 2880,
+              "output_tokens": 462,
+              "cached_tokens": 2548
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$\\varphi_y(x,y)\\geq\\varphi_x(x,y)$",
+                "defensa": "Del jacobià del fragment [1] s'obté $\\varphi_x=2f'(2x+3y)$ i $\\varphi_y=3f'(2x+3y)$. La desigualtat equivaldria a $3f'(2x+3y)\\geq2f'(2x+3y)$, és a dir, $f'(2x+3y)\\geq0$, però aquesta condició no està assumida. Per exemple, si $f(t)=-t$, aleshores $\\varphi_y=-3$ i $\\varphi_x=-2$, de manera que $-3\\geq-2$ és fals. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La regla de la cadena dona $\\varphi_y(x,y)=3f'(2x+3y)$, no una desigualtat universal entre les dues parcials. L'ordre entre $\\varphi_y$ i $\\varphi_x$ depèn del signe de $f'(2x+3y)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Substituir a l'equació",
+      "pas": "substituir",
+      "fragments": [
+        "Substituint aquestes derivades parcials a l'expressió de l'enunciat, obtenim $3\\varphi_x-2\\varphi_y=3\\cdot2f'(2x+3y)-2\\cdot3f'(2x+3y)$.",
+        "Els dos termes es cancel·len, ja que $6f'(2x+3y)-6f'(2x+3y)=0$. Per tant, $3\\dfrac{\\partial\\varphi}{\\partial x}-2\\dfrac{\\partial\\varphi}{\\partial y}=0$ per a tot $(x,y)\\in\\mathbb{R}^2$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Identifica adequadament la composició, justifica la diferenciabilitat, aplica correctament la regla de la cadena, calcula les dues derivades parcials i verifica l'equació per a tot $(x,y)\\in\\mathbb{R}^2$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3081,
+          "input_tokens": 2154,
+          "output_tokens": 433,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2084,
+          "input_tokens": 2336,
+          "output_tokens": 84,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411671.5318894
+}

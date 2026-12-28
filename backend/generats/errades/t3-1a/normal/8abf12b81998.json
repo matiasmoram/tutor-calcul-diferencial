@@ -1,0 +1,198 @@
+{
+  "id": "8abf12b81998",
+  "exercici": "t3-1a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Determinar el domini",
+      "pas": "domini",
+      "fragments": [
+        "Com que $u$ és un quocient, cal que el denominador no s'anul·li: $x^2-y^2=(x-y)(x+y)\\neq 0$. Això equival a exigir $y\\neq x$ i $y\\neq -x$.",
+        "El domini és, doncs, $D=\\{(x,y)\\in\\mathbb{R}^2:x^2\\neq y^2\\}=\\mathbb{R}^2\\setminus\\bigl(\\{y=x\\}\\cup\\{y=-x\\}\\bigr)$. Com que és el complementari de dues rectes, que formen un conjunt tancat, $D$ és obert i, per tant, tots els seus punts són interiors."
+      ],
+      "fragments_errats": [
+        "Com que $u$ és un quocient, cal que el denominador no s'anul·li: $x^2-y^2=(x-y)(x+y)\\neq 0$. Això equival a exigir $y\\neq x$ i $y\\neq -x$.",
+        "El domini és, doncs, $D=\\{(x,y)\\in\\mathbb{R}^2:x^2\\neq y^2\\}=\\mathbb{R}^2\\setminus\\bigl(\\{y=x\\}\\cup\\{y=-x\\}\\bigr)$. Com que és el complementari de dues rectes, que tenen interior buit, $D$ és obert i, per tant, tots els seus punts són interiors."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "tenen interior buit, $D$ és obert",
+        "inici": 164,
+        "fi": 197,
+        "tipus": "logica",
+        "explicacio": "Tenir interior buit no implica que el complementari sigui obert; per deduir-ho cal que el conjunt eliminat sigui tancat. Per exemple, $A=\\mathbb{Q}\\times\\{0\\}$ té interior buit, però $\\mathbb{R}^2\\setminus A$ no és obert.",
+        "correccio": "Cal dir que les dues rectes formen un conjunt tancat i que, per tant, el seu complementari $D$ és obert.",
+        "pista": "Pren $A=\\mathbb{Q}\\times\\{0\\}$: quin interior té $A$ i què passa amb l'obertura de $\\mathbb{R}^2\\setminus A$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La determinació del domini és correcta, però la justificació que aquest domini és obert és invàlida. La conclusió es pot corregir observant que les dues rectes són tancades.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que és el complementari de dues rectes, que tenen interior buit, $D$ és obert",
+            "defensa": "En aquest cas concret, $D$ sí que és obert: les rectes $\\{y=x\\}$ i $\\{y=-x\\}$ són tancades, la seva unió és tancada i el seu complementari és obert. Tanmateix, el fet invocat al text —que les rectes tenen interior buit— no permet deduir que el complementari sigui obert; un conjunt amb interior buit no té per què ser tancat. Per tant, la conclusió és certa, però la justificació escrita no se segueix i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'utilitza una implicació falsa: que un conjunt tingui interior buit no implica que el seu complementari sigui obert. Cal justificar que la unió de les dues rectes és tancada, per exemple perquè és el conjunt de zeros de la funció contínua $(x,y)\\mapsto x^2-y^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9623,
+              "input_tokens": 4118,
+              "output_tokens": 1169,
+              "cached_tokens": 3962
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7226,
+              "input_tokens": 2468,
+              "output_tokens": 691,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que és el complementari de dues rectes, que tenen interior buit, $D$ és obert",
+                "defensa": "En aquest cas concret, $D$ sí que és obert: les rectes $\\{y=x\\}$ i $\\{y=-x\\}$ són tancades, la seva unió és tancada i el seu complementari és obert. Tanmateix, el fet invocat al text —que les rectes tenen interior buit— no permet deduir que el complementari sigui obert; un conjunt amb interior buit no té per què ser tancat. Per tant, la conclusió és certa, però la justificació escrita no se segueix i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'utilitza una implicació falsa: que un conjunt tingui interior buit no implica que el seu complementari sigui obert. Cal justificar que la unió de les dues rectes és tancada, per exemple perquè és el conjunt de zeros de la funció contínua $(x,y)\\mapsto x^2-y^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada parcial respecte de x",
+      "pas": "parcial_x",
+      "fragments": [
+        "Fixem $y$ i derivem respecte de $x$ aplicant la regla del quocient: $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{(x^2-y^2)^2}$.",
+        "Simplificant el numerador, $2x(x^2-y^2)-2x(x^2+y^2)=2x(-2y^2)=-4xy^2$. Per tant, $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+      ],
+      "fragments_errats": [
+        "Fixem $y$ i derivem respecte de $x$ aplicant la regla del quocient: $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{x^2-y^2}$.",
+        "Simplificant el numerador, $2x(x^2-y^2)-2x(x^2+y^2)=2x(-2y^2)=-4xy^2$. Per tant, $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{x^2-y^2}$ per a tot $(x,y)\\in D$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "regla del quocient: $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{x^2-y^2}$",
+        "inici": 48,
+        "fi": 144,
+        "tipus": "calcul",
+        "explicacio": "La regla del quocient per a $N/D$ dona $(N'D-ND')/D^2$, de manera que el denominador ha de quedar elevat al quadrat. Per exemple, en $(2,1)$ l'expressió errònia dona $-8/3$, mentre que la derivada directa de $u(x,1)=(x^2+1)/(x^2-1)$ dona $-8/9$.",
+        "correccio": "Cal escriure $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{(x^2-y^2)^2}=\\frac{-4xy^2}{(x^2-y^2)^2}$.",
+        "pista": "Quin valor obtens a $(2,1)$ si derives directament la funció d'una variable $x\\mapsto (x^2+1)/(x^2-1)$ i el compares amb la fórmula proposada?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El numerador s'ha derivat i simplificat correctament, però la regla del quocient s'ha aplicat sense quadrar el denominador, fet que invalida la fórmula final.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{x^2-y^2}$",
+            "defensa": "Per a un quocient $f/g$, la derivada és $(f'g-fg')/g^2$. Aquí $f=x^2+y^2$ i $g=x^2-y^2$, amb $y$ fixat, de manera que el numerador escrit és correcte, però el denominador ha de ser $(x^2-y^2)^2$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha aplicat incorrectament la regla del quocient: falta elevar el denominador al quadrat. La fórmula correcta és $\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{(x^2-y^2)^2}$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Per tant, $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{x^2-y^2}$ per a tot $(x,y)\\in D$.",
+            "defensa": "La simplificació del numerador és correcta: $2x(x^2-y^2)-2x(x^2+y^2)=-4xy^2$. Tanmateix, si es conserva el denominador erroni del fragment anterior, s'obté exactament la fórmula indicada. Per tant, el pas és coherent amb aquell error, però el resultat no és la derivada correcta; la defensa només aguanta condicionada a l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La fórmula final hereta l'omissió del quadrat en el denominador del fragment 1. Hauria de ser $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16771,
+              "input_tokens": 4121,
+              "output_tokens": 2028,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5318,
+              "input_tokens": 2623,
+              "output_tokens": 672,
+              "cached_tokens": 2221
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{\\partial u}{\\partial x}(x,y)=\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{x^2-y^2}$",
+                "defensa": "Per a un quocient $f/g$, la derivada és $(f'g-fg')/g^2$. Aquí $f=x^2+y^2$ i $g=x^2-y^2$, amb $y$ fixat, de manera que el numerador escrit és correcte, però el denominador ha de ser $(x^2-y^2)^2$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha aplicat incorrectament la regla del quocient: falta elevar el denominador al quadrat. La fórmula correcta és $\\frac{2x(x^2-y^2)-(x^2+y^2)2x}{(x^2-y^2)^2}$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{x^2-y^2}$ per a tot $(x,y)\\in D$.",
+                "defensa": "La simplificació del numerador és correcta: $2x(x^2-y^2)-2x(x^2+y^2)=-4xy^2$. Tanmateix, si es conserva el denominador erroni del fragment anterior, s'obté exactament la fórmula indicada. Per tant, el pas és coherent amb aquell error, però el resultat no és la derivada correcta; la defensa només aguanta condicionada a l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La fórmula final hereta l'omissió del quadrat en el denominador del fragment 1. Hauria de ser $\\frac{\\partial u}{\\partial x}(x,y)=\\frac{-4xy^2}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada parcial respecte de y",
+      "pas": "parcial_y",
+      "fragments": [
+        "Ara fixem $x$ i derivem respecte de $y$; en particular, $\\frac{\\partial}{\\partial y}(x^2-y^2)=-2y$. Aplicant la regla del quocient, obtenim $\\frac{\\partial u}{\\partial y}(x,y)=\\frac{2y(x^2-y^2)-(x^2+y^2)(-2y)}{(x^2-y^2)^2}$.",
+        "El numerador es simplifica com $2y(x^2-y^2)+2y(x^2+y^2)=4x^2y$. Així, $\\frac{\\partial u}{\\partial y}(x,y)=\\frac{4x^2y}{(x^2-y^2)^2}$ per a tot $(x,y)\\in D$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina adequadament el domini i justifica que és obert, aplica correctament la regla del quocient en ambdues derivades parcials, tracta l'altra variable com a constant i simplifica bé els resultats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3561,
+          "input_tokens": 1826,
+          "output_tokens": 547,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1254,
+          "input_tokens": 2121,
+          "output_tokens": 74,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411608.053616
+}

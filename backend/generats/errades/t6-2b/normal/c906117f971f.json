@@ -1,0 +1,202 @@
+{
+  "id": "c906117f971f",
+  "exercici": "t6-2b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parametritzar la gràfica",
+      "pas": "parametritzar",
+      "fragments": [
+        "Com que $f(x,y)=x^2-y^2$ és un polinomi, el seu domini és tot $\\mathbb{R}^2$. Prenent les variables independents com a paràmetres, definim $\\varphi(u,v)=(u,v,u^2-v^2)$ per a $(u,v)\\in\\mathbb{R}^2$.",
+        "En efecte, la imatge de $\\varphi$ és $\\{(x,y,z)\\in\\mathbb{R}^3:z=x^2-y^2\\}=\\operatorname{Gr}(f)$. Per tant, $\\varphi(u,v)=(u,v,u^2-v^2)$ parametritza tota la gràfica de $f$."
+      ],
+      "fragments_errats": [
+        "Com que $f(x,y)=x^2-y^2$ és un polinomi, el seu domini és tot $\\mathbb{R}^2$. Prenent les variables independents com a paràmetres, definim $\\varphi(u,v)=(u,v,u^2-v^2)$ per a $(u,v)\\in\\mathbb{R}^2$.",
+        "En efecte, la imatge de $\\varphi$ és $\\{(x,y,z)\\in\\mathbb{R}^3:z=x^2-y^2\\}=\\operatorname{Gr}(f)$. Com que la tercera component depèn de $u$ mitjançant $u^2$, també podem restringir els paràmetres a $(0,\\infty)\\times\\mathbb{R}$ sense perdre cap punt de la gràfica."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "també podem restringir els paràmetres a $(0,\\infty)\\times\\mathbb{R}$ sense perdre cap punt de la gràfica",
+        "inici": 158,
+        "fi": 262,
+        "tipus": "logica",
+        "explicacio": "Que la tercera component depengui de $u^2$ no permet ignorar el signe de $u$, perquè la primera component de $\\varphi$ és precisament $u$. Per exemple, el punt $(-1,0,1)$ pertany a la gràfica, però no té cap preimatge amb $u>0$.",
+        "correccio": "Cal mantenir $(u,v)\\in\\mathbb{R}^2$ i dir: «Per tant, $\\varphi(u,v)=(u,v,u^2-v^2)$ parametritza tota la gràfica de $f$».",
+        "pista": "Com es recuperen $u$ i $v$ a partir d'un punt $(x,y,z)$ de la gràfica?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La parametrització inicial i la identificació de la seva imatge amb tota la gràfica són correctes. Només és falsa l'afirmació posterior que es pot restringir el domini a $(0,\\infty)\\times\\mathbb{R}$ sense perdre punts. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que la tercera component depèn de $u$ mitjançant $u^2$, també podem restringir els paràmetres a $(0,\\infty)\\times\\mathbb{R}$ sense perdre cap punt de la gràfica.",
+            "defensa": "Encara que la tercera component només depengui de $u$ mitjançant $u^2$, la primera component de $\\varphi(u,v)$ és precisament $u$. En restringir a $u>0$, la imatge només conté punts amb primera coordenada $x>0$. Per exemple, $(-1,0,1)$ i $(0,0,0)$ pertanyen a $\\operatorname{Gr}(f)$, però no tenen cap antiimatge en $(0,\\infty)\\times\\mathbb{R}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La restricció proposada perd tots els punts de la gràfica amb $x\\leq 0$. El fet que $u^2=(-u)^2$ no permet substituir $u$ per $-u$, perquè això també canvia la primera coordenada de la parametrització. Per parametritzar tota la gràfica cal mantenir el domini $\\mathbb{R}^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 17109,
+              "input_tokens": 3892,
+              "output_tokens": 2011,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4410,
+              "input_tokens": 2529,
+              "output_tokens": 461,
+              "cached_tokens": 2259
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que la tercera component depèn de $u$ mitjançant $u^2$, també podem restringir els paràmetres a $(0,\\infty)\\times\\mathbb{R}$ sense perdre cap punt de la gràfica.",
+                "defensa": "Encara que la tercera component només depengui de $u$ mitjançant $u^2$, la primera component de $\\varphi(u,v)$ és precisament $u$. En restringir a $u>0$, la imatge només conté punts amb primera coordenada $x>0$. Per exemple, $(-1,0,1)$ i $(0,0,0)$ pertanyen a $\\operatorname{Gr}(f)$, però no tenen cap antiimatge en $(0,\\infty)\\times\\mathbb{R}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La restricció proposada perd tots els punts de la gràfica amb $x\\leq 0$. El fet que $u^2=(-u)^2$ no permet substituir $u$ per $-u$, perquè això també canvia la primera coordenada de la parametrització. Per parametritzar tota la gràfica cal mantenir el domini $\\mathbb{R}^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comprovar el rang",
+      "pas": "rang",
+      "fragments": [
+        "Les components de $\\varphi$ són polinomis, de manera que $\\varphi$ és de classe $\\mathcal{C}^1$ a $\\mathbb{R}^2$. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor format per les dues primeres files té determinant $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1\\neq0$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, i la parametrització és regular i de classe $\\mathcal{C}^1$."
+      ],
+      "fragments_errats": [
+        "Les components de $\\varphi$ són polinomis, de manera que $\\varphi$ és de classe $\\mathcal{C}^1$ a $\\mathbb{R}^2$. La seva diferencial és $D\\varphi(u,v)=\\begin{pmatrix}1&0\\\\0&1\\\\2u&-2v\\end{pmatrix}$, amb columnes $(1,0,2u)$ i $(0,1,-2v)$.",
+        "El menor format per la segona i la tercera files té determinant $\\det\\begin{pmatrix}0&1\\\\2u&-2v\\end{pmatrix}=-2u$, i $-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$, i la parametrització és regular i de classe $\\mathcal{C}^1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "$-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$",
+        "inici": 117,
+        "fi": 160,
+        "tipus": "desigualtat",
+        "explicacio": "Quan $u=0$, el determinant d'aquest menor és $-2u=0$, independentment de $v$. Per tant, aquest menor no permet justificar que el rang sigui $2$ en tots els punts, encara que la conclusió sigui certa gràcies a un altre menor.",
+        "correccio": "Cal usar el menor format per les dues primeres files, que té determinant $\\det\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}=1\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$.",
+        "pista": "Per a quins $(u,v)$ permet el menor escollit concloure que el rang és $2$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El càlcul del diferencial i la regularitat de classe $\\mathcal{C}^1$ són correctes. L'únic error és afirmar que el menor escollit no s'anul·la mai; la conclusió sobre el rang és certa, però requereix usar el menor de les dues primeres files. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El menor format per la segona i la tercera files té determinant $\\det\\begin{pmatrix}0&1\\\\2u&-2v\\end{pmatrix}=-2u$, i $-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$",
+            "defensa": "El determinant del menor indicat està ben calculat: és $0\\cdot(-2v)-1\\cdot2u=-2u$. Tanmateix, si $u=0$, aquest determinant val $0$, independentment de $v$. Per tant, aquest menor només acredita el rang $2$ quan $u\\neq0$ i no justifica la conclusió a tot $\\mathbb{R}^2$. La conclusió és certa perquè el menor de les dues primeres files és la identitat i té determinant $1$ a tot arreu, però aquesta no és la justificació escrita. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que $-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$: s'anul·la en tots els punts amb $u=0$. En conseqüència, el menor escollit no permet deduir el rang $2$ en aquests punts. Cal emprar el menor format per les dues primeres files, $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$, que té determinant $1$ per a tot $(u,v)$. Així queda correctament justificada la conclusió, que sí que és certa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21719,
+              "input_tokens": 3889,
+              "output_tokens": 2319,
+              "cached_tokens": 3732
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 4829,
+              "input_tokens": 3990,
+              "output_tokens": 602,
+              "cached_tokens": 3732
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 2 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «$-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$»"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10695,
+              "input_tokens": 3990,
+              "output_tokens": 1243,
+              "cached_tokens": 3987
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6214,
+              "input_tokens": 2737,
+              "output_tokens": 715,
+              "cached_tokens": 2259
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El menor format per la segona i la tercera files té determinant $\\det\\begin{pmatrix}0&1\\\\2u&-2v\\end{pmatrix}=-2u$, i $-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$. Així, $\\operatorname{rang}D\\varphi(u,v)=2$ per a tot $(u,v)\\in\\mathbb{R}^2$",
+                "defensa": "El determinant del menor indicat està ben calculat: és $0\\cdot(-2v)-1\\cdot2u=-2u$. Tanmateix, si $u=0$, aquest determinant val $0$, independentment de $v$. Per tant, aquest menor només acredita el rang $2$ quan $u\\neq0$ i no justifica la conclusió a tot $\\mathbb{R}^2$. La conclusió és certa perquè el menor de les dues primeres files és la identitat i té determinant $1$ a tot arreu, però aquesta no és la justificació escrita. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que $-2u\\neq0$ per a tot $(u,v)\\in\\mathbb{R}^2$: s'anul·la en tots els punts amb $u=0$. En conseqüència, el menor escollit no permet deduir el rang $2$ en aquests punts. Cal emprar el menor format per les dues primeres files, $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$, que té determinant $1$ per a tot $(u,v)$. Així queda correctament justificada la conclusió, que sí que és certa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina adequadament el domini, parametritza tota la gràfica, comprova que la parametrització és de classe \\(\\mathcal{C}^1\\) i justifica que el diferencial té rang \\(2\\) a tot arreu mitjançant un menor no nul.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 2943,
+          "input_tokens": 1858,
+          "output_tokens": 399,
+          "cached_tokens": 1855
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1809,
+          "input_tokens": 2011,
+          "output_tokens": 92,
+          "cached_tokens": 1577
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389522.414565
+}

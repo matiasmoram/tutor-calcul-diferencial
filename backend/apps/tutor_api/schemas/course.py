@@ -8,6 +8,7 @@ from core.course.domain.entities.exercise import Exercise
 from core.course.domain.entities.problem_sheet import Problem, ProblemSheet
 from core.course.domain.entities.theory_item import TheoryItem
 from core.course.domain.entities.topic import Topic
+from core.course.domain.services.course_map import Neighbour, Neighbourhood
 
 # The course PDFs, served under /pdf: citations open them at the cited page.
 THEORY_PDF = "Teoria/Càlcul_Diferencial_FME_Tema{topic}.pdf"
@@ -198,3 +199,28 @@ class TopicIndexResponse(BaseModel):
 class TheoryIndexResponse(BaseModel):
     temes: list[TopicIndexResponse]
     problemes_pdf: str
+
+
+class NeighbourResponse(BaseModel):
+    id: str
+    motius: list[str]  # why it is here, one line each; none if it is further away
+    proposta: bool  # only a model says so
+
+    @classmethod
+    def from_entity(cls, n: Neighbour) -> "NeighbourResponse":
+        proposed = bool(n.reasons) and all(e.layer == "proposada" for e in n.reasons)
+        return cls(id=n.id, motius=[e.reason for e in n.reasons], proposta=proposed)
+
+
+class NeighbourhoodResponse(BaseModel):
+    necessita: list[NeighbourResponse]
+    serveix: list[NeighbourResponse]
+    exercicis: list[NeighbourResponse]
+
+    @classmethod
+    def from_entity(cls, n: Neighbourhood) -> "NeighbourhoodResponse":
+        return cls(
+            necessita=[NeighbourResponse.from_entity(x) for x in n.needs],
+            serveix=[NeighbourResponse.from_entity(x) for x in n.needed_by],
+            exercicis=[NeighbourResponse.from_entity(x) for x in n.exercises],
+        )

@@ -19,7 +19,7 @@ let dockCount = 0;
 function createDock({ host, tabs = [], storageKey = "", openTab = null }) {
   const uid = `dock${++dockCount}`;
   const drawer = matchMedia(DOCK_DRAWER);
-  const mounted = new Map();  // tab -> { panel, cleanup }
+  const mounted = new Map();  // tab -> { panel, cleanup, scroll }
   let current = null;
   let opener = null;
 
@@ -136,18 +136,28 @@ function createDock({ host, tabs = [], storageKey = "", openTab = null }) {
     for (const [t, m] of mounted) m.panel.hidden = t !== current;
   }
 
+  // The tabs share one scroller: each keeps its own place in it.
+  function keepScroll() {
+    if (isOpen() && mounted.has(current)) mounted.get(current).scroll = body.scrollTop;
+  }
+
   function select(t) {
+    keepScroll();
+    show(t);
+  }
+
+  function show(t) {
     current = t;
     if (!mounted.has(t)) {
       const panel = el("div", { class: "dock-panel", role: "tabpanel", id: panelId(t), "aria-labelledby": tabId(t), tabindex: "-1" });
       body.append(panel);  // attached first: what a tab draws can measure its box
-      const m = { panel, cleanup: undefined };
+      const m = { panel, cleanup: undefined, scroll: 0 };
       mounted.set(t, m);
       m.cleanup = t.mount(panel);
     }
     paintTabs();
     node.setAttribute("aria-label", t.label);
-    body.scrollTop = 0;
+    body.scrollTop = mounted.get(t).scroll;
     resized();
     changed();
   }
@@ -170,22 +180,25 @@ function createDock({ host, tabs = [], storageKey = "", openTab = null }) {
     host.dispatchEvent(new CustomEvent("dockchange", { detail: { open: isOpen(), tab: isOpen() ? current?.id : null, drawer: drawer.matches } }));
   }
 
-  function open(id, { focus = true } = {}) {
+  function open(id, { focus = true, top = false } = {}) {  // top: from its start, not where it was left
     const t = tabs.find((x) => x.id === id) || tabs[0];
     if (!t) return;
     // Where the focus goes back to. A button inside the dock is not an opener.
     const active = document.activeElement;
     if (active && active !== document.body && !node.contains(active)) opener = active;
+    keepScroll();  // closed, the scroller has no place to read: close() kept it
     host.classList.add("dock-open");
     node.classList.remove("hidden");
     if (!drawer.matches) { hostWidth = host.clientWidth; restoreWidth(); }
-    select(t);
+    show(t);
+    if (top) body.scrollTop = 0;
     if (focus) list.querySelector(`[data-tab="${t.id}"]`).focus({ preventScroll: true });
   }
 
   function close({ focus = true } = {}) {
     if (!isOpen()) return;
     const back = focus && (node.contains(document.activeElement) || document.activeElement === document.body);
+    keepScroll();
     host.classList.remove("dock-open");
     node.classList.add("hidden");
     changed();

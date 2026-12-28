@@ -1,0 +1,182 @@
+{
+  "id": "69a7e9813d90",
+  "exercici": "t5-9c",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Punts propers amb $f>0$",
+      "pas": "punts_positius",
+      "fragments": [
+        "Tenim $f(0,0)=0$. Si $t>0$, aleshores $f(t,0)=(t^2+2t)t^3=t^5+2t^4=t^4(t+2)>0$.",
+        "Com que $(t,0)\\to(0,0)$ quan $t\\to0^+$, podem triar $t$ prou petit perquè $(t,0)$ pertanyi a qualsevol bola centrada a l'origen. Per tant, tota bola centrada a $(0,0)$ conté punts on $f>f(0,0)$."
+      ],
+      "fragments_errats": [
+        "Tenim $f(0,0)=0$. Si $t>0$, aleshores $f(t,0)=(t^2+2t)t^3=t^5+2t^4=t^4(t+2)>0$.",
+        "Com que $(t,0)\\to(0,0)$ quan $t\\to0^+$, podem triar $t$ prou petit perquè $(t,0)$ pertanyi a qualsevol bola centrada a l'origen. Per tant, prop de l'origen es compleix $f(x,y)\\geq f(0,0)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Per tant, prop de l'origen es compleix $f(x,y)\\geq f(0,0)$",
+        "inici": 129,
+        "fi": 187,
+        "tipus": "logica",
+        "explicacio": "Només s'han mirat els punts $(t,0)$ amb $t>0$, i això no diu res dels altres punts propers. Per exemple, $h(x,y)=x^2-y^2$ compleix $h(t,0)=t^2>0$, però $h(0,t)=-t^2<0$ per a $t\\neq0$.",
+        "correccio": "Només es pot dir que tota bola centrada a $(0,0)$ conté punts on $f>f(0,0)$.",
+        "pista": "Per a $h(x,y)=x^2-y^2$, calcula $h(t,0)$ i $h(0,t)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, prop de l'origen es compleix $f(x,y)\\geq f(0,0)$",
+            "gravetat": "error",
+            "explicacio": "Només s'han mirat els punts $(t,0)$ amb $t>0$, i això no diu res dels altres punts propers. Per exemple, $h(x,y)=x^2-y^2$ compleix $h(t,0)=t^2>0$, però $h(0,t)=-t^2<0$ per a $t\\neq0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Punts propers amb $f<0$",
+      "pas": "punts_negatius",
+      "fragments": [
+        "Per a $s>0$, considerem el punt $(-s,\\sqrt{2s})$. En aquest punt, $x^2+y^2+2x=s^2+2s-2s=s^2>0$ i $x=-s<0$.",
+        "Així, $f(-s,\\sqrt{2s})=s^2(-s)^3=-s^5<0=f(0,0)$. A més, la seva distància a l'origen és $\\sqrt{s^2+2s}$, que tendeix a $0$ quan $s\\to0^+$.",
+        "Per tant, prenent $s$ prou petit, tota bola centrada a $(0,0)$ conté punts on $f<f(0,0)$."
+      ],
+      "fragments_errats": [
+        "Per a $s>0$, considerem el punt $(-s,\\sqrt{2s})$. En aquest punt, $x^2+y^2+2x=s^2+2s-2s=s^2>0$ i $x=-s<0$.",
+        "Així, $f(-s,\\sqrt{2s})=s^2(-s)^3=-s^5<0=f(0,0)$. A més, la seva distància a l'origen és $\\sqrt{s^2+2s}$, que tendeix a $0$ quan $s\\to0^+$.",
+        "Per tant, fixant $s>0$ prou petit, el punt $(-s,\\sqrt{2s})$ pertany a tota bola centrada a $(0,0)$ i satisfà $f(-s,\\sqrt{2s})<f(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "el punt $(-s,\\sqrt{2s})$ pertany a tota bola centrada a $(0,0)$",
+        "inici": 35,
+        "fi": 98,
+        "tipus": "conclusio",
+        "explicacio": "Si es fixa qualsevol $s>0$, aquest punt és a una distància $d=\\sqrt{s^2+2s}>0$ de l'origen i, per tant, no pertany a la bola de radi $d/2$. La convergència només permet triar, per a cada bola, un valor de $s$ que depèn del radi, no pas fixar-ne un que serveixi per a totes les boles.",
+        "correccio": "Cal dir: «Per a cada bola centrada a $(0,0)$, podem prendre $s>0$ prou petit perquè $(-s,\\sqrt{2s})$ hi pertanyi i compleixi $f(-s,\\sqrt{2s})<f(0,0)$».",
+        "pista": "Si fixes $s>0$, què ocorre amb el punt $(-s,\\sqrt{2s})$ en considerar la bola centrada a l'origen de radi $\\frac12\\sqrt{s^2+2s}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs dels fragments 1 i 2 són correctes i proporcionen una família de punts amb valor negatiu que convergeix a l’origen. Tanmateix, la conclusió del fragment 3 formula malament els quantificadors: cal triar $s$ en funció del radi de cada bola.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, fixant un únic $s>0$ prou petit, el punt $(-s,\\sqrt{2s})$ pertany a tota bola centrada a $(0,0)$",
+            "defensa": "Per a un $s>0$ fix, la distància del punt a l’origen és $d=\\sqrt{s^2+2s}>0$. Per tant, la bola de radi $d/2$ centrada a l’origen no conté aquest punt. Així, per petit que sigui $s>0$, un únic punt no pot pertànyer a totes les boles centrades a l’origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S’han intercanviat incorrectament els quantificadors. Del fet que $\\sqrt{s^2+2s}\\to0$ se segueix que, per a cada radi $\\epsilon>0$, es pot triar un $s>0$ prou petit —dependent de $\\epsilon$— perquè $(-s,\\sqrt{2s})$ pertanyi a la bola de radi $\\epsilon$; no que existeixi un únic $s>0$ que funcioni per a totes les boles."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 10963,
+              "input_tokens": 4852,
+              "output_tokens": 1384,
+              "cached_tokens": 4678
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3680,
+              "input_tokens": 3078,
+              "output_tokens": 454,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, fixant un únic $s>0$ prou petit, el punt $(-s,\\sqrt{2s})$ pertany a tota bola centrada a $(0,0)$",
+                "defensa": "Per a un $s>0$ fix, la distància del punt a l’origen és $d=\\sqrt{s^2+2s}>0$. Per tant, la bola de radi $d/2$ centrada a l’origen no conté aquest punt. Així, per petit que sigui $s>0$, un únic punt no pot pertànyer a totes les boles centrades a l’origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S’han intercanviat incorrectament els quantificadors. Del fet que $\\sqrt{s^2+2s}\\to0$ se segueix que, per a cada radi $\\epsilon>0$, es pot triar un $s>0$ prou petit —dependent de $\\epsilon$— perquè $(-s,\\sqrt{2s})$ pertanyi a la bola de radi $\\epsilon$; no que existeixi un únic $s>0$ que funcioni per a totes les boles."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Concloure",
+      "pas": "concloure",
+      "fragments": [
+        "En tota bola centrada a l'origen hi ha punts amb valors de $f$ més grans que $f(0,0)$ i punts amb valors més petits. Per la Definició 21 del Tema 5, no es pot complir en cap entorn ni $f(x,y)\\leq f(0,0)$ ni $f(x,y)\\geq f(0,0)$ per a tots els punts de l'entorn.",
+        "D'altra banda, $f(x,y)=x^5+x^3y^2+2x^4$, de manera que $f_x=5x^4+3x^2y^2+8x^3$ i $f_y=2x^3y$. Així, $Df(0,0)=(0,0)$ i l'origen és un punt crític.",
+        "Com que en qualsevol bola hi ha punts a banda i banda del valor $f(0,0)=0$, la Definició 25 del Tema 5 implica que $(0,0)$ és un punt de sella. Per tant, $(0,0)$ no és ni un màxim ni un mínim local de $f$."
+      ],
+      "fragments_errats": [
+        "En tota bola centrada a l'origen hi ha punts amb valors de $f$ més grans que $f(0,0)$ i punts amb valors més petits. Per la Definició 21 del Tema 5, no es pot complir en cap entorn ni $f(x,y)\\leq f(0,0)$ ni $f(x,y)\\geq f(0,0)$ per a tots els punts de l'entorn.",
+        "D'altra banda, $f(x,y)=x^5+x^3y^2+2x^4$, de manera que $f_x=5x^4+3x^2y^2+8x^3$ i $f_y=2x^3y$. Així, $Df(0,0)=(0,0)$ i l'origen és un punt crític.",
+        "Com que tots els monomis de $f$ tenen grau $4$ o més, $Hf(0,0)=0$, i el criteri de la hessiana assegura que $(0,0)$ és un punt de sella. Per tant, $(0,0)$ no és ni un màxim ni un mínim local de $f$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "el criteri de la hessiana assegura que $(0,0)$ és un punt de sella",
+        "inici": 69,
+        "fi": 135,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "Amb $Hf(0,0)=0$ la forma quadràtica no és indefinida, i el Teorema 33 del Tema 5 no permet classificar el punt. Per exemple, $x^4+y^4$ també té hessiana nul·la a l'origen i hi té un mínim.",
+        "correccio": "Cal aplicar la Definició 25 del Tema 5: $(0,0)$ és un punt crític i en qualsevol bola hi ha punts on $f$ val més i punts on val menys que $f(0,0)$.",
+        "pista": "Calcula la hessiana de $x^4+y^4$ a l'origen i digues quin tipus de punt és."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "el criteri de la hessiana assegura que $(0,0)$ és un punt de sella",
+            "gravetat": "error",
+            "explicacio": "Amb $Hf(0,0)=0$ la forma quadràtica no és indefinida, i el Teorema 33 del Tema 5 no permet classificar el punt. Per exemple, $x^4+y^4$ també té hessiana nul·la a l'origen i hi té un mínim."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Exhibeix punts arbitràriament propers a l'origen on $f$ és positiva i punts on és negativa, descarta així tant el màxim com el mínim local, comprova correctament que $Df(0,0)=(0,0)$ i conclou justificadament que l'origen és un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5679,
+          "input_tokens": 2265,
+          "output_tokens": 736,
+          "cached_tokens": 2262
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1605,
+          "input_tokens": 2618,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413209.052929
+}

@@ -1,0 +1,200 @@
+{
+  "id": "e25bb19ba61f",
+  "exercici": "t4-20",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Comprovar les hipòtesis del teorema de la funció implícita",
+      "pas": "hipotesis_tfi",
+      "fragments": [
+        "Definim $F(x,y,z)=x^2y+e^x+z$, que és de classe $\\mathcal{C}^\\infty$ a $\\mathbb{R}^3$. En el punt donat tenim $F(0,1,-1)=0^2\\cdot1+e^0-1=0$.",
+        "Com que $\\frac{\\partial F}{\\partial x}(x,y,z)=2xy+e^x$, resulta $\\frac{\\partial F}{\\partial x}(0,1,-1)=1\\neq0$. Pel teorema de la funció implícita amb $r=2$, existeixen un entorn obert $\\Omega$ de $(1,-1)$ i una única funció $x=x(y,z)\\in\\mathcal{C}^2(\\Omega)$, de fet de classe $\\mathcal{C}^\\infty$, tal que $x(1,-1)=0$ i $F(x(y,z),y,z)=0$; per tant, l'equació defineix implícitament $x$ en funció de $(y,z)$ prop de $(1,-1)$."
+      ],
+      "fragments_errats": [
+        "Definim $F(x,y,z)=x^2y+e^x+z$, que és de classe $\\mathcal{C}^\\infty$ a $\\mathbb{R}^3$. En el punt donat tenim $F(0,1,-1)=0^2\\cdot1+e^0-1=0$.",
+        "Com que $\\frac{\\partial F}{\\partial x}(x,y,z)=2xy+e^x$, resulta $\\frac{\\partial F}{\\partial x}(0,1,-1)=1\\neq0$. Pel teorema de la funció implícita amb $r=2$, existeixen un entorn obert $\\Omega$ de $(1,-1)$ i una única funció $x=x(y,z)\\in\\mathcal{C}^2(\\Omega)$, de fet de classe $\\mathcal{C}^\\infty$, tal que $x(1,-1)=0$ i $F(x(y,z),y,z)=0$; per tant, per a cada $(y,z)\\in\\Omega$, $x(y,z)$ és l'única solució real de l'equació."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$x(y,z)$ és l'única solució real de l'equació",
+        "inici": 380,
+        "fi": 425,
+        "tipus": "conclusio",
+        "explicacio": "Per a $(y,z)=(1,-1)$, l'equació és $h(x)=x^2+e^x-1=0$: té l'arrel $x=0$, però també una arrel a $(-1,-1/2)$ perquè $h(-1)=e^{-1}>0$ i $h(-1/2)=1/4+e^{-1/2}-1<0$. El teorema de la funció implícita només dona unicitat local de la branca amb $x$ pròxim a $0$, no unicitat entre totes les solucions reals.",
+        "correccio": "Cal dir que l'equació defineix una única branca $x=x(y,z)$ amb $x$ pròxim a $0$ per a $(y,z)$ pròxim a $(1,-1)$; les altres possibles solucions amb $x$ lluny de $0$ no queden excloses.",
+        "pista": "Per a $(y,z)=(1,-1)$, calcula $h(-1)$, $h(-1/2)$ i $h(0)$ per a $h(x)=x^2+e^x-1$, i aplica el teorema de Bolzano: quants zeros hi pots localitzar?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les hipòtesis del teorema de la funció implícita estan ben comprovades i l'existència d'una branca implícita de classe $\\mathcal{C}^2$, de fet $\\mathcal{C}^\\infty$, és correcta. L'únic problema és l'afirmació final d'unicitat global de la solució real, que el teorema no proporciona i que és falsa en aquest exemple.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per tant, per a cada $(y,z)\\in\\Omega$, $x(y,z)$ és l'única solució real de l'equació.",
+            "defensa": "El teorema de la funció implícita garanteix unicitat només entre les solucions situades en un entorn del punt $(x,y,z)=(0,1,-1)$; podria haver-hi altres solucions amb $x$ lluny de $0$. De fet, ja per a $(y,z)=(1,-1)$, l'equació és $g(x)=x^2+e^x-1=0$. A més de $g(0)=0$, tenim $g(-1)=e^{-1}>0$ i $g(-0.35)=0.1225+e^{-0.35}-1<0$, de manera que, pel teorema de Bolzano, hi ha una altra arrel a $(-1,-0.35)$. Per tant, la defensa de la unicitat entre totes les solucions reals no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha convertit la unicitat local proporcionada pel teorema de la funció implícita en una unicitat global respecte de $x$. El teorema només afirma que, en un entorn adequat de $(0,1,-1)$, el conjunt de solucions és la gràfica de la branca $x=x(y,z)$. No exclou altres arrels reals fora d'aquest entorn; en aquest cas, fins i tot per a $(y,z)=(1,-1)$ n'hi ha una altra. Cal dir que $x(y,z)$ és l'única solució situada en un cert entorn de $x=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13032,
+              "input_tokens": 6415,
+              "output_tokens": 1703,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6894,
+              "input_tokens": 4517,
+              "output_tokens": 855,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per tant, per a cada $(y,z)\\in\\Omega$, $x(y,z)$ és l'única solució real de l'equació.",
+                "defensa": "El teorema de la funció implícita garanteix unicitat només entre les solucions situades en un entorn del punt $(x,y,z)=(0,1,-1)$; podria haver-hi altres solucions amb $x$ lluny de $0$. De fet, ja per a $(y,z)=(1,-1)$, l'equació és $g(x)=x^2+e^x-1=0$. A més de $g(0)=0$, tenim $g(-1)=e^{-1}>0$ i $g(-0.35)=0.1225+e^{-0.35}-1<0$, de manera que, pel teorema de Bolzano, hi ha una altra arrel a $(-1,-0.35)$. Per tant, la defensa de la unicitat entre totes les solucions reals no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha convertit la unicitat local proporcionada pel teorema de la funció implícita en una unicitat global respecte de $x$. El teorema només afirma que, en un entorn adequat de $(0,1,-1)$, el conjunt de solucions és la gràfica de la branca $x=x(y,z)$. No exclou altres arrels reals fora d'aquest entorn; en aquest cas, fins i tot per a $(y,z)=(1,-1)$ n'hi ha una altra. Cal dir que $x(y,z)$ és l'única solució situada en un cert entorn de $x=0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades primeres",
+      "pas": "derivades_primeres",
+      "fragments": [
+        "Derivem la identitat $x(y,z)^2y+e^{x(y,z)}+z=0$ respecte de $y$ i apliquem la regla de la cadena: $2x x_y y+x^2+e^x x_y=0$. En $(y,z)=(1,-1)$ tenim $x=0$, de manera que $x_y(1,-1)=0$.",
+        "Derivant la mateixa identitat respecte de $z$ obtenim $2x x_z y+e^x x_z+1=0$. En substituir $x=0$ i $y=1$ queda $x_z+1=0$; per tant, $x_y(1,-1)=0$ i $x_z(1,-1)=-1$."
+      ]
+    },
+    {
+      "titol": "Derivades segones",
+      "pas": "derivades_segones",
+      "fragments": [
+        "Derivem respecte de $y$ la identitat $2x x_y y+x^2+e^x x_y=0$, recordant que $x$ i $x_y$ depenen de $(y,z)$: $4x x_y+2x_y^2y+2x x_{yy}y+e^x x_y^2+e^x x_{yy}=0$. En el punt, com que $x=0$ i $x_y=0$, queda $x_{yy}=0$; així, $x_{yy}(1,-1)=0$.",
+        "Per calcular $x_{zy}=\\frac{\\partial}{\\partial y}(x_z)$, derivem respecte de $y$ la identitat $2x x_z y+e^x x_z+1=0$ i obtenim $2x_yx_zy+2x x_{zy}y+2x x_z+e^x x_yx_z+e^x x_{zy}=0$. En el punt queda $x_{zy}=0$ i, com que $x\\in\\mathcal{C}^2$, el teorema de Schwarz dona $x_{yz}=x_{zy}=0$.",
+        "Finalment, derivem respecte de $z$ la identitat anterior de primer ordre: $2x_z^2y+2x x_{zz}y+e^x x_z^2+e^x x_{zz}=0$. Substituint $x=0$, $y=1$ i $x_z=-1$, obtenim $2+1+x_{zz}=0$; per tant, $x_{yy}(1,-1)=0$, $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ i $x_{zz}(1,-1)=-3$."
+      ],
+      "fragments_errats": [
+        "Derivem respecte de $y$ la identitat $2x x_y y+x^2+e^x x_y=0$, recordant que $x$ i $x_y$ depenen de $(y,z)$: $4x x_y+2x_y^2y+2x x_{yy}y+e^x x_y^2+e^x x_{yy}=0$. En el punt, com que $x=0$ i $x_y=0$, queda $x_{yy}=0$; així, $x_{yy}(1,-1)=0$.",
+        "Per calcular $x_{zy}=\\frac{\\partial}{\\partial y}(x_z)$, derivem respecte de $y$ la identitat $2x x_z y+e^x x_z+1=0$ i obtenim $2x_yx_zy+2x x_{zy}y+2x x_z+e^x x_yx_z+e^x x_{zy}=0$. En el punt queda $x_{zy}=0$ i, com que $x\\in\\mathcal{C}^2$, el teorema de Schwarz dona $x_{yz}=x_{zy}=0$.",
+        "Finalment, derivem respecte de $z$ la identitat anterior de primer ordre: $2x_z^2y+2x x_{zz}y+e^x x_z^2+e^x x_{zz}=0$. Com que $x\\in\\mathcal{C}^2$, el teorema de Schwarz dona $x_{zz}=x_{zy}=0$; per tant, $x_{yy}(1,-1)=0$, $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ i $x_{zz}(1,-1)=0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "el teorema de Schwarz dona $x_{zz}=x_{zy}=0$",
+        "inici": 148,
+        "fi": 192,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de Schwarz permet intercanviar l'ordre de dues derivacions, de manera que relaciona $x_{zy}$ amb $x_{yz}$, però no relaciona $x_{zz}$ amb $x_{zy}$. En substituir $x=0$, $y=1$ i $x_z=-1$ en la identitat obtinguda, queda $2+1+x_{zz}=0$, d'on resulta $x_{zz}=-3$.",
+        "correccio": "Cal dir: «Substituint $x=0$, $y=1$ i $x_z=-1$, obtenim $2+1+x_{zz}=0$» i concloure que $x_{zz}(1,-1)=-3$.",
+        "pista": "Què dona la identitat $2x_z^2y+2x x_{zz}y+e^x x_z^2+e^x x_{zz}=0$ en substituir-hi $x=0$, $y=1$ i $x_z=-1$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de $x_{yy}$ i de les derivades mixtes són correctes, i també ho és l’equació obtinguda per calcular $x_{zz}$. L’únic error de fons és aplicar Schwarz per igualar $x_{zz}$ amb $x_{zy}$; avaluant l’equació correcta resulta $x_{zz}(1,-1)=-3$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $x\\in\\mathcal{C}^2$, el teorema de Schwarz dona $x_{zz}=x_{zy}=0$",
+            "defensa": "La regularitat $x\\in\\mathcal{C}^2$ permet aplicar Schwarz, però aquest teorema només permet permutar l’ordre de derivació: $x_{zy}=x_{yz}$. No permet identificar una derivada pura, $x_{zz}$, amb una derivada mixta, $x_{zy}$. A més, substituint en l’equació anterior $x=0$, $y=1$ i $x_z=-1$, s’obté $2(-1)^2+(-1)^2+x_{zz}=0$, és a dir, $3+x_{zz}=0$. Per tant, $x_{zz}(1,-1)=-3$, no $0$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S’aplica incorrectament el teorema de Schwarz: aquest dona $x_{zy}=x_{yz}$, però no $x_{zz}=x_{zy}$. L’equació de segon ordre escrita just abans condueix a $x_{zz}(1,-1)=-3$."
+          },
+          {
+            "fragment": 3,
+            "cita": "per tant, $x_{yy}(1,-1)=0$, $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ i $x_{zz}(1,-1)=0$",
+            "defensa": "Els valors $x_{yy}(1,-1)=0$ i $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ estan justificats pels fragments 1 i 2. En canvi, $x_{zz}(1,-1)=0$ només es dedueix de l’aplicació incorrecta de Schwarz feta immediatament abans; avaluant l’equació correcta del mateix fragment s’obté $x_{zz}(1,-1)=-3$. La defensa de la conclusió completa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió sobre $x_{zz}$ hereta l’error anterior. Les altres derivades segones resumides en aquesta frase sí que són correctes."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19287,
+              "input_tokens": 6406,
+              "output_tokens": 2249,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6442,
+              "input_tokens": 5092,
+              "output_tokens": 852,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $x\\in\\mathcal{C}^2$, el teorema de Schwarz dona $x_{zz}=x_{zy}=0$",
+                "defensa": "La regularitat $x\\in\\mathcal{C}^2$ permet aplicar Schwarz, però aquest teorema només permet permutar l’ordre de derivació: $x_{zy}=x_{yz}$. No permet identificar una derivada pura, $x_{zz}$, amb una derivada mixta, $x_{zy}$. A més, substituint en l’equació anterior $x=0$, $y=1$ i $x_z=-1$, s’obté $2(-1)^2+(-1)^2+x_{zz}=0$, és a dir, $3+x_{zz}=0$. Per tant, $x_{zz}(1,-1)=-3$, no $0$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S’aplica incorrectament el teorema de Schwarz: aquest dona $x_{zy}=x_{yz}$, però no $x_{zz}=x_{zy}$. L’equació de segon ordre escrita just abans condueix a $x_{zz}(1,-1)=-3$."
+              },
+              {
+                "fragment": 3,
+                "cita": "per tant, $x_{yy}(1,-1)=0$, $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ i $x_{zz}(1,-1)=0$",
+                "defensa": "Els valors $x_{yy}(1,-1)=0$ i $x_{yz}(1,-1)=x_{zy}(1,-1)=0$ estan justificats pels fragments 1 i 2. En canvi, $x_{zz}(1,-1)=0$ només es dedueix de l’aplicació incorrecta de Schwarz feta immediatament abans; avaluant l’equació correcta del mateix fragment s’obté $x_{zz}(1,-1)=-3$. La defensa de la conclusió completa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió sobre $x_{zz}$ hereta l’error anterior. Les altres derivades segones resumides en aquesta frase sí que són correctes."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa i correcta. Es verifiquen adequadament les hipòtesis del teorema de la funció implícita, s'aplica correctament la regla de la cadena i es calculen totes les derivades primeres i segones demanades, inclosa la igualtat de les derivades creuades mitjançant el teorema de Schwarz.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8633,
+          "input_tokens": 3790,
+          "output_tokens": 1387,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2469,
+          "input_tokens": 4391,
+          "output_tokens": 213,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411188.6052957
+}

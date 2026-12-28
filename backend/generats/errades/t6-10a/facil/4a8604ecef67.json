@@ -1,0 +1,144 @@
+{
+  "id": "4a8604ecef67",
+  "exercici": "t6-10a",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "critics",
+      "fragments": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics satisfan $\\nabla f(x,y)=0$. Les derivades parcials són $f_x=\\cos(x+y)-\\sin(x-y)$ i $f_y=\\cos(x+y)+\\sin(x-y)$.",
+        "Sumant les equacions $f_x=0$ i $f_y=0$ obtenim $2\\cos(x+y)=0$, mentre que restant-les obtenim $-2\\sin(x-y)=0$. Així, $x+y=\\frac{\\pi}{2}+k\\pi$ i $x-y=m\\pi$, amb $k,m\\in\\mathbb{Z}$.",
+        "Resolent aquest sistema lineal, resulta $x=\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2}$ i $y=\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}$. Per tant, els punts crítics són $\\left(\\frac{\\pi}{4}+\\frac{(k+m)\\pi}{2},\\frac{\\pi}{4}+\\frac{(k-m)\\pi}{2}\\right)$, amb $k,m\\in\\mathbb{Z}$."
+      ]
+    },
+    {
+      "titol": "La hessiana als punts crítics",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones pures són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. Seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=-\\sin(x+y)+\\cos(x-y)$, i també $f_{yx}=f_{xy}$.",
+        "Si posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$, la matriu hessiana és $Hf(x,y)=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$. En un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$.",
+        "El determinant i la traça de la hessiana són $\\det Hf=(s+c)^2-(c-s)^2=4sc$ i $\\mathrm{tr}\\,Hf=-2(s+c)$. Per tant, als punts crítics tenim $\\det Hf=4(-1)^{k+m}$ i $\\mathrm{tr}\\,Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "fragments_errats": [
+        "Les derivades segones pures són $f_{xx}=f_{yy}=-\\sin(x+y)-\\cos(x-y)$. Seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=-\\sin(x+y)+\\cos(x-y)$, i també $f_{yx}=f_{xy}$.",
+        "Si posem $s=\\sin(x+y)$ i $c=\\cos(x-y)$, la matriu hessiana és $Hf(x,y)=\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$. En un punt crític, $s=\\sin\\left(\\frac{\\pi}{2}+k\\pi\\right)=(-1)^k$ i $c=\\cos(m\\pi)=(-1)^m$.",
+        "El determinant i la traça de la hessiana són $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$ i $\\mathrm{tr}\\,Hf=-2(s+c)$. Per tant, als punts crítics tenim $\\det Hf=4$ i $\\mathrm{tr}\\,Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "$\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$",
+        "inici": 45,
+        "fi": 81,
+        "tipus": "calcul",
+        "explicacio": "El determinant d'una matriu $\\begin{pmatrix}a&b\\\\b&a\\end{pmatrix}$ és $a^2-b^2$, no pas $a^2+b^2$. En aquest cas val $(s+c)^2-(c-s)^2=4sc$, que és $-4$ quan $s$ i $c$ tenen signes diferents.",
+        "correccio": "Cal escriure $\\det Hf=(s+c)^2-(c-s)^2=4sc$ i, als punts crítics, $\\det Hf=4(-1)^{k+m}$.",
+        "pista": "Escriu la matriu hessiana i calcula'n el determinant en un cas concret, per exemple amb $k=0$ i $m=1$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Els fragments 1 i 2 són correctes. Al fragment 3 hi ha un error de signe en calcular el determinant, que provoca la conclusió incorrecta que aquest sempre val $4$ als punts crítics. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "El determinant i la traça de la hessiana són $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$ i $\\mathrm{tr}\\,Hf=-2(s+c)$.",
+            "defensa": "Per a la matriu $\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$, el determinant és el producte dels elements diagonals menys el producte dels elements no diagonals: $(-s-c)^2-(c-s)^2=(s+c)^2-(c-s)^2=4sc$. Per tant, el signe entre els dos quadrats ha de ser una resta, no una suma. La fórmula de la traça, en canvi, sí que és correcta. La defensa no aguanta pel que fa al determinant.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha calculat incorrectament el determinant: és $4sc$, no $2(s^2+c^2)$. En particular, pot ser negatiu quan $s$ i $c$ tenen signes oposats."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, als punts crítics tenim $\\det Hf=4$ i $\\mathrm{tr}\\,Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$.",
+            "defensa": "Als punts crítics, $s=(-1)^k$ i $c=(-1)^m$, de manera que el determinant correcte és $4sc=4(-1)^{k+m}$. Només val $4$ quan $k$ i $m$ tenen la mateixa paritat; val $-4$ quan tenen paritats diferents. La traça indicada sí que resulta de substituir correctament $s$ i $c$. La defensa de l'afirmació universal $\\det Hf=4$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió $\\det Hf=4$ hereta el càlcul erroni anterior. El valor correcte és $4(-1)^{k+m}$, mentre que la fórmula de la traça és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11745,
+              "input_tokens": 5995,
+              "output_tokens": 1310,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5417,
+              "input_tokens": 4477,
+              "output_tokens": 683,
+              "cached_tokens": 3845
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "El determinant i la traça de la hessiana són $\\det Hf=(s+c)^2+(c-s)^2=2(s^2+c^2)$ i $\\mathrm{tr}\\,Hf=-2(s+c)$.",
+                "defensa": "Per a la matriu $\\begin{pmatrix}-s-c&c-s\\\\c-s&-s-c\\end{pmatrix}$, el determinant és el producte dels elements diagonals menys el producte dels elements no diagonals: $(-s-c)^2-(c-s)^2=(s+c)^2-(c-s)^2=4sc$. Per tant, el signe entre els dos quadrats ha de ser una resta, no una suma. La fórmula de la traça, en canvi, sí que és correcta. La defensa no aguanta pel que fa al determinant.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha calculat incorrectament el determinant: és $4sc$, no $2(s^2+c^2)$. En particular, pot ser negatiu quan $s$ i $c$ tenen signes oposats."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, als punts crítics tenim $\\det Hf=4$ i $\\mathrm{tr}\\,Hf=-2\\bigl((-1)^k+(-1)^m\\bigr)$.",
+                "defensa": "Als punts crítics, $s=(-1)^k$ i $c=(-1)^m$, de manera que el determinant correcte és $4sc=4(-1)^{k+m}$. Només val $4$ quan $k$ i $m$ tenen la mateixa paritat; val $-4$ quan tenen paritats diferents. La traça indicada sí que resulta de substituir correctament $s$ i $c$. La defensa de l'afirmació universal $\\det Hf=4$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $\\det Hf=4$ hereta el càlcul erroni anterior. El valor correcte és $4(-1)^{k+m}$, mentre que la fórmula de la traça és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar",
+      "pas": "classificar",
+      "fragments": [
+        "Si $k$ i $m$ són parells, aleshores $s=c=1$, de manera que $\\det Hf=4>0$ i $\\mathrm{tr}\\,Hf=-4<0$. La hessiana és definida negativa i, pel teorema de les condicions suficients d'extrem, el punt és un màxim local estricte, amb $f=s+c=2$.",
+        "Si $k$ i $m$ són senars, tenim $s=c=-1$, i per tant $\\det Hf=4>0$ i $\\mathrm{tr}\\,Hf=4>0$. La hessiana és definida positiva, de manera que el punt és un mínim local estricte, amb $f=s+c=-2$.",
+        "Si $k$ i $m$ tenen paritat diferent, llavors $sc=-1$ i $\\det Hf=-4<0$. La hessiana és indefinida i, per tant, el punt crític és de sella, amb $f=s+c=0$.",
+        "Finalment, com que $-1\\leq\\sin(x+y)\\leq1$ i $-1\\leq\\cos(x-y)\\leq1$, es compleix $-2\\leq f(x,y)\\leq2$ a tot $\\mathbb{R}^2$. Així, els casos parell-parell són màxims absoluts, els casos senar-senar són mínims absoluts i els casos de paritat diferent són punts de sella."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Troba tots els punts crítics tenint en compte la periodicitat, calcula correctament la hessiana i en classifica els punts segons les paritats de k i m. També justifica adequadament que els màxims i mínims obtinguts són absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7945,
+          "input_tokens": 3447,
+          "output_tokens": 1202,
+          "cached_tokens": 3444
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3286,
+          "input_tokens": 4145,
+          "output_tokens": 85,
+          "cached_tokens": 3178
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798390037.054998
+}

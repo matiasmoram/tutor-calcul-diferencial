@@ -1,0 +1,230 @@
+{
+  "id": "3610335cac0e",
+  "exercici": "t5-10b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Calcular les derivades parcials",
+      "pas": "derivades",
+      "fragments": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. Aplicant la regla de la cadena, $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{g'(x)}{2\\sqrt{g(x)}}$.",
+        "Derivant respecte de $y$, obtenim $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$.",
+        "Respecte de $x$, tenim $f_x=2xe^{-x^2}+2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}$. Per tant, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$ i $f_y=4y\\big(\\sqrt{g(x)}-y^2\\big)$."
+      ],
+      "fragments_errats": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-2x}$. Aplicant la regla de la cadena, $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{g'(x)}{2\\sqrt{g(x)}}$.",
+        "Derivant respecte de $y$, obtenim $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$.",
+        "Respecte de $x$, tenim $f_x=2xe^{-x^2}+2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}$. Per tant, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-2x}}{\\sqrt{g(x)}}$ i $f_y=4y\\big(\\sqrt{g(x)}-y^2\\big)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$g'(x)=e^x-2xe^{-2x}$",
+        "inici": 41,
+        "fi": 62,
+        "tipus": "calcul",
+        "explicacio": "En derivar $e^{-x^2}$, la regla de la cadena dona $e^{-x^2}(-2x)$: l'exponencial conserva l'argument original $-x^2$. Substituir-hi l'exponent derivat $-2x$ fa que tant $g'(x)$ com l'expressió final de $f_x$ siguin incorrectes.",
+        "correccio": "Cal escriure $g'(x)=e^x-2xe^{-x^2}$ i, en conseqüència, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$.",
+        "pista": "Si poses $u(x)=-x^2$, quins són els dos factors que apareixen en derivar $e^{u(x)}$ mitjançant la regla de la cadena?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La derivada respecte de $y$ i l’aplicació formal de la regla de la cadena són correctes. L’únic error originari és la derivació de $e^{-x^2}$; aquest error es transmet a l’expressió final de $f_x$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$g'(x)=e^x-2xe^{-2x}$",
+            "defensa": "Refent el càlcul, $\\frac{d}{dx}e^{-x^2}=e^{-x^2}(-2x)=-2xe^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. L’exponent $-2x$ no es pot obtenir derivant $e^{-x^2}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La derivada de $e^{-x^2}$ està mal calculada: s’ha escrit $-2xe^{-2x}$ en lloc de $-2xe^{-x^2}$. La fórmula posterior $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{g'(x)}{2\\sqrt{g(x)}}$ sí que és correcta, ja que $g(x)>0$, però el valor assignat a $g'(x)$ és erroni."
+          },
+          {
+            "fragment": 3,
+            "cita": "Per tant, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-2x}}{\\sqrt{g(x)}}$",
+            "defensa": "La fórmula anterior $f_x=2xe^{-x^2}+2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}$ és correcta. Si s’hi substitueix el valor de $g'(x)$ afirmat al fragment 1, s’obté exactament l’expressió citada; per tant, el pas algebraic aguanta condicionat a aquell valor, però hereta el seu error.",
+            "com_es_veu": "comparant_textos",
+            "gravetat": "consequencia",
+            "explicacio": "L’expressió final de $f_x$ hereta la derivada incorrecta del fragment 1. L’expressió correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24968,
+              "input_tokens": 4590,
+              "output_tokens": 2817,
+              "cached_tokens": 4424
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8143,
+              "input_tokens": 2739,
+              "output_tokens": 848,
+              "cached_tokens": 2431
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$g'(x)=e^x-2xe^{-2x}$",
+                "defensa": "Refent el càlcul, $\\frac{d}{dx}e^{-x^2}=e^{-x^2}(-2x)=-2xe^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. L’exponent $-2x$ no es pot obtenir derivant $e^{-x^2}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La derivada de $e^{-x^2}$ està mal calculada: s’ha escrit $-2xe^{-2x}$ en lloc de $-2xe^{-x^2}$. La fórmula posterior $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{g'(x)}{2\\sqrt{g(x)}}$ sí que és correcta, ja que $g(x)>0$, però el valor assignat a $g'(x)$ és erroni."
+              },
+              {
+                "fragment": 3,
+                "cita": "Per tant, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-2x}}{\\sqrt{g(x)}}$",
+                "defensa": "La fórmula anterior $f_x=2xe^{-x^2}+2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}$ és correcta. Si s’hi substitueix el valor de $g'(x)$ afirmat al fragment 1, s’obté exactament l’expressió citada; per tant, el pas algebraic aguanta condicionat a aquell valor, però hereta el seu error.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "L’expressió final de $f_x$ hereta la derivada incorrecta del fragment 1. L’expressió correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas $y=0$",
+      "pas": "cas_y_zero",
+      "fragments": [
+        "Perquè un punt sigui crític cal que $f_x=f_y=0$. De $f_y=4y\\big(\\sqrt{g(x)}-y^2\\big)=0$, considerem primer el cas $y=0$.",
+        "Substituint-ho en l'altra derivada, $f_x(x,0)=2xe^{-x^2}=0$. Com que $e^{-x^2}>0$ per a tot $x$, necessàriament $x=0$; per tant, en aquest cas obtenim el punt crític $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Perquè un punt sigui crític cal que $f_x=f_y=0$. De $f_y=4y\\big(\\sqrt{g(x)}-y^2\\big)=0$, considerem primer el cas $y=0$.",
+        "Quan $y=0$, la derivada $f_y$ s'anul·la per a qualsevol $x$; per tant, tots els punts $(x,0)$ són punts crítics de $f$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "Quan $y=0$, la derivada $f_y$ s'anul·la per a qualsevol $x$; per tant, tots els punts $(x,0)$ són punts crítics de $f$",
+        "inici": 0,
+        "fi": 118,
+        "tipus": "logica",
+        "explicacio": "Un punt crític ha d'anul·lar les dues derivades. Sobre $y=0$ l'altra val $f_x(x,0)=2xe^{-x^2}$, que només és zero si $x=0$; per exemple, $f_x(1,0)=2e^{-1}\\neq0$.",
+        "correccio": "Cal imposar també $f_x(x,0)=2xe^{-x^2}=0$. Com que $e^{-x^2}>0$, queda $x=0$, i en aquest cas només s'obté el punt crític $(0,0)$.",
+        "pista": "Calcula $f_x(1,0)$ i $f_y(1,0)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Quan $y=0$, la derivada $f_y$ s'anul·la per a qualsevol $x$; per tant, tots els punts $(x,0)$ són punts crítics de $f$",
+            "gravetat": "error",
+            "explicacio": "Un punt crític ha d'anul·lar les dues derivades. Sobre $y=0$ l'altra val $f_x(x,0)=2xe^{-x^2}$, que només és zero si $x=0$; per exemple, $f_x(1,0)=2e^{-1}\\neq0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "L'altre factor de $f_y$",
+      "pas": "cas_altre_factor",
+      "fragments": [
+        "Considerem ara l'altre factor de $f_y$, és a dir, $\\sqrt{g(x)}-y^2=0$, que equival a $y^2=\\sqrt{g(x)}$.",
+        "Substituint aquesta relació en $f_x$, resulta $f_x=2xe^{-x^2}+\\sqrt{g(x)}\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}=2xe^{-x^2}+e^x-2xe^{-x^2}=e^x$.",
+        "Com que $e^x>0$ per a tot $x$, en aquest cas $f_x$ no es pot anul·lar. Així, no hi ha més solucions i l'únic punt crític de $f$ és $(0,0)$."
+      ],
+      "fragments_errats": [
+        "Considerem ara l'altre factor de $f_y$, és a dir, $\\sqrt{g(x)}-y^2=0$, que equival a $y^2=\\sqrt{g(x)}$.",
+        "Substituint aquesta relació en $f_x$, resulta $f_x=2xe^{-x^2}+\\sqrt{g(x)}\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}=2xe^{-x^2}+e^x-2xe^{-x^2}=e^x$.",
+        "Com que $e^x>0$ per a tot $x$ i és contínua, existeix $\\varepsilon>0$ tal que $f_x\\geq\\varepsilon$ per a tot $x$. Així, no hi ha més solucions i l'únic punt crític de $f$ és $(0,0)$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "existeix $\\varepsilon>0$ tal que $f_x\\geq\\varepsilon$ per a tot $x$",
+        "inici": 45,
+        "fi": 112,
+        "tipus": "desigualtat",
+        "explicacio": "La positivitat i la continuïtat no impliquen una cota inferior positiva uniforme si el domini no és compacte. En aquest cas $f_x=e^x$ i $e^x\\to0$ quan $x\\to-\\infty$, de manera que per a qualsevol $\\varepsilon>0$ hi ha valors de $x$ amb $e^x<\\varepsilon$.",
+        "correccio": "Cal dir: «Com que $e^x>0$ per a tot $x$, en aquest cas $f_x$ no es pot anul·lar.»",
+        "pista": "Quin és el límit de $e^x$ quan $x\\to-\\infty$, i com es compara amb una cota $\\varepsilon>0$ fixa?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El tractament de l'altre factor és correcte i permet concloure que no apareixen més punts crítics. L'únic defecte és l'afirmació falsa d'una fita inferior uniforme positiva per a $e^x$, que és innecessària per a la conclusió.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $e^x>0$ per a tot $x$ i és contínua, existeix $\\varepsilon>0$ tal que $f_x\\geq\\varepsilon$ per a tot $x$.",
+            "defensa": "En aquest cas $f_x=e^x$, que és contínua i estrictament positiva. Tanmateix, $e^x\\to0$ quan $x\\to-\\infty$, de manera que $\\inf_{x\\in\\mathbb R}e^x=0$. Per tant, no existeix cap constant $\\varepsilon>0$ que satisfaci $e^x\\geq\\varepsilon$ per a tot $x\\in\\mathbb R$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La positivitat i la continuïtat sobre un domini no compacte com $\\mathbb R$ no proporcionen una fita inferior estrictament positiva uniforme. No obstant això, la conclusió posterior que no hi ha solucions en aquest cas sí que és correcta, perquè $f_x=e^x>0$ ja implica directament que $f_x$ mai no s'anul·la; no cal introduir $\\varepsilon$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8858,
+              "input_tokens": 4592,
+              "output_tokens": 1024,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5358,
+              "input_tokens": 3069,
+              "output_tokens": 547,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $e^x>0$ per a tot $x$ i és contínua, existeix $\\varepsilon>0$ tal que $f_x\\geq\\varepsilon$ per a tot $x$.",
+                "defensa": "En aquest cas $f_x=e^x$, que és contínua i estrictament positiva. Tanmateix, $e^x\\to0$ quan $x\\to-\\infty$, de manera que $\\inf_{x\\in\\mathbb R}e^x=0$. Per tant, no existeix cap constant $\\varepsilon>0$ que satisfaci $e^x\\geq\\varepsilon$ per a tot $x\\in\\mathbb R$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La positivitat i la continuïtat sobre un domini no compacte com $\\mathbb R$ no proporcionen una fita inferior estrictament positiva uniforme. No obstant això, la conclusió posterior que no hi ha solucions en aquest cas sí que és correcta, perquè $f_x=e^x>0$ ja implica directament que $f_x$ mai no s'anul·la; no cal introduir $\\varepsilon$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Les derivades parcials estan ben calculades, s'examinen exhaustivament els dos casos derivats de $f_y=0$, i es justifica que només el cas $y=0$ proporciona el punt crític $(0,0)$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3898,
+          "input_tokens": 2039,
+          "output_tokens": 568,
+          "cached_tokens": 2036
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1371,
+          "input_tokens": 2365,
+          "output_tokens": 80,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412938.3578386
+}

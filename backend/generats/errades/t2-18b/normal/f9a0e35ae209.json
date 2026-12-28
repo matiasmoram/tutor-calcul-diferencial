@@ -1,0 +1,191 @@
+{
+  "id": "f9a0e35ae209",
+  "exercici": "t2-18b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Estudiar $C_1$",
+      "pas": "c1",
+      "fragments": [
+        "Com que el determinant és continu, podem escriure $C_1=\\det^{-1}(\\mathbb{R}\\setminus\\{0\\})$. Com que $\\mathbb{R}\\setminus\\{0\\}$ és obert, pel Teorema 17 del Tema 2 la seva antiimatge $C_1$ és oberta.",
+        "D'altra banda, $A_n=\\frac{1}{n}I\\in C_1$, ja que $\\det A_n=\\frac{1}{n^2}\\neq0$, però $A_n\\to0$ i $0\\notin C_1$. Per la caracterització dels tancats mitjançant successions, $C_1$ és obert però no és tancat."
+      ]
+    },
+    {
+      "titol": "Estudiar $C_2$",
+      "pas": "c2",
+      "fragments": [
+        "Tenim $C_2=\\det^{-1}(\\{1\\})$ i el conjunt $\\{1\\}$ és tancat a $\\mathbb{R}$. Per la continuïtat del determinant i el Teorema 17 del Tema 2, $C_2$ és tancat.",
+        "Per veure que no és obert, observem que $I\\in C_2$, però $A_n=(1+\\frac{1}{n})I\\to I$ i $\\det A_n=(1+\\frac{1}{n})^2\\neq1$. Així, tota bola centrada en $I$ conté algun $A_n\\notin C_2$, de manera que $I$ no és interior i $C_2$ no és obert."
+      ],
+      "fragments_errats": [
+        "Tenim $C_2=\\det^{-1}(\\{1\\})$ i el conjunt $\\{1\\}$ és tancat a $\\mathbb{R}$. Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ també és compacta i, per tant, tancada.",
+        "Per veure que no és obert, observem que $I\\in C_2$, però $A_n=(1+\\frac{1}{n})I\\to I$ i $\\det A_n=(1+\\frac{1}{n})^2\\neq1$. Així, tota bola centrada en $I$ conté algun $A_n\\notin C_2$, de manera que $I$ no és interior i $C_2$ no és obert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "la seva antiimatge $C_2$ també és compacta",
+        "inici": 133,
+        "fi": 175,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La continuïtat garanteix que la imatge d'un compacte és compacta, però no que l'antiimatge d'un compacte ho sigui. En efecte, totes les matrius $\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertanyen a $C_2$ i les seves normes tendeixen a infinit, de manera que $C_2$ no és fitat ni compacte.",
+        "correccio": "Per la continuïtat del determinant i el Teorema 17 del Tema 2, com que $\\{1\\}$ és tancat, la seva antiimatge $C_2$ és tancada.",
+        "pista": "Què passa amb la norma de les matrius $\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ i quin determinant tenen?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 2 demostra correctament que $C_2$ no és obert. En el fragment 1, la identificació de $C_2$ i el fet que $\\{1\\}$ és tancat són correctes, però s'afirma erròniament que $C_2$ és compacte. $C_2$ és tancat, no obert i no compacte.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ també és compacta i, per tant, tancada.",
+            "defensa": "Es pot comprovar directament si $C_2$ és compacte. Les matrius $B_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertanyen a $C_2$ perquè $\\det B_n=1$, però formen un conjunt no fitat, ja que $\\|F(B_n)\\|\\geq n$. Per Heine-Borel, $C_2$ no és compacte. A més, la continuïtat només garanteix que la imatge d'un compacte és compacta, no que l'antiimatge d'un compacte ho sigui. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "És fals que l'antiimatge d'un compacte per una aplicació contínua sigui necessàriament compacta, i concretament $C_2$ no és compacte perquè no és fitat. La conclusió que $C_2$ és tancat sí que és certa, però s'ha de deduir que és l'antiimatge del tancat $\\{1\\}$ per la funció contínua determinant; també seria certa la implicació condicional compacte $\\Rightarrow$ tancat, però aquí la compactesa afirmada és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7239,
+              "input_tokens": 6228,
+              "output_tokens": 814,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7598,
+              "input_tokens": 4534,
+              "output_tokens": 818,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $\\{1\\}$ és compacte i el determinant és continu, la seva antiimatge $C_2$ també és compacta i, per tant, tancada.",
+                "defensa": "Es pot comprovar directament si $C_2$ és compacte. Les matrius $B_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$ pertanyen a $C_2$ perquè $\\det B_n=1$, però formen un conjunt no fitat, ja que $\\|F(B_n)\\|\\geq n$. Per Heine-Borel, $C_2$ no és compacte. A més, la continuïtat només garanteix que la imatge d'un compacte és compacta, no que l'antiimatge d'un compacte ho sigui. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És fals que l'antiimatge d'un compacte per una aplicació contínua sigui necessàriament compacta, i concretament $C_2$ no és compacte perquè no és fitat. La conclusió que $C_2$ és tancat sí que és certa, però s'ha de deduir que és l'antiimatge del tancat $\\{1\\}$ per la funció contínua determinant; també seria certa la implicació condicional compacte $\\Rightarrow$ tancat, però aquí la compactesa afirmada és falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar $C_3$",
+      "pas": "c3",
+      "fragments": [
+        "Es pot expressar $C_3=\\det^{-1}((0,+\\infty))$. Com que $(0,+\\infty)$ és obert i el determinant és continu, pel Teorema 17 del Tema 2, $C_3$ és obert.",
+        "Ara bé, $A_n=\\frac{1}{n}I\\in C_3$ perquè $\\det A_n=\\frac{1}{n^2}>0$, mentre que $A_n\\to0$ i $\\det0=0$, de manera que $0\\notin C_3$. Per tant, $C_3$ és obert però no és tancat."
+      ],
+      "fragments_errats": [
+        "Es pot expressar $C_3=\\det^{-1}((0,+\\infty))$. Com que $(0,+\\infty)$ és obert i el determinant és continu, pel Teorema 17 del Tema 2, $C_3$ és obert.",
+        "Ara bé, $A_n=\\operatorname{diag}(1/n,-1/n)\\notin C_3$ perquè $\\det A_n=-1/n^2<0$; per això $C_3$ no és tancat, mentre que $A_n\\to0$ i $\\det0=0$, de manera que $0\\notin C_3$. Per tant, $C_3$ és obert però no és tancat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$A_n=\\operatorname{diag}(1/n,-1/n)\\notin C_3$ perquè $\\det A_n=-1/n^2<0$; per això $C_3$ no és tancat",
+        "inici": 8,
+        "fi": 109,
+        "tipus": "logica",
+        "explicacio": "La successió proposada està tota fora de $C_3$ i el seu límit $0$ també és fora de $C_3$. Això no demostra que $C_3$ no sigui tancat: cal una successió de punts de $C_3$ que convergeixi a un punt exterior.",
+        "correccio": "Cal prendre $A_n=\\frac{1}{n}I\\in C_3$, ja que $\\det A_n=\\frac{1}{n^2}>0$; com que $A_n\\to0\\notin C_3$, se'n dedueix que $C_3$ no és tancat.",
+        "pista": "Repeteix l'argument, amb la mateixa successió $A_n$, per al conjunt $\\{A:\\det A\\geq1\\}$ i compara la conclusió amb el Corol·lari 18."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte i prova que $C_3$ és obert. El fragment 2 arriba a la conclusió correcta que no és tancat, però la successió escollida no ho demostra perquè està íntegrament fora de $C_3$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Ara bé, $A_n=\\operatorname{diag}(1/n,-1/n)\\notin C_3$ perquè $\\det A_n=-1/n^2<0$; per això $C_3$ no és tancat, mentre que $A_n\\to0$ i $\\det0=0$, de manera que $0\\notin C_3$.",
+            "defensa": "En efecte, $\\det A_n=(1/n)(-1/n)=-1/n^2<0$, de manera que tots els $A_n$ són fora de $C_3$, i $A_n\\to0\\notin C_3$. Però una successió de punts del complement que convergeix a un altre punt del complement és perfectament compatible amb el fet que $C_3$ sigui tancat. Per provar que no és tancat caldria una successió de punts de $C_3$ amb límit fora de $C_3$, per exemple $B_n=\\operatorname{diag}(1/n,1/n)$, amb $\\det B_n=1/n^2>0$ i $B_n\\to0\\notin C_3$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La successió proposada no permet concloure que $C_3$ no sigui tancat, perquè cap dels seus termes pertany a $C_3$. Tant la inferència «per això $C_3$ no és tancat» com la conclusió final que ho repeteix queden sense justificació, encara que la classificació final de $C_3$ sigui certa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 32922,
+              "input_tokens": 6227,
+              "output_tokens": 3977,
+              "cached_tokens": 6061
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4922,
+              "input_tokens": 4692,
+              "output_tokens": 679,
+              "cached_tokens": 4096
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Ara bé, $A_n=\\operatorname{diag}(1/n,-1/n)\\notin C_3$ perquè $\\det A_n=-1/n^2<0$; per això $C_3$ no és tancat, mentre que $A_n\\to0$ i $\\det0=0$, de manera que $0\\notin C_3$.",
+                "defensa": "En efecte, $\\det A_n=(1/n)(-1/n)=-1/n^2<0$, de manera que tots els $A_n$ són fora de $C_3$, i $A_n\\to0\\notin C_3$. Però una successió de punts del complement que convergeix a un altre punt del complement és perfectament compatible amb el fet que $C_3$ sigui tancat. Per provar que no és tancat caldria una successió de punts de $C_3$ amb límit fora de $C_3$, per exemple $B_n=\\operatorname{diag}(1/n,1/n)$, amb $\\det B_n=1/n^2>0$ i $B_n\\to0\\notin C_3$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La successió proposada no permet concloure que $C_3$ no sigui tancat, perquè cap dels seus termes pertany a $C_3$. Tant la inferència «per això $C_3$ no és tancat» com la conclusió final que ho repeteix queden sense justificació, encara que la classificació final de $C_3$ sigui certa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Compacitat",
+      "pas": "compacitat",
+      "fragments": [
+        "Com que tot conjunt compacte és tancat, el fet que $C_1$ i $C_3$ no siguin tancats implica que cap d'aquests dos conjunts és compacte.",
+        "Encara que $C_2$ és tancat, considerem $A_n=\\begin{pmatrix}n&0\\\\0&1/n\\end{pmatrix}$, que pertany a $C_2$ perquè $\\det A_n=1$. Sota la identificació amb $\\mathbb{R}^4$, tenim $\\|F(A_n)\\|=\\sqrt{n^2+1/n^2}\\geq n\\to\\infty$, i per tant $C_2$ no és fitat.",
+        "Pel teorema de Heine-Borel, un subconjunt de $\\mathbb{R}^4$ és compacte si i només si és tancat i fitat. Així, $C_1$, $C_2$ i $C_3$ no són compactes."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Classifica adequadament l'obertura, el tancament i la compacitat de cadascun dels tres conjunts, i justifica totes les afirmacions mitjançant la continuïtat del determinant, successions i el teorema de Heine-Borel.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6953,
+          "input_tokens": 3709,
+          "output_tokens": 1039,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1422,
+          "input_tokens": 4218,
+          "output_tokens": 87,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412063.4243624
+}

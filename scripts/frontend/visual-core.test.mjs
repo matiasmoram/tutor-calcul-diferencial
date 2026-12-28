@@ -234,3 +234,93 @@ test("an exponent with an odd denominator is a real root, however it is written"
   close(f("(x^(2/3))^(3/2)").f(-8, 0), 8);
   assert.ok(Number.isNaN(f("x^0.5").f(-4, 0)));
 });
+
+test("a curve through the nodes of the grid has no gaps, on it exactly or off it by rounding", () => {
+  const drawn = (s) => { let L = 0; for (let k = 0; k < s.length; k += 4) L += Math.hypot(s[k + 2] - s[k], s[k + 3] - s[k + 1]); return L; };
+  // The length of a line a·x + b·y = c inside the window.
+  const chord = (a, b, c, U, V) => {
+    const inside = (v, [p, q]) => v >= p - 1e-9 && v <= q + 1e-9;
+    const ends = [...(b ? U.map((u) => [u, (c - a * u) / b]).filter((p) => inside(p[1], V)) : []), ...(a ? V.map((v) => [(c - b * v) / a, v]).filter((p) => inside(p[0], U)) : [])];
+    return Math.max(...ends.flatMap((p) => ends.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))));
+  };
+  const LINES = [["x+y", 1, 1, 1], ["y-x", -1, 1, 0], ["y", 0, 1, 0.3], ["x", 1, 0, 0.1], ["2x-y", 2, -1, 0.2]];
+  for (const n of [71, 121, 161]) for (const w of [1, 1.2, 1.5, 2, 2.4, 3, 4, 5, 10]) for (const wide of [1, 2]) {
+    const U = [-w * wide, w * wide], V = [-w, w];
+    const ratio = (g, level, length) => {
+      const r = drawn(Vis.segments(Vis.sample(g, U, V, n, n), level)) / length;
+      assert.ok(Math.abs(r - 1) < 0.02, `${(100 * r).toFixed(1)} % drawn: ${g}, n=${n}, window ${U} × ${V}`);
+    };
+    for (const [src, a, b, c] of LINES) { ratio(f(src).f, c, chord(a, b, c, U, V)); ratio(f(`${src}-${c}`).f, 0, chord(a, b, c, U, V)); }
+    ratio(f("x^2+y^2").f, 1, 2 * Math.PI);
+    ratio(f("xy").f, 0, 2 * w * wide + 2 * w);
+  }
+});
+
+test("a level curve does not pass where f jumps over the level (t2-12: the pole x+y=0)", () => {
+  const g = f("(x^2+y^2)/(x+y)"), S = Vis.sample(g.f, [-2, 2], [-2, 2], 101);
+  for (const l of Vis.levels(S).list) {
+    const s = Vis.segments(S, l);
+    for (let k = 0; k < s.length; k += 2) {
+      const d = Math.abs(g.f(s[k], s[k + 1]) - l) / (Math.hypot(...g.grad(s[k], s[k + 1])) || 1);
+      assert.ok(d < 0.04, `level ${l} at (${s[k]}, ${s[k + 1]})`);
+    }
+  }
+  const saw = Vis.sample((x) => (x < 0.013 ? -1 : 1), [-1, 1], [-1, 1], 41);
+  assert.equal(Vis.segments(saw, 0).length, 0);
+});
+
+/* ---------- derivatives where the formula has none ---------- */
+
+test("corners and jumps have no derivative of their own", () => {
+  assert.ok(f("abs(y)").grad(1, 0).some(Number.isNaN));
+  assert.ok(f("max(x,y)").grad(1, 1).some(Number.isNaN));
+  assert.deepEqual(f("max(x,x)").grad(1, 1), [1, 0]);
+  assert.ok(f("floor(x)").grad(1, 0).some(Number.isNaN));
+  assert.equal(f("abs(y)").grad(1, -2)[1], -1);
+});
+
+test("a parameter as exponent is a constant: x^p with x < 0 has derivatives (t2-7c)", () => {
+  const g = Vis.fn("x^p*y^q", { params: { p: 2, q: 1 } });
+  assert.deepEqual(g.grad(-3, 2), [-12, 9]);
+});
+
+test("the gradient at a point defined apart comes from the quotients (t3-26, t2-12c, t2-5d)", () => {
+  const at0 = (g, v) => (a, b) => (a === 0 && b === 0 ? v : g.f(a, b));
+  const osc = f("2(x^2+y^2)sin(1/sqrt(x^2+y^2))");
+  for (const v of Vis.gradient(at0(osc, 0), null, [0, 0])) close(v, 0, 1e-3);
+  const slope = Vis.piecewise([{ f: "0", when: ["x+y = 0"] }, { f: "(x^2+y^2)/(x+y)" }]);
+  assert.equal(slope.regular(0, 0), false);
+  assert.equal(slope.regular(1, 0), true);
+  for (const v of Vis.gradient(slope.f, null, [0, 0])) close(v, 1, 1e-6);
+  const curve = Vis.piecewise([{ f: "0", when: ["x = -y^2"] }, { f: "x/(x+y^2)" }]);
+  const [gx, gy] = Vis.gradient(curve.f, null, [0, 0]);
+  assert.ok(Number.isNaN(gx) && gy === 0);
+});
+
+test("the limit of (x²+y²)/(x+y) does not exist, also with the value 0 on x+y=0 (t2-12c)", () => {
+  const g = Vis.piecewise([{ f: "0", when: ["x+y = 0"] }, { f: "(x^2+y^2)/(x+y)" }]);
+  assert.equal(Vis.limit(g.f, [0, 0], 0).state, "camins");
+});
+
+test("a continuous quotient away from the origin has its limit (t5-1f: y²/x³ at (1,−1))", () => {
+  const r = Vis.limit(f("y^2/x^3").f, [1, -1], 1);
+  assert.equal(r.state, "existeix");
+  close(r.L, 1, 1e-3);
+});
+
+test("a line of critical points is found when Newton lands on few of them (t5-9, t6-3b, (x−y)²)", () => {
+  const nine = crit("(x^2+y^2+2x)x^3");
+  assert.equal(nine.many, true);
+  assert.deepEqual(kinds(nine), ["màxim"]);
+  for (const s of ["x^2 y", "(x-y)^2", "x^2"]) assert.equal(crit(s).many, true, s);
+  for (const s of ["x^4+y^4", "y^2-x^3", "(y-x^2)(y-2x^2)", "x^3-3x*y^2"]) assert.equal(crit(s).many, false, s);
+});
+
+test("the window shows curves and sets that have no end (t6-6, t1-8d, t2-13b)", () => {
+  const rel = (s) => Vis.relation(s), R = (W) => W[0][1];
+  assert.equal(R(Vis.autoWindow(null, [], [], [rel("x+y=4"), rel("x^2+4y^2=4")])), 5);
+  assert.equal(R(Vis.autoWindow(null, [rel("x^2+y=5")])), 6);
+  const W = Vis.autoWindow(null, [rel("xy log(x-y) > 5")]), g = rel("xy log(x-y) > 5");
+  assert.ok(Vis.linspace(...W[0], 41).some((a) => Vis.linspace(...W[1], 41).some((b) => g.holds(a, b))));
+  assert.equal(R(Vis.autoWindow(null, [rel("x^2+y+cos(xy)=1")], [[0, 0]])), 2);
+});

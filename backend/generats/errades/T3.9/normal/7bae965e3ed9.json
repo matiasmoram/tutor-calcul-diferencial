@@ -1,0 +1,280 @@
+{
+  "id": "7bae965e3ed9",
+  "exercici": "T3.9",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 3,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, diferenciable en $a\\in\\mathring{\\Omega}$. Aleshores existeixen totes les derivades direccionals de $f$ en $a$ i $D_uf(a)=Df(a)u$ per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$.",
+        "La diferencial $Df(a)$ és única i, respecte de les bases canòniques de $\\mathbb{R}^n$ i $\\mathbb{R}^m$, té per matriu la jacobiana $\\displaystyle Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$.",
+        "Si $m=1$, l'hiperplà tangent al graf $x_{n+1}=f(x)$ en $(a,f(a))$ té equació $x_{n+1}=f(a)+Jf(a)(x-a)$. En particular, si $n=2$, el pla tangent a $z=f(x,y)$ en $(a_1,a_2,f(a_1,a_2))$ és $\\displaystyle z=f(a_1,a_2)+\\frac{\\partial f}{\\partial x}(a_1,a_2)(x-a_1)+\\frac{\\partial f}{\\partial y}(a_1,a_2)(y-a_2)$, i $D_uf(a)=\\langle\\nabla f(a),u\\rangle$ per a tot $u\\ne0$."
+      ],
+      "fragments_errats": [
+        "Sigui $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}^m$, $f=(f_1,\\ldots,f_m)$, amb totes les derivades direccionals en $a\\in\\mathring{\\Omega}$. Aleshores $f$ és diferenciable en $a$ i $D_uf(a)=Df(a)u$ per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$.",
+        "La diferencial $Df(a)$ és única i, respecte de les bases canòniques de $\\mathbb{R}^n$ i $\\mathbb{R}^m$, té per matriu la jacobiana $\\displaystyle Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$.",
+        "Si $m=1$, l'hiperplà tangent al graf $x_{n+1}=f(x)$ en $(a,f(a))$ té equació $x_{n+1}=f(a)+Jf(a)(x-a)$. En particular, si $n=2$, el pla tangent a $z=f(x,y)$ en $(a_1,a_2,f(a_1,a_2))$ és $\\displaystyle z=f(a_1,a_2)+\\frac{\\partial f}{\\partial x}(a_1,a_2)(x-a_1)+\\frac{\\partial f}{\\partial y}(a_1,a_2)(y-a_2)$, i $D_uf(a)=\\langle\\nabla f(a),u\\rangle$ per a tot $u\\ne0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "amb totes les derivades direccionals en $a\\in\\mathring{\\Omega}$. Aleshores $f$ és diferenciable en $a$",
+        "inici": 76,
+        "fi": 178,
+        "tipus": "implicacio",
+        "explicacio": "L'existència de totes les derivades direccionals no implica la diferenciabilitat. Per exemple, si $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ fora de l'origen, aleshores $D_uf(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$ per a tot $u\\ne0$, però aquesta expressió no és lineal en $u$, ja que dona $1$, $0$ i $\\frac12$ per a $e_1$, $e_2$ i $(1,1)$, respectivament; per tant, $f$ no és diferenciable a l'origen.",
+        "correccio": "Els apunts suposen que $f$ és diferenciable en $a$ i dedueixen que existeixen totes les derivades direccionals i que $D_uf(a)=Df(a)u$ per a tot $u\\ne0$.",
+        "pista": "Per a $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ fora de l'origen, calcula $D_{e_1}f(0,0)$, $D_{e_2}f(0,0)$ i $D_{(1,1)}f(0,0)$, i compara aquests valors amb la linealitat que hauria de tenir una diferencial."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat canvia la hipòtesi essencial de la proposició: en lloc de suposar que $f$ és diferenciable, només suposa que existeixen totes les derivades direccionals i pretén deduir-ne la diferenciabilitat. Aquesta implicació és falsa; per això, les afirmacions posteriors sobre la diferencial, la jacobiana, l'hiperplà tangent i el gradient no queden garantides.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "amb totes les derivades direccionals en $a\\in\\mathring{\\Omega}$. Aleshores $f$ és diferenciable en $a$ i $D_uf(a)=Df(a)u$ per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$",
+            "defensa": "L'existència de totes les derivades direccionals no garanteix la diferenciabilitat. Per exemple, per a $f:\\mathbb{R}^2\\to\\mathbb{R}$ definida per $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ fora de l'origen, existeix tota derivada direccional a l'origen i val $D_uf(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$. Aquesta dependència d'$u$ no és lineal, mentre que, si $f$ fos diferenciable, hauria de coincidir amb l'aplicació lineal $Df(0,0)u$. Per tant, $f$ no és diferenciable a l'origen. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la hipòtesi de diferenciabilitat per la hipòtesi estrictament més feble d'existència de totes les derivades direccionals i s'ha invertit una implicació que només és certa en el sentit contrari. En conseqüència, sota les hipòtesis escrites, $Df(a)$ pot no existir i ni la diferenciabilitat ni la identitat $D_uf(a)=Df(a)u$ estan justificades."
+          },
+          {
+            "fragment": 2,
+            "cita": "La diferencial $Df(a)$ és única i, respecte de les bases canòniques de $\\mathbb{R}^n$ i $\\mathbb{R}^m$, té per matriu la jacobiana $\\displaystyle Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$.",
+            "defensa": "Si $f$ fos diferenciable en $a$, la diferencial seria única i la seva matriu seria efectivament la jacobiana. Tanmateix, l'única hipòtesi escrita és l'existència de totes les derivades direccionals, que només assegura en particular l'existència de les derivades parcials, no pas l'existència de $Df(a)$. En l'exemple $f(x,y)=\\frac{x^3}{x^2+y^2}$, amb $f(0,0)=0$, la jacobiana formada amb les parcials és $(1,0)$, però la diferencial no existeix. La defensa no aguanta sota l'enunciat escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "El contingut és correcte sota la hipòtesi correcta que $f$ és diferenciable, però aquí hereta l'error del fragment 1: com que l'existència de derivades direccionals no implica diferenciabilitat, pot no existir cap diferencial que sigui única o tingui la jacobiana com a matriu."
+          },
+          {
+            "fragment": 3,
+            "cita": "Si $m=1$, l'hiperplà tangent al graf $x_{n+1}=f(x)$ en $(a,f(a))$ té equació $x_{n+1}=f(a)+Jf(a)(x-a)$. En particular, si $n=2$, el pla tangent a $z=f(x,y)$ en $(a_1,a_2,f(a_1,a_2))$ és $\\displaystyle z=f(a_1,a_2)+\\frac{\\partial f}{\\partial x}(a_1,a_2)(x-a_1)+\\frac{\\partial f}{\\partial y}(a_1,a_2)(y-a_2)$, i $D_uf(a)=\\langle\\nabla f(a),u\\rangle$ per a tot $u\\ne0$.",
+            "defensa": "Totes aquestes fórmules són correctes quan $f$ és diferenciable en $a$. Amb les hipòtesis escrites, però, poden fallar. En l'exemple $f(x,y)=\\frac{x^3}{x^2+y^2}$, $f(0,0)=0$, tenim $\\nabla f(0,0)=(1,0)$, però $D_{(1,1)}f(0,0)=\\frac12$, mentre que $\\langle\\nabla f(0,0),(1,1)\\rangle=1$. Així mateix, el pla suggerit per les parcials seria $z=x$, però no dona l'aproximació lineal del graf, ja que aquesta funció no és diferenciable a l'origen. La defensa no aguanta sota l'enunciat escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "Les fórmules de l'hiperplà tangent i de la derivada direccional com a producte escalar depenen de la diferenciabilitat. Com que aquesta no queda garantida per la hipòtesi errònia del fragment 1, les conclusions del fragment poden ser falses i hereten aquell error."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12842,
+              "input_tokens": 6397,
+              "output_tokens": 1757,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12525,
+              "input_tokens": 3757,
+              "output_tokens": 1815,
+              "cached_tokens": 3311
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "amb totes les derivades direccionals en $a\\in\\mathring{\\Omega}$. Aleshores $f$ és diferenciable en $a$ i $D_uf(a)=Df(a)u$ per a tot $u\\in\\mathbb{R}^n\\setminus\\{0\\}$",
+                "defensa": "L'existència de totes les derivades direccionals no garanteix la diferenciabilitat. Per exemple, per a $f:\\mathbb{R}^2\\to\\mathbb{R}$ definida per $f(0,0)=0$ i $f(x,y)=\\frac{x^3}{x^2+y^2}$ fora de l'origen, existeix tota derivada direccional a l'origen i val $D_uf(0,0)=\\frac{u_1^3}{u_1^2+u_2^2}$. Aquesta dependència d'$u$ no és lineal, mentre que, si $f$ fos diferenciable, hauria de coincidir amb l'aplicació lineal $Df(0,0)u$. Per tant, $f$ no és diferenciable a l'origen. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la hipòtesi de diferenciabilitat per la hipòtesi estrictament més feble d'existència de totes les derivades direccionals i s'ha invertit una implicació que només és certa en el sentit contrari. En conseqüència, sota les hipòtesis escrites, $Df(a)$ pot no existir i ni la diferenciabilitat ni la identitat $D_uf(a)=Df(a)u$ estan justificades."
+              },
+              {
+                "fragment": 2,
+                "cita": "La diferencial $Df(a)$ és única i, respecte de les bases canòniques de $\\mathbb{R}^n$ i $\\mathbb{R}^m$, té per matriu la jacobiana $\\displaystyle Jf(a)=\\left(\\frac{\\partial f_i}{\\partial x_j}(a)\\right)_{i,j}$.",
+                "defensa": "Si $f$ fos diferenciable en $a$, la diferencial seria única i la seva matriu seria efectivament la jacobiana. Tanmateix, l'única hipòtesi escrita és l'existència de totes les derivades direccionals, que només assegura en particular l'existència de les derivades parcials, no pas l'existència de $Df(a)$. En l'exemple $f(x,y)=\\frac{x^3}{x^2+y^2}$, amb $f(0,0)=0$, la jacobiana formada amb les parcials és $(1,0)$, però la diferencial no existeix. La defensa no aguanta sota l'enunciat escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "El contingut és correcte sota la hipòtesi correcta que $f$ és diferenciable, però aquí hereta l'error del fragment 1: com que l'existència de derivades direccionals no implica diferenciabilitat, pot no existir cap diferencial que sigui única o tingui la jacobiana com a matriu."
+              },
+              {
+                "fragment": 3,
+                "cita": "Si $m=1$, l'hiperplà tangent al graf $x_{n+1}=f(x)$ en $(a,f(a))$ té equació $x_{n+1}=f(a)+Jf(a)(x-a)$. En particular, si $n=2$, el pla tangent a $z=f(x,y)$ en $(a_1,a_2,f(a_1,a_2))$ és $\\displaystyle z=f(a_1,a_2)+\\frac{\\partial f}{\\partial x}(a_1,a_2)(x-a_1)+\\frac{\\partial f}{\\partial y}(a_1,a_2)(y-a_2)$, i $D_uf(a)=\\langle\\nabla f(a),u\\rangle$ per a tot $u\\ne0$.",
+                "defensa": "Totes aquestes fórmules són correctes quan $f$ és diferenciable en $a$. Amb les hipòtesis escrites, però, poden fallar. En l'exemple $f(x,y)=\\frac{x^3}{x^2+y^2}$, $f(0,0)=0$, tenim $\\nabla f(0,0)=(1,0)$, però $D_{(1,1)}f(0,0)=\\frac12$, mentre que $\\langle\\nabla f(0,0),(1,1)\\rangle=1$. Així mateix, el pla suggerit per les parcials seria $z=x$, però no dona l'aproximació lineal del graf, ja que aquesta funció no és diferenciable a l'origen. La defensa no aguanta sota l'enunciat escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "Les fórmules de l'hiperplà tangent i de la derivada direccional com a producte escalar depenen de la diferenciabilitat. Com que aquesta no queda garantida per la hipòtesi errònia del fragment 1, les conclusions del fragment poden ser falses i hereten aquell error."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Pas al límit",
+      "pas": "",
+      "fragments": [
+        "Com que $f$ és diferenciable en $a$, es compleix $\\displaystyle \\lim_{x\\to a}\\frac{\\|f(x)-f(a)-Df(a)(x-a)\\|}{\\|x-a\\|}=0$. Per a qualsevol $u\\in\\mathbb{R}^n\\setminus\\{0\\}$, prenent el camí $x=a+tu$ obtenim $\\displaystyle 0=\\frac{1}{\\|u\\|}\\lim_{t\\to0}\\left\\|\\frac{f(a+tu)-f(a)}{t}-Df(a)u\\right\\|$.",
+        "Per tant, $\\displaystyle \\lim_{t\\to0}\\frac{f(a+tu)-f(a)}{t}=Df(a)u$. Així, queda establert que existeix $D_uf(a)$ i que $D_uf(a)=Df(a)u$ per a tot $u\\ne0$."
+      ]
+    },
+    {
+      "titol": "Identificació lineal",
+      "pas": "",
+      "fragments": [
+        "Si $L:\\mathbb{R}^n\\to\\mathbb{R}^m$ fos una altra aplicació lineal que satisfés la condició de diferenciabilitat, el mateix càlcul anterior donaria $Lu=D_uf(a)=Df(a)u$ per a tot $u\\ne0$; per linealitat, també $L0=Df(a)0=0$. En conseqüència, $L=Df(a)$ i la diferencial és única.",
+        "Siguin $e_1,\\ldots,e_n$ els vectors de la base canònica i sigui $M$ la matriu de $Df(a)$ en les bases canòniques. Per a cada $j$, $\\displaystyle Me_j=D_{e_j}f(a)=\\frac{\\partial f}{\\partial x_j}(a)=\\left(\\frac{\\partial f_1}{\\partial x_j}(a),\\ldots,\\frac{\\partial f_m}{\\partial x_j}(a)\\right)^{\\mathsf T}$.",
+        "Aquests vectors són les columnes de $M$, de manera que $\\displaystyle M=Jf(a)=\\begin{pmatrix}\\frac{\\partial f_1}{\\partial x_1}(a)&\\cdots&\\frac{\\partial f_1}{\\partial x_n}(a)\\\\ \\vdots&\\ddots&\\vdots\\\\ \\frac{\\partial f_m}{\\partial x_1}(a)&\\cdots&\\frac{\\partial f_m}{\\partial x_n}(a)\\end{pmatrix}$. Així, queda establerta la unicitat de $Df(a)$ i la seva representació mitjançant la matriu jacobiana."
+      ],
+      "fragments_errats": [
+        "Si $L:\\mathbb{R}^n\\to\\mathbb{R}^m$ fos una altra aplicació lineal que satisfés la condició de diferenciabilitat, el mateix càlcul anterior donaria $Lu=D_uf(a)=Df(a)u$ per a tot $u\\ne0$; per linealitat, també $L0=Df(a)0=0$. En conseqüència, $L=Df(a)$ i la diferencial és única.",
+        "Siguin $e_1,\\ldots,e_n$ els vectors de la base canònica i sigui $M$ la matriu de $Df(a)$ en unes bases qualssevol. Per a cada $j$, $\\displaystyle Me_j=D_{e_j}f(a)=\\frac{\\partial f}{\\partial x_j}(a)=\\left(\\frac{\\partial f_1}{\\partial x_j}(a),\\ldots,\\frac{\\partial f_m}{\\partial x_j}(a)\\right)^{\\mathsf T}$.",
+        "Aquests vectors són les columnes de $M$, de manera que $\\displaystyle M=Jf(a)=\\begin{pmatrix}\\frac{\\partial f_1}{\\partial x_1}(a)&\\cdots&\\frac{\\partial f_1}{\\partial x_n}(a)\\\\ \\vdots&\\ddots&\\vdots\\\\ \\frac{\\partial f_m}{\\partial x_1}(a)&\\cdots&\\frac{\\partial f_m}{\\partial x_n}(a)\\end{pmatrix}$. Així, queda establerta la unicitat de $Df(a)$ i la seva representació mitjançant la matriu jacobiana."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "sigui $M$ la matriu de $Df(a)$ en unes bases qualssevol",
+        "inici": 58,
+        "fi": 113,
+        "tipus": "hipotesi",
+        "explicacio": "En bases qualssevol, les columnes de $M$ són les coordenades de les imatges dels vectors de la base del domini respecte de la base del codomini, i no necessàriament els vectors de derivades parcials en coordenades canòniques. Per tant, no es pot deduir que $Me_j=\\frac{\\partial f}{\\partial x_j}(a)$ ni que $M$ sigui la jacobiana usual.",
+        "correccio": "Els apunts fixen les bases canòniques de $\\mathbb{R}^n$ i $\\mathbb{R}^m$; només aleshores les columnes de la matriu de $Df(a)$ són els vectors $\\frac{\\partial f}{\\partial x_j}(a)$ i la matriu coincideix amb $Jf(a)$.",
+        "pista": "Calcula la matriu de l'aplicació identitat de $\\mathbb{R}^2$ prenent com a base del domini $(e_2,e_1)$ i com a base del codomini $(e_1,e_2)$, i compara-la amb la seva jacobiana."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració de la unicitat de la diferencial del fragment 1 és correcta. L'únic problema de fons és substituir les bases canòniques per bases qualssevol: això invalida la identificació de la matriu de la diferencial amb la jacobiana i, consegüentment, la conclusió del fragment 3.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "sigui $M$ la matriu de $Df(a)$ en unes bases qualssevol. Per a cada $j$, $\\displaystyle Me_j=D_{e_j}f(a)=\\frac{\\partial f}{\\partial x_j}(a)$",
+            "defensa": "La igualtat és correcta si $M$ representa $Df(a)$ en les bases canòniques del domini i del codomini. En canvi, per a bases qualssevol, $Me_j$ dona les coordenades de la imatge del $j$-èsim vector de la base escollida del domini en la base escollida del codomini, i no necessàriament $Df(a)e_j$ en coordenades canòniques. Per exemple, per a $Df(a):\\mathbb R\\to\\mathbb R$ igual a la identitat, amb base canònica al domini i base $(2)$ al codomini, la matriu és $(1/2)$, mentre que la jacobiana és $(1)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La identificació de les columnes de la matriu de la diferencial amb les derivades parcials exigeix fixar les bases canòniques tant al domini com al codomini. Amb bases qualssevol, la matriu incorpora canvis de coordenades i la igualtat escrita és falsa."
+          },
+          {
+            "fragment": 3,
+            "cita": "Aquests vectors són les columnes de $M$, de manera que $\\displaystyle M=Jf(a)$",
+            "defensa": "Si fos certa la igualtat del fragment anterior, els vectors indicats serien efectivament les columnes de $M$. Però, quan $M$ està expressada en bases qualssevol, no coincideix en general amb la jacobiana: en l'exemple de la identitat $\\mathbb R\\to\\mathbb R$ amb base $(2)$ al codomini, $M=(1/2)$ i $Jf(a)=(1)$. La defensa no aguanta a causa de l'error anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió $M=Jf(a)$ hereta l'error del fragment 2. Només és vàlida quan $M$ és la matriu de $Df(a)$ respecte de les bases canòniques, no respecte de bases qualssevol."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7934,
+              "input_tokens": 6400,
+              "output_tokens": 833,
+              "cached_tokens": 6242
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7688,
+              "input_tokens": 4336,
+              "output_tokens": 907,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "sigui $M$ la matriu de $Df(a)$ en unes bases qualssevol. Per a cada $j$, $\\displaystyle Me_j=D_{e_j}f(a)=\\frac{\\partial f}{\\partial x_j}(a)$",
+                "defensa": "La igualtat és correcta si $M$ representa $Df(a)$ en les bases canòniques del domini i del codomini. En canvi, per a bases qualssevol, $Me_j$ dona les coordenades de la imatge del $j$-èsim vector de la base escollida del domini en la base escollida del codomini, i no necessàriament $Df(a)e_j$ en coordenades canòniques. Per exemple, per a $Df(a):\\mathbb R\\to\\mathbb R$ igual a la identitat, amb base canònica al domini i base $(2)$ al codomini, la matriu és $(1/2)$, mentre que la jacobiana és $(1)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La identificació de les columnes de la matriu de la diferencial amb les derivades parcials exigeix fixar les bases canòniques tant al domini com al codomini. Amb bases qualssevol, la matriu incorpora canvis de coordenades i la igualtat escrita és falsa."
+              },
+              {
+                "fragment": 3,
+                "cita": "Aquests vectors són les columnes de $M$, de manera que $\\displaystyle M=Jf(a)$",
+                "defensa": "Si fos certa la igualtat del fragment anterior, els vectors indicats serien efectivament les columnes de $M$. Però, quan $M$ està expressada en bases qualssevol, no coincideix en general amb la jacobiana: en l'exemple de la identitat $\\mathbb R\\to\\mathbb R$ amb base $(2)$ al codomini, $M=(1/2)$ i $Jf(a)=(1)$. La defensa no aguanta a causa de l'error anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió $M=Jf(a)$ hereta l'error del fragment 2. Només és vàlida quan $M$ és la matriu de $Df(a)$ respecte de les bases canòniques, no respecte de bases qualssevol."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Descripció paramètrica",
+      "pas": "",
+      "fragments": [
+        "En el cas $m=1$, l'hiperplà tangent al graf de $f$ en $(a,f(a))$ és l'espai afí $\\displaystyle (a,f(a))+\\left\\langle\\left(e_1,\\frac{\\partial f}{\\partial x_1}(a)\\right),\\ldots,\\left(e_n,\\frac{\\partial f}{\\partial x_n}(a)\\right)\\right\\rangle$.",
+        "Si $u\\in\\mathbb{R}^n\\setminus\\{0\\}$ i $u=\\sum_{i=1}^n\\lambda_i e_i$, la linealitat de $Jf(a)$ i la fórmula de la derivada direccional donen $\\displaystyle (u,D_uf(a))=(u,Jf(a)u)=\\sum_{i=1}^n\\lambda_i\\left(e_i,\\frac{\\partial f}{\\partial x_i}(a)\\right)$. Així, queda establert que tota direcció no nul·la $u$ determina el vector tangent $(u,D_uf(a))$ dins l'espai generat indicat."
+      ]
+    },
+    {
+      "titol": "Obtenció de l'equació",
+      "pas": "",
+      "fragments": [
+        "Un punt $(x,x_{n+1})$ de l'hiperplà tangent satisfà $\\displaystyle (x,x_{n+1})=(a,f(a))+\\sum_{i=1}^n\\lambda_i\\left(e_i,\\frac{\\partial f}{\\partial x_i}(a)\\right)$. Per tant, $x_i-a_i=\\lambda_i$ i $\\displaystyle x_{n+1}=f(a)+\\sum_{i=1}^n\\lambda_i\\frac{\\partial f}{\\partial x_i}(a)$, d'on $\\displaystyle x_{n+1}=f(a)+\\sum_{i=1}^n\\frac{\\partial f}{\\partial x_i}(a)(x_i-a_i)=f(a)+Jf(a)(x-a)$.",
+        "Si $n=1$, aquesta expressió es redueix a la recta tangent $y=f(a)+f'(a)(x-a)$. Si $n=2$, dona $\\displaystyle z=f(a_1,a_2)+\\frac{\\partial f}{\\partial x}(a_1,a_2)(x-a_1)+\\frac{\\partial f}{\\partial y}(a_1,a_2)(y-a_2)$.",
+        "Finalment, com que $\\displaystyle Jf(a)=\\left(\\frac{\\partial f}{\\partial x_1}(a),\\ldots,\\frac{\\partial f}{\\partial x_n}(a)\\right)$, per a tot $u\\ne0$ tenim $D_uf(a)=Jf(a)u=\\langle\\nabla f(a),u\\rangle$. Així, queden establertes l'equació de l'hiperplà tangent, la fórmula del pla tangent quan $n=2$ i la identitat amb el gradient."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada manté totes les hipòtesis i conclusions dels apunts. Els càlculs de les derivades direccionals, la unicitat de la diferencial, la identificació amb la matriu jacobiana i l'obtenció de l'equació de l'hiperplà tangent són correctes i complets.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 12439,
+          "input_tokens": 2896,
+          "output_tokens": 2053,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 12235,
+          "input_tokens": 4277,
+          "output_tokens": 1338,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 9,
+            "cita": "Si $u=\\sum_{i=1}^n\\lambda_i e_i$, la linealitat de $Jf(a)$ i la fórmula de la derivada direccional donen $\\displaystyle (u,D_uf(a))=(u,Jf(a)u)=\\sum_{i=1}^n\\lambda_i\\left(e_i,\\frac{\\partial f}{\\partial x_i}(a)\\right)$.",
+            "gravetat": "error",
+            "explicacio": "Falta exigir $u\\ne0$. Als apunts, $D_uf(a)$ només s'empra i es quantifica per a direccions no nul·les. Tal com està escrit, el fragment també inclou $u=0$, cas en què $D_0f(a)$ no està definit segons la convenció adoptada en l'enunciat. Per a tot $u\\ne0$, el càlcul és correcte."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 4, fragment 2: «Si $u=\\sum_{i=1}^n\\lambda_i e_i$, la linealitat de $Jf(a)$ i la fórmula de la derivada direccional donen $\\displaystyle (u,D_uf(a))=(u,Jf(a)u)=\\sum_{i=1}^n\\lambda_i\\left(e_i,\\frac{\\partial f}{\\partial x_i}(a)\\right)$.» — Falta exigir $u\\ne0$. Als apunts, $D_uf(a)$ només s'empra i es quantifica per a direccions no nul·les. Tal com està escrit, el fragment també inclou $u=0$, cas en què $D_0f(a)$ no està definit segons la convenció adoptada en l'enunciat. Per a tot $u\\ne0$, el càlcul és correcte."
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 15446,
+          "input_tokens": 3123,
+          "output_tokens": 2627,
+          "cached_tokens": 2831
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 10523,
+          "input_tokens": 4446,
+          "output_tokens": 1066,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411572.9815795
+}

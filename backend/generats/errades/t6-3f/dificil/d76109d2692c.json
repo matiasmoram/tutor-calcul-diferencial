@@ -1,0 +1,293 @@
+{
+  "id": "d76109d2692c",
+  "exercici": "t6-3f",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Eliminar una variable",
+      "pas": "eliminar_z",
+      "fragments": [
+        "Del lligam lineal $2x+z=1$ aïllem $z$ i obtenim $z=1-2x$. En substituir-ho a la funció, queda $f(x,y,z)=x+y+1-2x=1-x+y$.",
+        "Per tant, el problema es redueix a estudiar $1-x+y$ sobre la hipèrbola $x^2-y^2=1$."
+      ],
+      "fragments_errats": [
+        "Del lligam lineal $2x+z=1$ aïllem $z$ i obtenim $z=1-2x$. En substituir-ho a la funció, queda $f(x,y,z)=x+y+1-2x=1-x+y$.",
+        "Per tant, com que elevar al quadrat conserva l'ordre, el problema es redueix a estudiar $(1-x+y)^2$ sobre la hipèrbola $x^2-y^2=1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "com que elevar al quadrat conserva l'ordre, el problema es redueix a estudiar $(1-x+y)^2$",
+        "inici": 10,
+        "fi": 99,
+        "tipus": "logica",
+        "explicacio": "Elevar al quadrat no conserva l'ordre quan hi ha valors de signes diferents. Els punts $(\\frac54,-\\frac34)$ i $(\\frac54,\\frac34)$ són factibles i donen, respectivament, els valors $-1$ i $\\frac12$, però els seus quadrats són $1$ i $\\frac14$, de manera que l'ordre s'inverteix.",
+        "correccio": "El problema es redueix a estudiar $1-x+y$ sobre la hipèrbola $x^2-y^2=1$, sense elevar la funció al quadrat.",
+        "pista": "Compara els valors de $1-x+y$ amb els dels seus quadrats en uns quants punts de la hipèrbola."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "L'eliminació de $z$ del fragment 1 és correcta, però el fragment 2 introdueix una transformació no equivalent del problema d'extrems. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, com que elevar al quadrat conserva l'ordre, el problema es redueix a estudiar $(1-x+y)^2$ sobre la hipèrbola $x^2-y^2=1$.",
+            "defensa": "La funció quadrat només conserva l'ordre entre nombres no negatius, i aquí $1-x+y$ pot ser negatiu. Concretament, els punts factibles $(x,y,z)=(1,0,-1)$ i $(5/3,-4/3,-7/3)$ donen respectivament $f=0$ i $f=-2$. Així, tot i que $-2<0$, en elevar al quadrat s'obté $4>0$. Per tant, estudiar $f^2$ no és equivalent a estudiar els extrems de $f$, i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Elevar al quadrat no conserva l'ordre quan intervenen valors negatius. Com que la funció pren valors de signes diferents sobre el lligam, els màxims o mínims de $(1-x+y)^2$ no determinen els de $1-x+y$; el quadrat perd el signe i pot invertir comparacions."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26313,
+              "input_tokens": 4152,
+              "output_tokens": 2764,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6673,
+              "input_tokens": 2598,
+              "output_tokens": 764,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, com que elevar al quadrat conserva l'ordre, el problema es redueix a estudiar $(1-x+y)^2$ sobre la hipèrbola $x^2-y^2=1$.",
+                "defensa": "La funció quadrat només conserva l'ordre entre nombres no negatius, i aquí $1-x+y$ pot ser negatiu. Concretament, els punts factibles $(x,y,z)=(1,0,-1)$ i $(5/3,-4/3,-7/3)$ donen respectivament $f=0$ i $f=-2$. Així, tot i que $-2<0$, en elevar al quadrat s'obté $4>0$. Per tant, estudiar $f^2$ no és equivalent a estudiar els extrems de $f$, i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Elevar al quadrat no conserva l'ordre quan intervenen valors negatius. Com que la funció pren valors de signes diferents sobre el lligam, els màxims o mínims de $(1-x+y)^2$ no determinen els de $1-x+y$; el quadrat perd el signe i pot invertir comparacions."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar la hipèrbola",
+      "pas": "parametritzar",
+      "fragments": [
+        "A la branca dreta, on $x\\geq 1$, prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Aleshores $f=1-\\cosh t+\\sinh t=1-e^{-t}$.",
+        "A la branca esquerra, on $x\\leq-1$, prenem $x=-\\cosh t$ i $y=\\sinh t$, també amb $t\\in\\mathbb{R}$. Així, $f=1+\\cosh t+\\sinh t=1+e^t$.",
+        "Per tant, sobre les dues branques la funció queda descrita, respectivament, per $1-e^{-t}$ i $1+e^t$."
+      ],
+      "fragments_errats": [
+        "A la branca dreta, on $x\\geq 1$, prenem $x=\\cosh t$ i $y=\\sinh t$, amb $t\\in\\mathbb{R}$. Aleshores $f=1-\\cosh t+\\sinh t=1-e^{-t}$.",
+        "A la branca esquerra, on $x\\leq-1$, prenem $x=-\\cosh t$ i $y=\\sinh t$, també amb $t\\in\\mathbb{R}$. Així, $f=1+\\cosh t+\\sinh t=1+e^t$.",
+        "Com que $f$ és contínua sobre la hipèrbola i pren valors menors i majors que $1$, el teorema del valor intermedi garanteix que també assoleix $1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "el teorema del valor intermedi garanteix que també assoleix $1$",
+        "inici": 82,
+        "fi": 145,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema del valor intermedi no es pot aplicar entre punts de branques diferents, perquè la hipèrbola té dues components connexes. De fet, $1-e^{-t}<1$ i $1+e^t>1$ per a tot $t\\in\\mathbb{R}$, de manera que cap branca assoleix el valor $1$.",
+        "correccio": "Cal dir que, sobre les dues branques, la funció queda descrita respectivament per $1-e^{-t}$ i $1+e^t$; la continuïtat no permet obtenir valors intermedis entre components diferents.",
+        "pista": "Quina hipòtesi sobre el conjunt necessita el teorema del valor intermedi?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "Les dues parametritzacions i les expressions de $f$ dels fragments 1 i 2 són correctes. L'únic problema és la conclusió del fragment 3, que aplica indegudament el teorema del valor intermedi entre dues components desconnectades. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $f$ és contínua sobre la hipèrbola i pren valors menors i majors que $1$, el teorema del valor intermedi garanteix que també assoleix $1$.",
+            "defensa": "La continuïtat i l'existència de valors a banda i banda de $1$ permetrien aplicar el teorema del valor intermedi si aquests valors pertanyessin a un mateix subconjunt connex. Però la hipèrbola té dues branques desconnectades: a la dreta, $f=1-e^{-t}<1$, i a l'esquerra, $f=1+e^t>1$, per a tot $t\\in\\mathbb{R}$. En cap de les dues expressions pot valer $1$, perquè $e^{-t}$ i $e^t$ són sempre estrictament positius. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema del valor intermedi no es pot aplicar globalment a un domini desconnectat. Els valors menors que $1$ apareixen en una branca i els majors que $1$ en l'altra, sense cap camí dins la hipèrbola que els uneixi. De fet, $f$ no assoleix $1$: el seu recorregut és $(-\\infty,1)\\cup(1,+\\infty)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16691,
+              "input_tokens": 4160,
+              "output_tokens": 1855,
+              "cached_tokens": 3987
+            },
+            "validacio": [
+              "els canvis són massa grans (201 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 22293,
+              "input_tokens": 4223,
+              "output_tokens": 2405,
+              "cached_tokens": 3987
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6181,
+              "input_tokens": 2804,
+              "output_tokens": 716,
+              "cached_tokens": 2412
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "com que $(\\sinh t)'=\\cosh t>0$, el teorema de la funció inversa garanteix que es recorre tota la branca",
+                "defensa": "La parametrització sí que recorre tota la branca dreta: per a qualsevol punt amb $x^2-y^2=1$ i $x\\geq 1$, existeix un únic $t\\in\\mathbb{R}$ tal que $y=\\sinh t$, perquè $\\sinh$ és estrictament creixent i té recorregut $\\mathbb{R}$; aleshores $x=\\sqrt{1+y^2}=\\cosh t$. Tanmateix, el teorema local de la funció inversa, aplicat només a partir de $(\\sinh t)'>0$, no garanteix per si sol que el recorregut sigui tot $\\mathbb{R}$ ni que es cobreixi globalment tota la branca. La defensa aguanta per a la conclusió concreta, però no per a la justificació atribuïda exclusivament al teorema de la funció inversa.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "La parametrització és correcta i exhaustiva, però cal completar l'argument global indicant que $\\sinh t\\to\\pm\\infty$ quan $t\\to\\pm\\infty$ (o recordar directament que $\\sinh:\\mathbb{R}\\to\\mathbb{R}$ és bijectiva). El teorema de la funció inversa només dona invertibilitat local sota la condició de derivada no nul·la."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («el teorema de la funció inversa garanteix que es recorre tota la branca») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19055,
+              "input_tokens": 4261,
+              "output_tokens": 2066,
+              "cached_tokens": 3987
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4752,
+              "input_tokens": 2777,
+              "output_tokens": 508,
+              "cached_tokens": 2412
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Com que $f$ és contínua sobre la hipèrbola i pren valors menors i majors que $1$, el teorema del valor intermedi garanteix que també assoleix $1$.",
+                "defensa": "La continuïtat i l'existència de valors a banda i banda de $1$ permetrien aplicar el teorema del valor intermedi si aquests valors pertanyessin a un mateix subconjunt connex. Però la hipèrbola té dues branques desconnectades: a la dreta, $f=1-e^{-t}<1$, i a l'esquerra, $f=1+e^t>1$, per a tot $t\\in\\mathbb{R}$. En cap de les dues expressions pot valer $1$, perquè $e^{-t}$ i $e^t$ són sempre estrictament positius. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema del valor intermedi no es pot aplicar globalment a un domini desconnectat. Els valors menors que $1$ apareixen en una branca i els majors que $1$ en l'altra, sense cap camí dins la hipèrbola que els uneixi. De fet, $f$ no assoleix $1$: el seu recorregut és $(-\\infty,1)\\cup(1,+\\infty)$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el recorregut",
+      "pas": "concloure",
+      "fragments": [
+        "A la branca dreta, $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$, mentre que el seu recorregut és $(-\\infty,1)$. Per tant, $f$ no és fitada inferiorment sobre el lligam.",
+        "A la branca esquerra, $1+e^t\\to+\\infty$ quan $t\\to+\\infty$, i el seu recorregut és $(1,+\\infty)$. Així, $f$ tampoc no és fitada superiorment.",
+        "Com que la funció no és fitada ni inferiorment ni superiorment sobre el conjunt sotmès als lligams, no pot assolir cap mínim ni cap màxim absolut. Per tant, $f$ no té extrems absoluts."
+      ],
+      "fragments_errats": [
+        "A la branca dreta, $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$, i, com que no assoleix 1, existeix $\\varepsilon>0$ tal que $1-e^{-t}\\leq 1-\\varepsilon$ per a tot $t\\in\\mathbb{R}$. Per tant, $f$ no és fitada inferiorment sobre el lligam.",
+        "A la branca esquerra, $1+e^t\\to+\\infty$ quan $t\\to+\\infty$, i el seu recorregut és $(1,+\\infty)$. Així, $f$ tampoc no és fitada superiorment.",
+        "Com que la funció no és fitada ni inferiorment ni superiorment sobre el conjunt sotmès als lligams, no pot assolir cap mínim ni cap màxim absolut. Per tant, $f$ no té extrems absoluts."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "existeix $\\varepsilon>0$ tal que $1-e^{-t}\\leq 1-\\varepsilon$ per a tot $t\\in\\mathbb{R}$",
+        "inici": 86,
+        "fi": 174,
+        "tipus": "desigualtat",
+        "explicacio": "Que la funció no assoleixi el valor 1 no implica que quedi separada uniformement d'aquest valor. Per a qualsevol $\\varepsilon>0$, si triem $t>-\\ln\\varepsilon$, aleshores $e^{-t}<\\varepsilon$ i, per tant, $1-e^{-t}>1-\\varepsilon$, contradient la desigualtat afirmada.",
+        "correccio": "Cal dir que el recorregut de $1-e^{-t}$ és $(-\\infty,1)$: el valor 1 no s'assoleix, però s'hi pot aproximar tant com es vulgui.",
+        "pista": "Cap a quin valor tendeix $1-e^{-t}$ quan $t\\to+\\infty$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "La conclusió final és correcta: la branca dreta mostra que $f$ no és fitada inferiorment i l'esquerra mostra que no és fitada superiorment, de manera que no hi ha extrems absoluts. Només hi ha l'afirmació falsa d'una separació uniforme respecte del valor 1 a la branca dreta; aquest error no afecta la conclusió. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "com que no assoleix 1, existeix $\\varepsilon>0$ tal que $1-e^{-t}\\leq 1-\\varepsilon$ per a tot $t\\in\\mathbb{R}$",
+            "defensa": "Que la funció no assoleixi 1 no implica, per si sol, que estigui uniformement separada d'aquest valor. De fet, per a qualsevol $\\varepsilon>0$, si prenem $t>-\\log \\varepsilon$, aleshores $e^{-t}<\\varepsilon$ i, per tant, $1-e^{-t}>1-\\varepsilon$. Així, no existeix cap $\\varepsilon>0$ que satisfaci la desigualtat afirmada per a tot $t$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El recorregut de $1-e^{-t}$ és $(-\\infty,1)$: el valor 1 no s'assoleix, però sí que s'hi aproxima tant com es vulgui quan $t\\to+\\infty$. Tanmateix, la conclusió posterior que $f$ no és fitada inferiorment continua estant correctament justificada pel límit $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 18020,
+              "input_tokens": 4158,
+              "output_tokens": 1998,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5377,
+              "input_tokens": 2980,
+              "output_tokens": 614,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "com que no assoleix 1, existeix $\\varepsilon>0$ tal que $1-e^{-t}\\leq 1-\\varepsilon$ per a tot $t\\in\\mathbb{R}$",
+                "defensa": "Que la funció no assoleixi 1 no implica, per si sol, que estigui uniformement separada d'aquest valor. De fet, per a qualsevol $\\varepsilon>0$, si prenem $t>-\\log \\varepsilon$, aleshores $e^{-t}<\\varepsilon$ i, per tant, $1-e^{-t}>1-\\varepsilon$. Així, no existeix cap $\\varepsilon>0$ que satisfaci la desigualtat afirmada per a tot $t$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El recorregut de $1-e^{-t}$ és $(-\\infty,1)$: el valor 1 no s'assoleix, però sí que s'hi aproxima tant com es vulgui quan $t\\to+\\infty$. Tanmateix, la conclusió posterior que $f$ no és fitada inferiorment continua estant correctament justificada pel límit $1-e^{-t}\\to-\\infty$ quan $t\\to-\\infty$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Elimina adequadament $z$, parametritza les dues branques de la hipèrbola, calcula correctament les expressions de $f$ i els seus recorreguts, i conclou justificadament que $f$ no és fitada ni inferiorment ni superiorment. Per tant, no té extrems absoluts.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3802,
+          "input_tokens": 2019,
+          "output_tokens": 485,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1714,
+          "input_tokens": 2263,
+          "output_tokens": 97,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389676.4358597
+}

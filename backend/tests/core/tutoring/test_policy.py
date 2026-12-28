@@ -3,7 +3,10 @@
 import re
 from itertools import pairwise
 
+import pytest
+
 from core.tutoring.domain.services.content_gate import allowed_content, allowed_theory
+from core.tutoring.domain.services.fallback import fallback_message
 from core.tutoring.domain.services.policy import decide
 from core.tutoring.domain.values.session_state import SessionState
 from tests.core.tutoring.builders import COURSE, EX4C, diagnosis, run_policy
@@ -72,8 +75,56 @@ def test_concept_questions_do_not_move_the_hint_ladder() -> None:
     plans, _ = run_policy(
         [dict(intencio="pregunta_conceptual"), dict(intencio="mostra_treball", nivell_desorientacio="en_cami")]
     )
-    assert plans[0].action == "explicar_concepte" and plans[0].hint_level == 0
+    # Level 1, what the step is for, is what answers «per on començo?»; the ladder does not record it.
+    assert plans[0].action == "explicar_concepte" and plans[0].hint_level == 1
     assert plans[1].action == "pista" and plans[1].hint_level == 1
+
+
+@pytest.mark.parametrize(
+    ("disorientation", "reached", "level", "sees_objective"),
+    [
+        ("en_cami", 0, 0, False),  # answered with what they wrote: the next step in sight would steer the answer to it
+        ("en_cami", 2, 0, False),
+        ("dubte_puntual", 0, 1, True),
+        ("encallat", 0, 1, True),
+        ("perdut", 2, 2, True),
+    ],
+)
+def test_a_question_sees_the_step_only_when_the_student_needs_it(
+    disorientation: str, reached: int, level: int, sees_objective: bool
+) -> None:
+    before = SessionState(level_per_step={"candidat": reached})
+    d = diagnosis(intencio="pregunta_conceptual", nivell_desorientacio=disorientation)
+    plan, after = decide(EX4C, d, before)
+    assert plan.action == "explicar_concepte" and plan.hint_level == level
+    assert after.level_per_step.get("candidat", 0) == reached
+    content, step = allowed_content(EX4C, plan, []), EX4C.step("candidat")
+    assert (step.objective in content) == (step.title in content) == sees_objective
+
+
+def test_what_a_higher_level_already_said_is_not_a_leak() -> None:
+    d = diagnosis(intencio="pregunta_conceptual", nivell_desorientacio="en_cami")
+    step = _step_with_theory()
+    done = EX4C.step_ids[: EX4C.step_ids.index(step.id)]
+    fresh, _ = decide(EX4C, d, SessionState(completed=done))
+    told, _ = decide(EX4C, d, SessionState(completed=done, level_per_step={step.id: 3}))
+    assert step.detail in fresh.forbidden_texts and step.detail not in told.forbidden_texts
+    gated = {r.item_id for r in step.theory} - {r.item_id for r in EX4C.theory}
+    assert not gated & {it.id for it in allowed_theory(COURSE, EX4C, told, done)}
+    assert gated <= {it.id for it in allowed_theory(COURSE, EX4C, told, done, reached=3)}
+
+
+@pytest.mark.parametrize(("disorientation", "says_objective"), [("en_cami", False), ("perdut", True)])
+def test_the_authored_answer_to_a_question(disorientation: str, says_objective: bool) -> None:
+    """The item asked about; without one, what the step is for if the plan opens it. Never an item nobody asked about."""
+    background = EX4C.theory[0].item_id
+    ask = dict(intencio="pregunta_conceptual", nivell_desorientacio=disorientation)
+    about_item, _ = decide(EX4C, diagnosis(**ask, teoria_pregunta=[background]), SessionState())  # type: ignore[arg-type]
+    about_step, _ = decide(EX4C, diagnosis(**ask), SessionState())  # type: ignore[arg-type]
+    theory = allowed_theory(COURSE, EX4C, about_item, [])
+    assert "Mira " in fallback_message(EX4C, about_item, theory)
+    answer = fallback_message(EX4C, about_step, theory)
+    assert (EX4C.step("candidat").objective.strip() in answer) == says_objective and "Mira " not in answer
 
 
 def test_stuck_student_gets_the_step_shown_without_the_magic_words() -> None:
@@ -289,3 +340,35 @@ def test_reserved_theory_never_reaches_the_reply_stage() -> None:
     plan, _ = decide(ex, diagnosis(nivell_desorientacio="encallat", intencio="demana_pista"), SessionState())
     plan = plan.model_copy(update={"target_step": step.id, "hint_level": 3})
     assert reserved.item_id not in {it.id for it in allowed_theory(COURSE, ex, plan, [])}
+
+
+@pytest.mark.parametrize(
+    ("written", "reply"),
+    [
+        (r"$x=0$ o $x=9/8$", r"\frac98"),
+        (r"$x=0$ o $x=9/8$", r"\frac{9}{8}"),
+        (r"$y=-x^2/3$", r"y=-\frac{x^2}{3}"),
+    ],
+)
+def test_a_fraction_the_student_wrote_with_a_slash_may_be_repeated_as_a_fraction(written: str, reply: str) -> None:
+    ex = COURSE.exercise("t6-4b")
+    working = diagnosis("t6-4b", intencio="mostra_treball", nivell_desorientacio="en_cami")
+    before = SessionState(completed=["existencia"])
+
+    def vetoed(text: str) -> bool:
+        plan, _ = decide(ex, working, before, [text])
+        assert plan.target_step == "interior" and plan.hint_level < 3
+        return any(re.search(p, reply, re.IGNORECASE) for p in plan.forbidden_patterns)
+
+    assert vetoed("He mirat on s'anul·la el gradient.")
+    assert not vetoed(written)
+
+
+@pytest.mark.parametrize(
+    "written", ["9/8^2", "9/8.5", "9/8,5", "9/8/2026", "9/8!", "9/87", "19/8", "3/9/8", "9/8x", "9/8(x+1)"]
+)
+def test_a_slash_fraction_that_goes_on_is_not_the_fraction_it_starts_with(written: str) -> None:
+    ex = COURSE.exercise("t6-4b")
+    working = diagnosis("t6-4b", intencio="mostra_treball", nivell_desorientacio="en_cami")
+    plan, _ = decide(ex, working, SessionState(completed=["existencia"]), [f"$x={written}$"])
+    assert any(re.search(p, r"\frac{9}{8}", re.IGNORECASE) for p in plan.forbidden_patterns)

@@ -1,0 +1,239 @@
+{
+  "id": "15b24470224a",
+  "exercici": "t3-29",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Parcial respecte de $x$ amb Leibniz",
+      "pas": "leibniz_x",
+      "fragments": [
+        "Fixem $y$ i posem $g(t,x)=e^{xyt}$. Com que $g$ és de classe $\\mathcal{C}^1$, el límit inferior $y$ és constant i el límit superior és $x$, podem aplicar la regla de Leibniz.",
+        "Així, $\\frac{\\partial f}{\\partial x}=g(x,x)\\cdot 1-g(y,x)\\cdot 0+\\int_y^x\\frac{\\partial g}{\\partial x}(t,x)\\,dt=e^{x^2y}+\\int_y^x yt\\,e^{xyt}\\,dt$. Per tant, $\\frac{\\partial f}{\\partial x}=e^{x^2y}+\\int_y^x yt\\,e^{xyt}\\,dt$."
+      ]
+    },
+    {
+      "titol": "Parcial respecte de $y$ amb Leibniz",
+      "pas": "leibniz_y",
+      "fragments": [
+        "Ara fixem $x$; el límit superior és constant, mentre que el límit inferior és $y$. Com que $\\frac{\\partial}{\\partial y}e^{xyt}=xt\\,e^{xyt}$, la regla de Leibniz dona $\\frac{\\partial f}{\\partial y}=0-e^{xy\\cdot y}\\cdot 1+\\int_y^x xt\\,e^{xyt}\\,dt$.",
+        "Per tant, $\\frac{\\partial f}{\\partial y}=-e^{xy^2}+\\int_y^x xt\\,e^{xyt}\\,dt$."
+      ]
+    },
+    {
+      "titol": "Calcular la integral",
+      "pas": "integral_explicita",
+      "fragments": [
+        "Si $xy\\neq 0$, integrem respecte de $t$ considerant $xy$ constant: $f(x,y)=\\left[\\frac{e^{xyt}}{xy}\\right]_{t=y}^{t=x}=\\frac{e^{x^2y}-e^{xy^2}}{xy}$.",
+        "Si $xy=0$, l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$. Així, hem obtingut l'expressió explícita de $f$ en tots dos casos."
+      ],
+      "fragments_errats": [
+        "Si $xy\\neq 0$, integrem respecte de $t$ considerant $xy$ constant: $f(x,y)=\\left[\\frac{e^{xyt}}{xy}\\right]_{t=y}^{t=x}=\\frac{e^{x^2y}-e^{xy^2}}{xy}$.",
+        "Si $xy\\le 0$, l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$. Així, hem obtingut l'expressió explícita de $f$ en tots dos casos."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "Si $xy\\le 0$, l'integrand és $e^{xyt}=1$",
+        "inici": 0,
+        "fi": 40,
+        "tipus": "desigualtat",
+        "explicacio": "El cas $xy<0$ no fa que l'exponent $xyt$ sigui nul. Per exemple, si $(x,y)=(1,-1)$, aleshores $xy=-1\\le 0$, però l'integrand és $e^{-t}$ i la integral val $e-e^{-1}$, no pas $x-y=2$.",
+        "correccio": "Cal dir: «Si $xy=0$, l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=x-y$».",
+        "pista": "Pren $(x,y)=(1,-1)$ i calcula l'integrand com a funció de $t$ i el valor de la integral entre $y$ i $x$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. En el fragment 2 cal substituir $xy\\le0$ per $xy=0$; aleshores els dos casos són disjunts, cobreixen tot el pla i proporcionen l’expressió explícita correcta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $xy\\le 0$, l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$.",
+            "defensa": "L’exponencial $e^{xyt}$ és idènticament $1$ respecte de $t$ quan $xy=0$, no pas quan $xy<0$. Per exemple, si $x=1$ i $y=-1$, aleshores $xy=-1\\le 0$, però l’integrand és $e^{-t}$ i $f(1,-1)=\\int_{-1}^{1}e^{-t}\\,dt=e-e^{-1}\\ne2=x-y$. A més, aquest exemple també compleix $xy\\ne0$ i, per tant, entra simultàniament en el cas del fragment 1. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és $xy=0$, no $xy\\le0$. Quan $xy<0$, l’integrand no és constant igual a $1$ i cal emprar la fórmula del fragment 1, ja que es pot dividir per $xy$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, hem obtingut l'expressió explícita de $f$ en tots dos casos.",
+            "defensa": "Els casos escrits cobreixen formalment tots els punts, però no són disjunts: quan $xy<0$ s’apliquen alhora $xy\\ne0$ i $xy\\le0$, i les dues fórmules obtingudes no coincideixen en general. Per exemple, per $(x,y)=(1,-1)$ donen respectivament $e-e^{-1}$ i $2$. Per tant, no s’ha obtingut una expressió coherent de $f$ en tots dos casos. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l’error anterior: la partició correcta és entre $xy\\ne0$ i $xy=0$. Amb els casos escrits, hi ha solapament per a $xy<0$ i s’hi assignen fórmules incompatibles."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19886,
+              "input_tokens": 5431,
+              "output_tokens": 2267,
+              "cached_tokens": 0
+            },
+            "validacio": [
+              "la cita ha de ser el text erroni del primer canvi, copiat literalment del fragment 1 amb tots els canvis aplicats (si el canvi esborra, les paraules just abans i just després): «Si $xy\\le 0$, l'integrand és $e^{xyt}=1$»"
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6183,
+              "input_tokens": 5528,
+              "output_tokens": 680,
+              "cached_tokens": 5276
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8056,
+              "input_tokens": 3685,
+              "output_tokens": 999,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $xy\\le 0$, l'integrand és $e^{xyt}=1$ i, per tant, $f(x,y)=\\int_y^x1\\,dt=x-y$.",
+                "defensa": "L’exponencial $e^{xyt}$ és idènticament $1$ respecte de $t$ quan $xy=0$, no pas quan $xy<0$. Per exemple, si $x=1$ i $y=-1$, aleshores $xy=-1\\le 0$, però l’integrand és $e^{-t}$ i $f(1,-1)=\\int_{-1}^{1}e^{-t}\\,dt=e-e^{-1}\\ne2=x-y$. A més, aquest exemple també compleix $xy\\ne0$ i, per tant, entra simultàniament en el cas del fragment 1. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és $xy=0$, no $xy\\le0$. Quan $xy<0$, l’integrand no és constant igual a $1$ i cal emprar la fórmula del fragment 1, ja que es pot dividir per $xy$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, hem obtingut l'expressió explícita de $f$ en tots dos casos.",
+                "defensa": "Els casos escrits cobreixen formalment tots els punts, però no són disjunts: quan $xy<0$ s’apliquen alhora $xy\\ne0$ i $xy\\le0$, i les dues fórmules obtingudes no coincideixen en general. Per exemple, per $(x,y)=(1,-1)$ donen respectivament $e-e^{-1}$ i $2$. Per tant, no s’ha obtingut una expressió coherent de $f$ en tots dos casos. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l’error anterior: la partició correcta és entre $xy\\ne0$ i $xy=0$. Amb els casos escrits, hi ha solapament per a $xy<0$ i s’hi assignen fórmules incompatibles."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Comparar els dos càlculs",
+      "pas": "comprovar",
+      "fragments": [
+        "Posem $a=xy\\neq0$ i usem $\\int t e^{at}\\,dt=e^{at}\\left(\\frac{t}{a}-\\frac{1}{a^2}\\right)$. Aleshores $\\int_y^x yt\\,e^{xyt}\\,dt=e^{x^2y}\\left(1-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$.",
+        "Substituint-ho en la fórmula de Leibniz resulta $\\frac{\\partial f}{\\partial x}=e^{x^2y}\\left(2-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$. D'altra banda, la regla del quocient aplicada a $\\frac{e^{x^2y}-e^{xy^2}}{xy}$ dona exactament la mateixa expressió.",
+        "De manera anàloga, $\\int_y^x xt\\,e^{xyt}\\,dt=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(1-\\frac{1}{xy^2}\\right)$. En afegir el terme de frontera $-e^{xy^2}$ obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$.",
+        "Derivant directament l'expressió explícita respecte de $y$ amb la regla del quocient s'arriba també a aquesta última fórmula. Així, per a $xy\\neq0$, els dos mètodes proporcionen les mateixes derivades parcials."
+      ],
+      "fragments_errats": [
+        "Posem $a=xy\\neq0$ i usem $\\int t e^{at}\\,dt=e^{at}\\left(\\frac{t}{a}-\\frac{1}{a^2}\\right)$. Aleshores $\\int_y^x yt\\,e^{xyt}\\,dt=e^{x^2y}\\left(1-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$.",
+        "Substituint-ho en la fórmula de Leibniz resulta $\\frac{\\partial f}{\\partial x}=e^{x^2y}\\left(2-\\frac{1}{x^2y}\\right)-e^{xy^2}\\left(\\frac{y}{x}-\\frac{1}{x^2y}\\right)$. D'altra banda, la regla del quocient aplicada a $\\frac{e^{x^2y}-e^{xy^2}}{xy}$ dona exactament la mateixa expressió.",
+        "De manera anàloga, $\\int_y^x xt\\,e^{xyt}\\,dt=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(1-\\frac{1}{xy^2}\\right)$. En afegir el terme de frontera $-e^{xy^2}$ obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2+\\frac{1}{xy^2}\\right)$.",
+        "Derivant directament l'expressió explícita respecte de $y$ amb la regla del quocient s'arriba també a aquesta última fórmula. Així, per a $xy\\neq0$, els dos mètodes proporcionen les mateixes derivades parcials."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2+\\frac{1}{xy^2}\\right)$",
+        "inici": 176,
+        "fi": 301,
+        "tipus": "calcul",
+        "explicacio": "El terme de la integral és $-e^{xy^2}(1-1/(xy^2))=-e^{xy^2}+e^{xy^2}/(xy^2)$. En sumar-hi el terme de frontera $-e^{xy^2}$, el terme amb $1/(xy^2)$ conserva el signe positiu, de manera que dins del parèntesi final hi ha d'haver una resta.",
+        "correccio": "Cal escriure $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$.",
+        "pista": "En desenvolupar $-e^{xy^2}(1-1/(xy^2))-e^{xy^2}$, quin signe té el terme que conté $1/(xy^2)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs respecte de $x$ i el càlcul de la integral per a la parcial respecte de $y$ són correctes. Hi ha un únic error de signe en incorporar el terme de frontera a la parcial respecte de $y$; l'afirmació posterior que la regla del quocient dona aquella mateixa fórmula n'és una conseqüència.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "En afegir el terme de frontera $-e^{xy^2}$ obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2+\\frac{1}{xy^2}\\right)$.",
+            "defensa": "La integral calculada just abans és correcta. En sumar-hi el terme de frontera, els termes amb $e^{xy^2}$ són $-e^{xy^2}\\left(1-\\frac{1}{xy^2}\\right)-e^{xy^2}=-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$. Per tant, el signe interior davant de $\\frac{1}{xy^2}$ ha de ser negatiu. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Hi ha un error de signe en agrupar els termes de frontera. La fórmula correcta és $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$."
+          },
+          {
+            "fragment": 4,
+            "cita": "Derivant directament l'expressió explícita respecte de $y$ amb la regla del quocient s'arriba també a aquesta última fórmula.",
+            "defensa": "Derivant $\\frac{e^{x^2y}-e^{xy^2}}{xy}$ respecte de $y$ s'obté $e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$, no la fórmula anterior amb $2+\\frac{1}{xy^2}$. Així, el càlcul directe sí que coincideix amb Leibniz un cop corregit el signe del fragment 3, però no amb «aquesta última fórmula» tal com està escrita. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'afirmació hereta l'error de signe del fragment 3: la derivació directa no dona la fórmula errònia que s'hi havia escrit. La conclusió general que els dos mètodes coincideixen és correcta després de corregir aquell signe."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29711,
+              "input_tokens": 5442,
+              "output_tokens": 3424,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5872,
+              "input_tokens": 4123,
+              "output_tokens": 893,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "En afegir el terme de frontera $-e^{xy^2}$ obtenim $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2+\\frac{1}{xy^2}\\right)$.",
+                "defensa": "La integral calculada just abans és correcta. En sumar-hi el terme de frontera, els termes amb $e^{xy^2}$ són $-e^{xy^2}\\left(1-\\frac{1}{xy^2}\\right)-e^{xy^2}=-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$. Per tant, el signe interior davant de $\\frac{1}{xy^2}$ ha de ser negatiu. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Hi ha un error de signe en agrupar els termes de frontera. La fórmula correcta és $\\frac{\\partial f}{\\partial y}=e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$."
+              },
+              {
+                "fragment": 4,
+                "cita": "Derivant directament l'expressió explícita respecte de $y$ amb la regla del quocient s'arriba també a aquesta última fórmula.",
+                "defensa": "Derivant $\\frac{e^{x^2y}-e^{xy^2}}{xy}$ respecte de $y$ s'obté $e^{x^2y}\\left(\\frac{x}{y}-\\frac{1}{xy^2}\\right)-e^{xy^2}\\left(2-\\frac{1}{xy^2}\\right)$, no la fórmula anterior amb $2+\\frac{1}{xy^2}$. Així, el càlcul directe sí que coincideix amb Leibniz un cop corregit el signe del fragment 3, però no amb «aquesta última fórmula» tal com està escrita. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'afirmació hereta l'error de signe del fragment 3: la derivació directa no dona la fórmula errònia que s'hi havia escrit. La conclusió general que els dos mètodes coincideixen és correcta després de corregir aquell signe."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Aplica adequadament la regla de Leibniz, tracta separadament el cas $xy=0$ en calcular la integral explícita i comprova, per a $xy\\neq0$, que la derivació directa coincideix amb les fórmules obtingudes per Leibniz.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10702,
+          "input_tokens": 2772,
+          "output_tokens": 1707,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2163,
+          "input_tokens": 3426,
+          "output_tokens": 172,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411726.0694504
+}

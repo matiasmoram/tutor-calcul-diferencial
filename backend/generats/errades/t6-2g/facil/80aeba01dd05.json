@@ -1,0 +1,124 @@
+{
+  "id": "80aeba01dd05",
+  "exercici": "t6-2g",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Direcció de l'eix",
+      "pas": "direccio",
+      "fragments": [
+        "La recta és la intersecció dels plans amb vectors normals $\\mathbf n_1=(1,1,0)$ i $\\mathbf n_2=(0,2,-1)$. Un vector director és $\\mathbf n_1\\times\\mathbf n_2=(-1,1,2)$.",
+        "En efecte, $-1+1=0$ i $2\\cdot1-2=0$, de manera que aquest vector és perpendicular als dos normals. Per tant, podem prendre com a direcció de l'eix $\\mathbf d=(-1,1,2)$."
+      ],
+      "fragments_errats": [
+        "La recta és la intersecció dels plans amb vectors normals $\\mathbf n_1=(1,1,0)$ i $\\mathbf n_2=(0,2,-1)$. Un vector director és $\\mathbf n_1\\times\\mathbf n_2=(-1,1,2)$.",
+        "En efecte, $-1+1=0$ i $2\\cdot1-2=0$, de manera que aquest vector és perpendicular als dos normals. Per tant, l'eix del cilindre és la recta $\\{t(-1,1,2):t\\in\\mathbb R\\}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l'eix del cilindre és la recta $\\{t(-1,1,2):t\\in\\mathbb R\\}$",
+        "inici": 109,
+        "fi": 169,
+        "tipus": "conclusio",
+        "explicacio": "La perpendicularitat als dos normals només determina la direcció de l'eix, però no el punt pel qual passa. Com que el centre de l'el·lipse base és $(1,0,0)$, l'eix central seria $\\{(1,0,0)+t(-1,1,2):t\\in\\mathbb R\\}$, no pas la recta que passa per l'origen.",
+        "correccio": "Hauria de dir: «Per tant, podem prendre com a direcció de l'eix $\\mathbf d=(-1,1,2)$.»",
+        "pista": "Quines dades determinen una recta, i quines s'han trobat en aquesta part?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "lot": "revisio-cega-t6",
+        "valoracio": "El vector director s'ha calculat i comprovat correctament, però la recta identificada com a eix té un punt de pas incorrecte. Només se n'havia determinat la direcció. Revisió del Tema 6: part llegida a cegues, sense l'error declarat; s'hi ha trobat aquest error i cap altre.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, l'eix del cilindre és la recta $\\{t(-1,1,2):t\\in\\mathbb R\\}$.",
+            "defensa": "Les comprovacions anteriors demostren que $(-1,1,2)$ és una direcció paral·lela a la recta donada, però no determinen cap punt de l'eix. La recta escrita passa per l'origen, mentre que l'eix del cilindre ha de passar pel centre $(1,0,0)$ de l'el·lipse base; per tant, seria $\\{(1,0,0)+t(-1,1,2):t\\in\\mathbb R\\}$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha confós la direcció de l'eix amb la seva posició. Del producte vectorial només es dedueix que l'eix és paral·lel a $(-1,1,2)$, no que passi per l'origen. A més, l'enunciat diu que l'eix és paral·lel a la recta donada, no que sigui aquesta recta ni una recta concreta per l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13957,
+              "input_tokens": 4250,
+              "output_tokens": 1623,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6711,
+              "input_tokens": 2636,
+              "output_tokens": 675,
+              "cached_tokens": 2417
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, l'eix del cilindre és la recta $\\{t(-1,1,2):t\\in\\mathbb R\\}$.",
+                "defensa": "Les comprovacions anteriors demostren que $(-1,1,2)$ és una direcció paral·lela a la recta donada, però no determinen cap punt de l'eix. La recta escrita passa per l'origen, mentre que l'eix del cilindre ha de passar pel centre $(1,0,0)$ de l'el·lipse base; per tant, seria $\\{(1,0,0)+t(-1,1,2):t\\in\\mathbb R\\}$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha confós la direcció de l'eix amb la seva posició. Del producte vectorial només es dedueix que l'eix és paral·lel a $(-1,1,2)$, no que passi per l'origen. A més, l'enunciat diu que l'eix és paral·lel a la recta donada, no que sigui aquesta recta ni una recta concreta per l'origen."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Parametritzar la base",
+      "pas": "base",
+      "fragments": [
+        "L'equació de l'el·lipse es pot escriure com $\\frac{(x-1)^2}{4}+y^2=1$. Així, els semieixos tenen longituds $2$ i $1$, i el centre és $(1,0)$.",
+        "Prenent $x-1=2\\cos\\theta$ i $y=\\sin\\theta$, obtenim punts del pla $XY$ que satisfan l'equació perquè $\\cos^2\\theta+\\sin^2\\theta=1$. Per tant, la base queda parametritzada per $\\beta(\\theta)=(1+2\\cos\\theta,\\sin\\theta,0)$, amb $\\theta\\in[0,2\\pi]$."
+      ]
+    },
+    {
+      "titol": "Moure la base al llarg de l'eix",
+      "pas": "superficie",
+      "fragments": [
+        "Desplacem cada punt de la base en la direcció $\\mathbf d=(-1,1,2)$, de manera que $\\varphi(\\theta,s)=\\beta(\\theta)+s\\mathbf d$. Això dona $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$, amb $(\\theta,s)\\in[0,2\\pi]\\times\\mathbb R$.",
+        "La funció és de classe $\\mathcal C^1$ i la seva matriu diferencial és $D\\varphi(\\theta,s)=\\begin{pmatrix}-2\\sin\\theta&-1\\\\ \\cos\\theta&1\\\\ 0&2\\end{pmatrix}$. La primera columna no és mai nul·la, ja que $\\sin\\theta$ i $\\cos\\theta$ no s'anul·len simultàniament.",
+        "A més, la primera columna té tercera component nul·la i la segona té tercera component $2$, de manera que són linealment independents i $\\operatorname{rang}D\\varphi=2$. Per tant, $\\varphi(\\theta,s)=(1+2\\cos\\theta-s,\\sin\\theta+s,2s)$ és una parametrització de classe $\\mathcal C^1$ del cilindre inclinat."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: troba la direcció de l'eix, parametritza adequadament l'el·lipse, construeix el cilindre per translació i comprova que el diferencial té rang 2 a tot arreu.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5988,
+          "input_tokens": 2018,
+          "output_tokens": 833,
+          "cached_tokens": 2015
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3085,
+          "input_tokens": 2396,
+          "output_tokens": 181,
+          "cached_tokens": 1744
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798389629.5663009
+}

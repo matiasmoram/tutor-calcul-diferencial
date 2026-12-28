@@ -1,0 +1,223 @@
+{
+  "id": "2938737fdb77",
+  "exercici": "t2-22",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Resultat teòric",
+      "pas": "teorema",
+      "fragments": [
+        "Pel Teorema 17 del Tema 2, una funció $f:\\mathbb{R}^2\\to\\mathbb{R}$ és contínua si i només si, per a tot tancat $E\\subseteq\\mathbb{R}$, existeix un tancat $D\\subseteq\\mathbb{R}^2$ tal que $f^{-1}(E)=D\\cap\\mathbb{R}^2$.",
+        "Com que $D\\cap\\mathbb{R}^2=D$, això equival a afirmar que $f^{-1}(E)$ és tancat per a tot tancat $E\\subseteq\\mathbb{R}$. Per tant, n'hi ha prou de trobar un tancat de $\\mathbb{R}$ amb antiimatge no tancada."
+      ],
+      "fragments_errats": [
+        "Pel Teorema 17 del Tema 2, una funció $f:\\mathbb{R}^2\\to\\mathbb{R}$ és contínua si i només si, per a tot tancat $E\\subseteq\\mathbb{R}$, existeix un tancat $D\\subseteq\\mathbb{R}^2$ tal que $f^{-1}(E)=D\\cap\\mathbb{R}^2$.",
+        "Com que $D\\cap\\mathbb{R}^2=D$, això equival a afirmar que $f^{-1}(E)$ és tancat per a tot tancat $E\\subseteq\\mathbb{R}$. Per tant, cal demostrar que tot tancat de $\\mathbb{R}$ té antiimatge no tancada."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "cal demostrar que tot tancat de $\\mathbb{R}$ té antiimatge no tancada",
+        "inici": 131,
+        "fi": 200,
+        "tipus": "logica",
+        "explicacio": "La negació de «per a tot tancat, l'antiimatge és tancada» és «existeix un tancat amb antiimatge no tancada», no pas que això passi per a tots els tancats. De fet, per a $E=\\mathbb{R}$ tenim $f^{-1}(E)=\\mathbb{R}^2$, que sí que és tancat.",
+        "correccio": "Per tant, n'hi ha prou de trobar un tancat de $\\mathbb{R}$ amb antiimatge no tancada.",
+        "pista": "Calcula $f^{-1}(\\mathbb{R})$ i digues si és un conjunt tancat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat del Teorema 17 i la simplificació $D\\cap\\mathbb{R}^2=D$ són correctes. L'únic error és la conclusió final, que canvia erròniament el quantificador existencial necessari per un universal.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, cal demostrar que tot tancat de $\\mathbb{R}$ té antiimatge no tancada.",
+            "defensa": "La caracterització anterior afirma que la continuïtat equival a «per a tot tancat $E$, $f^{-1}(E)$ és tancat». La seva negació és «existeix un tancat $E$ tal que $f^{-1}(E)$ no és tancat», i no pas que això passi per a tot tancat. A més, l'afirmació escrita és falsa en aquest cas: per exemple, $E=\\mathbb{R}$ és tancat i $f^{-1}(E)=\\mathbb{R}^2$, que és tancat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha negat incorrectament el quantificador universal. Per demostrar que $f$ no és contínua, n'hi ha prou de trobar un sol tancat $E\\subseteq\\mathbb{R}$ amb antiimatge no tancada. Exigir que tots els tancats tinguin antiimatge no tancada és una afirmació molt més forta i, de fet, falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20256,
+              "input_tokens": 5143,
+              "output_tokens": 2475,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9363,
+              "input_tokens": 3455,
+              "output_tokens": 1135,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "una funció $f:\\mathbb{R}^2\\to\\mathbb{R}$ és contínua si i només si, per a tot conjunt unitari $E\\subseteq\\mathbb{R}$, existeix un tancat $D\\subseteq\\mathbb{R}^2$ tal que $f^{-1}(E)=D\\cap\\mathbb{R}^2$.",
+                "defensa": "Tot conjunt unitari és tancat, de manera que la continuïtat sí que implica que la seva antiimatge és tancada. Tanmateix, el recíproc no és cert: per exemple, $g(x,y)=1/x$ si $x\\neq0$ i $g(0,y)=0$ té totes les fibres $g^{-1}(\\{a\\})$ tancades, però no és contínua als punts amb $x=0$. Per tant, comprovar només conjunts unitaris no caracteritza la continuïtat. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "El Teorema 17 exigeix la propietat per a tot conjunt tancat $E\\subseteq\\mathbb{R}$, no només per als conjunts unitaris. La substitució afebleix una condició necessària i suficient fins a una condició només necessària."
+              },
+              {
+                "fragment": 2,
+                "cita": "Com que $D\\cap\\mathbb{R}^2=D$, això equival a afirmar que $f^{-1}(E)$ és tancat per a tot conjunt unitari $E\\subseteq\\mathbb{R}$.",
+                "defensa": "Com que $D\\subseteq\\mathbb{R}^2$, és cert que $D\\cap\\mathbb{R}^2=D$; per tant, aquesta reformulació se segueix correctament de l'afirmació del fragment 1. La defensa aguanta només condicionada a aquella afirmació, que era errònia.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La simplificació de $D\\cap\\mathbb{R}^2$ és correcta, però la caracterització resultant hereta del fragment 1 la quantificació errònia només sobre conjunts unitaris. En canvi, la conclusió posterior que n'hi ha prou de trobar un conjunt unitari amb antiimatge no tancada sí que és correcta, perquè els conjunts unitaris són tancats i això contradiu la implicació necessària de la continuïtat."
+              }
+            ],
+            "discrepancies": [
+              "l'error («és contínua si i només si, per a tot conjunt unitari $E\\subseteq\\mathbb{R}$») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8855,
+              "input_tokens": 5264,
+              "output_tokens": 987,
+              "cached_tokens": 4985
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4384,
+              "input_tokens": 3451,
+              "output_tokens": 517,
+              "cached_tokens": 3188
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, cal demostrar que tot tancat de $\\mathbb{R}$ té antiimatge no tancada.",
+                "defensa": "La caracterització anterior afirma que la continuïtat equival a «per a tot tancat $E$, $f^{-1}(E)$ és tancat». La seva negació és «existeix un tancat $E$ tal que $f^{-1}(E)$ no és tancat», i no pas que això passi per a tot tancat. A més, l'afirmació escrita és falsa en aquest cas: per exemple, $E=\\mathbb{R}$ és tancat i $f^{-1}(E)=\\mathbb{R}^2$, que és tancat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha negat incorrectament el quantificador universal. Per demostrar que $f$ no és contínua, n'hi ha prou de trobar un sol tancat $E\\subseteq\\mathbb{R}$ amb antiimatge no tancada. Exigir que tots els tancats tinguin antiimatge no tancada és una afirmació molt més forta i, de fet, falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Triar el tancat",
+      "pas": "triar_A",
+      "fragments": [
+        "Prenem $A=\\{0\\}$, que és un conjunt tancat de $\\mathbb{R}$. Si $y=0$, tenim $f(x,0)=1+x^2\\geq 1$, de manera que aquest valor no pot ser zero.",
+        "En canvi, si $y\\neq 0$, per definició $f(x,y)=0$; així, $f(x,y)=0\\Leftrightarrow y\\neq 0$. Per tant, $f^{-1}(A)=f^{-1}(\\{0\\})=\\{(x,y)\\in\\mathbb{R}^2:y\\neq 0\\}$."
+      ]
+    },
+    {
+      "titol": "Demostrar que l'antiimatge no és tancada",
+      "pas": "no_tancat",
+      "fragments": [
+        "Considerem la successió $p_n=(0,\\frac{1}{n})$. Com que $\\frac{1}{n}\\neq 0$, tenim $p_n\\in f^{-1}(\\{0\\})$ per a tot $n$.",
+        "A més, $\\|p_n-(0,0)\\|=\\frac{1}{n}\\to 0$, i per tant $p_n\\to(0,0)$. Tanmateix, $f(0,0)=1\\neq 0$, de manera que $(0,0)\\notin f^{-1}(\\{0\\})$.",
+        "Per la Proposició 19 del Tema 1, un conjunt és tancat si i només si conté els límits de totes les successions convergents formades per elements seus; per tant, $f^{-1}(\\{0\\})$ no és tancat. Aplicant el Teorema 17 del Tema 2, concloem que $f$ no és contínua."
+      ],
+      "fragments_errats": [
+        "Considerem la successió $p_n=(0,\\frac{1}{n})$. Com que $\\frac{1}{n}\\neq 0$, tenim $p_n\\in f^{-1}(\\{0\\})$ per a tot $n$.",
+        "A més, $\\|p_n-(0,0)\\|=\\frac{1}{n}\\to 0$, i per tant $p_n\\to(0,0)$. Tanmateix, $f(0,0)=1\\neq 0$, de manera que $(0,0)\\notin f^{-1}(\\{0\\})$.",
+        "Per la Proposició 19 del Tema 1, un conjunt és tancat si i només si conté els límits de totes les successions convergents formades per elements seus; per tant, $f^{-1}(\\{0\\})$ no és tancat. Aplicant el Teorema 17 del Tema 2, concloem que $f$ només és discontínua en $(0,0)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "$f$ només és discontínua en $(0,0)$",
+        "inici": 238,
+        "fi": 273,
+        "tipus": "conclusio",
+        "explicacio": "L'antiimatge no tancada només permet concloure que $f$ no és contínua globalment, però no que $(0,0)$ sigui l'únic punt de discontinuïtat. De fet, $(1,\\frac{1}{n})\\to(1,0)$, mentre que $f(1,\\frac{1}{n})=0$ i $f(1,0)=2$, de manera que també és discontínua en $(1,0)$.",
+        "correccio": "Cal dir: «Aplicant el Teorema 17 del Tema 2, concloem que $f$ no és contínua.»",
+        "pista": "Com es comparen els valors $f(1,\\frac{1}{n})$ amb $f(1,0)$ quan $(1,\\frac{1}{n})\\to(1,0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La successió escollida demostra correctament que l'antiimatge de $\\{0\\}$ no és tancada i, per tant, que $f$ no és contínua. Només és incorrecta l'afirmació final que restringeix la discontinuïtat al punt $(0,0)$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Aplicant el Teorema 17 del Tema 2, concloem que $f$ només és discontínua en $(0,0)$.",
+            "defensa": "El Teorema 17 i l'antiimatge no tancada permeten concloure que $f$ no és contínua globalment, però no localitzen tots els punts de discontinuïtat. De fet, per a qualsevol $a\\in\\mathbb{R}$, la successió $(a,\\frac{1}{n})$ convergeix a $(a,0)$ i compleix $f(a,\\frac{1}{n})=0$, mentre que $f(a,0)=1+a^2\\neq0$. Per tant, $f$ és discontínua en tots els punts de l'eix $y=0$, no només en $(0,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió és més forta del que permet el Teorema 17 i és falsa. El que s'ha demostrat és únicament que $f$ no és contínua; en realitat, el conjunt de punts de discontinuïtat és tot l'eix $\\{(a,0):a\\in\\mathbb{R}\\}$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8897,
+              "input_tokens": 5154,
+              "output_tokens": 1092,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4644,
+              "input_tokens": 3846,
+              "output_tokens": 571,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Aplicant el Teorema 17 del Tema 2, concloem que $f$ només és discontínua en $(0,0)$.",
+                "defensa": "El Teorema 17 i l'antiimatge no tancada permeten concloure que $f$ no és contínua globalment, però no localitzen tots els punts de discontinuïtat. De fet, per a qualsevol $a\\in\\mathbb{R}$, la successió $(a,\\frac{1}{n})$ convergeix a $(a,0)$ i compleix $f(a,\\frac{1}{n})=0$, mentre que $f(a,0)=1+a^2\\neq0$. Per tant, $f$ és discontínua en tots els punts de l'eix $y=0$, no només en $(0,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió és més forta del que permet el Teorema 17 i és falsa. El que s'ha demostrat és únicament que $f$ no és contínua; en realitat, el conjunt de punts de discontinuïtat és tot l'eix $\\{(a,0):a\\in\\mathbb{R}\\}$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Enuncia adequadament la caracterització de la continuïtat mitjançant antiimatges de tancats, tria el tancat A={0}, calcula correctament la seva antiimatge i demostra explícitament que no és tancada mitjançant una successió convergent amb límit exterior al conjunt. La conclusió que f no és contínua està plenament justificada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5791,
+          "input_tokens": 2800,
+          "output_tokens": 831,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1608,
+          "input_tokens": 3141,
+          "output_tokens": 116,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412118.9106405
+}

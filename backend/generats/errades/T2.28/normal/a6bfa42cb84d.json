@@ -1,0 +1,169 @@
+{
+  "id": "a6bfa42cb84d",
+  "exercici": "T2.28",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $(X,d)$ i $(Y,d')$ espais mètrics, sigui $\\Omega\\subseteq X$ i sigui $f:\\Omega\\to Y$. Si $f$ és Lipschitz, aleshores és uniformement contínua; si és uniformement contínua, aleshores és contínua.",
+        "Els recíprocs d'aquestes dues implicacions són falsos."
+      ],
+      "fragments_errats": [
+        "Siguin $(X,d)$ i $(Y,d')$ espais mètrics, sigui $\\Omega\\subseteq X$ i sigui $f:\\Omega\\to Y$. Si $f$ és Lipschitz, aleshores és uniformement contínua; si és uniformement contínua, aleshores és contínua.",
+        "El recíproc de la segona implicació és cert."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "El recíproc de la segona implicació és cert.",
+        "inici": 0,
+        "fi": 44,
+        "tipus": "implicacio",
+        "explicacio": "Això afirma que tota funció contínua és uniformement contínua. La funció $f:(0,1]\\to\\mathbb{R}$ definida per $f(x)=1/x$ és contínua, però no és uniformement contínua: per a $0<\\delta\\leq1$, els punts $x=\\delta/2$ i $y=\\delta/3$ compleixen $|x-y|<\\delta$ i $|f(x)-f(y)|=1/\\delta\\geq1$, de manera que cap $\\delta$ serveix per a $\\varepsilon=1$.",
+        "correccio": "Els apunts diuen que els recíprocs de totes dues implicacions són falsos.",
+        "pista": "Compara $f(\\delta/2)$ i $f(\\delta/3)$ per a la funció $f(x)=1/x$ en $(0,1]$, mantenint fix $\\varepsilon=1$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 enuncia correctament les dues implicacions. El fragment 2 afirma erròniament que la segona implicació admet recíproc.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El recíproc de la segona implicació és cert.",
+            "defensa": "El recíproc afirmaria que tota funció contínua és uniformement contínua. Es pot intentar defensar en dominis compactes, però aquí \\(\\Omega\\) és un subconjunt arbitrari d'un espai mètric i no se suposa compacte. De fet, \\(f:(0,1]\\to\\mathbb{R}\\), \\(f(x)=1/x\\), és contínua però no uniformement contínua: per a qualsevol \\(\\delta>0\\), prenent \\(t=\\min\\{\\delta,1\\}\\), \\(x=t/2\\) i \\(y=t/3\\), tenim \\(|x-y|=t/6<\\delta\\) i \\(|f(x)-f(y)|=1/t\\geq 1\\). Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La implicació recíproca «contínua \\(\\Rightarrow\\) uniformement contínua» és falsa sense hipòtesis addicionals, com ara que el domini sigui compacte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 6601,
+              "input_tokens": 4271,
+              "output_tokens": 794,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5027,
+              "input_tokens": 2056,
+              "output_tokens": 587,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El recíproc de la segona implicació és cert.",
+                "defensa": "El recíproc afirmaria que tota funció contínua és uniformement contínua. Es pot intentar defensar en dominis compactes, però aquí \\(\\Omega\\) és un subconjunt arbitrari d'un espai mètric i no se suposa compacte. De fet, \\(f:(0,1]\\to\\mathbb{R}\\), \\(f(x)=1/x\\), és contínua però no uniformement contínua: per a qualsevol \\(\\delta>0\\), prenent \\(t=\\min\\{\\delta,1\\}\\), \\(x=t/2\\) i \\(y=t/3\\), tenim \\(|x-y|=t/6<\\delta\\) i \\(|f(x)-f(y)|=1/t\\geq 1\\). Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La implicació recíproca «contínua \\(\\Rightarrow\\) uniformement contínua» és falsa sense hipòtesis addicionals, com ara que el domini sigui compacte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és Lipschitz. Aleshores existeix $C>0$ tal que $d'(f(x),f(y))\\leq C\\,d(x,y)$ per a tot $x,y\\in\\Omega$.",
+        "Donat $\\varepsilon>0$, prenem $\\delta=\\varepsilon/C$. Si $x,y\\in\\Omega$ satisfan $d(x,y)<\\delta$, aleshores $d'(f(x),f(y))\\leq C\\,d(x,y)<C\\delta=\\varepsilon$; per tant, hem establert que $f$ és uniformement contínua."
+      ]
+    },
+    {
+      "titol": "Segona implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $f$ és uniformement contínua i fixem $x_0\\in\\Omega$. Per a cada $\\varepsilon>0$ existeix $\\delta>0$ tal que, si $x,y\\in\\Omega$ i $d(x,y)<\\delta$, llavors $d'(f(x),f(y))<\\varepsilon$.",
+        "Prenent $y=x_0$, obtenim que $d(x,x_0)<\\delta$ implica $d'(f(x),f(x_0))<\\varepsilon$. Així, hem establert que $f$ és contínua en tot punt $x_0\\in\\Omega$."
+      ]
+    },
+    {
+      "titol": "Primer contraexemple",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:(0,1]\\to\\mathbb{R}$, definida per $f(x)=1/x$. Aquesta funció és contínua en $(0,1]$.",
+        "Fixem $\\varepsilon=1$. Donat qualsevol $\\delta>0$, posem $\\eta=\\min\\{\\delta,1\\}$, $x=\\eta/2$ i $y=\\eta/3$; aleshores $x,y\\in(0,1]$ i $|x-y|=\\eta/6<\\delta$.",
+        "A més, $|f(x)-f(y)|=|2/\\eta-3/\\eta|=1/\\eta\\geq1=\\varepsilon$. Per tant, hem establert que una funció contínua no ha de ser uniformement contínua."
+      ],
+      "fragments_errats": [
+        "Considerem $f:(0,1]\\to\\mathbb{R}$, definida per $f(x)=1/x$. Aquesta funció és contínua en $(0,1]$.",
+        "Fixem $\\varepsilon=1$. Donat qualsevol $\\delta>0$, posem $\\eta=\\min\\{\\delta,1\\}$, $x=\\eta/2$ i $y=\\eta/3$; aleshores $x,y\\in(0,1]$ i $|x-y|=\\eta/6<\\delta$.",
+        "A més, $|f(x)-f(y)|=\\left|\\frac{1}{x}-\\frac{1}{y}\\right|=\\frac{1}{|x-y|}=\\frac{6}{\\eta}\\geq1=\\varepsilon$. Per tant, hem establert que una funció contínua no ha de ser uniformement contínua."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "$|f(x)-f(y)|=\\left|\\frac{1}{x}-\\frac{1}{y}\\right|=\\frac{1}{|x-y|}=\\frac{6}{\\eta}\\geq1=\\varepsilon$",
+        "inici": 7,
+        "fi": 105,
+        "tipus": "calcul",
+        "explicacio": "La diferència d'inversos no és l'invers de la diferència: $\\left|\\frac1x-\\frac1y\\right|=\\frac{|x-y|}{|xy|}$. Amb $x=\\eta/2$ i $y=\\eta/3$ val $\\left|\\frac2\\eta-\\frac3\\eta\\right|=\\frac1\\eta$, no $\\frac6\\eta$.",
+        "correccio": "Cal escriure $|f(x)-f(y)|=|2/\\eta-3/\\eta|=1/\\eta\\geq1=\\varepsilon$; la conclusió es manté.",
+        "pista": "Pren $\\eta=1$: calcula $f(1/2)$, $f(1/3)$ i la distància entre aquests dos valors, i compara-la amb $\\frac{1}{|1/2-1/3|}$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t2",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "$|f(x)-f(y)|=\\left|\\frac{1}{x}-\\frac{1}{y}\\right|=\\frac{1}{|x-y|}=\\frac{6}{\\eta}\\geq1=\\varepsilon$",
+            "gravetat": "error",
+            "explicacio": "La diferència d'inversos no és l'invers de la diferència: $\\left|\\frac1x-\\frac1y\\right|=\\frac{|x-y|}{|xy|}$. Amb $x=\\eta/2$ i $y=\\eta/3$ val $\\left|\\frac2\\eta-\\frac3\\eta\\right|=\\frac1\\eta$, no $\\frac6\\eta$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Segon contraexemple",
+      "pas": "",
+      "fragments": [
+        "Considerem $f:[0,1]\\to\\mathbb{R}$, definida per $f(x)=\\sqrt{x}$. Per a $x,y\\in[0,1]$ es compleix $|\\sqrt{x}-\\sqrt{y}|\\leq\\sqrt{|x-y|}$; així, donat $\\varepsilon>0$, prenent $\\delta=\\varepsilon^2$ obtenim que $|x-y|<\\delta$ implica $|f(x)-f(y)|<\\varepsilon$. Per tant, hem establert que $f$ és uniformement contínua.",
+        "Suposem, per contradicció, que existeix $C>0$ tal que $|\\sqrt{x}-\\sqrt{y}|\\leq C|x-y|$ per a tot $x,y\\in[0,1]$. Triem $0<y<\\min\\{1,1/(4C^2)\\}$ i $x=y/2$; pel teorema del valor mitjà, existeix $\\xi\\in(x,y)$ tal que $|\\sqrt{x}-\\sqrt{y}|=\\displaystyle\\frac{1}{2\\sqrt{\\xi}}|x-y|$.",
+        "Com que $\\xi<y<1/(4C^2)$, resulta $\\displaystyle\\frac{1}{2\\sqrt{\\xi}}>C$, en contradicció amb la desigualtat de Lipschitz. Així, hem establert que una funció uniformement contínua no ha de ser Lipschitz."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La versió revisada és matemàticament correcta i demostra totes dues implicacions i la falsedat dels recíprocs mitjançant contraexemples vàlids. Les petites diferències respecte dels apunts són reformulacions equivalents o arguments més explícits.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 15785,
+          "input_tokens": 1479,
+          "output_tokens": 2297,
+          "cached_tokens": 1476
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3738,
+          "input_tokens": 2319,
+          "output_tokens": 304,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411995.0465322
+}

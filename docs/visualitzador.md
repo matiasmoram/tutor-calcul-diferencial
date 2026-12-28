@@ -1,10 +1,10 @@
-# Visualitzador (Beta)
+# Visualitzador
 
 One plot for functions of two variables, maps $F:\mathbb{R}^2\to\mathbb{R}^2$ and sets of the plane. It opens as a page
-(`#/visual`), in the **Gràfic** tab of the tutor's dock, and beside the form of each challenge of
+(`#/visual`), in the **Gràfic** tab of the study dock (tutor, Troba l'error, Cert o fals), and beside the form of each challenge of
 [Contraexemples](contraexemples.md). Everything runs in the browser: no endpoint, no model, nothing stored.
 
-The UI says it is in testing and numerical: «En proves. El càlcul és numèric: orienta, no demostra.»
+The UI says it is numerical: «El càlcul és numèric: orienta, no demostra.»
 
 ## Files
 
@@ -15,6 +15,7 @@ The UI says it is in testing and numerical: «En proves. El càlcul és numèric
 | `frontend/visual-map.js` | `Vis.createMap`: the canvas map (equal units on both axes, pan, zoom, drag, keyboard, touch). |
 | `frontend/visual-3d.js` | `Vis.create3d`: the surface, with Plotly's gl3d bundle loaded the first time a surface is shown. |
 | `frontend/visual.js` | `mountVisual`, `visualForExercise`, `viewVisual`, `visualLink`. |
+| `frontend/estudi.js` | `muntaEstudi`: the study dock, with the plot and the notes beside the work, and what a citation opens. |
 | `frontend/visual.css` | Layout and look, with the tokens of `style.css`. |
 | `scripts/frontend/*.test.mjs` | Node tests of `visual-core.js` and `visual-latex.js`: `node --test scripts/frontend/visual-core.test.mjs scripts/frontend/visual-latex.test.mjs`. |
 
@@ -33,7 +34,7 @@ The UI says it is in testing and numerical: «En proves. El càlcul és numèric
 - **Corbes / Superfície.** In the dock one at a time; on the page side by side when there is room. The point of the map
   is a red ring on the surface, projected with the camera: dragging does not redraw the surface.
 - **Values.** Only $f$ at the point. Gradient, slope, Hessian, Jacobian, critical points, candidates and conclusions are
-  under «Més», one button each. From an exercise each button first asks «Què creus que veuràs?» (the answer stays in the
+  under «Més», one button each. Once an exercise is finished each button first asks «Què creus que veuràs?» (the answer stays in the
   page, «Salta» skips it).
 - **Cita al missatge** (dock) writes a sentence with the numbers on screen into the tutor's box, never sends it.
 
@@ -41,6 +42,30 @@ Colours: level curves from `--c1` (low values) to `--c3` (high), on a fill from 
 sheet (high); the point, the curve through it and the gradient in `--point`; paths and constraints in `--ink` (path 2
 dashed); everything else in the text inks. Contrast of every curve with every fill: at least 3.7:1 (light) and 4.8:1
 (dark).
+
+## Beside an exercise: the study dock
+
+`muntaEstudi({ host, tema, visual, teoria, reservat, tabs, accions })` builds one dock (`estudi`) for the tutor,
+Troba l'error and Cert o fals. **Visualitza** opens the plot of the exercise (in Cert o fals, of the statement whose button
+was pressed) and **Teoria** the notes: first the results the tutor works with or that were cited, below every result of
+the topic, with a search. The place, the draft and the marks stay as they were. A citation («Teorema 12 del Tema 3»)
+opens that exact result in the dock, or in a dialog on the pages without one; with Ctrl or the middle button it is a link
+to the PDF.
+
+What it must not give away:
+
+- While the exercise is not finished (tutor: `progres.tancat`; the others: not corrected) the plot is mounted with
+  `reveal: "work"`: only $f$ itself (the formula, its curves and surface, the value at the point, the graph on the path or
+  in the direction the student chooses) and nothing computed from its limits or derivatives: no value of the limit on a
+  path, «Cercles», «Fita», tangent plane or its error, «DF(a)», «det JF = 0», $f$ along the boundary, gradient, Hessian,
+  Jacobian, critical points, candidates or conclusion. When the work is corrected, `api.set({ reveal: "ask" })`; going back
+  to `"work"` (another document) takes away everything that had been shown.
+- In Troba l'error › Teoremes the original text of the result is the answer key (`reservat`): until the correction it is
+  not listed, and its citations are plain text.
+- The dock is closed on arrival. In a few exercises the drawing is itself the question (t2-12b, t4-6d, t4-10, t5-9a).
+
+The API does not say which results an exercise of Troba l'error or a statement of Cert o fals is about before the
+correction, so there the dock offers the topic's list and does not suggest one.
 
 ## Opening from an exercise
 
@@ -53,12 +78,13 @@ $[a,b]\times[c,d]$, bare equations and inequalities, parameters with their range
 statement names, and $\gamma(t)$. It skips what it cannot read: functions of three variables, abstract functions, integrals,
 the points of a question about the inverse. The chip is chosen from the statement (limit, differentiability, extrema…).
 
-On the 333 exercises of temes 1-6: 157 open a plot (before: 121, of which 42 opened a wrong function or missed the point
-of the question).
+On the 333 exercises of temes 1-6, 157 open a plot. The other 176 have three variables, an abstract function or nothing to
+draw. The 157 were compared with their statements one by one, and their values, first and second derivatives, level
+curves, critical points and Jacobians with sympy (about 47,000 comparisons).
 
 ## Numerical studies (visual-core.js)
 
-- **Limit at $a$** (`Vis.limit`): 32 paths (16 lines, curves $y=\pm m t^k$ and $x=\pm m t^k$, $k=2,3,\tfrac12,\tfrac13$),
+- **Limit at $a$** (`Vis.limit`): paths (lines, curves $y=\pm m t^k$ and $x=\pm m t^k$ with $k=2,3$, and curves tangent to oblique lines),
   both sides, sampled at $t=10^{-2},\dots,10^{-8}$; a path *settles* when three samples in a row agree to $10^{-3}$
   relative. States: `camins` (two paths settle at different values), `existeix` (all agree on $L$ and
   $\sup_{|x-a|=r}|f-L|$ shrinks), `evitable` (the same, and $f(a)\neq L$), `dubtos` (paths agree but the circles do not

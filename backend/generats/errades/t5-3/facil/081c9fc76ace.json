@@ -1,0 +1,96 @@
+{
+  "id": "081c9fc76ace",
+  "exercici": "t5-3",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Polinomi de grau 2",
+      "pas": "polinomi",
+      "fragments": [
+        "Tenim $f(0,0)=2$, $D_1f(x,y)=e^x$ i $D_2f(x,y)=e^y$, de manera que $D_1f(0,0)=D_2f(0,0)=1$. A més, $D_{11}f(0,0)=D_{22}f(0,0)=1$ i les derivades creuades són nul·les, ja que $D_{12}f=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=0$.",
+        "Aplicant el teorema de Taylor de grau $2$ a l'origen, obtenim $P_2(x,y)=2+x+y+\\frac{1}{2}(x^2+y^2)$. Per tant, $P_2(x,y)=2+x+y+\\frac{x^2+y^2}{2}$."
+      ]
+    },
+    {
+      "titol": "Valor aproximat",
+      "pas": "aproximacio",
+      "fragments": [
+        "Avaluem el polinomi en el punt indicat: $P_2(0.2,-0.1)=2+0.2-0.1+\\frac{(0.2)^2+(-0.1)^2}{2}=2.1+\\frac{0.05}{2}=2.125$. Per tant, $f(0.2,-0.1)\\approx2.125$."
+      ],
+      "fragments_errats": [
+        "Avaluem el polinomi en el punt indicat: $P_2(0.2,-0.1)=2+0.2-0.1+\\frac{(0.2)^2+(-0.1)^2}{2}=2.1+\\frac{0.05}{2}=2.125$. Per tant, $f(0.2,-0.1)=2.125$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 3,
+        "cita": "$f(0.2,-0.1)=2.125$",
+        "inici": 129,
+        "fi": 148,
+        "tipus": "conclusio",
+        "explicacio": "El polinomi de Taylor dona una aproximació, no el valor exacte: $f(0.2,-0.1)=e^{0.2}+e^{-0.1}\\approx2.1262$.",
+        "correccio": "Cal escriure $f(0.2,-0.1)\\approx2.125$ i fitar després l'error comès.",
+        "pista": "Calcula $e^{0.2}+e^{-0.1}$ amb quatre decimals."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(0.2,-0.1)=2.125$",
+            "gravetat": "error",
+            "explicacio": "El polinomi de Taylor dona una aproximació, no el valor exacte: $f(0.2,-0.1)=e^{0.2}+e^{-0.1}\\approx2.1262$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Expressió del residu",
+      "pas": "residu",
+      "fragments": [
+        "Les úniques derivades de tercer ordre no nul·les són $D_{111}f(x,y)=e^x$ i $D_{222}f(x,y)=e^y$, mentre que totes les derivades terceres creuades són zero. Pel teorema de Taylor, el punt intermedi és $(\\xi_1,\\xi_2)=\\tau(0.2,-0.1)$ per a algun $\\tau\\in(0,1)$.",
+        "Així, $0<\\xi_1<0.2$, $-0.1<\\xi_2<0$ i l'error exacte és $R_3=f(0.2,-0.1)-P_2(0.2,-0.1)=\\frac{1}{6}\\left(e^{\\xi_1}(0.2)^3+e^{\\xi_2}(-0.1)^3\\right)$. Per tant, $R_3=\\frac{1}{6}\\left(0.008e^{\\xi_1}-0.001e^{\\xi_2}\\right)$."
+      ]
+    },
+    {
+      "titol": "Fitar l'error",
+      "pas": "fita",
+      "fragments": [
+        "Com que $0<\\xi_1<0.2$ i $-0.1<\\xi_2<0$, tenim $e^{\\xi_1}<e^{0.2}<1.25$ i $e^{\\xi_2}<1$. Aplicant la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008+0.001\\right)$.",
+        "Calculant aquesta expressió, $|R_3|\\leq\\frac{0.011}{6}\\approx1.83\\cdot10^{-3}<2\\cdot10^{-3}$. Per tant, una fita superior segura per a l'error comès és $|R_3|<2\\cdot10^{-3}$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. El polinomi de Taylor, l'aproximació numèrica, l'expressió del residu i la fita superior de l'error coincideixen amb la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7449,
+          "input_tokens": 2636,
+          "output_tokens": 1114,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1885,
+          "input_tokens": 3138,
+          "output_tokens": 151,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413051.551174
+}

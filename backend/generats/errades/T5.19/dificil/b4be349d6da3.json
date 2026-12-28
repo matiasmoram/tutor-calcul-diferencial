@@ -1,0 +1,248 @@
+{
+  "id": "b4be349d6da3",
+  "exercici": "T5.19",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Si $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ és de classe $\\mathcal{C}^\\infty(\\Omega)$ i existeix $M>0$ tal que $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leqslant M^r$ per a tot $r\\in\\mathbb{N}$, per a tots $i_1,\\ldots,i_r\\in\\{1,\\ldots,n\\}$ i per a tot $\\mathbf{x}\\in\\Omega$, llavors $f$ és analítica a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Si $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ és de classe $\\mathcal{C}^\\infty(\\Omega)$ i existeix $M>0$ tal que $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leqslant M^r$ per a tot $r\\in\\mathbb{N}$, per a tots $i_1,\\ldots,i_r\\in\\{1,\\ldots,n\\}$ i per a tot $\\mathbf{x}\\in\\Omega$, aleshores i només aleshores $f$ és analítica a $\\Omega$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "aleshores i només aleshores $f$ és analítica a $\\Omega$",
+        "inici": 272,
+        "fi": 327,
+        "tipus": "implicacio",
+        "explicacio": "Aquesta formulació afirma també el recíproc: que tota funció analítica satisfà la fita global indicada. Però $f(x)=e^x$ és analítica a $\\mathbb{R}$ i, ja per a $r=1$, $|f'(x)|=e^x$ no es pot fitar per cap constant $M$ en tot $\\mathbb{R}$.",
+        "correccio": "Els apunts només afirmen la implicació directa: si $f$ és de classe $\\mathcal{C}^\\infty$ i les derivades satisfan la fita indicada, llavors $f$ és analítica.",
+        "pista": "Per a $f(x)=e^x$ sobre $\\mathbb{R}$, examina la condició de les derivades en el cas $r=1$ i intenta trobar-hi una constant $M$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat conté una implicació directa correcta, però la recíproca afegida és falsa; cal eliminar «i només aleshores».",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "aleshores i només aleshores $f$ és analítica a $\\Omega$",
+            "defensa": "La implicació directa és correcta segons el criteri dels apunts. Tanmateix, la recíproca no es pot defensar: per exemple, $f(x)=e^{x^2}$ és analítica a $\\Omega=\\mathbb{R}$, però $|f'(x)|=2|x|e^{x^2}$ no està fitada per cap constant $M$ per a tot $x\\in\\mathbb{R}$. Per tant, ja falla la condició exigida per a $r=1$. La defensa de l'equivalència no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït la implicació suficient del corol·lari per una equivalència. L'analiticitat no implica l'existència d'una única constant $M>0$ que satisfaci $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leq M^r$ uniformement per a tot ordre, tots els índexs i tot $\\mathbf{x}\\in\\Omega$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 11780,
+              "input_tokens": 4603,
+              "output_tokens": 1290,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5698,
+              "input_tokens": 2038,
+              "output_tokens": 648,
+              "cached_tokens": 1814
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "aleshores i només aleshores $f$ és analítica a $\\Omega$",
+                "defensa": "La implicació directa és correcta segons el criteri dels apunts. Tanmateix, la recíproca no es pot defensar: per exemple, $f(x)=e^{x^2}$ és analítica a $\\Omega=\\mathbb{R}$, però $|f'(x)|=2|x|e^{x^2}$ no està fitada per cap constant $M$ per a tot $x\\in\\mathbb{R}$. Per tant, ja falla la condició exigida per a $r=1$. La defensa de l'equivalència no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït la implicació suficient del corol·lari per una equivalència. L'analiticitat no implica l'existència d'una única constant $M>0$ que satisfaci $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leq M^r$ uniformement per a tot ordre, tots els índexs i tot $\\mathbf{x}\\in\\Omega$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Desenvolupament local",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\mathbf{a}\\in\\Omega$ i triem $\\rho>0$ tal que $B(\\mathbf{a},\\rho)\\subseteq\\Omega$. Com que $f\\in\\mathcal{C}^r(\\Omega)$ per a tot $r\\in\\mathbb{N}$, per a cada $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$ la fórmula de Taylor dona $f(\\mathbf{x})=P_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})=Q_0(\\mathbf{x})+\\cdots+Q_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})$, on cada $Q_k$ és homogeni de grau $k$ en $\\mathbf{x}-\\mathbf{a}$.",
+        "Concretament, $\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{i_1,\\ldots,i_k=1}^n D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})$, i existeix $\\boldsymbol{\\xi}_{\\mathbf{x}}$ en el segment que uneix $\\mathbf{a}$ i $\\mathbf{x}$ tal que $\\displaystyle R_{r+1}(\\mathbf{x})=\\frac{1}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n D_{i_1,\\ldots,i_{r+1}}f(\\boldsymbol{\\xi}_{\\mathbf{x}})(x_{i_1}-a_{i_1})\\cdots(x_{i_{r+1}}-a_{i_{r+1}})$. Així, hem establert el desenvolupament de Taylor local de $f$ amb el seu residu d'ordre $r+1$."
+      ],
+      "fragments_errats": [
+        "Fixem $\\mathbf{a}\\in\\Omega$ i triem $\\rho>0$ tal que $B(\\mathbf{a},\\rho)\\subseteq\\Omega$. Com que $f\\in\\mathcal{C}^r(\\Omega)$ per a tot $r\\in\\mathbb{N}$, per a cada $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$ la fórmula de Taylor dona $f(\\mathbf{x})=P_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})=Q_0(\\mathbf{x})+\\cdots+Q_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})$, on cada $Q_k$ és homogeni de grau $k$ en $\\mathbf{x}-\\mathbf{a}$.",
+        "Concretament, $\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{1\\leqslant i_1\\leqslant\\cdots\\leqslant i_k\\leqslant n} D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})$, i existeix $\\boldsymbol{\\xi}_{\\mathbf{x}}$ en el segment que uneix $\\mathbf{a}$ i $\\mathbf{x}$ tal que $\\displaystyle R_{r+1}(\\mathbf{x})=\\frac{1}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n D_{i_1,\\ldots,i_{r+1}}f(\\boldsymbol{\\xi}_{\\mathbf{x}})(x_{i_1}-a_{i_1})\\cdots(x_{i_{r+1}}-a_{i_{r+1}})$. Així, hem establert el desenvolupament de Taylor local de $f$ amb el seu residu d'ordre $r+1$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "Concretament, $\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{1\\leqslant i_1\\leqslant\\cdots\\leqslant i_k\\leqslant n} D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})$",
+        "inici": 0,
+        "fi": 190,
+        "tipus": "calcul",
+        "explicacio": "Restringir la suma als índexs ordenats elimina les diferents permutacions d'un mateix monomi, però es manté indegudament el factor uniforme $1/k!$. Per exemple, si $n=2$, $f(x_1,x_2)=x_1x_2$, $\\mathbf{a}=\\mathbf{0}$ i $k=2$, la fórmula dona $Q_2=\\frac12x_1x_2$ en lloc de $Q_2=x_1x_2$.",
+        "correccio": "Els apunts sumen sobre totes les tuples ordenades $i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}$: $\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{i_1,\\ldots,i_k=1}^n D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})$.",
+        "pista": "Quin polinomi $Q_2$ produeix aquesta fórmula per a $f(x_1,x_2)=x_1x_2$ al voltant de $\\mathbf{a}=\\mathbf{0}$, i quin ha de ser el terme homogeni de grau dos del seu Taylor?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El desenvolupament mitjançant la fórmula de Taylor i la forma del residu són correctes, però la fórmula explícita dels polinomis homogenis omet les multiplicitats dels termes mixtos.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{1\\leqslant i_1\\leqslant\\cdots\\leqslant i_k\\leqslant n} D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})",
+            "defensa": "Es podria intentar justificar la restricció a índexs ordenats emprant la simetria de les derivades parcials, però aleshores cal incorporar la multiplicitat de totes les permutacions. La fórmula escrita no ho fa. Per exemple, si \\(n=2\\), \\(k=2\\), \\(f(x_1,x_2)=x_1x_2\\) i \\(\\mathbf a=0\\), dona \\(Q_2=\\frac12D_{1,2}f(0)x_1x_2=\\frac12x_1x_2\\), mentre que el terme correcte és \\(x_1x_2\\). Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Si la suma es fa només sobre índexs no decreixents, els termes mixtos necessiten els coeficients multinomials corresponents. La fórmula correcta pot escriure's com \\(\\frac{1}{k!}\\sum_{i_1,\\ldots,i_k=1}^n D_{i_1,\\ldots,i_k}f(\\mathbf a)\\prod_j(x_{i_j}-a_{i_j})\\), sumant sobre totes les successions d'índexs, o bé en notació multiíndex com \\(\\sum_{|\\alpha|=k}\\frac{D^\\alpha f(\\mathbf a)}{\\alpha!}(\\mathbf x-\\mathbf a)^\\alpha\\)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15253,
+              "input_tokens": 4609,
+              "output_tokens": 1837,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12576,
+              "input_tokens": 2471,
+              "output_tokens": 1248,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "\\displaystyle Q_k(\\mathbf{x})=\\frac{1}{k!}\\sum_{1\\leqslant i_1\\leqslant\\cdots\\leqslant i_k\\leqslant n} D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})",
+                "defensa": "Es podria intentar justificar la restricció a índexs ordenats emprant la simetria de les derivades parcials, però aleshores cal incorporar la multiplicitat de totes les permutacions. La fórmula escrita no ho fa. Per exemple, si \\(n=2\\), \\(k=2\\), \\(f(x_1,x_2)=x_1x_2\\) i \\(\\mathbf a=0\\), dona \\(Q_2=\\frac12D_{1,2}f(0)x_1x_2=\\frac12x_1x_2\\), mentre que el terme correcte és \\(x_1x_2\\). Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Si la suma es fa només sobre índexs no decreixents, els termes mixtos necessiten els coeficients multinomials corresponents. La fórmula correcta pot escriure's com \\(\\frac{1}{k!}\\sum_{i_1,\\ldots,i_k=1}^n D_{i_1,\\ldots,i_k}f(\\mathbf a)\\prod_j(x_{i_j}-a_{i_j})\\), sumant sobre totes les successions d'índexs, o bé en notació multiíndex com \\(\\sum_{|\\alpha|=k}\\frac{D^\\alpha f(\\mathbf a)}{\\alpha!}(\\mathbf x-\\mathbf a)^\\alpha\\)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimació del residu",
+      "pas": "",
+      "fragments": [
+        "Aplicant la desigualtat triangular, la hipòtesi sobre les derivades i les desigualtats $|x_i-a_i|\\leqslant\\|\\mathbf{x}-\\mathbf{a}\\|$, obtenim $\\displaystyle |R_{r+1}(\\mathbf{x})|\\leqslant\\frac{1}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n M^{r+1}\\|\\mathbf{x}-\\mathbf{a}\\|^{r+1}$.",
+        "Com que la suma conté $n^{r+1}$ termes, resulta $\\displaystyle |R_{r+1}(\\mathbf{x})|\\leqslant\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}$. Així, hem establert una fita explícita del residu de Taylor."
+      ]
+    },
+    {
+      "titol": "Pas al límit",
+      "pas": "",
+      "fragments": [
+        "Per a $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$ fix, la sèrie $\\displaystyle \\sum_{r=0}^{\\infty}\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}$ convergeix, ja que és $\\exp(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)-1$. Per tant, $\\displaystyle \\lim_{r\\to\\infty}\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}=0$ i, per la fita anterior, $\\lim_{r\\to\\infty}R_{r+1}(\\mathbf{x})=0$.",
+        "En conseqüència, $\\displaystyle f(\\mathbf{x})=\\sum_{k=0}^{\\infty}Q_k(\\mathbf{x})$ per a tot $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$, de manera que $f$ coincideix localment amb la seva sèrie de Taylor centrada en $\\mathbf{a}$. Com que $\\mathbf{a}\\in\\Omega$ era arbitrari, hem establert que $f$ és analítica a $\\Omega$."
+      ],
+      "fragments_errats": [
+        "Per a $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$ fix, la sèrie $\\displaystyle \\sum_{r=0}^{\\infty}\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}$ convergeix, ja que és $\\exp(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)-1$. Per tant, $\\displaystyle \\lim_{r\\to\\infty}\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}=0$ i, per la fita anterior, $\\lim_{r\\to\\infty}R_{r+1}(\\mathbf{x})=0$.",
+        "En conseqüència, $\\displaystyle f(\\mathbf{x})=\\sum_{k=0}^{\\infty}Q_k(\\mathbf{x})$ per a tot $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$, de manera que $f$ coincideix a tot $\\Omega$ amb la seva sèrie de Taylor centrada en $\\mathbf{a}$. Com que $\\mathbf{a}\\in\\Omega$ era arbitrari, hem establert que $f$ és analítica a $\\Omega$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 7,
+        "cita": "$f$ coincideix a tot $\\Omega$ amb la seva sèrie de Taylor centrada en $\\mathbf{a}$",
+        "inici": 142,
+        "fi": 224,
+        "tipus": "conclusio",
+        "explicacio": "L'analiticitat és una propietat local i la igualtat obtinguda només s'ha provat a $B(\\mathbf{a},\\rho)$. Per exemple, si $\\Omega=(-2,-1)\\cup(1,2)$ i $f$ val $0$ al primer component i $1$ al segon, totes les derivades d'ordre positiu són nul·les, però la sèrie de Taylor centrada en un punt del primer component val $0$ i no representa $f$ al segon.",
+        "correccio": "Només s'ha provat que $f$ coincideix localment, a $B(\\mathbf{a},\\rho)$, amb la seva sèrie de Taylor centrada en $\\mathbf{a}$; com que $\\mathbf{a}$ és arbitrari, això prova que $f$ és analítica a $\\Omega$.",
+        "pista": "Pren $\\Omega=(-2,-1)\\cup(1,2)$, defineix una funció constant amb valors diferents als dos components i compara la seva sèrie de Taylor en un punt de $(-2,-1)$ amb els valors a $(1,2)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El pas al límit del fragment 1 és correcte. Al fragment 2 hi ha una afirmació global injustificada, però la conclusió final d'analiticitat és vàlida interpretant correctament el resultat obtingut localment al voltant de cada punt.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "de manera que $f$ coincideix a tot $\\Omega$ amb la seva sèrie de Taylor centrada en $\\mathbf{a}$",
+            "defensa": "El límit del residu s'ha demostrat només per a $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$. Això permet concloure que la sèrie de Taylor centrada en $\\mathbf{a}$ representa $f$ en aquesta bola, però no en tots els punts de $\\Omega$; de fet, ni tan sols s'ha garantit que la sèrie centrada en $\\mathbf{a}$ convergeixi a tot $\\Omega$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió excedeix el domini on s'ha provat la convergència del residu. Cal dir que $f$ coincideix amb la seva sèrie de Taylor centrada en $\\mathbf{a}$ a $B(\\mathbf{a},\\rho)$, no necessàriament a tot $\\Omega$. La conclusió final que $f$ és analítica a $\\Omega$ sí que és correcta, perquè $\\mathbf{a}$ era arbitrari i l'analiticitat és una propietat local."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15794,
+              "input_tokens": 4608,
+              "output_tokens": 1777,
+              "cached_tokens": 4445
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5245,
+              "input_tokens": 2929,
+              "output_tokens": 532,
+              "cached_tokens": 1817
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "de manera que $f$ coincideix a tot $\\Omega$ amb la seva sèrie de Taylor centrada en $\\mathbf{a}$",
+                "defensa": "El límit del residu s'ha demostrat només per a $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$. Això permet concloure que la sèrie de Taylor centrada en $\\mathbf{a}$ representa $f$ en aquesta bola, però no en tots els punts de $\\Omega$; de fet, ni tan sols s'ha garantit que la sèrie centrada en $\\mathbf{a}$ convergeixi a tot $\\Omega$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió excedeix el domini on s'ha provat la convergència del residu. Cal dir que $f$ coincideix amb la seva sèrie de Taylor centrada en $\\mathbf{a}$ a $B(\\mathbf{a},\\rho)$, no necessàriament a tot $\\Omega$. La conclusió final que $f$ és analítica a $\\Omega$ sí que és correcta, perquè $\\mathbf{a}$ era arbitrari i l'analiticitat és una propietat local."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració és correcta. La fórmula de Taylor, la fita del residu, el recompte dels termes, el límit del residu i la conclusió d’analiticitat local estan justificats adequadament.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11140,
+          "input_tokens": 1405,
+          "output_tokens": 1602,
+          "cached_tokens": 1402
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3128,
+          "input_tokens": 2345,
+          "output_tokens": 257,
+          "cached_tokens": 1219
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412874.5875247
+}

@@ -1,0 +1,187 @@
+{
+  "id": "037d2642efbc",
+  "exercici": "t5-8a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Calculem les derivades parcials: $f_x(x,y)=3(x-y)^2+2(x+y)$ i $f_y(x,y)=-3(x-y)^2+2(x+y)$. Els punts crítics satisfan simultàniament $f_x=0$ i $f_y=0$.",
+        "Sumant les dues equacions obtenim $4(x+y)=0$, mentre que restant-les obtenim $6(x-y)^2=0$. Això implica $x=-y$ i $x=y$, de manera que necessàriament $x=y=0$.",
+        "Per tant, l'únic punt crític de $f$ és $(0,0)$."
+      ]
+    },
+    {
+      "titol": "Provar el criteri de la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Les derivades segones són $f_{xx}(x,y)=6(x-y)+2$ i $f_{yy}(x,y)=6(x-y)+2$. D'altra banda, seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=-6(x-y)+2$, i també $f_{yx}=-6(x-y)+2$.",
+        "Avaluant a l'origen obtenim $Hf(0,0)=\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}$. El seu determinant és $2\\cdot2-2\\cdot2=0$ i la seva traça és $2+2=4$.",
+        "Així, els valors propis són $0$ i $4$, de manera que la hessiana és semidefinida positiva però no definida positiva. Per tant, el criteri de la hessiana no permet classificar el punt crític."
+      ],
+      "fragments_errats": [
+        "Les derivades segones són $f_{xx}(x,y)=6(x-y)+2$ i $f_{yy}(x,y)=6(x-y)+2$. D'altra banda, seguint l'ordre indicat, $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=-6(x-y)+2$, i també $f_{yx}=-6(x-y)+2$.",
+        "Avaluant a l'origen obtenim $Hf(0,0)=\\begin{pmatrix}2&2\\\\2&2\\end{pmatrix}$. El seu determinant és $2\\cdot2-2\\cdot2=0$ i la seva traça és $2+2=4$.",
+        "Així, els valors propis són $0$ i $4$, de manera que la hessiana és semidefinida positiva però no definida positiva. Per tant, el criteri de la hessiana permet classificar el punt crític com un mínim local."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "el criteri de la hessiana permet classificar el punt crític com un mínim local",
+        "inici": 127,
+        "fi": 205,
+        "tipus": "conclusio",
+        "explicacio": "Que la hessiana sigui semidefinida positiva és una condició necessària, però no suficient, perquè hi hagi un mínim local. En aquesta funció, $f(t,-t)=8t^3$ pren valors positius i negatius per valors de $t$ arbitràriament propers a zero, de manera que l'origen no és un mínim.",
+        "correccio": "Hauria de dir que, com que la hessiana és semidefinida positiva però no definida positiva, el criteri de la hessiana no permet classificar el punt crític.",
+        "pista": "Avalua la funció en els punts $(t,-t)$ per a valors positius i negatius de $t$ propers a zero i compara els resultats amb $f(0,0)$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades segones, la hessiana, el determinant, la traça i els valors propis són correctes. L'únic error és la classificació final: la hessiana semidefinida positiva no permet concloure que el punt sigui un mínim local.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, el criteri de la hessiana permet classificar el punt crític com un mínim local.",
+            "defensa": "La hessiana calculada és efectivament semidefinida positiva, amb valors propis $0$ i $4$. Tanmateix, això només seria suficient per concloure un mínim local si fos definida positiva. En aquest cas concret, sobre la recta $y=-x$ es té $f(x,-x)=8x^3$, que és negatiu per a $x<0$ arbitràriament proper a zero i positiu per a $x>0$. Per tant, l'origen no és un mínim local i la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El criteri de la hessiana és inconcloent quan la hessiana és semidefinida positiva però no definida positiva. No es pot deduir que hi hagi un mínim local. De fet, l'estudi directe mostra que l'origen és un punt de sella."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7736,
+              "input_tokens": 5574,
+              "output_tokens": 796,
+              "cached_tokens": 5411
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3533,
+              "input_tokens": 4033,
+              "output_tokens": 391,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, el criteri de la hessiana permet classificar el punt crític com un mínim local.",
+                "defensa": "La hessiana calculada és efectivament semidefinida positiva, amb valors propis $0$ i $4$. Tanmateix, això només seria suficient per concloure un mínim local si fos definida positiva. En aquest cas concret, sobre la recta $y=-x$ es té $f(x,-x)=8x^3$, que és negatiu per a $x<0$ arbitràriament proper a zero i positiu per a $x>0$. Per tant, l'origen no és un mínim local i la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El criteri de la hessiana és inconcloent quan la hessiana és semidefinida positiva però no definida positiva. No es pot deduir que hi hagi un mínim local. De fet, l'estudi directe mostra que l'origen és un punt de sella."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar $f$ sobre la direcció degenerada",
+      "pas": "estudi_directe",
+      "fragments": [
+        "Estudiem la funció sobre la direcció degenerada, que correspon a la recta $y=-x$. En aquesta recta tenim $f(x,-x)=(x-(-x))^3+(x+(-x))^2=(2x)^3=8x^3$.",
+        "Per a $x>0$ es compleix $f(x,-x)=8x^3>0=f(0,0)$, mentre que per a $x<0$ tenim $f(x,-x)=8x^3<0=f(0,0)$. A més, podem prendre aquests valors de $x$ tan petits com vulguem, de manera que els punts corresponents pertanyen a qualsevol bola centrada a l'origen.",
+        "Per tant, en qualsevol entorn de $(0,0)$ hi ha punts on $f$ és més gran que $f(0,0)$ i punts on és més petita; així, $(0,0)$ és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Estudiem la funció sobre la direcció degenerada, que correspon a la recta $y=-x$. En aquesta recta tenim $f(x,-x)=(x-(-x))^3+(x+(-x))^2=(2x)^3=8x^3$.",
+        "Per a $x>0$ es compleix $f(x,-x)=8x^3>0=f(0,0)$, mentre que per a $x<0$ tenim $f(x,-x)=8x^3<0=f(0,0)$. A més, podem fixar aquests dos valors de $x$ prou petits, de manera que els punts corresponents pertanyen a qualsevol bola centrada a l'origen.",
+        "Per tant, en qualsevol entorn de $(0,0)$ hi ha punts on $f$ és més gran que $f(0,0)$ i punts on és més petita; així, $(0,0)$ és un punt de sella."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "podem fixar aquests dos valors de $x$ prou petits, de manera que els punts corresponents pertanyen a qualsevol bola",
+        "inici": 110,
+        "fi": 225,
+        "tipus": "logica",
+        "explicacio": "Dos valors fixats $x_+>0$ i $x_-<0$ determinen punts no nuls de normes $\\sqrt{2}|x_+|$ i $\\sqrt{2}|x_-|$, de manera que hi ha boles prou petites que no contenen cap d'aquests punts. Per verificar la condició de punt de sella, els valors de $x$ s'han de poder escollir de nou per a cada radi.",
+        "correccio": "Cal dir que, per a cada bola centrada a l'origen, podem prendre un valor positiu i un valor negatiu de $x$ prou petits perquè els punts corresponents pertanyin a la bola.",
+        "pista": "Pren $x=\\pm0{,}1$ i mira si els punts $(x,-x)$ són a les boles centrades a l'origen de radis $1$, $0{,}2$ i $0{,}1$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul sobre $y=-x$ i el canvi de signe són correctes, i la conclusió que $(0,0)$ és un punt de sella també ho és. Només cal corregir la formulació quantificada del fragment 2.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "A més, podem fixar aquests dos valors de $x$ prou petits, de manera que els punts corresponents pertanyen a qualsevol bola centrada a l'origen.",
+            "defensa": "Com que $x$ es pot prendre amb valor absolut arbitràriament petit, per a cada bola $B((0,0),\\varepsilon)$ es poden escollir valors $x_+>0$ i $x_-<0$ prou petits perquè $(x_+,-x_+)$ i $(x_-,-x_-)$ hi pertanyin. Tanmateix, no es poden fixar una sola vegada dos valors no nuls que pertanyin a qualsevol bola centrada a l'origen: una bola de radi menor que la distància d'aquests punts a l'origen no els contindria. La defensa no aguanta amb els quantificadors escrits.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "L'ordre dels quantificadors és incorrecte. Cal dir que, per a cada bola centrada a l'origen, es poden triar valors positius i negatius de $x$ prou petits; no que es poden fixar dos valors que pertanyin a totes les boles. La resta de l'argument permet obtenir correctament aquesta elecció dependent de la bola."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 24183,
+              "input_tokens": 5577,
+              "output_tokens": 2417,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5584,
+              "input_tokens": 4254,
+              "output_tokens": 616,
+              "cached_tokens": 3574
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "A més, podem fixar aquests dos valors de $x$ prou petits, de manera que els punts corresponents pertanyen a qualsevol bola centrada a l'origen.",
+                "defensa": "Com que $x$ es pot prendre amb valor absolut arbitràriament petit, per a cada bola $B((0,0),\\varepsilon)$ es poden escollir valors $x_+>0$ i $x_-<0$ prou petits perquè $(x_+,-x_+)$ i $(x_-,-x_-)$ hi pertanyin. Tanmateix, no es poden fixar una sola vegada dos valors no nuls que pertanyin a qualsevol bola centrada a l'origen: una bola de radi menor que la distància d'aquests punts a l'origen no els contindria. La defensa no aguanta amb els quantificadors escrits.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "L'ordre dels quantificadors és incorrecte. Cal dir que, per a cada bola centrada a l'origen, es poden triar valors positius i negatius de $x$ prou petits; no que es poden fixar dos valors que pertanyin a totes les boles. La resta de l'argument permet obtenir correctament aquesta elecció dependent de la bola."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta: calcula totes les derivades adequadament, identifica l'únic punt crític, comprova que el criteri de la hessiana és inconcloent i estudia la direcció degenerada per demostrar el canvi de signe. La classificació de l'origen com a punt de sella està plenament justificada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5034,
+          "input_tokens": 3185,
+          "output_tokens": 679,
+          "cached_tokens": 3182
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1692,
+          "input_tokens": 3566,
+          "output_tokens": 95,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798410128.1399865
+}

@@ -199,12 +199,17 @@ async function surtActivitat() {
 
 /* What this tab remembers of the student's work: the last exercise opened (home's «Continua»), the message not sent yet
    in each exercise, the one sent that the server has not answered, its conversation (the server keeps it; here only which one it is) and whether it is finished.
-   sessionStorage, like the token: it goes with the tab, and a new entry clears it. */
+   sessionStorage, like the token: it goes with the tab, and a new entry clears it, whatever each activity kept there.
+   localStorage holds only settings, never work: it stays for whoever uses the browser next. */
 function oblidaFeina() {
   try {
-    for (const k of Object.keys(sessionStorage)) if (/^(esborrany|enviant|sessio|acabat):/.test(k) || k === "ultimExercici") sessionStorage.removeItem(k);
+    for (const k of Object.keys(sessionStorage)) if (k !== "tokenEntrada") sessionStorage.removeItem(k);
   } catch { /* storage unavailable: nothing was kept */ }
 }
+// The drafts of Cert o fals and Contraexemples used to be in localStorage: those left there may be another student's.
+try {
+  for (const k of Object.keys(localStorage)) if (/^c[ef]:/.test(k)) localStorage.removeItem(k);
+} catch { /* storage unavailable: there are none */ }
 function desaText(clau, text) {
   try {
     if (text.trim()) sessionStorage.setItem(clau, text);
@@ -295,7 +300,7 @@ async function api(path, options = {}) {
 
 /* ---------- Views & routing ---------- */
 
-const VIEWS = ["landing", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "error"];
+const VIEWS = ["landing", "exercicis", "llistes", "llista", "exercici", "errades", "teoria", "professor", "visual", "afirmacions", "contraexemples", "ordena", "error"];
 let CONFIG = null;  // /api/config, loaded once by route()
 let PROFESSOR = false;  // set from /api/config: only professors get the panel, solutions and traces
 let POT_GENERAR = false;  // set from /api/config: may this viewer start a paid generation (TUTOR_GENERACIO)
@@ -317,8 +322,8 @@ function ensureTeoriaIndex() {
 const CITA = /\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?(?:\s*\((?:del\s+)?tema\s+(\d{1,2})\)|\s+del\s+tema\s+(\d{1,2}))?/gi;
 
 function linkCitations(node, defaultTema) {
-  // Turns citations of the notes inside rendered text into links that open the PDF at the item's page (new tab). What
-  // the student wrote or marked stays as it is.
+  // Turns citations of the notes inside rendered text into links: a click opens the result beside the work (estudi.js), the
+  // address is the PDF at its page. What the student wrote or marked stays as it is.
   const byKey = cache.teoria?.byKey;
   if (!byKey) return node;
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
@@ -338,9 +343,9 @@ function linkCitations(node, defaultTema) {
       if (m[1] === "exercici") continue;  // in lower case it is one of the collection, not of the notes
       const tipus = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
       const item = byKey[`${tipus} ${m[2]}|${tema}`];  // the type must match: "Teorema 17" is not "Proposició 17"
-      if (!item) continue;
+      if (!item || item.id === estudi?.reservat) continue;  // the result under review is the answer key
       frag.append(s.slice(last, m.index));
-      frag.append(el("a", { class: "cita", href: item.pdf, target: "_blank", rel: "noopener",
+      frag.append(el("a", { class: "cita", "data-id": item.id, href: item.pdf, target: "_blank", rel: "noopener",
         title: `${item.etiqueta}${item.nom ? `: ${item.nom}` : ""}, pàg. ${item.pagina}`, text: m[0] }));
       last = m.index + m[0].length;
     }
@@ -349,6 +354,16 @@ function linkCitations(node, defaultTema) {
     t.replaceWith(frag);
   }
   return node;
+}
+
+function relinkCitations(root) {
+  // The citations of the notes already on screen under `root`, after the result under review has changed (`reservat`): the
+  // links to it go back to text, and what was text because of it becomes a link.
+  for (const box of root.querySelectorAll("[data-cites]")) {
+    for (const a of box.querySelectorAll("a.cita")) if (a.dataset.id === estudi?.reservat) a.replaceWith(a.textContent);
+    box.normalize();
+    linkCitations(box, Number(box.dataset.cites));
+  }
 }
 
 function indexTeoria(data) {
@@ -365,26 +380,34 @@ function plana(s) { return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase
 
 function resultatTeoria(it) {
   // One row of the notes; its statement is read and shown in place when the row opens.
-  const body = el("div", { class: "result-body" });
+  const body = el("div", { class: "result-body", "data-cites": it.tema });
   const d = el("details", { class: "result" },
     el("summary", {},
       el("span", { class: "result-label", text: etiquetaCurta(it.etiqueta) }),
       math(el("span", { class: "result-name", text: it.nom || "" })),
       it.pagina ? el("span", { class: "result-page", text: `pàg. ${it.pagina}` }) : null),
     body);
+  llegeixEnObrir(d, body, it);
+  return d;
+}
+
+function llegeixEnObrir(d, body, it) {
+  // The text of a result is read the first time its row or card opens.
   let carregat = false;
-  d.addEventListener("toggle", async () => {
+  const llegeix = async () => {
     if (!d.open || carregat) return;
     carregat = true;
     body.replaceChildren(carregant());
     try {
       body.replaceChildren(...theoryContent(await api(`/api/teoria/${it.id}`)));
     } catch (err) {
-      carregat = false;  // opening the row again asks again
-      body.replaceChildren(el("p", { class: "error-text", text: err.message }));
+      carregat = false;  // opening it again asks again
+      body.replaceChildren(el("p", { class: "error-text", role: "alert", text: err.message }),
+        boto("Torna-ho a provar", llegeix, "btn small"),
+        ...(it.pdf ? [el("a", { class: "theory-src", href: it.pdf, target: "_blank", rel: "noopener", text: "Obre els apunts (PDF)" })] : []));
     }
-  });
-  return d;
+  };
+  d.addEventListener("toggle", llegeix);
 }
 
 async function viewTeoria() {
@@ -411,6 +434,7 @@ async function viewTeoria() {
     const blocs = [...seccions].map(([sec, items]) => {
       const rows = items.map((it) => {
         const row = resultatTeoria(it);
+        row.append(el("p", { class: "result-map" }, el("a", { href: `#/teoria/mapa/${it.id}`, text: "En què es recolza i on es fa servir" })));
         files.push({ row, clau: plana(`${it.etiqueta} ${it.nom || ""}`) });
         return row;
       });
@@ -449,6 +473,7 @@ async function viewTeoria() {
     el("header", { class: "page-head" },
       el("h1", { class: "title", text: "Teoria" }),
       el("div", { class: "tools" }, cerca,
+        el("a", { class: "btn small", href: "#/teoria/mapa", text: "Mapa" }),
         el("a", { class: "btn small", href: data.problemes_pdf, target: "_blank", rel: "noopener", text: "Col·lecció de problemes (PDF)" }))),
     cap, ...temes);
 }
@@ -467,7 +492,7 @@ function workspace(on) { document.body.classList.toggle("workspace", on); }
 function show(view) {
   for (const v of VIEWS) $(`#view-${v}`).classList.toggle("hidden", v !== view);
   workspace(view === "exercici");
-  if (view !== "exercici") tancaTutor();
+  if (view !== "exercici") tancaEstudi();
   $("#nav-professor").classList.toggle("hidden", !PROFESSOR);
   $("#avis-entrada").classList.toggle("hidden", !CONFIG?.cal_entrar);
   const acces = CONFIG?.acces;
@@ -561,7 +586,7 @@ function theoryCard(item, open = false) {
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: item.etiqueta }),
       item.nom ? math(el("span", { class: "theory-name", text: ` ${item.nom}` })) : null),
-    el("div", { class: "theory-body" }, ...theoryContent(item)));
+    el("div", { class: "theory-body", "data-cites": item.tema }, ...theoryContent(item)));
   if (open) d.open = true;
   return d;
 }
@@ -578,13 +603,13 @@ function theoryPopup(title, items) {
   close.addEventListener("click", () => dlg.close());
   dlg.replaceChildren(
     el("div", { class: "dialog-head" }, el("h2", { id: "theory-dialog-title" }, math(el("span", { text: title }))), close),
-    el("div", { class: "dialog-body course" }, ...items.map((it) => theoryCard(it, items.length === 1))));
-  dlg.showModal();
+    el("div", { class: "dialog-body course" }, ...items.map((it) => cartaTeoria(it, items.length === 1))));
+  if (!dlg.open) dlg.showModal();  // a citation inside the dialog takes its place
 }
 
 function openTheory(title, items) {
-  // In the tutor the notes are read beside the statement; elsewhere, in a dialog.
-  if (tutor.dock && !$("#view-exercici").classList.contains("hidden")) mostraTeoria(items);
+  // Beside the work where there is a study dock; elsewhere, in a dialog.
+  if (estudi) estudi.mostra(items);
   else theoryPopup(title, items);
 }
 
@@ -635,12 +660,23 @@ function indexTema(l, files, actual) {
     numeros(`Exercicis del ${l.etiqueta}`, files.items, actual));
 }
 
-const ACTIVITATS = [
-  ["Troba l'error", "#/errades", "Marca els errors d'una demostració o d'una resolució."],
-  ["Cert o fals", "#/afirmacions", "Decideix si cada afirmació és certa i justifica-ho."],
-  ["Contraexemples", "#/contraexemples", "Escriu una funció amb les propietats que es demanen."],
-  ["Visualitzador", "#/visual", "Dibuixa una funció: gràfica, corbes de nivell i punts crítics."],
-  ["Teoria", "#/teoria", "Apunts del curs, per temes."],
+// What there is to practise, each with a line of what the student will find inside, and what there is to look things up in.
+// The samples are drawn, not read: a screen reader has the name and the description.
+const PRACTICA = [
+  ["Exercicis", "#/exercicis", "Resol la col·lecció amb un tutor que pregunta i dona pistes.",
+    () => el("span", { class: "nums" }, ...["6", "7", "8", "9"].map((n) => el("span", {}, el("span", {}, n === "7" ? anella() : null, n))))],
+  ["Troba l'error", "#/errades", "Marca què falla en una resolució o en una demostració.",
+    () => el("span", {}, tex("\\partial_x(x^2y)=\\,"), el("span", { class: "sample-wrong" }, tex("2x")))],
+  ["Cert o fals", "#/afirmacions", "Decideix si cada afirmació és certa i justifica-ho.",
+    () => el("span", { class: "seg" }, el("span", { text: "Cert" }), el("span", { text: "Fals" }))],
+  ["Contraexemples", "#/contraexemples", "Escriu una funció amb propietats que semblen incompatibles.",
+    () => el("span", { class: "sample-props" }, verdicte("ok", "contínua"), verdicte("bad", "diferenciable"))],
+  ["Ordena la demostració", "#/ordena", "Refés una demostració dels apunts amb les línies barrejades.",
+    () => el("span", { class: "sample-lines" }, "2", tex("(f\\circ\\alpha)'(0)=0"), "1", tex("\\alpha(0)=a"))],
+];
+const CONSULTA = [
+  ["Visualitzador", "#/visual", "Gràfica, corbes de nivell i punts crítics d'una funció."],
+  ["Teoria", "#/teoria", "Els resultats dels apunts, per temes."],
 ];
 
 async function continua() {
@@ -654,16 +690,19 @@ async function continua() {
     if (err.status !== 404) throw err;
     l = null;
   }
-  const ex = l?.exercicis.find((e) => e.id === ultim.id);
+  const ex = l?.exercicis.find((e) => e.id === ultim.id), fet = ex && acabat(ex.id);
+  const seguent = fet && l.exercicis.slice(l.exercicis.indexOf(ex) + 1).find((e) => !acabat(e.id));
   if (!ex) {
     try { sessionStorage.removeItem("ultimExercici"); } catch { /* storage unavailable */ }
     return null;
   }
-  return el("section", { class: "resume", "aria-label": "Últim exercici obert" },
+  // Finished, the way on is the next one of the list.
+  const mostra = seguent || ex;
+  return el("section", { class: "resume", "aria-label": seguent ? "Exercici següent" : "Últim exercici obert" },
     el("div", { class: "course" },
-      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${ex.etiqueta}` }),
-      ex.preambul ? prose(ex.preambul) : null, enunciat(ex)),
-    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${ex.id}`, text: "Continua" }));
+      el("p", { class: "resume-where", text: `${l.etiqueta}, exercici ${mostra.etiqueta}` }),
+      el("div", { class: "resume-text" }, mostra.preambul ? prose(mostra.preambul) : null, enunciat(mostra))),
+    el("a", { class: "btn primary", href: `#/exercicis/${l.id}/${mostra.id}`, text: seguent ? "Exercici següent" : fet ? "Torna-hi" : "Continua" }));
 }
 
 async function viewLanding() {
@@ -674,7 +713,6 @@ async function viewLanding() {
   if (!root.hasChildNodes()) root.replaceChildren(el("div", { class: "home-sheet" }, carregant()));
   const [llistes, ultimBloc] = await Promise.all([getLlistes(), continua()]);
   if (req !== routeReq) return;
-  const ultim = ultimExercici();
   // Which model answers is for whoever runs the session, not for students.
   let status = "";
   if (PROFESSOR && CONFIG.stages) {
@@ -684,13 +722,18 @@ async function viewLanding() {
   root.replaceChildren(
     el("div", { class: "home-sheet" },
       el("h1", { class: "title", text: "Càlcul Diferencial" }),
-      ultimBloc || el("p", { class: "lede", text: "Tria un exercici de la col·lecció i resol-lo amb el tutor, pas a pas." }),
-      ...llistes.map((l) => indexTema(l, {
-        href: `#/exercicis/${l.id}`,
-        items: rang(l.n_problemes).map((n) => ({ text: String(n), href: `#/exercicis/${l.id}/p${n}` })),
-      }, ultim?.llista === l.id ? String(ultim.problema) : null)),
-      el("ul", { class: "others" }, ...ACTIVITATS.map(([nom, href, text]) =>
-        el("li", {}, el("a", { href, text: nom }), el("p", { text })))),
+      el("p", { class: "lede", text: "Practica els sis temes del curs, amb pistes i correccions." }),
+      ultimBloc,
+      el("ul", { class: "activities" }, ...PRACTICA.map(([nom, href, text, mostra]) => el("li", {},
+        el("a", { href }, el("span", { class: "activity-name", text: nom }), el("span", { class: "activity-text", text }),
+          el("span", { class: "sample", "aria-hidden": "true" }, mostra()))))),
+      el("section", { class: "home-topics" }, el("h2", { text: "Exercicis per temes" }),
+        el("ol", {}, ...llistes.map((l) => el("li", {},
+          el("a", { href: `#/exercicis/${l.id}` }, el("span", { class: "topic-num", "aria-hidden": "true", text: String(l.tema ?? "") }),
+            el("span", {}, el("span", { class: "sr", text: `${l.etiqueta}. ` }), math(el("span", { text: l.titol })))))))),
+      el("section", { class: "home-topics" }, el("h2", { text: "Per consultar" }),
+        el("ul", { class: "others" }, ...CONSULTA.map(([nom, href, text]) =>
+          el("li", {}, el("a", { href, text: nom }), el("p", { text }))))),
       el("details", { class: "how" },
         el("summary", { text: "Com funciona" }),
         el("p", { text: "El tutor és una IA: compara el que escrius amb la solució i et guia amb preguntes i pistes." }),
@@ -702,18 +745,27 @@ async function viewLanding() {
     ...[typeof figuraCorbes === "function" ? figuraCorbes() : null].filter(Boolean));
 }
 
-async function documentsPreparats() {
-  // {exercise id: {difficulty: n}} of «Resolucions», counting both layouts.
-  const perFormat = await Promise.all(["per_parts", "sencer"].map((f) => api(`/api/errades/disponibles?format=${f}`)));
-  const out = {};
-  for (const d of perFormat) {
-    for (const [id, disp] of Object.entries(d)) {
-      out[id] ??= {};
-      for (const [k, n] of Object.entries(disp)) out[id][k] = (out[id][k] || 0) + n;
-    }
-  }
-  return out;
+async function viewExercicisInici() {
+  // The index of the collection: every topic with the numbers of its problems.
+  show("exercicis");
+  crumbs([["Inici", "#/"], ["Exercicis", null]]);
+  const root = $("#view-exercicis");
+  const req = routeReq;
+  if (!root.hasChildNodes()) root.replaceChildren(carregant());
+  const [llistes, ultimBloc] = await Promise.all([getLlistes(), continua()]);
+  if (req !== routeReq) return;
+  const ultim = ultimExercici();
+  root.replaceChildren(
+    el("header", { class: "page-head" }, el("h1", { class: "title", text: "Exercicis" })),
+    ultimBloc || el("p", { class: "lede", text: "Tria un exercici de la col·lecció i resol-lo amb el tutor, pas a pas." }),
+    ...llistes.map((l) => indexTema(l, {
+      href: `#/exercicis/${l.id}`,
+      items: rang(l.n_problemes).map((n) => ({ text: String(n), href: `#/exercicis/${l.id}/p${n}` })),
+    }, ultim?.llista === l.id ? String(ultim.problema) : null)));
 }
+
+// {exercise id: {difficulty: n}} of «Resolucions».
+const documentsPreparats = () => api("/api/errades/disponibles?format=per_parts");
 
 function dificultatsPreparades(disp) {
   return DIFICULTATS.filter((d) => disp?.[d.id]).map((d) => d.label).join(", ");
@@ -759,7 +811,7 @@ async function viewLlista(mode, id, problema = null) {
   if (req !== routeReq) return;
   crumbs(mode === "errades"
     ? [["Inici", "#/"], [m.label, "#/errades"], [m.title, "#/errades/problemes"], [l.etiqueta, null]]
-    : [["Inici", "#/"], [l.etiqueta, null]]);
+    : [["Inici", "#/"], ["Exercicis", "#/exercicis"], [l.etiqueta, null]]);
 
   const byId = Object.fromEntries(l.exercicis.map((e) => [e.id, e]));
   const ultim = mode === "exercicis" ? ultimExercici() : null;
@@ -820,15 +872,7 @@ async function viewLlista(mode, id, problema = null) {
 // Each opening of an exercise gets a number: a slower earlier load never overwrites the one on screen.
 let sessionReq = 0;
 
-// The workspace on screen: its dock, the theory shown in it and whether the professor closed the panel in this page load.
-const tutor = { dock: null, theory: null, theoryItems: [], panelClosed: false };
-
-function tancaTutor() {
-  tutor.dock?.destroy();
-  tutor.dock = null;
-  tutor.theory = null;
-  tutor.theoryItems = [];
-}
+let panellTancat = false;  // the professor closed the dock in this page load
 
 async function obreProblema(llistaId, num, req) {
   // #/exercicis/tema-2/p7: the first part of problem 7. The address becomes the exercise's own.
@@ -844,7 +888,7 @@ async function viewExercici(llistaId, exId) {
   const req = ++sessionReq;
   state.session = null;  // nothing is sent to (or lands in) the previous exercise while this one loads
   show("exercici");
-  tancaTutor();
+  tancaEstudi();
   $("#work-path").replaceChildren();
   $("#partsel").replaceChildren();
   $("#dock-tools").replaceChildren();
@@ -917,30 +961,42 @@ async function startSession(id, req) {
   desaUltimExercici(ex);
   renderEnunciat(ex);
   muntaDock(ex, data);
+  pintaConversa(torns);
+  ompleCompositor(llegeixEsborrany(ex.id));
+  if (enCurs) {
+    esperaTorn(id, req);
+    return;
+  }
+  recuperaEnviat(ex.id, torns);
+  // On a touch screen the focus would bring the keyboard up over the statement.
+  if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
+}
+
+function pintaConversa(torns) {
+  const ex = state.session.exercici;
   pintaProgres();  // before the messages: the head takes its height and the conversation goes to its real end
+  $("#messages").replaceChildren();
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
     addResposta(t, ex.tema);
   }
   renderProf();
-  ompleCompositor(llegeixEsborrany(ex.id));
-  if (enCurs) {
-    esperaTorn(id, req);
-    return;
-  }
-  const enviat = llegeixEnviant(ex.id);
+}
+
+function recuperaEnviat(exId, torns) {
+  // A message that was sent and never became a turn goes back to the box.
+  const enviat = llegeixEnviant(exId);
   if (enviat && torns[torns.length - 1]?.alumne !== enviat.trim()) {
     ompleCompositor(abansDe(enviat, $("#input").value));
-    desaEsborrany(ex.id, $("#input").value);
+    desaEsborrany(exId, $("#input").value);
   }
-  desaEnviant(ex.id, "");
-  // On a touch screen the focus would bring the keyboard up over the statement.
-  if (matchMedia("(pointer: fine)").matches) $("#input").focus({ preventScroll: true });
+  desaEnviant(exId, "");
 }
 
 function esperaTorn(exId, req) {
-  // The student left (or reloaded) while the tutor was answering: the conversation is painted again when it has.
+  // The student left (or reloaded) while the tutor was answering: when it has, only the conversation is painted again.
+  // The dock and what the student has written meanwhile stay as they are.
   const text = llegeixEnviant(exId);
   if (text) addMessage("alumne", text);
   addMessage("thinking", "El tutor està escrivint…");
@@ -950,12 +1006,21 @@ function esperaTorn(exId, req) {
   sess.sending = true;
   const mira = async () => {
     if (req !== sessionReq) return;
+    let ara;
     try {
-      if ((await api(`/api/sessions/${sess.session_id}`)).en_curs) { setTimeout(mira, 3000); return; }
+      ara = await api(`/api/sessions/${sess.session_id}`);
     } catch (err) {
       if (!err.status || err.status === 429) { setTimeout(mira, 3000); return; }  // the connection may come back
+      if (req === sessionReq) route();  // the page says what is wrong, or opens another conversation
+      return;
     }
-    if (req === sessionReq) route();
+    if (req !== sessionReq) return;
+    if (ara.en_curs) { setTimeout(mira, 3000); return; }
+    state.session = { ...ara.sessio, traces: ara.torns.map((t) => t.trace) };
+    $("#send").disabled = false;
+    $("#attach").disabled = false;
+    pintaConversa(ara.torns);
+    recuperaEnviat(exId, ara.torns);
   };
   setTimeout(mira, 3000);
 }
@@ -984,6 +1049,7 @@ function pintaProgres() {
   root.classList.toggle("hidden", !s.traces.length);
   if (!s.traces.length) return;
   if (tancat) desaAcabat(s.exercici.id);
+  estudi?.acaba(tancat);
   const nou = el("button", { type: "button", class: "link-btn", text: "Comença de nou" });
   nou.addEventListener("click", () => {
     if (!confirm("Vols deixar aquesta conversa i començar l'exercici de nou?")) return;
@@ -1028,62 +1094,21 @@ function doblegaEnunciat(on) {
 
 /* ---------- The tutor's dock ---------- */
 
+function graficDe(ex) {
+  // The plot is in its own files: without them (a blocked download) the work goes on, without the tab.
+  return typeof visualForExercise === "function" && typeof mountVisual === "function" ? visualForExercise(ex) : null;
+}
+
 function muntaDock(ex, data) {
-  // The plot is in its own files: without them (a blocked download) the tutor works, without the tab.
-  const visual = typeof visualForExercise === "function" && typeof mountVisual === "function" ? visualForExercise(ex) : null;
-  tutor.theoryItems = data.teoria.map((item) => ({ item, open: data.teoria.length === 1 }));
-  const tabs = [];
-  if (visual) tabs.push({ id: "grafic", label: "Gràfic", mount: (panel) => muntaGrafic(panel, visual) });
-  tabs.push({ id: "teoria", label: "Teoria", mount: (panel) => { tutor.theory = panel; pintaTeoria(); return () => { tutor.theory = null; }; } });
-  if (PROFESSOR) tabs.push({ id: "panell", label: "Panell", mount: muntaPanell });
-  tutor.dock = createDock({ host: $("#view-exercici"), tabs, storageKey: "amplada-dock" });
-
-  // The buttons that open it. They are on screen only while the dock is closed (style.css): then its tabs take over.
-  const obre = (id, text) => {
-    const b = el("button", { type: "button", class: "btn small", "data-tab": id, "aria-expanded": "false", text });
-    b.addEventListener("click", () => {
-      if (tutor.dock.isOpen() && b.getAttribute("aria-expanded") === "true") tutor.dock.close();
-      else tutor.dock.open(id);
-    });
-    return b;
-  };
-  $("#dock-tools").replaceChildren(...[
-    visual ? obre("grafic", "Visualitza") : null,
-    data.teoria.length ? obre("teoria", `Teoria (${data.teoria.length})`) : null,
-    PROFESSOR ? obre("panell", "Panell") : null].filter(Boolean));
+  estudi = muntaEstudi({ host: $("#view-exercici"), tema: ex.tema, mapa: ex.id, visual: graficDe(ex), teoria: data.teoria,
+    tabs: PROFESSOR ? [{ id: "panell", label: "Panell", mount: muntaPanell }] : [],
+    accions: (v) => [{ id: "cita", label: "Cita al missatge", run: (payload) => insereix(payload?.text ?? v().cite().text) }] });
+  $("#dock-tools").replaceChildren(...estudi.botons());
   // Closed on arrival, also where the drawing is the answer: the student decides to look. Professors see their panel.
-  if (PROFESSOR && !tutor.panelClosed && !matchMedia(DOCK_DRAWER).matches) tutor.dock.open("panell", { focus: false });
+  if (PROFESSOR && !panellTancat && !matchMedia(DOCK_DRAWER).matches) estudi.dock.open("panell", { focus: false });
 }
 
-$("#view-exercici").addEventListener("dockchange", (e) => {
-  const { open, tab } = e.detail;
-  for (const b of $("#dock-tools").children) b.setAttribute("aria-expanded", String(open && b.dataset.tab === tab));
-  if (PROFESSOR) tutor.panelClosed = !open;
-});
-
-function muntaGrafic(panel, visual) {
-  const v = mountVisual(panel, { ...visual, compact: true, reveal: "ask",
-    actions: [{ id: "cita", label: "Cita al missatge", run: (payload) => insereix(payload?.text ?? v.cite().text) }] });
-  return () => v.destroy();
-}
-
-function pintaTeoria() {
-  if (!tutor.theory) return;
-  tutor.theory.replaceChildren(el("div", { class: "course" },
-    ...tutor.theoryItems.map((t) => theoryCard(t.item, t.open)),
-    tutor.theoryItems.length ? null : el("p", { class: "muted", text: "Aquí surten els resultats dels apunts que cita el tutor." })));
-}
-
-function mostraTeoria(items) {
-  // Cited items go first and open; the others stay below, closed.
-  const clau = (it) => it.id || it.etiqueta;
-  const nous = new Set(items.map(clau));
-  tutor.theoryItems = [
-    ...items.map((item) => ({ item, open: true })),
-    ...tutor.theoryItems.filter((t) => !nous.has(clau(t.item))).map((t) => ({ ...t, open: false }))];
-  pintaTeoria();
-  tutor.dock.open("teoria");
-}
+$("#view-exercici").addEventListener("dockchange", (e) => { if (PROFESSOR) panellTancat = !e.detail.open; });
 
 function muntaPanell(panel) {
   panel.append(el("div", { class: "prof" }, el("h2", { text: "Panell del professorat" }), el("div", { id: "prof-summary" }), el("div", { id: "prof-traces" })));
@@ -1187,6 +1212,7 @@ async function viewProfessorSessio(id) {
             p.nivell_pista ? badge(`pista ${p.nivell_pista}`) : null,
             p.moviment ? badge(LABELS.moviment[p.moviment] || p.moviment) : null,
             t.trace.fallback ? badge("resposta de reserva", "bad") : null,
+            t.trace.tolerat != null ? badge("enviada amb objeccions lleus", "warn") : null,
             rebutjats > 0 ? badge(`${rebutjats} ${rebutjats > 1 ? "esborranys rebutjats" : "esborrany rebutjat"}`, "warn") : null),
           el("p", { text: p.motiu })));
     })));
@@ -1217,7 +1243,7 @@ async function route() {
   const req = ++routeReq;
   sessionReq++;  // any exercise still loading belongs to the page we're leaving
   menu(false);
-  marcaNav(mode || "exercicis");
+  marcaNav(mode);
   window.scrollTo(0, 0);
   try {
     if (!CONFIG) {
@@ -1228,10 +1254,11 @@ async function route() {
       if (req !== routeReq) return;  // the student moved on meanwhile: that navigation draws its own page
     }
     const problema = PROBLEMA.exec(ex || "")?.[1];
-    if (mode === "teoria") await viewTeoria();
+    if (mode === "teoria") await (llista === "mapa" ? viewMapa(ex) : viewTeoria());
     else if (mode === "visual") await viewVisual(location.hash.replace(/^#\/?visual\/?/, ""));  // "", "explorador?f=…", "?f=…"
     else if (mode === "afirmacions") await (llista ? viewAfirmacions(llista) : viewAfirmacionsInici());
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());
+    else if (mode === "ordena") await (llista ? viewOrdena(llista) : viewOrdenaInici());
     else if (mode === "professor" && llista === "estadistiques") await viewEstadistiques();
     else if (mode === "professor") await (llista ? viewProfessorSessio(llista) : viewProfessor());
     else if (mode === "errades" && !llista) await viewErradesInici();
@@ -1240,6 +1267,7 @@ async function route() {
     else if (mode === "errades" && ex && !problema) await viewErrades(llista, ex);
     else if (mode === "exercicis" && problema) await obreProblema(llista, Number(problema), req);
     else if (mode === "exercicis" && ex) await viewExercici(llista, ex);
+    else if (mode === "exercicis" && !llista) await viewExercicisInici();
     else if (mode in MODES && llista) await viewLlista(mode, llista, problema ? Number(problema) : null);
     else await viewLanding();
   } catch (err) {
@@ -1391,7 +1419,7 @@ function insereix(text) {
   const despres = value.slice(b) && !/^\s/.test(value.slice(b)) ? " " : "";
   input.setRangeText(abans + text + despres, a, b, "end");
   input.dispatchEvent(new Event("input"));
-  if (matchMedia(DOCK_DRAWER).matches) tutor.dock?.close({ focus: false });  // the drawer covers the box
+  if (matchMedia(DOCK_DRAWER).matches) estudi?.dock.close({ focus: false });  // the drawer covers the box
   input.focus();
 }
 
@@ -1625,7 +1653,7 @@ function renderSummary() {
   return card;
 }
 
-function renderAttempt(a, i) {
+function renderAttempt(a, i, tolerat) {
   if (!a.missatge) {
     return el("div", { class: "attempt rejected" },
       el("div", { class: "section-title", text: `Esborrany ${i + 1}: error` }),
@@ -1633,7 +1661,7 @@ function renderAttempt(a, i) {
   }
   const ok = !a.determinista.length && a.llm && a.llm.veredicte === "ok";
   const node = el("div", { class: `attempt ${ok ? "ok" : "rejected"}` },
-    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : "rebutjat"}` }),
+    el("div", { class: "section-title", text: `Esborrany ${i + 1}: ${ok ? "acceptat" : tolerat ? "enviat amb objeccions lleus" : "rebutjat"}` }),
     math(el("div", { class: "draft", text: a.missatge })));
   const problems = [...a.determinista.map((p) => `[regla] ${p}`)];
   if (a.llm && a.llm.veredicte !== "ok") {
@@ -1679,13 +1707,13 @@ function renderTrace(t, open) {
     el("div", { class: "section-title", text: "3. Contingut permès" }),
     el("pre", { class: "block", text: t.contingut_permes }),
     el("div", { class: "section-title", text: "4. Redacció i guardià" }),
-    ...t.intents.map(renderAttempt),
+    ...t.intents.map((a, i) => renderAttempt(a, i, t.tolerat === i)),
     t.fallback ? badge("Resposta de reserva", "warn") : null,
     el("div", { class: "calls", text:
       [...t.crides.map((c) => `${c.stage} ${(c.latency_ms / 1000).toFixed(1)} s, ${c.input_tokens} + ${c.output_tokens} tokens`),
         `Total ${(t.latencia_ms / 1000).toFixed(1)} s`].join("\n") }));
 
-  const rejected = t.intents.filter((a) => !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
+  const rejected = t.intents.filter((a, i) => i !== t.tolerat && !(a.missatge && !a.determinista.length && a.llm && a.llm.veredicte === "ok")).length;
   const summary = el("summary", {},
     el("span", { class: "n", text: `Torn ${t.torn}` }),
     badge(LABELS.desorientacio[d.nivell_desorientacio], LABELS.desorientacioClass[d.nivell_desorientacio]),

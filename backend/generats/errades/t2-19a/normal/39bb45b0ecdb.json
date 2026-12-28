@@ -1,0 +1,182 @@
+{
+  "id": "39bb45b0ecdb",
+  "exercici": "t2-19a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Expressar $O_2(\\mathbb{R})$ amb $g$",
+      "pas": "reescriure",
+      "fragments": [
+        "Si $A^T A=I$, aleshores $(\\det A)^2=\\det(A^T)\\det A=1$, de manera que $\\det A\\neq 0$ i $A$ és invertible. Així, $A^T=A^T(AA^{-1})=(A^TA)A^{-1}=A^{-1}$ i, per tant, $AA^T=I$.",
+        "Recíprocament, si $AA^T=I$, el mateix argument mostra que $A$ és invertible i que $A^T=A^{-1}$, d'on $A^TA=I$. Per tant, $O_2(\\mathbb{R})=\\{A\\in M_2(\\mathbb{R}):g(A)=I\\}=g^{-1}(\\{I\\})$."
+      ],
+      "fragments_errats": [
+        "Si $A^T A=I$, aleshores $(\\det A)^2=\\det(A^T)\\det A=1$, de manera que $\\det A\\neq 0$ i $A$ és invertible. Així, $A^T=A^T(AA^{-1})=(A^TA)A^{-1}=A^{-1}$ i, per tant, $AA^T=I$.",
+        "Recíprocament, si $AA^T=I$, transposant aquesta igualtat obtenim $A^TA=I$. Per tant, $O_2(\\mathbb{R})=\\{A\\in M_2(\\mathbb{R}):g(A)=I\\}=g^{-1}(\\{I\\})$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "transposant aquesta igualtat obtenim $A^TA=I$",
+        "inici": 28,
+        "fi": 73,
+        "tipus": "calcul",
+        "explicacio": "Transposar $AA^T=I$ dona $(AA^T)^T=I^T$, és a dir, novament $AA^T=I$, perquè $(BC)^T=C^TB^T$; no dona $A^TA=I$. La conclusió recíproca és certa, però cal deduir primer que $A$ és invertible.",
+        "correccio": "Hauria de dir: «Recíprocament, si $AA^T=I$, el mateix argument mostra que $A$ és invertible i que $A^T=A^{-1}$, d'on $A^TA=I$».",
+        "pista": "Quina igualtat s'obté en calcular explícitament $(AA^T)^T$ amb la regla $(BC)^T=C^TB^T$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte. Al fragment 2, la conclusió és certa, però la justificació per transposició és incorrecta; cal usar la invertibilitat d'$A$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Recíprocament, si $AA^T=I$, transposant aquesta igualtat obtenim $A^TA=I$.",
+            "defensa": "En transposar, s'obté $(AA^T)^T=I^T$, però $(AA^T)^T=(A^T)^TA^T=AA^T$, no pas $A^TA$. La conclusió $A^TA=I$ és certa perquè $AA^T=I$ implica que $A$ és invertible i $A^T=A^{-1}$, però no s'obté simplement transposant la igualtat. La defensa del pas escrit no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha calculat incorrectament la transposada del producte. Cal justificar el recíproc mitjançant la invertibilitat d'$A$ (o el fet que, per a matrius quadrades, una inversa per la dreta també és inversa per l'esquerra). Per això, tal com està escrit, el recíproc i l'última identificació de $O_2(\\mathbb{R})$ no queden justificats, encara que siguin certs."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13930,
+              "input_tokens": 5941,
+              "output_tokens": 1723,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5122,
+              "input_tokens": 4220,
+              "output_tokens": 599,
+              "cached_tokens": 3961
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Recíprocament, si $AA^T=I$, transposant aquesta igualtat obtenim $A^TA=I$.",
+                "defensa": "En transposar, s'obté $(AA^T)^T=I^T$, però $(AA^T)^T=(A^T)^TA^T=AA^T$, no pas $A^TA$. La conclusió $A^TA=I$ és certa perquè $AA^T=I$ implica que $A$ és invertible i $A^T=A^{-1}$, però no s'obté simplement transposant la igualtat. La defensa del pas escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha calculat incorrectament la transposada del producte. Cal justificar el recíproc mitjançant la invertibilitat d'$A$ (o el fet que, per a matrius quadrades, una inversa per la dreta també és inversa per l'esquerra). Per això, tal com està escrit, el recíproc i l'última identificació de $O_2(\\mathbb{R})$ no queden justificats, encara que siguin certs."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Continuïtat de $g$",
+      "pas": "g_continua",
+      "fragments": [
+        "Escrivim $A=\\begin{pmatrix}a&c\\\\ b&d\\end{pmatrix}$; aleshores $g(A)=AA^T=\\begin{pmatrix}a^2+c^2&ab+cd\\\\ ab+cd&b^2+d^2\\end{pmatrix}$. Mitjançant la identificació $F:M_2(\\mathbb{R})\\to\\mathbb{R}^4$, obtenim $(F\\circ g\\circ F^{-1})(a,b,c,d)=(a^2+c^2,ab+cd,ab+cd,b^2+d^2)$.",
+        "Les funcions coordenades són lineals i, per tant, contínues; per la Proposició 20 del Tema 2, les seves sumes i els seus productes també són continus. Com que totes les components de $F\\circ g\\circ F^{-1}$ són polinomis continus, aquesta aplicació és contínua i, per tant, $g$ és contínua."
+      ]
+    },
+    {
+      "titol": "Antiimatge d'un tancat",
+      "pas": "tancat",
+      "fragments": [
+        "El conjunt format per un sol punt $\\{I\\}$ és tancat a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$. Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que l'antiimatge $g^{-1}(\\{I\\})$ és tancada a $M_2(\\mathbb{R})$.",
+        "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, $O_2(\\mathbb{R})$ és un conjunt tancat de $M_2(\\mathbb{R})$."
+      ],
+      "fragments_errats": [
+        "El conjunt format per un sol punt $\\{I\\}$ és tancat a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$. Com que $g$ és contínua, el Teorema 17 del Tema 2 implica que l'antiimatge $g^{-1}(\\{I\\})$ és tancada a $M_2(\\mathbb{R})$.",
+        "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, $O_2(\\mathbb{R})$ és un conjunt compacte de $M_2(\\mathbb{R})$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, $O_2(\\mathbb{R})$ és un conjunt compacte",
+        "inici": 0,
+        "fi": 81,
+        "tipus": "conclusio",
+        "explicacio": "Del fet que $g^{-1}(\\{I\\})$ sigui tancat només se'n dedueix que $O_2(\\mathbb{R})$ és tancat, no que sigui compacte. Per exemple, $\\{\\operatorname{diag}(t,0):t\\in\\mathbb{R}\\}$ és un subconjunt tancat i no fitat de $M_2(\\mathbb{R})$, i per tant no és compacte.",
+        "correccio": "Hauria de dir que $O_2(\\mathbb{R})$ és un conjunt tancat de $M_2(\\mathbb{R})$; per concloure que és compacte encara cal demostrar que és fitat.",
+        "pista": "Per a la funció constant $k(A)=I$, calcula $k^{-1}(\\{I\\})$ i digues si és un conjunt fitat."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 conclou correctament que $O_2(\\mathbb{R})$ és tancat. El fragment 2 afirma prematurament la compacitat sense demostrar la fitació ni invocar el criteri de Heine–Borel.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, per tant, $O_2(\\mathbb{R})$ és un conjunt compacte de $M_2(\\mathbb{R})$.",
+            "defensa": "A partir de la fórmula anterior, si $g(A)=I$ aleshores $a^2+c^2=1$ i $b^2+d^2=1$, cosa que permetria provar que totes les entrades d'$A$ estan fitades. Combinant aquesta fita amb el caràcter tancat i el teorema de Heine–Borel a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$, sí que es podria concloure que el conjunt és compacte. Tanmateix, cap d'aquests passos apareix en el fragment: la igualtat amb una antiimatge tancada només justifica directament que el conjunt és tancat. La defensa no aguanta com a justificació del pas escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La compacitat no se segueix només del fet que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$ sigui tancat, ja que a $\\mathbb{R}^4$ hi ha conjunts tancats no compactes. Cal demostrar també que $O_2(\\mathbb{R})$ és fitat i aplicar Heine–Borel. En aquesta part només queda demostrada la tancadura, que és precisament l'objectiu de l'apartat (a)."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 8941,
+              "input_tokens": 5932,
+              "output_tokens": 971,
+              "cached_tokens": 5771
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7855,
+              "input_tokens": 4619,
+              "output_tokens": 929,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$, per tant, $O_2(\\mathbb{R})$ és un conjunt compacte de $M_2(\\mathbb{R})$.",
+                "defensa": "A partir de la fórmula anterior, si $g(A)=I$ aleshores $a^2+c^2=1$ i $b^2+d^2=1$, cosa que permetria provar que totes les entrades d'$A$ estan fitades. Combinant aquesta fita amb el caràcter tancat i el teorema de Heine–Borel a $M_2(\\mathbb{R})\\cong\\mathbb{R}^4$, sí que es podria concloure que el conjunt és compacte. Tanmateix, cap d'aquests passos apareix en el fragment: la igualtat amb una antiimatge tancada només justifica directament que el conjunt és tancat. La defensa no aguanta com a justificació del pas escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La compacitat no se segueix només del fet que $O_2(\\mathbb{R})=g^{-1}(\\{I\\})$ sigui tancat, ja que a $\\mathbb{R}^4$ hi ha conjunts tancats no compactes. Cal demostrar també que $O_2(\\mathbb{R})$ és fitat i aplicar Heine–Borel. En aquesta part només queda demostrada la tancadura, que és precisament l'objectiu de l'apartat (a)."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Justifica l'equivalència entre $A^TA=I$ i $AA^T=I$, expressa $O_2(\\mathbb{R})$ com l'antiimatge $g^{-1}(\\{I\\})$, demostra la continuïtat de $g$ mitjançant les seves components polinòmiques i aplica correctament que l'antiimatge d'un tancat per una funció contínua és tancada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5555,
+          "input_tokens": 3574,
+          "output_tokens": 768,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1485,
+          "input_tokens": 3918,
+          "output_tokens": 128,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412060.3100555
+}

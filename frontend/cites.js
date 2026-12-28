@@ -12,18 +12,18 @@
 
 const PARAULES_CITA = {
   definició: "Definició", teorema: "Teorema", proposició: "Proposició", lema: "Lema", "corol·lari": "Corol·lari",
-  observació: "Observació", exemple: "Exemple", nota: "Nota", exercici: "Exercici", problema: "Exercici",
+  observació: "Observació", exemple: "Exemple", nota: "Nota", exercici: "Exercici", problema: "Problema",
 };
 const PLURALS_CITA = {
   definicions: "Definició", teoremes: "Teorema", proposicions: "Proposició", lemes: "Lema", "corol·laris": "Corol·lari",
-  observacions: "Observació", exemples: "Exemple", exercicis: "Exercici", problemes: "Exercici",
+  observacions: "Observació", exemples: "Exemple", exercicis: "Exercici", problemes: "Problema",
 };
 const NUM_CITA = String.raw`\d+(?:\.\d+)?[a-z]?(?![\p{L}\d])(?:\s?\((?:[a-z]|[ivx]+)\))*`;  // 12, 12(iv), 19.2, 10b
 const paraules = (mots) => Object.keys(mots).join("|");
 // Only a plural goes on to a second number: «el Teorema 17 i 3 punts» is one citation.
 const CITA = new RegExp(String.raw`(?<![\p{L}\d])(?:(${paraules(PARAULES_CITA)})\s+(${NUM_CITA})|`
   + String.raw`(${paraules(PLURALS_CITA)})\s+(${NUM_CITA}(?:(?:,\s*|,?\s+[io]\s+)${NUM_CITA})*))`, "giu");
-const TEMA_CITA = /\s*\((?:del\s+)?tema\s+(\d)\)|,?\s+del\s+tema\s+(\d)/iuy;
+const TEMA_CITA = /\s*\((?:del\s+)?tema\s+(\d)\)|,?\s+(?:de\s+la\s+llista\s+(?:de\s+problemes\s+)?)?del\s+tema\s+(\d)/iuy;
 const ID_CITA = /(?<![\p{L}\d.])T\d\.x?\d+(?:\((?:[a-z]|[ivx]+)\))*/gu;
 
 function indexaCites({ temes, noms }, llistes) {
@@ -46,7 +46,8 @@ function destiCita(tipus, num, tema, { clau, numero, exercicis }) {
   const [, n, sub, lletra] = /^(\d+)(\.\d+)?\s*\(?([a-z]?)/i.exec(num);
   // The kind must match («Teorema 17» is not «Proposició 17»), except in «Observació 19.2», the second one of item 19.
   const item = sub ? numero.get(`${n}|${tema}`) : clau.get(`${tipus} ${n}|${tema}`);
-  if (item || tipus !== "Exercici") return item;
+  // The notes have exercises of their own; a «problema» is always of the collection.
+  if (item || !["Exercici", "Problema"].includes(tipus)) return item;
   const ex = `t${tema}-${n}`;
   if (exercicis.has(ex + lletra)) return ex + lletra;
   return exercicis.has(`${ex}a`) ? ex : undefined;
@@ -200,13 +201,17 @@ function relinkCitations(root) {
   }
 }
 
+let obrint = 0;  // a citation of a text to be marked, waiting to see if a second click selects its word
 document.addEventListener("click", (e) => {
+  clearTimeout(obrint);
   const a = e.target.closest?.(".cita");
   if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   if (e.detail && !getSelection().isCollapsed) return;  // the end of a selection dragged over it
   const it = entradaCitada(a.dataset.cita);
-  openTheory(it.etiqueta, [it]);
+  const obre = () => openTheory(it.etiqueta, [it]);
+  if (!e.detail || a.hasAttribute("href")) return obre();
+  if (e.detail === 1) obrint = setTimeout(obre, DOBLE_CLIC);
 });
 document.addEventListener("keydown", (e) => {
   // The ones without address (errades.js): Enter presses them too.
@@ -219,8 +224,10 @@ document.addEventListener("keydown", (e) => {
    waits a little, so that crossing a text opens nothing; the mouse can go into the panel; Esc, scrolling and pressing
    close it. On a touch screen there is none: a tap opens the result. */
 
+const DOBLE_CLIC = 250;  // ms between the two clicks
 const ULLADA_ESPERA = 350, ULLADA_GRACIA = 200;  // ms before it opens, and before it closes when the mouse leaves
-const ullada = { node: null, de: null, rellotge: 0 };  // `de`: the citation it is about, on screen or on its way
+// `de`: the citation it is about, on screen or on its way; `tanda` changes on closing: what was on its way is dropped.
+const ullada = { node: null, de: null, rellotge: 0, tanda: 0 };
 
 function miraCita(a, y = null) {
   clearTimeout(ullada.rellotge);
@@ -228,10 +235,11 @@ function miraCita(a, y = null) {
   ullada.rellotge = setTimeout(async () => {
     tancaUllada();
     ullada.de = a;
+    const { tanda } = ullada;
     const it = entradaCitada(a.dataset.cita);
     let cos;
     try { cos = it && await textCitat(it, false); } catch { /* pressing it says what went wrong */ }
-    if (ullada.de !== a) return;
+    if (ullada.tanda !== tanda) return;
     if (!cos || !a.isConnected) { ullada.de = null; return; }
     pintaUllada(a, it, cos, y);
   }, ULLADA_ESPERA);
@@ -246,24 +254,26 @@ function pintaUllada(a, it, cos, y) {
   node.showPopover?.();
   a.setAttribute("aria-describedby", "ullada");
   ullada.node = node;
+  // Under the line of the text it is in (a citation may take two), or above it where there is more room.
+  const files = [...a.getClientRects()];
+  const fila = files.find((r) => y != null && y >= r.top && y <= r.bottom) || files[0];
+  const { width } = node.getBoundingClientRect(), marge = 8;
+  const avall = innerHeight - fila.bottom - 4 - marge, amunt = fila.top - 4 - marge;
+  const sota = avall >= node.offsetHeight || avall > amunt;
+  node.style.maxHeight = `${sota ? avall : amunt}px`;
   if (text.scrollHeight > text.clientHeight + 4) {
     text.classList.add("cut");
     node.append(el("p", { class: "ullada-peu", text: "Prem la citació per llegir-ho tot." }));
   }
-  // Under the line of the text it is in (a citation may take two), or above it where there is more room.
-  const files = [...a.getClientRects()];
-  const fila = files.find((r) => y != null && y >= r.top && y <= r.bottom) || files[0];
-  const { width, height } = node.getBoundingClientRect(), marge = 8;
-  const sota = innerHeight - fila.bottom >= height + marge || innerHeight - fila.bottom > fila.top;
   node.style.left = `${Math.max(marge, Math.min(fila.left, document.documentElement.clientWidth - width - marge))}px`;
-  node.style.top = `${sota ? fila.bottom + 4 : Math.max(marge, fila.top - height - 4)}px`;
+  node.style.top = `${sota ? fila.bottom + 4 : fila.top - node.offsetHeight - 4}px`;
 }
 
 function tancaUllada() {
   clearTimeout(ullada.rellotge);
   ullada.node?.remove();
   ullada.de?.removeAttribute("aria-describedby");
-  Object.assign(ullada, { node: null, de: null });
+  Object.assign(ullada, { node: null, de: null, tanda: ullada.tanda + 1 });
 }
 
 document.addEventListener("pointerover", (e) => {

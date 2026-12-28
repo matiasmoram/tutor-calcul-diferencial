@@ -338,6 +338,7 @@ function orTancament() {
   const torna = el("button", { type: "button", class: "btn", text: "Torna a començar" });
   torna.addEventListener("click", () => {
     Object.assign(OR, { ordre: [], resultat: null });
+    resultatReservat = demo.apunts.id;
     desaEsborrany(orClau(demo.id), "");
     orMunta();
     $("#or-tria button").focus({ preventScroll: true });

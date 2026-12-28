@@ -41,11 +41,15 @@ test("a result by its id or by its proper name, the name once and not beside its
   assert.deepEqual(cites("el teorema del valor mitjà en una variable", 3), []);
   assert.deepEqual(cites("la fórmula de Taylor", 3), []);
   assert.deepEqual(cites("la fórmula de Taylor", 6), ["fórmula de Taylor>T5.14"]);
+  assert.deepEqual(cites("pel teorema del rang, la dimensió del nucli", 6), []);  // the one of linear algebra
 });
 
 test("an exercise of the collection, whole or one part", () => {
   assert.deepEqual(cites("és l'exercici 5(b) del Tema 1", 2), ["exercici 5(b) del Tema 1>t1-5b"]);
   assert.deepEqual(cites("(problema 10b)", 1), ["problema 10b>t1-10b"]);
+  assert.deepEqual(cites("l'exercici 5(b) de la llista de problemes del tema 1 es demostra", 4), ["exercici 5(b) de la llista de problemes del tema 1>t1-5b"]);
+  // The notes of Tema 3 have an «Exercici 4» too; a «problema» is never of the notes.
+  assert.deepEqual(cites("l'exercici 4 i el problema 4", 3), ["exercici 4>T3.4", "problema 4>t3-4"]);
   assert.deepEqual(cites("com al problema 6 del tema 2 i al problema 1", 2), ["problema 6 del tema 2>t2-6", "problema 1>t2-1"]);
 });
 
@@ -59,7 +63,28 @@ test("cutting a text at its citations keeps every character", () => {
   const text = "(Definició 3), i les definicions 2 i 3.";
   const trossos = trossosAmbCites(text, trobaCites(text, 6, index));
   assert.equal(trossos.map((t) => t.text).join(""), text);
+  assert.ok(trossos.every((t) => text.startsWith(t.text, t.inici)));  // the offsets a mark of errades.js is sent with
   assert.deepEqual(trossos.filter((t) => t.cita).map((t) => t.text), ["Definició 3", "definicions 2", "3"]);
+});
+
+test("the result under review and the text's own item are not links", () => {
+  const amb = (reservat, propi) => vm.runInThisContext(`(index, text, propi, reservat) => {
+    indexCites = index; resultatReservat = reservat;
+    return citesEnllacables(text, 6, propi).map((c) => c.id);
+  }`)(index, "les definicions 2, 3 i 5", propi, reservat);
+  assert.deepEqual(amb(null, null), ["T6.2", "T6.3", "T6.5"]);
+  assert.deepEqual(amb("T6.3", "T6.5"), ["T6.2"]);
+});
+
+// Every exercise the course cites, read one by one: «text>id», the topic of the text before it.
+const EXERCICIS_CITATS = JSON.parse(fs.readFileSync(new URL("fixtures/exercicis-citats.json", import.meta.url), "utf8"));
+
+test("the exercises cited lead to the ones that were read", () => {
+  const trobats = new Set();
+  for (const { text, tema } of contingut()) {
+    for (const c of trobaCites(text, tema, index)) if (/^t\d-/.test(c.id)) trobats.add(`${tema} ${text.slice(c.inici, c.fi).replace(/\s+/g, " ")}>${c.id}`);
+  }
+  assert.deepEqual([...trobats].sort(), EXERCICIS_CITATS);
 });
 
 // Anything that looks like a citation: wider than what cites.js reads.

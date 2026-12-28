@@ -3,17 +3,19 @@
 import json
 
 from core.mistakes.domain.entities.annotation import Annotation
+from core.mistakes.domain.services.corruption_plan import CorruptionPlan
 from core.mistakes.domain.services.grading import locate_annotations
 from core.mistakes.domain.services.part_checks import MAX_EDITED_CHARS, MAX_EDITS, check_resolution
 from core.mistakes.domain.values.llm_outputs import ResolutionDraft
 from core.mistakes.domain.values.resolution import ResolutionPart
 from core.mistakes.infra import prompts
 from core.mistakes.infra.llm_annotation_grader import LLMAnnotationGrader
+from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
 from core.mistakes.infra.llm_part_corrupter import LLMPartCorrupter
 from core.mistakes.infra.llm_part_verifier import LLMPartVerifier
 from core.mistakes.infra.llm_resolution_verifier import LLMResolutionVerifier
 from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
-from core.shared.llm.client import Stage
+from core.shared.llm.client import JsonObject, Stage
 from tests.core.mistakes.builders import (
     PART2_ERROR,
     PARTS,
@@ -27,6 +29,8 @@ from tests.core.mistakes.builders import (
     written,
 )
 from tests.fakes.llm import ScriptedLLMClient
+
+PLAN = CorruptionPlan("calcul")
 
 
 async def test_the_writer_follows_the_sheet_steps_and_gets_the_rejections() -> None:
@@ -71,20 +75,21 @@ async def test_every_corruption_shares_the_cached_context_and_edits_only_its_par
     clean = resolution()
     llm = ScriptedLLMClient({Stage.MISTAKES_GENERATION: [PART2_ERROR] * 3})
     corrupter = LLMPartCorrupter(llm)
-    draft, _ = await corrupter.corrupt(problem_source(), clean, 2, "normal", [])
+    draft, _ = await corrupter.corrupt(problem_source(), clean, 2, "normal", PLAN)
     assert draft.edits[0].new == "x^4 \\ge" and draft.fit is True
-    await corrupter.corrupt(problem_source(), clean, 3, "normal", [])
-    await corrupter.corrupt(problem_source(), resolution(), 2, "normal", ["la cita no hi és"])
+    await corrupter.corrupt(problem_source(), clean, 3, "normal", PLAN)
+    await corrupter.corrupt(problem_source(), resolution(), 2, "normal", CorruptionPlan("logica", ((3, "calcul"),)))
     requests = llm.requests[Stage.MISTAKES_GENERATION]
     assert len({r.context for r in requests}) == 1
     context = str(requests[0].context)
     assert context.startswith(prompts.context(problem_source()))
     assert f"Part 2 — Acotar el quocient\n[1] {PARTS[1][1][0]}\n[2] {PARTS[1][1][1]}" in context
-    assert (
-        requests[0].user
-        == "Introdueix UN error a la part 2 («Acotar el quocient»), que té 2 fragments. Dificultat: normal."
+    assert requests[0].user.startswith(
+        "Introdueix UN error a la part 2 («Acotar el quocient»), que té 2 fragments. Dificultat: normal.\n"
+        "Tipus d'error preferit: calcul;"
     )
-    assert "la cita no hi és" in requests[2].user and requests[0].system == prompts.PART_CORRUPTION_SYSTEM
+    assert "Els altres errors" not in requests[0].user and "són a: part 3 (calcul)." in requests[2].user
+    assert requests[0].system == prompts.PART_CORRUPTION_SYSTEM
     schema = json.dumps(requests[0].schema)
     assert '"fragment": {"type": "integer", "enum": [1, 2]}' in schema and '"apte": {"type": "boolean"}' in schema
     assert '"teorema_mal_aplicat"' in schema
@@ -93,11 +98,26 @@ async def test_every_corruption_shares_the_cached_context_and_edits_only_its_par
 async def test_a_theory_corruption_uses_the_theory_kinds() -> None:
     check = check_resolution(ResolutionDraft.model_validate(theory_written()), theory_source())
     llm = ScriptedLLMClient({Stage.MISTAKES_GENERATION: [PART2_ERROR]})
-    await LLMPartCorrupter(llm).corrupt(theory_source(), check.resolution, 1, "facil", [])
+    await LLMPartCorrupter(llm).corrupt(theory_source(), check.resolution, 1, "facil", CorruptionPlan("hipotesi"))
     request = llm.requests[Stage.MISTAKES_GENERATION][0]
     assert request.system == prompts.THEORY_PART_CORRUPTION_SYSTEM and "«Enunciat»" in request.user
     assert "<document_correcte>\nPart 1 — Enunciat\n[1]" in str(request.context)
     assert '"quantificador"' in json.dumps(request.schema)
+
+
+async def test_the_judge_compares_the_part_with_and_without_the_error() -> None:
+    clean = resolution()
+    answer: JsonObject = {"motiu": "Afegit.", "versemblanca": 2, "evident": False}
+    llm = ScriptedLLMClient({Stage.MISTAKES_JUDGEMENT: [answer]})
+    flawed = ["Com que $x^4 \\ge x^4+y^2$.", *clean.parts[1].fragments[1:]]
+    judgement, usage = await LLMMistakeJudge(llm).judge(clean.parts[:1], clean.parts[1], flawed, "x^4 \\ge")
+    assert (judgement.reason, judgement.plausibility, judgement.evident) == ("Afegit.", 2, False)
+    assert usage.model == "scripted"
+    request = llm.requests[Stage.MISTAKES_JUDGEMENT][0]
+    assert request.system == prompts.JUDGEMENT_SYSTEM and request.user.endswith("L'error és a: «x^4 \\ge».")
+    before, rest = request.user.split("<part_correcta>")
+    correct, wrong = rest.split("<part_amb_error>")
+    assert PARTS[0][1][0] in before and PARTS[1][1][0] in correct and flawed[0] in wrong and flawed[0] not in correct
 
 
 async def test_the_part_check_sees_the_earlier_parts_as_context_and_never_the_clean_part_or_later_ones() -> None:

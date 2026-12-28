@@ -11,7 +11,7 @@ professor's program ◀──export┘
 
 ## The assistants
 
-One assistant per system prompt, 21 in all, plus a general one. An assistant per kind of exercise would not do: between
+One assistant per system prompt, 22 in all, plus a general one. An assistant per kind of exercise would not do: between
 the diagnosis and the reply of a turn, code decides what the tutor may say, and the guard must not see itself as the
 author of the reply it checks. One per prompt also shows the usage of each step in LAMB, and lets each have its model.
 
@@ -19,7 +19,7 @@ author of the reply it checks. One per prompt also shows the usage of each step 
 |---|---|---|
 | `calcul_tutor_*` (4) | Diagnosis, reply, guard and photo of the Socratic tutor | `gpt-5.6-luna` |
 | `calcul_errades_grading`, `calcul_afirmacions_grading`, `calcul_afirmacions_extraction` | Grading | `gpt-5.6-luna` |
-| `calcul_errades_*` (11) | Writing and checking Troba l'error, whole and step by step, exercises and theory | `gpt-5.6-sol` |
+| `calcul_errades_*` (12) | Writing, checking and judging Troba l'error, whole and step by step, exercises and theory | `gpt-5.6-sol` |
 | `calcul_afirmacions_generation`, `_solver`, `_audit` | Writing and checking Cert o fals | `gpt-5.6-sol` |
 | `calcul_general` | Any prompt no assistant holds: the tutor sends it as a system message | `gpt-5.6-sol` |
 

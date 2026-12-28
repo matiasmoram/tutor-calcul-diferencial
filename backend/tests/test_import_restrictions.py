@@ -18,7 +18,9 @@ DOMAIN_LIBRARIES = frozenset({"pydantic", "pydantic_core", "sympy"})
 APPLICATION_LLM_NAMES = {
     "core.shared.llm": frozenset({"call_scope"}),
     "core.shared.llm.call_scope": None,  # any name
-    "core.shared.llm.client": frozenset({"LLMError", "LLMProviderError", "TruncatedOutputError"}),
+    "core.shared.llm.client": frozenset(
+        {"LLMError", "LLMProviderError", "LLMQuotaExhaustedError", "LLMUsageLimitError", "TruncatedOutputError"}
+    ),
 }
 
 type Import = tuple[str, tuple[str, ...]]  # (module, names of a `from` import); a relative module starts with "."

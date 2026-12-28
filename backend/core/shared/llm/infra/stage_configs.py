@@ -40,6 +40,7 @@ OPENAI_STAGE_MODELS: Mapping[Stage, str] = {
     Stage.TRANSCRIPTION: "gpt-5.5",
     Stage.MISTAKES_GENERATION: "gpt-5.5",
     Stage.MISTAKES_VERIFICATION: "gpt-5.5",
+    Stage.MISTAKES_JUDGEMENT: "gpt-5.5",
     Stage.MISTAKES_GRADING: "gpt-5.5",
     Stage.QUIZ_GENERATION: "gpt-5.5",
     Stage.QUIZ_VERIFICATION: "gpt-5.5",
@@ -58,6 +59,7 @@ DEFAULT_EFFORT: Mapping[Stage, str] = {
     # "Find the error": writing plausible, subtle errors and checking them both need real reasoning.
     Stage.MISTAKES_GENERATION: "medium",
     Stage.MISTAKES_VERIFICATION: "medium",
+    Stage.MISTAKES_JUDGEMENT: "low",
     Stage.MISTAKES_GRADING: "low",
     # "Cert o fals": generated in batches of a few statements; the blind solver must really reason.
     Stage.QUIZ_GENERATION: "medium",

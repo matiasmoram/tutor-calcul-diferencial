@@ -73,7 +73,8 @@ counts them.
 | Reviews of the tutor's conversations | None | Those of their activity | Every one, the anonymous ones included |
 | Statistics of the group ([statistics.md](statistics.md)) | None | Those of their activity | Every activity together, the anonymous sessions included |
 | The model setup | No | No | Yes |
-| Starting a live generation (`TUTOR_GENERACIO=professor`) | No | No | Yes |
+| Starting a live generation, with `TUTOR_GENERACIO=professor` | No | No | Yes |
+| Starting a live generation, with `TUTOR_GENERACIO=tothom` (production) | Yes | Yes | Yes |
 | A key to export their activity from a program ([export.md](export.md)) | No | Yes | No: theirs exports everything |
 
 The scope is a value of the domain (`ReviewScope`), and the repository applies it in the query. Professors see each

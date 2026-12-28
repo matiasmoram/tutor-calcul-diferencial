@@ -242,8 +242,8 @@ imported). Both layouts share the tree; a `"format": "per_parts"` key tells them
 Document sencer.
 
 `POST /api/errades/sessions` picks a random ready document for the source, difficulty and layout, avoiding `excepte`
-(the one just seen) when there are others. Only a caller allowed to generate (`TUTOR_GENERACIO=professor`, the
-default, means only professors) gets a new document generated, when none is ready or when it asks with `nova: true`.
+(the one just seen) when there are others. Only a caller allowed to generate (`TUTOR_GENERACIO`: only
+professors by default, everyone in production) gets a new document generated, when none is ready or when it asks with `nova: true`.
 For anyone else `nova` only picks another ready document, and a source, difficulty and layout with none ready is a
 409 that suggests another difficulty. Concurrent requests for the same source, difficulty and layout share one
 generation.
@@ -344,5 +344,5 @@ Both workflows write the same files under `backend/generats/errades/`, which are
 - About one in three generated errors would still be rewritten by a careful author. The usual faults are a claim stuck onto
   a finished step and an imprecise `tipus`; about one hint in four still gives the answer away. Documents are
   reviewed before they join the ready pool; the ones generated live are not.
-- Live generation of a Pas a pas document takes about a minute (up to two) and some thirty calls, which is why students
-  are served from the ready pool.
+- Live generation of a Pas a pas document takes about a minute (up to two) and some thirty calls. Students start
+  from the ready pool, and generate when they ask for a new one.

@@ -40,6 +40,7 @@ from core.mistakes.domain.exceptions import MistakeSessionNotFoundException
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.infra.llm_annotation_grader import LLMAnnotationGrader
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
+from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
 from core.mistakes.infra.llm_part_corrupter import LLMPartCorrupter
 from core.mistakes.infra.llm_part_verifier import LLMPartVerifier
@@ -75,6 +76,7 @@ def _get_starter(
         LLMResolutionVerifier(llm),
         LLMPartCorrupter(llm),
         LLMPartVerifier(llm),
+        LLMMistakeJudge(llm),
         clock,
         deadline_s=state.config.MISTAKES_GENERATION_DEADLINE_S,
     )

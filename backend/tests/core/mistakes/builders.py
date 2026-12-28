@@ -1,17 +1,19 @@
 """Shared test data for the "troba l'error" context: the reference document and the wiring of the use cases."""
 
 import random
+from collections.abc import Mapping, Sequence
 
 from core.mistakes.application.mistake_exercise_generator import MistakeExerciseGenerator
 from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
 from core.mistakes.domain.entities.mistake_exercise import MistakeExercise, Verification
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakePart, PartedMistakeExercise
+from core.mistakes.domain.ports import MistakeJudge
 from core.mistakes.domain.services.generation_checks import validate_generation
 from core.mistakes.domain.services.part_checks import check_corruption, check_resolution
 from core.mistakes.domain.values.difficulty import Difficulty
-from core.mistakes.domain.values.llm_outputs import CorruptionDraft, GenerationDraft, ResolutionDraft
+from core.mistakes.domain.values.llm_outputs import CorruptionDraft, GenerationDraft, MistakeJudgement, ResolutionDraft
 from core.mistakes.domain.values.mistake_source import ProblemSource, TheorySource
-from core.mistakes.domain.values.resolution import Resolution
+from core.mistakes.domain.values.resolution import Resolution, ResolutionPart
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
 from core.mistakes.infra.llm_part_corrupter import LLMPartCorrupter
@@ -19,6 +21,7 @@ from core.mistakes.infra.llm_part_verifier import LLMPartVerifier
 from core.mistakes.infra.llm_resolution_verifier import LLMResolutionVerifier
 from core.mistakes.infra.llm_resolution_writer import LLMResolutionWriter
 from core.shared.domain.clock import Clock
+from core.shared.domain.model_usage import ModelUsage
 from core.shared.llm.client import JsonObject, LLMClient
 from tests.fixtures.course import authored_course
 
@@ -226,14 +229,34 @@ def seed_choosing(*first: int, n_parts: int = 3) -> int:
     raise AssertionError(f"no seed starts with {first}")
 
 
+class ScriptedJudge(MistakeJudge):
+    """Marks (plausibility, evident) each error by the words it quotes, in order; past its script, a typical one."""
+
+    def __init__(self, marks: Mapping[str, Sequence[tuple[int, bool]]] | None = None) -> None:
+        self._marks = {quote: list(m) for quote, m in (marks or {}).items()}
+
+    async def judge(
+        self, earlier: list[ResolutionPart], clean: ResolutionPart, flawed: list[str], quote: str
+    ) -> tuple[MistakeJudgement, ModelUsage]:
+        marks = self._marks.get(quote)
+        plausibility, evident = marks.pop(0) if marks else (5, False)
+        judgement = MistakeJudgement(reason="Ningú ho escriuria.", plausibility=plausibility, evident=evident)
+        return judgement, ModelUsage(model="scripted", latency_ms=1)
+
+
 def parted_generator(
-    llm: LLMClient, clock: Clock | None = None, seed: int = 0, deadline_s: float = 300.0
+    llm: LLMClient,
+    clock: Clock | None = None,
+    seed: int = 0,
+    deadline_s: float = 300.0,
+    judge: MistakeJudge | None = None,
 ) -> PartedMistakeExerciseGenerator:
     return PartedMistakeExerciseGenerator(
         LLMResolutionWriter(llm),
         LLMResolutionVerifier(llm),
         LLMPartCorrupter(llm),
         LLMPartVerifier(llm),
+        judge or ScriptedJudge(),
         clock or FixedClock(),
         random.Random(seed),
         deadline_s,

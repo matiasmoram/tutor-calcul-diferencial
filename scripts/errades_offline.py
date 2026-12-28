@@ -477,7 +477,7 @@ def write_corruption_brief(batch_path: Path, doc: BatchDoc, net: Net) -> None:
     parts: list[int] = doc["parts_amb_error"]
     theory = isinstance(net.source, TheorySource)
     requests = "\n\n".join(
-        f"### Part {p}\n\n{prompts.corruption_user(net.resolution, p, doc['dificultat'], [])}\n\n```json\n"
+        f"### Part {p}\n\n{prompts.corruption_user(net.resolution, p, doc['dificultat'])}\n\n```json\n"
         f"{json.dumps(corruption_schema(len(net.resolution.parts[p - 1].fragments), theory), ensure_ascii=False, indent=2)}"
         "\n```"
         for p in parts

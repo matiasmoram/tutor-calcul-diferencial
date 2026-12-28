@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.mistakes.domain.values.difficulty import Difficulty
-from core.mistakes.domain.values.llm_outputs import VerifierFinding
+from core.mistakes.domain.values.llm_outputs import MistakeJudgement, VerifierFinding
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.shared.domain.contract import catalan_alias, omit_none
@@ -58,6 +58,18 @@ class GenerationAttempt(BaseModel):
         default=None,
         validation_alias=catalan_alias("problemes_verificador", "verifier_findings"),
         serialization_alias="problemes_verificador",
+        exclude_if=omit_none,
+    )
+    judgement_call: ModelUsage | None = Field(
+        default=None,
+        validation_alias=catalan_alias("crida_judici", "judgement_call"),
+        serialization_alias="crida_judici",
+        exclude_if=omit_none,
+    )
+    judgement: MistakeJudgement | None = Field(
+        default=None,
+        validation_alias=catalan_alias("judici", "judgement"),
+        serialization_alias="judici",
         exclude_if=omit_none,
     )
     discrepancies: list[str] | None = Field(default=None, exclude_if=omit_none)

@@ -127,7 +127,7 @@ def _flawed_parts(
         if _equivalent(slip):
             problems.append(f"l'error {mistake.id}: «{slip.new}» és equivalent a «{slip.original}»: no és cap error")
             continue
-        check = check_corruption(clean, draft, first_fragment(number), "e1", theory=False, required=True)
+        check = check_corruption(clean, draft, first_fragment(number), "e1", theory=False)
         if check.mistake is None:
             problems += [f"l'error {mistake.id}: {p}" for p in check.problems]
             continue

@@ -36,10 +36,10 @@ def test_more_parts_than_kinds_repeat_kinds_instead_of_failing() -> None:
 
 def test_the_corrupter_is_told_the_preferred_kind_and_the_neighbours() -> None:
     plans = plan_corruptions(random.Random(3), [1, 3], False)
-    user = prompts.corruption_user(resolution(), 1, "normal", [], plans[1])
+    user = prompts.corruption_user(resolution(), 1, "normal", plans[1])
     assert f"Tipus d'error preferit: {plans[1].kind}" in user
     assert f"part 3 ({plans[3].kind})" in user and "naturalesa diferent" in user
-    assert "preferit" not in prompts.corruption_user(resolution(), 1, "normal", [])
+    assert "preferit" not in prompts.corruption_user(resolution(), 1, "normal")
 
 
 def test_both_corrupters_ask_for_errors_that_matter_and_the_writers_for_a_math_step() -> None:

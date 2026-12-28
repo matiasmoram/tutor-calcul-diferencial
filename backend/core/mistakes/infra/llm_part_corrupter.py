@@ -20,14 +20,13 @@ class LLMPartCorrupter(PartCorrupter):
         resolution: Resolution,
         part: int,
         difficulty: Difficulty,
-        rejections: list[str],
-        plan: CorruptionPlan | None = None,
+        plan: CorruptionPlan,
     ) -> tuple[CorruptionDraft, ModelUsage]:
         request = LLMRequest(
             system=prompts.corruption_system(source),
-            user=prompts.corruption_user(resolution, part, difficulty, rejections, plan),
+            user=prompts.corruption_user(resolution, part, difficulty, plan),
             schema=corruption_schema(len(resolution.parts[part - 1].fragments), isinstance(source, TheorySource)),
-            # The same for every part and retry: the clean resolution is cached with the reference.
+            # The same for every part and proposal: the clean resolution is cached with the reference.
             context=prompts.corruption_context(source, resolution),
         )
         data, meta = await self._llm.structured(Stage.MISTAKES_GENERATION, request)

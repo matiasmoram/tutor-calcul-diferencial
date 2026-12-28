@@ -56,6 +56,7 @@ def catalogue(student_model: str = STUDENT_MODEL, generation_model: str = GENERA
         "errades_parts_corruption": mistakes.PART_CORRUPTION_SYSTEM,
         "errades_parts_corruption_theory": mistakes.THEORY_PART_CORRUPTION_SYSTEM,
         "errades_parts_verification": mistakes.PART_VERIFICATION_SYSTEM,
+        "errades_parts_judgement": mistakes.JUDGEMENT_SYSTEM,
         "afirmacions_generation": quizzes.GENERATION_SYSTEM,
         "afirmacions_solver": quizzes.SOLVER_SYSTEM,
         "afirmacions_audit": quizzes.AUDIT_SYSTEM,

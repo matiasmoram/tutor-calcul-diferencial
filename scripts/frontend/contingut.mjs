@@ -9,6 +9,7 @@ const TEMES = [1, 2, 3, 4, 5, 6];
 export const AVISOS = [
   [/^resultat 76 del resum/, "the notes cite here the wrong line of the summary (docs/graf.md)"],
   [/^Exemple 1:/, "an example numbered inside its own item (T1.x5)"],
+  [/^Proposició 10 amb els papers/, "T2.10, in a step of t3-5 no student reads: correcting the sheet would void the review of its document"],
 ];
 
 /** What GET /api/teoria and GET /api/llistes give, only with what an index of citations needs. */

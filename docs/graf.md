@@ -14,12 +14,12 @@ The layers are never mixed, and any question can leave one out:
 
 | Layer | Says | Comes from | Edges |
 |---|---|---|---|
-| `cita` | the text cites another item, by number or by its proper name | code | 393 |
+| `cita` | the text cites another item, by number or by its proper name | code | 392 |
 | `usa` | the text uses a notion that an item introduces | code, with the vocabulary in `backend/graf/nocions.yaml` | 4274 |
 | `fitxa` | what the solution sheet declares: theory of each step, background theory, item it proves, misconceptions | the sheets | 2408 |
 | `proposada` | a proof uses a result without naming it | a model, confirmed by a second blind call | 57 |
 
-7132 edges join 1498 nodes: 222 of the 232 items, the 333 exercises, 911 of the 999 steps and the 32 misconceptions. Each
+7131 edges join 1498 nodes: 222 of the 232 items, the 333 exercises, 911 of the 999 steps and the 32 misconceptions. Each
 edge also says which part of the text it is in: statement, proof, objective of a step, or the rest of the step.
 
 Exercises are leaves: nothing in the notes rests on a sheet.

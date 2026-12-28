@@ -1,0 +1,344 @@
+{
+  "id": "073e59ab2faf",
+  "exercici": "t4-14a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Determinant jacobià",
+      "pas": "jacobia",
+      "fragments": [
+        "Com que les dues components de $F(x,y)=(x+f(y),y+f(x))$ són de classe $\\mathcal{C}^1$, tenim $F\\in\\mathcal{C}^1(\\mathbb{R}^2)$. La seva matriu jacobiana és $JF(x,y)=\\begin{pmatrix}1&f'(y)\\\\ f'(x)&1\\end{pmatrix}$.",
+        "Així, $\\det JF(x,y)=1-f'(x)f'(y)\\geq 1-|f'(x)|\\,|f'(y)|\\geq 1-k^2>0$. Per tant, el determinant jacobià de $F$ és estrictament positiu en tot punt de $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Com que les dues components de $F(x,y)=(x+f(y),y+f(x))$ són de classe $\\mathcal{C}^1$, tenim $F\\in\\mathcal{C}^1(\\mathbb{R}^2)$. La seva matriu jacobiana és $JF(x,y)=\\begin{pmatrix}1&f'(y)\\\\ f'(x)&1\\end{pmatrix}$.",
+        "Així, $\\det JF(x,y)=1-f'(x)f'(y)\\geq 1-|f'(x)|\\,|f'(y)|\\geq 1-k^2>0$. Per tant, el determinant jacobià de $F$ és estrictament positiu en tot punt de $\\mathbb{R}^2$ i assoleix el seu mínim, igual a $1-k^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "assoleix el seu mínim, igual a $1-k^2$",
+        "inici": 166,
+        "fi": 204,
+        "tipus": "conclusio",
+        "explicacio": "La desigualtat només prova que $1-k^2$ és una fita inferior positiva, no que sigui el valor mínim ni que s'assoleixi. Per exemple, si $f(x)=0$ i $k=1/2$, les hipòtesis es compleixen però $\\det JF(x,y)=1$ a tot punt, de manera que el mínim és $1$ i no $3/4$.",
+        "correccio": "Cal dir únicament que el determinant jacobià és estrictament positiu en tot punt i que està fitat inferiorment per $1-k^2$.",
+        "pista": "En quins casos cada desigualtat de la cadena és una igualtat?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la jacobiana, la fita del determinant i la conclusió de positivitat estricta són correctes. És incorrecta únicament l'afirmació addicional que el determinant assoleix un mínim igual a $1-k^2$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "i assoleix el seu mínim, igual a $1-k^2$.",
+            "defensa": "Les desigualtats demostrades només estableixen que $\\det JF(x,y)\\geq 1-k^2$. No garanteixen ni que existeixin punts on $|f'(x)|=|f'(y)|=k$ amb producte positiu, ni tan sols que la cota $k$ sigui òptima. Per exemple, si $f\\equiv 0$ i es pren $k=1/2$, es compleixen les hipòtesis però $\\det JF\\equiv 1$, de manera que el mínim és $1$, no $1-k^2=3/4$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De la fita inferior $\\det JF(x,y)\\geq 1-k^2$ no es dedueix que aquesta fita s'assoleixi ni que sigui el mínim real. Només es pot concloure que el determinant és estrictament positiu a tot punt i que el seu ínfim és almenys $1-k^2$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11463,
+              "input_tokens": 6843,
+              "output_tokens": 1307,
+              "cached_tokens": 6672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6129,
+              "input_tokens": 4752,
+              "output_tokens": 689,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, el determinant jacobià de $F$ és estrictament positiu en tot punt de $\\mathbb{R}^2$ i $F$ és injectiva.",
+                "defensa": "Amb les dades concretes, $F$ sí que és injectiva: si $F(x,y)=F(x',y')$, el teorema del valor mitjà dona $|x-x'|\\le k|y-y'|$ i $|y-y'|\\le k|x-x'|$, d'on $|x-x'|\\le k^2|x-x'|$; com que $k^2<1$, resulta $x=x'$ i després $y=y'$. Tanmateix, aquest argument no apareix al fragment, i la positivitat del determinant només garanteix inverses locals, no injectivitat global. Per tant, la defensa de la inferència escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La injectivitat global no es dedueix del fet que $\\det JF>0$ a tot punt. El teorema de la funció inversa només proporciona injectivitat local. Cal demostrar separadament la injectivitat global, per exemple mitjançant el teorema del valor mitjà i la fita uniforme $|f'|\\le k<1$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («$F$ és injectiva») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12701,
+              "input_tokens": 6945,
+              "output_tokens": 1306,
+              "cached_tokens": 6672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4627,
+              "input_tokens": 4762,
+              "output_tokens": 481,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "i assoleix el seu mínim, igual a $1-k^2$.",
+                "defensa": "Les desigualtats demostrades només estableixen que $\\det JF(x,y)\\geq 1-k^2$. No garanteixen ni que existeixin punts on $|f'(x)|=|f'(y)|=k$ amb producte positiu, ni tan sols que la cota $k$ sigui òptima. Per exemple, si $f\\equiv 0$ i es pren $k=1/2$, es compleixen les hipòtesis però $\\det JF\\equiv 1$, de manera que el mínim és $1$, no $1-k^2=3/4$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De la fita inferior $\\det JF(x,y)\\geq 1-k^2$ no es dedueix que aquesta fita s'assoleixi ni que sigui el mínim real. Només es pot concloure que el determinant és estrictament positiu a tot punt i que el seu ínfim és almenys $1-k^2$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Injectivitat global",
+      "pas": "injectivitat",
+      "fragments": [
+        "Suposem que $F(x,y)=F(x',y')$; igualant les components obtenim $x-x'=f(y')-f(y)$ i $y-y'=f(x')-f(x)$. Pel teorema del valor mitjà i la fita $|f'|\\leq k$, per a qualssevol $s,t\\in\\mathbb{R}$ es compleix $|f(s)-f(t)|\\leq k|s-t|$.",
+        "En conseqüència, $|x-x'|\\leq k|y-y'|=k|f(x')-f(x)|\\leq k^2|x-x'|$. Com que $k^2<1$, això obliga que $x=x'$, i llavors $y-y'=f(x')-f(x)=0$; per tant, $F$ és injectiva."
+      ],
+      "fragments_errats": [
+        "Suposem que $F(x,y)=F(x',y')$; igualant les components obtenim $x-x'=f(y')-f(y)$ i $y-y'=f(x')-f(x)$. Pel teorema del valor mitjà i la fita $|f'|\\leq k$, per a qualssevol $s,t\\in\\mathbb{R}$ es compleix $|f(s)-f(t)|\\leq k|s-t|$.",
+        "Pel teorema del valor mitjà aplicat a $F$, existeix un punt $c$ del segment entre $(x,y)$ i $(x',y')$ tal que $0=JF(c)((x,y)-(x',y'))$. Com que $\\det JF(c)>0$, això obliga que $x=x'$, i llavors $y-y'=f(x')-f(x)=0$; per tant, $F$ és injectiva."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "existeix un punt $c$ del segment entre $(x,y)$ i $(x',y')$ tal que $0=JF(c)((x,y)-(x',y'))$",
+        "inici": 43,
+        "fi": 134,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema del valor mitjà aplicat separadament a les components només proporciona, en general, punts intermedis diferents; no dona un únic $c$ que satisfaci aquesta identitat vectorial. Per exemple, per $G(s,t)=(\\cos s,\\sin s)$, els punts $(0,0)$ i $(2\\pi,0)$ tenen la mateixa imatge, però $JG(c)(2\\pi,0)=2\\pi(-\\sin c_1,\\cos c_1)\\neq0$ per a tot $c$ del segment.",
+        "correccio": "Cal usar la fita escalar obtinguda al fragment anterior: $|x-x'|\\leq k|y-y'|=k|f(x')-f(x)|\\leq k^2|x-x'|$. Com que $k^2<1$, se'n dedueix $x=x'$ i després $y=y'$.",
+        "pista": "Escriu el teorema del valor mitjà per a funcions amb valors a $\\mathbb{R}$ i aplica'l a cada component de $F$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 és correcte i conté la fita necessària per demostrar directament la injectivitat. El fragment 2 arriba a la conclusió correcta, però ho fa mitjançant una aplicació no vàlida del teorema del valor mitjà a una funció vectorial.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Pel teorema del valor mitjà aplicat a $F$, existeix un punt $c$ del segment entre $(x,y)$ i $(x',y')$ tal que $0=JF(c)((x,y)-(x',y'))$.",
+            "defensa": "Es podria intentar aplicar el teorema del valor mitjà separadament a les dues components. Això dona punts intermedis possiblement diferents: un valor $\\alpha$ entre $y$ i $y'$ i un valor $\\beta$ entre $x$ i $x'$ tals que les igualtats es poden escriure mitjançant $JF(\\beta,\\alpha)$. Aquest punt pertany al rectangle determinat pels extrems, però no necessàriament al segment que els uneix. No hi ha, en general, un teorema del valor mitjà per a funcions vectorials que proporcioni un únic punt $c$ del segment amb la igualtat matricial afirmada. La defensa del pas no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'aplica a la funció vectorial $F:\\mathbb{R}^2\\to\\mathbb{R}^2$ una versió falsa del teorema del valor mitjà. El teorema citat al curs només dona aquesta igualtat amb un únic punt intermedi per a funcions de valors reals. Encara que la conclusió d'injectivitat és certa, cal obtenir-la a partir de la fita del fragment 1: $|x-x'|\\le k|y-y'|\\le k^2|x-x'|$; com que $k^2<1$, resulta $x=x'$ i després $y=y'$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 37877,
+              "input_tokens": 6842,
+              "output_tokens": 4557,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8886,
+              "input_tokens": 4931,
+              "output_tokens": 964,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema del valor mitjà per a $F$, hi ha $c$ al segment tal que $F(x,y)-F(x',y')=JF(c)(x-x',y-y')^T$.",
+                "defensa": "Si aquesta igualtat fos vàlida, com que $F(x,y)=F(x',y')$ i $JF(c)$ és invertible perquè $\\det JF(c)>0$, se seguiria correctament que $(x-x',y-y')=(0,0)$. A més, la injectivitat sí que es pot demostrar amb les equacions del fragment 1: $|x-x'|\\leq k|y-y'|\\leq k^2|x-x'|$, i $k^2<1$ obliga $x=x'$ i després $y=y'$. Tanmateix, el teorema del valor mitjà escalar no proporciona, per a una funció vectorial $F:\\mathbb{R}^2\\to\\mathbb{R}^2$, un únic punt $c$ que satisfaci aquesta identitat vectorial. Per tant, la defensa del pas tal com està escrit no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica a $F$ una versió falsa del teorema del valor mitjà. El teorema citat al curs és per a funcions amb valors reals; aplicat separadament a les dues components podria donar punts intermedis diferents, no necessàriament un mateix $c$. Així, la identitat amb $JF(c)$ no està justificada i l'argument d'injectivitat escrit no és vàlid, encara que la conclusió sigui certa i es pugui obtenir directament a partir del fragment 1 mitjançant la fita amb $k^2<1$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Pel teorema del valor mitjà per a $F$, hi ha $c$ al segment») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30672,
+              "input_tokens": 6958,
+              "output_tokens": 3223,
+              "cached_tokens": 6672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5527,
+              "input_tokens": 4948,
+              "output_tokens": 591,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "per tant, pel teorema de la funció inversa, $F$ és bijectiva.",
+                "defensa": "El que precedeix demostra correctament que $F$ és injectiva, i la part anterior prova que $\\det JF\\neq 0$ arreu. Aplicat a cada punt, el teorema de la funció inversa només dona inverses locals i que la imatge és oberta; no assegura que la imatge sigui tot $\\mathbb{R}^2$. En aquest cas concret $F$ sí que és exhaustiva, però cal demostrar-ho separadament, per exemple mitjançant el teorema del punt fix aplicat a $x\\mapsto u-f(v-f(x))$. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La injectivitat i la no-anul·lació del determinant jacobià no impliquen, pel teorema de la funció inversa, l'exhaustivitat global. Per concloure que $F$ és bijectiva falta provar que tot $(u,v)\\in\\mathbb{R}^2$ té una antiimatge."
+              }
+            ],
+            "discrepancies": [
+              "l'error («pel teorema de la funció inversa, $F$ és bijectiva») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23848,
+              "input_tokens": 6956,
+              "output_tokens": 2867,
+              "cached_tokens": 6672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 12348,
+              "input_tokens": 4948,
+              "output_tokens": 1320,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema del valor mitjà aplicat a $F$, existeix un punt $c$ del segment entre $(x,y)$ i $(x',y')$ tal que $0=JF(c)((x,y)-(x',y'))$.",
+                "defensa": "Es podria intentar aplicar el teorema del valor mitjà separadament a les dues components. Això dona punts intermedis possiblement diferents: un valor $\\alpha$ entre $y$ i $y'$ i un valor $\\beta$ entre $x$ i $x'$ tals que les igualtats es poden escriure mitjançant $JF(\\beta,\\alpha)$. Aquest punt pertany al rectangle determinat pels extrems, però no necessàriament al segment que els uneix. No hi ha, en general, un teorema del valor mitjà per a funcions vectorials que proporcioni un únic punt $c$ del segment amb la igualtat matricial afirmada. La defensa del pas no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'aplica a la funció vectorial $F:\\mathbb{R}^2\\to\\mathbb{R}^2$ una versió falsa del teorema del valor mitjà. El teorema citat al curs només dona aquesta igualtat amb un únic punt intermedi per a funcions de valors reals. Encara que la conclusió d'injectivitat és certa, cal obtenir-la a partir de la fita del fragment 1: $|x-x'|\\le k|y-y'|\\le k^2|x-x'|$; com que $k^2<1$, resulta $x=x'$ i després $y=y'$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Exhaustivitat",
+      "pas": "exhaustivitat",
+      "fragments": [
+        "Fixem $(u,v)\\in\\mathbb{R}^2$. El sistema $F(x,y)=(u,v)$ equival a $y=v-f(x)$ i $x=u-f(v-f(x))$, de manera que definim $\\varphi(x)=u-f(v-f(x))$.",
+        "Per la regla de la cadena, $\\varphi'(x)=f'(v-f(x))f'(x)$ i, per tant, $|\\varphi'(x)|\\leq k^2<1$. Aplicant el teorema del valor mitjà, $|\\varphi(x)-\\varphi(z)|\\leq k^2|x-z|$ per a tot $x,z\\in\\mathbb{R}$; si $k=0$, aquesta desigualtat també permet prendre qualsevol constant de contracció entre $0$ i $1$.",
+        "Com que $\\mathbb{R}$ és complet, el teorema del punt fix garanteix l'existència d'un únic $x^*\\in\\mathbb{R}$ tal que $\\varphi(x^*)=x^*$. Prenent $y^*=v-f(x^*)$, tenim $x^*+f(y^*)=u$ i $y^*+f(x^*)=v$; per tant, $F(x^*,y^*)=(u,v)$ i $F$ és exhaustiva."
+      ]
+    },
+    {
+      "titol": "La inversa global és $\\mathcal{C}^1$",
+      "pas": "regularitat_inversa",
+      "fragments": [
+        "Per la injectivitat i l'exhaustivitat demostrades, $F:\\mathbb{R}^2\\to\\mathbb{R}^2$ és bijectiva. Donat $(u_0,v_0)=F(a)$, tenim $F\\in\\mathcal{C}^1$ i $\\det JF(a)>0$, de manera que el teorema de la funció inversa proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ on $F|_U$ té una inversa de classe $\\mathcal{C}^1$.",
+        "Com que $F$ és globalment injectiva, aquesta inversa local coincideix amb la restricció de la inversa global $F^{-1}$ a $V$. Això val al voltant de qualsevol punt de $\\mathbb{R}^2$; per tant, $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i $F$ és un difeomorfisme $\\mathcal{C}^1$ de $\\mathbb{R}^2$ en $\\mathbb{R}^2$."
+      ],
+      "fragments_errats": [
+        "Per la injectivitat i l'exhaustivitat demostrades, $F:\\mathbb{R}^2\\to\\mathbb{R}^2$ és bijectiva. Donat $(u_0,v_0)=F(a)$, tenim $F\\in\\mathcal{C}^1$ i $\\det JF(a)>0$, de manera que el teorema de la funció inversa proporciona oberts $U\\ni a$ i $V=F(U)\\ni(u_0,v_0)$ on $F|_U$ té una inversa de classe $\\mathcal{C}^1$.",
+        "Per comprovar la regularitat de la inversa global, n'hi ha prou que aquesta inversa local i $F^{-1}$ coincideixin en el punt $(u_0,v_0)$. Això val al voltant de qualsevol punt de $\\mathbb{R}^2$; per tant, $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ i $F$ és un difeomorfisme $\\mathcal{C}^1$ de $\\mathbb{R}^2$ en $\\mathbb{R}^2$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 9,
+        "cita": "Per comprovar la regularitat de la inversa global, n'hi ha prou que aquesta inversa local i $F^{-1}$ coincideixin en el punt $(u_0,v_0)$.",
+        "inici": 0,
+        "fi": 137,
+        "tipus": "logica",
+        "explicacio": "Coincidir amb una funció $\\mathcal{C}^1$ només en un punt no permet transferir-ne la regularitat: per exemple, $h(t)=|t|$ coincideix amb la funció constant zero a $t=0$, però no és diferenciable en aquest punt. Cal provar que la inversa local i $F^{-1}$ coincideixen en tot l'obert $V$, fet que sí que se segueix de la injectivitat global de $F$.",
+        "correccio": "Ha de dir que, per la injectivitat global de $F$, la inversa local coincideix amb la restricció de $F^{-1}$ a tot l'obert $V$; així $F^{-1}$ és $\\mathcal{C}^1$ en un entorn de $(u_0,v_0)$.",
+        "pista": "Què cal conèixer d'una funció al voltant d'un punt per saber si hi és derivable?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió final és correcta, però la justificació de la regularitat de la inversa global confon la coincidència en un sol punt amb la coincidència en un entorn. Cal indicar que, per la injectivitat global, la inversa local coincideix amb la restricció de $F^{-1}$ a tot l'obert $V$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per comprovar la regularitat de la inversa global, n'hi ha prou que aquesta inversa local i $F^{-1}$ coincideixin en el punt $(u_0,v_0)$.",
+            "defensa": "En aquest cas concret, la bijectivitat global de $F$ permet demostrar més: per a tot $q\\in V$, la inversa local dona un punt $p\\in U$ amb $F(p)=q$, i la unicitat de l'antiimatge implica $F^{-1}(q)=p$. Per tant, la inversa local i la global coincideixen en tot $V$. Tanmateix, la coincidència només en el punt $(u_0,v_0)$ no seria suficient per deduir que $F^{-1}$ és $\\mathcal{C}^1$ en un entorn. La defensa no aguanta tal com està formulat el criteri escrit.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Per demostrar regularitat local cal que $F^{-1}$ coincideixi amb la inversa local en un entorn del punt, concretament en tot $V$, i no només en el punt. Aquesta coincidència en $V$ se segueix de la injectivitat global de $F$, però el text no dona aquest argument i afirma un criteri fals. Un cop establerta la coincidència en tot $V$, la conclusió que $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 29296,
+              "input_tokens": 6852,
+              "output_tokens": 3437,
+              "cached_tokens": 6672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8358,
+              "input_tokens": 5517,
+              "output_tokens": 943,
+              "cached_tokens": 4485
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per comprovar la regularitat de la inversa global, n'hi ha prou que aquesta inversa local i $F^{-1}$ coincideixin en el punt $(u_0,v_0)$.",
+                "defensa": "En aquest cas concret, la bijectivitat global de $F$ permet demostrar més: per a tot $q\\in V$, la inversa local dona un punt $p\\in U$ amb $F(p)=q$, i la unicitat de l'antiimatge implica $F^{-1}(q)=p$. Per tant, la inversa local i la global coincideixen en tot $V$. Tanmateix, la coincidència només en el punt $(u_0,v_0)$ no seria suficient per deduir que $F^{-1}$ és $\\mathcal{C}^1$ en un entorn. La defensa no aguanta tal com està formulat el criteri escrit.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Per demostrar regularitat local cal que $F^{-1}$ coincideixi amb la inversa local en un entorn del punt, concretament en tot $V$, i no només en el punt. Aquesta coincidència en $V$ se segueix de la injectivitat global de $F$, però el text no dona aquest argument i afirma un criteri fals. Un cop establerta la coincidència en tot $V$, la conclusió que $F^{-1}\\in\\mathcal{C}^1(\\mathbb{R}^2)$ sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és completa i correcta. Justifica la regularitat i la no-anul·lació del determinant jacobià, demostra la injectivitat mitjançant el teorema del valor mitjà, estableix l'exhaustivitat amb el teorema del punt fix i aplica adequadament el teorema de la funció inversa per concloure que la inversa global és de classe \\(\\mathcal{C}^1\\).",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8677,
+          "input_tokens": 4105,
+          "output_tokens": 1324,
+          "cached_tokens": 4102
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2173,
+          "input_tokens": 4827,
+          "output_tokens": 199,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428372.989677
+}

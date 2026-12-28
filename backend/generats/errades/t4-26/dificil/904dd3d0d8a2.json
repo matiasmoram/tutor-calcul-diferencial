@@ -1,0 +1,112 @@
+{
+  "id": "904dd3d0d8a2",
+  "exercici": "t4-26",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Plantejar el sistema com Φ=0",
+      "pas": "plantejar",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^3\\to\\mathbb{R}^2$ per $\\Phi(x,u,v)=(xe^u+ue^v,\\,xe^v+ve^u)$, considerant $x$ com a variable independent i $(u,v)$ com les variables que volem expressar en funció de $x$. Com que les seves components són sumes i productes de polinomis i exponencials, $\\Phi$ és de classe $\\mathcal{C}^\\infty$.",
+        "En el punt determinat per les condicions inicials tenim $\\Phi(-1,1,1)=(-e+e,\\,-e+e)=(0,0)$. Per tant, $(-1,1,1)$ és una solució del sistema $\\Phi(x,u,v)=0$."
+      ],
+      "fragments_errats": [
+        "Definim $\\Phi:\\mathbb{R}^3\\to\\mathbb{R}^2$ per $\\Phi(x,u,v)=(xe^u+ue^v,\\,xe^v+ve^u)$. Com que el sistema té dues equacions i tres incògnites, sempre determina localment dues de les incògnites en funció de la tercera; prenem $x$ com a variable independent i $(u,v)$ com les variables que volem expressar en funció de $x$. Com que les components de $\\Phi$ són sumes i productes de polinomis i exponencials, $\\Phi$ és de classe $\\mathcal{C}^\\infty$.",
+        "En el punt determinat per les condicions inicials tenim $\\Phi(-1,1,1)=(-e+e,\\,-e+e)=(0,0)$. Per tant, $(-1,1,1)$ és una solució del sistema $\\Phi(x,u,v)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "sempre determina localment dues de les incògnites en funció de la tercera",
+        "inici": 142,
+        "fi": 215,
+        "tipus": "logica",
+        "explicacio": "Comptar equacions i incògnites no és suficient: cal que el determinant respecte de les variables que es volen aïllar sigui no nul en el punt. Per exemple, el sistema $x-u=0$, $x^2-u^2=0$ té dues equacions i tres incògnites $(x,u,v)$, però no determina $v$ en funció de $x$: són solucions tots els punts $(x,x,v)$ amb $v\\in\\mathbb{R}$.",
+        "correccio": "Cal dir només que volem expressar $(u,v)$ en funció de $x$; que sigui possible prop del punt es dedueix del teorema de la funció implícita un cop comprovat que $\\det\\frac{\\partial\\Phi}{\\partial(u,v)}\\neq0$.",
+        "pista": "Què demana el teorema de la funció implícita per poder expressar unes variables en funció de les altres?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "sempre determina localment dues de les incògnites en funció de la tercera",
+            "gravetat": "error",
+            "explicacio": "Comptar equacions i incògnites no és suficient: cal que el determinant respecte de les variables que es volen aïllar sigui no nul en el punt. Per exemple, el sistema $x-u=0$, $x^2-u^2=0$ té dues equacions i tres incògnites $(x,u,v)$, però no determina $v$ en funció de $x$: són solucions tots els punts $(x,x,v)$ amb $v\\in\\mathbb{R}$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Determinant respecte de (u,v)",
+      "pas": "jacobiana",
+      "fragments": [
+        "La matriu jacobiana de $\\Phi$ respecte de les variables $(u,v)$ és $\\frac{\\partial\\Phi}{\\partial(u,v)}(x,u,v)=\\begin{pmatrix}xe^u+e^v&ue^v\\\\ve^u&xe^v+e^u\\end{pmatrix}$. En efecte, per exemple, $\\frac{\\partial}{\\partial u}(xe^u+ue^v)=xe^u+e^v$ i $\\frac{\\partial}{\\partial v}(xe^u+ue^v)=ue^v$.",
+        "Avaluant-la en $(-1,1,1)$ obtenim $\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}$, i el seu determinant és $0\\cdot0-e\\cdot e=-e^2\\neq0$.",
+        "Pel teorema de la funció implícita, existeixen un entorn obert $U\\subseteq\\mathbb{R}$ de $-1$ i una funció $(u,v):U\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$, i per tant de classe $\\mathcal{C}^1$, tal que $(u(-1),v(-1))=(1,1)$ i $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in U$. Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $U$."
+      ],
+      "fragments_errats": [
+        "La matriu jacobiana de $\\Phi$ respecte de les variables $(u,v)$ és $\\frac{\\partial\\Phi}{\\partial(u,v)}(x,u,v)=\\begin{pmatrix}xe^u+e^v&ue^v\\\\ve^u&xe^v+e^u\\end{pmatrix}$. En efecte, per exemple, $\\frac{\\partial}{\\partial u}(xe^u+ue^v)=xe^u+e^v$ i $\\frac{\\partial}{\\partial v}(xe^u+ue^v)=ue^v$.",
+        "En el punt $(-1,1,1)$ es té $\\frac{\\partial\\Phi_1}{\\partial v}=e\\neq0$ i $\\frac{\\partial\\Phi_2}{\\partial u}=e\\neq0$. Així, podem aïllar $v$ de la primera equació i $u$ de la segona, i per tant $u$ i $v$ queden determinades com a funcions de $x$ prop de $x=-1$.",
+        "Aplicant el teorema de la funció implícita a cada equació, obtenim, doncs, un entorn obert $U\\subseteq\\mathbb{R}$ de $-1$ i una funció $(u,v):U\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^\\infty$, i per tant de classe $\\mathcal{C}^1$, tal que $(u(-1),v(-1))=(1,1)$ i $\\Phi(x,u(x),v(x))=(0,0)$ per a tot $x\\in U$. Així, $u$ i $v$ satisfan les dues equacions de l'enunciat en tot $U$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "podem aïllar $v$ de la primera equació i $u$ de la segona, i per tant $u$ i $v$ queden determinades com a funcions de $x$",
+        "inici": 123,
+        "fi": 244,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La primera equació dona $v$ en funció de $(x,u)$ i la segona dona $u$ en funció de $(x,v)$; això no determina totes dues en funció de $x$. Per exemple, el sistema $x+u+v=0$, $x+u+v=0$ també té no nul·les la derivada de la primera equació respecte de $v$ i la de la segona respecte de $u$, però per a $x=0$ en són solucions tots els punts $(0,u,-u)$.",
+        "correccio": "Cal aplicar el teorema al sistema sencer i comprovar el determinant respecte de $(u,v)$: $\\det\\frac{\\partial\\Phi}{\\partial(u,v)}(-1,1,1)=\\det\\begin{pmatrix}0&e\\\\e&0\\end{pmatrix}=-e^2\\neq0$.",
+        "pista": "En aïllar $v$ de la primera equació, de quines variables depèn el resultat?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "podem aïllar $v$ de la primera equació i $u$ de la segona, i per tant $u$ i $v$ queden determinades com a funcions de $x$",
+            "gravetat": "error",
+            "explicacio": "La primera equació dona $v$ en funció de $(x,u)$ i la segona dona $u$ en funció de $(x,v)$; això no determina totes dues en funció de $x$. Per exemple, el sistema $x+u+v=0$, $x+u+v=0$ també té no nul·les la derivada de la primera equació respecte de $v$ i la de la segona respecte de $u$, però per a $x=0$ en són solucions tots els punts $(0,u,-u)$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: defineix adequadament \\(\\Phi\\), comprova que és de classe \\(\\mathcal{C}^\\infty\\) i que \\(\\Phi(-1,1,1)=0\\), calcula correctament la jacobiana respecte de \\((u,v)\\), verifica que el seu determinant és \\(-e^2\\neq 0\\) i aplica el teorema de la funció implícita amb totes les hipòtesis necessàries.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3976,
+          "input_tokens": 2626,
+          "output_tokens": 582,
+          "cached_tokens": 2623
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1778,
+          "input_tokens": 2961,
+          "output_tokens": 129,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428534.3840415
+}

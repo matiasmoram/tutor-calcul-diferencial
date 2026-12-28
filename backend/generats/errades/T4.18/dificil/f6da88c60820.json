@@ -1,0 +1,302 @@
+{
+  "id": "f6da88c60820",
+  "exercici": "T4.18",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $G\\subseteq\\mathbb{R}^{n+m}$ un obert, $r\\geq 1$, $\\Phi:G\\to\\mathbb{R}^m$ una aplicació de classe $\\mathcal{C}^r$ i $(a,b)\\in G$ tals que $\\operatorname{rang}(D\\Phi(a,b))=m$.",
+        "Aleshores existeixen oberts $U,V\\subseteq\\mathbb{R}^{n+m}$, amb $(a,b)\\in U\\subseteq G$, i un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U$ tal que $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V$; és a dir, $\\Phi\\circ g$ és la projecció $\\widetilde\\Phi(u,v)=v$."
+      ],
+      "fragments_errats": [
+        "Siguin $G\\subseteq\\mathbb{R}^{n+m}$ un obert, $r\\geq 1$, $\\Phi:G\\to\\mathbb{R}^m$ una aplicació de classe $\\mathcal{C}^r$ i $(a,b)\\in G$ tals que $\\operatorname{rang}(D\\Phi(a,b))=m$.",
+        "Aleshores, per a tot obert $U$ amb $(a,b)\\in U\\subseteq G$, existeixen un obert $V\\subseteq\\mathbb{R}^{n+m}$ i un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U$ tal que $(\\Phi\\circ g)(u,v)=v$ per a tot $(u,v)\\in V$; és a dir, $\\Phi\\circ g$ és la projecció $\\widetilde\\Phi(u,v)=v$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "per a tot obert $U$ amb $(a,b)\\in U\\subseteq G$",
+        "inici": 11,
+        "fi": 58,
+        "tipus": "quantificador",
+        "explicacio": "El teorema és local: només assegura que hi ha algun obert $U$ que serveix. Per exemple, amb $n=m=1$, $G=\\mathbb{R}^2$, $\\Phi(x,y)=y^2$ i $(a,b)=(0,1)$, tenim $D\\Phi(0,1)=(0\\ \\ 2)$, de rang $1$. Si per a $U=\\mathbb{R}^2$ hi hagués un difeomorfisme $g:V\\to\\mathbb{R}^2$ amb $(\\Phi\\circ g)(u,v)=v$, la regla de la cadena donaria $D\\Phi(g(u,v))\\,Dg(u,v)=(0\\ \\ 1)$ en tot punt de $V$; però en el punt on $g(u,v)=(0,0)$ el producte és nul, perquè $D\\Phi(0,0)=(0\\ \\ 0)$.",
+        "correccio": "Els apunts afirmen que existeixen oberts $U,V\\subseteq\\mathbb{R}^{n+m}$, amb $(a,b)\\in U\\subseteq G$, i un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U$ amb $(\\Phi\\circ g)(u,v)=v$, no que això passi per a qualsevol obert $U$.",
+        "pista": "Quin teorema proporciona l'obert $U$ en la demostració, i què se'n sap, d'aquest obert?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "per a tot obert $U$ amb $(a,b)\\in U\\subseteq G$",
+            "gravetat": "error",
+            "explicacio": "El teorema és local: només assegura que hi ha algun obert $U$ que serveix. Per exemple, amb $n=m=1$, $G=\\mathbb{R}^2$, $\\Phi(x,y)=y^2$ i $(a,b)=(0,1)$, tenim $D\\Phi(0,1)=(0\\ \\ 2)$, de rang $1$. Si per a $U=\\mathbb{R}^2$ hi hagués un difeomorfisme $g:V\\to\\mathbb{R}^2$ amb $(\\Phi\\circ g)(u,v)=v$, la regla de la cadena donaria $D\\Phi(g(u,v))\\,Dg(u,v)=(0\\ \\ 1)$ en tot punt de $V$; però en el punt on $g(u,v)=(0,0)$ el producte és nul, perquè $D\\Phi(0,0)=(0\\ \\ 0)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Suposem primer que, escrivint les variables com $(x,y)\\in\\mathbb{R}^n\\times\\mathbb{R}^m$, es compleix $\\det D_y\\Phi(a,b)=\\det\\left(\\frac{\\partial\\Phi_i}{\\partial y_j}(a,b)\\right)_{i,j=1}^m\\neq 0$. Definim $f:G\\to\\mathbb{R}^{n+m}$ per $f(x,y)=(x,\\Phi(x,y))$.",
+        "La seva diferencial en $(a,b)$ és $Df(a,b)=\\begin{pmatrix}I_n&0\\\\ D_x\\Phi(a,b)&D_y\\Phi(a,b)\\end{pmatrix}$ i, per tant, $\\det Df(a,b)=\\det D_y\\Phi(a,b)\\neq 0$. Pel teorema de la funció inversa, existeixen oberts $U\\subseteq G$ i $V$, amb $(a,b)\\in U$, tals que $f|_U:U\\to V$ és un $\\mathcal{C}^r$-difeomorfisme; així ha quedat establerta la inversibilitat local necessària."
+      ]
+    },
+    {
+      "titol": "Construcció local",
+      "pas": "",
+      "fragments": [
+        "Prenem $g=(f|_U)^{-1}:V\\to U$. Si $g(u,v)=(x,y)$, de $f(x,y)=(u,v)$ i de la definició de $f$ obtenim $x=u$; per tant, podem escriure $g(u,v)=(u,h(u,v))$.",
+        "Com que $f(g(u,v))=(u,v)$, la segona component d'aquesta igualtat dona $\\Phi(u,h(u,v))=v$. En conseqüència, $(\\Phi\\circ g)(u,v)=v$, i queda establert el teorema en el cas en què el menor corresponent a les darreres $m$ variables és no nul."
+      ],
+      "fragments_errats": [
+        "Prenem $g=(f|_U)^{-1}:V\\to U$. Si $g(u,v)=(x,y)$, de $f(x,y)=(u,v)$ i de la definició de $f$ obtenim $x=u$; per tant, podem escriure $g(u,v)=(u,h(v))$.",
+        "Com que $f(g(u,v))=(u,v)$, la segona component d'aquesta igualtat dona $\\Phi(u,h(v))=v$. En conseqüència, $(\\Phi\\circ g)(u,v)=v$, i queda establert el teorema en el cas en què el menor corresponent a les darreres $m$ variables és no nul."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "podem escriure $g(u,v)=(u,h(v))$",
+        "inici": 118,
+        "fi": 150,
+        "tipus": "conclusio",
+        "explicacio": "De $x=u$ només es dedueix la forma triangular de $g$; la segona component encara pot dependre de totes dues variables. Per exemple, si $\\Phi(x,y)=y-x$, aleshores $f(x,y)=(x,y-x)$ i $g(u,v)=(u,u+v)$, de manera que la segona component depèn de $u$.",
+        "correccio": "Els apunts conclouen que $g(u,v)=(u,h(u,v))$ i, en conseqüència, que $\\Phi(u,h(u,v))=v$.",
+        "pista": "Escriu la igualtat $f(g(u,v))=(u,v)$ component a component: què en resulta per a cada component de $g$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La construcció de la inversa local és adequada, però s'elimina injustificadament la dependència de la segona component respecte de $u$. Corregint $h(v)$ per $h(u,v)$, la demostració queda vàlida.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "per tant, podem escriure $g(u,v)=(u,h(v))$.",
+            "defensa": "De $f(x,y)=(u,v)$ sí que se'n dedueix $x=u$, però això no implica que $y$ depengui només de $v$: en general depèn tant de $u$ com de $v$. Per exemple, si $n=m=1$ i $\\Phi(x,y)=y-x$, llavors $f(x,y)=(x,y-x)$ i $g(u,v)=(u,u+v)$, que no es pot escriure com $(u,h(v))$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La forma correcta és $g(u,v)=(u,h(u,v))$. El fet que la primera component de la inversa sigui $u$ no elimina la possible dependència de la segona component respecte de $u$."
+          },
+          {
+            "fragment": 2,
+            "cita": "la segona component d'aquesta igualtat dona $\\Phi(u,h(v))=v$.",
+            "defensa": "Si s'acceptés la representació anterior $g(u,v)=(u,h(v))$, aleshores la segona component de $f(g(u,v))=(u,v)$ donaria efectivament $\\Phi(u,h(v))=v$. Per tant, la deducció és formalment correcta sota l'afirmació anterior, però n'hereta la representació errònia. La defensa aguanta només condicionada a aquell error.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La igualtat hauria de ser $\\Phi(u,h(u,v))=v$. Tanmateix, la conclusió posterior $(\\Phi\\circ g)(u,v)=v$ sí que és correcta, perquè se segueix directament de la segona component de $f\\circ g=\\operatorname{id}_V$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 12423,
+              "input_tokens": 4808,
+              "output_tokens": 1384,
+              "cached_tokens": 4645
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3656,
+              "input_tokens": 3037,
+              "output_tokens": 428,
+              "cached_tokens": 2319
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "el difeomorfisme $g$ preserva el volum",
+                "defensa": "De $f\\circ g=\\operatorname{id}$ només es dedueix que $Dg=(Df\\circ g)^{-1}$, no que $|\\det Dg|=1$. Per exemple, si $n=m=1$ i $\\Phi(x,y)=2y$, aleshores $f(x,y)=(x,2y)$ i $g(u,v)=(u,v/2)$, de manera que $\\det Dg=1/2$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No hi ha cap hipòtesi que impliqui que $g$ preservi el volum. En general, $|\\det Dg(u,v)|=1/|\\det Df(g(u,v))|$, que no té per què valer $1$. Aquesta afirmació és falsa i, a més, no és necessària per demostrar el teorema."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3412,
+              "input_tokens": 1664,
+              "output_tokens": 153,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de deduir \\((\\Phi\\circ g)(u,v)=v\\) a partir de la segona component de \\(f\\circ g=\\operatorname{id}\\). Afirmar que \\(g\\) preserva el volum no és necessari ni es desprèn d'aquesta igualtat, de manera que és un afegit molt forçat.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («el difeomorfisme $g$ preserva el volum») és artificial: El pas només havia de deduir \\((\\Phi\\circ g)(u,v)=v\\) a partir de la segona component de \\(f\\circ g=\\operatorname{id}\\). Afirmar que \\(g\\) preserva el volum no és necessari ni es desprèn d'aquesta igualtat, de manera que és un afegit molt forçat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 7447,
+              "input_tokens": 4981,
+              "output_tokens": 769,
+              "cached_tokens": 4645
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5618,
+              "input_tokens": 3018,
+              "output_tokens": 636,
+              "cached_tokens": 2319
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "En conseqüència, $\\Phi(u,v)=v$",
+                "defensa": "De $g(u,v)=(u,h(u,v))$ i $\\Phi(u,h(u,v))=v$ només es dedueix $(\\Phi\\circ g)(u,v)=v$. No es pot substituir $h(u,v)$ per $v$. Per exemple, si $\\Phi(x,y)=2y$, aleshores $g(u,v)=(u,v/2)$ i $\\Phi(u,h(u,v))=v$, però $\\Phi(u,v)=2v$, que en general no és $v$. A més, $V$ no ha de ser un subconjunt de $G$, de manera que $\\Phi(u,v)$ ni tan sols ha d'estar definida per a $(u,v)\\in V$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conseqüència escrita és falsa: la igualtat anterior estableix $\\Phi(g(u,v))=\\Phi(u,h(u,v))=v$, no pas $\\Phi(u,v)=v$. Cal escriure $(\\Phi\\circ g)(u,v)=v$. Malgrat aquesta frase errònia, la igualtat immediatament anterior sí que demostra la conclusió del teorema en aquest cas."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3797,
+              "input_tokens": 1648,
+              "output_tokens": 321,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de reformular \\(\\Phi(u,h(u,v))=v\\) com \\((\\Phi\\circ g)(u,v)=v\\). És força plausible que un alumne confongui les coordenades d'entrada de \\(g\\) amb les de sortida i ometi la composició, tot i que el canvi es veu immediatament comparant les dues fórmules.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$\\Phi(u,v)=v$, i queda establert el teorema») es veu sense entendre el pas: El pas havia de reformular \\(\\Phi(u,h(u,v))=v\\) com \\((\\Phi\\circ g)(u,v)=v\\). És força plausible que un alumne confongui les coordenades d'entrada de \\(g\\) amb les de sortida i ometi la composició, tot i que el canvi es veu immediatament comparant les dues fórmules. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 23255,
+              "input_tokens": 4959,
+              "output_tokens": 2356,
+              "cached_tokens": 4645
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6407,
+              "input_tokens": 3021,
+              "output_tokens": 832,
+              "cached_tokens": 2319
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "per tant, podem escriure $g(u,v)=(u,h(v))$.",
+                "defensa": "De $f(x,y)=(u,v)$ sí que se'n dedueix $x=u$, però això no implica que $y$ depengui només de $v$: en general depèn tant de $u$ com de $v$. Per exemple, si $n=m=1$ i $\\Phi(x,y)=y-x$, llavors $f(x,y)=(x,y-x)$ i $g(u,v)=(u,u+v)$, que no es pot escriure com $(u,h(v))$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La forma correcta és $g(u,v)=(u,h(u,v))$. El fet que la primera component de la inversa sigui $u$ no elimina la possible dependència de la segona component respecte de $u$."
+              },
+              {
+                "fragment": 2,
+                "cita": "la segona component d'aquesta igualtat dona $\\Phi(u,h(v))=v$.",
+                "defensa": "Si s'acceptés la representació anterior $g(u,v)=(u,h(v))$, aleshores la segona component de $f(g(u,v))=(u,v)$ donaria efectivament $\\Phi(u,h(v))=v$. Per tant, la deducció és formalment correcta sota l'afirmació anterior, però n'hereta la representació errònia. La defensa aguanta només condicionada a aquell error.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La igualtat hauria de ser $\\Phi(u,h(u,v))=v$. Tanmateix, la conclusió posterior $(\\Phi\\circ g)(u,v)=v$ sí que és correcta, perquè se segueix directament de la segona component de $f\\circ g=\\operatorname{id}_V$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3186,
+              "input_tokens": 1651,
+              "output_tokens": 205,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas identifica la forma de la inversa a partir de la primera component; un alumne pot concloure erròniament que la segona component només depèn de $v$, oblidant que resoldre $\\Phi(u,y)=v$ fa que $y$ depengui en general tant de $u$ com de $v$. És un error força natural en aquest punt.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas general",
+      "pas": "",
+      "fragments": [
+        "En general, la condició $\\operatorname{rang}(D\\Phi(a,b))=m$ garanteix que existeixen índexs diferents $k_1,\\ldots,k_m\\in\\{1,\\ldots,n+m\\}$ tals que $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial z_{k_j}}(a,b)\\right)_{i,j=1}^m\\neq 0$, on $z=(x,y)$.",
+        "Triem una permutació lineal $p:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ tal que $Dp\\,e_{n+j}=e_{k_j}$ per a $j=1,\\ldots,m$, i posem $c=p^{-1}(a,b)$. Aleshores les darreres $m$ columnes de $D(\\Phi\\circ p)(c)=D\\Phi(a,b)Dp$ són les columnes $k_1,\\ldots,k_m$ de $D\\Phi(a,b)$, de manera que el seu menor corresponent té determinant no nul.",
+        "Aplicat el cas anterior a $\\Phi\\circ p$ sobre l'obert $p^{-1}(G)$, obtenim un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U'$ tal que $((\\Phi\\circ p)\\circ g)(u,v)=v$. Com que $p\\circ g:V\\to p(U')\\subseteq G$ també és un $\\mathcal{C}^r$-difeomorfisme i $(\\Phi\\circ(p\\circ g))(u,v)=v$, queda establert el resultat en el cas general."
+      ],
+      "fragments_errats": [
+        "En general, la condició $\\operatorname{rang}(D\\Phi(a,b))=m$ garanteix que existeixen índexs diferents $k_1,\\ldots,k_m\\in\\{1,\\ldots,n+m\\}$ tals que $\\det\\left(\\frac{\\partial\\Phi_i}{\\partial z_{k_j}}(a,b)\\right)_{i,j=1}^m\\neq 0$, on $z=(x,y)$.",
+        "Triem una aplicació lineal $p:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ tal que $Dp\\,e_{n+j}=e_{k_j}$ per a $j=1,\\ldots,m$, i posem $c=p^{-1}(a,b)$. Aleshores les darreres $m$ columnes de $D(\\Phi\\circ p)(c)=D\\Phi(a,b)Dp$ són les columnes $k_1,\\ldots,k_m$ de $D\\Phi(a,b)$, de manera que el seu menor corresponent té determinant no nul.",
+        "Aplicat el cas anterior a $\\Phi\\circ p$ sobre l'obert $p^{-1}(G)$, obtenim un $\\mathcal{C}^r$-difeomorfisme $g:V\\to U'$ tal que $((\\Phi\\circ p)\\circ g)(u,v)=v$. Com que $p\\circ g:V\\to p(U')\\subseteq G$ també és un $\\mathcal{C}^r$-difeomorfisme i $(\\Phi\\circ(p\\circ g))(u,v)=v$, queda establert el resultat en el cas general."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "Triem una aplicació lineal $p:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ tal que $Dp\\,e_{n+j}=e_{k_j}$ per a $j=1,\\ldots,m$, i posem $c=p^{-1}(a,b)$",
+        "inici": 0,
+        "fi": 142,
+        "tipus": "hipotesi",
+        "explicacio": "La condició imposada només a les darreres $m$ imatges de la base no implica que una aplicació lineal sigui invertible. Per exemple, si $n=m=1$ i $k_1=2$, l'aplicació $p(x,y)=(0,y)$ satisfà $Dp\\,e_2=e_2$, però és singular; per tant, $p^{-1}(a,b)$ pot no definir cap punt i $p\\circ g$ no és necessàriament un difeomorfisme.",
+        "correccio": "Els apunts trien una permutació lineal $p$, que és invertible i envia ordenadament les darreres $m$ direccions coordenades a les direccions $k_1,\\ldots,k_m$.",
+        "pista": "Quines propietats de $p$ es fan servir en definir $c$ i, més endavant, en compondre $p\\circ g$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Triem una aplicació lineal $p:\\mathbb{R}^{n+m}\\to\\mathbb{R}^{n+m}$ tal que $Dp\\,e_{n+j}=e_{k_j}$ per a $j=1,\\ldots,m$, i posem $c=p^{-1}(a,b)$",
+            "gravetat": "error",
+            "explicacio": "La condició imposada només a les darreres $m$ imatges de la base no implica que una aplicació lineal sigui invertible. Per exemple, si $n=m=1$ i $k_1=2$, l'aplicació $p(x,y)=(0,y)$ satisfà $Dp\\,e_2=e_2$, però és singular; per tant, $p^{-1}(a,b)$ pot no definir cap punt i $p\\circ g$ no és necessàriament un difeomorfisme."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat és equivalent al dels apunts i la demostració és correcta. El cas del menor format per les darreres $m$ variables es dedueix rigorosament del teorema de la funció inversa, i el cas general es redueix correctament a aquest mitjançant una permutació de coordenades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 13503,
+          "input_tokens": 1907,
+          "output_tokens": 1746,
+          "cached_tokens": 1904
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5190,
+          "input_tokens": 2840,
+          "output_tokens": 363,
+          "cached_tokens": 1727
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429666.5749094
+}

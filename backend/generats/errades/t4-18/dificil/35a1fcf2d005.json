@@ -1,0 +1,176 @@
+{
+  "id": "35a1fcf2d005",
+  "exercici": "t4-18",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "El punt és solució",
+      "pas": "comprovar_punt",
+      "fragments": [
+        "Definim $\\Phi:\\mathbb{R}^4\\to\\mathbb{R}^2$ per $\\Phi(x,y,z,u)=(xz^3+y^2u^3-1,\\,2xy^3+u^2z)$. Avaluant en el punt, obtenim $\\Phi(0,1,0,1)=(0+1-1,\\,0+0)=(0,0)$; per tant, $(0,1,0,1)$ és solució del sistema."
+      ]
+    },
+    {
+      "titol": "Menor respecte de $(x,y)$",
+      "pas": "menor_xy",
+      "fragments": [
+        "La submatriu jacobiana corresponent a les variables que volem definir, és a dir, $(x,y)$, és $\\frac{\\partial\\Phi}{\\partial(x,y)}(x,y,z,u)=\\begin{pmatrix}z^3&2yu^3\\\\2y^3&6xy^2\\end{pmatrix}$. En el punt donat val $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)=\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$ i el seu determinant és $-4\\neq0$; per tant, aquest menor és invertible."
+      ]
+    },
+    {
+      "titol": "Existència de $g$",
+      "pas": "implicita",
+      "fragments": [
+        "Com que les components de $\\Phi$ són polinomis, tenim $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. A més, $\\Phi(0,1,0,1)=0$ i la matriu $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)$ és invertible, de manera que es compleixen les hipòtesis del teorema de la funció implícita.",
+        "Per aquest teorema, existeixen un entorn obert $\\Omega$ de $(z,u)=(0,1)$ i una funció $g=(g_1,g_2):\\Omega\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^{\\infty}$ tal que $g(0,1)=(0,1)$ i $\\Phi(g_1(z,u),g_2(z,u),z,u)=0$. Per tant, el sistema defineix $x=g_1(z,u)$ i $y=g_2(z,u)$ com a funcions implícites diferenciables prop de $(0,1)$."
+      ],
+      "fragments_errats": [
+        "Com que les components de $\\Phi$ són polinomis, tenim $\\Phi\\in\\mathcal{C}^{\\infty}(\\mathbb{R}^4)$. A més, $\\Phi(0,1,0,1)=0$ i la matriu $\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)$ és invertible, de manera que es compleixen les hipòtesis del teorema de la funció implícita.",
+        "Per aquest teorema, existeixen un entorn obert $\\Omega$ de $(z,u)=(0,1)$ i una funció $g=(g_1,g_2):\\Omega\\to\\mathbb{R}^2$ de classe $\\mathcal{C}^{\\infty}$ tal que $g(0,1)=(0,1)$ i $\\Phi(g_1(z,u),g_2(z,u),z,u)=0$. Per tant, $x=g_1(z,u)$ i $y=g_2(z,u)$ són les úniques solucions del sistema per a cada $(z,u)$ prop de $(0,1)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "són les úniques solucions del sistema per a cada $(z,u)$ prop de $(0,1)$",
+        "inici": 251,
+        "fi": 323,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema només assegura unicitat quan $(x,y)$ es restringeix a un entorn de $(0,1)$, no entre totes les solucions del sistema. En efecte, per a $(z,u)=(0,1)$, tant $(x,y)=(0,1)$ com $(x,y)=(0,-1)$ satisfan les dues equacions.",
+        "correccio": "Cal dir que el sistema defineix localment $x=g_1(z,u)$ i $y=g_2(z,u)$ com a funcions implícites diferenciables, amb unicitat de la solució només dins d'un entorn de $(x,y)=(0,1)$.",
+        "pista": "Repassa què diu el teorema sobre el conjunt de zeros de $\\Phi$ i en quin obert ho diu."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'aplicació del teorema de la funció implícita i l'existència d'una funció $g$ de classe $\\mathcal{C}^{\\infty}$ són correctes. Només cal restringir l'afirmació final d'unicitat a les solucions $(x,y)$ properes a $(0,1)$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $x=g_1(z,u)$ i $y=g_2(z,u)$ són les úniques solucions del sistema per a cada $(z,u)$ prop de $(0,1)$.",
+            "defensa": "El teorema de la funció implícita garanteix unicitat només entre les solucions $(x,y)$ situades en un entorn de $(0,1)$. La unicitat global afirmada no es pot defensar; de fet, per al mateix paràmetre $(z,u)=(0,1)$, el sistema es redueix a $y^2=1$ i $2xy^3=0$, i té les dues solucions $(x,y)=(0,1)$ i $(0,-1)$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'omet la localització de la unicitat en les variables $(x,y)$. El teorema només permet afirmar que, en un entorn adequat del punt complet $(0,1,0,1)$, les solucions són exactament les de la forma $(g_1(z,u),g_2(z,u),z,u)$. No afirma que $g(z,u)$ sigui l'única solució del sistema entre tots els valors possibles de $(x,y)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 43173,
+              "input_tokens": 8866,
+              "output_tokens": 4471,
+              "cached_tokens": 8699
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4793,
+              "input_tokens": 6976,
+              "output_tokens": 540,
+              "cached_tokens": 6371
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $x=g_1(z,u)$ i $y=g_2(z,u)$ són les úniques solucions del sistema per a cada $(z,u)$ prop de $(0,1)$.",
+                "defensa": "El teorema de la funció implícita garanteix unicitat només entre les solucions $(x,y)$ situades en un entorn de $(0,1)$. La unicitat global afirmada no es pot defensar; de fet, per al mateix paràmetre $(z,u)=(0,1)$, el sistema es redueix a $y^2=1$ i $2xy^3=0$, i té les dues solucions $(x,y)=(0,1)$ i $(0,-1)$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'omet la localització de la unicitat en les variables $(x,y)$. El teorema només permet afirmar que, en un entorn adequat del punt complet $(0,1,0,1)$, les solucions són exactament les de la forma $(g_1(z,u),g_2(z,u),z,u)$. No afirma que $g(z,u)$ sigui l'única solució del sistema entre tots els valors possibles de $(x,y)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2721,
+              "input_tokens": 1653,
+              "output_tokens": 160,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplicava el teorema de la funció implícita per concloure existència i unicitat local de $(x,y)$ prop de $(0,1)$. És molt típic que un alumne ometi aquesta restricció local i afirmi erròniament unicitat entre totes les solucions per a cada $(z,u)$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Diferencial de $g$ al punt",
+      "pas": "diferencial_g",
+      "fragments": [
+        "Respecte de les variables independents $(z,u)$, tenim $\\frac{\\partial\\Phi}{\\partial(z,u)}(x,y,z,u)=\\begin{pmatrix}3xz^2&3y^2u^2\\\\u^2&2uz\\end{pmatrix}$ i, per tant, $\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)=\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}$. Derivant $\\Phi(g(z,u),z,u)=0$ amb la regla de la cadena, resulta $Dg(0,1)=-\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)$.",
+        "Com que $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$, obtenim $Dg(0,1)=-\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$. Així, $Dg(0,1)=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "Respecte de les variables independents $(z,u)$, tenim $\\frac{\\partial\\Phi}{\\partial(z,u)}(x,y,z,u)=\\begin{pmatrix}3xz^2&3y^2u^2\\\\u^2&2uz\\end{pmatrix}$ i, per tant, $\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)=\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}$. Derivant $\\Phi(g(z,u),z,u)=0$ amb la regla de la cadena, resulta $Dg(0,1)=-\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}$.",
+        "Com que $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}$, obtenim $Dg(0,1)=-\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}\\begin{pmatrix}0&\\frac12\\\\\\frac12&0\\end{pmatrix}=\\begin{pmatrix}-\\frac32&0\\\\0&-\\frac12\\end{pmatrix}$. Així, $Dg(0,1)=\\begin{pmatrix}-\\frac32&0\\\\0&-\\frac12\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$Dg(0,1)=-\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}$",
+        "inici": 313,
+        "fi": 428,
+        "tipus": "calcul",
+        "explicacio": "La regla de la cadena dona $\\frac{\\partial\\Phi}{\\partial(x,y)}\\,Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$, i per aïllar $Dg$ cal multiplicar per la inversa per l'esquerra; el producte de matrius no és commutatiu. Amb la matriu obtinguda la igualtat no es compleix: $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}\\begin{pmatrix}-\\frac32&0\\\\0&-\\frac12\\end{pmatrix}+\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}0&2\\\\-2&0\\end{pmatrix}\\neq0$.",
+        "correccio": "$Dg(0,1)=-\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)=\\begin{pmatrix}-\\frac12&0\\\\0&-\\frac32\\end{pmatrix}$.",
+        "pista": "Escriu la igualtat entre matrius que surt de la regla de la cadena abans d'aïllar-ne $Dg(0,1)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$Dg(0,1)=-\\frac{\\partial\\Phi}{\\partial(z,u)}(0,1,0,1)\\left(\\frac{\\partial\\Phi}{\\partial(x,y)}(0,1,0,1)\\right)^{-1}$",
+            "gravetat": "error",
+            "explicacio": "La regla de la cadena dona $\\frac{\\partial\\Phi}{\\partial(x,y)}\\,Dg+\\frac{\\partial\\Phi}{\\partial(z,u)}=0$, i per aïllar $Dg$ cal multiplicar per la inversa per l'esquerra; el producte de matrius no és commutatiu. Amb la matriu obtinguda la igualtat no es compleix: $\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}\\begin{pmatrix}-\\frac32&0\\\\0&-\\frac12\\end{pmatrix}+\\begin{pmatrix}0&3\\\\1&0\\end{pmatrix}=\\begin{pmatrix}0&2\\\\-2&0\\end{pmatrix}\\neq0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Inversa local de $g$",
+      "pas": "inversa_g",
+      "fragments": [
+        "La funció $g:\\Omega\\subseteq\\mathbb{R}^2\\to\\mathbb{R}^2$ és de classe $\\mathcal{C}^{\\infty}$ i $\\Omega$ és obert. A més, $\\det Dg(0,1)=\\left(-\\frac12\\right)\\left(-\\frac32\\right)=\\frac34\\neq0$, de manera que podem aplicar el teorema de la funció inversa.",
+        "En conseqüència, existeix un entorn obert $U$ de $(0,1)$ on $g$ és injectiva, $g(U)$ és un obert que conté $g(0,1)=(0,1)$ i $g|_U$ té una inversa de classe $\\mathcal{C}^{\\infty}$. Per tant, $g$ té una inversa local diferenciable al voltant de $(0,1)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Comprova que el punt satisfà el sistema, verifica la invertibilitat del menor respecte de $(x,y)$, aplica adequadament el teorema de la funció implícita, calcula correctament $Dg(0,1)$ i aplica el teorema de la funció inversa amb totes les hipòtesis justificades.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8703,
+          "input_tokens": 6000,
+          "output_tokens": 1385,
+          "cached_tokens": 5997
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1520,
+          "input_tokens": 6840,
+          "output_tokens": 100,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429939.8172202
+}

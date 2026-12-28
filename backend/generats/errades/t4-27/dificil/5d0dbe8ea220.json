@@ -1,0 +1,186 @@
+{
+  "id": "5d0dbe8ea220",
+  "exercici": "t4-27",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar el punt de la corba",
+      "pas": "punt",
+      "fragments": [
+        "Com que $x=\\sqrt e>0$ i cal que $x/y>0$ perquè el logaritme estigui definit, necessàriament $y>0$. L'equació esdevé $\\sqrt e\\,y=\\log(\\sqrt e/y)=\\frac12-\\log y$.",
+        "El membre esquerre és estrictament creixent en $y>0$, mentre que el membre dret és estrictament decreixent, de manera que hi ha com a màxim una solució. Com que per a $y_0=1/\\sqrt e$ ambdós membres valen $1$, l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$."
+      ],
+      "fragments_errats": [
+        "Com que $x=\\sqrt e>0$ i cal que $x/y>0$ perquè el logaritme estigui definit, necessàriament $y>0$. L'equació esdevé $\\sqrt e\\,y=\\log(\\sqrt e/y)=\\frac12-\\log y$.",
+        "El membre esquerre és estrictament creixent en $y>0$, mentre que el membre dret és estrictament decreixent, de manera que hi ha com a màxim una solució. Com que per a $y_0=1/\\sqrt e$ ambdós membres valen $1$, l'únic punt de la corba en el semiplà $x>0$ és $(\\sqrt e,1/\\sqrt e)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "l'únic punt de la corba en el semiplà $x>0$",
+        "inici": 209,
+        "fi": 252,
+        "tipus": "logica",
+        "explicacio": "L'argument de monotonia només prova la unicitat de $y$ quan es fixa $x=\\sqrt e$; no permet concloure la unicitat en tot el semiplà $x>0$. De fet, $(2e^2,2/e^2)$ també pertany a la corba, perquè el producte és $4$ i $\\log((2e^2)/(2/e^2))=\\log(e^4)=4$.",
+        "correccio": "Hauria de dir que l'únic punt de la corba amb $x=\\sqrt e$ és $(\\sqrt e,1/\\sqrt e)$.",
+        "pista": "Quin valor s'ha fixat abans de fer l'argument de monotonia, i de quins punts de la corba parla aquest argument?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "l'únic punt de la corba en el semiplà $x>0$",
+            "gravetat": "error",
+            "explicacio": "L'argument de monotonia només prova la unicitat de $y$ quan es fixa $x=\\sqrt e$; no permet concloure la unicitat en tot el semiplà $x>0$. De fet, $(2e^2,2/e^2)$ també pertany a la corba, perquè el producte és $4$ i $\\log((2e^2)/(2/e^2))=\\log(e^4)=4$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Aplicar el teorema de la funció implícita",
+      "pas": "tfi",
+      "fragments": [
+        "Considerem l'obert $G=\\{(x,y)\\in\\mathbb R^2:x>0,\\ y>0\\}$ i la funció $F(x,y)=xy-\\log x+\\log y$, que és de classe $\\mathcal C^\\infty$ a $G$. A més, $F(\\sqrt e,1/\\sqrt e)=0$ i $F_y(x,y)=x+\\frac1y$.",
+        "En el punt trobat, $F_y(\\sqrt e,1/\\sqrt e)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$. Pel teorema de la funció implícita, existeix un interval obert $I$ que conté $\\sqrt e$ i una funció $f\\in\\mathcal C^\\infty(I)$, amb $f(\\sqrt e)=1/\\sqrt e$, tal que localment $F(x,y)=0$ si i només si $y=f(x)$; per tant, la corba és la gràfica d'una funció $\\mathcal C^\\infty$ en un entorn de $x=\\sqrt e$."
+      ],
+      "fragments_errats": [
+        "Considerem l'obert $G=\\{(x,y)\\in\\mathbb R^2:x>0,\\ y>0\\}$ i la funció $F(x,y)=xy-\\log x+\\log y$, que és de classe $\\mathcal C^\\infty$ a $G$. A més, $F(\\sqrt e,1/\\sqrt e)=0$ i $F_y(x,y)=x+\\frac1y$.",
+        "Per aïllar $y$ amb el teorema de la funció implícita n'hi ha prou que el gradient de $F$ no s'anul·li en el punt, i $\\nabla F(\\sqrt e,1/\\sqrt e)=(0,2\\sqrt e)\\neq(0,0)$. Per tant, existeix un interval obert $I$ que conté $\\sqrt e$ i una funció $f\\in\\mathcal C^\\infty(I)$, amb $f(\\sqrt e)=1/\\sqrt e$, tal que localment $F(x,y)=0$ si i només si $y=f(x)$; així, la corba és la gràfica d'una funció $\\mathcal C^\\infty$ en un entorn de $x=\\sqrt e$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "n'hi ha prou que el gradient de $F$ no s'anul·li en el punt",
+        "inici": 53,
+        "fi": 112,
+        "tipus": "hipotesi",
+        "explicacio": "Per aïllar $y$ cal que sigui no nul·la la derivada respecte de $y$; que el gradient no s'anul·li només diu que ho és alguna de les dues. Per exemple, $H(x,y)=x-y^2$ té $\\nabla H(0,0)=(1,0)\\neq(0,0)$, però prop de l'origen $H=0$ no és la gràfica de cap funció $y=f(x)$: per a cada $x>0$ hi ha les dues solucions $y=\\pm\\sqrt x$. Aquí la conclusió és certa, però perquè $F_y(\\sqrt e,1/\\sqrt e)=2\\sqrt e\\neq0$.",
+        "correccio": "Cal comprovar la hipòtesi sobre la variable que s'aïlla: $F_y(\\sqrt e,1/\\sqrt e)=\\sqrt e+\\sqrt e=2\\sqrt e\\neq0$.",
+        "pista": "Repassa la hipòtesi del teorema de la funció implícita sobre les derivades: respecte de quines variables es formula?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "n'hi ha prou que el gradient de $F$ no s'anul·li en el punt",
+            "gravetat": "error",
+            "explicacio": "Per aïllar $y$ cal que sigui no nul·la la derivada respecte de $y$; que el gradient no s'anul·li només diu que ho és alguna de les dues. Per exemple, $H(x,y)=x-y^2$ té $\\nabla H(0,0)=(1,0)\\neq(0,0)$, però prop de l'origen $H=0$ no és la gràfica de cap funció $y=f(x)$: per a cada $x>0$ hi ha les dues solucions $y=\\pm\\sqrt x$. Aquí la conclusió és certa, però perquè $F_y(\\sqrt e,1/\\sqrt e)=2\\sqrt e\\neq0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivada primera",
+      "pas": "punt_critic",
+      "fragments": [
+        "Derivem respecte de $x$ la identitat $F(x,f(x))=xf(x)-\\log x+\\log f(x)=0$. Per la regla de la cadena obtenim $f(x)+xf'(x)-\\frac1x+\\frac{f'(x)}{f(x)}=0$.",
+        "En $x=\\sqrt e$, com que $f(\\sqrt e)=1/\\sqrt e$, resulta $\\frac1{\\sqrt e}-\\frac1{\\sqrt e}+\\left(\\sqrt e+\\sqrt e\\right)f'(\\sqrt e)=0$. Per tant, $f'(\\sqrt e)=0$ i $x=\\sqrt e$ és un punt crític de $f$."
+      ]
+    },
+    {
+      "titol": "Classificar amb la derivada segona",
+      "pas": "segona_derivada",
+      "fragments": [
+        "Derivant una altra vegada la identitat anterior, obtenim $2f'(x)+xf''(x)+\\frac1{x^2}+\\frac{f''(x)}{f(x)}-\\frac{(f'(x))^2}{(f(x))^2}=0$. En $x=\\sqrt e$, usant $f'(\\sqrt e)=0$ i $f(\\sqrt e)=1/\\sqrt e$, queda $2\\sqrt e\\,f''(\\sqrt e)+\\frac1e=0$.",
+        "D'aquí, $f''(\\sqrt e)=-\\frac1{2e^{3/2}}<0$. Pel criteri de la derivada segona, per tant, $f$ té un màxim local estricte en $x=\\sqrt e$."
+      ],
+      "fragments_errats": [
+        "Derivant una altra vegada la identitat anterior, obtenim $2f'(x)+xf''(x)+\\frac1{x^2}+\\frac{f''(x)}{f(x)}-\\frac{(f'(x))^2}{(f(x))^2}=0$. En $x=\\sqrt e$, usant $f'(\\sqrt e)=0$ i $f(\\sqrt e)=1/\\sqrt e$, queda $2\\sqrt e\\,f''(\\sqrt e)+\\frac1e=0$.",
+        "D'aquí, $f''(\\sqrt e)=-\\frac1{2e^{3/2}}<0$. Com que $f''$ és contínua, en un entorn de $x=\\sqrt e$ es compleix $f''(x)<f''(\\sqrt e)<0$ i, per tant, $f$ té un màxim local estricte en $x=\\sqrt e$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "es compleix $f''(x)<f''(\\sqrt e)<0$",
+        "inici": 99,
+        "fi": 134,
+        "tipus": "desigualtat",
+        "explicacio": "La continuïtat de $f''$ i el fet que $f''(\\sqrt e)<0$ només permeten assegurar que $f''(x)<0$ en un entorn, no que sigui menor que $f''(\\sqrt e)$. De fet, derivant una vegada més la identitat s'obté $f'''(\\sqrt e)=\\frac{7}{4e^2}>0$, de manera que per a $x>\\sqrt e$ prou proper es té $f''(x)>f''(\\sqrt e)$.",
+        "correccio": "Cal dir: «Pel criteri de la derivada segona, com que $f'(\\sqrt e)=0$ i $f''(\\sqrt e)<0$, $f$ té un màxim local estricte en $x=\\sqrt e$».",
+        "pista": "Què permet assegurar la continuïtat d'una funció prop d'un punt on pren un valor negatiu?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El càlcul de la derivada segona i el seu valor en $x=\\sqrt e$ són correctes. Només és falsa la desigualtat local atribuïda a la continuïtat; substituint-la per $f''(x)<0$, o aplicant directament el criteri de la derivada segona, la classificació queda justificada.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que $f''$ és contínua, en un entorn de $x=\\sqrt e$ es compleix $f''(x)<f''(\\sqrt e)<0$",
+            "defensa": "De la continuïtat de $f''$ i del fet que $f''(\\sqrt e)<0$ sí que es dedueix que $f''(x)<0$ en algun entorn de $\\sqrt e$. Tanmateix, no es pot deduir que $f''(x)<f''(\\sqrt e)$; de fet, per a $x=\\sqrt e$ aquesta desigualtat afirmaria $f''(\\sqrt e)<f''(\\sqrt e)$. La defensa de la desigualtat escrita no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La continuïtat només garanteix que $f''$ conserva el signe negatiu prou a prop del punt, no que tots els seus valors siguin estrictament menors que el valor central. Cal escriure simplement $f''(x)<0$ en un entorn. La conclusió final és, malgrat això, correcta: com que $f'(\\sqrt e)=0$ i $f''(\\sqrt e)<0$, el criteri de la derivada segona dona directament un màxim local estricte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16820,
+              "input_tokens": 6601,
+              "output_tokens": 1869,
+              "cached_tokens": 6433
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 9016,
+              "input_tokens": 5303,
+              "output_tokens": 883,
+              "cached_tokens": 4439
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $f''$ és contínua, en un entorn de $x=\\sqrt e$ es compleix $f''(x)<f''(\\sqrt e)<0$",
+                "defensa": "De la continuïtat de $f''$ i del fet que $f''(\\sqrt e)<0$ sí que es dedueix que $f''(x)<0$ en algun entorn de $\\sqrt e$. Tanmateix, no es pot deduir que $f''(x)<f''(\\sqrt e)$; de fet, per a $x=\\sqrt e$ aquesta desigualtat afirmaria $f''(\\sqrt e)<f''(\\sqrt e)$. La defensa de la desigualtat escrita no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La continuïtat només garanteix que $f''$ conserva el signe negatiu prou a prop del punt, no que tots els seus valors siguin estrictament menors que el valor central. Cal escriure simplement $f''(x)<0$ en un entorn. La conclusió final és, malgrat això, correcta: com que $f'(\\sqrt e)=0$ i $f''(\\sqrt e)<0$, el criteri de la derivada segona dona directament un màxim local estricte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Justifica el domini i la unicitat del punt, aplica adequadament el teorema de la funció implícita, calcula correctament les dues primeres derivades i conclou, mitjançant el criteri de la derivada segona, que hi ha un màxim local estricte.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8263,
+          "input_tokens": 4056,
+          "output_tokens": 1223,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2098,
+          "input_tokens": 4578,
+          "output_tokens": 168,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798428518.7901547
+}

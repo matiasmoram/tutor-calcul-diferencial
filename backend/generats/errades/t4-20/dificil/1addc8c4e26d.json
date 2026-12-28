@@ -1,0 +1,164 @@
+{
+  "id": "1addc8c4e26d",
+  "exercici": "t4-20",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Comprovar les hipòtesis del teorema de la funció implícita",
+      "pas": "hipotesis_tfi",
+      "fragments": [
+        "Definim $F(x,y,z)=x^2y+e^x+z$, que és de classe $\\mathcal{C}^\\infty$. En el punt donat tenim $F(0,1,-1)=0^2\\cdot1+e^0-1=0$.",
+        "Com que $\\frac{\\partial F}{\\partial x}=2xy+e^x$, resulta $\\frac{\\partial F}{\\partial x}(0,1,-1)=1\\neq0$. Pel teorema de la funció implícita, aplicat amb $r=2$, existeix un entorn obert $\\Omega$ de $(1,-1)$ i una funció $x=x(y,z)\\in\\mathcal{C}^2(\\Omega)$ tal que $x(1,-1)=0$ i $F(x(y,z),y,z)=0$; per tant, l'equació defineix implícitament $x$ en funció de $(y,z)$ prop del punt indicat."
+      ],
+      "fragments_errats": [
+        "Definim $F(x,y,z)=x^2y+e^x+z$, que és de classe $\\mathcal{C}^\\infty$. En el punt donat tenim $F(0,1,-1)=0^2\\cdot1+e^0-1=0$.",
+        "Com que $\\frac{\\partial F}{\\partial x}=2xy+e^x$, resulta $\\frac{\\partial F}{\\partial x}(0,1,-1)=1\\neq0$. Pel teorema de la funció implícita, aplicat amb $r=2$, existeix un entorn obert $\\Omega$ de $(1,-1)$ i una funció $x=x(y,z)\\in\\mathcal{C}^2(\\Omega)$ tal que $x(1,-1)=0$ i $F(x(y,z),y,z)=0$ i aquesta és l'única solució en $x$ per a cada $(y,z)\\in\\Omega$; per tant, l'equació defineix implícitament $x$ en funció de $(y,z)$ prop del punt indicat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "aquesta és l'única solució en $x$ per a cada $(y,z)\\in\\Omega$",
+        "inici": 296,
+        "fi": 357,
+        "tipus": "logica",
+        "explicacio": "Per a $(y,z)=(1,-1)$, l'equació és $h(x)=x^2+e^x-1=0$: a més de $x=0$, com que $h(-1)=e^{-1}>0$ i $h(-1/2)=1/4+e^{-1/2}-1<0$, Bolzano dona una altra arrel entre $-1$ i $-1/2$. El teorema només assegura unicitat dins d'un entorn del punt $(0,1,-1)$, no entre tots els valors possibles de $x$.",
+        "correccio": "Cal dir que, en un cert entorn $U$ de $(0,1,-1)$, les úniques solucions són les de la forma $(x(y,z),y,z)$; no que $x(y,z)$ sigui l'única solució en $x$ sense restringir-la a aquest entorn.",
+        "pista": "En quin conjunt assegura la unicitat de la solució el teorema de la funció implícita?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La comprovació de $F(0,1,-1)=0$, el càlcul de $F_x(0,1,-1)=1\\neq0$ i l'aplicació del teorema per obtenir una funció implícita de classe $\\mathcal{C}^2$ són correctes. Només cal restringir l'afirmació d'unicitat a les solucions properes a $x=0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "aquesta és l'única solució en $x$ per a cada $(y,z)\\in\\Omega$",
+            "defensa": "Es podria interpretar que afirma només la unicitat local de la branca, és a dir, entre els valors de $x$ propers a $0$; amb aquesta interpretació, el teorema de la funció implícita sí que ho garanteix. Tanmateix, el text no restringeix $x$ a cap entorn de $0$ i, literalment, afirma unicitat global. De fet, per a $(y,z)=(1,-1)$, a més de $x=0$ hi ha una altra solució negativa: per a $g(x)=x^2+e^x-1$, tenim $g(-1)=e^{-1}>0$ i $g(-1/2)=1/4+e^{-1/2}-1<0$, de manera que el teorema del valor intermedi dona una arrel entre $-1$ i $-1/2$. La defensa només aguanta sota una interpretació local que no està escrita.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El teorema de la funció implícita només assegura que, en un entorn del punt $(0,1,-1)$, les solucions formen la gràfica de la funció $x(y,z)$; no assegura que no hi hagi altres solucions amb $x$ lluny de $0$ per als mateixos $(y,z)$. En aquest cas concret, la unicitat global és falsa. Cal dir que $x(y,z)$ és l'única solució situada en un cert entorn de $x=0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 35282,
+              "input_tokens": 6387,
+              "output_tokens": 4224,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8456,
+              "input_tokens": 4511,
+              "output_tokens": 846,
+              "cached_tokens": 4168
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "aquesta és l'única solució en $x$ per a cada $(y,z)\\in\\Omega$",
+                "defensa": "Es podria interpretar que afirma només la unicitat local de la branca, és a dir, entre els valors de $x$ propers a $0$; amb aquesta interpretació, el teorema de la funció implícita sí que ho garanteix. Tanmateix, el text no restringeix $x$ a cap entorn de $0$ i, literalment, afirma unicitat global. De fet, per a $(y,z)=(1,-1)$, a més de $x=0$ hi ha una altra solució negativa: per a $g(x)=x^2+e^x-1$, tenim $g(-1)=e^{-1}>0$ i $g(-1/2)=1/4+e^{-1/2}-1<0$, de manera que el teorema del valor intermedi dona una arrel entre $-1$ i $-1/2$. La defensa només aguanta sota una interpretació local que no està escrita.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El teorema de la funció implícita només assegura que, en un entorn del punt $(0,1,-1)$, les solucions formen la gràfica de la funció $x(y,z)$; no assegura que no hi hagi altres solucions amb $x$ lluny de $0$ per als mateixos $(y,z)$. En aquest cas concret, la unicitat global és falsa. Cal dir que $x(y,z)$ és l'única solució situada en un cert entorn de $x=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3592,
+              "input_tokens": 1365,
+              "output_tokens": 318,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció implícita i en formula la unicitat, però confon la unicitat local —restringida també a un entorn de $x=0$— amb la unicitat entre totes les solucions en $x$. És una sobreinterpretació molt típica de la conclusió del teorema.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Derivades primeres",
+      "pas": "derivades_primeres",
+      "fragments": [
+        "Derivem la identitat $x(y,z)^2y+e^{x(y,z)}+z=0$ respecte de $y$ i obtenim $2x\\,x_y\\,y+x^2+e^x x_y=0$. En $(y,z)=(1,-1)$ tenim $x=0$, de manera que $x_y(1,-1)=0$.",
+        "Derivant la mateixa identitat respecte de $z$, resulta $2x\\,x_z\\,y+e^x x_z+1=0$. En substituir $x=0$ i $y=1$ obtenim $x_z+1=0$; per tant, $x_y(1,-1)=0$ i $x_z(1,-1)=-1$."
+      ]
+    },
+    {
+      "titol": "Derivades segones",
+      "pas": "derivades_segones",
+      "fragments": [
+        "Derivem respecte de $y$ la identitat $2x\\,x_y\\,y+x^2+e^x x_y=0$, tenint en compte que $x$ i $x_y$ depenen de $(y,z)$. Així obtenim $4x x_y+2x_y^2y+2x x_{yy}y+e^x x_y^2+e^x x_{yy}=0$, i en el punt, on $x=0$ i $x_y=0$, queda $x_{yy}(1,-1)=0$.",
+        "Per calcular la derivada creuada, derivem respecte de $y$ la identitat $2x\\,x_z\\,y+e^x x_z+1=0$; amb la convenció dels apunts, $x_{zy}=\\frac{\\partial}{\\partial y}(x_z)$. Resulta $2x_yx_zy+2x x_{zy}y+2x x_z+e^x x_yx_z+e^x x_{zy}=0$, que en el punt dona $x_{zy}(1,-1)=0$ i, pel teorema de Schwarz, $x_{yz}(1,-1)=0$.",
+        "Finalment, derivant respecte de $z$ la identitat anterior obtenim $2x_z^2y+2x x_{zz}y+e^x x_z^2+e^x x_{zz}=0$. En $(1,-1)$, com que $x=0$, $y=1$ i $x_z=-1$, queda $2+1+x_{zz}=0$; per tant, $x_{yy}=0$, $x_{yz}=x_{zy}=0$ i $x_{zz}=-3$ en $(1,-1)$."
+      ],
+      "fragments_errats": [
+        "Derivem respecte de $y$ la identitat $2x\\,x_y\\,y+x^2+e^x x_y=0$, tenint en compte que $x$ i $x_y$ depenen de $(y,z)$. Així obtenim $4x x_y+2x_y^2y+2x x_{yy}y+e^x x_y^2+e^x x_{yy}=0$, i en el punt, on $x=0$ i $x_y=0$, queda $x_{yy}(1,-1)=0$.",
+        "Per calcular la derivada creuada, derivem respecte de $y$ la identitat $2x\\,x_z\\,y+e^x x_z+1=0$; amb la convenció dels apunts, $x_{zy}=\\frac{\\partial}{\\partial y}(x_z)$. Resulta $2x_yx_zy+2x x_{zy}y+2x x_z+e^x x_yx_z+e^x x_{zy}=0$, que en el punt dona $x_{zy}(1,-1)=0$ i, pel teorema de Schwarz, $x_{yz}(1,-1)=0$.",
+        "Finalment, de $x_z=-\\frac{F_z}{F_x}$ obtenim, derivant una altra vegada respecte de $z$, $x_{zz}=-\\frac{F_{zz}}{F_x}$. Com que $F_{zz}=0$ i $F_x(0,1,-1)=1$, queda $x_{zz}(1,-1)=0$; per tant, $x_{yy}=0$, $x_{yz}=x_{zy}=0$ i $x_{zz}=0$ en $(1,-1)$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "$x_{zz}=-\\frac{F_{zz}}{F_x}$",
+        "inici": 89,
+        "fi": 117,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La fórmula del teorema és per a les derivades primeres i no s'estén a les segones, perquè $F_z$ i $F_x$ s'avaluen en $(x(y,z),y,z)$ i $x$ també depèn de $z$. Aquí $x_z=-\\frac{1}{2xy+e^x}$ i, per la regla de la cadena, $x_{zz}=\\frac{(2y+e^x)x_z}{(2xy+e^x)^2}$, que en el punt, amb $x=0$, $y=1$ i $x_z=-1$, val $-3$, no pas $0$.",
+        "correccio": "Cal derivar respecte de $z$ la identitat $2x\\,x_z\\,y+e^xx_z+1=0$, amb $x$ i $x_z$ dependents de $z$: $2x_z^2y+2x\\,x_{zz}y+e^xx_z^2+e^xx_{zz}=0$. En el punt queda $2+1+x_{zz}=0$, és a dir, $x_{zz}(1,-1)=-3$.",
+        "pista": "Substitueix $F_z$ i $F_x$ en $x_z=-\\frac{F_z}{F_x}$ i mira de quines variables depèn l'expressió que cal derivar."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "$x_{zz}=-\\frac{F_{zz}}{F_x}$",
+            "gravetat": "error",
+            "explicacio": "La fórmula del teorema és per a les derivades primeres i no s'estén a les segones, perquè $F_z$ i $F_x$ s'avaluen en $(x(y,z),y,z)$ i $x$ també depèn de $z$. Aquí $x_z=-\\frac{1}{2xy+e^x}$ i, per la regla de la cadena, $x_{zz}=\\frac{(2y+e^x)x_z}{(2xy+e^x)^2}$, que en el punt, amb $x=0$, $y=1$ i $x_z=-1$, val $-3$, no pas $0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Comprova totes les hipòtesis del teorema de la funció implícita respecte de la variable $x$, aplica correctament la regla de la cadena en les derivades primeres i segones i justifica la igualtat de les derivades creuades mitjançant el teorema de Schwarz. Obté tots els valors de la solució de referència.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8150,
+          "input_tokens": 3790,
+          "output_tokens": 1227,
+          "cached_tokens": 3787
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1414,
+          "input_tokens": 4356,
+          "output_tokens": 108,
+          "cached_tokens": 3495
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798429958.8870401
+}

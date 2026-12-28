@@ -1,0 +1,245 @@
+{
+  "id": "a98bcaa2dc4e",
+  "exercici": "t4-8",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Situar el punt i la seva imatge",
+      "pas": "punt_imatge",
+      "fragments": [
+        "Calculem la imatge del punt donat: $G(1,-1,2)=(1-1+2^2,\\,1+1+2,\\,2-1-2)=(4,4,-1)$. Per tant, $(4,4,-1)$ és el punt on cal avaluar la diferencial de la inversa local associada a l'antiimatge $(1,-1,2)$."
+      ]
+    },
+    {
+      "titol": "Jacobiana i hipòtesis del TFI",
+      "pas": "jacobiana",
+      "fragments": [
+        "Com que les components de $G$ són polinomis, tenim $G\\in\\mathcal{C}^\\infty(\\mathbb{R}^3)$. La seva matriu jacobiana és $JG(x,y,z)=\\begin{pmatrix}1&1&2z\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Desenvolupant el determinant per la primera fila, obtenim $\\det JG(x,y,z)=1(1-1)-1(-1-2)+2z(1+2)=3+6z$. En particular, $\\det JG(1,-1,2)=3+12=15\\neq0$.",
+        "Pel teorema de la funció inversa, existeix un entorn $U$ de $(1,-1,2)$ tal que $G|_U$ és injectiva, $G(U)$ és obert i la inversa $G^{-1}:G(U)\\to U$ és de classe $\\mathcal{C}^\\infty$. Així, $G$ admet una inversa local diferenciable al voltant de $(1,-1,2)$."
+      ],
+      "fragments_errats": [
+        "Com que les components de $G$ són polinomis, tenim $G\\in\\mathcal{C}^\\infty(\\mathbb{R}^3)$. La seva matriu jacobiana és $JG(x,y,z)=\\begin{pmatrix}1&1&2z\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Desenvolupant el determinant per la primera fila, obtenim $\\det JG(x,y,z)=1(1-1)-1(-1-2)+2z(1+2)=3+6z$. En particular, $\\det JG(1,-1,2)=3+12=15\\neq0$.",
+        "Pel teorema de la funció inversa, qualsevol entorn $U$ de $(1,-1,2)$ compleix que $G|_U$ és injectiva, $G(U)$ és obert i la inversa $G^{-1}:G(U)\\to U$ és de classe $\\mathcal{C}^\\infty$. Així, $G$ admet una inversa local diferenciable al voltant de $(1,-1,2)$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "qualsevol entorn $U$ de $(1,-1,2)$ compleix que $G|_U$ és injectiva",
+        "inici": 34,
+        "fi": 101,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El teorema de la funció inversa només assegura l'existència d'algun entorn prou petit on la restricció és injectiva, no pas que ho sigui en qualsevol entorn. Per exemple, $U=\\mathbb{R}^3$ és un entorn de $(1,-1,2)$, però $G(0,0,0)=G(0,-1,-1)=(0,0,0)$ amb antiimatges diferents.",
+        "correccio": "Ha de dir que existeix un entorn $U$ de $(1,-1,2)$ tal que $G|_U$ és injectiva, $G(U)$ és obert i la inversa és de classe $\\mathcal{C}^\\infty$.",
+        "pista": "Com apareix l'entorn $U$ en l'enunciat del teorema de la funció inversa?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de la jacobiana i del determinant són correctes, i permeten aplicar el teorema de la funció inversa. L'únic problema és l'afirmació excessiva que les conclusions del teorema valen per a qualsevol entorn, en lloc de per a algun entorn adequat.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Pel teorema de la funció inversa, qualsevol entorn $U$ de $(1,-1,2)$ compleix que $G|_U$ és injectiva, $G(U)$ és obert i la inversa $G^{-1}:G(U)\\to U$ és de classe $\\mathcal{C}^\\infty$.",
+            "defensa": "El determinant no s'anul·la en $(1,-1,2)$, de manera que el TFI sí que garanteix aquestes propietats per a algun entorn prou petit. Tanmateix, no les garanteix per a qualsevol entorn. Concretament, $U=\\mathbb{R}^3$ és un entorn de $(1,-1,2)$, però $G|_U$ no és injectiva, ja que $G(0,0,0)=G(0,-1,-1)=(0,0,0)$. Per tant, en aquest $U$ no existeix la inversa indicada. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha canviat el quantificador existencial del teorema per un d'universal. El TFI afirma que existeix un entorn $U$ adequat de $(1,-1,2)$ —que es pot prendre obert i prou petit— on la restricció és injectiva i té inversa diferenciable; no afirma això per a qualsevol entorn. La conclusió final que existeix una inversa local diferenciable sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21174,
+              "input_tokens": 6193,
+              "output_tokens": 2351,
+              "cached_tokens": 6024
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5900,
+              "input_tokens": 4357,
+              "output_tokens": 641,
+              "cached_tokens": 3912
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Pel teorema de la funció inversa, qualsevol entorn $U$ de $(1,-1,2)$ compleix que $G|_U$ és injectiva, $G(U)$ és obert i la inversa $G^{-1}:G(U)\\to U$ és de classe $\\mathcal{C}^\\infty$.",
+                "defensa": "El determinant no s'anul·la en $(1,-1,2)$, de manera que el TFI sí que garanteix aquestes propietats per a algun entorn prou petit. Tanmateix, no les garanteix per a qualsevol entorn. Concretament, $U=\\mathbb{R}^3$ és un entorn de $(1,-1,2)$, però $G|_U$ no és injectiva, ja que $G(0,0,0)=G(0,-1,-1)=(0,0,0)$. Per tant, en aquest $U$ no existeix la inversa indicada. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha canviat el quantificador existencial del teorema per un d'universal. El TFI afirma que existeix un entorn $U$ adequat de $(1,-1,2)$ —que es pot prendre obert i prou petit— on la restricció és injectiva i té inversa diferenciable; no afirma això per a qualsevol entorn. La conclusió final que existeix una inversa local diferenciable sí que és correcta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2275,
+              "input_tokens": 1506,
+              "output_tokens": 169,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas aplica el teorema de la funció inversa per obtenir un entorn on la restricció és injectiva. Confondre «existeix un entorn» amb «qualsevol entorn» és una sobreafirmació força plausible en enunciar el teorema, tot i que no és l'error de càlcul més típic.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la diferencial de la inversa",
+      "pas": "diferencial_inversa",
+      "fragments": [
+        "La fórmula del teorema de la funció inversa dona $DG^{-1}(4,4,-1)=\\big(JG(1,-1,2)\\big)^{-1}$, on $JG(1,-1,2)=\\begin{pmatrix}1&1&4\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Com que el determinant d'aquesta matriu és $15$, el càlcul per adjunts dona $\\big(JG(1,-1,2)\\big)^{-1}=\\frac1{15}\\begin{pmatrix}0&5&5\\\\3&-9&3\\\\3&1&-2\\end{pmatrix}$. Per tant, $DG^{-1}(4,4,-1)=\\begin{pmatrix}0&\\frac13&\\frac13\\\\\\frac15&-\\frac35&\\frac15\\\\\\frac15&\\frac1{15}&-\\frac2{15}\\end{pmatrix}$."
+      ],
+      "fragments_errats": [
+        "La fórmula del teorema de la funció inversa dona $DG^{-1}(4,4,-1)=\\big(JG(4,4,-1)\\big)^{-1}$, on $JG(4,4,-1)=\\begin{pmatrix}1&1&-2\\\\1&-1&1\\\\2&1&-1\\end{pmatrix}$.",
+        "Com que el determinant d'aquesta matriu és $3+6\\cdot(-1)=-3$, el càlcul per adjunts dona $\\big(JG(4,4,-1)\\big)^{-1}=-\\frac13\\begin{pmatrix}0&-1&-1\\\\3&3&-3\\\\3&1&-2\\end{pmatrix}$. Per tant, $DG^{-1}(4,4,-1)=\\begin{pmatrix}0&\\frac13&\\frac13\\\\-1&-1&1\\\\-1&-\\frac13&\\frac23\\end{pmatrix}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 5,
+        "cita": "$DG^{-1}(4,4,-1)=\\big(JG(4,4,-1)\\big)^{-1}$",
+        "inici": 49,
+        "fi": 92,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La fórmula és $DG^{-1}(q)=\\big(JG(p)\\big)^{-1}$ amb $q=G(p)$: la jacobiana de $G$ s'avalua en l'antiimatge $p=(1,-1,2)$, no en $q=(4,4,-1)$. De fet, derivant $G^{-1}\\circ G=\\operatorname{Id}$ en $p$ s'obté $DG^{-1}(4,4,-1)\\,JG(1,-1,2)=I$, i la matriu trobada no ho compleix: la seva segona fila, $(-1,-1,1)$, per la segona columna de $JG(1,-1,2)$, $(1,-1,1)^T$, dona $1$, però per la tercera, $(4,1,-1)^T$, dona $-6$ en lloc de $0$.",
+        "correccio": "$DG^{-1}(4,4,-1)=\\big(JG(1,-1,2)\\big)^{-1}=\\begin{pmatrix}0&\\frac13&\\frac13\\\\\\frac15&-\\frac35&\\frac15\\\\\\frac15&\\frac1{15}&-\\frac2{15}\\end{pmatrix}$.",
+        "pista": "Deriva la identitat $G^{-1}(G(x,y,z))=(x,y,z)$ i mira en quin punt s'avalua cada diferencial."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t4",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$DG^{-1}(4,4,-1)=\\big(JG(4,4,-1)\\big)^{-1}$",
+            "gravetat": "error",
+            "explicacio": "La fórmula és $DG^{-1}(q)=\\big(JG(p)\\big)^{-1}$ amb $q=G(p)$: la jacobiana de $G$ s'avalua en l'antiimatge $p=(1,-1,2)$, no en $q=(4,4,-1)$. De fet, derivant $G^{-1}\\circ G=\\operatorname{Id}$ en $p$ s'obté $DG^{-1}(4,4,-1)\\,JG(1,-1,2)=I$, i la matriu trobada no ho compleix: la seva segona fila, $(-1,-1,1)$, per la segona columna de $JG(1,-1,2)$, $(1,-1,1)^T$, dona $1$, però per la tercera, $(4,1,-1)^T$, dona $-6$ en lloc de $0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Inversa global",
+      "pas": "inversa_global",
+      "fragments": [
+        "Per estudiar la injectivitat, escrivim $G(x,y,z)=(u,v,w)$. Sumant les dues darreres equacions obtenim $v+w=3x$, de manera que $x=\\frac{v+w}{3}$, i de $v=x-y+z$ resulta $y=x+z-v$.",
+        "Substituint-ho en la primera component, queda $u=2x-v+z+z^2$, és a dir, $z^2+z=u+v-2x$. Aquesta equació quadràtica té, en general, dues solucions relacionades per $z'=-1-z$, fet que pot produir dues antiimatges diferents.",
+        "En concret, $G(0,0,0)=(0,0,0)$ i $G(0,-1,-1)=(0-1+1,\\,0+1-1,\\,0-1+1)=(0,0,0)$, tot i que $(0,0,0)\\neq(0,-1,-1)$. A més, $\\det JG=3+6z$ s'anul·la sobre el pla $z=-\\frac12$; per tant, $G$ no és injectiva i no admet una inversa global."
+      ],
+      "fragments_errats": [
+        "Per estudiar la injectivitat, escrivim $G(x,y,z)=(u,v,w)$. Sumant les dues darreres equacions obtenim $v+w=3x$, de manera que $x=\\frac{v+w}{3}$, i de $v=x-y+z$ resulta $y=x+z-v$.",
+        "Substituint-ho en la primera component, queda $u=2x-v+z+z^2$, és a dir, $z^2+z=u+v-2x$. El discriminant és $\\Delta=1+4(u+v-2x)>0$, de manera que l'equació té dues solucions reals diferents relacionades per $z'=-1-z$, fet que pot produir dues antiimatges diferents.",
+        "En concret, $G(0,0,0)=(0,0,0)$ i $G(0,-1,-1)=(0-1+1,\\,0+1-1,\\,0-1+1)=(0,0,0)$, tot i que $(0,0,0)\\neq(0,-1,-1)$. A més, $\\det JG=3+6z$ s'anul·la sobre el pla $z=-\\frac12$; per tant, $G$ no és injectiva i no admet una inversa global."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 8,
+        "cita": "El discriminant és $\\Delta=1+4(u+v-2x)>0$",
+        "inici": 88,
+        "fi": 129,
+        "tipus": "desigualtat",
+        "explicacio": "Com que $(u,v,w)=G(x,y,z)$, es té $u+v-2x=z^2+z$ i, per tant, $\\Delta=1+4(z^2+z)=(2z+1)^2\\geq0$, que s'anul·la quan $z=-\\frac12$. Per exemple, $G(0,0,-\\frac12)=(\\frac14,-\\frac12,\\frac12)$; aleshores $x=0$ i $\\Delta=1+4\\left(\\frac14-\\frac12\\right)=0$, de manera que l'equació té l'única solució $z=-\\frac12$.",
+        "correccio": "Cal dir que $\\Delta=(2z+1)^2\\geq0$: l'equació té, en general, dues solucions relacionades per $z'=-1-z$, que coincideixen quan $z=-\\frac12$.",
+        "pista": "Expressa el discriminant en funció de $z$ fent servir la igualtat $z^2+z=u+v-2x$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La conclusió que $G$ no admet una inversa global és correcta i queda plenament justificada pel contraexemple explícit del fragment 3. L'únic error és afirmar que el discriminant és sempre estrictament positiu i que, per tant, sempre hi ha dues arrels reals diferents.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "El discriminant és $\\Delta=1+4(u+v-2x)>0$, de manera que l'equació té dues solucions reals diferents relacionades per $z'=-1-z$",
+            "defensa": "La fórmula del discriminant és correcta, però no se n'ha justificat la positivitat i, de fet, no sempre és positiva. Per exemple, per a la imatge del punt $(0,0,-\\frac12)$ tenim $(u,v,w)=(\\frac14,-\\frac12,\\frac12)$ i $x=(v+w)/3=0$, de manera que $\\Delta=1+4(\\frac14-\\frac12)=0$. En aquest cas només hi ha l'arrel doble $z=-\\frac12$, no dues solucions diferents. Per a punts que no pertanyen a la imatge, el discriminant fins i tot pot ser negatiu. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "No és cert que $\\Delta>0$ per a qualsevol $(u,v,w)$. Quan el target pertany a la imatge, el discriminant és $(2z+1)^2\\geq0$, però pot anul·lar-se si $z=-\\frac12$. Per tant, tampoc és cert en general que l'equació tingui dues solucions reals diferents. Això no afecta la conclusió final, perquè el fragment 3 proporciona directament dues antiimatges diferents de $(0,0,0)$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 20599,
+              "input_tokens": 6187,
+              "output_tokens": 2249,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7807,
+              "input_tokens": 4884,
+              "output_tokens": 878,
+              "cached_tokens": 3912
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "El discriminant és $\\Delta=1+4(u+v-2x)>0$, de manera que l'equació té dues solucions reals diferents relacionades per $z'=-1-z$",
+                "defensa": "La fórmula del discriminant és correcta, però no se n'ha justificat la positivitat i, de fet, no sempre és positiva. Per exemple, per a la imatge del punt $(0,0,-\\frac12)$ tenim $(u,v,w)=(\\frac14,-\\frac12,\\frac12)$ i $x=(v+w)/3=0$, de manera que $\\Delta=1+4(\\frac14-\\frac12)=0$. En aquest cas només hi ha l'arrel doble $z=-\\frac12$, no dues solucions diferents. Per a punts que no pertanyen a la imatge, el discriminant fins i tot pot ser negatiu. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "No és cert que $\\Delta>0$ per a qualsevol $(u,v,w)$. Quan el target pertany a la imatge, el discriminant és $(2z+1)^2\\geq0$, però pot anul·lar-se si $z=-\\frac12$. Per tant, tampoc és cert en general que l'equació tingui dues solucions reals diferents. Això no afecta la conclusió final, perquè el fragment 3 proporciona directament dues antiimatges diferents de $(0,0,0)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 4766,
+              "input_tokens": 2045,
+              "output_tokens": 409,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas analitza el nombre d'arrels de la quadràtica en $z$, i és natural que un alumne calculi el discriminant i n'afirmi erròniament la positivitat estricta, oblidant el cas $\\Delta=0$ quan $z=-\\frac12$. L'error és força versemblant perquè aquesta anàlisi està directament vinculada a la possible duplicitat d'antiimatges.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa. Verifica adequadament la imatge del punt, les hipòtesis del teorema de la funció inversa, calcula correctament la diferencial de la inversa i demostra que no hi ha inversa global mitjançant un contraexemple explícit a la injectivitat.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 8561,
+          "input_tokens": 3532,
+          "output_tokens": 1255,
+          "cached_tokens": 3529
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2199,
+          "input_tokens": 4173,
+          "output_tokens": 154,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798430258.9178798
+}

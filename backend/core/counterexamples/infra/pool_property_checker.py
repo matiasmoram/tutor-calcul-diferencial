@@ -6,7 +6,7 @@ from loguru import logger
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.domain.ports import PropertyChecker
 from core.counterexamples.domain.services.deciders import check_property, undecided
-from core.counterexamples.domain.values.submission import PropertyCheck
+from core.counterexamples.domain.values.submission import PropertyCheck, property_checks
 from core.counterexamples.domain.values.verdict import PropertyVerdict
 from core.shared.math.infra.sympy_pool import POOL_UNAVAILABLE, TIMEOUT_DETAIL, UNAVAILABLE_DETAIL, SympyCheckPool
 
@@ -82,17 +82,4 @@ class PoolPropertyChecker(PropertyChecker):
     async def warm(self, catalog: SpecCatalog) -> None:
         """Decides every authored example ahead (one challenge at a time, so students' checks interleave)."""
         for spec in catalog.specs.values():
-            example = spec.example
-            paths = [p for cert in example.certificates.values() for p in cert.paths]
-            await self.check(
-                [
-                    PropertyCheck(
-                        kind=kind,
-                        function=example.function,
-                        origin_value=example.origin_value,
-                        certificate=example.certificate(kind),
-                        context_paths=paths,
-                    )
-                    for kind in spec.properties
-                ]
-            )
+            await self.check(property_checks(spec.example, spec.properties))

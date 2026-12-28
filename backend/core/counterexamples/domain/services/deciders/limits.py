@@ -14,14 +14,15 @@ from core.counterexamples.domain.services.deciders.context import (
     describe,
     tex,
 )
-from core.counterexamples.domain.services.deciders.directions import path_slopes, special_slopes
-from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
+from core.counterexamples.domain.services.deciders.directions import generic_limit, path_slopes, special_slopes
+from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.services.deciders.sampling import SLOPES
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
 
 def _missing_paths(ctx: Ctx) -> None:
-    if not ctx.cert.paths:
+    if not ctx.cert.given_paths:
         raise Undecided(MISSING_CERTIFICATE)
 
 
@@ -30,7 +31,7 @@ def limit_refuted(ctx: Ctx, against_value: bool) -> tuple[VerdictStatus, str]:
     _missing_paths(ctx)
     found: list[tuple[int, sp.Expr]] = []
     unknown = False
-    for i, px, py in ctx.paths():
+    for i, px, py in paths(ctx):
         lim = ctx.along(ctx.g, px, py, i)
         if lim.exists is False:
             return "ok", f"Pel camí {i} el límit no existeix."
@@ -100,7 +101,7 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     ctx.log(f"\\text{{Recta }} x=0: {describe(vertical)}")
     first = _value(vertical, "x=0")
     special, complete = special_slopes(at(ctx.g, H, M * H))
-    generic = limit(at(ctx.g, H, M * H), H)
+    generic = generic_limit(at(ctx.g, H, M * H))
     # With every special slope known and a limit for the generic one, the other fixed lines add nothing.
     known = complete and generic.exists is True
     # Every fixed line has to have its limit before any two are compared.
@@ -129,10 +130,35 @@ def _lines_agree(ctx: Ctx) -> tuple[VerdictStatus, str]:
     )
 
 
+def _check_jumps(g: sp.Expr, inner_var: sp.Symbol, outer_var: sp.Symbol) -> None:
+    """The inner limit is computed for a generic value of the outer variable, and it may not exist where a sign(u) or a
+    floor(u) jumps: Undecided unless there is no such value near 0."""
+    for jump in g.atoms(sp.sign, sp.floor):
+        u = limit(jump.args[0], inner_var).value  # type: ignore[arg-type]
+        if u is not None and outer_var not in u.free_symbols:
+            continue
+        if u is None or not all(_never_jumps(jump.func, u.subs(outer_var, s * outer_var), outer_var) for s in (1, -1)):
+            raise Undecided(
+                f"El verificador no pot decidir on fa salts ${sp.latex(jump)}$ a prop dels eixos, i no pot calcular els "
+                "límits iterats."
+            )
+
+
+def _never_jumps(function: type[sp.Basic], u: sp.Expr, var: sp.Symbol) -> bool:
+    """sign(u), or floor(u), is constant for small var > 0."""
+    if function is sp.sign:
+        return sign_near_zero(u, var) is not None
+    settled = limit(u, var, "+").value
+    if settled is None or not settled.is_real:
+        return False
+    return settled.is_integer is False or sign_near_zero(u - sp.floor(settled), var) in (1, -1)
+
+
 def _iterated(ctx: Ctx) -> list[Limit]:
     """Along x last, then along y last."""
     results: list[Limit] = []
     for inner_var, outer_var, label in ((Y, X, "\\lim_{x\\to0}\\lim_{y\\to0}"), (X, Y, "\\lim_{y\\to0}\\lim_{x\\to0}")):
+        _check_jumps(ctx.g, inner_var, outer_var)
         inner = limit(ctx.g, inner_var)  # the other variable is a generic (nonzero) parameter
         outer = limit(inner.value, outer_var) if inner.exists is True and inner.value is not None else inner
         ctx.log(f"{label} f = {describe(outer)}")

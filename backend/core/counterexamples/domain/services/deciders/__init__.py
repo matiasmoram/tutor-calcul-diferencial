@@ -21,7 +21,7 @@ from core.counterexamples.domain.services.deciders.context import (
     Ctx,
     InvalidFunction,
     Undecided,
-    parse_as_typed,
+    parse_both,
     parse_expression,
 )
 from core.counterexamples.domain.services.deciders.definedness import check_defined
@@ -95,13 +95,13 @@ def check_property(check: PropertyCheck) -> PropertyVerdict:
     ctx = Ctx(g=sp.Integer(0), c=sp.Integer(0), cert=check.certificate, lines=[], context_paths=check.context_paths)
     try:
         try:
-            ctx.g = parse_expression(check.function, {"x", "y"}, "La funció")
+            ctx.g, typed = parse_both(check.function, {"x", "y"}, "La funció")
             ctx.c = parse_expression(check.origin_value, set(), "El valor a l'origen")
         except BadCertificate as e:
             raise InvalidFunction(str(e)) from e
         if number(ctx.c) in (None, math.inf, -math.inf):
             raise InvalidFunction("$f(0,0)$ ha de ser un nombre real.")
-        proved = check_defined(ctx.g, parse_as_typed(check.function))
+        proved = check_defined(ctx.g, typed)
         status, detail = _DECIDERS[check.kind](ctx)
         if status in PASSING and not proved:
             status, detail = "indeterminat", _DOMAIN_OPEN

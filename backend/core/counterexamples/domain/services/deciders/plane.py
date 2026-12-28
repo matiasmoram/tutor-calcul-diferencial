@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.one_variable import expanded_degree
+from core.counterexamples.domain.services.deciders.degree import expanded_degree
 from core.shared.math.sympy_checks import SYMBOLS
 
 X, Y = SYMBOLS["x"], SYMBOLS["y"]

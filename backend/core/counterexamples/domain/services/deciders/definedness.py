@@ -10,10 +10,11 @@ from typing import Literal, NamedTuple
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import InvalidFunction, Undecided, X, Y, at, real_roots
+from core.counterexamples.domain.services.deciders.context import InvalidFunction, Undecided, X, Y, at, computed
+from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
 from core.counterexamples.domain.services.deciders.numeric import float_function, real, safe, value_at
-from core.counterexamples.domain.services.deciders.one_variable import MAX_EXPANDED_DEGREE, expanded_degree
 from core.counterexamples.domain.services.deciders.plane import Point, never_zero_off_origin, nowhere_negative
+from core.counterexamples.domain.services.deciders.real import must_not_be_negative
 from core.counterexamples.domain.services.deciders.sampling import (
     HUG_POWERS,
     PROBE_DIRECTIONS,
@@ -27,6 +28,7 @@ from core.counterexamples.domain.services.deciders.signs import (
     positive_off_origin,
     value_range,
 )
+from core.counterexamples.domain.services.deciders.wording import shown_point
 from core.counterexamples.domain.values.submission import exp_depth
 
 CONDITION_RADII = (0.1, 1e-3, 1e-6, 1.5, 10.0)
@@ -73,35 +75,19 @@ class _Unknown(Exception):
     """A part of the formula whose domain this module does not know."""
 
 
-def _computed(e: sp.Basic) -> sp.Expr:
-    value = e.doit()
-    if not isinstance(value, sp.Expr):
-        raise _Unknown
-    return real_roots(value)
-
-
 def _conditions(e: sp.Basic) -> Iterator[_Condition]:
     for a in e.args:
         yield from _conditions(a)
+    for radicand in must_not_be_negative(e):
+        yield _Condition("not_negative", radicand)
     if isinstance(e, sp.Pow):
-        base, exponent = _computed(e.base), _computed(e.exp)
-        if isinstance(exponent, sp.Rational):
-            if exponent.q % 2 == 0:
-                yield _Condition("not_negative", base)
-            if exponent.is_negative:
-                yield from _factors(base)
-        elif not positive_off_origin(base):
-            yield _Condition("not_negative", base)
-            yield from _factors(base)
+        if computed(e.exp).is_positive is not True:  # 0**u is 0 for u > 0, and has no value for u < 0
+            yield from _factors(computed(e.base))
     elif isinstance(e, sp.log):
-        base = _computed(e.args[0])
-        yield _Condition("not_negative", base)
-        yield from _factors(base)
+        yield from _factors(computed(e.args[0]))
     elif isinstance(e, sp.tan):
-        yield from _inside_a_branch(_computed(e.args[0]))
-    elif isinstance(e, (sp.asin, sp.acos)):
-        yield _Condition("not_negative", 1 - _computed(e.args[0]) ** 2)
-    elif e.args and not isinstance(e, (sp.Add, sp.Mul, *_TOTAL_FUNCTIONS)) and not e.is_number:
+        yield from _inside_a_branch(computed(e.args[0]))
+    elif e.args and not isinstance(e, (sp.Add, sp.Mul, sp.asin, sp.acos, *_TOTAL_FUNCTIONS)) and not e.is_number:
         raise _Unknown
 
 
@@ -174,7 +160,7 @@ def _holds(c: _Condition) -> bool:
         negative = _signs(c.expr).get(False)
         if negative is not None:
             x, y = negative
-            raise InvalidFunction(f"$f$ no és real a $(x,y)\\approx({x:.3g}, {y:.3g})$: {_NOT_REAL}")
+            raise InvalidFunction(f"$f$ no és real a $(x,y)\\approx{shown_point(x, y)}$: {_NOT_REAL}")
         return False
     if positive_off_origin(c.expr) or positive_off_origin(-c.expr):
         return True
@@ -209,7 +195,7 @@ def _holds(c: _Condition) -> bool:
                 )
     if (touched := _touches_zero(c.expr)) is not None:
         raise Undecided(
-            f"El denominador de $f$, ${shown}$, sembla que s'anul·la a prop de $({touched[0]:.3g}, {touched[1]:.3g})$. "
+            f"El denominador de $f$, ${shown}$, sembla que s'anul·la a prop de ${shown_point(*touched)}$. "
             "Fes-ne servir un que només pugui valer 0 a l'origen."
         )
     return False
@@ -218,7 +204,7 @@ def _holds(c: _Condition) -> bool:
 def _shown(point: Point) -> str:
     if all(isinstance(v, sp.Rational) and v.q <= 100 for v in point):
         return f"$({sp.latex(point[0])}, {sp.latex(point[1])})$"
-    return f"$(x,y)\\approx({float(point[0]):.4g}, {float(point[1]):.4g})$"
+    return f"$(x,y)\\approx{shown_point(*point)}$"
 
 
 def _touches_zero(e: sp.Expr) -> tuple[float, float] | None:
@@ -317,7 +303,7 @@ def _probe(g: sp.Expr) -> None:
             x, y = r * math.cos(theta), r * math.sin(theta)
             value = real(safe(f_num, x, y))  # type: ignore[arg-type]
             if value is None and value_at(g, {X: sp.Rational(x), Y: sp.Rational(y)}) is None:
-                raise InvalidFunction(f"$f$ no està definida a $(x,y)\\approx({x:.3g}, {y:.3g})$: {_HOLE}")
+                raise InvalidFunction(f"$f$ no està definida a $(x,y)\\approx{shown_point(x, y)}$: {_HOLE}")
     for u, w in PROBE_DIRECTIONS:
         for h in (sp.Rational(1, 10),) if nested else (sp.Rational(1, 10), sp.Rational(1, 1000)):
             if value_at(g, {X: h * u, Y: h * w}) is None:

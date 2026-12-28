@@ -23,9 +23,15 @@ from core.counterexamples.domain.services.deciders.context import (
     parse_expression,
     tex,
 )
-from core.counterexamples.domain.services.deciders.directions import probe_directions, special_directions
+from core.counterexamples.domain.services.deciders.corners import check_no_corner, derivative
+from core.counterexamples.domain.services.deciders.directions import (
+    generic_limit,
+    probe_directions,
+    special_directions,
+)
 from core.counterexamples.domain.services.deciders.numeric import number
 from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
+from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
@@ -54,7 +60,7 @@ def _directions(ctx: Ctx) -> tuple[list[tuple[sp.Expr, sp.Expr]], bool, Limit]:
     """The directions to try, whether they include every special one, and the derivative in a generic (a, b). One every
     7.5 degrees only when those two do not settle it: dozens of sympy limits."""
     directions, complete = special_directions(ctx)
-    generic = ctx.directional(A, B)
+    generic = generic_limit((at(ctx.g, H * A, H * B) - ctx.c) / H)
     if not complete or generic.exists is not True:
         directions = list(dict.fromkeys([*directions, *probe_directions()]))
     return directions, complete, generic
@@ -203,10 +209,10 @@ def not_differentiable(ctx: Ctx) -> tuple[VerdictStatus, str]:
     reason, gradient = _not_differentiable_automatic(ctx)
     if reason is not None:
         return "ok", reason
-    if not ctx.cert.paths:
+    if not ctx.cert.given_paths:
         raise Undecided("Sense certificat no s'ha pogut decidir: omple els camps d'aquesta propietat.")
     unknown = False
-    for i, px, py in ctx.paths():
+    for i, px, py in paths(ctx):
         lim = ctx.along(ctx.g, px, py, i)
         if lim.exists is False or (lim.exists and lim.value is not None and compare(lim.value, ctx.c) is False):
             return "ok", f"$f$ no és contínua a l'origen (camí {i}), i per tant no és diferenciable."
@@ -227,7 +233,7 @@ def not_differentiable(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 def partial_discontinuous(ctx: Ctx) -> tuple[VerdictStatus, str]:
     var = ctx.cert.partial
-    if var is None or not ctx.cert.paths:
+    if var is None or not ctx.cert.given_paths:
         raise Undecided(MISSING_CERTIFICATE)
     at_origin = ctx.partial(var)
     if at_origin.exists is False:
@@ -235,18 +241,12 @@ def partial_discontinuous(ctx: Ctx) -> tuple[VerdictStatus, str]:
     if at_origin.value is None:
         raise Undecided(f"El verificador no ha pogut calcular $\\partial_{var} f(0,0)$.")
     variable = X if var == "x" else Y
-    derivative = sp.diff(ctx.g, variable)
-    ctx.log(f"\\partial_{var} f(x,y) = {sp.latex(sp.simplify(derivative))} \\quad ((x,y)\\ne(0,0))")
+    slope = derivative(ctx.g, variable)
+    ctx.log(f"\\partial_{var} f(x,y) = {sp.latex(sp.simplify(slope))} \\quad ((x,y)\\ne(0,0))")
     unknown = False
-    for i, px, py in ctx.paths():
-        # |u| has a corner where u = 0, and sympy differentiates it there as if it were flat.
-        corners = [a.args[0] for a in ctx.g.atoms(sp.Abs, sp.sign) if a.has(variable)]
-        if any(compare(at(u, px, py), sp.Integer(0)) for u in corners):  # type: ignore[arg-type]
-            raise BadCertificate(
-                f"Sobre el camí {i} s'anul·la un valor absolut (o una arrel) de $f$, i allà la fórmula de "
-                f"$\\partial_{var} f$ no val. Prova un altre camí."
-            )
-        lim = ctx.along(derivative, px, py, i, what=f"\\partial_{var} f")
+    for i, px, py in paths(ctx):
+        check_no_corner(ctx.g, variable, (px, py), i)
+        lim = ctx.along(slope, px, py, i, what=f"\\partial_{var} f")
         if lim.exists is False:
             return "ok", f"Pel camí {i}, $\\partial_{var} f$ no té límit a l'origen."
         if lim.value is not None and compare(lim.value, at_origin.value) is False:

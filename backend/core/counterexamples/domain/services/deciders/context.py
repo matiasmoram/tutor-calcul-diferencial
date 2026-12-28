@@ -1,14 +1,14 @@
 """What every decider works on: the parsed f and f(0,0), the certificate, the computations shown to the student,
 and the outcomes that end a decision early."""
 
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.numeric import value_at
-from core.counterexamples.domain.services.deciders.one_variable import Limit, compare, limit
-from core.counterexamples.domain.values.submission import MAX_CONSTANT, Certificate, Path, extreme_constant
+from core.counterexamples.domain.services.deciders.one_variable import Limit, limit
+from core.counterexamples.domain.values.submission import Certificate, Path
+from core.shared.math.sizes import OutOfRange, check_sizes
 from core.shared.math.sympy_checks import SYMBOLS, InvalidExpression, parse
 
 X, Y, T, R = SYMBOLS["x"], SYMBOLS["y"], SYMBOLS["t"], SYMBOLS["r"]
@@ -75,11 +75,6 @@ class Ctx:
     def directional(self, u: sp.Expr, w: sp.Expr) -> Limit:
         return limit((at(self.g, H * u, H * w) - self.c) / H, H)
 
-    def paths(self) -> Iterator[tuple[int, sp.Expr, sp.Expr]]:
-        for i, p in enumerate(self.cert.paths, 1):
-            px, py = parse_path(p, i)
-            yield i, px, py
-
     def along(self, expr: sp.Expr, px: sp.Expr, py: sp.Expr, i: int, what: str = "f") -> Limit:
         on_path = at(expr, px, py)
         # A path through a hole of f (a zero of a denominator, a log of a negative) proves nothing about the limit.
@@ -94,62 +89,38 @@ class Ctx:
 
 
 def parse_expression(text: str, allowed: set[str], what: str) -> sp.Expr:
+    return parse_both(text, allowed, what)[0]
+
+
+def parse_both(text: str, allowed: set[str], what: str) -> tuple[sp.Expr, sp.Expr]:
+    """The expression, and the formula as it was typed, before sympy simplifies it: there x*y/y has its denominator."""
     try:
-        expr = parse(text, exact_decimals=True)
-    except InvalidExpression as e:
-        raise BadCertificate(f"{what}: {e}") from e
+        typed = parse(text, evaluate=False, exact_decimals=True)
+        check_sizes(typed)
+        expr = computed(typed)
+    except (InvalidExpression, OutOfRange) as e:
+        raise BadCertificate(f"{what}: {e}.") from e
     if any(str(s) not in allowed for s in expr.free_symbols):
-        raise BadCertificate(f"{what}: variable no permesa")
-    if (constant := extreme_constant(expr)) is not None:
-        raise BadCertificate(
-            f"{what}: la constant ${sp.latex(constant)}$ és massa gran o massa petita "
-            f"(com a molt {MAX_CONSTANT:g} en valor absolut, i no per sota de {1 / MAX_CONSTANT:g})."
-        )
-    return real_roots(expr)
+        raise BadCertificate(f"{what}: variable no permesa.")
+    return expr, typed
 
 
-def parse_as_typed(text: str) -> sp.Expr:
-    """The formula before sympy simplifies it, where x*y/y still has its denominator."""
-    try:
-        return parse(text, evaluate=False, exact_decimals=True)
-    except InvalidExpression as e:
-        raise InvalidFunction(f"La funció: {e}") from e
+def computed(typed: sp.Basic) -> sp.Expr:
+    """An unevaluated formula as sympy computes it, from the inside out, with b**(p/q) for q odd as the real root: what a
+    student means by (x*y)**(1/3), where sympy's is the complex principal root for b < 0. Same form as cbrt. One power at
+    a time: sympy reads (x**(2/3))**(3/2) as x, and it is |x|."""
+    if not typed.args:
+        value = typed
+    else:
+        args = [computed(a) for a in typed.args]
+        value = _power(*args) if isinstance(typed, sp.Pow) else typed.func(*args)
+    if not isinstance(value, sp.Expr):
+        raise InvalidExpression(f"no s'ha pogut interpretar «{typed}»")
+    return value
 
 
-def real_roots(expr: sp.Expr) -> sp.Expr:
-    """b**(p/q) with q odd as the real root, which is what a student means by (x*y)**(1/3): sympy's is the complex
-    principal root for b < 0. Same form as cbrt."""
-
-    def odd_root(e: sp.Basic) -> bool:
-        return (
-            isinstance(e, sp.Pow)
-            and isinstance(e.exp, sp.Rational)
-            and not e.exp.is_Integer
-            and e.exp.q % 2 == 1
-            and e.base.is_nonnegative is not True
-        )
-
-    def real(e: sp.Pow) -> sp.Expr:
-        p = e.exp
-        assert isinstance(p, sp.Rational)
-        magnitude = sp.Pow(sp.Abs(e.base), p)
-        return sp.sign(e.base) * magnitude if p.p % 2 else magnitude
-
-    out = expr.replace(odd_root, real)  # type: ignore[arg-type]
-    assert isinstance(out, sp.Expr)
-    return out
-
-
-def parse_path(p: Path, i: int) -> tuple[sp.Expr, sp.Expr]:
-    px, py = parse_expression(p.x, {"t"}, f"Camí {i}"), parse_expression(p.y, {"t"}, f"Camí {i}")
-    for comp in (px, py):
-        lim = limit(comp, T, "+")
-        if lim.exists is not True or lim.value is None or compare(lim.value, sp.Integer(0)) is not True:
-            raise BadCertificate(f"El camí {i} no tendeix a l'origen quan $t\\to0^+$")
-    try:
-        off_origin = any(float(sp.N((px**2 + py**2).subs(T, s))) > 0 for s in (1e-2, 3e-3, 1e-3))
-    except (TypeError, ValueError):
-        off_origin = True
-    if not off_origin:
-        raise BadCertificate(f"El camí {i} es queda a l'origen: ha de ser un camí diferent de $(0,0)$")
-    return px, py
+def _power(base: sp.Expr, exponent: sp.Expr) -> sp.Expr:
+    if not isinstance(exponent, sp.Rational) or exponent.is_Integer or exponent.q % 2 == 0 or base.is_nonnegative:
+        return sp.Pow(base, exponent)
+    magnitude = sp.Pow(sp.Abs(base), exponent)
+    return sp.sign(base) * magnitude if exponent.p % 2 else magnitude

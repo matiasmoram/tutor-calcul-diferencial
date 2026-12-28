@@ -45,8 +45,8 @@ DIAGONAL = {"camins": [{"x": "t", "y": "t"}]}
         # continuous, whatever the bound.
         ("continua", "x**2*y/(x**4+y**2)", "0", {"fita": "r"}, "falla"),
         ("continua", "x**2*y/(x**4+y**2)", "0", {"fita": "2*r**(1/10)"}, "falla"),
-        # Off every ray and curve family checked exactly (y = 5x^2): the sampled bound still catches it.
-        ("continua", "x*y/sqrt(x**2+y**2)+x**8*y/(x**10+(y-5*x**2)**2)", "0", {"fita": "r"}, "indeterminat"),
+        # Off every fixed ray and curve: found because y - 5x^2 is a part of the formula.
+        ("continua", "x*y/sqrt(x**2+y**2)+x**8*y/(x**10+(y-5*x**2)**2)", "0", {"fita": "r"}, "falla"),
         ("continua", "x**2+y**2", "0", {"fita": "1"}, "indeterminat"),
         ("continua", "x**2+y**2", "0", {}, "indeterminat"),
         ("limit_no_existeix", "x**2*y/(x**4+y**2)", "0", TWO_LINES, "indeterminat"),
@@ -99,7 +99,7 @@ def test_wrong_submissions_never_pass(
     ("kind", "certificate", "reason"),
     [
         ("alguna_direccional_no_existeix", {}, "Falta el certificat"),
-        ("alguna_direccional_no_existeix", {"direccio": {"u": "1/0", "w": "0"}}, "vector de nombres reals"),
+        ("alguna_direccional_no_existeix", {"direccio": {"u": "1/0", "w": "0"}}, "no és cap nombre"),
         ("parcial_discontinua", {}, "Falta el certificat"),
     ],
 )
@@ -108,6 +108,35 @@ def test_a_missing_or_unusable_certificate_is_named(
 ) -> None:
     status, detail = verdict(kind, "Abs(x)", **certificate)
     assert status == "indeterminat" and reason in detail
+
+
+@pytest.mark.parametrize(
+    ("x", "y", "reason"),
+    [
+        ("sqrt(-t)", "0", "no és un nombre real"),
+        ("t", "log(-t)", "no és un nombre real"),
+        ("t*asin(1+t)", "t", "no és un nombre real"),
+        ("t*sqrt(sin(1/t))", "t", "No s'ha pogut comprovar"),
+        ("t-t", "0", "es queda a l'origen"),
+        ("floor(1000*t)*t", "0", "es queda a l'origen"),
+        ("t", "1", "no tendeix a l'origen"),
+    ],
+)
+def test_a_path_that_is_not_a_curve_to_the_origin_says_why(x: str, y: str, reason: str) -> None:
+    status, detail = verdict("discontinua", "x*y/(x**2+y**2)", camins=[{"x": x, "y": y}])
+    assert status == "indeterminat" and reason in detail
+
+
+@pytest.mark.parametrize(
+    ("x", "y"), [("sqrt(t-t**2)", "sqrt(t-t**2)"), ("t*cos(log(t))", "t*sin(log(t))"), ("-1/log(t)", "t**(1/3)")]
+)
+def test_a_real_path_written_with_roots_and_logarithms_is_accepted(x: str, y: str) -> None:
+    detail = verdict("discontinua", "x**2+y**2", camins=[{"x": x, "y": y}])[1]
+    assert "camí 1" not in detail.lower() and "Pels camins donats" in detail
+
+
+def test_numbers_are_written_as_in_catalan() -> None:
+    assert "0{,}5" in verdict("continua", "x**2+y**2", fita="r")[1]
 
 
 def test_decisions_that_need_no_certificate() -> None:

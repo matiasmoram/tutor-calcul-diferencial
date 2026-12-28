@@ -19,7 +19,8 @@ from core.counterexamples.domain.services.deciders.context import (
     parse_expression,
     tex,
 )
-from core.counterexamples.domain.services.deciders.one_variable import compare, limit
+from core.counterexamples.domain.services.deciders.one_variable import compare, limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.values.properties import VARIETY
 from core.counterexamples.domain.values.verdict import VerdictStatus
 
@@ -62,19 +63,31 @@ def _smooth_by_construction(e: sp.Basic) -> bool:
 
 
 def _without_smooth_corners(e: sp.Basic) -> sp.Expr | None:
-    """|u|^p u^k with p + k > 2 has continuous second derivatives although |u| has a corner: x^3 |x|, |x|^3. What is
-    left of the product e without those factors; None when e has no such factor."""
+    """|u|^p u^k with p + k > 2 has continuous second derivatives although |u| has a corner: x^3 |x|, |x|^3. So have
+    sign(u) u^3, max(u, 0)^3 and |u| sign(u), which is u. What is left of the product e without those factors; None when e
+    has no such factor."""
     powers = [f.as_base_exp() for f in sp.Mul.make_args(e)]  # type: ignore[arg-type]
-    for corner in {b for b, _ in powers if isinstance(b, sp.Abs)}:
-        u = corner.args[0]
-        used = [(b, p) for b, p in powers if b in (corner, u)]
-        if (
-            all(p.is_positive and (b == corner or p.is_Integer) for b, p in used)
-            and sum(p for _, p in used) > 2
-            and _smooth_by_construction(u)
-        ):
-            return sp.Mul(*(b**p for b, p in powers if b not in (corner, u)))
+    for corner in dict.fromkeys(b for b, _ in powers if isinstance(b, (sp.Abs, sp.sign, sp.Max, sp.Min))):
+        u = _which_corner(corner)
+        if u is None or not _smooth_by_construction(u):
+            continue
+        alike = (corner,) if isinstance(corner, (sp.Max, sp.Min)) else (sp.Abs(u), sp.sign(u), u)
+        used = {b: p for b, p in powers if b in alike}
+        if not all(p.is_positive and (p.is_Integer or isinstance(b, (sp.Abs, sp.Max))) for b, p in used.items()):
+            continue
+        order = sum(p for b, p in used.items() if not isinstance(b, sp.sign))
+        same_parity = u in alike and sp.Mod(used.get(sp.Abs(u), 0) - used.get(sp.sign(u), 0), 2) == 0
+        if order > 2 or (same_parity and order > 0):
+            return sp.Mul(*(b**p for b, p in powers if b not in used))
     return None
+
+
+def _which_corner(e: sp.Expr) -> sp.Expr | None:
+    """The u of |u|, sign(u), max(u, 0) and min(u, 0)."""
+    if isinstance(e, (sp.Abs, sp.sign)):
+        return e.args[0]  # type: ignore[return-value]
+    others = [a for a in e.args if a != 0]
+    return others[0] if len(others) == 1 else None  # type: ignore[return-value]
 
 
 def _is_zero(value: sp.Expr) -> bool:
@@ -108,7 +121,7 @@ def smooth(ctx: Ctx) -> tuple[VerdictStatus, str]:
         )
     if compare(value, ctx.c) is None:
         raise Undecided("El verificador no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
-    return "ok", "$f$ es fa amb operacions que conserven totes les derivades a prop de l'origen."
+    return "ok", "$f$ es fa amb operacions que mantenen contínues les segones derivades a prop de l'origen."
 
 
 def _require_smooth(ctx: Ctx) -> None:
@@ -236,6 +249,9 @@ def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
             break
         ctx.log(f"\\lim_{{t\\to0}} \\frac{{{name}}}{{t^{{{order}}}}} = {tex(right)}")
         return before * (-1) ** order, after
+    before, after = sign_near_zero(phi.subs(T, -T), T), sign_near_zero(phi, T)  # type: ignore[arg-type]
+    if before and after:
+        return before, after
     raise Undecided("El verificador no ha pogut trobar el signe a prop de l'origen.")
 
 
@@ -279,10 +295,10 @@ def no_conditioned_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 def no_free_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
     """By witnesses: along the student's paths f takes values above and below f(0,0) as near the origin as wanted."""
-    if not ctx.cert.paths:
+    if not ctx.cert.given_paths:
         raise Undecided(MISSING_CERTIFICATE)
     signs: set[int] = set()
-    for i, px, py in ctx.paths():
+    for i, px, py in paths(ctx):
         # t = s^6 covers the same points for t > 0, and makes sqrt(t) and cbrt(t) powers of s.
         half = sp.Dummy("s", positive=True)
         in_s: sp.Expr = sp.powdenest((at(ctx.g, px, py) - ctx.c).subs(T, half**6))  # type: ignore[assignment]

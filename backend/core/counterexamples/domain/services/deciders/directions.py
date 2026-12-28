@@ -3,13 +3,10 @@ y = m x, and the directions in which the submission's paths leave the origin."""
 
 import sympy as sp
 
-from core.counterexamples.domain.services.deciders.context import BadCertificate, Ctx, H, M, T, at, parse_path
-from core.counterexamples.domain.services.deciders.one_variable import (
-    MAX_EXPANDED_DEGREE,
-    Limit,
-    expanded_degree,
-    limit,
-)
+from core.counterexamples.domain.services.deciders.context import Ctx, H, M, T, at
+from core.counterexamples.domain.services.deciders.degree import MAX_EXPANDED_DEGREE, expanded_degree
+from core.counterexamples.domain.services.deciders.one_variable import Limit, limit
+from core.counterexamples.domain.services.deciders.paths import readable_paths
 from core.counterexamples.domain.services.deciders.sampling import DIRECTIONS, PROBE_DIRECTIONS
 from core.counterexamples.domain.services.deciders.signs import never_negative
 
@@ -33,11 +30,7 @@ def probe_directions() -> list[tuple[sp.Expr, sp.Expr]]:
 def path_directions(ctx: Ctx) -> list[tuple[sp.Expr, sp.Expr]]:
     """The direction in which each path of the submission leaves the origin."""
     out: list[tuple[sp.Expr, sp.Expr]] = []
-    for i, p in enumerate(ctx.context_paths, 1):
-        try:
-            px, py = parse_path(p, i)
-        except BadCertificate:
-            continue
+    for px, py in readable_paths(ctx):
         slope = limit(py / px, T, "+") if px != 0 else Limit(None)
         if slope.exists and slope.value is not None and slope.value.is_real:
             x_sign = limit(sp.sign(px), T, "+").value or sp.Integer(1)
@@ -86,6 +79,10 @@ def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
             return visit(e.args[0], True)
         if isinstance(e, sp.Abs):
             return visit(e.args[0], matters)
+        if isinstance(e, sp.floor):
+            # It jumps where its argument reaches an integer: for the slopes near a value that moves with m, anywhere.
+            settled = limit(e.args[0], H).value
+            return settled is not None and not settled.has(M) and visit(e.args[0] - sp.floor(settled), True)
         if isinstance(e, sp.sign) or (isinstance(e, sp.Function) and e.has(H)):
             # In a denominator, sin(u) is 0 where u is a multiple of pi: u(m) must not settle on a value that moves.
             return (not matters or isinstance(e, sp.sign) or _settles_on_zero(e.args)) and all(
@@ -97,6 +94,16 @@ def special_slopes(on_line: sp.Expr) -> tuple[list[sp.Expr], bool]:
     if len(roots) > _MAX_SPECIAL:
         return [], False
     return sorted(roots, key=lambda r: float(r)), complete
+
+
+def generic_limit(expr: sp.Expr) -> Limit:
+    """The limit in h of an expression with the direction left as a parameter. Not tried when a floor(u) has a u that
+    tends to a different value for each direction: sympy can take minutes, and the answer would change at every integer."""
+    for u in (f.args[0] for f in expr.atoms(sp.floor) if f.free_symbols - {H}):
+        settled = limit(u, H).value
+        if settled is None or settled.free_symbols:
+            return Limit(None)
+    return limit(expr, H)
 
 
 def _settles_on_zero(args: tuple[sp.Basic, ...]) -> bool:

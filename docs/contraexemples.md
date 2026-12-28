@@ -72,31 +72,33 @@ Twenty-nine property kinds (`domain/values/properties.py`), each with the certif
   value. An infinite limit has a sign only when it is known, and is never used as a value. The sign of an expression near
   0 is that of its factors, of its lowest power, or of an exact limit.
 - **"Near 0" is a symbol, not a sample.** In the iterated limits and the crossed derivatives the variable that goes last
-  is `SMALL` or its opposite, a number below every constant of the formula: $\operatorname{sign}(y)\max(0,x^2-1/100)$ is 0
-  there. A corner or a jump that is crossed at values of it as near 0 as one likes, as in $\lfloor 1/(x^2+y^2)+x\rfloor$,
-  leaves the property undecided.
-- **A family of lines is one formula per sector.** Along $y=mx$ the special slopes are the real roots, isolated exactly, of
-  the polynomials in $m$ that decide the leading terms (`deciders/directions.py`). Each of them is tried, and one line in
-  each sector between them. "Every line" is `ok` only when the list is complete and the limit for a generic $m$ equals the
-  common one; an answer that is missing or cannot be compared leaves the property undecided. One exception stays
-  `plausible`: every directional derivative exists in all those directions, but sympy cannot compute it for a generic one.
+  is `SMALL` or its opposite, a number below every constant of the formula: $\operatorname{sign}(y)\max(0,x^2-1/100)$ is
+  0 there. A corner or a jump that is crossed at values of it as near 0 as one likes, as in
+  `floor(1/(x^2+y^2)+x)`, leaves the property undecided.
+- **A family of lines is one formula per sector.** Along $y=mx$ the special slopes are the real roots, isolated exactly,
+  of the polynomials in $m$ that decide the leading terms (`deciders/directions.py`). Each of them is tried, and one
+  line in each sector between them. "Every line" is `ok` only when the list is complete and the limit for a generic $m$
+  equals the common one; an answer that is missing or cannot be compared leaves the property undecided. One exception
+  stays `plausible`: every directional derivative exists in all those directions, but sympy cannot compute it for a
+  generic one.
 - **Powers are read as the student writes them.** $x^{p/q}$ with $q$ odd is the real root, for $x<0$ too. The rule is
   applied from the innermost power outwards on the formula as typed (`computed` in `deciders/context.py`), before sympy
   joins exponents: $(x^{2/3})^{3/2}$ is $|x|$, not $x$.
-- **A path is a curve of the plane.** `deciders/paths.py` asks that both components be real for every small $t>0$, tend to
-  0 and not stay at the origin. Otherwise the certificate proves nothing.
+- **A path is a curve of the plane.** `deciders/paths.py` asks that both components be real for every small $t>0$, tend
+  to 0 and not stay at the origin. Otherwise the certificate proves nothing.
 - **Negative properties need witnesses.** "The limit does not exist" is shown by two paths with different limits, or
   one path without a limit, never by sympy alone.
 - **Positive properties need a radial bound.** $G\to0$ is checked exactly. Then $f$ must tend to its value along curves,
-  as an exact limit: every path given anywhere in the submission, the ray $(2t,t)$, and the curves where a part of $f$ is
-  0 (`deciders/ridges.py`: the factors of every sum inside $f$, in a denominator, an exponent, `Abs`, `Max` or `Min`),
-  because a ridge thinner than any grid runs along one of them. The special slopes, a ray in each sector between them, and
-  fixed rays and powers get an exact limit unless the value at $t=10^{-100}$ is below $10^{-30}$, far less than any constant
-  a formula may have. The inequality is sampled on a polar grid whose angles hug the axes, beside those zero curves at
-  distances $10^{-3}$, $10^{-12}$ and $10^{-18}$, and at the extremes of an algebraic $f$ on lines at distances down to
-  $10^{-40}$. Beside a zero curve $f$ must lose a tenth of its size between the last two distances, however small it is;
-  otherwise, and when $f$ has more than 12 parts that are 0 at the origin, the bound is left undecided. A point counts as a violation only with the exact value. Sampling makes
-  the verdict **plausible**, not proved.
+  as an exact limit: every path given anywhere in the submission, the ray $(2t,t)$, and the curves where a part of $f$
+  is 0 (`deciders/ridges.py`: the factors of every sum inside $f$, in a denominator, an exponent, `Abs`, `Max` or
+  `Min`), because a ridge thinner than any grid runs along one of them. The special slopes, a ray in each sector between
+  them, and fixed rays and powers get an exact limit unless the value at $t=10^{-100}$ is below $10^{-30}$, far less
+  than any constant a formula may have. The inequality is sampled on a polar grid whose angles hug the axes, beside
+  those zero curves at distances $10^{-3}$, $10^{-12}$ and $10^{-18}$, and at the extremes of an algebraic $f$ on lines
+  at distances down to $10^{-40}$. Beside a zero curve $f$ must lose a tenth of its size between the last two distances,
+  or be below $10^{-30}$; otherwise, and when $f$ has more than 12 parts that are 0 at the origin, the bound is left
+  undecided. A point counts as a violation only with the exact value. Sampling makes the verdict **plausible**, not
+  proved.
 - **The domain is part of the proof.** A challenge asks for a function on the whole plane minus the origin.
   `deciders/definedness.py` lists what $f$ needs for that (denominators and logarithms, even roots, `tan`…) from the
   formula as typed, before sympy cancels anything. `deciders/signs.py` proves a condition from its shape, and
@@ -107,11 +109,11 @@ Twenty-nine property kinds (`domain/values/properties.py`), each with the certif
   (`VARIETY`) and the plot draws it. On $M$, $f$ is a function of one variable, $f(t,t^2)$: the sign of
   $f(t,t^2)-f(0,0)$ on each side is read from its factors or from its first nonzero coefficient, a one-variable limit; a
   side where it is always 0 is an extremum that is not strict. The second derivatives are only computed for an $f$ built
-  from operations that keep it smooth: polynomials, exp, sin, cos, tan, asin, quotients whose denominator is not 0 at the
-  origin, powers above 2 of $|u|$, or of $u$ with its sign or its positive part, powers above 1 of a $u\ge0$, and $\cos w$ and
-  $\sin(w)/w$ with $w^2$ smooth, as $w=\sqrt{x^2+y^2}$. They are taken on a formula without corners that has the same second
-  derivatives at the origin (`_smooth_form`): sympy differentiates $|x|\operatorname{sign}(x)$, which is $x$, and gets 0 at
-  $x=0$. Any other $f$ stays undecided.
+  from operations that keep it smooth: polynomials, exp, sin, cos, tan, asin, quotients whose denominator is not 0 at
+  the origin, powers above 2 of $|u|$, or of $u$ with its sign or its positive part, powers above 1 of a $u\ge0$, and
+  $\cos w$ and $\sin(w)/w$ with $w^2$ smooth, as $w=\sqrt{x^2+y^2}$. They are taken on a formula without corners that
+  has the same second derivatives at the origin (`_smooth_form`): sympy differentiates $|x|\operatorname{sign}(x)$,
+  which is $x$, and gets 0 at $x=0$. Any other $f$ stays undecided.
 
 Statuses (`domain/values/verdict.py`):
 
@@ -129,15 +131,15 @@ The response reports `superat` (all properties pass) and `rigoros` (all are `ok`
 - Input is parsed with the shared whitelisted parser, never evaluated as Python, at most 300 characters per
   expression. What is not one real expression (`x,y`, `sin`, `1,5*x`) is rejected with a reason and the name of its field
   (422), as are common slips such as `|x|` for `Abs(x)` and nested exponentials deeper than 2.
-- Sizes are bounded before sympy computes anything (`backend/core/shared/math/sizes.py`), from the logarithm of each number: one
-  outside $[10^{-6},10^6]$, a product or power of numbers outside $[10^{-12},10^{12}]$, or an exponent outside
-  $[1/1000,1000]$ is a 422. `(9**999)**999` is never computed. This runs on the event loop; everything slower runs in the
-  worker, under its deadline.
+- Sizes are bounded before sympy computes anything (`backend/core/shared/math/sizes.py`), from the logarithm of each
+  number: one outside $[10^{-6},10^6]$, a product or power of numbers outside $[10^{-12},10^{12}]$, or an exponent
+  outside $[1/1000,1000]$ is a 422. `(9**999)**999` is never computed. This runs on the event loop; everything slower
+  runs in the worker, under its deadline.
 - Paths are read only for the properties that the challenge asks for.
-- $f$ must be real on the whole plane minus the origin. For a condition that is
-  neither proved nor decided a counterexample is looked for: sign changes on circles, isolated zeros at simple rational points and a 4096-angle sweep at three radii, each confirmed
-  with exact values. A denominator that seems to touch 0 without crossing it, such as $1+\sin x$ or
-  $2+\sin x+\cos y$, leaves $f$ undecided.
+- $f$ must be real on the whole plane minus the origin. For a condition that is neither proved nor decided a
+  counterexample is looked for: sign changes on circles, isolated zeros at simple rational points and a 4096-angle sweep
+  at three radii, each confirmed with exact values. A denominator that seems to touch 0 without crossing it, such as
+  $1+\sin x$ or $2+\sin x+\cos y$, leaves $f$ undecided.
 - Values are computed with hundreds of digits, after a check that they fit in memory (`exp(exp(1/r^2))` does not).
 - sympy's "no limit" counts only when the numbers confirm it: the function must visibly keep oscillating, jumping or
   growing at every scale. An unbounded or oscillating answer is first retried on rewritten forms (expand, trigsimp,
@@ -183,13 +185,13 @@ The check endpoint is rate-limited per client, since each submission keeps sympy
   change a certificate.
 - A bound can pass as plausible for a false property when the ridge is on a curve that is not looked at: the zeros of a
   sum that is neither a polynomial of degree at most 24 nor affine in $x$ or $y$, or a ridge that is not on the zeros of
-  a part of $f$, such as that of $2ye^{-1/r^2}/(y^2+e^{-2/r^2})$, which is 1 on $y=e^{-1/r^2}$. A bound that hardly decreases,
-  such as $r^{1/100}$, hides more.
-- Known to stay undecided although they hold: $e^{-1/(x^2+y^2)}$ as a $C^2$ function, no extremum at the origin for
-  $r^2\sin(1/r^2)$, `floor(1/r^2)` in an iterated limit, a denominator such as $e^x-1-x+y^2$,
-  functions with a double exponential of $1/r^2$, the same limit along every line for a `floor` or `max` that chooses by
-  the slope, and `max(0, 1-|y-x^2|/(x^4+y^4))` along $x=0$. `test_adversarial.py` keeps them with the other
-  functions whose answer is known (more than 600).
+  a part of $f$, such as that of $2ye^{-1/r^2}/(y^2+e^{-2/r^2})$, which is 1 on $y=e^{-1/r^2}$. A bound that hardly
+  decreases, such as $r^{1/100}$, hides more.
+- Known to stay undecided although they hold: $e^{-1/(x^2+y^2)}$ and $\sqrt[3]{x^6}$ as $C^2$ functions, no extremum at
+  the origin for $r^2\sin(1/r^2)$, `floor(1/r^2)` in an iterated limit, a denominator such as $e^x-1-x+y^2$, functions
+  with a double exponential of $1/r^2$, the same limit along every line for a `floor` or `max` that chooses by the
+  slope, and `max(0, 1-|y-x^2|/(x^4+y^4))` along $x=0$. `test_adversarial.py` keeps more than 600 functions whose answer
+  is known, and `test_false_assumptions.py` those that a false assumption of the checker once let through.
 - $f$ is one formula: a function in pieces is written with `|x|`, `sign`, `max` and `min`, and one that is not defined
   on a line, such as $x\sin(1/y)$, is refused even where the notes set it to 0 there.
 - The set of properties is fixed; a new kind needs a decider in `domain/services/deciders/` and its definition in

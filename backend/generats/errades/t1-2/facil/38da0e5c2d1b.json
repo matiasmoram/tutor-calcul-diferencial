@@ -1,0 +1,233 @@
+{
+  "id": "38da0e5c2d1b",
+  "exercici": "t1-2",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Positivitat",
+      "pas": "positivitat",
+      "fragments": [
+        "Siguin $m,n\\in\\mathbb{N}=\\{1,2,3,\\ldots\\}$. Si $m=n$, aleshores $d(m,n)=0$; si $m\\neq n$, com que $m,n\\geq 1$, tenim $d(m,n)=\\frac{1}{m}+\\frac{1}{n}>0$.",
+        "Per tant, $d(m,n)\\geq 0$ i $d(m,n)=0\\iff m=n$."
+      ]
+    },
+    {
+      "titol": "Simetria",
+      "pas": "simetria",
+      "fragments": [
+        "Si $m=n$, es compleix $d(m,n)=0=d(n,m)$. Si $m\\neq n$, per la commutativitat de la suma, $d(m,n)=\\frac{1}{m}+\\frac{1}{n}=\\frac{1}{n}+\\frac{1}{m}=d(n,m)$.",
+        "Així, $d(m,n)=d(n,m)$ per a tots $m,n\\in\\mathbb{N}$."
+      ]
+    },
+    {
+      "titol": "Desigualtat triangular per casos",
+      "pas": "triangular_casos",
+      "fragments": [
+        "Siguin $m,n,k\\in\\mathbb{N}$. Si $m=n$, aleshores $d(m,n)=0\\leq d(m,k)+d(k,n)$, ja que els dos termes del costat dret són no negatius.",
+        "Suposem ara que $m\\neq n$. Si $k=m$, tenim $d(m,k)+d(k,n)=d(m,m)+d(m,n)=d(m,n)$; anàlogament, si $k=n$, resulta $d(m,k)+d(k,n)=d(m,n)+d(n,n)=d(m,n)$.",
+        "Finalment, si $k\\neq m$ i $k\\neq n$, aleshores $d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{k}+\\frac{1}{k}+\\frac{1}{n}=\\frac{1}{m}+\\frac{1}{n}+\\frac{2}{k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)$.",
+        "Per tant, $d(m,n)\\leq d(m,k)+d(k,n)$ en tots els casos i, per la Definició 5 del Tema 1, $d$ és una distància sobre $\\mathbb{N}$; així, $(\\mathbb{N},d)$ és un espai mètric."
+      ],
+      "fragments_errats": [
+        "Siguin $m,n,k\\in\\mathbb{N}$. Si $m=n$, aleshores $d(m,n)=0\\leq d(m,k)+d(k,n)$, ja que els dos termes del costat dret són no negatius.",
+        "Suposem ara que $m\\neq n$. Si $k=m$, tenim $d(m,k)+d(k,n)=d(m,m)+d(m,n)=d(m,n)$; anàlogament, si $k=n$, resulta $d(m,k)+d(k,n)=d(m,n)+d(n,n)=d(m,n)$.",
+        "Finalment, si $k\\neq m$ i $k\\neq n$, aleshores $d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{k}+\\frac{1}{k}+\\frac{1}{n}=\\frac{1}{m}+\\frac{1}{n}+\\frac{1}{2k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)$.",
+        "Per tant, $d(m,n)\\leq d(m,k)+d(k,n)$ en tots els casos i, per la Definició 5 del Tema 1, $d$ és una distància sobre $\\mathbb{N}$; així, $(\\mathbb{N},d)$ és un espai mètric."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 7,
+        "cita": "$d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{k}+\\frac{1}{k}+\\frac{1}{n}=\\frac{1}{m}+\\frac{1}{n}+\\frac{1}{2k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)$",
+        "inici": 47,
+        "fi": 178,
+        "tipus": "calcul",
+        "explicacio": "La suma dels dos termes $\\frac1k$ està mal calculada: $\\frac1k+\\frac1k=\\frac2k$, no $\\frac1{2k}$. Per exemple, si $k=2$, la suma és $\\frac12+\\frac12=1$, mentre que $\\frac1{2k}=\\frac14$. La desigualtat final és certa, perquè el terme afegit és positiu en tots dos casos.",
+        "correccio": "Cal escriure $\\frac{1}{k}+\\frac{1}{k}=\\frac{2}{k}$ i, per tant, el terme addicional és $\\frac{2}{k}$.",
+        "pista": "Refés la suma de les quatre fraccions agrupant les que tenen el mateix denominador: què obtens?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració és correcta llevat de l'error aritmètic del fragment 3. Corregint \\(\\frac{1}{2k}\\) per \\(\\frac{2}{k}\\), queden coberts tots els casos i es prova la desigualtat triangular.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "\\frac{1}{k}+\\frac{1}{k}=\\frac{1}{2k}",
+            "defensa": "Sumant les dues fraccions amb el mateix denominador s'obté \\(\\frac{1}{k}+\\frac{1}{k}=\\frac{2}{k}\\), no pas \\(\\frac{1}{2k}\\). Com que \\(k\\geq 1\\), aquestes dues expressions no coincideixen: \\(\\frac{2}{k}=4\\frac{1}{2k}\\). La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Hi ha un càlcul incorrecte en sumar els termes \\(\\frac{1}{k}\\). La cadena correcta és \\(d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{n}+\\frac{2}{k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)\\). La desigualtat que es vol demostrar continua essent certa, però la igualtat escrita és falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11899,
+              "input_tokens": 4189,
+              "output_tokens": 1255,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5543,
+              "input_tokens": 2915,
+              "output_tokens": 613,
+              "cached_tokens": 2311
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "per la Definició 5 del Tema 1, $d$ és una ultradistància sobre $\\mathbb{N}$",
+                "defensa": "Els fragments anteriors i els fragments 1–3 proven exactament les tres propietats de distància de la Definició 5. No proven, però, la desigualtat ultramètrica $d(m,n)\\leq\\max\\{d(m,k),d(k,n)\\}$. De fet, aquesta desigualtat és falsa: amb $m=1$, $n=2$ i $k=3$, tenim $d(1,2)=\\frac32$, mentre que $\\max\\{d(1,3),d(3,2)\\}=\\max\\{\\frac43,\\frac56\\}=\\frac43<\\frac32$. A més, la Definició 5 citada defineix una distància, no una ultradistància. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha demostrat que $d$ és una distància, però s'afirma incorrectament que és una ultradistància. Aquesta conclusió no és la de la Definició 5 i és falsa per a aquesta funció. La conclusió posterior que $(\\mathbb{N},d)$ és un espai mètric sí que és correcta, perquè la positivitat, la simetria i la desigualtat triangular ja han estat demostrades."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3132,
+              "input_tokens": 1696,
+              "output_tokens": 197,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas recull les propietats demostrades per concloure que $d$ és una distància; escriure \"ultradistància\" és un canvi de terme injustificat, perquè no s'ha comprovat la desigualtat ultramètrica. Un alumne que segueix aquest fil conclouria naturalment \"distància\", no \"ultradistància\".",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («$d$ és una ultradistància sobre $\\mathbb{N}$») és artificial: El pas recull les propietats demostrades per concloure que $d$ és una distància; escriure \"ultradistància\" és un canvi de terme injustificat, perquè no s'ha comprovat la desigualtat ultramètrica. Un alumne que segueix aquest fil conclouria naturalment \"distància\", no \"ultradistància\". Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11853,
+              "input_tokens": 4188,
+              "output_tokens": 1452,
+              "cached_tokens": 4062
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5192,
+              "input_tokens": 2914,
+              "output_tokens": 601,
+              "cached_tokens": 2311
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "\\frac{1}{k}+\\frac{1}{k}=\\frac{1}{2k}",
+                "defensa": "Sumant les dues fraccions amb el mateix denominador s'obté \\(\\frac{1}{k}+\\frac{1}{k}=\\frac{2}{k}\\), no pas \\(\\frac{1}{2k}\\). Com que \\(k\\geq 1\\), aquestes dues expressions no coincideixen: \\(\\frac{2}{k}=4\\frac{1}{2k}\\). La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Hi ha un càlcul incorrecte en sumar els termes \\(\\frac{1}{k}\\). La cadena correcta és \\(d(m,k)+d(k,n)=\\frac{1}{m}+\\frac{1}{n}+\\frac{2}{k}>\\frac{1}{m}+\\frac{1}{n}=d(m,n)\\). La desigualtat que es vol demostrar continua essent certa, però la igualtat escrita és falsa."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2737,
+              "input_tokens": 1756,
+              "output_tokens": 202,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas suma els dos termes \\(\\frac{1}{k}\\) per comparar els dos costats de la desigualtat triangular. És molt plausible que un alumne confongui \\(\\frac{1}{k}+\\frac{1}{k}\\) amb \\(\\frac{1}{2k}\\), tot i que la desigualtat posterior continuï sent certa.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 12964,
+              "input_tokens": 4189,
+              "output_tokens": 1381,
+              "cached_tokens": 4186
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7133,
+              "input_tokens": 2913,
+              "output_tokens": 876,
+              "cached_tokens": 2311
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 4,
+                "cita": "per la Definició 5 del Tema 1, $d$ és una distància sobre $\\mathbb{R}$",
+                "defensa": "Totes les comprovacions s'han fet exclusivament per a $m,n,k\\in\\mathbb{N}$, i la funció de l'enunciat té domini $\\mathbb{N}\\times\\mathbb{N}$. Per tant, només es pot concloure que és una distància sobre $\\mathbb{N}$. A més, la mateixa fórmula no defineix una distància sobre tot $\\mathbb{R}$: no està definida quan algun argument és $0$ i, si s'intentés estendre literalment als reals no nuls, podria donar valors no positius; per exemple, per a $m=1$ i $n=-1$, amb $m\\neq n$, donaria $d(1,-1)=1+(-1)=0$. La defensa no aguanta.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "error",
+                "explicacio": "Es canvia injustificadament el conjunt de base de $\\mathbb{N}$ a $\\mathbb{R}$. El que s'ha demostrat és que $d$ és una distància sobre $\\mathbb{N}$, no sobre $\\mathbb{R}$."
+              },
+              {
+                "fragment": 4,
+                "cita": "així, $(\\mathbb{R},d)$ és un espai mètric.",
+                "defensa": "Si fos cert que $d$ és una distància sobre $\\mathbb{R}$, aquesta conclusió se seguiria directament de la definició d'espai mètric. Tanmateix, la premissa immediatament anterior és errònia: $d$ només s'ha definit i verificat sobre $\\mathbb{N}$. La defensa del pas inferencial aguanta condicionadament, però la conclusió hereta l'error anterior.",
+                "com_es_veu": "comparant_textos",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió correcta és que $(\\mathbb{N},d)$ és un espai mètric. L'afirmació sobre $(\\mathbb{R},d)$ és conseqüència del canvi de domini erroni anterior."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2936,
+              "input_tokens": 1692,
+              "output_tokens": 180,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas conclou quin és l'espai mètric després d'haver verificat els axiomes per a una funció definida sobre \\(\\mathbb{N}\\). Canviar sobtadament \\(\\mathbb{N}\\) per \\(\\mathbb{R}\\) no segueix cap fil de raonament i és un simple canvi de símbol injustificat.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$d$ és una distància sobre $\\mathbb{R}$») es troba només comparant-lo amb el que ja és escrit abans, sense entendre cap pas. Tria un error en una deducció, un càlcul o una regla que es facin per primer cop en aquesta part.",
+              "l'error («$d$ és una distància sobre $\\mathbb{R}$») és artificial: El pas conclou quin és l'espai mètric després d'haver verificat els axiomes per a una funció definida sobre \\(\\mathbb{N}\\). Canviar sobtadament \\(\\mathbb{N}\\) per \\(\\mathbb{R}\\) no segueix cap fil de raonament i és un simple canvi de símbol injustificat. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Verifica la positivitat i la separació de punts, la simetria i la desigualtat triangular en tots els casos possibles, i conclou justificadament que $d$ és una distància sobre $\\mathbb{N}$ i que $(\\mathbb{N},d)$ és un espai mètric.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3871,
+          "input_tokens": 1915,
+          "output_tokens": 550,
+          "cached_tokens": 1912
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1384,
+          "input_tokens": 2227,
+          "output_tokens": 94,
+          "cached_tokens": 1635
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446406.2727866
+}

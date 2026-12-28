@@ -1,0 +1,88 @@
+{
+  "id": "a3b2c82c9d3f",
+  "exercici": "T1.30",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores, per a tot $\\varepsilon>0$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$; és a dir, $A$ es pot recobrir amb una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "fragments_errats": [
+        "Suposem que $A$ és seqüencialment compacte. Aleshores, per a tot $\\varepsilon>0$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A=\\bigcup_{i=1}^r B_\\varepsilon(y_i)$; és a dir, $A$ és una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$A=\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+        "inici": 124,
+        "fi": 162,
+        "tipus": "conclusio",
+        "explicacio": "Recobrir $A$ vol dir que $A$ està contingut en la unió de les boles, no que hi coincideixi: les boles poden contenir punts que no són d'$A$. Per exemple, a $\\mathbb{R}$, $A=\\{0\\}$ és seqüencialment compacte i l'únic centre possible és $0$, però $B_\\varepsilon(0)=(-\\varepsilon,\\varepsilon)\\neq\\{0\\}$.",
+        "correccio": "Els apunts només afirmen la inclusió $A\\subseteq\\bigcup_{i=1}^r B_\\varepsilon(y_i)$, és a dir, que $A$ es pot recobrir amb una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$.",
+        "pista": "Què vol dir que una família de boles recobreix un conjunt? Fes-ne un dibuix amb un conjunt $A\\subset\\mathbb{R}$ ben senzill."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$A=\\bigcup_{i=1}^r B_\\varepsilon(y_i)$",
+            "gravetat": "error",
+            "explicacio": "Recobrir $A$ vol dir que $A$ està contingut en la unió de les boles, no que hi coincideixi: les boles poden contenir punts que no són d'$A$. Per exemple, a $\\mathbb{R}$, $A=\\{0\\}$ és seqüencialment compacte i l'únic centre possible és $0$, però $B_\\varepsilon(0)=(-\\varepsilon,\\varepsilon)\\neq\\{0\\}$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Hipòtesi de contradicció",
+      "pas": "",
+      "fragments": [
+        "Ho demostrem per reducció a l'absurd. Suposem que existeix $\\varepsilon_0>0$ tal que, per a qualsevol família finita $y_1,\\ldots,y_r\\in A$, es compleix $A\\nsubseteq\\bigcup_{i=1}^r B_{\\varepsilon_0}(y_i)$.",
+        "Triem $y_1\\in A$ qualsevol i, recursivament, un cop triats $y_1,\\ldots,y_{k-1}$, prenem $y_k\\in A\\setminus\\bigcup_{j=1}^{k-1}B_{\\varepsilon_0}(y_j)$, cosa possible per la hipòtesi anterior. Així hem establert l'existència d'una successió $(y_n)_n$ de punts d'$A$ amb aquesta propietat."
+      ]
+    },
+    {
+      "titol": "Obtenció de la contradicció",
+      "pas": "",
+      "fragments": [
+        "Per construcció, si $k>j$, aleshores $y_k\\notin B_{\\varepsilon_0}(y_j)$ i, per tant, $d(y_k,y_j)\\geq\\varepsilon_0$. En conseqüència, cap parcial de $(y_n)_n$ no pot ser de Cauchy: donats dos termes diferents de qualsevol parcial, la seva distància és almenys $\\varepsilon_0$.",
+        "Com que tota successió convergent és de Cauchy, $(y_n)_n$ no admet cap parcial convergent. Això contradiu que $A$ sigui seqüencialment compacte i estableix que, per a tot $\\varepsilon>0$, $A$ queda recobert per una unió finita de boles de radi $\\varepsilon$ centrades en punts d'$A$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts. La demostració construeix correctament una successió de punts separats per una distància almenys \\(\\varepsilon_0\\), dedueix que cap parcial és de Cauchy ni convergent i obté la contradicció amb la compacitat seqüencial. L'ús de \\(d(y_k,y_j)\\geq\\varepsilon_0\\) és el que correspon si les boles són obertes i és suficient per a l'argument.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5478,
+          "input_tokens": 1283,
+          "output_tokens": 660,
+          "cached_tokens": 1280
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5921,
+          "input_tokens": 1664,
+          "output_tokens": 583,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446275.1687405
+}

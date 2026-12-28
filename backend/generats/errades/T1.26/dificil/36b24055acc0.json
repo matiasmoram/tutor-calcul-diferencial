@@ -1,0 +1,129 @@
+{
+  "id": "36b24055acc0",
+  "exercici": "T1.26",
+  "font": "teoria",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "(Teorema de Bolzano-Weierstrass.) Sigui $(M,d)$ un espai mètric i sigui $A\\subseteq M$. Aleshores, $A$ és compacte si i només si $A$ és seqüencialment compacte."
+      ],
+      "fragments_errats": [
+        "(Teorema de Bolzano-Weierstrass.) Sigui $(M,d)$ un espai mètric i sigui $A\\subseteq M$. Aleshores, $A$ és compacte si i només si $A$ és complet i fitat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$A$ és complet i fitat",
+        "inici": 129,
+        "fi": 151,
+        "tipus": "conclusio",
+        "explicacio": "Prenem $M=A=\\mathbb{N}$ amb la distància discreta. És complet, perquè tota successió de Cauchy és constant a partir d'un terme, i és fitat, perquè $A=B_2(0)$. Però no és compacte: el recobriment per les boles $B_{1/2}(n)=\\{n\\}$ no admet cap subrecobriment finit. Per tant, en un espai mètric general, ser complet i fitat no implica ser compacte.",
+        "correccio": "Els apunts afirmen que $A$ és compacte si i només si $A$ és seqüencialment compacte.",
+        "pista": "Assegura la condició de l'enunciat que tota successió d'$A$ té una parcial convergent? Pensa en espais mètrics diferents de $\\mathbb{R}^n$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$A$ és complet i fitat",
+            "gravetat": "error",
+            "explicacio": "Prenem $M=A=\\mathbb{N}$ amb la distància discreta. És complet, perquè tota successió de Cauchy és constant a partir d'un terme, i és fitat, perquè $A=B_2(0)$. Però no és compacte: el recobriment per les boles $B_{1/2}(n)=\\{n\\}$ no admet cap subrecobriment finit. Per tant, en un espai mètric general, ser complet i fitat no implica ser compacte."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Preparació",
+      "pas": "",
+      "fragments": [
+        "Si $A=\\varnothing$, qualsevol recobriment d'$A$ admet el subrecobriment finit buit i no existeix cap successió amb valors en $A$; per tant, $A$ és alhora compacte i seqüencialment compacte. En endavant podem suposar que $A\\neq\\varnothing$.",
+        "Suposem que $A$ és compacte i provem que és tancat. Donat $x\\in M\\setminus A$, les boles $B_{d(x,a)/3}(a)$, amb $a\\in A$, recobreixen $A$; per compacitat, n'hi ha un subrecobriment finit amb centres $a_1,\\ldots,a_r$, on $r\\geq 1$.",
+        "Posant $\\rho=\\min_{1\\leq j\\leq r}d(x,a_j)/3>0$, si $z\\in A$ i $z\\in B_{d(x,a_j)/3}(a_j)$, aleshores $d(x,z)\\geq d(x,a_j)-d(a_j,z)>2d(x,a_j)/3\\geq 2\\rho$, de manera que $B_\\rho(x)\\cap A=\\varnothing$. Així, $M\\setminus A$ és obert i hem establert que tot compacte no buit d'un espai mètric és tancat."
+      ]
+    },
+    {
+      "titol": "Primera implicació",
+      "pas": "",
+      "fragments": [
+        "Suposem que $A$ és compacte i sigui $(x_n)_n$ una successió d'elements d'$A$. Si no tingués cap subsuccessió convergent en $M$, cap valor no podria aparèixer infinites vegades i, per tant, el conjunt $Y=\\{x_n:n\\geq 1\\}\\subseteq A$ seria infinit.",
+        "El conjunt $Y$ no pot tenir cap punt d'acumulació $p\\in M$: en cas contrari, cada bola $B_{1/k}(p)$ contindria infinits punts de $Y$ i podríem escollir recursivament $n_1<n_2<\\cdots$ amb $x_{n_k}\\in B_{1/k}(p)$. Aleshores $d(x_{n_k},p)<1/k$ i, per tant, $x_{n_k}\\to p$, contradient la hipòtesi.",
+        "Com que $Y$ no té punts d'acumulació, per a cada $a\\in A$ existeix $r_a>0$ tal que $B_{r_a}(a)\\cap Y$ és finit; per compacitat, un nombre finit d'aquestes boles recobreix $A$ i faria finit $Y$, una contradicció. Així, $(x_n)_n$ té una subsuccessió convergent en $M$ i, com que $A$ és tancat, el seu límit pertany a $A$; hem establert que $A$ és seqüencialment compacte."
+      ]
+    },
+    {
+      "titol": "Implicació recíproca",
+      "pas": "",
+      "fragments": [
+        "Suposem ara que $A$ és seqüencialment compacte i sigui $A\\subseteq\\bigcup_{i\\in I}U_i$ un recobriment per oberts. Pel Lema 29 del Tema 1, existeix $\\delta>0$ tal que, per a cada $a\\in A$, hi ha algun $i(a)\\in I$ amb $B_\\delta(a)\\subseteq U_{i(a)}$.",
+        "Aplicant el Lema 30 del Tema 1 amb $\\varepsilon=\\delta$, existeixen $y_1,\\ldots,y_r\\in A$ tals que $A\\subseteq\\bigcup_{j=1}^r B_\\delta(y_j)$. Per a cada $j$ escollim $i_j\\in I$ de manera que $B_\\delta(y_j)\\subseteq U_{i_j}$, i obtenim $A\\subseteq\\bigcup_{j=1}^r B_\\delta(y_j)\\subseteq\\bigcup_{j=1}^r U_{i_j}$.",
+        "Per tant, del recobriment inicial s'ha extret un subrecobriment finit, i hem establert que $A$ és compacte."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts. La demostració tracta correctament el cas buit i prova amb arguments vàlids les dues implicacions. En particular, estableix que un compacte mètric és tancat, obté una subsuccessió convergent mitjançant l'absència de punts d'acumulació i aplica correctament els lemes 29 i 30 per extreure un subrecobriment finit.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 22790,
+          "input_tokens": 2646,
+          "output_tokens": 2889,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 19480,
+          "input_tokens": 3719,
+          "output_tokens": 1962,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [
+          {
+            "fragment": 2,
+            "cita": "Posant $\\rho=\\min_{1\\leq j\\leq r}d(x,a_j)/3>0$",
+            "gravetat": "error",
+            "explicacio": "No es tracta el cas $A=\\varnothing$. Si $A$ és buit i $x\\in M$, el recobriment indexat per $a\\in A$ és buit i el subrecobriment finit pot tenir $r=0$; aleshores aquest mínim no està definit. Cal separar el cas buit, en el qual $A$ és tancat trivialment. Per a $A\\neq\\varnothing$, l'argument és correcte."
+          }
+        ],
+        "discrepancies": [
+          "hi ha un error a la part 2, fragment 1: «Posant $\\rho=\\min_{1\\leq j\\leq r}d(x,a_j)/3>0$» — No es tracta el cas $A=\\varnothing$. Si $A$ és buit i $x\\in M$, el recobriment indexat per $a\\in A$ és buit i el subrecobriment finit pot tenir $r=0$; aleshores aquest mínim no està definit. Cal separar el cas buit, en el qual $A$ és tancat trivialment. Per a $A\\neq\\varnothing$, l'argument és correcte.",
+          "la demostració no demostra l'enunciat complet"
+        ]
+      },
+      {
+        "intent": 2,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 28055,
+          "input_tokens": 2829,
+          "output_tokens": 3301,
+          "cached_tokens": 2581
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 5714,
+          "input_tokens": 3563,
+          "output_tokens": 506,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445945.382529
+}

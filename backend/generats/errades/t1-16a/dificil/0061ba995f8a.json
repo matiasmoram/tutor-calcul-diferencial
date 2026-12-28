@@ -1,0 +1,257 @@
+{
+  "id": "0061ba995f8a",
+  "exercici": "t1-16a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Com pot perdre frontera un conjunt més gran",
+      "pas": "mecanisme",
+      "fragments": [
+        "Si $B$ és obert i $p\\in B$, podem considerar $A=B\\setminus\\{p\\}$. Com que $p$ és interior a $B$, tenim $p\\notin Fr(B)$; en canvi, tota bola centrada en $p$ conté el punt $p\\notin A$ i, si és prou petita, també conté punts de $A$, de manera que $p\\in Fr(A)$.",
+        "Així, en passar de $A$ a $B$ s'omple el forat format per $p$, i aquest punt deixa de pertànyer a la frontera."
+      ],
+      "fragments_errats": [
+        "Si $B$ és obert i $p\\in B$, podem considerar $A=B\\setminus\\{p\\}$. Com que els punts d'un conjunt no són mai de la seva frontera, tenim $p\\notin Fr(B)$; en canvi, tota bola centrada en $p$ conté el punt $p\\notin A$ i, si és prou petita, també conté punts de $A$, de manera que $p\\in Fr(A)$.",
+        "Així, en passar de $A$ a $B$ s'omple el forat format per $p$, i aquest punt deixa de pertànyer a la frontera."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "els punts d'un conjunt no són mai de la seva frontera",
+        "inici": 74,
+        "fi": 127,
+        "tipus": "logica",
+        "explicacio": "Un conjunt pot contenir punts de la seva frontera: per exemple, $0\\in[0,1]$ i $0\\in Fr([0,1])$. És cert que $p\\notin Fr(B)$, però perquè $B$ és obert i, per tant, $p$ n'és un punt interior.",
+        "correccio": "Cal dir que $p\\notin Fr(B)$ perquè $p$ és interior a $B$, ja que $B$ és obert.",
+        "pista": "On es fa servir que $B$ és obert? Repassa el motiu que es dona per a cada afirmació sobre el punt $p$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "els punts d'un conjunt no són mai de la seva frontera",
+            "gravetat": "error",
+            "explicacio": "Un conjunt pot contenir punts de la seva frontera: per exemple, $0\\in[0,1]$ i $0\\in Fr([0,1])$. És cert que $p\\notin Fr(B)$, però perquè $B$ és obert i, per tant, $p$ n'és un punt interior."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Proposar un exemple concret",
+      "pas": "exemple",
+      "fragments": [
+        "A $\\mathbb{R}$ prenem $A=(0,1)\\cup(1,2)$ i $B=(0,2)$. Es compleix $A\\subseteq B$ i, com que $1\\in B\\setminus A$, també tenim $A\\neq B$.",
+        "Per tant, aquests conjunts satisfan les dues primeres condicions de l'enunciat."
+      ],
+      "fragments_errats": [
+        "A $\\mathbb{R}$ prenem $A=(0,1)\\cup(1,2)$ i $B=(0,2)$. Es compleix $A\\subseteq B$ i, com que $1\\in B\\setminus A$, també tenim $A\\neq B$.",
+        "Per tant, com que $A\\subseteq B$, la frontera inverteix inclusions i aquests conjunts satisfan totes les condicions de l'enunciat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "com que $A\\subseteq B$, la frontera inverteix inclusions",
+        "inici": 10,
+        "fi": 66,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La frontera no inverteix les inclusions: si $C=(0,1)\\subseteq D=(0,2)$, aleshores $Fr(D)=\\{0,2\\}$ no està continguda en $Fr(C)=\\{0,1\\}$. En l'exemple proposat la inclusió de fronteres és certa, però cal calcular-les; no es dedueix només de $A\\subseteq B$.",
+        "correccio": "Per tant, aquests conjunts satisfan les dues primeres condicions de l'enunciat; la inclusió entre les fronteres encara s'ha de comprovar.",
+        "pista": "De quina propietat es dedueixen aquí les condicions de l'enunciat? Posa-la a prova amb altres parelles d'intervals, un dins de l'altre."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'exemple proposat al fragment 1 és correcte i compleix $A\\subseteq B$ i $A\\neq B$. No obstant això, el fragment 2 el justifica mitjançant una falsa antimonotonia de la frontera; cal calcular explícitament les dues fronteres.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, com que $A\\subseteq B$, la frontera inverteix inclusions i aquests conjunts satisfan totes les condicions de l'enunciat.",
+            "defensa": "Per als conjunts concrets, la conclusió és certa: $Fr(B)=\\{0,2\\}$ i $Fr(A)=\\{0,1,2\\}$, de manera que $Fr(B)\\subseteq Fr(A)$. Tanmateix, això no es dedueix només de $A\\subseteq B$, perquè la frontera no inverteix inclusions en general. Per exemple, $A=(0,1)$ i $B=(0,2)$ compleixen $A\\subseteq B$, però $Fr(B)=\\{0,2\\}\\nsubseteq\\{0,1\\}=Fr(A)$. Per tant, la defensa de la inferència escrita no aguanta, encara que l'exemple triat sí que sigui vàlid.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'afirma una propietat general falsa: de $A\\subseteq B$ no se segueix que $Fr(B)\\subseteq Fr(A)$. Cal calcular les fronteres dels conjunts concrets o comprovar-les mitjançant la definició. En aquest cas el càlcul dona efectivament $Fr(B)=\\{0,2\\}$ i $Fr(A)=\\{0,1,2\\}$, però aquesta verificació no apareix i la justificació adduïda és incorrecta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 28456,
+              "input_tokens": 4564,
+              "output_tokens": 3118,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5624,
+              "input_tokens": 3035,
+              "output_tokens": 529,
+              "cached_tokens": 2719
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Es compleix $\\overline{A}=B$",
+                "defensa": "Per a $A=(0,1)\\cup(1,2)$, els punts $0$, $1$ i $2$ són adherents a $A$, i no hi ha cap punt adherent fora de $[0,2]$. Per tant, $\\overline{A}=[0,2]$, mentre que $B=(0,2)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La igualtat és falsa: $\\overline{A}=[0,2]\\neq(0,2)=B$. Per justificar $A\\subseteq B$ n'hi ha prou d'observar directament que els dos intervals que formen $A$ estan continguts en $(0,2)$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3157,
+              "input_tokens": 1190,
+              "output_tokens": 237,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas comprovava que $A\\subseteq B$, però l'alumne pot confondre la clausura en $\\mathbb{R}$ amb la clausura relativa dins de $B$ i escriure $\\overline{A}=B$. És una confusió força plausible, tot i que afirma innecessàriament una propietat més forta.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Es compleix $\\overline{A}=B$») es veu sense entendre el pas: El pas comprovava que $A\\subseteq B$, però l'alumne pot confondre la clausura en $\\mathbb{R}$ amb la clausura relativa dins de $B$ i escriure $\\overline{A}=B$. És una confusió força plausible, tot i que afirma innecessàriament una propietat més forta. Tria'n un que demani entendre'l."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15790,
+              "input_tokens": 4572,
+              "output_tokens": 1763,
+              "cached_tokens": 4399
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6083,
+              "input_tokens": 3049,
+              "output_tokens": 636,
+              "cached_tokens": 2719
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, com que $A\\subseteq B$, la frontera inverteix inclusions i aquests conjunts satisfan totes les condicions de l'enunciat.",
+                "defensa": "Per als conjunts concrets, la conclusió és certa: $Fr(B)=\\{0,2\\}$ i $Fr(A)=\\{0,1,2\\}$, de manera que $Fr(B)\\subseteq Fr(A)$. Tanmateix, això no es dedueix només de $A\\subseteq B$, perquè la frontera no inverteix inclusions en general. Per exemple, $A=(0,1)$ i $B=(0,2)$ compleixen $A\\subseteq B$, però $Fr(B)=\\{0,2\\}\\nsubseteq\\{0,1\\}=Fr(A)$. Per tant, la defensa de la inferència escrita no aguanta, encara que l'exemple triat sí que sigui vàlid.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'afirma una propietat general falsa: de $A\\subseteq B$ no se segueix que $Fr(B)\\subseteq Fr(A)$. Cal calcular les fronteres dels conjunts concrets o comprovar-les mitjançant la definició. En aquest cas el càlcul dona efectivament $Fr(B)=\\{0,2\\}$ i $Fr(A)=\\{0,1,2\\}$, però aquesta verificació no apareix i la justificació adduïda és incorrecta."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3424,
+              "input_tokens": 1209,
+              "output_tokens": 254,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de comprovar la condició sobre les fronteres, i és molt plausible que un alumne intenti deduir-la directament de $A\\subseteq B$ mitjançant la falsa regla general que la frontera inverteix inclusions. És una confusió típica sobre la monotonia de les operacions de conjunts.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 26256,
+              "input_tokens": 4566,
+              "output_tokens": 2857,
+              "cached_tokens": 4399
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7151,
+              "input_tokens": 3042,
+              "output_tokens": 793,
+              "cached_tokens": 2719
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Es compleix $A\\subseteq B$",
+                "defensa": "De $1<x^2<4$ se segueix $1<|x|<2$, de manera que $A=(-2,-1)\\cup(1,2)$. En particular, $-\\frac{3}{2}\\in A$ però $-\\frac{3}{2}\\notin B=(0,2)$. Per tant, la defensa no aguanta: $A$ no és un subconjunt de $B$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La inclusió afirmada és falsa, perquè $A$ també conté l'interval $(-2,-1)$, que és disjunt de $B=(0,2)$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Per tant, aquests conjunts satisfan les dues primeres condicions de l'enunciat.",
+                "defensa": "Sí que es compleix $A\\neq B$, ja que $1\\in B\\setminus A$. Tanmateix, no es compleix $A\\subseteq B$, com mostra el punt $-\\frac{3}{2}\\in A\\setminus B$. Així, la conclusió no és certa, però només hereta l'error de la inclusió afirmada al fragment anterior; la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió que se satisfan les condicions indicades depèn de la inclusió falsa $A\\subseteq B$ del fragment 1."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3220,
+              "input_tokens": 1226,
+              "output_tokens": 229,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas vol comprovar que l'exemple proposat compleix $A\\subseteq B$, però s'ha ignorat la branca negativa de $1<x^2<4$: en realitat, $A=(-2,-1)\\cup(1,2)$. És un error molt típic en resoldre una desigualtat amb quadrats.",
+              "versemblanca": 5,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$A=\\{x\\in\\mathbb{R}:1<x^2<4\\}$ i $B=(0,2)$. Es compleix $A\\subseteq B$») es veu sense entendre el pas: El pas vol comprovar que l'exemple proposat compleix $A\\subseteq B$, però s'ha ignorat la branca negativa de $1<x^2<4$: en realitat, $A=(-2,-1)\\cup(1,2)$. És un error molt típic en resoldre una desigualtat amb quadrats. Tria'n un que demani entendre'l."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular les fronteres",
+      "pas": "verificar",
+      "fragments": [
+        "Els únics punts de frontera de $B=(0,2)$ són els seus extrems, ja que qualsevol entorn de $0$ o de $2$ talla tant $B$ com $B^c$, mentre que la resta de punts són interiors o exteriors. Per tant, $Fr(B)=\\{0,2\\}$.",
+        "Per a $A$, els punts $0$ i $2$ continuen sent de frontera, i $1$ també ho és perquè, per a tot $r>0$, l'interval $(1-r,1+r)$ conté $1\\notin A$ i punts de $A$. Els altres punts són interiors a $A$ o exteriors, de manera que $Fr(A)=\\{0,1,2\\}$.",
+        "Així, $Fr(B)=\\{0,2\\}\\subsetneq\\{0,1,2\\}=Fr(A)$, i l'exemple compleix la inclusió demanada."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: construeix un exemple amb $A\\subseteq B$ i $A\\neq B$, calcula correctament $Fr(B)=\\{0,2\\}$ i $Fr(A)=\\{0,1,2\\}$, i verifica que $Fr(B)\\subsetneq Fr(A)$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4273,
+          "input_tokens": 2322,
+          "output_tokens": 521,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3149,
+          "input_tokens": 2560,
+          "output_tokens": 317,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446029.4365747
+}

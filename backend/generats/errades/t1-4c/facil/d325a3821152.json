@@ -1,0 +1,220 @@
+{
+  "id": "d325a3821152",
+  "exercici": "t1-4c",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Llei del paral·lelogram",
+      "pas": "paralelogram",
+      "fragments": [
+        "Com que $\\|u\\|^2=\\langle u,u\\rangle$, desenvolupem $\\|x+y\\|^2=\\|x\\|^2+2\\langle x,y\\rangle+\\|y\\|^2$ i $\\|x-y\\|^2=\\|x\\|^2-2\\langle x,y\\rangle+\\|y\\|^2$.",
+        "En sumar les dues igualtats, els termes creuats es cancel·len. Per tant, $\\|x+y\\|^2+\\|x-y\\|^2=2\\|x\\|^2+2\\|y\\|^2$."
+      ]
+    },
+    {
+      "titol": "Fitar un producte per quadrats",
+      "pas": "desigualtat_producte",
+      "fragments": [
+        "Per a qualssevol $a,b\\in\\mathbb{R}$, tenim $0\\leq(a-b)^2=a^2-2ab+b^2$.",
+        "Aïllant el producte en aquesta desigualtat, obtenim $2ab\\leq a^2+b^2$. Així, $ab\\leq\\frac{a^2+b^2}{2}$."
+      ]
+    },
+    {
+      "titol": "Combinar",
+      "pas": "combinar",
+      "fragments": [
+        "Apliquem la desigualtat anterior amb $a=\\|x+y\\|$ i $b=\\|x-y\\|$, que són nombres reals no negatius: $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}$.",
+        "Substituint-hi la llei del paral·lelogram, resulta $\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}=\\frac{2\\|x\\|^2+2\\|y\\|^2}{2}=\\|x\\|^2+\\|y\\|^2$. Per tant, $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$."
+      ],
+      "fragments_errats": [
+        "Apliquem la desigualtat anterior amb $a=x+y$ i $b=x-y$, que són vectors de $\\mathbb{R}^n$: $\\|x+y\\|\\,\\|x-y\\|\\leq\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}$.",
+        "Substituint-hi la llei del paral·lelogram, resulta $\\frac{\\|x+y\\|^2+\\|x-y\\|^2}{2}=\\frac{2\\|x\\|^2+2\\|y\\|^2}{2}=\\|x\\|^2+\\|y\\|^2$. Per tant, $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "amb $a=x+y$ i $b=x-y$, que són vectors de $\\mathbb{R}^n$",
+        "inici": 33,
+        "fi": 89,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La desigualtat anterior s'ha demostrat per a nombres reals $a$ i $b$, però $x+y$ i $x-y$ són vectors de $\\mathbb{R}^n$, i el producte $ab$ i els quadrats $a^2$ i $b^2$ no tenen el mateix sentit per a vectors. La desigualtat entre les normes és certa, però s'obté prenent com a $a$ i $b$ els nombres $\\|x+y\\|$ i $\\|x-y\\|$.",
+        "correccio": "Cal aplicar-la amb els nombres reals no negatius $a=\\|x+y\\|$ i $b=\\|x-y\\|$.",
+        "pista": "Quin tipus d'objecte és cadascun de $x+y$, $x-y$, $\\|x+y\\|$ i $\\|x-y\\|$, i per a quin tipus d'objectes s'ha demostrat la desigualtat anterior?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El resultat i la resta de la combinació són correctes, però al fragment 1 s'identifiquen erròniament les variables escalars de la desigualtat amb vectors. Un cop substituïdes per les normes corresponents, la demostració queda correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Apliquem la desigualtat anterior amb $a=x+y$ i $b=x-y$, que són vectors de $\\mathbb{R}^n$",
+            "defensa": "La desigualtat anterior s'ha demostrat per a $a,b\\in\\mathbb{R}$, mentre que $x+y$ i $x-y$ són vectors i, en general, no són nombres reals. La desigualtat mostrada sí que és certa si es tria $a=\\|x+y\\|$ i $b=\\|x-y\\|$, que són reals no negatius. Tanmateix, aquesta no és la substitució que s'ha escrit; per tant, la defensa de l'aplicació tal com està formulada no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica una desigualtat escalar a vectors, fora del seu domini. Cal escriure $a=\\|x+y\\|$ i $b=\\|x-y\\|$. Amb aquesta correcció s'obté exactament la desigualtat exposada."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11900,
+              "input_tokens": 4818,
+              "output_tokens": 1323,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6154,
+              "input_tokens": 3541,
+              "output_tokens": 623,
+              "cached_tokens": 3036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Apliquem la desigualtat anterior amb $a=x+y$ i $b=x-y$, que són vectors de $\\mathbb{R}^n$",
+                "defensa": "La desigualtat anterior s'ha demostrat per a $a,b\\in\\mathbb{R}$, mentre que $x+y$ i $x-y$ són vectors i, en general, no són nombres reals. La desigualtat mostrada sí que és certa si es tria $a=\\|x+y\\|$ i $b=\\|x-y\\|$, que són reals no negatius. Tanmateix, aquesta no és la substitució que s'ha escrit; per tant, la defensa de l'aplicació tal com està formulada no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica una desigualtat escalar a vectors, fora del seu domini. Cal escriure $a=\\|x+y\\|$ i $b=\\|x-y\\|$. Amb aquesta correcció s'obté exactament la desigualtat exposada."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3002,
+              "input_tokens": 1490,
+              "output_tokens": 231,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'aplicar una desigualtat escalar als nombres \\(\\|x+y\\|\\) i \\(\\|x-y\\|\\). És força habitual que un alumne substitueixi directament \\(a=x+y\\) i \\(b=x-y\\), oblidant que la desigualtat anterior només s'havia establert per a nombres reals.",
+              "versemblanca": 4,
+              "evident": true
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 13251,
+              "input_tokens": 4824,
+              "output_tokens": 1210,
+              "cached_tokens": 4695
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6382,
+              "input_tokens": 3544,
+              "output_tokens": 479,
+              "cached_tokens": 3541
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\|x+y\\|\\,\\|x-y\\|<\\|x\\|^2+\\|y\\|^2$.",
+                "defensa": "Els passos anteriors només donen una desigualtat no estricta. Es podria obtenir estricta si $\\|x+y\\|\\neq\\|x-y\\|$, però això no sempre passa. Per exemple, si $y=0$ i $x\\neq0$, aleshores tots dos membres són $\\|x\\|^2$, de manera que hi ha igualtat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït injustificadament $\\leq$ per $<$. La conclusió correcta és $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$. La igualtat és possible, concretament quan $\\|x+y\\|=\\|x-y\\|$, equivalentment quan $\\langle x,y\\rangle=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3555,
+              "input_tokens": 1497,
+              "output_tokens": 245,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de substituir l'expressió de la dreta en una desigualtat no estricta i conservar \\(\\leq\\). Canviar-lo per \\(<\\) sense analitzar els casos d'igualtat és un canvi de símbol gratuït, poc versemblant seguint el fil escrit.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («$\\|x+y\\|\\,\\|x-y\\|<\\|x\\|^2+\\|y\\|^2$») és artificial: El pas havia de substituir l'expressió de la dreta en una desigualtat no estricta i conservar \\(\\leq\\). Canviar-lo per \\(<\\) sense analitzar els casos d'igualtat és un canvi de símbol gratuït, poc versemblant seguint el fil escrit. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 5786,
+              "input_tokens": 4818,
+              "output_tokens": 619,
+              "cached_tokens": 4695
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4480,
+              "input_tokens": 3544,
+              "output_tokens": 462,
+              "cached_tokens": 3036
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $\\|x+y\\|\\,\\|x-y\\|<\\|x\\|^2+\\|y\\|^2$.",
+                "defensa": "Els passos anteriors només permeten deduir la desigualtat no estricta $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$. La igualtat és possible: per exemple, si $y=0$ i $x\\neq 0$, els dos membres valen $\\|x\\|^2$. Per tant, la defensa de la desigualtat estricta no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït injustificadament $\\leq$ per $<$. La conclusió correcta és $\\|x+y\\|\\,\\|x-y\\|\\leq\\|x\\|^2+\\|y\\|^2$; hi pot haver igualtat, per exemple quan $y=0$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3960,
+              "input_tokens": 1500,
+              "output_tokens": 293,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de combinar la desigualtat no estricta amb la llei del paral·lelogram. Un alumne que segueix aquest fil difícilment canviaria \\(\\leq\\) per \\(<\\) sense analitzar els casos d'igualtat; és un simple canvi de símbol sense justificació i contradiu la desigualtat escrita just abans.",
+              "versemblanca": 1,
+              "evident": true
+            },
+            "discrepancies": [
+              "l'error («Per tant, $\\|x+y\\|\\,\\|x-y\\|<\\|x\\|^2+\\|y\\|^2$.») és artificial: El pas havia de combinar la desigualtat no estricta amb la llei del paral·lelogram. Un alumne que segueix aquest fil difícilment canviaria \\(\\leq\\) per \\(<\\) sense analitzar els casos d'igualtat; és un simple canvi de símbol sense justificació i contradiu la desigualtat escrita just abans. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Desenvolupa adequadament els quadrats de les normes, obté la llei del paral·lelogram, demostra la desigualtat producte-quadrats i l'aplica a les dues normes per arribar a la desigualtat demanada.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 3532,
+          "input_tokens": 2647,
+          "output_tokens": 479,
+          "cached_tokens": 2644
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1843,
+          "input_tokens": 2854,
+          "output_tokens": 82,
+          "cached_tokens": 2360
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446437.3795168
+}

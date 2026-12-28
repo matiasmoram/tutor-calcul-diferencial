@@ -1,0 +1,121 @@
+{
+  "id": "e278cc947530",
+  "exercici": "t1-10b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "A està contingut a la clausura",
+      "pas": "conte_A",
+      "fragments": [
+        "Sigui $x\\in A$. Per a tot $r>0$, el centre pertany a la seva bola, de manera que $x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$.",
+        "Per la definició de clausura, això implica que $x\\in\\overline{A}$. Així, $A\\subseteq\\overline{A}$."
+      ],
+      "fragments_errats": [
+        "Sigui $x\\in A$. Per a tot $r>0$, el centre pertany a la seva bola, de manera que $x\\in B_r(x)\\cap A$ i, per tant, $B_r(x)\\cap A\\neq\\varnothing$.",
+        "Per la caracterització seqüencial, això implica que $x$ és un punt d'acumulació d'$A$ i, per tant, $x\\in\\overline{A}$. Així, $A\\subseteq\\overline{A}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "això implica que $x$ és un punt d'acumulació d'$A$",
+        "inici": 35,
+        "fi": 85,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La caracterització seqüencial dels punts d'acumulació exigeix una successió de punts d'$A\\setminus\\{x\\}$ que convergeixi a $x$, però el raonament només assegura punts d'$A$ dins de cada bola. Per exemple, si $A=\\{0\\}$ i $x=0$, totes les boles centrades en $x$ tallen $A$, però $x$ no és un punt d'acumulació d'$A$. La inclusió $A\\subseteq\\overline{A}$ és certa, però es dedueix directament de la definició de clausura.",
+        "correccio": "Cal dir: «Per la definició de clausura, això implica que $x\\in\\overline{A}$.»",
+        "pista": "Quin punt d'$A$ s'ha trobat dins de cada bola $B_r(x)$? Compara-ho amb la definició del tipus de punt que apareix en aquesta part."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "això implica que $x$ és un punt d'acumulació d'$A$",
+            "gravetat": "error",
+            "explicacio": "La caracterització seqüencial dels punts d'acumulació exigeix una successió de punts d'$A\\setminus\\{x\\}$ que convergeixi a $x$, però el raonament només assegura punts d'$A$ dins de cada bola. Per exemple, si $A=\\{0\\}$ i $x=0$, totes les boles centrades en $x$ tallen $A$, però $x$ no és un punt d'acumulació d'$A$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "La clausura és tancada",
+      "pas": "clausura_tancada",
+      "fragments": [
+        "Sigui $x\\notin\\overline{A}$. Negant la definició de clausura, existeix $r>0$ tal que $B_r(x)\\cap A=\\varnothing$.",
+        "Si $y\\in B_r(x)$, prenem $s=r-d(x,y)>0$. Per a qualsevol $z\\in B_s(y)$, la desigualtat triangular dona $d(z,x)\\leq d(z,y)+d(y,x)<s+d(x,y)=r$, i per això $B_s(y)\\subseteq B_r(x)$.",
+        "Aleshores $B_s(y)\\cap A=\\varnothing$, de manera que $y\\notin\\overline{A}$; per tant, $B_r(x)\\subseteq(\\overline{A})^c$. Així, $(\\overline{A})^c$ és obert i, en conseqüència, $\\overline{A}$ és tancat."
+      ]
+    },
+    {
+      "titol": "Minimalitat",
+      "pas": "minimalitat",
+      "fragments": [
+        "Sigui $C$ un conjunt tancat tal que $A\\subseteq C$, i considerem $x\\notin C$. Com que $C^c$ és obert, existeix $r>0$ tal que $B_r(x)\\subseteq C^c$.",
+        "De $A\\subseteq C$ es dedueix que $C^c\\subseteq A^c$, i així $B_r(x)\\cap A=\\varnothing$. Per la definició de clausura, $x\\notin\\overline{A}$.",
+        "Hem provat que $C^c\\subseteq(\\overline{A})^c$, que, prenent complementaris, equival a $\\overline{A}\\subseteq C$. Per tant, $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+      ],
+      "fragments_errats": [
+        "Sigui $C$ un conjunt tancat tal que $A\\subseteq C$, i considerem $x\\notin C$. Volem veure que $x\\notin\\overline{A}$.",
+        "Com que $A\\subseteq C$ i $x\\notin C$, tenim $x\\notin A$ i, per tant, $x\\notin\\overline{A}$.",
+        "Hem provat que $C^c\\subseteq(\\overline{A})^c$, que, prenent complementaris, equival a $\\overline{A}\\subseteq C$. Per tant, $\\overline{A}$ és el conjunt tancat més petit que conté $A$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "$x\\notin A$ i, per tant, $x\\notin\\overline{A}$",
+        "inici": 44,
+        "fi": 90,
+        "tipus": "logica",
+        "explicacio": "Un punt que no és d'$A$ pot pertànyer a la clausura d'$A$. Per exemple, a $\\mathbb{R}$, si $A=(0,1)$ i $x=1$, aleshores $x\\notin A$ però $x\\in\\overline{A}=[0,1]$. És cert que $x\\notin\\overline{A}$, però cal fer servir que $C$ és tancat, i aquí no s'ha fet servir.",
+        "correccio": "Com que $C$ és tancat, $C^c$ és obert i existeix $r>0$ tal que $B_r(x)\\subseteq C^c\\subseteq A^c$. Així, $B_r(x)\\cap A=\\varnothing$ i, per la definició de clausura, $x\\notin\\overline{A}$.",
+        "pista": "Quines hipòtesis sobre $C$ i sobre $x$ es fan servir en aquesta part, i en quin pas?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$x\\notin A$ i, per tant, $x\\notin\\overline{A}$",
+            "gravetat": "error",
+            "explicacio": "Un punt que no és d'$A$ pot pertànyer a la clausura d'$A$. Per exemple, a $\\mathbb{R}$, si $A=(0,1)$ i $x=1$, aleshores $x\\notin A$ però $x\\in\\overline{A}=[0,1]$. És cert que $x\\notin\\overline{A}$, però cal fer servir que $C$ és tancat, i aquí no s'ha fet servir."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Demostra que $A\\subseteq\\overline{A}$, que $\\overline{A}$ és tancat i que està contingut en qualsevol conjunt tancat que contingui $A$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5899,
+          "input_tokens": 2604,
+          "output_tokens": 694,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1561,
+          "input_tokens": 2890,
+          "output_tokens": 75,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798445950.32006
+}

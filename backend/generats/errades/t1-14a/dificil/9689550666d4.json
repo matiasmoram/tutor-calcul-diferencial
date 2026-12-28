@@ -1,0 +1,234 @@
+{
+  "id": "9689550666d4",
+  "exercici": "t1-14a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a successions",
+      "pas": "estrategia",
+      "fragments": [
+        "Pel teorema de Bolzano-Weierstrass, com que $K_1$ i $K_2$ són compactes, també són seqüencialment compactes. Per demostrar que $K_1\\times K_2$ és compacte, n'hi ha prou de provar que tota successió $((a_k,b_k))_k\\subseteq K_1\\times K_2$ té una parcial convergent a un punt del producte.",
+        "Per tant, considerem una successió arbitrària $((a_k,b_k))_k$ de $K_1\\times K_2$ i busquem una parcial convergent dins de $K_1\\times K_2$."
+      ]
+    },
+    {
+      "titol": "Extreure parcials successives",
+      "pas": "parcials_encaixades",
+      "fragments": [
+        "Com que $(a_k)_k\\subseteq K_1$ i $K_1$ és seqüencialment compacte, existeix una parcial $(a_{k_j})_j$ tal que $a_{k_j}\\to a$ per a algun $a\\in K_1$. Considerem ara les segones components corresponents, és a dir, la successió $(b_{k_j})_j\\subseteq K_2$.",
+        "Com que $K_2$ és seqüencialment compacte, existeix una parcial $(b_{k_{j_s}})_s$ tal que $b_{k_{j_s}}\\to b$ per a algun $b\\in K_2$. Alhora, $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, de manera que $a_{k_{j_s}}\\to a$.",
+        "Així, hem obtingut una mateixa successió d'índexs $(k_{j_s})_s$ per a la qual les dues components convergeixen: $a_{k_{j_s}}\\to a\\in K_1$ i $b_{k_{j_s}}\\to b\\in K_2$."
+      ],
+      "fragments_errats": [
+        "Com que $(a_k)_k\\subseteq K_1$ i $K_1$ és seqüencialment compacte, existeix una parcial $(a_{k_j})_j$ tal que $a_{k_j}\\to a$ per a algun $a\\in K_1$. Considerem ara les segones components corresponents, és a dir, la successió $(b_{k_j})_j\\subseteq K_2$.",
+        "Com que $K_2$ és seqüencialment compacte, existeix una parcial $(b_{k_{j_s}})_s$ tal que $b_{k_{j_s}}\\to b$ per a algun $b\\in K_2$. Alhora, $(b_{k_{j_s}})_s$ és una parcial de $(b_{k_j})_j$ i convergeix, de manera que $b_{k_j}\\to b$.",
+        "Així, hem obtingut una mateixa successió d'índexs $(k_j)_j$ per a la qual les dues components convergeixen: $a_{k_j}\\to a\\in K_1$ i $b_{k_j}\\to b\\in K_2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 4,
+        "cita": "de manera que $b_{k_j}\\to b$",
+        "inici": 204,
+        "fi": 232,
+        "tipus": "conclusio",
+        "explicacio": "Que una parcial de $(b_{k_j})_j$ convergeixi a $b$ no implica que tota la successió $(b_{k_j})_j$ hi convergeixi. Per exemple, dins del compacte $\\{-1,1\\}$, la successió $b_{k_j}=(-1)^j$ té una parcial constant convergent a $1$, però la successió completa no convergeix. És cert que hi ha uns mateixos índexs per als quals convergeixen les dues components, però són els $k_{j_s}$, no els $k_j$.",
+        "correccio": "Cal conservar els índexs encaixats: com que $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, tenim $a_{k_{j_s}}\\to a$; juntament amb $b_{k_{j_s}}\\to b$, ambdues components convergeixen per als mateixos índexs $(k_{j_s})_s$.",
+        "pista": "Fes una llista de les successions que convergeixen en aquesta part, amb els índexs de cadascuna, i escriu d'on surt cada convergència."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'extracció de la primera parcial i, després, d'una parcial de les segones components és correcta. L'únic error de fons és deduir la convergència de la successió $(b_{k_j})_j$ a partir de la convergència d'una parcial seva. Cal conservar la parcial encaixada $(k_{j_s})_s$ i observar que la primera component continua convergint sobre aquesta parcial.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Alhora, $(b_{k_{j_s}})_s$ és una parcial de $(b_{k_j})_j$ i convergeix, de manera que $b_{k_j}\\to b$.",
+            "defensa": "La compacitat seqüencial de $K_2$ només garanteix que la successió $(b_{k_j})_j$ té una parcial convergent. Que una parcial convergeixi a $b$ no implica que la successió original convergeixi a $b$: per exemple, la successió $0,1,0,1,\\ldots$ té la parcial constant formada pels termes parells, que convergeix a $0$, però la successió completa no convergeix. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha aplicat falsament el recíproc del fet que tota parcial d'una successió convergent convergeix al mateix límit. Només es pot concloure que $b_{k_{j_s}}\\to b$, no que $b_{k_j}\\to b$."
+          },
+          {
+            "fragment": 3,
+            "cita": "Així, hem obtingut una mateixa successió d'índexs $(k_j)_j$ per a la qual les dues components convergeixen: $a_{k_j}\\to a\\in K_1$ i $b_{k_j}\\to b\\in K_2$.",
+            "defensa": "La convergència de $a_{k_j}$ sí que està demostrada, però la de $b_{k_j}$ depèn exclusivament de la inferència incorrecta del fragment 2. Amb el que s'ha provat, els índexs comuns correctes són $(k_{j_s})_s$: es té $b_{k_{j_s}}\\to b$ i, com que $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, també $a_{k_{j_s}}\\to a$. Per tant, la defensa de la conclusió amb $(k_j)_j$ no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió hereta l'error del fragment 2. No s'ha justificat que les dues components convergeixin sobre tota la parcial indexada per $(k_j)_j$; la mateixa parcial que funciona per a totes dues és la indexada per $(k_{j_s})_s$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 16206,
+              "input_tokens": 6583,
+              "output_tokens": 1689,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7052,
+              "input_tokens": 5040,
+              "output_tokens": 772,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Alhora, $(b_{k_{j_s}})_s$ és una parcial de $(b_{k_j})_j$ i convergeix, de manera que $b_{k_j}\\to b$.",
+                "defensa": "La compacitat seqüencial de $K_2$ només garanteix que la successió $(b_{k_j})_j$ té una parcial convergent. Que una parcial convergeixi a $b$ no implica que la successió original convergeixi a $b$: per exemple, la successió $0,1,0,1,\\ldots$ té la parcial constant formada pels termes parells, que convergeix a $0$, però la successió completa no convergeix. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha aplicat falsament el recíproc del fet que tota parcial d'una successió convergent convergeix al mateix límit. Només es pot concloure que $b_{k_{j_s}}\\to b$, no que $b_{k_j}\\to b$."
+              },
+              {
+                "fragment": 3,
+                "cita": "Així, hem obtingut una mateixa successió d'índexs $(k_j)_j$ per a la qual les dues components convergeixen: $a_{k_j}\\to a\\in K_1$ i $b_{k_j}\\to b\\in K_2$.",
+                "defensa": "La convergència de $a_{k_j}$ sí que està demostrada, però la de $b_{k_j}$ depèn exclusivament de la inferència incorrecta del fragment 2. Amb el que s'ha provat, els índexs comuns correctes són $(k_{j_s})_s$: es té $b_{k_{j_s}}\\to b$ i, com que $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, també $a_{k_{j_s}}\\to a$. Per tant, la defensa de la conclusió amb $(k_j)_j$ no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió hereta l'error del fragment 2. No s'ha justificat que les dues components convergeixin sobre tota la parcial indexada per $(k_j)_j$; la mateixa parcial que funciona per a totes dues és la indexada per $(k_{j_s})_s$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 2888,
+              "input_tokens": 1559,
+              "output_tokens": 222,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de conservar la convergència de la primera component en restringir-se als índexs $(k_{j_s})_s$, però confon una successió amb una parcial seva i atribueix a $(b_{k_j})_j$ la convergència de $(b_{k_{j_s}})_s$. És una confusió d'índexs i de sentit de la implicació molt típica en aquest argument.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 19623,
+              "input_tokens": 6585,
+              "output_tokens": 1866,
+              "cached_tokens": 6412
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5031,
+              "input_tokens": 5038,
+              "output_tokens": 513,
+              "cached_tokens": 4540
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Alhora, $(a_k)_k$ conté la parcial convergent $(a_{k_j})_j$, de manera que $a_k\\to a$.",
+                "defensa": "Que una successió contingui una parcial convergent no implica que convergeixi tota la successió. Per exemple, $a_k=(-1)^k$ conté parcials constants convergents a $1$ i a $-1$, però $(a_k)_k$ no convergeix. Amb les dades disponibles només es pot afirmar que, com que $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, es té $a_{k_{j_s}}\\to a$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La convergència d'una parcial no comporta la convergència de la successió original. La conclusió correcta és $a_{k_{j_s}}\\to a$, perquè una parcial d'una successió convergent conserva el mateix límit. Aquesta errada no invalida el fragment 3, que enuncia precisament aquesta conclusió correcta i es dedueix directament del fragment 1."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3590,
+              "input_tokens": 1568,
+              "output_tokens": 246,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia de justificar que la subparcial $(a_{k_{j_s}})_s$ encara convergeix a $a$. És força típic confondre aquest fet amb el recíproc fals que l'existència d'una parcial convergent força la convergència de tota la successió.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 34451,
+              "input_tokens": 6578,
+              "output_tokens": 3502,
+              "cached_tokens": 6412
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7351,
+              "input_tokens": 5080,
+              "output_tokens": 822,
+              "cached_tokens": 4540
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Com que $K_2$ és seqüencialment compacte, té un valor d'adherència $b\\in K_2$ i, per la unicitat del límit, $(b_{k_j})_j\\to b$",
+                "defensa": "La compacitat seqüencial de $K_2$ garanteix que la successió $(b_{k_j})_j\\subseteq K_2$ té una parcial convergent a algun $b\\in K_2$, de manera que $b$ és un valor d'adherència. Tanmateix, això no força la successió sencera a convergir. Per exemple, en el compacte $K_2=\\{0,1\\}$, la successió alternada $0,1,0,1,\\ldots$ té valors d'adherència però no convergeix. La unicitat del límit només afirma que una successió convergent no pot tenir dos límits diferents; no permet deduir convergència a partir d'un valor d'adherència. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'atribueix imprecisament el valor d'adherència a $K_2$ en lloc de fer-ho a la successió $(b_{k_j})_j$, i sobretot es dedueix falsament que tota aquesta successió convergeix a $b$. La compacitat seqüencial només garanteix l'existència d'una parcial $(b_{k_{j_s}})_s$ convergent a un punt $b\\in K_2$. Aquesta parcial, que és el que realment cal per continuar la demostració, sí que existeix; però no se'n segueix que $(b_{k_j})_j\\to b$."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5448,
+              "input_tokens": 1607,
+              "output_tokens": 374,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas havia d'extreure de $(b_{k_j})_j$ una parcial convergent a un valor d'adherència. És força habitual confondre la unicitat del límit, que només s'aplica si la successió convergeix, amb una garantia que tota la successió convergeix al seu valor d'adherència, tot i que aquesta afirmació més forta no era necessària.",
+              "versemblanca": 4,
+              "evident": false
+            },
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Convergència al producte",
+      "pas": "convergencia_producte",
+      "fragments": [
+        "Amb la norma euclidiana de $\\mathbb{R}^{n_1+n_2}$ tenim $\\|(a_{k_{j_s}},b_{k_{j_s}})-(a,b)\\|^2=\\|a_{k_{j_s}}-a\\|^2+\\|b_{k_{j_s}}-b\\|^2$. Com que tots dos sumands tendeixen a $0$, aquesta expressió també tendeix a $0$.",
+        "Per tant, $(a_{k_{j_s}},b_{k_{j_s}})\\to(a,b)$ i, com que $a\\in K_1$ i $b\\in K_2$, tenim $(a,b)\\in K_1\\times K_2$. Tota successió del producte té, doncs, una parcial convergent a un punt del producte; pel teorema de Bolzano-Weierstrass, $K_1\\times K_2$ és compacte."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta, completa i rigorosa. Redueix adequadament la compacitat a la compacitat seqüencial, extreu parcials encaixades per garantir una mateixa successió d'índexs, justifica la convergència del parell mitjançant la norma euclidiana i conclou correctament aplicant Bolzano-Weierstrass.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 5359,
+          "input_tokens": 4156,
+          "output_tokens": 676,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1971,
+          "input_tokens": 4571,
+          "output_tokens": 101,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446009.4370706
+}

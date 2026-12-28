@@ -1,0 +1,292 @@
+{
+  "id": "b139ca53dfde",
+  "exercici": "t1-12b",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Fitat",
+      "pas": "fitat",
+      "fragments": [
+        "Per a qualsevol punt $(2,3,z)\\in B$, tenim $\\|(2,3,z)-(2,3,0)\\|=|z|<1$. Per tant, $B\\subseteq B_1((2,3,0))$ i $B$ és fitat."
+      ],
+      "fragments_errats": [
+        "Per a cada punt $(2,3,z)\\in B$ existeix $L>0$ tal que $\\|(2,3,z)-(2,3,0)\\|=|z|<L$. Per tant, cada punt de $B$ pertany a una bola centrada en $(2,3,0)$ i $B$ és fitat."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "cada punt de $B$ pertany a una bola centrada en $(2,3,0)$ i $B$ és fitat",
+        "inici": 93,
+        "fi": 165,
+        "tipus": "logica",
+        "explicacio": "El radi $L$ s'ha triat després del punt i pot canviar d'un punt a l'altre; per ser fitat cal una mateixa bola que contingui tots els punts. Amb aquest argument també seria fitada la recta $\\{(2,3,z)\\mid z\\in\\mathbb{R}\\}$, ja que cada punt compleix $|z|<|z|+1$, i no ho és. És cert que $B$ és fitat, però perquè $L=1$ serveix per a tots els seus punts.",
+        "correccio": "Cal donar un radi vàlid per a tots els punts: $|z|<1$ per a tot $(2,3,z)\\in B$; per tant, $B\\subseteq B_1((2,3,0))$ i $B$ és fitat.",
+        "pista": "Escriu la definició de conjunt fitat i fixa't en l'ordre en què s'hi trien la bola i els punts del conjunt."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "cada punt de $B$ pertany a una bola centrada en $(2,3,0)$ i $B$ és fitat",
+            "gravetat": "error",
+            "explicacio": "El radi $L$ s'ha triat després del punt i pot canviar d'un punt a l'altre; per ser fitat cal una mateixa bola que contingui tots els punts. Amb aquest argument també seria fitada la recta $\\{(2,3,z)\\mid z\\in\\mathbb{R}\\}$, ja que cada punt compleix $|z|<|z|+1$, i no ho és. És cert que $B$ és fitat, però perquè $L=1$ serveix per a tots els seus punts."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Tancat?",
+      "pas": "tancat",
+      "fragments": [
+        "Considerem la successió $p_n=(2,3,1-1/n)$, els termes de la qual pertanyen a $B$ per a $n\\geq 1$. Com que $p_n\\to(2,3,1)$ i $(2,3,1)\\notin B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+        "Pel teorema de Heine-Borel, un subconjunt de $\\mathbb{R}^3$ és compacte si i només si és tancat i fitat. Així, encara que $B$ és fitat, no és compacte perquè no és tancat."
+      ],
+      "fragments_errats": [
+        "Considerem la successió $p_n=(2,3,(1+(-1)^n)/4)$, els termes de la qual pertanyen a $B$ per a $n\\geq 1$. Com que $(p_n)$ no convergeix a cap punt de $B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+        "Pel teorema de Heine-Borel, un subconjunt de $\\mathbb{R}^3$ és compacte si i només si és tancat i fitat. Així, encara que $B$ és fitat, no és compacte perquè no és tancat."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 2,
+        "cita": "Com que $(p_n)$ no convergeix a cap punt de $B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+        "inici": 105,
+        "fi": 238,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La caracterització dels tancats mitjançant successions només parla de les successions convergents; no diu que totes les successions d'un tancat hagin de convergir. Aquí $p_{2k}=(2,3,1/2)$ i $p_{2k+1}=(2,3,0)$, de manera que la successió no té límit, i també és una successió del conjunt $\\{(2,3,0),(2,3,1/2)\\}$, que és finit i, per tant, tancat. És cert que $B$ no és tancat, però aquesta successió no ho prova.",
+        "correccio": "Cal una successió de punts de $B$ que convergeixi a un punt de fora de $B$, com ara $p_n=(2,3,1-1/n)$, que convergeix a $(2,3,1)\\notin B$.",
+        "pista": "Quins valors prenen $p_{2k}$ i $p_{2k+1}$, i quina hipòtesi sobre la successió apareix exactament en la caracterització seqüencial dels tancats?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La part identifica correctament que $B$ no és compacte, però la prova que no és tancat és invàlida: una successió no convergent no aporta cap contraexemple a la caracterització seqüencial dels tancats. El pas posterior amb Heine-Borel és correcte un cop establerta realment la manca de tancament.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Com que $(p_n)$ no convergeix a cap punt de $B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+            "defensa": "La successió alterna entre $(2,3,0)$ quan $n$ és senar i $(2,3,1/2)$ quan $n$ és parell; tots dos punts pertanyen a $B$, però la successió no convergeix. Ara bé, la caracterització seqüencial diu que $B$ és tancat si el límit de tota successió convergent de punts de $B$ pertany a $B$. Una successió no convergent no pot vulnerar aquesta condició. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La successió proposada no permet concloure que $B$ no sigui tancat. Cal exhibir una successió de punts de $B$ que convergeixi a un punt exterior a $B$, per exemple $(2,3,1-1/n)\\to(2,3,1)\\notin B$."
+          },
+          {
+            "fragment": 2,
+            "cita": "Així, encara que $B$ és fitat, no és compacte perquè no és tancat.",
+            "defensa": "Si s'accepta la conclusió anterior que $B$ no és tancat, el pas és correcte: per Heine-Borel, un subconjunt compacte de $\\mathbb{R}^3$ ha de ser tancat i fitat, de manera que la manca de tancament implica que no és compacte. La defensa aguanta condicionalment, però el fet que $B$ no és tancat no ha estat justificat correctament en el fragment anterior.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'aplicació de Heine-Borel és correcta i la conclusió és certa, però depèn de la conclusió no justificada del fragment 1."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 21779,
+              "input_tokens": 4913,
+              "output_tokens": 2345,
+              "cached_tokens": 4743
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6133,
+              "input_tokens": 3320,
+              "output_tokens": 669,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "la caracterització dels tancats mitjançant successions implica que $B$ no és tancat ni tan sols en el subespai $X=\\mathbb{R}^3\\setminus\\{(2,3,-1),(2,3,1)\\}$",
+                "defensa": "La successió $p_n$ convergeix a $(2,3,1)$ en $\\mathbb{R}^3$, però aquest punt no pertany a $X$; per tant, aquesta convergència no proporciona cap límit dins de $X$ que contradigui que $B$ sigui tancat en el subespai. De fet, si $S=\\{(2,3,z):z\\in[-1,1]\\}$, aleshores $S$ és tancat en $\\mathbb{R}^3$ i $B=S\\cap X$, de manera que $B$ és tancat en $X$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "És correcte deduir que $B$ no és tancat en $\\mathbb{R}^3$, però és fals afirmar que tampoc ho és en $X$. Els dos únics punts de la clausura ambiental que no pertanyen a $B$ han estat eliminats de $X$, i per això $B$ sí que és tancat en aquest subespai."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 5441,
+              "input_tokens": 1308,
+              "output_tokens": 459,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas només havia de concloure que $B$ no és tancat en $\\mathbb{R}^3$; introduir espontàniament el subespai $X$ és innecessari i forçat. Tot i que confondre tancament absolut i relatiu és possible, un alumne difícilment triaria precisament un subespai que elimina els dos punts frontera.",
+              "versemblanca": 1,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («no és tancat ni tan sols en el subespai $X=\\mathbb{R}^3\\setminus\\{(2,3,-1),(2,3,1)\\}$») és artificial: El pas només havia de concloure que $B$ no és tancat en $\\mathbb{R}^3$; introduir espontàniament el subespai $X$ és innecessari i forçat. Tot i que confondre tancament absolut i relatiu és possible, un alumne difícilment triaria precisament un subespai que elimina els dos punts frontera. Tria l'error que faria un alumne en el pas que fa aquesta part (el motiu, la condició, el càlcul o la conclusió que el pas necessita), no una afirmació afegida."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 52084,
+              "input_tokens": 4913,
+              "output_tokens": 5556,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5710,
+              "input_tokens": 3277,
+              "output_tokens": 727,
+              "cached_tokens": 2984
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $(p_n)$ no convergeix a cap punt de $B$, la caracterització dels tancats mitjançant successions implica que $B$ no és tancat.",
+                "defensa": "La successió alterna entre $(2,3,0)$ quan $n$ és senar i $(2,3,1/2)$ quan $n$ és parell; tots dos punts pertanyen a $B$, però la successió no convergeix. Ara bé, la caracterització seqüencial diu que $B$ és tancat si el límit de tota successió convergent de punts de $B$ pertany a $B$. Una successió no convergent no pot vulnerar aquesta condició. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La successió proposada no permet concloure que $B$ no sigui tancat. Cal exhibir una successió de punts de $B$ que convergeixi a un punt exterior a $B$, per exemple $(2,3,1-1/n)\\to(2,3,1)\\notin B$."
+              },
+              {
+                "fragment": 2,
+                "cita": "Així, encara que $B$ és fitat, no és compacte perquè no és tancat.",
+                "defensa": "Si s'accepta la conclusió anterior que $B$ no és tancat, el pas és correcte: per Heine-Borel, un subconjunt compacte de $\\mathbb{R}^3$ ha de ser tancat i fitat, de manera que la manca de tancament implica que no és compacte. La defensa aguanta condicionalment, però el fet que $B$ no és tancat no ha estat justificat correctament en el fragment anterior.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'aplicació de Heine-Borel és correcta i la conclusió és certa, però depèn de la conclusió no justificada del fragment 1."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3646,
+              "input_tokens": 1263,
+              "output_tokens": 327,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas buscava una successió de punts de $B$ convergent a un punt exterior, però és molt típic confondre la caracterització seqüencial dels tancats amb l'afirmació que tota successió de $B$ ha de convergir a un punt de $B$. L'alumne pot triar així una successió oscil·lant i creure que la seva manca de convergència prova que $B$ no és tancat.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": []
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 31592,
+              "input_tokens": 4912,
+              "output_tokens": 3609,
+              "cached_tokens": 4743
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6246,
+              "input_tokens": 3318,
+              "output_tokens": 726,
+              "cached_tokens": 2984
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Pel teorema de Heine-Borel, en l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3\\mid -1<z<1\\}$, tot subconjunt relativament tancat i fitat és compacte. Així, com que $B=U\\cap\\{x=2,y=3\\}$ és relativament tancat i fitat, $B$ és compacte.",
+                "defensa": "És cert que $B$ és relativament tancat en $U$: és la intersecció amb $U$ del conjunt tancat $\\{x=2,y=3\\}$, i també és fitat. Tanmateix, aquestes propietats no impliquen que sigui compacte. L'espai $U$ no és tancat en $\\mathbb{R}^3$, i $B$ tampoc no és tancat en $\\mathbb{R}^3$: la successió del fragment 1 convergeix a $(2,3,1)\\notin B$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "Heine-Borel afirma que un subconjunt de $\\mathbb{R}^3$ és compacte si i només si és tancat en $\\mathbb{R}^3$ i fitat; no permet substituir la condició de tancat per la de relativament tancat en un obert arbitrari. De fet, el mateix $B$ és un contraexemple a l'afirmació invocada: és relativament tancat i fitat en $U$, però no és compacte, perquè no és tancat en $\\mathbb{R}^3$, tal com demostra correctament el fragment 1."
+              }
+            ],
+            "crida_judici": {
+              "model": "lamb_assistant.373",
+              "latency_ms": 3393,
+              "input_tokens": 1311,
+              "output_tokens": 262,
+              "cached_tokens": 0
+            },
+            "judici": {
+              "motiu": "El pas intentava aplicar Heine-Borel dins de l'espai ambient $U$ confonent tancament relatiu amb tancament a $\\mathbb{R}^3$. És una confusió conceptual força habitual i permet a l'alumne justificar de manera coherent, encara que incorrecta, la compacitat de $B$.",
+              "versemblanca": 5,
+              "evident": false
+            },
+            "discrepancies": [
+              "l'error («en l'obert $U=\\{(x,y,z)\\in\\mathbb{R}^3\\mid -1<z<1\\}$, tot subconjunt relativament tancat i fitat és compacte») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Compacte més petit",
+      "pas": "minim",
+      "fragments": [
+        "Sigui $S=\\{(2,3,z)\\in\\mathbb{R}^3\\mid z\\in[-1,1]\\}$. Aquest conjunt conté $B$, i els punts $(2,3,1)$ i $(2,3,-1)$ són límits, respectivament, de successions de punts de $B$, com ara $(2,3,1-1/n)$ i $(2,3,-1+1/n)$.",
+        "D'altra banda, $S$ és tancat i conté $B$, de manera que $\\overline{B}\\subseteq S$; com que $B\\subseteq\\overline{B}$ i els dos extrems també pertanyen a $\\overline{B}$, obtenim $S\\subseteq\\overline{B}$. Per tant, $\\overline{B}=S$.",
+        "El conjunt $S$ és fitat i tancat, i per Heine-Borel és compacte. Si $K$ és qualsevol compacte que conté $B$, aleshores $K$ és tancat i, com que la clausura és el tancat més petit que conté $B$, es compleix $S=\\overline{B}\\subseteq K$; així, el compacte més petit que conté $B$ és $\\overline{B}=\\{(2,3,z)\\mid z\\in[-1,1]\\}$."
+      ],
+      "fragments_errats": [
+        "Sigui $S=\\{(2,3,z)\\in\\mathbb{R}^3\\mid z\\in[-1,1]\\}$. Aquest conjunt conté $B$, i els punts $(2,3,1)$ i $(2,3,-1)$ són límits, respectivament, de successions de punts de $B$, com ara $(2,3,1-1/n)$ i $(2,3,-1+1/n)$.",
+        "D'altra banda, $S$ és tancat i conté $B$, de manera que $\\overline{B}=S$.",
+        "El conjunt $S$ és fitat i tancat, i per Heine-Borel és compacte. Si $K$ és qualsevol compacte que conté $B$, aleshores $K$ és tancat i, com que la clausura és el tancat més petit que conté $B$, es compleix $S=\\overline{B}\\subseteq K$; així, el compacte més petit que conté $B$ és $\\overline{B}=\\{(2,3,z)\\mid z\\in[-1,1]\\}$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 5,
+        "cita": "$S$ és tancat i conté $B$, de manera que $\\overline{B}=S$",
+        "inici": 15,
+        "fi": 72,
+        "tipus": "logica",
+        "explicacio": "Que $S$ sigui tancat i contingui $B$ només dona $\\overline{B}\\subseteq S$. Per exemple, $\\{(2,3,z)\\mid z\\in[-2,2]\\}$ també és tancat i conté $B$, però no és la seva clausura. La igualtat $\\overline{B}=S$ és certa, però falta justificar $S\\subseteq\\overline{B}$.",
+        "correccio": "Cal provar les dues inclusions: $\\overline{B}\\subseteq S$ perquè $S$ és tancat i conté $B$, i $S\\subseteq\\overline{B}$ perquè $B\\subseteq\\overline{B}$ i els dos extrems són límits de successions de punts de $B$.",
+        "pista": "Quines dues inclusions calen per tenir la igualtat $\\overline{B}=S$? Busca on es justifica cadascuna."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$S$ és tancat i conté $B$, de manera que $\\overline{B}=S$",
+            "gravetat": "error",
+            "explicacio": "Que $S$ sigui tancat i contingui $B$ només dona $\\overline{B}\\subseteq S$. Per exemple, $\\{(2,3,z)\\mid z\\in[-2,2]\\}$ també és tancat i conté $B$, però no és la seva clausura. La igualtat $\\overline{B}=S$ és certa, però falta justificar $S\\subseteq\\overline{B}$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: prova que $B$ és fitat però no tancat, en dedueix que no és compacte, calcula correctament $\\overline{B}=S$ i justifica que $S$ és compacte i mínim entre els compactes que contenen $B$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4994,
+          "input_tokens": 2589,
+          "output_tokens": 648,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2418,
+          "input_tokens": 2911,
+          "output_tokens": 184,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798446016.3502364
+}

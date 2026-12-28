@@ -39,6 +39,13 @@ class ExportKeyEndedException(AccessException):
         super().__init__("La clau no és vàlida o ha caducat. Genera'n una de nova al panell del professorat.", 401)
 
 
+class AllowanceInUseException(AccessException):
+    """What is left of the day's allowance is in progress: it may be free again as soon as that ends."""
+
+    def __init__(self) -> None:
+        super().__init__("Ja hi ha en curs tot el que queda per avui. Espera que acabi i torna-ho a provar.", 429)
+
+
 class AllowanceSpentException(AccessException):
     """What one student may use in a day is spent, until the day changes in `retry_after_s` seconds."""
 
@@ -49,11 +56,11 @@ class AllowanceSpentException(AccessException):
 
 class GenerationsSpentException(AllowanceSpentException):
     def __init__(self, limit: int, entered: bool, retry_after_s: int) -> None:
-        exercises = "1 exercici" if limit == 1 else f"{limit} exercicis"
+        exercises, made = ("1 exercici", "s'ha") if limit == 1 else (f"{limit} exercicis", "s'han")
         super().__init__(
             f"Avui ja has generat {exercises}. Demà en podràs generar més; mentrestant pots fer els que ja hi ha."
             if entered
-            else f"Avui ja s'han generat {exercises} sense entrar des d'Atenea. Entra-hi per generar-ne tu, "
+            else f"Avui ja {made} generat {exercises} sense entrar des d'Atenea. Entra-hi per generar-ne tu, "
             "o fes els que ja hi ha.",
             retry_after_s,
         )

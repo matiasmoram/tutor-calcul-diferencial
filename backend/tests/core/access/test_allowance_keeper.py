@@ -6,7 +6,12 @@ import pytest
 
 from core.access.application.allowance_keeper import AllowanceKeeper
 from core.access.domain.entities.access import Access
-from core.access.domain.exceptions import AllowanceSpentException, AnswersSpentException, GenerationsSpentException
+from core.access.domain.exceptions import (
+    AllowanceInUseException,
+    AllowanceSpentException,
+    AnswersSpentException,
+    GenerationsSpentException,
+)
 from core.access.domain.values.access_token import AccessToken
 from core.access.domain.values.role import Role
 from core.access.domain.values.viewer import Viewer
@@ -113,6 +118,42 @@ async def test_a_failed_use_costs_nothing() -> None:
     await _use(keeper, uses, anna, clock)
 
 
+async def test_a_use_that_ends_while_another_is_counted_counts_once() -> None:
+    uses, clock, anna = Uses(), FixedClock(), _entered()
+    assert anna.access is not None
+    ending, ended = asyncio.Event(), asyncio.Event()
+
+    async def count(participant_id: ParticipantId | None, since: float) -> int:
+        if ending.is_set() and not ended.is_set():  # the second one's: the first ends meanwhile
+            await ended.wait()
+        return await uses.count(participant_id, since)
+
+    keeper = AllowanceKeeper(2, [count], GenerationsSpentException, clock)
+
+    async def first() -> None:
+        async with keeper.use(anna):
+            await ending.wait()
+            uses.stored.append((anna.access.participant_id, clock.now()))  # type: ignore[union-attr]
+        ended.set()
+
+    running = asyncio.create_task(first())
+    await asyncio.sleep(0.01)
+    second = asyncio.create_task(_use(keeper, uses, anna, clock))
+    ending.set()
+    await asyncio.wait_for(asyncio.gather(running, second), 10)
+    assert len(uses.stored) == 2
+
+
+async def test_what_is_only_in_progress_is_not_told_as_spent() -> None:
+    uses, clock, anna = Uses(), FixedClock(), _entered()
+    keeper = _keeper(1, uses, clock)
+    async with keeper.use(anna):
+        with pytest.raises(AllowanceInUseException, match="en curs") as refused:
+            await _use(keeper, uses, anna, clock)
+    assert refused.value.error_code == 429
+    await _use(keeper, uses, anna, clock)  # that one stored nothing: it is free again
+
+
 async def test_the_last_one_is_not_given_twice(session_provider: SQLModelSessionProvider) -> None:
     clock, anna = FixedClock(), _entered()
     assert anna.access is not None
@@ -126,7 +167,7 @@ async def test_the_last_one_is_not_given_twice(session_provider: SQLModelSession
             async with keeper.use(anna):
                 await all_answered.wait()  # none ends before every other one was let in or refused
                 await sessions.add_transcription(session.id, PHOTO, clock.now())
-        except AnswersSpentException:
+        except AllowanceInUseException:
             await all_answered.wait()
             raise
 
@@ -134,7 +175,7 @@ async def test_the_last_one_is_not_given_twice(session_provider: SQLModelSession
     together = asyncio.Barrier(6)
     outcomes = await asyncio.gather(*(photo(together) for _ in range(6)), return_exceptions=True)
     assert outcomes.count(None) == 2
-    assert all(o is None or isinstance(o, AnswersSpentException) for o in outcomes)
+    assert all(o is None or isinstance(o, AllowanceInUseException) for o in outcomes)
     assert await sessions.answers_since(anna.access.participant_id, NOW) == 3
 
 
@@ -152,6 +193,11 @@ async def test_the_last_one_is_not_given_twice(session_provider: SQLModelSession
         (
             GenerationsSpentException(5, False, 60),
             "Avui ja s'han generat 5 exercicis sense entrar des d'Atenea. Entra-hi per generar-ne tu, "
+            "o fes els que ja hi ha.",
+        ),
+        (
+            GenerationsSpentException(1, False, 60),
+            "Avui ja s'ha generat 1 exercici sense entrar des d'Atenea. Entra-hi per generar-ne tu, "
             "o fes els que ja hi ha.",
         ),
         (

@@ -3,7 +3,7 @@ from collections import Counter
 from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
 
-from core.access.domain.exceptions import AnswersSpentException, GenerationsSpentException
+from core.access.domain.exceptions import AllowanceInUseException, AnswersSpentException, GenerationsSpentException
 from core.access.domain.ports import UseCounter
 from core.access.domain.services.day import day_of
 from core.access.domain.values.viewer import Viewer
@@ -34,20 +34,29 @@ class AllowanceKeeper:
 
     @asynccontextmanager
     async def use(self, viewer: Viewer) -> AsyncIterator[None]:
-        """One use, from before it costs anything until its row is stored. Raises AllowanceSpentException."""
+        """One use, from before it costs anything until its row is stored. Raises AllowanceSpentException, or
+        AllowanceInUseException when what is left is in progress."""
         if self._limit is None or not viewer.has_daily_limits:
             yield
             return
         student = viewer.access.participant_id if viewer.access else None
-        # Read before the query: one that ends while this one counts is counted here, there or twice, never missed.
+        # Read before the query: one that ends while this one counts may be counted twice, but never missed.
         ahead = self._in_progress[student]
         self._in_progress[student] += 1
         try:
             now = self._clock.now()
             start, end = day_of(now)
-            stored = sum([await count(student, start) for count in self._counters])
-            if stored + ahead >= self._limit:
+            stored = await self._stored(student, start)
+            if ahead and stored + ahead >= self._limit:  # perhaps for one counted twice
+                ahead = self._in_progress[student] - 1
+                stored = await self._stored(student, start)
+            if stored >= self._limit:
                 raise self._refusal(self._limit, student is not None, math.ceil(end - now))
+            if stored + ahead >= self._limit:
+                raise AllowanceInUseException()
             yield
         finally:
             self._in_progress -= Counter([student])  # forgets whoever has none left
+
+    async def _stored(self, student: ParticipantId | None, since: float) -> int:
+        return sum([await count(student, since) for count in self._counters])

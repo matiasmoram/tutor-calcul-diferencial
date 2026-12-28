@@ -5,10 +5,12 @@ from functools import partial
 import pytest
 from fastapi.testclient import TestClient
 
+from apps.tutor_api.schemas.tutoring import ProgressResponse
 from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import SessionId
 from core.shared.llm.client import LLMError, Stage
 from core.tutoring.application.turn_handler import TURN_CLAIM_TIMEOUT_S
+from core.tutoring.domain.values.session_state import SessionState
 from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
 from tests.core.tutoring.builders import OK, diagnosis_json
 from tests.fakes.llm import ScriptedLLMClient
@@ -64,7 +66,7 @@ def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
     scripted_llm.then(Stage.REPLY, {"text": "Bé. Mira la Proposició 10 del Tema 2: i ara?"}).then(Stage.GUARD, OK)
     url = f"/api/sessions/{opened['session_id']}"
     answer = api.post(f"{url}/missatges", json={"text": "per les rectes surt 0"}).json()
-    progress = {"fets": [done.title], "total": 1 + len(pending), "tancat": False}
+    progress = {"fets": [done.title], "total": 1 + len(pending), "tancat": False, "teoria": []}
     assert answer["progres"] == progress
     resumed = api.get(url).json()
     past = {"alumne": "per les rectes surt 0"} | {k: answer[k] for k in ("missatge", "referencies", "trace")}
@@ -72,6 +74,15 @@ def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
     assert past["trace"] == {"fallback": False}
     text = api.get(url).text
     assert not any(json.dumps(secret)[1:-1] in text for s in pending for secret in (s.title, s.idea, s.detail))
+
+
+def test_the_theory_of_the_steps_is_named_only_once_the_exercise_is_closed() -> None:
+    exercise = authored_course().exercise("t2-4c")
+    theory = [r.item_id for s in exercise.steps for r in s.theory]
+    open_, closed = (
+        ProgressResponse.of(exercise, SessionState(completed=exercise.step_ids, closed=c)) for c in (False, True)
+    )
+    assert open_.teoria == [] and closed.teoria == list(dict.fromkeys(theory)) and theory
 
 
 def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:

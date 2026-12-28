@@ -979,7 +979,7 @@ function pintaConversa(torns) {
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
-    addResposta(t, ex.tema);
+    addResposta(t, ex.tema, t === torns.at(-1) ? teoriaDeLaSolucio() : null);
   }
   renderProf();
 }
@@ -1304,11 +1304,22 @@ function addMessage(rol, text, ...extra) {
   return node;
 }
 
-function addResposta({ missatge: text, referencies }, tema) {
+function teoriaDeLaSolucio() {
+  // Once the exercise is closed: what its solution rests on, each with a link to where it leads in the map of the course.
+  const items = (state.session.progres.teoria || []).map((id) => cache.teoria?.temes.flatMap((t) => t.items).find((it) => it.id === id));
+  const ambNom = items.filter((it) => it?.num != null);
+  if (!ambNom.length) return null;
+  return el("div", { class: "msg-map" },
+    el("p", { text: "La solució es recolza en això. Al mapa veuràs on més es fa servir:" }),
+    el("ul", {}, ...ambNom.map((it) => el("li", {},
+      el("a", { href: `#/teoria/mapa/${it.id}`, target: "_blank" }, `${it.etiqueta}${it.nom ? ". " : ""}`, math(el("span", { text: it.nom ? nomMapa(it) : "" })))))));
+}
+
+function addResposta({ missatge: text, referencies }, tema, extra = null) {
   const refs = referencies.length
     ? el("div", { class: "msg-refs" }, ...referencies.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it])))
     : null;
-  linkCitations(addMessage("tutor", text, refs).querySelector(".msg-text"), tema);
+  linkCitations(addMessage("tutor", text, refs, extra).querySelector(".msg-text"), tema);
 }
 
 function baixaConversa(node) {
@@ -1360,7 +1371,8 @@ async function send(text) {
     sess.traces.push(data.trace);
     sess.progres = data.progres;
     pintaProgres();
-    addResposta(data, sess.exercici.tema);
+    $("#messages .msg-map")?.remove();  // it goes under the last reply
+    addResposta(data, sess.exercici.tema, teoriaDeLaSolucio());
     renderProf();
   } catch (err) {
     if (state.session !== sess) return;

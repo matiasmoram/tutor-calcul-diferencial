@@ -34,16 +34,19 @@ class StepLabelResponse(BaseModel):
 
 
 class ProgressResponse(BaseModel):
-    """How far the student is. Only the steps already done are named: a pending title can give the strategy away."""
+    """How far the student is. Only the steps already done are named: a pending title can give the strategy away. The items of
+    the notes that the solution uses, for the same reason, only once the exercise is closed."""
 
     fets: list[str]
     total: int
     tancat: bool
+    teoria: list[str]
 
     @classmethod
     def of(cls, ex: Exercise, state: SessionState) -> "ProgressResponse":
         done = [s.title for s in ex.steps if s.id in state.completed]
-        return cls(fets=done, total=len(ex.steps), tancat=state.closed)
+        used = dict.fromkeys(r.item_id for s in ex.steps for r in s.theory) if state.closed else ()
+        return cls(fets=done, total=len(ex.steps), tancat=state.closed, teoria=list(used))
 
 
 class SheetTheoryResponse(BaseModel):

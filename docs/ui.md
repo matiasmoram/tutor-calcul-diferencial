@@ -16,8 +16,8 @@ reason.
   In the dark it is the same desk in navy, not black.
 - **Two voices.** The course speaks in STIX Two Text (statements, notes, titles); the app speaks in Fira Sans (controls,
   messages, corrections). KaTeX is scaled to match the x-height of each.
-- **The red pen** is the one flourish: the ring drawn around the exercise in hand, and the marks of a correction. Red means
-  nothing else, except destructive or failed. Blue is for what can be pressed or is chosen.
+- **The red pen** is the one flourish: the ring drawn around the exercise in hand (or the result, in the map), and the marks of a
+  correction. Red means nothing else, except destructive or failed. Blue is for what can be pressed or is chosen.
 - Space and one hairline (`--rule`) separate things. No cards, no gradients, no glass, no emoji, no decorative icons.
   Shadows only under what really floats: menu, dialog, drawer, the «Marca com a error» button.
 
@@ -49,6 +49,10 @@ The dark theme follows the system and only redefines the colours.
   stays at the bottom, the dock is beside it or, under 900 px, a drawer.
 - **States.** Every list and every load has: loading (`carregant()`), empty (what is missing and what to do), error (what
   happened and a way out). A wait of more than a few seconds says how long it usually takes.
+
+- **The map of the course** (`mapa-dibuix.js`) is a drawing on the sheet, with the notes of what is chosen on the desk (under it
+  below 900 px). Its marks are the one exception to `--hit`: the nearest one takes the tap, and the list under the drawing has
+  the same links.
 
 ## Mathematics
 

@@ -113,7 +113,7 @@ JSON can replace it. JSON keys are Catalan, as the frontend reads them.
 
 | Area | Endpoints |
 |---|---|
-| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/mapa/{node}`, `GET /api/config` |
+| Course and config | `GET /api/llistes`, `GET /api/llistes/{sheet_id}`, `GET /api/teoria`, `GET /api/teoria/{item_id}`, `GET /api/mapa`, `GET /api/mapa/{node}`, `GET /api/config` |
 | Tutor | `POST /api/sessions` `{exercici_id}`; `POST /api/sessions/{id}/missatges` `{text, origen}` → `{missatge, referencies, trace}`; `POST /api/sessions/{id}/transcripcio` `{imatge}` |
 | Tutor, professors | `GET /api/professor/sessions`, `GET /api/professor/sessions/{id}` |
 | Statistics, professors | `GET /api/professor/estadistiques` ([docs/statistics.md](docs/statistics.md)) |

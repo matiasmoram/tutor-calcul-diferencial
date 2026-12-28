@@ -1,0 +1,193 @@
+{
+  "id": "ae5ce087584a",
+  "exercici": "t5-14",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Gradient i punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $\\varphi$ és derivable, és contínua. Pel teorema fonamental del càlcul, $\\frac{\\partial f}{\\partial x}(x,y)=-\\varphi(x)$ i $\\frac{\\partial f}{\\partial y}(x,y)=\\varphi(y)$.",
+        "Aquestes derivades parcials són contínues, de manera que $f$ és diferenciable i, de fet, $f\\in\\mathcal{C}^1(\\mathbb{R}^2)$. Així, $\\nabla f(x,y)=(-\\varphi(x),\\varphi(y))$.",
+        "La condició de punt crític és $\\nabla f(x,y)=0$, equivalent a $\\varphi(x)=\\varphi(y)=0$. Com que els únics zeros de $\\varphi$ són $a$ i $b$, els punts crítics són $(a,a)$, $(a,b)$, $(b,a)$ i $(b,b)$."
+      ]
+    },
+    {
+      "titol": "Signe de φ",
+      "pas": "signe_phi",
+      "fragments": [
+        "Com que $\\varphi(a)=0$, tenim $\\varphi'(a)=\\lim_{t\\to a}\\frac{\\varphi(t)}{t-a}>0$; per tant, prop de $a$, $\\varphi(t)$ té el mateix signe que $t-a$. Anàlogament, $\\varphi'(b)<0$ implica que, prop de $b$, $\\varphi(t)$ té el signe contrari de $t-b$.",
+        "La funció $\\varphi$ és contínua i no té cap altre zero, de manera que, pel teorema del valor intermedi, no pot canviar de signe dins de cap dels intervals $(-\\infty,a)$, $(a,b)$ i $(b,+\\infty)$. Així, $\\varphi<0$ a $(-\\infty,a)$, $\\varphi>0$ a $(a,b)$ i $\\varphi<0$ a $(b,+\\infty)$.",
+        "Definim $\\Phi(s)=\\int_a^s\\varphi(t)\\,dt$, de manera que $\\Phi'(s)=\\varphi(s)$ i $f(x,y)=\\Phi(y)-\\Phi(x)$. Per tant, $\\Phi$ decreix abans de $a$, creix entre $a$ i $b$ i torna a decréixer després de $b$; així, $a$ és un mínim local estricte i $b$ un màxim local estricte de $\\Phi$."
+      ],
+      "fragments_errats": [
+        "Com que $\\varphi(a)=0$, tenim $\\varphi'(a)=\\lim_{t\\to a}\\frac{\\varphi(t)}{t-a}>0$; per tant, prop de $a$, $\\varphi(t)$ té el mateix signe que $t-a$. Anàlogament, $\\varphi'(b)<0$ implica que, prop de $b$, $\\varphi(t)$ té el signe contrari de $t-b$.",
+        "La funció $\\varphi$ és contínua i no té cap altre zero, de manera que, pel teorema del valor intermedi, no pot canviar de signe dins de cap dels intervals $(-\\infty,a)$, $(a,b)$ i $(b,+\\infty)$. Així, $\\varphi<0$ a $(-\\infty,a)$, $\\varphi>0$ a $(a,b)$ i $\\varphi<0$ a $(b,+\\infty)$.",
+        "Definim $\\Phi(s)=\\int_a^s\\varphi(t)\\,dt$, de manera que $\\Phi'(s)=\\varphi(s)$ i $f(x,y)=\\Phi(y)-\\Phi(x)$. Com que $\\varphi<0$ a $(-\\infty,a)$, tenim $\\Phi(s)<0=\\Phi(a)$ per a tot $s<a$. Com que $\\Phi$ creix entre $a$ i $b$, el punt $a$ no és un extrem local de $\\Phi$, mentre que $b$ n'és un màxim local estricte."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 6,
+        "cita": "Com que $\\varphi<0$ a $(-\\infty,a)$, tenim $\\Phi(s)<0=\\Phi(a)$ per a tot $s<a$",
+        "inici": 106,
+        "fi": 184,
+        "tipus": "calcul",
+        "explicacio": "Si $s<a$, aleshores $\\int_a^s\\varphi(t)\\,dt=-\\int_s^a\\varphi(t)\\,dt$, i $\\int_s^a\\varphi(t)\\,dt$ és negativa perquè $\\varphi<0$ a $(s,a)$. Per tant, $\\Phi(s)>0=\\Phi(a)$.",
+        "correccio": "$\\Phi$ decreix abans de $a$, creix entre $a$ i $b$ i torna a decréixer després de $b$; així, $a$ és un mínim local estricte i $b$ un màxim local estricte de $\\Phi$.",
+        "pista": "Pren $\\varphi(t)=t(1-t)$, amb $a=0$ i $b=1$, i calcula $\\Phi(-1)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Com que $\\varphi<0$ a $(-\\infty,a)$, tenim $\\Phi(s)<0=\\Phi(a)$ per a tot $s<a$",
+            "gravetat": "error",
+            "explicacio": "Si $s<a$, aleshores $\\int_a^s\\varphi(t)\\,dt=-\\int_s^a\\varphi(t)\\,dt$, i $\\int_s^a\\varphi(t)\\,dt$ és negativa perquè $\\varphi<0$ a $(s,a)$. Per tant, $\\Phi(s)>0=\\Phi(a)$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Caràcter dels punts crítics",
+      "pas": "classificar",
+      "fragments": [
+        "Per a qualsevol punt crític $(x_0,y_0)$, l'increment es pot escriure com $f(x,y)-f(x_0,y_0)=[\\Phi(y)-\\Phi(y_0)]-[\\Phi(x)-\\Phi(x_0)]$. Aquesta expressió permet combinar directament el caràcter de $a$ i $b$ com a extrems de $\\Phi$.",
+        "Prop de $(a,b)$ tenim $\\Phi(y)\\leq\\Phi(b)$ i $\\Phi(x)\\geq\\Phi(a)$, i si $(x,y)\\neq(a,b)$ almenys una desigualtat és estricta. Per tant, $f(x,y)<f(a,b)$ i $(a,b)$ és un màxim local estricte, amb $f(a,b)=\\int_a^b\\varphi(t)\\,dt>0$.",
+        "Prop de $(b,a)$ es compleixen $\\Phi(y)\\geq\\Phi(a)$ i $\\Phi(x)\\leq\\Phi(b)$, amb alguna desigualtat estricta fora del punt. Així, $(b,a)$ és un mínim local estricte i $f(b,a)=-\\int_a^b\\varphi(t)\\,dt<0$.",
+        "En canvi, prop de $(a,a)$, $f(a,y)-f(a,a)=\\Phi(y)-\\Phi(a)>0$ per a $y\\neq a$, mentre que $f(x,a)-f(a,a)=-[\\Phi(x)-\\Phi(a)]<0$ per a $x\\neq a$; a $(b,b)$ s'obtenen els signes contraris sobre aquestes dues rectes. Per tant, $(a,a)$ i $(b,b)$ són punts de sella i en tots dos casos el valor de $f$ és $0$."
+      ],
+      "fragments_errats": [
+        "Per a qualsevol punt crític $(x_0,y_0)$, l'increment es pot escriure com $f(x,y)-f(x_0,y_0)=[\\Phi(y)-\\Phi(y_0)]-[\\Phi(x)-\\Phi(x_0)]$. Aquesta expressió permet combinar directament el caràcter de $a$ i $b$ com a extrems de $\\Phi$.",
+        "Prop de $(a,b)$ tenim $\\Phi(y)\\leq\\Phi(b)$ i $\\Phi(x)\\geq\\Phi(a)$, i si $(x,y)\\neq(a,b)$ almenys una desigualtat és estricta. Per tant, $f(x,y)<f(a,b)$ per a tot $(x,y)\\neq(a,b)$ i $(a,b)$ és un màxim absolut estricte, amb $f(a,b)=\\int_a^b\\varphi(t)\\,dt>0$.",
+        "Prop de $(b,a)$ es compleixen $\\Phi(y)\\geq\\Phi(a)$ i $\\Phi(x)\\leq\\Phi(b)$, amb alguna desigualtat estricta fora del punt. Així, $(b,a)$ és un mínim local estricte i $f(b,a)=-\\int_a^b\\varphi(t)\\,dt<0$.",
+        "En canvi, prop de $(a,a)$, $f(a,y)-f(a,a)=\\Phi(y)-\\Phi(a)>0$ per a $y\\neq a$, mentre que $f(x,a)-f(a,a)=-[\\Phi(x)-\\Phi(a)]<0$ per a $x\\neq a$; a $(b,b)$ s'obtenen els signes contraris sobre aquestes dues rectes. Per tant, $(a,a)$ i $(b,b)$ són punts de sella i en tots dos casos el valor de $f$ és $0$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 8,
+        "cita": "$f(x,y)<f(a,b)$ per a tot $(x,y)\\neq(a,b)$",
+        "inici": 136,
+        "fi": 178,
+        "tipus": "logica",
+        "explicacio": "Les desigualtats sobre $\\Phi$ només s'han establert prop de $a$ i de $b$, de manera que no permeten una conclusió global. Per exemple, amb $a=0$, $b=1$ i $\\varphi(t)=t(1-t)$, es compleixen totes les hipòtesis, però $f(2,1)=5/6>1/6=f(0,1)$.",
+        "correccio": "Cal dir que $f(x,y)<f(a,b)$ per a tot $(x,y)\\neq(a,b)$ prou proper a $(a,b)$ i concloure que $(a,b)$ és un màxim local estricte.",
+        "pista": "Si $a=0$, $b=1$ i $\\varphi(t)=t(1-t)$, quins valors prenen $f(0,1)$ i $f(2,1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La classificació local dels quatre punts crítics és correcta, així com els valors i la identificació dels punts de sella. L'únic error és qualificar $(a,b)$ de màxim absolut estricte: només se n'ha demostrat, i en general només és cert, el caràcter de màxim local estricte.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Per tant, $f(x,y)<f(a,b)$ per a tot $(x,y)\\neq(a,b)$ i $(a,b)$ és un màxim absolut estricte",
+            "defensa": "Les desigualtats anteriors només estan garantides prop de $(a,b)$, perquè $a$ i $b$ són, respectivament, un mínim i un màxim locals de $\\Phi$. No es poden estendre a tot $\\mathbb{R}^2$. Per exemple, si $a=0$, $b=1$ i $\\varphi(t)=t(1-t)$, es compleixen totes les hipòtesis, però $\\Phi(s)=s^2/2-s^3/3$ és no fitada superiorment quan $s\\to-\\infty$ i no fitada inferiorment quan $s\\to+\\infty$; per tant, $f(x,y)=\\Phi(y)-\\Phi(x)$ és no fitada superiorment i $(0,1)$ no és un màxim absolut. La defensa no aguanta: el raonament només prova que $(a,b)$ és un màxim local estricte.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït injustificadament la conclusió local per una d'absoluta. Les hipòtesis determinen el signe de $\\varphi$ i la monotonia de $\\Phi$ als tres intervals, però no controlen els valors de $\\Phi$ als extrems infinits; així, $\\Phi(a)$ no ha de ser un mínim absolut ni $\\Phi(b)$ un màxim absolut. La conclusió correcta és que $(a,b)$ és un màxim local estricte. L'afirmació $f(a,b)=\\int_a^b\\varphi(t)\\,dt>0$ sí que és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11547,
+              "input_tokens": 7044,
+              "output_tokens": 1357,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7581,
+              "input_tokens": 5291,
+              "output_tokens": 909,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Per tant, $f(x,y)<f(a,b)$ per a tot $(x,y)\\neq(a,b)$ i $(a,b)$ és un màxim absolut estricte",
+                "defensa": "Les desigualtats anteriors només estan garantides prop de $(a,b)$, perquè $a$ i $b$ són, respectivament, un mínim i un màxim locals de $\\Phi$. No es poden estendre a tot $\\mathbb{R}^2$. Per exemple, si $a=0$, $b=1$ i $\\varphi(t)=t(1-t)$, es compleixen totes les hipòtesis, però $\\Phi(s)=s^2/2-s^3/3$ és no fitada superiorment quan $s\\to-\\infty$ i no fitada inferiorment quan $s\\to+\\infty$; per tant, $f(x,y)=\\Phi(y)-\\Phi(x)$ és no fitada superiorment i $(0,1)$ no és un màxim absolut. La defensa no aguanta: el raonament només prova que $(a,b)$ és un màxim local estricte.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït injustificadament la conclusió local per una d'absoluta. Les hipòtesis determinen el signe de $\\varphi$ i la monotonia de $\\Phi$ als tres intervals, però no controlen els valors de $\\Phi$ als extrems infinits; així, $\\Phi(a)$ no ha de ser un mínim absolut ni $\\Phi(b)$ un màxim absolut. La conclusió correcta és que $(a,b)$ és un màxim local estricte. L'afirmació $f(a,b)=\\int_a^b\\varphi(t)\\,dt>0$ sí que és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Interpretar",
+      "pas": "interpretar",
+      "fragments": [
+        "La quantitat $f(x,y)=\\int_x^y\\varphi(t)\\,dt$ és l'àrea amb signe sota la gràfica de $\\varphi$ entre els extrems $x$ i $y$. En particular, $f(a,b)>0$ recull tot el tram on $\\varphi$ és positiva: desplaçar un extrem cap a l'interior elimina àrea positiva, mentre que desplaçar-lo cap a l'exterior afegeix àrea negativa, i en tots dos casos la integral disminueix.",
+        "Recórrer el mateix interval en sentit contrari dona $f(b,a)=-f(a,b)$, que correspon al mínim local. Finalment, $f(x,x)=0$ a tota la diagonal i, prop de $(a,a)$ o $(b,b)$, es poden obtenir integrals positives i negatives segons la posició i l'ordre dels extrems; així s'interpreta que els dos punts diagonals siguin punts de sella."
+      ],
+      "fragments_errats": [
+        "La quantitat $f(x,y)=\\int_x^y\\varphi(t)\\,dt$ és l'àrea amb signe sota la gràfica de $\\varphi$ entre els extrems $x$ i $y$. En particular, $f(a,b)>0$ recull tot el tram on $\\varphi$ és positiva: desplaçar un extrem cap a l'interior elimina àrea positiva, mentre que desplaçar-lo cap a l'exterior afegeix àrea negativa, i en tots dos casos la integral disminueix.",
+        "Recórrer el mateix interval en sentit contrari dona $f(b,a)=-f(a,b)$, que correspon al mínim local. Finalment, $f(x,x)=0$ a tota la diagonal, i prop de cada punt $(x,x)$ es poden obtenir integrals positives i negatives; per tant, tots els punts de la diagonal són punts de sella."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 12,
+        "cita": "tots els punts de la diagonal són punts de sella",
+        "inici": 230,
+        "fi": 278,
+        "tipus": "conclusio",
+        "explicacio": "Un punt de sella ha de ser un punt crític, i $\\nabla f(c,c)=(-\\varphi(c),\\varphi(c))$ només s'anul·la si $c=a$ o $c=b$. Els altres punts de la diagonal no són crítics.",
+        "correccio": "Només $(a,a)$ i $(b,b)$ són punts de sella, perquè són els únics punts crítics de la diagonal.",
+        "pista": "Pren $c=\\frac{a+b}{2}$ i calcula $\\nabla f(c,c)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "tots els punts de la diagonal són punts de sella",
+            "gravetat": "error",
+            "explicacio": "Un punt de sella ha de ser un punt crític, i $\\nabla f(c,c)=(-\\varphi(c),\\varphi(c))$ només s'anul·la si $c=a$ o $c=b$. Els altres punts de la diagonal no són crítics."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. Calcula adequadament el gradient i tots quatre punts crítics, justifica el signe de \\varphi, classifica correctament els extrems i els punts de sella, i ofereix una interpretació geomètrica coherent.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 10740,
+          "input_tokens": 3880,
+          "output_tokens": 1612,
+          "cached_tokens": 3877
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2441,
+          "input_tokens": 4825,
+          "output_tokens": 207,
+          "cached_tokens": 3606
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413037.0103378
+}

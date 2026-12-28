@@ -1,0 +1,120 @@
+{
+  "id": "b249b3600679",
+  "exercici": "T5.28",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Si $q_M:\\mathbb{R}^n\\to\\mathbb{R}$ és una forma quadràtica definida positiva, aleshores existeixen constants $0<c\\leqslant C<\\infty$ tals que $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "fragments_errats": [
+        "Si $q_M:\\mathbb{R}^n\\to\\mathbb{R}$ és una forma quadràtica definida positiva, aleshores existeixen constants $0<c\\leqslant C<\\infty$ tals que $c\\|\\mathbf{u}\\|\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "tals que $c\\|\\mathbf{u}\\|\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$",
+        "inici": 133,
+        "fi": 211,
+        "tipus": "desigualtat",
+        "explicacio": "Per a $n=1$ i $q_M(x)=x^2$, la forma quadràtica és definida positiva. Tanmateix, qualsevol $c>0$ incompleix $c|x|\\leqslant x^2$ si triem $0<|x|<c$.",
+        "correccio": "Els apunts afirmen $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$ per a tot $\\mathbf{u}\\in\\mathbb{R}^n$.",
+        "pista": "Per a $q_M(x)=x^2$, compara $c|x|$ amb $x^2$ quan $0<|x|<c$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè la fita inferior utilitza $\\|\\mathbf{u}\\|$ en lloc de $\\|\\mathbf{u}\\|^2$. La fita superior és correcta.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$c\\|\\mathbf{u}\\|\\leqslant q_M(\\mathbf{u})$",
+            "defensa": "Per homogeneïtat quadràtica, fixem un vector no nul $\\mathbf{v}$ i prenem $\\mathbf{u}=t\\mathbf{v}$ amb $t>0$. La desigualtat afirmada exigiria $ct\\|\\mathbf{v}\\|\\leq t^2q_M(\\mathbf{v})$, és a dir, $c\\|\\mathbf{v}\\|\\leq tq_M(\\mathbf{v})$. Això falla per a $t>0$ prou petit, ja que $c>0$ i $q_M(\\mathbf{v})>0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "A la fita inferior falta el quadrat de la norma. L'enunciat correcte és $c\\|\\mathbf{u}\\|^2\\leq q_M(\\mathbf{u})$. La fita lineal escrita és incompatible amb l'homogeneïtat de grau dos de qualsevol forma quadràtica prop de l'origen."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5201,
+              "input_tokens": 4006,
+              "output_tokens": 665,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4021,
+              "input_tokens": 1891,
+              "output_tokens": 440,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$c\\|\\mathbf{u}\\|\\leqslant q_M(\\mathbf{u})$",
+                "defensa": "Per homogeneïtat quadràtica, fixem un vector no nul $\\mathbf{v}$ i prenem $\\mathbf{u}=t\\mathbf{v}$ amb $t>0$. La desigualtat afirmada exigiria $ct\\|\\mathbf{v}\\|\\leq t^2q_M(\\mathbf{v})$, és a dir, $c\\|\\mathbf{v}\\|\\leq tq_M(\\mathbf{v})$. Això falla per a $t>0$ prou petit, ja que $c>0$ i $q_M(\\mathbf{v})>0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "A la fita inferior falta el quadrat de la norma. L'enunciat correcte és $c\\|\\mathbf{u}\\|^2\\leq q_M(\\mathbf{u})$. La fita lineal escrita és incompatible amb l'homogeneïtat de grau dos de qualsevol forma quadràtica prop de l'origen."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Restricció a l'esfera",
+      "pas": "",
+      "fragments": [
+        "Considerem $S:=\\{\\mathbf{u}\\in\\mathbb{R}^n:\\ \\|\\mathbf{u}\\|=1\\}$. Com que $S$ és compacte i $q_M$ és contínua, pel teorema de Weierstrass existeixen $\\mathbf{u}_1,\\mathbf{u}_2\\in S$ tals que $c:=q_M(\\mathbf{u}_1)$ i $C:=q_M(\\mathbf{u}_2)$ satisfan $c\\leqslant q_M(\\mathbf{u})\\leqslant C$ per a tot $\\mathbf{u}\\in S$.",
+        "Com que $q_M$ és definida positiva i els vectors de $S$ són no nuls, $c=q_M(\\mathbf{u}_1)>0$; a més, $c\\leqslant C<\\infty$. Així, hem establert les fites uniformes positives de $q_M$ sobre $S$."
+      ]
+    },
+    {
+      "titol": "Extensió al cas general",
+      "pas": "",
+      "fragments": [
+        "Si $\\mathbf{u}\\neq\\mathbf{0}$, aleshores $\\displaystyle \\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\in S$ i, per tant, $\\displaystyle c\\leqslant q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)\\leqslant C$. Per l'homogeneïtat de les formes quadràtiques, $\\displaystyle q_M\\left(\\frac{\\mathbf{u}}{\\|\\mathbf{u}\\|}\\right)=\\frac{q_M(\\mathbf{u})}{\\|\\mathbf{u}\\|^2}$.",
+        "Multiplicant per $\\|\\mathbf{u}\\|^2>0$, obtenim $c\\|\\mathbf{u}\\|^2\\leqslant q_M(\\mathbf{u})\\leqslant C\\|\\mathbf{u}\\|^2$. Si $\\mathbf{u}=\\mathbf{0}$, les dues desigualtats també són certes perquè $q_M(\\mathbf{0})=0$; així, hem establert el resultat per a tot $\\mathbf{u}\\in\\mathbb{R}^n$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el dels apunts i la demostració és completa i correcta. A més, explicita adequadament la continuïtat de $q_M$, la positivitat de $c$ i el cas $\\mathbf{u}=\\mathbf{0}$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5365,
+          "input_tokens": 1294,
+          "output_tokens": 782,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 1287,
+          "input_tokens": 1775,
+          "output_tokens": 79,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412868.9098196
+}

@@ -1,0 +1,128 @@
+{
+  "id": "6571e4a2a87f",
+  "exercici": "T5.19",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Si $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ és de classe $\\mathcal{C}^\\infty(\\Omega)$ i existeix $M>0$ tal que $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leqslant M^r$ per a tot $r\\in\\mathbb{N}$, tots els índexs $i_1,\\ldots,i_r\\in\\{1,\\ldots,n\\}$ i tot $\\mathbf{x}\\in\\Omega$, llavors $f$ és analítica."
+      ],
+      "fragments_errats": [
+        "Si $f:\\Omega\\subseteq\\mathbb{R}^n\\to\\mathbb{R}$ és de classe $\\mathcal{C}^\\infty(\\Omega)$ i existeix $M>0$ tal que $|D_{i_1,\\ldots,i_r}f(\\mathbf{x})|\\leqslant M^r$ per a tot $r\\in\\mathbb{N}$, tots els índexs $i_1,\\ldots,i_r\\in\\{1,\\ldots,n\\}$ i tot $\\mathbf{x}\\in\\Omega$, llavors $f$ és un polinomi."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "$f$ és un polinomi",
+        "inici": 279,
+        "fi": 297,
+        "tipus": "conclusio",
+        "explicacio": "Prenem $n=1$, $\\Omega=\\mathbb{R}$ i $f(x)=\\sin x$. Totes les derivades tenen valor absolut menor o igual que $1$, de manera que la hipòtesi es compleix amb $M=1$, però $\\sin x$ no és un polinomi.",
+        "correccio": "Els apunts conclouen que $f$ és analítica, no necessàriament polinòmica.",
+        "pista": "Què s'obté en comprovar les hipòtesis per a $f(x)=\\sin x$ en $\\mathbb{R}$ i examinar si alguna derivada seva s'anul·la idènticament?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L’enunciat reprodueix correctament les hipòtesis del criteri, però substitueix la conclusió d’analiticitat per una conclusió falsa: ser un polinomi.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "llavors $f$ és un polinomi.",
+            "defensa": "La hipòtesi controla totes les derivades, però no obliga que les derivades d’ordre prou alt siguin nul·les. Per exemple, amb $\\Omega=\\mathbb{R}$ i $f(x)=\\sin x$, totes les derivades són $\\pm\\sin x$ o $\\pm\\cos x$ i, per tant, tenen valor absolut menor o igual que $1=1^r$ per a tot $r\\in\\mathbb{N}$. Així, es compleix la hipòtesi amb $M=1$, però $\\sin x$ no és un polinomi. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió correcta és que $f$ és analítica, no que sigui un polinomi. La conclusió escrita és estrictament més forta i és falsa, com mostra el contraexemple $f(x)=\\sin x$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 5896,
+              "input_tokens": 4542,
+              "output_tokens": 522,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4640,
+              "input_tokens": 2032,
+              "output_tokens": 493,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "llavors $f$ és un polinomi.",
+                "defensa": "La hipòtesi controla totes les derivades, però no obliga que les derivades d’ordre prou alt siguin nul·les. Per exemple, amb $\\Omega=\\mathbb{R}$ i $f(x)=\\sin x$, totes les derivades són $\\pm\\sin x$ o $\\pm\\cos x$ i, per tant, tenen valor absolut menor o igual que $1=1^r$ per a tot $r\\in\\mathbb{N}$. Així, es compleix la hipòtesi amb $M=1$, però $\\sin x$ no és un polinomi. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió correcta és que $f$ és analítica, no que sigui un polinomi. La conclusió escrita és estrictament més forta i és falsa, com mostra el contraexemple $f(x)=\\sin x$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Desenvolupament local",
+      "pas": "",
+      "fragments": [
+        "Fixem $\\mathbf{a}\\in\\Omega$ i prenem $\\rho>0$ tal que $B(\\mathbf{a},\\rho)\\subseteq\\Omega$. Com que $f\\in\\mathcal{C}^r(\\Omega)$ per a tot $r\\in\\mathbb{N}$, per a $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$ la fórmula de Taylor dona $f(\\mathbf{x})=P_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})=Q_0(\\mathbf{x})+\\cdots+Q_r(\\mathbf{x})+R_{r+1}(\\mathbf{x})$, on cada $Q_k$ és homogeni de grau $k$ en $\\mathbf{x}-\\mathbf{a}$.",
+        "Més concretament, $Q_k(\\mathbf{x})=\\displaystyle\\frac{1}{k!}\\sum_{i_1,\\ldots,i_k=1}^n D_{i_1,\\ldots,i_k}f(\\mathbf{a})(x_{i_1}-a_{i_1})\\cdots(x_{i_k}-a_{i_k})$, i existeix un punt $\\boldsymbol{\\xi}_{\\mathbf{x}}$ del segment que uneix $\\mathbf{a}$ i $\\mathbf{x}$ tal que $R_{r+1}(\\mathbf{x})=\\displaystyle\\frac{1}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n D_{i_1,\\ldots,i_{r+1}}f(\\boldsymbol{\\xi}_{\\mathbf{x}})(x_{i_1}-a_{i_1})\\cdots(x_{i_{r+1}}-a_{i_{r+1}})$. Així, hem establert el desenvolupament de Taylor de $f$ al voltant de $\\mathbf{a}$ amb el seu residu d'ordre $r+1$."
+      ]
+    },
+    {
+      "titol": "Estimació del residu",
+      "pas": "",
+      "fragments": [
+        "Aplicant la desigualtat triangular, la hipòtesi sobre les derivades i les desigualtats $|x_i-a_i|\\leqslant\\|\\mathbf{x}-\\mathbf{a}\\|$, obtenim $|R_{r+1}(\\mathbf{x})|\\leqslant\\displaystyle\\frac{1}{(r+1)!}\\sum_{i_1,\\ldots,i_{r+1}=1}^n M^{r+1}\\|\\mathbf{x}-\\mathbf{a}\\|^{r+1}$.",
+        "Com que la suma conté $n^{r+1}$ termes, resulta $|R_{r+1}(\\mathbf{x})|\\leqslant\\displaystyle\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}$. Així, hem establert una fita explícita del residu de Taylor."
+      ]
+    },
+    {
+      "titol": "Pas al límit",
+      "pas": "",
+      "fragments": [
+        "Per a cada $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$, la sèrie $\\displaystyle\\sum_{r=0}^{\\infty}\\frac{(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)^{r+1}}{(r+1)!}$ convergeix, ja que és igual a $\\exp(Mn\\|\\mathbf{x}-\\mathbf{a}\\|)-1$. Per tant, el seu terme general tendeix a zero i la fita anterior implica que $\\displaystyle\\lim_{r\\to\\infty}R_{r+1}(\\mathbf{x})=0$.",
+        "En conseqüència, $f(\\mathbf{x})=\\displaystyle\\sum_{k=0}^{\\infty}Q_k(\\mathbf{x})$ per a tot $\\mathbf{x}\\in B(\\mathbf{a},\\rho)$. Com que $\\mathbf{a}\\in\\Omega$ era arbitrari, hem establert que $f$ coincideix localment amb la seva sèrie de Taylor en cada punt de $\\Omega$ i, per tant, que $f$ és analítica."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat és equivalent al dels apunts i la demostració és correcta. Es fixa un punt arbitrari, s’aplica la fórmula de Taylor dins d’una bola continguda en el domini, s’obté correctament la fita del residu i es prova que aquest tendeix a zero. La conclusió estableix l’analiticitat local en cada punt de \\Omega.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 9751,
+          "input_tokens": 1405,
+          "output_tokens": 1518,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 4525,
+          "input_tokens": 2321,
+          "output_tokens": 390,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412844.9901934
+}

@@ -1,0 +1,183 @@
+{
+  "id": "1c35d0d31353",
+  "exercici": "t2-12b",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Corba de nivell 0",
+      "pas": "nivell0",
+      "fragments": [
+        "Per definició, $C_0=\\{(x,y)\\in\\mathbb{R}^2:f(x,y)=0\\}$. Si $x+y=0$, la definició a trossos dona directament $f(x,y)=0$, de manera que tota la recta $y=-x$ pertany a $C_0$.",
+        "Si $x+y\\neq0$, la igualtat $f(x,y)=0$ implica $x^2+y^2=0$, d'on $x=y=0$; però aquest punt no compleix $x+y\\neq0$. Per tant, $C_0=\\{(x,y):x+y=0\\}$, és a dir, tota la recta $y=-x$, inclòs l'origen."
+      ],
+      "fragments_errats": [
+        "Per definició, $C_0=\\{(x,y)\\in\\mathbb{R}^2:f(x,y)=0\\}$. Si $x+y=0$, la definició a trossos dona directament $f(x,y)=0$, de manera que tota la recta $y=-x$ pertany a $C_0$.",
+        "Si $x+y\\neq0$, la igualtat $f(x,y)=0$ implica $x^2+y^2=0$, d'on $x=-y\\neq0$; però aquests punts no compleixen $x+y\\neq0$. Per tant, $C_0=\\{(x,y):x+y=0\\}$, és a dir, tota la recta $y=-x$, inclòs l'origen."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "d'on $x=-y\\neq0$",
+        "inici": 59,
+        "fi": 75,
+        "tipus": "calcul",
+        "explicacio": "La suma de dos quadrats reals només pot ser zero quan tots dos quadrats són zero. Per tant, l'equació no dona punts no nuls de la forma $x=-y$, sinó únicament $(0,0)$.",
+        "correccio": "Ha de dir: «$x^2+y^2=0$, d'on $x=y=0$; però aquest punt no compleix $x+y\\neq0$».",
+        "pista": "Quins valors reals de $x$ i $y$ poden fer simultàniament $x^2\\geq0$, $y^2\\geq0$ i $x^2+y^2=0$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La identificació final de la corba de nivell és correcta: $C_0$ és tota la recta $x+y=0$, inclòs l'origen. Tanmateix, el fragment 2 conté una deducció algebraica falsa que cal substituir per $x^2+y^2=0\\Rightarrow x=y=0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "la igualtat $f(x,y)=0$ implica $x^2+y^2=0$, d'on $x=-y\\neq0$",
+            "defensa": "En la branca $x+y\\neq0$, de $f(x,y)=0$ sí que se segueix $x^2+y^2=0$. Però, sobre els reals, una suma de quadrats només és zero quan $x=y=0$; no se'n dedueix $x=-y\\neq0$. Encara que aquest resultat correcte contradiu $x+y\\neq0$ i permet arribar a la mateixa conclusió final, la deducció escrita no és vàlida. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "De $x^2+y^2=0$ cal deduir $x=y=0$, no pas $x=-y\\neq0$. Aleshores $(0,0)$ queda exclòs d'aquesta branca perquè no compleix $x+y\\neq0$. La conclusió final sobre $C_0$ és correcta, però s'hi arriba mitjançant aquest pas incorrecte."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38600,
+              "input_tokens": 4474,
+              "output_tokens": 4685,
+              "cached_tokens": 4317
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7565,
+              "input_tokens": 2580,
+              "output_tokens": 873,
+              "cached_tokens": 2324
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "la igualtat $f(x,y)=0$ implica $x^2+y^2=0$, d'on $x=-y\\neq0$",
+                "defensa": "En la branca $x+y\\neq0$, de $f(x,y)=0$ sí que se segueix $x^2+y^2=0$. Però, sobre els reals, una suma de quadrats només és zero quan $x=y=0$; no se'n dedueix $x=-y\\neq0$. Encara que aquest resultat correcte contradiu $x+y\\neq0$ i permet arribar a la mateixa conclusió final, la deducció escrita no és vàlida. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "De $x^2+y^2=0$ cal deduir $x=y=0$, no pas $x=-y\\neq0$. Aleshores $(0,0)$ queda exclòs d'aquesta branca perquè no compleix $x+y\\neq0$. La conclusió final sobre $C_0$ és correcta, però s'hi arriba mitjançant aquest pas incorrecte."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Corbes de nivell 2 i -2",
+      "pas": "nivell_k",
+      "fragments": [
+        "Per al nivell $2$, necessàriament $x+y\\neq0$ i tenim $\\frac{x^2+y^2}{x+y}=2$, és a dir, $x^2+y^2=2x+2y$. Completant quadrats s'obté $(x-1)^2+(y-1)^2=2$, una circumferència de centre $(1,1)$ i radi $\\sqrt{2}$.",
+        "Cal excloure els punts d'aquesta circumferència amb $x+y=0$. Substituint-hi $y=-x$, resulta $(x-1)^2+(-x-1)^2=2$, equivalent a $2x^2+2=2$, i per tant $x=y=0$; així, $C_2=\\{(x,y):(x-1)^2+(y-1)^2=2\\}\\setminus\\{(0,0)\\}$.",
+        "Per al nivell $-2$, l'equació és $x^2+y^2=-2(x+y)$, que equival a $(x+1)^2+(y+1)^2=2$. En imposar $y=-x$ també s'obté $2x^2=0$, de manera que l'únic punt que cal treure és l'origen; per tant, $C_{-2}=\\{(x,y):(x+1)^2+(y+1)^2=2\\}\\setminus\\{(0,0)\\}$, una circumferència de centre $(-1,-1)$ i radi $\\sqrt{2}$."
+      ]
+    },
+    {
+      "titol": "Dibuix",
+      "pas": "dibuix",
+      "fragments": [
+        "En el dibuix situem la recta $y=-x$ i les dues circumferències de radi $\\sqrt{2}$ amb centres $(1,1)$ i $(-1,-1)$, que són simètriques respecte de l'origen. Totes dues equacions de les circumferències es compleixen a $(0,0)$, però aquest punt s'hi representa amb un forat perquè $f(0,0)=0$ i no $2$ ni $-2$.",
+        "El radi de la primera circumferència cap a l'origen té vector $(-1,-1)$, i $(-1,-1)\\cdot(1,-1)=0$, on $(1,-1)$ és un vector director de la recta $x+y=0$; anàlogament, $(1,1)\\cdot(1,-1)=0$ per a la segona. Així, les dues circumferències són tangents a $C_0$ a l'origen, encara que aquest punt no pertany ni a $C_2$ ni a $C_{-2}$."
+      ],
+      "fragments_errats": [
+        "En el dibuix situem la recta $y=-x$ i les dues circumferències de radi $\\sqrt{2}$ amb centres $(1,1)$ i $(-1,-1)$, que són simètriques respecte de l'origen. Totes dues equacions de les circumferències es compleixen a $(0,0)$, però aquest punt s'hi representa amb un forat perquè $f(0,0)=0$ i no $2$ ni $-2$.",
+        "El radi de la primera circumferència cap a l'origen té vector $(-1,-1)$, i $(-1,-1)\\cdot(1,-1)=0$, on $(1,-1)$ és un vector director de la recta $x+y=0$; anàlogament, $(1,1)\\cdot(1,-1)=0$ per a la segona. Així, les rectes tangents a les dues circumferències són perpendiculars a $C_0$ a l'origen, encara que aquest punt no pertany ni a $C_2$ ni a $C_{-2}$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "les rectes tangents a les dues circumferències són perpendiculars a $C_0$ a l'origen",
+        "inici": 211,
+        "fi": 295,
+        "tipus": "conclusio",
+        "explicacio": "La tangent a una circumferència és perpendicular al radi, i el càlcul anterior mostra que el radi també és perpendicular a $C_0$. Per tant, la tangent i $C_0$ tenen la mateixa direcció: a l'origen totes dues tenen vector director $(1,-1)$, de manera que no són perpendiculars.",
+        "correccio": "Hauria de dir que les dues circumferències són tangents a $C_0$ a l'origen, entenent la tangència geomètrica de les circumferències completes malgrat que l'origen s'ha exclòs dels conjunts de nivell.",
+        "pista": "Quin vector director té la tangent a la primera circumferència a l'origen si ha de ser perpendicular al radi $(-1,-1)$, i com es compara amb $(1,-1)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El dibuix, la simetria, els forats a l'origen i els càlculs dels productes escalars són correctes. Només és incorrecta la conclusió sobre l'orientació de les tangents: les circumferències són tangents a la recta $C_0$, no perpendiculars a aquesta.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Així, les rectes tangents a les dues circumferències són perpendiculars a $C_0$ a l'origen",
+            "defensa": "Els productes escalars calculats són correctes: els vectors radials $(-1,-1)$ i $(1,1)$ són perpendiculars al vector director $(1,-1)$ de $C_0$. Ara bé, la tangent a una circumferència és perpendicular al radi; per tant, en tots dos casos la tangent té direcció $(1,-1)$ i coincideix amb la recta $x+y=0$. La defensa de la conclusió no aguanta: són els radis, no les tangents, els que són perpendiculars a $C_0$.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La conclusió inverteix la relació geomètrica. Les circumferències són tangents a $C_0$ a l'origen: les seves rectes tangents són paral·leles a $C_0$ —de fet, coincideixen amb $x+y=0$—, no perpendiculars."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9010,
+              "input_tokens": 4471,
+              "output_tokens": 1011,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4561,
+              "input_tokens": 3170,
+              "output_tokens": 521,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Així, les rectes tangents a les dues circumferències són perpendiculars a $C_0$ a l'origen",
+                "defensa": "Els productes escalars calculats són correctes: els vectors radials $(-1,-1)$ i $(1,1)$ són perpendiculars al vector director $(1,-1)$ de $C_0$. Ara bé, la tangent a una circumferència és perpendicular al radi; per tant, en tots dos casos la tangent té direcció $(1,-1)$ i coincideix amb la recta $x+y=0$. La defensa de la conclusió no aguanta: són els radis, no les tangents, els que són perpendiculars a $C_0$.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La conclusió inverteix la relació geomètrica. Les circumferències són tangents a $C_0$ a l'origen: les seves rectes tangents són paral·leles a $C_0$ —de fet, coincideixen amb $x+y=0$—, no perpendiculars."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: determina adequadament els tres conjunts de nivell, exclou l'origen de les circumferències i descriu correctament els centres, els radis, la simetria i la tangència amb la recta.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7239,
+          "input_tokens": 1932,
+          "output_tokens": 1040,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2101,
+          "input_tokens": 2479,
+          "output_tokens": 148,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412024.956939
+}

@@ -1,0 +1,253 @@
+{
+  "id": "2273e70ed8b6",
+  "exercici": "t5-5a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics satisfan $f_x=4x^3-4x+4y=0$ i $f_y=4y^3-4y+4x=0$. Sumant les dues equacions obtenim $4(x^3+y^3)=4(x+y)(x^2-xy+y^2)=0$.",
+        "El factor $x^2-xy+y^2=(x-y/2)^2+3y^2/4$ només s'anul·la quan $x=y=0$, que també compleix $x+y=0$; per tant, en tots els casos tenim $y=-x$. Substituint-ho en $f_x=0$ resulta $4x^3-8x=4x(x^2-2)=0$, de manera que $x=0$ o $x=\\pm\\sqrt2$.",
+        "Així, els punts crítics són $(0,0)$, $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és diferenciable a tot $\\mathbb{R}^2$, els punts crítics satisfan $f_x=4x^3-4x+4y=0$ i $f_y=4y^3-4y+4x=0$. Sumant les dues equacions obtenim $4(x^3+y^3)=4(x+y)(x^2-xy+y^2)=0$.",
+        "El factor $x^2-xy+y^2=(x-y/2)^2+3y^2/4$ només s'anul·la quan $x=y=0$, que també compleix $x+y=0$; per tant, en tots els casos tenim $y=-x$. Com que la suma $f_x+f_y$ és zero en tots aquests punts, les dues derivades s'hi anul·len.",
+        "Així, els punts crítics són tots els punts de la recta $y=-x$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "Com que la suma $f_x+f_y$ és zero en tots aquests punts, les dues derivades s'hi anul·len",
+        "inici": 140,
+        "fi": 229,
+        "tipus": "logica",
+        "explicacio": "Que la suma sigui zero només diu que $f_y=-f_x$, no que cada derivada valgui zero. Per exemple, a $(1,-1)$ tenim $f_x=-4$ i $f_y=4$, i el punt no és crític.",
+        "correccio": "Cal substituir $y=-x$ en una de les equacions originals: $f_x=4x^3-8x=4x(x^2-2)=0$. Això dona $x=0$ o $x=\\pm\\sqrt2$ i, per tant, els tres punts crítics correctes.",
+        "pista": "Quins valors prenen $f_x$ i $f_y$ al punt $(1,-1)$, que compleix $y=-x$?"
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Com que la suma $f_x+f_y$ és zero en tots aquests punts, les dues derivades s'hi anul·len",
+            "gravetat": "error",
+            "explicacio": "Que la suma sigui zero només diu que $f_y=-f_x$, no que cada derivada valgui zero. Per exemple, a $(1,-1)$ tenim $f_x=-4$ i $f_y=4$, i el punt no és crític."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Calcular la hessiana als punts crítics",
+      "pas": "hessiana",
+      "fragments": [
+        "Com que $f$ és polinòmica, és de classe $\\mathcal{C}^{\\infty}$ i, pel teorema de Schwarz, les derivades creuades coincideixen. Derivant primer respecte de $x$ i després respecte de $y$, obtenim $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=4$, i anàlogament $f_{yx}=4$; a més, $f_{xx}=12x^2-4$ i $f_{yy}=12y^2-4$.",
+        "Per tant, $Hf(x,y)=\\begin{pmatrix}12x^2-4&4\\\\4&12y^2-4\\end{pmatrix}$. Als punts $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ val $\\begin{pmatrix}20&4\\\\4&20\\end{pmatrix}$, amb determinant $400-16=384>0$ i traça $40>0$.",
+        "A l'origen tenim $Hf(0,0)=\\begin{pmatrix}-4&4\\\\4&-4\\end{pmatrix}$, amb determinant $16-16=0$ i traça $-8$; així, la hessiana és degenerada en aquest punt."
+      ],
+      "fragments_errats": [
+        "Com que $f$ és polinòmica, és de classe $\\mathcal{C}^{\\infty}$ i, pel teorema de Schwarz, les derivades creuades coincideixen. Derivant primer respecte de $x$ i després respecte de $y$, obtenim $f_{xy}=\\frac{\\partial}{\\partial y}(f_x)=4$, i anàlogament $f_{yx}=4$; a més, $f_{xx}=12x^2-4$ i $f_{yy}=12y^2-4$.",
+        "Per tant, $Hf(x,y)=\\begin{pmatrix}12x^2-4&4\\\\4&12y^2-4\\end{pmatrix}$. Als punts $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ val $\\begin{pmatrix}20&4\\\\4&20\\end{pmatrix}$, amb determinant $400-16=384>0$ i traça $40>0$.",
+        "A l'origen tenim $Hf(0,0)=\\begin{pmatrix}-4&4\\\\4&-4\\end{pmatrix}$, amb determinant $16-16=0$ i traça $-8$; així, la hessiana és degenerada en aquest punt i, com que $(1,1)$ és una direcció nul·la, $f(t,t)=f(0,0)$ per a tot $t$ prou petit."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "com que $(1,1)$ és una direcció nul·la, $f(t,t)=f(0,0)$ per a tot $t$ prou petit",
+        "inici": 157,
+        "fi": 237,
+        "tipus": "conclusio",
+        "explicacio": "Que $(1,1)$ pertanyi al nucli de la hessiana només implica que el terme quadràtic de Taylor s'anul·la en aquesta direcció, no que la funció hi sigui constant. De fet, substituint directament en la funció s'obté $f(t,t)=2t^4>0=f(0,0)$ per a tot $t\\neq0$.",
+        "correccio": "Cal concloure únicament que la hessiana és degenerada en aquest punt; aquesta informació no determina el comportament de $f$ en la direcció nul·la.",
+        "pista": "Quin valor s'obté en substituir directament $x=y=t$ a l'expressió original de $f$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades segones, de la hessiana i dels seus determinants i traces són correctes. L'únic error és la conclusió final sobre el comportament de $f$ en la direcció nul·la $(1,1)$.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "com que $(1,1)$ és una direcció nul·la, $f(t,t)=f(0,0)$ per a tot $t$ prou petit.",
+            "defensa": "És cert que $(1,1)$ és una direcció nul·la de la hessiana, ja que $Hf(0,0)(1,1)^T=(0,0)^T$. Això només anul·la el terme quadràtic de Taylor en aquesta direcció, no tots els termes d'ordre superior. Substituint directament, $f(t,t)=t^4+t^4-2t^2+4t^2-2t^2=2t^4$, mentre que $f(0,0)=0$. Per tant, per a tot $t\\neq0$, per petit que sigui, $f(t,t)>f(0,0)$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "D'una direcció nul·la de la hessiana no se segueix que la funció sigui constant sobre la recta corresponent: només se'n dedueix que la variació quadràtica és nul·la. En aquest cas concret, l'afirmació també és directament falsa, perquè $f(t,t)=2t^4\\neq0=f(0,0)$ quan $t\\neq0$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 23231,
+              "input_tokens": 6958,
+              "output_tokens": 2790,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5178,
+              "input_tokens": 4904,
+              "output_tokens": 571,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Com que $f$ té derivades segones, pel teorema de Schwarz, les derivades creuades coincideixen.",
+                "defensa": "En general, la mera existència de derivades segones no basta per aplicar el teorema de Schwarz: cal, per exemple, que les derivades creuades siguin contínues en un entorn del punt. Tanmateix, aquí $f$ és un polinomi, de manera que és de classe $\\mathcal{C}^\\infty$ i les hipòtesis de Schwarz sí que es compleixen. A més, el text calcula directament $f_{xy}=f_{yx}=4$. Per tant, la defensa aguanta quant a la conclusió, però la justificació enunciada és incompleta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "imprecisio",
+                "explicacio": "S'atribueix la igualtat de les derivades creuades només al fet que existeixen derivades segones, hipòtesi que no és suficient en general. Caldria indicar que, com que $f$ és polinòmica, les derivades creuades són contínues. No invalida el càlcul concret, perquè les hipòtesis sí que es compleixen i totes dues derivades creuades es calculen explícitament."
+              }
+            ],
+            "discrepancies": [
+              "l'error declarat al fragment 1 («Com que $f$ té derivades segones, pel teorema de Schwarz, les derivades creuades coincideixen») no l'ha detectat el verificador: potser no és un error real o és ambigu. Fes que sigui clarament incorrecte amb el que se sap fins aquí, o tria'n un altre."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11837,
+              "input_tokens": 7066,
+              "output_tokens": 1315,
+              "cached_tokens": 6789
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6474,
+              "input_tokens": 4943,
+              "output_tokens": 767,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "per les condicions suficients d'extrem, l'origen és un màxim local",
+                "defensa": "La matriu \\(Hf(0,0)=\\begin{pmatrix}-4&4\\\\4&-4\\end{pmatrix}\\) té valors propis \\(0\\) i \\(-8\\), de manera que efectivament és semidefinida negativa. Tanmateix, el criteri suficient només permet concloure màxim local quan la hessiana és definida negativa, no quan és merament semidefinida negativa. A més, sobre la recta \\(y=x\\) es té \\(f(x,x)=2x^4>0=f(0,0)\\) per a tot \\(x\\neq0\\), fins i tot arbitràriament petit, cosa que descarta que l'origen sigui un màxim local. La defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha invertit indegudament una implicació del criteri de la hessiana. Que la hessiana sigui semidefinida negativa és una condició necessària per a un màxim local, però no suficient. En aquest cas concret, l'origen no és un màxim, sinó un punt de sella."
+              }
+            ],
+            "discrepancies": [
+              "l'error («per les condicions suficients d'extrem, l'origen és un màxim local») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 27811,
+              "input_tokens": 7073,
+              "output_tokens": 3230,
+              "cached_tokens": 6789
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3924,
+              "input_tokens": 4955,
+              "output_tokens": 470,
+              "cached_tokens": 4294
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "com que $(1,1)$ és una direcció nul·la, $f(t,t)=f(0,0)$ per a tot $t$ prou petit.",
+                "defensa": "És cert que $(1,1)$ és una direcció nul·la de la hessiana, ja que $Hf(0,0)(1,1)^T=(0,0)^T$. Això només anul·la el terme quadràtic de Taylor en aquesta direcció, no tots els termes d'ordre superior. Substituint directament, $f(t,t)=t^4+t^4-2t^2+4t^2-2t^2=2t^4$, mentre que $f(0,0)=0$. Per tant, per a tot $t\\neq0$, per petit que sigui, $f(t,t)>f(0,0)$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "D'una direcció nul·la de la hessiana no se segueix que la funció sigui constant sobre la recta corresponent: només se'n dedueix que la variació quadràtica és nul·la. En aquest cas concret, l'afirmació també és directament falsa, perquè $f(t,t)=2t^4\\neq0=f(0,0)$ quan $t\\neq0$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Classificar on la hessiana decideix",
+      "pas": "classificar_no_degenerats",
+      "fragments": [
+        "Als punts $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$, el determinant de la hessiana és positiu i la traça també és positiva, de manera que la forma hessiana és definida positiva. Pel teorema de condicions suficients d'extrem, tots dos punts són mínims locals estrictes.",
+        "En qualsevol d'aquests punts, substituint $x^2=y^2=2$ i $xy=-2$, obtenim $f=4+4-4-8-4=-8$. A més, els termes de quart grau dominen els de grau inferior i $f(x,y)\\to+\\infty$ quan $\\lVert(x,y)\\rVert\\to\\infty$, de manera que $f$ assoleix un mínim absolut.",
+        "Qualsevol mínim absolut és un punt crític, i els valors als tres punts crítics són $-8$, $-8$ i $f(0,0)=0$. Per tant, $(\\sqrt2,-\\sqrt2)$ i $(-\\sqrt2,\\sqrt2)$ són també mínims absoluts, amb valor $f=-8$."
+      ]
+    },
+    {
+      "titol": "Estudiar l'origen (cas degenerat)",
+      "pas": "origen",
+      "fragments": [
+        "Com que $\\det Hf(0,0)=0$, el criteri de la hessiana no permet classificar l'origen, i cal estudiar directament el signe de $f(x,y)-f(0,0)$. Com que $f(0,0)=0$, sobre l'eix $y=0$ tenim $f(x,0)=x^4-2x^2=x^2(x^2-2)<0$ si $0<|x|<\\sqrt2$.",
+        "En canvi, sobre la diagonal $y=x$ resulta $f(x,x)=x^4+x^4-2x^2+4x^2-2x^2=2x^4>0$ per a tot $x\\neq0$. Així, qualsevol bola centrada a l'origen conté punts on $f<0=f(0,0)$ i punts on $f>0=f(0,0)$; per tant, $(0,0)$ és un punt de sella."
+      ],
+      "fragments_errats": [
+        "Com que $\\det Hf(0,0)=0$, el criteri de la hessiana no permet classificar l'origen, i cal estudiar directament el signe de $f(x,y)-f(0,0)$. Com que $f(0,0)=0$, sobre l'eix $y=0$ tenim $f(x,0)=x^4-2x^2=x^2(x^2-2)<0$ per a tot $x\\neq0$.",
+        "En canvi, sobre la diagonal $y=x$ resulta $f(x,x)=x^4+x^4-2x^2+4x^2-2x^2=2x^4>0$ per a tot $x\\neq0$. Així, qualsevol bola centrada a l'origen conté punts on $f<0=f(0,0)$ i punts on $f>0=f(0,0)$; per tant, $(0,0)$ és un punt de sella."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 10,
+        "cita": "$f(x,0)=x^4-2x^2=x^2(x^2-2)<0$ per a tot $x\\neq0$",
+        "inici": 184,
+        "fi": 233,
+        "tipus": "desigualtat",
+        "explicacio": "El factor $x^2-2$ només és negatiu si $|x|<\\sqrt2$. Per exemple, $f(2,0)=16-8=8>0$.",
+        "correccio": "Cal dir que $f(x,0)<0$ si $0<|x|<\\sqrt2$; per estudiar l'origen n'hi ha prou amb aquests valors.",
+        "pista": "Calcula $f(1,0)$ i $f(2,0)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$f(x,0)=x^4-2x^2=x^2(x^2-2)<0$ per a tot $x\\neq0$",
+            "gravetat": "error",
+            "explicacio": "El factor $x^2-2$ només és negatiu si $|x|<\\sqrt2$. Per exemple, $f(2,0)=16-8=8>0$."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució completa i correcta. Es troben tots els punts crítics, es calcula adequadament la hessiana, es classifiquen els dos mínims locals estrictes i absoluts, i es justifica que l'origen és un punt de sella mitjançant dues direccions amb signes oposats.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 7203,
+          "input_tokens": 3916,
+          "output_tokens": 1169,
+          "cached_tokens": 3913
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2312,
+          "input_tokens": 4719,
+          "output_tokens": 195,
+          "cached_tokens": 3630
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413149.1419363
+}

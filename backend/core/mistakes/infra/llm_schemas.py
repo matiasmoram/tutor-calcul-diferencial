@@ -184,6 +184,13 @@ def part_verification_schema(n_fragments: int) -> JsonObject:
     }
 
 
+# The page numbers the text as paragraphs; «fragment» is a word of the prompts.
+_FOR_STUDENT: JsonObject = {
+    "type": "string",
+    "description": "Anomena els fragments «paràgraf 1», mai «fragment», i no hi escriguis cap codi (a1, e2).",
+}
+
+
 def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObject:
     return {
         "type": "object",
@@ -200,10 +207,10 @@ def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObj
                         "anotacio": {"type": "string", "enum": annotation_ids},
                         "error": {"type": "string", "enum": [*mistake_ids, NO_MISTAKE]},
                         "explicacio": {"type": "string", "enum": list(EXPLANATION_GRADES)},
-                        "feedback": {"type": "string"},
+                        "feedback": _FOR_STUDENT,
                     },
                 },
             },
-            "resum": {"type": "string"},
+            "resum": _FOR_STUDENT,
         },
     }

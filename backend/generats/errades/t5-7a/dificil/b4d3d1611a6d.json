@@ -1,0 +1,247 @@
+{
+  "id": "b4d3d1611a6d",
+  "exercici": "t5-7a",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Trobar els punts crítics",
+      "pas": "punts_critics",
+      "fragments": [
+        "Desenvolupem la funció: $f(x,y)=y^2-4x^2y+3x^4$. Per tant, $f_x(x,y)=-8xy+12x^3=4x(3x^2-2y)$ i $f_y(x,y)=2y-4x^2$.",
+        "Per trobar els punts crítics imposem $f_x=f_y=0$. De $f_y=0$ obtenim $y=2x^2$ i, substituint-ho a la primera equació, resulta $f_x=4x(3x^2-4x^2)=-4x^3=0$.",
+        "Així, $x=0$ i aleshores $y=2x^2=0$. Per tant, l'origen $(0,0)$ és l'únic punt crític de $f$."
+      ],
+      "fragments_errats": [
+        "Desenvolupem la funció: $f(x,y)=y^2-4x^2y+3x^4$. Per tant, $f_x(x,y)=-8xy+12x^3=4x(3x^2-2y)$ i $f_y(x,y)=2y-4x^2$.",
+        "La condició de punt crític equival a $f_xf_y=0$. En la branca $f_y=0$ obtenim $y=2x^2$ i, substituint-ho a la primera equació, resulta $f_x=4x(3x^2-4x^2)=-4x^3=0$.",
+        "Així, $x=0$ i aleshores $y=2x^2=0$. Per tant, l'origen $(0,0)$ és l'únic punt crític de $f$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "La condició de punt crític equival a $f_xf_y=0$.",
+        "inici": 0,
+        "fi": 48,
+        "tipus": "logica",
+        "explicacio": "L'equació $f_xf_y=0$ només exigeix que una de les dues derivades parcials sigui nul·la, mentre que un punt crític requereix que totes dues ho siguin simultàniament. Per exemple, a $(0,1)$ tenim $f_x(0,1)=0$ i $f_y(0,1)=2$, de manera que el producte és zero però el punt no és crític.",
+        "correccio": "La condició de punt crític és $f_x=0$ i $f_y=0$ simultàniament; equivalentment, $f_x^2+f_y^2=0$.",
+        "pista": "Calcula $f_x(0,1)$, $f_y(0,1)$ i el seu producte, i compara aquestes dades amb la definició de punt crític."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Les derivades parcials i la resolució efectiva del sistema $f_x=f_y=0$ són correctes, i permeten concloure que l'origen és l'únic punt crític. Cal substituir l'equivalència falsa amb $f_xf_y=0$ per la condició simultània $f_x=0$ i $f_y=0$.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La condició de punt crític equival a $f_xf_y=0$.",
+            "defensa": "Un punt crític ha de satisfer simultàniament $f_x=0$ i $f_y=0$. La igualtat $f_xf_y=0$ només exigeix que almenys una de les dues derivades sigui zero. Per exemple, en $(0,1)$ tenim $f_x(0,1)=0$ i $f_y(0,1)=2$, de manera que $f_xf_y=0$ però el punt no és crític. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La condició correcta és el sistema $f_x=0$ i $f_y=0$, no pas l'equació producte $f_xf_y=0$. Tot i això, el càlcul posterior sí que resol el sistema correcte: imposa $f_y=0$ i després $f_x=0$, de manera que la conclusió final sobre l'únic punt crític queda justificada independentment d'aquesta equivalència falsa."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 30879,
+              "input_tokens": 5717,
+              "output_tokens": 3400,
+              "cached_tokens": 5545
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5272,
+              "input_tokens": 3618,
+              "output_tokens": 599,
+              "cached_tokens": 3336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La condició de punt crític equival a $f_xf_y=0$.",
+                "defensa": "Un punt crític ha de satisfer simultàniament $f_x=0$ i $f_y=0$. La igualtat $f_xf_y=0$ només exigeix que almenys una de les dues derivades sigui zero. Per exemple, en $(0,1)$ tenim $f_x(0,1)=0$ i $f_y(0,1)=2$, de manera que $f_xf_y=0$ però el punt no és crític. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La condició correcta és el sistema $f_x=0$ i $f_y=0$, no pas l'equació producte $f_xf_y=0$. Tot i això, el càlcul posterior sí que resol el sistema correcte: imposa $f_y=0$ i després $f_x=0$, de manera que la conclusió final sobre l'únic punt crític queda justificada independentment d'aquesta equivalència falsa."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Provar el criteri de la hessiana",
+      "pas": "hessiana",
+      "fragments": [
+        "Calculem les derivades segones: $f_{xx}(x,y)=36x^2-8y$, $f_{xy}(x,y)=\\frac{\\partial}{\\partial y}(f_x)=-8x$ i $f_{yy}(x,y)=2$. Com que $f$ és de classe $\\mathcal{C}^2$, també tenim $f_{yx}=f_{xy}=-8x$.",
+        "A l'origen, la matriu hessiana és $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$, amb valors propis $0$ i $2$. La forma quadràtica associada és $q(h,k)=2k^2\\geq 0$, però no és definida positiva perquè $q(h,0)=0$ per a tot $h$.",
+        "La hessiana és, doncs, semidefinida positiva i el criteri de les condicions suficients d'extrem no permet concloure que hi hagi un mínim; tanmateix, com que no és semidefinida negativa, sí que descarta un màxim local. Per tant, cal estudiar directament el signe de $f$ per decidir el caràcter de l'origen."
+      ],
+      "fragments_errats": [
+        "Calculem les derivades segones: $f_{xx}(x,y)=36x^2-8y$, $f_{xy}(x,y)=\\frac{\\partial}{\\partial y}(f_x)=-8x$ i $f_{yy}(x,y)=2$. Com que $f$ és de classe $\\mathcal{C}^2$, també tenim $f_{yx}=f_{xy}=-8x$.",
+        "A l'origen, la matriu hessiana és $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$, amb valors propis $0$ i $2$. La forma quadràtica associada és $q(h,k)=2k^2\\geq 0$, però no és definida positiva perquè $q(h,0)=0$ per a tot $h$.",
+        "La hessiana és, doncs, semidefinida positiva i el criteri de les condicions suficients d'extrem no permet concloure que hi hagi un mínim; tanmateix, com que no és semidefinida negativa, sí que descarta un màxim local. Per tant, n'hi ha prou d'estudiar directament el signe de $f$ sobre la direcció nul·la de la hessiana per decidir el caràcter de l'origen."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "n'hi ha prou d'estudiar directament el signe de $f$ sobre la direcció nul·la de la hessiana",
+        "inici": 228,
+        "fi": 319,
+        "tipus": "conclusio",
+        "explicacio": "La direcció nul·la de la hessiana és l'eix horitzontal, i sobre aquest eix $f(x,0)=3x^4>0$ per a $x$ no nul. Tanmateix, la corba $y=2x^2$ és tangent a aquesta mateixa direcció a l'origen i satisfà $f(x,2x^2)=-x^4<0$, de manera que estudiar només la direcció nul·la no determina el caràcter del punt.",
+        "correccio": "Cal estudiar directament el signe de $f$ en punts generals prou propers a l'origen, no només sobre la direcció nul·la de la hessiana.",
+        "pista": "Quins valors pren $f$ sobre l'eix $y=0$ i sobre la corba $y=2x^2$ quan $x$ és no nul i petit?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "Els càlculs de les derivades segones, de la hessiana, dels valors propis i de la forma quadràtica són correctes. També és correcte que la hessiana semidefinida positiva no permet concloure que hi hagi un mínim i que, com que no és semidefinida negativa, descarta un màxim local. L'únic error és afirmar que n'hi ha prou d'estudiar la direcció nul·la de la hessiana per completar la classificació.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "Per tant, n'hi ha prou d'estudiar directament el signe de $f$ sobre la direcció nul·la de la hessiana per decidir el caràcter de l'origen.",
+            "defensa": "La direcció nul·la de la hessiana és l'eix $x$, és a dir, els vectors $(h,0)$. En aquesta direcció, $f(x,0)=3x^4>0$ per a $x\\neq0$. Això només aporta punts amb valor superior a $f(0,0)=0$ i no permet distingir entre un mínim i un punt de sella. De fet, els valors negatius apareixen sobre corbes tangents a aquesta direcció, com $y=2x^2$, on $f(x,2x^2)=-x^4<0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Estudiar $f$ únicament sobre la direcció nul·la lineal de la hessiana no basta per decidir el caràcter de l'origen. Cal examinar altres camins propers, en particular corbes com $y=2x^2$, que revelen valors negatius que no es detecten sobre l'eix $x$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11442,
+              "input_tokens": 5721,
+              "output_tokens": 1397,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5576,
+              "input_tokens": 3901,
+              "output_tokens": 673,
+              "cached_tokens": 3336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "a més, com que no és definida positiva, sí que descarta un mínim local estricte.",
+                "defensa": "Per a aquesta funció, l'origen efectivament no és un mínim local estricte, ja que, per exemple, $f(x,2x^2)=-x^4<0=f(0,0)$ quan $x\\neq0$. Tanmateix, això requereix estudiar directament $f$ i no es dedueix del fet que la hessiana no sigui definida positiva. Una hessiana definida positiva és una condició suficient, però no necessària, per a un mínim local estricte; per exemple, $g(x,y)=x^4+y^2$ té un mínim local estricte a l'origen i una hessiana només semidefinida positiva. Per tant, la defensa de la deducció escrita no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "La manca de definitud positiva de la hessiana no descarta un mínim local estricte. El criteri de la hessiana és inconcloent quan la forma és semidefinida. En aquest exercici, que l'origen no sigui un mínim s'ha de provar posteriorment mitjançant punts propers on $f<0$, no pas a partir de la hessiana."
+              }
+            ],
+            "discrepancies": [
+              "l'error («com que no és definida positiva, sí que descarta un mínim local estricte») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 9997,
+              "input_tokens": 5835,
+              "output_tokens": 1055,
+              "cached_tokens": 5545
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5932,
+              "input_tokens": 3921,
+              "output_tokens": 750,
+              "cached_tokens": 3336
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 3,
+                "cita": "Per tant, n'hi ha prou d'estudiar directament el signe de $f$ sobre la direcció nul·la de la hessiana per decidir el caràcter de l'origen.",
+                "defensa": "La direcció nul·la de la hessiana és l'eix $x$, és a dir, els vectors $(h,0)$. En aquesta direcció, $f(x,0)=3x^4>0$ per a $x\\neq0$. Això només aporta punts amb valor superior a $f(0,0)=0$ i no permet distingir entre un mínim i un punt de sella. De fet, els valors negatius apareixen sobre corbes tangents a aquesta direcció, com $y=2x^2$, on $f(x,2x^2)=-x^4<0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Estudiar $f$ únicament sobre la direcció nul·la lineal de la hessiana no basta per decidir el caràcter de l'origen. Cal examinar altres camins propers, en particular corbes com $y=2x^2$, que revelen valors negatius que no es detecten sobre l'eix $x$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estudiar el signe de $f$ a prop de l'origen",
+      "pas": "estudi_directe",
+      "fragments": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2$ obtenim $f(x,2x^2)=(-x^2)(x^2)=-x^4<0$ per a $x\\ne0$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\ne0$.",
+        "Prenent $x$ i $y$ no nuls tan petits com vulguem, tota bola centrada a l'origen conté punts on $f<0=f(0,0)$ i punts on $f>0=f(0,0)$. Per tant, segons la definició de punt de sella, l'origen és un punt de sella de $f$."
+      ],
+      "fragments_errats": [
+        "Tenim $f(0,0)=0$, i els dos factors de $f(x,y)=(y-3x^2)(y-x^2)$ s'anul·len sobre les paràboles $y=3x^2$ i $y=x^2$. Si $x^2<y<3x^2$, els factors tenen signes oposats i, per tant, $f(x,y)<0$.",
+        "En particular, sobre la corba $y=2x^2$ obtenim $f(x,2x^2)=(-x^2)(x^2)=-x^4<0$ per a $x\\ne0$. En canvi, sobre l'eix vertical tenim $f(0,y)=y^2>0$ per a $y\\ne0$.",
+        "Prenent $x$ i $y$ no nuls tan petits com vulguem, tota bola centrada a l'origen conté punts on $f<0=f(0,0)$ i punts on $f>0=f(0,0)$. Per tant, segons la definició de punt de sella, l'origen és un punt de sella de $f$ i, en conseqüència, $Hf(0,0)$ és indefinida."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 9,
+        "cita": "en conseqüència, $Hf(0,0)$ és indefinida",
+        "inici": 220,
+        "fi": 260,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "El Teorema 33 del Tema 5 diu que una hessiana indefinida implica punt de sella, no al revés. Aquí $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$ és semidefinida positiva i, tanmateix, l'origen és un punt de sella.",
+        "correccio": "Cal concloure només que l'origen és un punt de sella de $f$; això no diu que la hessiana sigui indefinida.",
+        "pista": "Escriu la forma quadràtica de $Hf(0,0)$ i mira quins signes pren."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "en conseqüència, $Hf(0,0)$ és indefinida",
+            "gravetat": "error",
+            "explicacio": "El Teorema 33 del Tema 5 diu que una hessiana indefinida implica punt de sella, no al revés. Aquí $Hf(0,0)=\\begin{pmatrix}0&0\\\\0&2\\end{pmatrix}$ és semidefinida positiva i, tanmateix, l'origen és un punt de sella."
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta i completa. Es calculen adequadament les derivades, es prova que l'origen és l'únic punt crític, s'interpreta correctament la hessiana semidefinida positiva i es demostra mitjançant punts arbitàriament propers amb valors de signes oposats que l'origen és un punt de sella.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6081,
+          "input_tokens": 2947,
+          "output_tokens": 862,
+          "cached_tokens": 2944
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3242,
+          "input_tokens": 3478,
+          "output_tokens": 305,
+          "cached_tokens": 2666
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413189.3207562
+}

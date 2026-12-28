@@ -1,0 +1,152 @@
+{
+  "id": "9d43d9ccbaad",
+  "exercici": "t1-14a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Reduir a successions",
+      "pas": "estrategia",
+      "fragments": [
+        "Pel teorema de Bolzano-Weierstrass, com que $K_1$ i $K_2$ són compactes, també són seqüencialment compactes. Per demostrar que $K_1\\times K_2$ és compacte, n'hi ha prou de provar que tota successió $((a_k,b_k))_k\\subseteq K_1\\times K_2$ té una parcial convergent a un punt del producte.",
+        "Per tant, considerem una successió arbitrària $((a_k,b_k))_k$ de $K_1\\times K_2$ i busquem una parcial convergent dins de $K_1\\times K_2$."
+      ]
+    },
+    {
+      "titol": "Extreure parcials successives",
+      "pas": "parcials_encaixades",
+      "fragments": [
+        "Com que $(a_k)_k\\subseteq K_1$ i $K_1$ és seqüencialment compacte, existeix una parcial $(a_{k_j})_j$ tal que $a_{k_j}\\to a$ per a algun $a\\in K_1$.",
+        "Ara considerem sobre els mateixos índexs la successió $(b_{k_j})_j\\subseteq K_2$. Com que $K_2$ és seqüencialment compacte, aquesta successió té una parcial $(b_{k_{j_s}})_s$ que convergeix a algun $b\\in K_2$.",
+        "La successió $(a_{k_{j_s}})_s$ és una parcial de la successió convergent $(a_{k_j})_j$, de manera que també $a_{k_{j_s}}\\to a$. Així, hem obtingut simultàniament $a_{k_{j_s}}\\to a\\in K_1$ i $b_{k_{j_s}}\\to b\\in K_2$."
+      ],
+      "fragments_errats": [
+        "Com que $(a_k)_k\\subseteq K_1$ i $K_1$ és seqüencialment compacte, existeix una parcial $(a_{k_j})_j$ tal que $a_{k_j}\\to a$ per a algun $a\\in K_1$.",
+        "De la mateixa manera, com que $(b_k)_k\\subseteq K_2$ i $K_2$ és seqüencialment compacte, la successió $(b_k)_k$ té una parcial $(b_{m_j})_j$ que convergeix a algun $b\\in K_2$.",
+        "Així, $((a_{k_j},b_{m_j}))_j$ és una parcial de $((a_k,b_k))_k$ amb $a_{k_j}\\to a\\in K_1$ i $b_{m_j}\\to b\\in K_2$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 5,
+        "cita": "$((a_{k_j},b_{m_j}))_j$ és una parcial de $((a_k,b_k))_k$",
+        "inici": 6,
+        "fi": 63,
+        "tipus": "logica",
+        "explicacio": "Els índexs $k_j$ i $m_j$ s'han triat per separat, mentre que un terme d'una parcial ha de tenir el mateix índex a les dues components. Per exemple, si $a_k=b_k=(-1)^k$, podem prendre $k_j=2j$ i $m_j=2j+1$; aleshores $(a_{k_j},b_{m_j})=(1,-1)$, que no és cap terme de la successió.",
+        "correccio": "Cal extreure la segona parcial de $(b_{k_j})_j$, és a dir, sobre els índexs ja triats: així $b_{k_{j_s}}\\to b\\in K_2$ i, com que $(a_{k_{j_s}})_s$ és una parcial de $(a_{k_j})_j$, també $a_{k_{j_s}}\\to a$.",
+        "pista": "Pren $a_k=b_k=(-1)^k$, $k_j=2j$ i $m_j=2j+1$, i compara els punts $(a_{k_j},b_{m_j})$ amb els termes $(a_k,b_k)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 3,
+            "cita": "$((a_{k_j},b_{m_j}))_j$ és una parcial de $((a_k,b_k))_k$",
+            "gravetat": "error",
+            "explicacio": "Els índexs $k_j$ i $m_j$ s'han triat per separat, mentre que un terme d'una parcial ha de tenir el mateix índex a les dues components. Per exemple, si $a_k=b_k=(-1)^k$, podem prendre $k_j=2j$ i $m_j=2j+1$; aleshores $(a_{k_j},b_{m_j})=(1,-1)$, que no és cap terme de la successió."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Convergència al producte",
+      "pas": "convergencia_producte",
+      "fragments": [
+        "Amb la norma euclidiana de $\\mathbb{R}^{n_1+n_2}$ tenim $\\|(a_{k_{j_s}},b_{k_{j_s}})-(a,b)\\|^2=\\|a_{k_{j_s}}-a\\|^2+\\|b_{k_{j_s}}-b\\|^2$. Com que els dos termes de la dreta tendeixen a zero, aquesta expressió també tendeix a zero.",
+        "Per tant, $(a_{k_{j_s}},b_{k_{j_s}})\\to(a,b)$, i $(a,b)\\in K_1\\times K_2$. Tota successió del producte té, doncs, una parcial convergent a un punt del producte; pel teorema de Bolzano-Weierstrass, $K_1\\times K_2$ és compacte."
+      ],
+      "fragments_errats": [
+        "Amb la norma euclidiana de $\\mathbb{R}^{n_1+n_2}$ tenim $\\|(a_{k_{j_s}},b_{k_{j_s}})-(a,b)\\|^2=\\|a_{k_{j_s}}-a\\|^2+\\|b_{k_{j_s}}-b\\|^2$. Com que els dos termes de la dreta tendeixen a zero, aquesta expressió també tendeix a zero.",
+        "Per tant, $(a_{k_{j_s}},b_{k_{j_s}})\\to(a,b)$, i $(a,b)\\in K_1\\times K_2$. Tota successió del producte és, doncs, convergent a un punt del producte; pel teorema de Bolzano-Weierstrass, $K_1\\times K_2$ és compacte."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 7,
+        "cita": "Tota successió del producte és, doncs, convergent a un punt del producte",
+        "inici": 75,
+        "fi": 147,
+        "tipus": "conclusio",
+        "explicacio": "L'argument només ha construït una parcial convergent de la successió arbitrària, però això no implica que la successió sencera convergeixi. Per exemple, amb $K_1=\\{-1,1\\}$ i $K_2=\\{0\\}$, la successió $((-1)^k,0)_k$ té parcials convergents però no convergeix.",
+        "correccio": "Hauria de dir: «Tota successió del producte té, doncs, una parcial convergent a un punt del producte».",
+        "pista": "Pren $K_1=\\{-1,1\\}$, $K_2=\\{0\\}$ i estudia la successió $((-1)^k,0)_k$: quines parcials convergents pots extreure i què fa la successió completa?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La demostració és correcta excepte per l'afirmació excessivament forta que tota successió del producte convergeix. El que s'ha demostrat, i el que cal per concloure la compacitat, és que tota successió en té una parcial convergent dins del producte.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Tota successió del producte és, doncs, convergent a un punt del producte",
+            "defensa": "La successió inicial era arbitrària, però el que s'ha demostrat és que la seva parcial $((a_{k_{j_s}},b_{k_{j_s}}))_s$ convergeix a $(a,b)\\in K_1\\times K_2$. No s'ha provat que la successió original $((a_k,b_k))_k$ convergeixi, i en general això és fals fins i tot en compactes; per exemple, $((-1)^k)_k\\subset[-1,1]$ no convergeix. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Cal dir que tota successió del producte té una parcial convergent a un punt del producte, no pas que tota successió sigui convergent. La conclusió final de compacitat sí que queda justificada, perquè l'argument anterior ha establert correctament la compacitat seqüencial requerida per Bolzano-Weierstrass."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 6702,
+              "input_tokens": 6509,
+              "output_tokens": 682,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4673,
+              "input_tokens": 5197,
+              "output_tokens": 487,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Tota successió del producte és, doncs, convergent a un punt del producte",
+                "defensa": "La successió inicial era arbitrària, però el que s'ha demostrat és que la seva parcial $((a_{k_{j_s}},b_{k_{j_s}}))_s$ convergeix a $(a,b)\\in K_1\\times K_2$. No s'ha provat que la successió original $((a_k,b_k))_k$ convergeixi, i en general això és fals fins i tot en compactes; per exemple, $((-1)^k)_k\\subset[-1,1]$ no convergeix. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Cal dir que tota successió del producte té una parcial convergent a un punt del producte, no pas que tota successió sigui convergent. La conclusió final de compacitat sí que queda justificada, perquè l'argument anterior ha establert correctament la compacitat seqüencial requerida per Bolzano-Weierstrass."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "Resolució correcta, completa i rigorosa. S'extreuen adequadament parcials encaixades, es justifica la convergència simultània de les components i, mitjançant la norma euclidiana, la convergència en el producte. Finalment, s'aplica correctament l'equivalència entre compacitat i compacitat seqüencial.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4187,
+          "input_tokens": 4156,
+          "output_tokens": 617,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1681,
+          "input_tokens": 4514,
+          "output_tokens": 101,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412378.7663245
+}

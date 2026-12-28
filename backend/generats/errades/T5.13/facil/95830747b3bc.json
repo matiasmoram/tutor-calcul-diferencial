@@ -1,0 +1,137 @@
+{
+  "id": "95830747b3bc",
+  "exercici": "T5.13",
+  "font": "teoria",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 1,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $P(\\mathbf{x})\\neq 0$ un polinomi en les variables $\\mathbf{x}=(x_1,\\ldots,x_n)$ i sigui $r\\geq 0$ un enter. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, tots els monomis de $P$ són de grau $\\geq r+1$."
+      ],
+      "fragments_errats": [
+        "Sigui $P(\\mathbf{x})\\neq 0$ un polinomi en les variables $\\mathbf{x}=(x_1,\\ldots,x_n)$ i sigui $r\\geq 0$ un enter. Aleshores, $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$ si, i només si, algun dels monomis de $P$ és de grau $\\geq r+1$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "si, i només si, algun dels monomis de $P$ és de grau $\\geq r+1$",
+        "inici": 212,
+        "fi": 275,
+        "tipus": "quantificador",
+        "explicacio": "Prenem $r=0$ i $P(x)=1+x$. Aquest polinomi té un monomi de grau $1\\geq r+1$, però $\\lim_{x\\to0}P(x)=1\\neq0$, de manera que aquest enunciat és fals.",
+        "correccio": "Els apunts exigeixen que tots els monomis de $P$ siguin de grau $\\geq r+1$.",
+        "pista": "Per a $r=0$, avalua el límit en zero de $P(x)=1+x$ i compara'l amb els graus dels seus dos monomis."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè altera una condició essencial del lema: cal que tots els monomis tinguin grau almenys $r+1$, no només algun.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "algun dels monomis de $P$ és de grau $\\geq r+1$",
+            "defensa": "Aquesta condició no és suficient. Per exemple, en una variable, si $P(x)=1+x^{r+1}$, hi ha un monomi de grau $r+1$, però $\\frac{P(x)}{|x|^r}=\\frac{1+x^{r+1}}{|x|^r}$ no tendeix a zero: per a $r=0$ tendeix a $1$, i per a $r>0$ és no fitat quan $x\\to0$. Per tant, la defensa no aguanta.",
+            "com_es_veu": "recordant_un_enunciat",
+            "gravetat": "error",
+            "explicacio": "S'ha substituït el quantificador universal pel quantificador existencial. La condició correcta és que tots els monomis de $P$ siguin de grau $\\geq r+1$; exigir-ho només a algun monomi fa que l'enunciat sigui fals."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 4480,
+              "input_tokens": 5753,
+              "output_tokens": 527,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5501,
+              "input_tokens": 3118,
+              "output_tokens": 603,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "algun dels monomis de $P$ és de grau $\\geq r+1$",
+                "defensa": "Aquesta condició no és suficient. Per exemple, en una variable, si $P(x)=1+x^{r+1}$, hi ha un monomi de grau $r+1$, però $\\frac{P(x)}{|x|^r}=\\frac{1+x^{r+1}}{|x|^r}$ no tendeix a zero: per a $r=0$ tendeix a $1$, i per a $r>0$ és no fitat quan $x\\to0$. Per tant, la defensa no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S'ha substituït el quantificador universal pel quantificador existencial. La condició correcta és que tots els monomis de $P$ siguin de grau $\\geq r+1$; exigir-ho només a algun monomi fa que l'enunciat sigui fals."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Estimació inicial",
+      "pas": "",
+      "fragments": [
+        "Suposem que $P(\\mathbf{x})=\\sum_{|\\alpha|\\geq r+1}a_\\alpha\\mathbf{x}^\\alpha$. Per a cada $\\alpha$ podem escriure $\\mathbf{x}^\\alpha=x_{i_1}\\cdots x_{i_{r+1}}\\mathbf{x}^\\beta$, amb $|\\beta|\\geq 0$, perquè el monomi $\\mathbf{x}^\\alpha$ conté almenys $r+1$ factors.",
+        "Per tant, $\\displaystyle\\left|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}\\right|\\leq\\sum_{|\\alpha|\\geq r+1}|a_\\alpha|\\frac{|x_{i_1}|}{\\|\\mathbf{x}\\|}\\cdots\\frac{|x_{i_r}|}{\\|\\mathbf{x}\\|}|x_{i_{r+1}}|\\,|\\mathbf{x}^\\beta|$. Com que $|x_i|/\\|\\mathbf{x}\\|\\leq 1$, el factor $|x_{i_{r+1}}|$ tendeix a zero i $|\\mathbf{x}^\\beta|$ és fitat prop de $\\mathbf{0}$, cada sumand tendeix a zero; com que la suma és finita, queda establert que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^r}=0$."
+      ]
+    },
+    {
+      "titol": "Cas inicial",
+      "pas": "",
+      "fragments": [
+        "Per demostrar la implicació recíproca, procedim per inducció sobre $r$. Si $r=0$ i $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}P(\\mathbf{x})=0$, la continuïtat de $P$ dona $P(\\mathbf{0})=0$.",
+        "Així, el terme constant de $P$ és nul i tots els seus monomis tenen grau $\\geq 1$. Queda establerta la implicació recíproca per a $r=0$."
+      ]
+    },
+    {
+      "titol": "Pas inductiu",
+      "pas": "",
+      "fragments": [
+        "Suposem que la implicació és certa per a $r=m$ i que $\\displaystyle\\lim_{\\mathbf{x}\\to\\mathbf{0}}\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}=0$. Aleshores $\\displaystyle\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^m}=\\|\\mathbf{x}\\|\\frac{P(\\mathbf{x})}{\\|\\mathbf{x}\\|^{m+1}}\\longrightarrow 0$.",
+        "Per la hipòtesi d'inducció, tots els monomis de $P$ tenen grau $\\geq m+1$. Queda establert que només cal descartar l'existència de monomis de grau exactament $m+1$."
+      ]
+    },
+    {
+      "titol": "Conclusió del pas",
+      "pas": "",
+      "fragments": [
+        "Suposem, per reducció a l'absurd, que $P$ té algun monomi de grau $m+1$, i escrivim $P=P_{m+1}+P_{\\geq m+2}$, on $P_{m+1}\\not\\equiv 0$ és la part homogènia de grau $m+1$. Existeix un vector $\\mathbf{v}\\neq\\mathbf{0}$ tal que $P_{m+1}(\\mathbf{v})\\neq 0$, i per a $t>0$ tenim $P_{m+1}(t\\mathbf{v})=t^{m+1}P_{m+1}(\\mathbf{v})$.",
+        "Prenent el límit lateral $t\\to0^+$, obtenim $\\displaystyle\\frac{P(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}=\\frac{P_{m+1}(\\mathbf{v})}{\\|\\mathbf{v}\\|^{m+1}}+\\frac{P_{\\geq m+2}(t\\mathbf{v})}{\\|t\\mathbf{v}\\|^{m+1}}$. El segon terme tendeix a zero per la implicació ja demostrada, mentre que el primer és una constant no nul·la; això contradiu la hipòtesi que el quocient tendeix a zero.",
+        "Per tant, $P$ no té monomis de grau $m+1$ i tots els seus monomis tenen grau $\\geq m+2$. Queda establert el pas inductiu i, en conseqüència, la implicació recíproca per a tot $r\\geq0$, cosa que completa la demostració."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el resultat dels apunts, explicitant correctament que r és un enter no negatiu. La demostració estableix totes dues implicacions i corregeix adequadament alguns lapsus de notació dels apunts, especialment l’ús de la part homogènia P_{m+1} i del límit lateral t→0^+. No s’hi detecten errors ni diferències matemàtiques rellevants.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 11900,
+          "input_tokens": 2518,
+          "output_tokens": 1693,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3156,
+          "input_tokens": 3551,
+          "output_tokens": 258,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412814.197422
+}

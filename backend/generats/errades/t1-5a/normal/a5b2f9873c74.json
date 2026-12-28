@@ -1,0 +1,150 @@
+{
+  "id": "a5b2f9873c74",
+  "exercici": "t1-5a",
+  "font": "problema",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "La implicació $\\Leftarrow$",
+      "pas": "implicacio_facil",
+      "fragments": [
+        "Suposem que $A\\cap B\\neq\\emptyset$ i prenem $c\\in A\\cap B$. Aleshores la parella $(c,c)\\in A\\times B$ compleix $d(c,c)=0$.",
+        "Com que totes les distàncies són no negatives i l'ínfim no supera cap element del conjunt, tenim $0\\leq d(A,B)\\leq d(c,c)=0$. Per tant, $A\\cap B\\neq\\emptyset$ implica $d(A,B)=0$."
+      ],
+      "fragments_errats": [
+        "Suposem que $A\\cap B\\neq\\emptyset$ i prenem $c\\in A\\cap B$. Aleshores la parella $(c,c)\\in A\\times B$ compleix $d(c,c)=0$.",
+        "Com que totes les distàncies són no negatives, $0$ és una fita inferior del conjunt $\\{d(a,b)\\mid a\\in A,\\ b\\in B\\}$ i, per tant, $d(A,B)=0$. Així, $A\\cap B\\neq\\emptyset$ implica $d(A,B)=0$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$0$ és una fita inferior del conjunt $\\{d(a,b)\\mid a\\in A,\\ b\\in B\\}$ i, per tant, $d(A,B)=0$",
+        "inici": 47,
+        "fi": 140,
+        "tipus": "logica",
+        "explicacio": "Que $0$ sigui una fita inferior només dona $d(A,B)\\geq0$: l'ínfim és la més gran de les fites inferiors i pot ser positiu. El mateix raonament valdria per a $A=\\{0\\}$ i $B=\\{1\\}$ a $\\mathbb{R}$, on $d(A,B)=1$.",
+        "correccio": "Cal fer servir també que $d(c,c)=0$: com que l'ínfim no supera cap element del conjunt, $0\\leq d(A,B)\\leq d(c,c)=0$ i, per tant, $d(A,B)=0$.",
+        "pista": "Pren $A=\\{0\\}$ i $B=\\{1\\}$ a $\\mathbb{R}$: escriu el conjunt de les distàncies $d(a,b)$, dona'n una fita inferior i calcula $d(A,B)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t1",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$0$ és una fita inferior del conjunt $\\{d(a,b)\\mid a\\in A,\\ b\\in B\\}$ i, per tant, $d(A,B)=0$",
+            "gravetat": "error",
+            "explicacio": "Que $0$ sigui una fita inferior només dona $d(A,B)\\geq0$: l'ínfim és la més gran de les fites inferiors i pot ser positiu. El mateix raonament valdria per a $A=\\{0\\}$ i $B=\\{1\\}$ a $\\mathbb{R}$, on $d(A,B)=1$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Què diu $d(A,B)=0$",
+      "pas": "analitzar_reciproca",
+      "fragments": [
+        "Com que les distàncies són no negatives, la igualtat $d(A,B)=0$ equival a dir que, per a tot $\\varepsilon>0$, existeixen $a\\in A$ i $b\\in B$ tals que $d(a,b)<\\varepsilon$. En particular, prenent $\\varepsilon=1/k$, podem trobar successions $a_k\\in A$ i $b_k\\in B$ amb $0\\leq d(a_k,b_k)<1/k$, i per tant $d(a_k,b_k)\\to0$.",
+        "Aquesta propietat no assegura que existeixi cap parella amb $d(a,b)=0$, perquè l'ínfim pot no assolir-se. Així, de $d(A,B)=0$ només deduïm que hi ha punts dels dos conjunts arbitràriament pròxims, però no necessàriament que $A\\cap B\\neq\\emptyset$."
+      ],
+      "fragments_errats": [
+        "Com que les distàncies són no negatives, la igualtat $d(A,B)=0$ equival a dir que, per a tot $\\varepsilon>0$, existeixen $a\\in A$ i $b\\in B$ tals que $d(a,b)<\\varepsilon$. En particular, prenent $\\varepsilon=1/k$, podem trobar successions $a_k\\in A$ i $b_k\\in B$ amb $0\\leq d(a_k,b_k)<1/k$, i per tant $d(a_k,b_k)\\to0$.",
+        "Aquesta propietat assegura que existeix una parella amb $d(a,b)=0$, perquè $\\mathbb{R}^m$ és complet. Així, de $d(A,B)=0$ deduïm que hi ha punts dels dos conjunts arbitràriament pròxims i, per tant, que $A\\cap B\\neq\\emptyset$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 4,
+        "cita": "Aquesta propietat assegura que existeix una parella amb $d(a,b)=0$",
+        "inici": 0,
+        "fi": 66,
+        "tipus": "teorema_mal_aplicat",
+        "explicacio": "La completesa de $\\mathbb{R}^m$ només assegura la convergència de les successions de Cauchy, però $d(a_k,b_k)\\to0$ no implica que $(a_k)$ o $(b_k)$ siguin de Cauchy. A més, encara que convergissin al mateix punt, sense suposar que $A$ i $B$ són tancats aquest límit no hauria de pertànyer als dos conjunts.",
+        "correccio": "Cal dir que la propietat no assegura l'existència d'una parella amb $d(a,b)=0$, perquè l'ínfim pot no assolir-se; per tant, no permet concloure que $A\\cap B\\neq\\emptyset$.",
+        "pista": "Comprova què passa amb $a_k=ke_1$ i $b_k=(k+1/k)e_1$: calcula $d(a_k,b_k)$ i estudia si aquestes successions convergeixen a $\\mathbb{R}^m$."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El fragment 1 caracteritza correctament que $d(A,B)=0$ significa que es poden trobar parelles amb distància arbitràriament petita. El fragment 2 n'extreu incorrectament que la distància zero s'assoleix i que els conjunts s'intersequen; la completitud de $\\mathbb{R}^m$ no permet aquesta conclusió.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Aquesta propietat assegura que existeix una parella amb $d(a,b)=0$, perquè $\\mathbb{R}^m$ és complet. Així, de $d(A,B)=0$ deduïm que hi ha punts dels dos conjunts arbitràriament pròxims i, per tant, que $A\\cap B\\neq\\emptyset$.",
+            "defensa": "La completitud de $\\mathbb{R}^m$ només garanteix que tota successió de Cauchy de punts de $\\mathbb{R}^m$ convergeix. Aquí, $d(a_k,b_k)\\to0$ no implica que $(a_k)$ o $(b_k)$ siguin successions de Cauchy; i, encara que convergissin al mateix punt, aquest podria no pertànyer a tots dos conjunts perquè no s'ha suposat que siguin tancats. Per exemple, amb $A=\\{0\\}$ i $B=B(0,1)\\setminus\\{0\\}$, tenim $d(A,B)=0$ i $\\mathbb{R}^m$ és complet, però cap parella d'$A\\times B$ té distància zero i $A\\cap B=\\emptyset$. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Es confon que l'ínfim de les distàncies sigui zero amb el fet que aquest ínfim s'assoleixi. La completitud de l'espai ambient no garanteix l'existència d'una parella que realitzi la distància entre dos subconjunts arbitraris. En conseqüència, tenir punts dels dos conjunts arbitràriament pròxims tampoc no implica que els conjunts s'intersequin."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25621,
+              "input_tokens": 5165,
+              "output_tokens": 3024,
+              "cached_tokens": 4997
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 8227,
+              "input_tokens": 3401,
+              "output_tokens": 904,
+              "cached_tokens": 2988
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Aquesta propietat assegura que existeix una parella amb $d(a,b)=0$, perquè $\\mathbb{R}^m$ és complet. Així, de $d(A,B)=0$ deduïm que hi ha punts dels dos conjunts arbitràriament pròxims i, per tant, que $A\\cap B\\neq\\emptyset$.",
+                "defensa": "La completitud de $\\mathbb{R}^m$ només garanteix que tota successió de Cauchy de punts de $\\mathbb{R}^m$ convergeix. Aquí, $d(a_k,b_k)\\to0$ no implica que $(a_k)$ o $(b_k)$ siguin successions de Cauchy; i, encara que convergissin al mateix punt, aquest podria no pertànyer a tots dos conjunts perquè no s'ha suposat que siguin tancats. Per exemple, amb $A=\\{0\\}$ i $B=B(0,1)\\setminus\\{0\\}$, tenim $d(A,B)=0$ i $\\mathbb{R}^m$ és complet, però cap parella d'$A\\times B$ té distància zero i $A\\cap B=\\emptyset$. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Es confon que l'ínfim de les distàncies sigui zero amb el fet que aquest ínfim s'assoleixi. La completitud de l'espai ambient no garanteix l'existència d'una parella que realitzi la distància entre dos subconjunts arbitraris. En conseqüència, tenir punts dels dos conjunts arbitràriament pròxims tampoc no implica que els conjunts s'intersequin."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Contraexemple",
+      "pas": "contraexemple",
+      "fragments": [
+        "Considerem $A=\\{0\\}$ i $B=B(0,1)\\setminus\\{0\\}=\\{x\\in\\mathbb{R}^m:0<\\|x\\|<1\\}$. Aquests conjunts són no buits i, com que $0\\notin B$, compleixen $A\\cap B=\\emptyset$.",
+        "Si $e_1=(1,0,\\ldots,0)$, per a tot $k\\geq2$ tenim $\\frac1k e_1\\in B$ i $d\\left(0,\\frac1k e_1\\right)=\\left\\|\\frac1k e_1\\right\\|=\\frac1k$. Per tant, $0\\leq d(A,B)\\leq\\frac1k$ per a tot $k\\geq2$, d'on $d(A,B)=0$ malgrat que $A\\cap B=\\emptyset$; així, l'equivalència proposada és falsa en general."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa. Demostra la implicació $A\\cap B\\neq\\emptyset\\Rightarrow d(A,B)=0$, interpreta adequadament la condició d'ínfim nul sense suposar que s'assoleix i dona un contraexemple vàlid de la recíproca.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6828,
+          "input_tokens": 2607,
+          "output_tokens": 874,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 1744,
+          "input_tokens": 2937,
+          "output_tokens": 87,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412499.64849
+}

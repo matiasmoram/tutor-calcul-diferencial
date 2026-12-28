@@ -1,0 +1,138 @@
+{
+  "id": "4d5dc127488c",
+  "exercici": "t5-10b",
+  "font": "problema",
+  "dificultat": "facil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Calcular les derivades parcials",
+      "pas": "derivades",
+      "fragments": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. Aplicant la regla de la cadena, obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$.",
+        "Derivant respecte de cada variable, resulta $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$ i $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. Per tant, aquestes són les dues derivades parcials que cal anul·lar per trobar els punts crítics."
+      ],
+      "fragments_errats": [
+        "Posem $g(x)=e^x+e^{-x^2}$, de manera que $g'(x)=e^x-2xe^{-x^2}$. Aplicant la regla de la cadena, obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$.",
+        "Derivant respecte de cada variable, resulta $f_y=-4y^3+4y\\sqrt{g(x)}=4y\\big(\\sqrt{g(x)}-y^2\\big)$ i $f_x=2xe^{-x^2}+2y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. Per tant, aquestes són les dues derivades parcials que cal anul·lar per trobar els punts crítics."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 1,
+        "cita": "obtenim $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$",
+        "inici": 97,
+        "fi": 165,
+        "tipus": "calcul",
+        "explicacio": "En escriure $\\sqrt{g(x)}=g(x)^{1/2}$, la regla de la potència aporta el factor $\\frac12$. Per tant, la derivada ha de tenir $2\\sqrt{g(x)}$ al denominador, i el factor addicional $2$ introduït després a $f_x$ també és incorrecte.",
+        "correccio": "Cal escriure $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$ i, en conseqüència, $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$.",
+        "pista": "Si escrius $\\sqrt{g(x)}$ com $g(x)^{1/2}$, quin coeficient apareix en derivar aquesta potència?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La factorització de $f_y$ i la derivada de $g$ són correctes, però en derivar $\\sqrt{g(x)}$ s'omet el factor $\\frac12$; això provoca que el segon terme de $f_x$ quedi multiplicat erròniament per $2$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "$\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$",
+            "defensa": "Per la regla de la cadena, si $h(u)=\\sqrt{u}$, aleshores $h'(u)=\\frac{1}{2\\sqrt{u}}$. Com que $g'(x)=e^x-2xe^{-x^2}$, resulta $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$. No hi ha cap factor exterior que pugui cancel·lar el $2$ en aquesta igualtat. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "Falta el factor $\\frac12$ en derivar l'arrel quadrada."
+          },
+          {
+            "fragment": 2,
+            "cita": "$f_x=2xe^{-x^2}+2y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$",
+            "defensa": "El primer terme és correcte: $\\frac{\\partial}{\\partial x}(-e^{-x^2})=2xe^{-x^2}$. Per al terme restant, $\\frac{\\partial}{\\partial x}(2y^2\\sqrt{g(x)})=2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}=y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. Per tant, el coeficient $2$ escrit davant de $y^2$ és excessiu. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "L'expressió de $f_x$ hereta l'error del fragment 1. La derivada correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. En canvi, l'expressió donada per a $f_y$ és correcta."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 7781,
+              "input_tokens": 4483,
+              "output_tokens": 919,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 7121,
+              "input_tokens": 2701,
+              "output_tokens": 868,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "$\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$",
+                "defensa": "Per la regla de la cadena, si $h(u)=\\sqrt{u}$, aleshores $h'(u)=\\frac{1}{2\\sqrt{u}}$. Com que $g'(x)=e^x-2xe^{-x^2}$, resulta $\\frac{d}{dx}\\sqrt{g(x)}=\\frac{e^x-2xe^{-x^2}}{2\\sqrt{g(x)}}$. No hi ha cap factor exterior que pugui cancel·lar el $2$ en aquesta igualtat. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "Falta el factor $\\frac12$ en derivar l'arrel quadrada."
+              },
+              {
+                "fragment": 2,
+                "cita": "$f_x=2xe^{-x^2}+2y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$",
+                "defensa": "El primer terme és correcte: $\\frac{\\partial}{\\partial x}(-e^{-x^2})=2xe^{-x^2}$. Per al terme restant, $\\frac{\\partial}{\\partial x}(2y^2\\sqrt{g(x)})=2y^2\\frac{g'(x)}{2\\sqrt{g(x)}}=y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. Per tant, el coeficient $2$ escrit davant de $y^2$ és excessiu. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "L'expressió de $f_x$ hereta l'error del fragment 1. La derivada correcta és $f_x=2xe^{-x^2}+y^2\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}$. En canvi, l'expressió donada per a $f_y$ és correcta."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Cas $y=0$",
+      "pas": "cas_y_zero",
+      "fragments": [
+        "De $f_y=4y\\big(\\sqrt{g(x)}-y^2\\big)=0$, considerem primer el cas $y=0$. Aleshores, $f_x(x,0)=2xe^{-x^2}=0$ i, com que $e^{-x^2}>0$, necessàriament $x=0$.",
+        "A més, en $(0,0)$ s'anul·len tant $f_x$ com $f_y$. Així, aquest cas proporciona el punt crític $(0,0)$."
+      ]
+    },
+    {
+      "titol": "L'altre factor de $f_y$",
+      "pas": "cas_altre_factor",
+      "fragments": [
+        "Considerem ara l'altre cas determinat per $f_y=0$, és a dir, $y^2=\\sqrt{g(x)}$. Substituint aquesta igualtat en $f_x$, obtenim $f_x=2xe^{-x^2}+\\sqrt{g(x)}\\frac{e^x-2xe^{-x^2}}{\\sqrt{g(x)}}=e^x$.",
+        "Com que $e^x>0$ per a tot $x\\in\\mathbb{R}$, en aquest cas $f_x$ no es pot anul·lar i no apareix cap punt crític. Per tant, l'únic punt crític de $f$ és $(0,0)$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és correcta i completa: calcula bé les derivades parcials, estudia exhaustivament els dos casos que provenen de $f_y=0$ i conclou justificadament que l'únic punt crític és $(0,0)$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 4382,
+          "input_tokens": 2039,
+          "output_tokens": 577,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 3167,
+          "input_tokens": 2292,
+          "output_tokens": 75,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412916.6550848
+}

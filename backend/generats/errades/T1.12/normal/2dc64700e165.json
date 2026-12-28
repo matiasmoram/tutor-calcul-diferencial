@@ -1,0 +1,198 @@
+{
+  "id": "2dc64700e165",
+  "exercici": "T1.12",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(M,d)$ un espai mètric. Aleshores, tota bola oberta $B_r(x)$ és un conjunt obert, i la unió arbitrària, finita o infinita, de conjunts oberts és un conjunt obert.",
+        "La intersecció finita de conjunts oberts és un conjunt obert. A més, $M$ i $\\varnothing$ són conjunts oberts."
+      ],
+      "fragments_errats": [
+        "Sigui $(M,d)$ un espai mètric. Aleshores, tota bola oberta $B_r(x)$ és un conjunt obert, i la unió arbitrària, finita o infinita, de conjunts oberts és un conjunt obert.",
+        "La intersecció arbitrària de conjunts oberts és un conjunt obert. A més, $M$ i $\\varnothing$ són conjunts oberts."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "La intersecció arbitrària de conjunts oberts és un conjunt obert.",
+        "inici": 0,
+        "fi": 65,
+        "tipus": "quantificador",
+        "explicacio": "Aquesta afirmació estén incorrectament la propietat de les interseccions finites a famílies arbitràries. En \\(\\mathbb{R}\\), tots els conjunts \\((-1/n,1/n)\\), amb \\(n\\geq 1\\), són oberts, però la seva intersecció és \\(\\{0\\}\\), que no és oberta.",
+        "correccio": "Els apunts afirmen que la intersecció finita de conjunts oberts és un conjunt obert.",
+        "pista": "Calcula \\(\\bigcap_{n\\geq 1}(-1/n,1/n)\\) i comprova si el conjunt obtingut conté alguna bola oberta centrada en \\(0\\)."
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és correcte excepte pel fet que atribueix a les interseccions arbitràries una propietat que només està garantida per a les interseccions finites.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "La intersecció arbitrària de conjunts oberts és un conjunt obert.",
+            "defensa": "Es pot intentar justificar l'afirmació prenent, per a cada obert de la família que conté un punt $x$, una bola centrada en $x$; però, en una família infinita, els radis poden no tenir cap mínim positiu comú. De fet, en $\\mathbb{R}$ amb la mètrica usual, els conjunts $A_n=(-1/n,1/n)$ són oberts, però $\\bigcap_{n=1}^{\\infty}A_n=\\{0\\}$, que no és obert. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "La propietat correcta és que la intersecció finita de conjunts oberts és oberta. Una intersecció arbitrària, si és infinita, pot no ser oberta; per tant, l'enunciat ha substituït una hipòtesi essencial i ha esdevingut fals."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 3813,
+              "input_tokens": 4387,
+              "output_tokens": 453,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3384,
+              "input_tokens": 2361,
+              "output_tokens": 371,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "La intersecció arbitrària de conjunts oberts és un conjunt obert.",
+                "defensa": "Es pot intentar justificar l'afirmació prenent, per a cada obert de la família que conté un punt $x$, una bola centrada en $x$; però, en una família infinita, els radis poden no tenir cap mínim positiu comú. De fet, en $\\mathbb{R}$ amb la mètrica usual, els conjunts $A_n=(-1/n,1/n)$ són oberts, però $\\bigcap_{n=1}^{\\infty}A_n=\\{0\\}$, que no és obert. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "La propietat correcta és que la intersecció finita de conjunts oberts és oberta. Una intersecció arbitrària, si és infinita, pot no ser oberta; per tant, l'enunciat ha substituït una hipòtesi essencial i ha esdevingut fals."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Primer apartat",
+      "pas": "",
+      "fragments": [
+        "Sigui $y\\in B_r(x)$. Com que $d(x,y)<r$, podem definir $r_y:=r-d(x,y)>0$.",
+        "Si $z\\in B_{r_y}(y)$, per la desigualtat triangular tenim $d(z,x)\\leq d(z,y)+d(y,x)<r_y+d(x,y)=r$. Per tant, $B_{r_y}(y)\\subset B_r(x)$, i així hem establert que tota bola oberta és un conjunt obert."
+      ]
+    },
+    {
+      "titol": "Segon apartat",
+      "pas": "",
+      "fragments": [
+        "Sigui $(A_\\mu)_{\\mu\\in I}$ una família arbitrària de conjunts oberts de $M$, i posem $A:=\\bigcup_{\\mu\\in I}A_\\mu$. Si $x\\in A$, existeix $\\mu_0\\in I$ tal que $x\\in A_{\\mu_0}$.",
+        "Com que $A_{\\mu_0}$ és obert, existeix $r_0>0$ tal que $B_{r_0}(x)\\subseteq A_{\\mu_0}\\subseteq A$. Així hem establert que la unió arbitrària de conjunts oberts és un conjunt obert."
+      ]
+    },
+    {
+      "titol": "Tercer apartat",
+      "pas": "",
+      "fragments": [
+        "Considerem primer dos oberts $A_1,A_2\\subseteq M$ i un punt $x\\in A_1\\cap A_2$. Existeixen $r_1,r_2>0$ tals que $B_{r_1}(x)\\subseteq A_1$ i $B_{r_2}(x)\\subseteq A_2$.",
+        "Prenent $r:=\\min\\{r_1,r_2\\}>0$, obtenim $B_r(x)\\subseteq B_{r_1}(x)\\cap B_{r_2}(x)\\subseteq A_1\\cap A_2$. Aplicant reiteradament aquest argument, per inducció sobre el nombre de conjunts, hem establert que tota intersecció finita de conjunts oberts és oberta."
+      ]
+    },
+    {
+      "titol": "Quart apartat",
+      "pas": "",
+      "fragments": [
+        "Sigui $x\\in M$ i sigui $r>0$. Per definició, $B_r(x)=\\{y\\in M\\mid d(x,y)<r\\}\\subseteq M$, de manera que hem establert que $M$ és obert.",
+        "Per a $\\varnothing$, la condició que per a tot $x\\in\\varnothing$ existeixi $r>0$ amb $B_r(x)\\subseteq\\varnothing$ és certa perquè no hi ha cap $x\\in\\varnothing$. Així hem establert que $\\varnothing$ és obert."
+      ],
+      "fragments_errats": [
+        "Sigui $x\\in M$ i sigui $r>0$. Per definició, $B_r(x)=\\{y\\in M\\mid d(x,y)<r\\}\\subseteq M$, de manera que hem establert que $M$ és obert i fitat.",
+        "Per a $\\varnothing$, la condició que per a tot $x\\in\\varnothing$ existeixi $r>0$ amb $B_r(x)\\subseteq\\varnothing$ és certa perquè no hi ha cap $x\\in\\varnothing$. Així hem establert que $\\varnothing$ és obert."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 9,
+        "cita": "hem establert que $M$ és obert i fitat",
+        "inici": 104,
+        "fi": 142,
+        "tipus": "conclusio",
+        "explicacio": "La inclusió $B_r(x)\\subseteq M$ verifica la condició local perquè $M$ sigui obert, però no proporciona cap bola que contingui tot $M$. Per exemple, amb $M=\\mathbb{R}$ i la distància usual, totes aquestes inclusions són certes, però $M$ no és fitat.",
+        "correccio": "Els apunts conclouen únicament que $M$ és obert.",
+        "pista": "En $M=\\mathbb{R}$ amb la distància usual i centre $0$, quin radi $R>0$ faria que tots els punts de $M$ pertanyessin a $B_R(0)$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "El quart apartat demostra correctament que $M$ i $\\varnothing$ són oberts i tracta correctament la intersecció de la família buida. L'únic error és afegir que $M$ és fitat.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "de manera que hem establert que $M$ és obert i fitat.",
+            "defensa": "La inclusió $B_r(x)\\subseteq M$ per a tot $x\\in M$ i tot $r>0$ sí que demostra que $M$ és obert. Tanmateix, no proporciona cap radi finit d'una bola que contingui tot $M$. De fet, prenent $M=\\mathbb{R}$ amb la distància usual, es compleixen totes les inclusions indicades, però $M$ no és fitat. Per tant, la defensa de l'afirmació que $M$ és fitat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha justificat que $M$ és obert, però no que sigui fitat. Un espai mètric no és necessàriament fitat; per exemple, $\\mathbb{R}$ amb la distància usual és no fitat. La proposició només afirma que $M$ és obert."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 16585,
+              "input_tokens": 4387,
+              "output_tokens": 1767,
+              "cached_tokens": 4230
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 3930,
+              "input_tokens": 2973,
+              "output_tokens": 431,
+              "cached_tokens": 2187
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "de manera que hem establert que $M$ és obert i fitat.",
+                "defensa": "La inclusió $B_r(x)\\subseteq M$ per a tot $x\\in M$ i tot $r>0$ sí que demostra que $M$ és obert. Tanmateix, no proporciona cap radi finit d'una bola que contingui tot $M$. De fet, prenent $M=\\mathbb{R}$ amb la distància usual, es compleixen totes les inclusions indicades, però $M$ no és fitat. Per tant, la defensa de l'afirmació que $M$ és fitat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha justificat que $M$ és obert, però no que sigui fitat. Un espai mètric no és necessàriament fitat; per exemple, $\\mathbb{R}$ amb la distància usual és no fitat. La proposició només afirma que $M$ és obert."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L’enunciat coincideix amb el dels apunts i la demostració és matemàticament correcta. Es proven les quatre propietats, inclosos el cas de la família buida en les interseccions finites i l’obertura de \\varnothing mitjançant la veritat vacua.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 8553,
+          "input_tokens": 1775,
+          "output_tokens": 1106,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 3646,
+          "input_tokens": 2421,
+          "output_tokens": 286,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798412264.4233487
+}

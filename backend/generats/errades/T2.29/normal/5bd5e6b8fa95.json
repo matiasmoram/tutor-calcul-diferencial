@@ -1,0 +1,190 @@
+{
+  "id": "5bd5e6b8fa95",
+  "exercici": "T2.29",
+  "font": "teoria",
+  "dificultat": "normal",
+  "format": "per_parts",
+  "n_enunciat": 2,
+  "parts": [
+    {
+      "titol": "Enunciat",
+      "pas": "",
+      "fragments": [
+        "Siguin $(M,d)$ i $(N,d')$ espais mètrics, i sigui $K\\subseteq M$ un conjunt compacte.",
+        "Si $f:K\\to N$ és contínua, aleshores $f$ és uniformement contínua en $K$."
+      ],
+      "fragments_errats": [
+        "Siguin $(M,d)$ i $(N,d')$ espais mètrics, i sigui $K\\subseteq M$ un conjunt compacte.",
+        "Si $f:K\\to N$ és contínua en tot punt de $K$ excepte, com a màxim, en un, aleshores $f$ és uniformement contínua en $K$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "contínua en tot punt de $K$ excepte, com a màxim, en un",
+        "inici": 17,
+        "fi": 72,
+        "tipus": "hipotesi",
+        "explicacio": "Considerem $K=[-1,1]$ i $f(x)=0$ si $x<0$, mentre que $f(x)=1$ si $x\\geq0$. Aquesta funció és contínua en tot punt excepte $0$, però no és uniformement contínua: punts a banda i banda de $0$ poden ser arbitràriament pròxims i tenir imatges a distància $1$.",
+        "correccio": "Els apunts exigeixen que $f$ sigui contínua en tots els punts de $K$, sense cap excepció.",
+        "pista": "Per a la funció esglaó sobre $[-1,1]$, què valen la distància entre $-t$ i $0$ i la distància entre les seves imatges quan $t\\to0^+$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'enunciat és fals perquè substitueix la continuïtat en tot el compacte per la continuïtat excepte, com a màxim, en un punt.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "Si $f:K\\to N$ és contínua en tot punt de $K$ excepte, com a màxim, en un, aleshores $f$ és uniformement contínua en $K$.",
+            "defensa": "La compactesa de $K$ no compensa una possible discontinuïtat. Prenent $M=N=\\mathbb{R}$, $K=[0,1]$ i $f(0)=1$, $f(x)=0$ per a $x>0$, la funció és contínua en tots els punts de $K$ excepte en $0$. Tanmateix, per a $x_n=0$ i $y_n=1/n$ tenim $|x_n-y_n|\\to0$ però $|f(x_n)-f(y_n)|=1$, de manera que $f$ no és uniformement contínua. La defensa no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'ha afeblit indegudament la hipòtesi de continuïtat en tot $K$. El teorema de Heine-Cantor exigeix que $f$ sigui contínua en tots els punts de $K$; permetre fins i tot una sola discontinuïtat fa que l'enunciat sigui fals."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 14304,
+              "input_tokens": 3829,
+              "output_tokens": 1649,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 4764,
+              "input_tokens": 1918,
+              "output_tokens": 580,
+              "cached_tokens": 0
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "Si $f:K\\to N$ és contínua en tot punt de $K$ excepte, com a màxim, en un, aleshores $f$ és uniformement contínua en $K$.",
+                "defensa": "La compactesa de $K$ no compensa una possible discontinuïtat. Prenent $M=N=\\mathbb{R}$, $K=[0,1]$ i $f(0)=1$, $f(x)=0$ per a $x>0$, la funció és contínua en tots els punts de $K$ excepte en $0$. Tanmateix, per a $x_n=0$ i $y_n=1/n$ tenim $|x_n-y_n|\\to0$ però $|f(x_n)-f(y_n)|=1$, de manera que $f$ no és uniformement contínua. La defensa no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'ha afeblit indegudament la hipòtesi de continuïtat en tot $K$. El teorema de Heine-Cantor exigeix que $f$ sigui contínua en tots els punts de $K$; permetre fins i tot una sola discontinuïtat fa que l'enunciat sigui fals."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Plantejament de la contradicció",
+      "pas": "",
+      "fragments": [
+        "Suposem, per contradicció, que $f$ no és uniformement contínua. Aleshores existeix $\\varepsilon_0>0$ tal que, per a tot $\\delta>0$, hi ha $x,y\\in K$ amb $d(x,y)<\\delta$ i $d'(f(x),f(y))\\geq\\varepsilon_0$.",
+        "Prenent $\\delta=1/n$, per a cada $n\\geq1$ obtenim $x_n,y_n\\in K$ tals que $d(x_n,y_n)<\\frac{1}{n}$ i $d'(f(x_n),f(y_n))\\geq\\varepsilon_0$. Així, hem establert l'existència de dues successions de punts cada vegada més pròxims amb imatges separades almenys per $\\varepsilon_0$."
+      ]
+    },
+    {
+      "titol": "Extracció d'una subsuccessió",
+      "pas": "",
+      "fragments": [
+        "Com que $K$ és compacte, la successió $(x_n)_n$ admet una subsuccessió $(x_{n_k})_k$ que convergeix a un punt $x^*\\in K$.",
+        "A més, per la desigualtat triangular, $d(y_{n_k},x^*)\\leq d(y_{n_k},x_{n_k})+d(x_{n_k},x^*)<\\frac{1}{n_k}+d(x_{n_k},x^*)\\to0$. Així, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$."
+      ],
+      "fragments_errats": [
+        "Com que $K$ és compacte, la successió $(x_n)_n$ admet una subsuccessió $(x_{n_k})_k$ que convergeix a un punt $x^*\\in K$.",
+        "A més, per la desigualtat triangular, $d(y_{n_k},x^*)\\geq |d(y_{n_k},x_{n_k})-d(x_{n_k},x^*)|\\to0$. Així, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 6,
+        "cita": "$d(y_{n_k},x^*)\\geq |d(y_{n_k},x_{n_k})-d(x_{n_k},x^*)|\\to0$. Així, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$.",
+        "inici": 38,
+        "fi": 160,
+        "tipus": "pas_injustificat",
+        "explicacio": "La desigualtat triangular inversa només dona una fita inferior per a $d(y_{n_k},x^*)$. Que aquesta fita inferior tendeixi a zero no implica que la distància també hi tendeixi; per exemple, $1\\geq 1/k\\to0$, però la successió constant $1$ no convergeix a zero.",
+        "correccio": "Cal utilitzar la fita superior $d(y_{n_k},x^*)\\leq d(y_{n_k},x_{n_k})+d(x_{n_k},x^*)<\\frac{1}{n_k}+d(x_{n_k},x^*)\\to0$, que sí que permet concloure que $y_{n_k}\\to x^*$.",
+        "pista": "Compara les successions $a_k=1$ i $b_k=1/k$: què permet deduir la relació $a_k\\geq b_k\\to0$ sobre el límit d'$a_k$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'extracció de la subsuccessió del fragment 1 és correcta. La conclusió del fragment 2 també és vertadera, però no queda justificada per la desigualtat escrita; canviant-la per la fita triangular superior, la demostració queda corregida.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$d(y_{n_k},x^*)\\geq |d(y_{n_k},x_{n_k})-d(x_{n_k},x^*)|\\to0$. Així, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$.",
+            "defensa": "La desigualtat inversa del triangle escrita és certa, i el seu membre dret tendeix a zero perquè $d(y_{n_k},x_{n_k})<1/n_k\\to0$ i $d(x_{n_k},x^*)\\to0$. Tanmateix, una fita inferior que tendeix a zero no implica que $d(y_{n_k},x^*)\\to0$. La conclusió sí que és certa, però cal usar la fita superior $d(y_{n_k},x^*)\\leq d(y_{n_k},x_{n_k})+d(x_{n_k},x^*)\\to0$. Per tant, la defensa del raonament escrit no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'empra una desigualtat en el sentit inadequat per provar la convergència. Del fet que una distància sigui major o igual que una quantitat que tendeix a zero no se'n pot deduir que la distància tendeixi a zero. Cal aplicar directament la desigualtat triangular amb una fita superior."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.388",
+              "latency_ms": 15627,
+              "input_tokens": 3834,
+              "output_tokens": 1804,
+              "cached_tokens": 3672
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5388,
+              "input_tokens": 2229,
+              "output_tokens": 586,
+              "cached_tokens": 1756
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 2,
+                "cita": "$d(y_{n_k},x^*)\\geq |d(y_{n_k},x_{n_k})-d(x_{n_k},x^*)|\\to0$. Així, hem establert que $x_{n_k}\\to x^*$ i $y_{n_k}\\to x^*$.",
+                "defensa": "La desigualtat inversa del triangle escrita és certa, i el seu membre dret tendeix a zero perquè $d(y_{n_k},x_{n_k})<1/n_k\\to0$ i $d(x_{n_k},x^*)\\to0$. Tanmateix, una fita inferior que tendeix a zero no implica que $d(y_{n_k},x^*)\\to0$. La conclusió sí que és certa, però cal usar la fita superior $d(y_{n_k},x^*)\\leq d(y_{n_k},x_{n_k})+d(x_{n_k},x^*)\\to0$. Per tant, la defensa del raonament escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'empra una desigualtat en el sentit inadequat per provar la convergència. Del fet que una distància sigui major o igual que una quantitat que tendeix a zero no se'n pot deduir que la distància tendeixi a zero. Cal aplicar directament la desigualtat triangular amb una fita superior."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Obtenció de la contradicció",
+      "pas": "",
+      "fragments": [
+        "Per la continuïtat de $f$ en $x^*$, tenim $f(x_{n_k})\\to f(x^*)$ i $f(y_{n_k})\\to f(x^*)$. Per tant, $d'(f(x_{n_k}),f(y_{n_k}))\\leq d'(f(x_{n_k}),f(x^*))+d'(f(x^*),f(y_{n_k}))\\to0$.",
+        "Això contradiu que $d'(f(x_{n_k}),f(y_{n_k}))\\geq\\varepsilon_0$ per a tot $k$. Així, hem establert que la suposició inicial és falsa i, en conseqüència, que $f$ és uniformement contínua en $K$."
+      ]
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "L'enunciat coincideix amb el teorema dels apunts i la demostració és correcta i completa. La negació de la continuïtat uniforme està ben formulada, la compacitat proporciona una subsuccessió convergent amb límit dins de K, la desigualtat triangular prova que la subsuccessió corresponent de $(y_n)$ té el mateix límit, i la continuïtat de f porta a la contradicció requerida.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.384",
+          "latency_ms": 5733,
+          "input_tokens": 1344,
+          "output_tokens": 868,
+          "cached_tokens": 0
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.396",
+          "latency_ms": 2078,
+          "input_tokens": 1842,
+          "output_tokens": 112,
+          "cached_tokens": 0
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798411930.79037
+}

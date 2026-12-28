@@ -1,0 +1,276 @@
+{
+  "id": "f2c9015d3b56",
+  "exercici": "t5-3",
+  "font": "problema",
+  "dificultat": "dificil",
+  "format": "per_parts",
+  "n_enunciat": 0,
+  "parts": [
+    {
+      "titol": "Polinomi de grau 2",
+      "pas": "polinomi",
+      "fragments": [
+        "A l'origen tenim $f(0,0)=2$, mentre que $f_x=e^x$, $f_y=e^y$, $f_{xx}=e^x$, $f_{yy}=e^y$ i $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=0$. Així, les derivades pures fins a ordre dos valen $1$ a $(0,0)$ i la derivada creuada és nul·la.",
+        "Aplicant el teorema de Taylor de grau $2$, obtenim $P_2(x,y)=2+x+y+\\frac{x^2}{2}+\\frac{y^2}{2}$. Per tant, $P_2(x,y)=2+x+y+\\frac{x^2+y^2}{2}$."
+      ],
+      "fragments_errats": [
+        "A l'origen tenim $f(0,0)=2$, mentre que $f_x=e^x$, $f_y=e^y$, $f_{xx}=e^x$, $f_{yy}=e^y$ i $f_{xy}=\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial f}{\\partial x}\\right)=0$. Així, les derivades pures fins a ordre dos valen $1$ a $(0,0)$ i la derivada creuada és nul·la.",
+        "Aplicant el teorema de Taylor de grau $2$, obtenim $P_2(x,y)=2+(x+y)+\\frac{(x+y)^2}{2}$."
+      ],
+      "error": {
+        "id": "e1",
+        "fragment": 2,
+        "cita": "$P_2(x,y)=2+(x+y)+\\frac{(x+y)^2}{2}$",
+        "inici": 51,
+        "fi": 87,
+        "tipus": "calcul",
+        "explicacio": "En desenvolupar $\\frac{(x+y)^2}{2}$ apareix el terme $xy$, però el seu coeficient en el polinomi de Taylor és $f_{xy}(0,0)=0$.",
+        "correccio": "Cal escriure $P_2(x,y)=2+x+y+\\frac{x^2+y^2}{2}$, sense terme en $xy$.",
+        "pista": "Calcula la derivada creuada del polinomi escrit i compara-la amb $f_{xy}(0,0)$."
+      },
+      "verificacio": {
+        "origen": "offline",
+        "lot": "revisio_t5",
+        "valoracio": "Error reescrit després d'una revisió a cegues.",
+        "problemes": [
+          {
+            "fragment": 2,
+            "cita": "$P_2(x,y)=2+(x+y)+\\frac{(x+y)^2}{2}$",
+            "gravetat": "error",
+            "explicacio": "En desenvolupar $\\frac{(x+y)^2}{2}$ apareix el terme $xy$, però el seu coeficient en el polinomi de Taylor és $f_{xy}(0,0)=0$."
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Valor aproximat",
+      "pas": "aproximacio",
+      "fragments": [
+        "Avaluem el polinomi al punt indicat: $P_2(0.2,-0.1)=2+0.2-0.1+\\frac{(0.2)^2+(-0.1)^2}{2}=2.1+\\frac{0.05}{2}$. Per tant, $f(0.2,-0.1)\\approx P_2(0.2,-0.1)=2.125$."
+      ],
+      "fragments_errats": [
+        "Avaluem el polinomi al punt indicat: $P_2(0.2,-0.1)=2+0.2-0.1+\\frac{(0.2)^2+(-0.1)^2}{2}=2.1+\\frac{0.05}{2}$. Per tant, $f(0.2,-0.1)\\leq P_2(0.2,-0.1)=2.125$."
+      ],
+      "error": {
+        "id": "e2",
+        "fragment": 3,
+        "cita": "$f(0.2,-0.1)\\leq P_2(0.2,-0.1)=2.125$",
+        "inici": 120,
+        "fi": 157,
+        "tipus": "desigualtat",
+        "explicacio": "Avaluar el polinomi de Taylor només dona una aproximació, no una fita superior sense controlar el signe del residu. En aquest cas el residu és positiu: els termes cúbics donen més de $(0.008-0.001)/6>0$, de manera que $f(0.2,-0.1)>2.125$.",
+        "correccio": "Cal dir $f(0.2,-0.1)\\approx P_2(0.2,-0.1)=2.125$.",
+        "pista": "Quin signe obtens per al residu si compares els primers termes cúbics dels desenvolupaments de $e^{0.2}$ i $e^{-0.1}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "L'avaluació numèrica del polinomi és correcta, però s'interpreta erròniament com una fita superior del valor de la funció.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per tant, $f(0.2,-0.1)\\leq P_2(0.2,-0.1)=2.125$.",
+            "defensa": "El càlcul de $P_2(0.2,-0.1)=2.125$ és correcte, però cal comprovar si realment és una fita superior. En aquest cas, $f(0.2,-0.1)=e^{0.2}+e^{-0.1}\\approx2.12624>2.125$. Per tant, la desigualtat no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "El polinomi de Taylor proporciona aquí una aproximació, però no justifica la desigualtat $f\\leq P_2$; de fet, aquesta desigualtat és falsa al punt indicat. Cal escriure $f(0.2,-0.1)\\approx P_2(0.2,-0.1)=2.125$."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 25901,
+              "input_tokens": 5343,
+              "output_tokens": 3232,
+              "cached_tokens": 0
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 5267,
+              "input_tokens": 3389,
+              "output_tokens": 614,
+              "cached_tokens": 3020
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Pel teorema de Taylor, $f(0.2,-0.1)=P_2(0.2,-0.1)=2.125$.",
+                "defensa": "L’avaluació del polinomi sí que dona exactament $P_2(0.2,-0.1)=2.125$. Tanmateix, el teorema de Taylor estableix $f=P_2+R_3$, no pas $f=P_2$; aquesta igualtat només seria certa si el residu fos nul. En aquest cas, $f(0.2,-0.1)=e^{0.2}+e^{-0.1}\\approx2.12624\\neq2.125$. Per tant, la defensa de la igualtat no aguanta.",
+                "com_es_veu": "recordant_un_enunciat",
+                "gravetat": "error",
+                "explicacio": "S’ha omès el residu del teorema de Taylor i s’ha presentat el valor del polinomi com un valor exacte de la funció. Cal escriure $f(0.2,-0.1)\\approx P_2(0.2,-0.1)=2.125$."
+              }
+            ],
+            "discrepancies": [
+              "l'error («Pel teorema de Taylor, $f(0.2,-0.1)=P_2(0.2,-0.1)=2.125$.») es troba només recordant un enunciat, sense raonar. Tria'n un que demani combinar idees: una deducció que no se segueix amb les dades d'aquest exercici, un cas perdut o una conclusió més forta que el que s'ha provat."
+            ]
+          },
+          {
+            "intent": 2,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 15676,
+              "input_tokens": 5473,
+              "output_tokens": 1752,
+              "cached_tokens": 5173
+            },
+            "validacio": [
+              "els canvis són massa grans (91 caràcters; com a màxim 240 i la meitat de la part): fes un canvi petit i local"
+            ]
+          },
+          {
+            "intent": 3,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 11598,
+              "input_tokens": 5406,
+              "output_tokens": 1318,
+              "cached_tokens": 5173
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 6238,
+              "input_tokens": 3387,
+              "output_tokens": 544,
+              "cached_tokens": 3020
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per tant, $f(0.2,-0.1)\\leq P_2(0.2,-0.1)=2.125$.",
+                "defensa": "El càlcul de $P_2(0.2,-0.1)=2.125$ és correcte, però cal comprovar si realment és una fita superior. En aquest cas, $f(0.2,-0.1)=e^{0.2}+e^{-0.1}\\approx2.12624>2.125$. Per tant, la desigualtat no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "El polinomi de Taylor proporciona aquí una aproximació, però no justifica la desigualtat $f\\leq P_2$; de fet, aquesta desigualtat és falsa al punt indicat. Cal escriure $f(0.2,-0.1)\\approx P_2(0.2,-0.1)=2.125$."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    },
+    {
+      "titol": "Expressió del residu",
+      "pas": "residu",
+      "fragments": [
+        "Les úniques derivades terceres no nul·les són $f_{xxx}=e^x$ i $f_{yyy}=e^y$, ja que totes les derivades creuades són zero. Pel teorema de Taylor, el residu s'avalua en un punt $\\xi=(\\xi_1,\\xi_2)=\\tau(0.2,-0.1)$, amb $\\tau\\in(0,1)$.",
+        "Així, $0<\\xi_1<0.2$, $-0.1<\\xi_2<0$ i $R_3=\\frac{1}{3!}\\left(e^{\\xi_1}(0.2)^3+e^{\\xi_2}(-0.1)^3\\right)$. Per tant, $R_3=\\frac{1}{6}\\left(0.008e^{\\xi_1}-0.001e^{\\xi_2}\\right)$."
+      ]
+    },
+    {
+      "titol": "Fitar l'error",
+      "pas": "fita",
+      "fragments": [
+        "Com que $0<\\xi_1<0.2$ i $-0.1<\\xi_2<0$, tenim $e^{\\xi_1}<e^{0.2}<1.25$ i $e^{\\xi_2}<1$; la primera fita és segura perquè $e<3<1.25^5$. Per la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008+0.001\\right)$.",
+        "Calculant, $\\frac{1}{6}(1.25\\cdot0.008+0.001)=\\frac{0.011}{6}\\approx1.83\\cdot10^{-3}$. Per tant, $|R_3|<1.84\\cdot10^{-3}<2\\cdot10^{-3}$."
+      ],
+      "fragments_errats": [
+        "Com que $0<\\xi_1<0.2$ i $-0.1<\\xi_2<0$, tenim $e^{\\xi_1}<e^{0.2}<1.25$ i $e^{\\xi_2}<1$; la primera fita és segura perquè $e<3<1.25^5$. Per la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008-0.001\\right)$.",
+        "Calculant, $\\frac{1}{6}(1.25\\cdot0.008-0.001)=\\frac{0.009}{6}=1.5\\cdot10^{-3}$. Per tant, $|R_3|\\leq1.5\\cdot10^{-3}<2\\cdot10^{-3}$."
+      ],
+      "error": {
+        "id": "e3",
+        "fragment": 6,
+        "cita": "Per la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008-0.001\\right)$",
+        "inici": 135,
+        "fi": 221,
+        "tipus": "desigualtat",
+        "explicacio": "La desigualtat triangular aplicada a una diferència dona $|A-B|\\leq |A|+|B|$, no pas $|A-B|\\leq |A|-|B|$. A més, una fita superior de $B$ no es pot restar per obtenir una fita superior: per exemple, $A=0.0099$ i $B=0.0001$ compleixen $A<0.01$ i $B<0.001$, però $|A-B|=0.0098>0.009$.",
+        "correccio": "Cal escriure $|R_3|\\leq\\frac{1}{6}(1.25\\cdot0.008+0.001)=\\frac{0.011}{6}\\approx1.83\\cdot10^{-3}<2\\cdot10^{-3}$.",
+        "pista": "Quina fita obtens en aplicar directament $|A-B|\\leq |A|+|B|$ amb $A=0.008e^{\\xi_1}$ i $B=0.001e^{\\xi_2}$?"
+      },
+      "verificacio": {
+        "origen": "llm",
+        "valoracio": "La fita final és correcta per al residu concret, però la demostració presentada és invàlida perquè la desigualtat triangular exigeix sumar els valors absoluts. Una via immediatament segura és obtenir $|R_3|\\leq\\frac{0.011}{6}<2\\cdot10^{-3}$.",
+        "problemes": [
+          {
+            "fragment": 1,
+            "cita": "Per la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008-0.001\\right)$.",
+            "defensa": "Escrivint $A=0.008e^{\\xi_1}$ i $B=0.001e^{\\xi_2}$, tenim $R_3=(A-B)/6$, amb $A,B>0$. La desigualtat triangular dona $|A-B|\\leq A+B$, no pas $A-B\\leq0.01-0.001$. A més, les fites $A<0.01$ i $B<0.001$ no permeten restar les cotes superiors: per limitar superiorment $A-B$ caldria una fita inferior de $B$. Amb les dades concretes, la conclusió numèrica és casualment certa: posant $\\xi_1=0.2\\tau$ i $\\xi_2=-0.1\\tau$, la funció $0.008e^{0.2\\tau}-0.001e^{-0.1\\tau}$ és positiva i creixent, i el seu màxim per $0\\leq\\tau\\leq1$ és aproximadament $0.008866<0.009$. Per tant, la fita es pot demostrar per una altra via, però la defensa del pas tal com està escrit no aguanta.",
+            "com_es_veu": "raonant",
+            "gravetat": "error",
+            "explicacio": "S'aplica incorrectament la desigualtat triangular: aquesta produiria la suma $\\frac{1}{6}(1.25\\cdot0.008+0.001)$, no la diferència. Tampoc es poden restar dues fites superiors per obtenir una fita superior de la diferència."
+          },
+          {
+            "fragment": 2,
+            "cita": "Calculant, $\\frac{1}{6}(1.25\\cdot0.008-0.001)=\\frac{0.009}{6}=1.5\\cdot10^{-3}$. Per tant, $|R_3|\\leq1.5\\cdot10^{-3}<2\\cdot10^{-3}$.",
+            "defensa": "El càlcul aritmètic és correcte i, de fet, la fita final $|R_3|\\leq1.5\\cdot10^{-3}$ també és certa per a aquest residu concret. Si s'acceptés la desigualtat del fragment anterior, aquest pas se'n seguiria correctament. Tanmateix, dins de l'argument escrit, la conclusió hereta la justificació incorrecta del fragment 1; la defensa del càlcul aguanta, però la deducció presentada no queda demostrada.",
+            "com_es_veu": "raonant",
+            "gravetat": "consequencia",
+            "explicacio": "La conclusió es dedueix d'una fita que el fragment anterior ha obtingut mitjançant una aplicació incorrecta de la desigualtat triangular. No és un nou error de càlcul, i la fita és veritable, però no queda justificada per l'argument donat."
+          }
+        ],
+        "intents": [
+          {
+            "intent": 1,
+            "generacio": {
+              "model": "lamb_assistant.387",
+              "latency_ms": 38934,
+              "input_tokens": 5347,
+              "output_tokens": 4259,
+              "cached_tokens": 5176
+            },
+            "validacio": [],
+            "verificacio": {
+              "model": "lamb_assistant.389",
+              "latency_ms": 18826,
+              "input_tokens": 3801,
+              "output_tokens": 2138,
+              "cached_tokens": 3023
+            },
+            "problemes_verificador": [
+              {
+                "fragment": 1,
+                "cita": "Per la desigualtat triangular, $|R_3|\\leq\\frac{1}{6}\\left(1.25\\cdot0.008-0.001\\right)$.",
+                "defensa": "Escrivint $A=0.008e^{\\xi_1}$ i $B=0.001e^{\\xi_2}$, tenim $R_3=(A-B)/6$, amb $A,B>0$. La desigualtat triangular dona $|A-B|\\leq A+B$, no pas $A-B\\leq0.01-0.001$. A més, les fites $A<0.01$ i $B<0.001$ no permeten restar les cotes superiors: per limitar superiorment $A-B$ caldria una fita inferior de $B$. Amb les dades concretes, la conclusió numèrica és casualment certa: posant $\\xi_1=0.2\\tau$ i $\\xi_2=-0.1\\tau$, la funció $0.008e^{0.2\\tau}-0.001e^{-0.1\\tau}$ és positiva i creixent, i el seu màxim per $0\\leq\\tau\\leq1$ és aproximadament $0.008866<0.009$. Per tant, la fita es pot demostrar per una altra via, però la defensa del pas tal com està escrit no aguanta.",
+                "com_es_veu": "raonant",
+                "gravetat": "error",
+                "explicacio": "S'aplica incorrectament la desigualtat triangular: aquesta produiria la suma $\\frac{1}{6}(1.25\\cdot0.008+0.001)$, no la diferència. Tampoc es poden restar dues fites superiors per obtenir una fita superior de la diferència."
+              },
+              {
+                "fragment": 2,
+                "cita": "Calculant, $\\frac{1}{6}(1.25\\cdot0.008-0.001)=\\frac{0.009}{6}=1.5\\cdot10^{-3}$. Per tant, $|R_3|\\leq1.5\\cdot10^{-3}<2\\cdot10^{-3}$.",
+                "defensa": "El càlcul aritmètic és correcte i, de fet, la fita final $|R_3|\\leq1.5\\cdot10^{-3}$ també és certa per a aquest residu concret. Si s'acceptés la desigualtat del fragment anterior, aquest pas se'n seguiria correctament. Tanmateix, dins de l'argument escrit, la conclusió hereta la justificació incorrecta del fragment 1; la defensa del càlcul aguanta, però la deducció presentada no queda demostrada.",
+                "com_es_veu": "raonant",
+                "gravetat": "consequencia",
+                "explicacio": "La conclusió es dedueix d'una fita que el fragment anterior ha obtingut mitjançant una aplicació incorrecta de la desigualtat triangular. No és un nou error de càlcul, i la fita és veritable, però no queda justificada per l'argument donat."
+              }
+            ],
+            "discrepancies": []
+          }
+        ]
+      }
+    }
+  ],
+  "verificacio": {
+    "origen": "llm",
+    "valoracio": "La resolució és matemàticament correcta i completa: calcula correctament el polinomi de Taylor, obté l’aproximació 2.125, expressa adequadament el residu en un punt intermedi del segment i en dona una fita superior segura, inferior a $2\\cdot10^{-3}$.",
+    "problemes": [],
+    "intents": [
+      {
+        "intent": 1,
+        "generacio": {
+          "model": "lamb_assistant.383",
+          "latency_ms": 6641,
+          "input_tokens": 2636,
+          "output_tokens": 1021,
+          "cached_tokens": 2633
+        },
+        "validacio": [],
+        "verificacio": {
+          "model": "lamb_assistant.395",
+          "latency_ms": 2045,
+          "input_tokens": 3112,
+          "output_tokens": 186,
+          "cached_tokens": 2350
+        },
+        "problemes_verificador": [],
+        "discrepancies": []
+      }
+    ]
+  },
+  "creat": 1798413114.4061074
+}

@@ -2,7 +2,7 @@
 
 On M everything is a function of one variable, phi(t) = f(t, t^2), so the sign of phi(t) - f(0,0) on each side of 0 is
 read from its first nonzero coefficient, a one-variable limit. The second-order properties need the second partials:
-they are only computed for an f that is smooth by construction (see `smooth`)."""
+they are only computed for an f that is smooth by construction (see `_smooth_form`)."""
 
 import sympy as sp
 
@@ -29,56 +29,92 @@ _ENTIRE = (sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
 _ZERO = sp.Integer(0)
 
 
-def at_origin(e: sp.Basic) -> sp.Expr:
-    value = e.subs([(X, _ZERO), (Y, _ZERO)])
-    assert isinstance(value, sp.Expr)
-    return value
+def _smooth_form(e: sp.Expr) -> sp.Expr | None:
+    """A formula without corners that has the value and the first and second derivatives of e at the origin; None unless e
+    is shown to have continuous second derivatives near it. Sufficient, not necessary.
 
-
-def _smooth_by_construction(e: sp.Basic) -> bool:
-    """Built from polynomials with operations that keep the second derivatives continuous near the origin. Sufficient,
-    not necessary."""
+    The derivatives are never taken on e itself: sympy differentiates |x| sign(x), which is x, as if sign(0) = 0 were the
+    limit of sign(x), and gets 0."""
     if not e.free_symbols or isinstance(e, sp.Symbol):
-        return True
-    if isinstance(e, (sp.Abs, sp.sign)):  # flat or odd around 0 only: away from it, u or -u
-        return _smooth_by_construction(e.args[0]) and _sign(at_origin(e.args[0])) is not None
-    if (rest := _without_smooth_corners(e)) is not None:
-        return _smooth_by_construction(rest)
-    if not all(_smooth_by_construction(a) for a in e.args):
-        return False
+        return e
+    if isinstance(e, (sp.Abs, sp.sign, sp.Max, sp.Min)):
+        return _away_from_the_corner(e)
+    if (without := _without_corners(e)) is not None:
+        return without
+    args = [form for a in e.args if (form := _smooth_form(a)) is not None]  # type: ignore[arg-type]
+    if len(args) < len(e.args) or not _keeps_smooth(e):
+        return None
+    form = e.func(*args)
+    assert isinstance(form, sp.Expr)
+    return form
+
+
+def _keeps_smooth(e: sp.Expr) -> bool:
+    """The last operation of e is smooth at the value that its arguments have at the origin."""
     if isinstance(e, (sp.Add, sp.Mul, *_ENTIRE)):
         return True
+    inside = _at_origin(e.args[0])  # type: ignore[arg-type]
     if isinstance(e, sp.log):
-        return _sign(at_origin(e.args[0])) == 1
+        return _sign(inside) == 1
     if isinstance(e, sp.tan):
-        return _sign(at_origin(sp.cos(e.args[0]))) is not None
+        return _sign(sp.cos(inside)) is not None
     if isinstance(e, (sp.asin, sp.acos)):
-        return _sign(at_origin(1 - e.args[0] ** 2)) == 1  # type: ignore[operator]
-    if isinstance(e, sp.Pow) and e.exp.is_number:
-        if e.exp.is_Integer and e.exp.is_nonnegative:
-            return True
-        sign = _sign(at_origin(e.base))
-        return sign == 1 or (sign == -1 and e.exp.is_Integer is True)
-    return isinstance(e, sp.Pow) and _sign(at_origin(e.base)) == 1
+        return _sign(1 - inside**2) == 1
+    if not isinstance(e, sp.Pow):
+        return False
+    if e.exp.is_Integer:
+        return e.exp.is_nonnegative or _sign(inside) is not None
+    return _sign(inside) == 1
 
 
-def _without_smooth_corners(e: sp.Basic) -> sp.Expr | None:
-    """|u|^p u^k with p + k > 2 has continuous second derivatives although |u| has a corner: x^3 |x|, |x|^3. So have
-    sign(u) u^3, max(u, 0)^3 and |u| sign(u), which is u. What is left of the product e without those factors; None when e
-    has no such factor."""
-    powers = [f.as_base_exp() for f in sp.Mul.make_args(e)]  # type: ignore[arg-type]
+def _at_origin(e: sp.Expr) -> sp.Expr:
+    return at(e, 0, 0)
+
+
+def _away_from_the_corner(e: sp.Expr) -> sp.Expr | None:
+    """|u|, sign(u), max(u, v) or min(u, v) where u(0,0) != 0, or u(0,0) != v(0,0): near the origin it is u, -u, 1..."""
+    if isinstance(e, (sp.Abs, sp.sign)):
+        u = _smooth_form(e.args[0])  # type: ignore[arg-type]
+        side = None if u is None else _sign(_at_origin(u))
+        if u is None or side is None:
+            return None
+        return sp.Integer(side) if isinstance(e, sp.sign) else side * u
+    if len(e.args) != 2:
+        return None
+    first, second = (_smooth_form(a) for a in e.args)  # type: ignore[arg-type]
+    if first is None or second is None:
+        return None
+    side = _sign(_at_origin(first - second))
+    if side is None:
+        return None
+    return first if (side == 1) == isinstance(e, sp.Max) else second
+
+
+def _without_corners(e: sp.Expr) -> sp.Expr | None:
+    """The smooth form of a product with |u|, sign(u) or max(u, 0) where u is 0 at the origin; None when it has no such
+    factor, or they leave a corner.
+
+    |u|^p sign(u)^q u^k with p and q of the same parity is u^(p+k). With another parity and p + k > 2, as in |u|^3, it is 0
+    with its first and second derivatives wherever u is: so is the product at the origin, and 0 is its form there."""
+    powers = [f.as_base_exp() for f in sp.Mul.make_args(e)]
     for corner in dict.fromkeys(b for b, _ in powers if isinstance(b, (sp.Abs, sp.sign, sp.Max, sp.Min))):
         u = _which_corner(corner)
-        if u is None or not _smooth_by_construction(u):
+        smooth_u = None if u is None else _smooth_form(u)
+        if u is None or smooth_u is None or not _at_origin(smooth_u).is_zero:
             continue
         alike = (corner,) if isinstance(corner, (sp.Max, sp.Min)) else (sp.Abs(u), sp.sign(u), u)
         used = {b: p for b, p in powers if b in alike}
         if not all(p.is_positive and (p.is_Integer or isinstance(b, (sp.Abs, sp.Max))) for b, p in used.items()):
             continue
-        order = sum(p for b, p in used.items() if not isinstance(b, sp.sign))
+        order = sum((p for b, p in used.items() if not isinstance(b, sp.sign)), _ZERO)
         same_parity = u in alike and sp.Mod(used.get(sp.Abs(u), 0) - used.get(sp.sign(u), 0), 2) == 0
-        if order > 2 or (same_parity and order > 0):
-            return sp.Mul(*(b**p for b, p in powers if b not in used))
+        rest = _smooth_form(sp.Mul(*(b**p for b, p in powers if b not in used)))
+        if rest is None:
+            continue
+        if same_parity and order > 0:
+            return smooth_u**order * rest
+        if order > 2:
+            return _ZERO
     return None
 
 
@@ -103,43 +139,41 @@ def _sign(value: sp.Expr) -> int | None:
 
 
 def smooth(ctx: Ctx) -> tuple[VerdictStatus, str]:
-    """Leaves in the context the form of f that is smooth to the eye, for the partials computed after it."""
-    if not _smooth_by_construction(ctx.g):
-        # x**2*y/y and the like: the same function without the hole.
-        simpler = sp.cancel(ctx.g) if ctx.g.is_rational_function(X, Y) else ctx.g
-        if not _smooth_by_construction(simpler):
-            raise Undecided(
-                "No es pot garantir que $f$ sigui $\\mathcal{C}^2$ a prop de l'origen. Fes-la amb polinomis, $\\exp$, "
-                "$\\sin$, $\\cos$, $\\log$ o quocients amb el denominador no nul a l'origen."
-            )
-        ctx.g = simpler
-    value = sp.simplify(at_origin(ctx.g))
-    if compare(value, ctx.c) is False:
-        return (
-            "falla",
-            f"$f$ no és contínua: a prop de l'origen tendeix a ${tex(value)}$, però $f(0,0) = {tex(ctx.c)}$.",
-        )
-    if compare(value, ctx.c) is None:
-        raise Undecided("El verificador no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
+    _required_form(ctx)
     return "ok", "$f$ es fa amb operacions que mantenen contínues les segones derivades a prop de l'origen."
 
 
-def _require_smooth(ctx: Ctx) -> None:
-    status, detail = smooth(ctx)
-    if status != "ok":
-        raise BadFunction(detail)
+def _required_form(ctx: Ctx) -> sp.Expr:
+    """The smooth form of f, to differentiate at the origin. BadFunction when f is not continuous there."""
+    form = _smooth_form(ctx.g)
+    if form is None and ctx.g.is_rational_function(X, Y):  # x**2*y/y and the like: the same function without the hole
+        form = _smooth_form(sp.cancel(ctx.g))
+    if form is None:
+        raise Undecided(
+            "No es pot garantir que $f$ sigui $\\mathcal{C}^2$ a prop de l'origen. Fes-la amb polinomis, $\\exp$, "
+            "$\\sin$, $\\cos$, $\\log$ o quocients amb el denominador no nul a l'origen."
+        )
+    value = sp.simplify(_at_origin(form))
+    same = compare(value, ctx.c)
+    if same is None:
+        raise Undecided("El verificador no pot comparar el límit de $f$ a l'origen amb $f(0,0)$.")
+    if not same:
+        raise BadFunction(
+            f"$f$ no és contínua: a prop de l'origen tendeix a ${tex(value)}$, però $f(0,0) = {tex(ctx.c)}$."
+        )
+    return form
 
 
-def _partial(ctx: Ctx, *variables: sp.Symbol) -> sp.Expr:
-    value = sp.simplify(at_origin(sp.diff(ctx.g, *variables)))
+def _partial(form: sp.Expr, *variables: sp.Symbol) -> sp.Expr:
+    value = sp.simplify(_at_origin(sp.diff(form, *variables)))  # type: ignore[arg-type]
     if not value.is_real:
         raise Undecided("El verificador no ha pogut calcular les derivades a l'origen.")
     return value
 
 
 def _gradient(ctx: Ctx) -> tuple[sp.Expr, sp.Expr]:
-    _require_smooth(ctx)
-    fx, fy = _partial(ctx, X), _partial(ctx, Y)
+    form = _required_form(ctx)
+    fx, fy = _partial(form, X), _partial(form, Y)
     ctx.log(f"\\nabla f(0,0) = ({tex(fx)}, {tex(fy)}), \\quad \\nabla\\Phi(0,0) = (0, 1)")
     return fx, fy
 
@@ -173,7 +207,8 @@ def gradient_zero(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 
 def _hessian(ctx: Ctx) -> tuple[sp.Expr, sp.Expr, sp.Expr]:
-    fxx, fxy, fyy = _partial(ctx, X, X), _partial(ctx, X, Y), _partial(ctx, Y, Y)
+    form = _required_form(ctx)
+    fxx, fxy, fyy = _partial(form, X, X), _partial(form, X, Y), _partial(form, Y, Y)
     ctx.log(f"Hf(0,0) = \\begin{{pmatrix}}{tex(fxx)}&{tex(fxy)}\\\\{tex(fxy)}&{tex(fyy)}\\end{{pmatrix}}")
     return fxx, fxy, fyy
 
@@ -188,7 +223,6 @@ def _hessian_of_lagrangian(ctx: Ctx) -> tuple[sp.Expr, sp.Expr, sp.Expr]:
 
 
 def f_hessian_positive_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
-    _require_smooth(ctx)
     fxx, _, _ = _hessian(ctx)
     return (
         "ok" if not _is_zero(fxx) and _sign(sp.N(fxx, 30)) == 1 else "falla",
@@ -198,7 +232,6 @@ def f_hessian_positive_on_tangent(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 def f_hessian_semidefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
     """q >= 0 on the plane: both diagonal terms and the determinant are >= 0."""
-    _require_smooth(ctx)
     a, b, d = _hessian(ctx)
     det = sp.simplify(a * d - b**2)
     for name, value in (("f_{xx}(0,0)", a), ("f_{yy}(0,0)", d), ("\\det Hf(0,0)", det)):

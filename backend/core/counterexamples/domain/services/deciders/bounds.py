@@ -207,7 +207,7 @@ def _critical_points(on_line: sp.Expr, var: sp.Symbol) -> list[sp.Expr]:
 
 
 _BELOW_EVERY_CONSTANT = sp.Float("1e-30")
-_FAR_BELOW = sp.Rational(1, 10**200)
+_FAR_BELOW = sp.Rational(1, 10**100)
 _FIRST_RAY = (sp.Integer(2) * T, T)
 _RAYS: tuple[tuple[int, int], ...] = (*DIRECTIONS, (-1, 0), (0, -1), (-1, -1), (-1, 1), (3, 1), (1, 3), (-3, 2))
 _CURVE_FAMILY: tuple[tuple[int, int, int], ...] = tuple((p, c, s) for p in (2, 3) for c in (1, -1, 2) for s in (1, -1))

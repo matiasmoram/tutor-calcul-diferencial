@@ -42,6 +42,8 @@ def value_range(e: sp.Basic) -> Range:
         return (e, e) if isinstance(e, sp.Expr) and e.is_extended_real else _EVERYTHING
     if type(e) in _BOUNDED:
         return _BOUNDED[type(e)]
+    if e.is_Symbol:
+        return (_ZERO, sp.oo) if e.is_positive else _EVERYTHING
     if isinstance(e, sp.exp):
         lo, hi = value_range(e.args[0])
         return sp.exp(lo), sp.exp(hi)

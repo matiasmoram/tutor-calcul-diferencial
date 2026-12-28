@@ -103,6 +103,8 @@ NEAR_0_TRUE: list[Case] = [
     ("iterats_diferents", "x**2/(x**2+y**2)+sign(y)*Max(0,Abs(x)-1/5)", "0", {}),
     ("algun_iterat_no_existeix", "sign(y)*sign(Abs(x)-1/5)", "0", {}),
     ("iterats_iguals", "x*y*sign(x+y)", "0", {}),
+    ("iterats_iguals", "x*y*sign(x*y)", "0", {}),
+    ("iterats_iguals", "cbrt(x*y)/(1+x**2)", "0", {}),
 ]
 NEAR_0_FALSE: list[Case] = [
     ("algun_iterat_no_existeix", "sign(y)*Max(0,x**2-1/100)", "0", {}),
@@ -162,6 +164,18 @@ MANY_PARTS_FALSE: list[Case] = [
     ("continua", f"exp(-(y-x-x**2)**2/(x**2+y**2)**20)*cos({_LINES})", "0", bound("r")),
 ]
 
+# The sign of an oscillating factor that never reaches 0 needs no limit.
+OSCILLATING_TRUE: list[Case] = [
+    ("minim_condicionat", "(x**2+y**2)*(2+sin(1/(x**2+y**2)))", "0", {}),
+    ("minim_condicionat", "x**2*(2+cos(1/(x**2+y**2)))", "0", {}),
+    ("minim_condicionat", "x**4*(3+sin(1/(x**2+y**2)))", "0", {}),
+    ("no_extrem_condicionat", "x**3*(3+sin(1/(x**2+y**2)))", "0", {}),
+]
+OSCILLATING_FALSE: list[Case] = [
+    ("minim_condicionat", "(x**2+y**2)*(1+sin(1/(x**2+y**2)))", "0", {}),
+    ("minim_condicionat", "x**2*(1+2*cos(1/(x**2+y**2)))", "0", {}),
+]
+
 HOLDS = [
     *CORNERS_TRUE,
     *INFINITE_TRUE,
@@ -169,6 +183,7 @@ HOLDS = [
     *NEAR_0_TRUE,
     *AXIS_TRUE,
     *ZERO_BASE_TRUE,
+    *OSCILLATING_TRUE,
 ]
 DOES_NOT_HOLD = [
     *CORNERS_FALSE,
@@ -179,6 +194,7 @@ DOES_NOT_HOLD = [
     *SECTOR_FALSE,
     *SMALL_FALSE,
     *MANY_PARTS_FALSE,
+    *OSCILLATING_FALSE,
 ]
 
 
@@ -213,6 +229,12 @@ def test_a_power_that_may_be_defined_is_not_called_undefined() -> None:
     assert status("limit_no_existeix", f, **paths(("t", "t"), ("0", "t"))) != "falla"
 
 
+@pytest.mark.parametrize("function", ["Max(x,0)**3", "floor(x)", "Min(x,0)*x**2"])
+def test_a_side_on_which_f_is_constant_is_an_extremum_that_is_not_strict(function: str) -> None:
+    for kind in ("no_extrem_condicionat", "minim_condicionat", "maxim_condicionat"):
+        assert status(kind, function) == "falla", kind
+
+
 def test_the_sign_near_zero_is_that_of_the_leading_term() -> None:
     assert sign_near_zero(10**6 * T ** sp.Rational(13, 6) - T**2 / 100, T) == -1
     assert sign_near_zero(10**6 * T ** sp.Rational(9, 7) - T ** sp.Rational(6, 5) / 10**6, T) == -1
@@ -223,6 +245,13 @@ def test_a_limit_that_does_not_exist_has_no_value() -> None:
     for e in (1 / T, -1 / T, 1 / T**2, sp.sin(1 / T), sp.sign(T), sp.log(T**2)):
         found = limit(e, T)
         assert found.exists is not True and found.value is None, e
+
+
+def test_the_limit_of_an_exponential_is_read_from_its_exponent() -> None:
+    m = sp.Dummy("m", real=True)
+    assert limit(sp.exp(-((m * T - T**2) ** 2) / T**8), T).value == 0
+    assert limit(sp.exp(1 / T), T).exists is False
+    assert limit(sp.exp((m - 1) / T**2), T).exists is None
 
 
 def test_the_sides_are_compared_for_a_parameter_near_zero() -> None:

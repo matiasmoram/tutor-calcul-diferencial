@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import dataclass
+from functools import cache
 
 import sympy as sp
 
@@ -124,6 +125,8 @@ def _constant_near_zero(jump: sp.Expr) -> sp.Expr:
 def _limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit:
     if (exact := _rational_limit(expr, var, side)) is not None:
         return exact
+    if isinstance(expr, sp.exp) and (exact := _exponential(expr.args[0], var, side)) is not None:  # type: ignore[arg-type]
+        return exact
     if (value := _by_continuity(expr, var)) is not None:
         return Limit(True, sp.simplify(value))
     lim = _sympy_limit(expr, var, side)
@@ -163,9 +166,19 @@ def _rational_limit(expr: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
         return Limit(None)
     if order == 0:
         return Limit(True, coefficient)
-    sides = {_sign(coefficient * s**order) for s in signs(side)}
+    sides = {_sign(_generic(coefficient) * s**order) for s in signs(side)}
     sign = sides.pop()
     return Limit(False, towards=sign * sp.oo if sign and not sides else None)
+
+
+def _exponential(u: sp.Expr, var: sp.Symbol, side: str) -> Limit | None:
+    """The limit of exp(u) from that of a rational u; None when that one is not known."""
+    inside = _rational_limit(u, var, side)
+    if inside is None or (inside.value is None and inside.towards is None):
+        return None
+    if inside.value is not None:
+        return Limit(True, sp.simplify(sp.exp(inside.value)))
+    return Limit(True, sp.Integer(0)) if inside.towards == -sp.oo else Limit(False, towards=sp.oo)
 
 
 def _first_term(expr: sp.Expr, var: sp.Symbol) -> tuple[int, sp.Expr] | None:
@@ -205,7 +218,6 @@ _CONTINUOUS = (sp.Add, sp.Mul, sp.Abs, sp.sin, sp.cos, sp.exp, sp.atan, sp.sinh,
 def _by_continuity(expr: sp.Expr, var: sp.Symbol) -> sp.Expr | None:
     """The value at var = 0 of an expression continuous there, which is its limit; None when that is not clear. sympy
     gives sign(x) for |x - y|/(|x| + |y|) as y -> 0, which is 1. The other variables are generic, so not 0."""
-    generic = {s: sp.Dummy(str(s), real=True, nonzero=True) for s in expr.free_symbols - {var}}
 
     def continuous(e: sp.Basic) -> bool:
         if e.is_number or e.is_Symbol:
@@ -225,11 +237,23 @@ def _by_continuity(expr: sp.Expr, var: sp.Symbol) -> sp.Expr | None:
             )
         return False
 
-    named = expr.subs(list(generic.items()))
+    named = _generic(expr, var)
     if not continuous(named):
         return None
-    value = named.subs(var, 0).subs([(d, s) for s, d in generic.items()])
+    value = named.subs(var, 0).subs([(_nonzero(s), s) for s in expr.free_symbols - {var}])
     return value if isinstance(value, sp.Expr) and not value.has(sp.nan, sp.zoo, sp.oo, -sp.oo) else None
+
+
+def _generic(expr: sp.Expr, var: sp.Symbol | None = None) -> sp.Expr:
+    """expr with every variable but var known not to be 0."""
+    named = expr.subs([(s, _nonzero(s)) for s in expr.free_symbols - {var}])
+    assert isinstance(named, sp.Expr)
+    return named
+
+
+@cache
+def _nonzero(s: sp.Basic) -> sp.Basic:
+    return s if s.is_positive else sp.Dummy(str(s), real=True, nonzero=True)
 
 
 def _rewritten(expr: sp.Expr) -> list[sp.Expr]:
@@ -259,22 +283,27 @@ def sign_near_zero(e: sp.Expr, t: sp.Symbol) -> int | None:
     # t = s^6 covers the same points, and makes sqrt(t) and cbrt(t) powers of s.
     in_s = sp.powdenest(sp.sympify(_without_jumps(e.subs(t, _T)).subs(_T, _S**6)))
     assert isinstance(in_s, sp.Expr)
-    if in_s.is_positive:
-        return 1
-    if in_s.is_negative:
-        return -1
     if in_s.is_zero or sp.simplify(in_s) == 0:
         return 0
-    lowest, highest = value_range(in_s)
-    if lowest.is_positive:
-        return 1
-    if highest.is_negative:
-        return -1
+    if (sign := sign_by_shape(in_s)) is not None:
+        return sign
     if (lowest_power := _lowest_power(in_s)) is not None:
         return _sign_of_coefficient(lowest_power)
     if (term := _first_term(in_s, _S)) is not None:
         return _sign_of_coefficient(term[1])
     return _sign_from_a_limit(in_s)
+
+
+def sign_by_shape(e: sp.Expr) -> int | None:
+    """The sign of e, in positive variables, when its factors show it: t^2 (2 + sin(1/t)) is positive, and has no limit
+    over t^2."""
+    if isinstance(e, sp.Mul):
+        factors = [sign_by_shape(a) for a in e.args]  # type: ignore[arg-type]
+        return None if None in factors else math.prod(s for s in factors if s is not None)
+    lowest, highest = value_range(e)
+    if e.is_positive or lowest.is_extended_positive:
+        return 1
+    return -1 if e.is_negative or highest.is_extended_negative else None
 
 
 def _sign_of_coefficient(c: sp.Expr) -> int | None:

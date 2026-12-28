@@ -6,7 +6,7 @@ from itertools import combinations
 import sympy as sp
 
 from core.counterexamples.domain.services.deciders.context import BadCertificate, T, Undecided, at
-from core.counterexamples.domain.services.deciders.one_variable import SMALL, limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.one_variable import SMALL, Limit, limit, sign_near_zero
 
 
 def derivative(g: sp.Expr, variable: sp.Symbol) -> sp.Expr:
@@ -57,35 +57,35 @@ def check_every_small_value(
     a jump is crossed: Undecided unless there are none of them near 0."""
     for e in g.atoms(*kinds):
         for side in (1, -1):
-            if not all(_same_near_zero(u) for u in _crossings(e.subs(outer_var, side * SMALL), inner_var)):
+            limits = (limit(u.subs(outer_var, side * SMALL), inner_var) for u in _crossings(e))
+            if not all(_same_near_zero(u, isinstance(e, sp.floor)) for u in limits):
                 raise Undecided(
                     f"El verificador no pot decidir on fa salts o angles ${sp.latex(e)}$ a prop dels eixos, i no pot fer "
                     "el límit en una variable per a cada valor de l'altra."
                 )
 
 
-def _crossings(e: sp.Basic, inner_var: sp.Symbol) -> Iterator[sp.Expr | None]:
-    """What must keep its sign, or be 0 always, as SMALL changes; None for what has no limit in the inner variable."""
+def _crossings(e: sp.Basic) -> list[sp.Expr]:
+    """What is 0, or for a floor an integer, where e has a corner or a jump."""
     args = [a for a in e.args if isinstance(a, sp.Expr)]
     if isinstance(e, sp.Pow):
-        args = [] if e.exp.is_Integer else args[:1]
+        return [] if e.exp.is_Integer else args[:1]
     if isinstance(e, (sp.asin, sp.acos)):
-        args = [1 - args[0] ** 2]
+        return [1 - args[0] ** 2]
     if isinstance(e, (sp.Max, sp.Min)):
-        args = [a - b for a, b in combinations(args, 2)]
-    for u in args:
-        settled = limit(u, inner_var)
-        if settled.towards is not None:
-            continue
-        if settled.value is None or not isinstance(e, sp.floor) or not settled.value.has(SMALL):
-            yield settled.value
-            continue
-        end = limit(settled.value, SMALL, "+").value
-        if end is None or end.is_integer is None:
-            yield None
-        elif end.is_integer:
-            yield settled.value - end
+        return [a - b for a, b in combinations(args, 2)]
+    return args
 
 
-def _same_near_zero(u: sp.Expr | None) -> bool:
-    return u is not None and (SMALL not in u.free_symbols or sign_near_zero(u, SMALL) is not None)
+def _same_near_zero(u: Limit, whole: bool) -> bool:
+    """The value of u keeps its sign (or, for a floor, stays between two integers) as SMALL changes, or does not move."""
+    if u.value is None:
+        return u.towards is not None
+    if SMALL not in u.value.free_symbols:
+        return True
+    if not whole:
+        return sign_near_zero(u.value, SMALL) is not None
+    end = limit(u.value, SMALL, "+").value
+    if end is None or end.is_integer is None:
+        return False
+    return not end.is_integer or sign_near_zero(u.value - end, SMALL) is not None

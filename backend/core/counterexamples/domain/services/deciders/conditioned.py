@@ -19,7 +19,7 @@ from core.counterexamples.domain.services.deciders.context import (
     parse_expression,
     tex,
 )
-from core.counterexamples.domain.services.deciders.one_variable import compare, limit, sign_near_zero
+from core.counterexamples.domain.services.deciders.one_variable import compare, limit, sign_by_shape, sign_near_zero
 from core.counterexamples.domain.services.deciders.paths import paths
 from core.counterexamples.domain.values.properties import VARIETY
 from core.counterexamples.domain.values.verdict import VerdictStatus
@@ -27,6 +27,8 @@ from core.counterexamples.domain.values.verdict import VerdictStatus
 MAX_ORDER = 12
 _ENTIRE = (sp.exp, sp.sin, sp.cos, sp.sinh, sp.cosh, sp.tanh, sp.atan)
 _ZERO = sp.Integer(0)
+_AFTER = sp.Dummy("t", positive=True)
+_RELATION = {1: ">", -1: "<", 0: "="}
 
 
 def _smooth_form(e: sp.Expr) -> sp.Expr | None:
@@ -259,7 +261,7 @@ def lagrangian_indefinite(ctx: Ctx) -> tuple[VerdictStatus, str]:
 
 
 def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
-    """The signs of phi(t) for t -> 0- and t -> 0+, by its first nonzero coefficient; None if phi is identically 0."""
+    """The signs of phi(t) for t -> 0- and t -> 0+, 0 on a side where phi is 0; None if phi is identically 0."""
     if sp.simplify(phi) == 0:
         ctx.log(f"{name} = 0")
         return None
@@ -270,6 +272,10 @@ def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
         sign = _sign(lowest)
         if sign is not None:
             return sign * (-1) ** order, sign
+    on_each_side = phi.subs(T, -_AFTER), phi.subs(T, _AFTER)
+    before, after = (sign_by_shape(side) for side in on_each_side)  # type: ignore[arg-type]
+    if before is not None and after is not None:
+        return before, after
     for order in range(1, MAX_ORDER + 1):
         right = _coefficient(phi, order, "+")
         if right is None:
@@ -282,8 +288,8 @@ def _sides(ctx: Ctx, phi: sp.Expr, name: str) -> tuple[int, int] | None:
             break
         ctx.log(f"\\lim_{{t\\to0}} \\frac{{{name}}}{{t^{{{order}}}}} = {tex(right)}")
         return before * (-1) ** order, after
-    before, after = sign_near_zero(phi.subs(T, -T), T), sign_near_zero(phi, T)  # type: ignore[arg-type]
-    if before and after:
+    before, after = (sign_near_zero(side, _AFTER) for side in on_each_side)  # type: ignore[arg-type]
+    if before is not None and after is not None:
         return before, after
     raise Undecided("El verificador no ha pogut trobar el signe a prop de l'origen.")
 
@@ -302,10 +308,9 @@ def _strict(ctx: Ctx, wanted: int, name: str) -> tuple[VerdictStatus, str]:
     sides = _on_variety(ctx)
     if sides is None:
         return "falla", "$f$ és constant sobre $M$: l'extrem no és estricte."
-    relation = {1: ">", -1: "<"}
     if sides == (wanted, wanted):
-        return "ok", f"Sobre $M$, $f(t,t^2){relation[wanted]}f(0,0)$ per a $t\\ne0$ petit: és un {name}."
-    found = " i ".join(f"$f(t,t^2){relation[s]}f(0,0)$ per a $t{side}0$" for s, side in zip(sides, "<>", strict=True))
+        return "ok", f"Sobre $M$, $f(t,t^2){_RELATION[wanted]}f(0,0)$ per a $t\\ne0$ petit: és un {name}."
+    found = " i ".join(f"$f(t,t^2){_RELATION[s]}f(0,0)$ per a $t{side}0$" for s, side in zip(sides, "<>", strict=True))
     return "falla", f"Sobre $M$, a prop de l'origen, {found}."
 
 
@@ -321,8 +326,12 @@ def no_conditioned_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
     sides = _on_variety(ctx)
     if sides is None:
         return "falla", "$f$ és constant sobre $M$, i l'origen n'és un màxim i un mínim (no estrictes)."
-    if sides[0] == sides[1]:
-        return "falla", f"L'origen és un {'mínim' if sides[0] > 0 else 'màxim'} local de $f$ condicionat a $M$."
+    if set(sides) != {1, -1}:
+        not_strict = " (no estricte)" if 0 in sides else ""
+        return (
+            "falla",
+            f"L'origen és un {'mínim' if sum(sides) > 0 else 'màxim'} local de $f$ condicionat a $M${not_strict}.",
+        )
     return "ok", "Sobre $M$, $f-f(0,0)$ canvia de signe a l'origen."
 
 
@@ -342,7 +351,7 @@ def no_free_extremum(ctx: Ctx) -> tuple[VerdictStatus, str]:
             raise BadCertificate(f"No s'ha pogut trobar el signe de $f-f(0,0)$ pel camí {i}.") from e
         if sides is not None:
             signs.add(sides[1])
-    if signs == {1, -1}:
+    if signs >= {1, -1}:
         return "ok", "Tan a prop de l'origen com es vulgui hi ha valors de $f$ més grans i més petits que $f(0,0)$."
     return "indeterminat", (
         "Cal un camí on $f>f(0,0)$ i un altre on $f<f(0,0)$, tots dos per a $t>0$ petit. Els camins donats no ho proven."

@@ -7,7 +7,8 @@
    perPracticar()  under a result of the notes: what there is about it
 
    The server decides what there is to say (core/connections): it comes with the reply that corrects or closes something, so
-   the page has nothing to show before time. Shares el(), math() and theoryButton() with app.js, nomMapa() with mapa.js, and
+   the page has nothing to show before time. What is already done in this tab only the page knows (acabat() in app.js), and
+   it leaves it out. Shares el(), math() and theoryButton() with app.js, nomMapa() with mapa.js, and
    entradaCitada(), linkCitations(), nomExercici() and llegeixUnCop() with cites.js. */
 
 /* ---------- words ---------- */
@@ -27,12 +28,13 @@ const MOTIUS = {
   tema: "Per fer-ho servir en problemes.",
   fi_del_tema: "Has arribat al final de la llista: repassa tot el tema.",
 };
-const CAUSES = { ha_fallat: "T'ha fallat", es_recolza: "El pas on no has vist l'error es recolza en", mateix_resultat: "També és sobre" };
-const TRAMPES = {
+const CAUSES = { ha_fallat: "Has ensopegat amb", es_recolza: "El pas on no has vist l'error es recolza en", mateix_resultat: "També és sobre" };
+const COM_CONTRADIU = {
   reciproc: "L'afirmació en diu el recíproc.",
-  hipotesi_eliminada: "A l'afirmació li falta una hipòtesi.",
-  conclusio_mes_forta: "L'afirmació en conclou massa.",
+  hipotesi: "A l'afirmació li falta una hipòtesi.",
+  massa: "L'afirmació en conclou massa.",
   quantificadors: "L'afirmació en canvia els quantificadors.",
+  fora: "L'afirmació el porta on no val.",
 };
 
 function ambArticle(etiqueta) {
@@ -66,6 +68,24 @@ function titolDelPas({ activitat, id, motiu, titol }, it) {
   return `${PASSOS[activitat].nom}: ${titol || nomMapa(it)}`;
 }
 
+/* ---------- what is done ---------- */
+
+const PASSOS_MAX = 2;
+// The mark of a finished work: of an exercise, its id, as the tutor keeps it.
+const clauFeta = (activitat, id) => (activitat === "exercicis" ? id : `${activitat}/${id}`);
+
+function triaPassos(passos, fet) {
+  // The first ones that are not done, each to a different activity: [{ activitat, id… }].
+  const tria = new Map();
+  for (const p of passos) if (!fet(p) && !tria.has(p.activitat)) tria.set(p.activitat, p);
+  return [...tria.values()].slice(0, PASSOS_MAX);
+}
+
+function pasFet({ activitat, id }) {
+  // Finished in this tab; and a challenge, also if its solution has been on screen.
+  return acabat(clauFeta(activitat, id)) || (activitat === "contraexemples" && acabat(`resolt/${id}`));
+}
+
 /* ---------- the pieces ---------- */
 
 function xipsTeoria(text, items, final = "") {
@@ -82,8 +102,12 @@ function repassa(id, per) {
   return xipsTeoria("Repassa:", resultats([id]), per);
 }
 
-function iAra(passos) {
-  const files = (passos || []).map((p) => ({ p, it: p.resultat && entradaCitada(p.resultat) })).filter(({ p, it }) => it || !p.resultat);
+function iAra(seguir, activitat, id) {
+  // `activitat` and `id`: what has just been finished, that from now on is done.
+  if (!seguir) return null;
+  desaAcabat(clauFeta(activitat, id));
+  for (const repte of seguir.resolts) desaAcabat(`resolt/${repte}`);
+  const files = triaPassos(seguir.passos, pasFet).map((p) => ({ p, it: p.resultat && entradaCitada(p.resultat) })).filter(({ p, it }) => it || !p.resultat);
   if (!files.length) return null;
   return el("section", { class: "i-ara" }, el("h2", { text: "I ara?" }),
     el("ul", {}, ...files.map(({ p, it }, i) => el("li", {},
@@ -101,7 +125,7 @@ function perPracticar(id, { exercicis = true } = {}) {
       ...practicaPeces(r.demostracions, "ordena", "Ordena la demostració", (n) => `Ordena la demostració (${n})`),
       ...practicaPeces(r.reptes, "contraexemples", "1 contraexemple", (n) => `${n} contraexemples`),
       exercicis && r.exercicis.length && enllacPractica(`#/teoria/mapa/${id}`, r.exercicis.length === 1 ? "1 exercici" : `${r.exercicis.length} exercicis`),
-    ].filter(Boolean);
+    ].filter((x) => x && x.getAttribute("href") !== location.hash);  // not the page it is on
     if (!coses.length) return;
     node.append(el("div", { class: "xips" }, el("span", { class: "xips-text", text: "Per practicar-ho:" }), ...coses));
     node.classList.remove("hidden");
@@ -114,8 +138,9 @@ function enllacPractica(href, text) {
   return math(el("a", { href, text, ...(document.body.classList.contains("workspace") ? { target: "_blank" } : {}) }));
 }
 
-function practicaPeces(peces, activitat, una, moltes) {
-  // One, with its link. More, a button that shows their names in the line below.
+function practicaPeces(totes, activitat, una, moltes) {
+  // One, with its link. More, a button that shows their names in the line below. Not the one of the page it is on.
+  const peces = totes.filter((p) => adrecaDe(activitat, p.id) !== location.hash);
   if (peces.length < 2) return peces.map((p) => enllacPractica(adrecaDe(activitat, p.id), una));
   const noms = el("ul", { class: "practica-noms hidden" }, ...peces.map((p) => el("li", {}, enllacPractica(adrecaDe(activitat, p.id), p.titol))));
   const boto = el("button", { type: "button", class: "link-btn", "aria-expanded": "false", text: moltes(peces.length) });

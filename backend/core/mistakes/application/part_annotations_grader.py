@@ -31,6 +31,7 @@ from core.mistakes.domain.services.grading import (
 )
 from core.mistakes.domain.services.sources import source_of
 from core.mistakes.domain.services.step_theory import step_theory
+from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_source import ProblemSource, TheorySource
 from core.shared.domain.clock import Clock
 from core.shared.domain.ids import SessionId, TheoryItemId
@@ -41,6 +42,7 @@ from core.shared.llm.call_scope import call_scope
 class DocumentReview(BaseModel):
     """Where the student missed the mistakes of a document, to say where to go next."""
 
+    document_id: MistakeExerciseId
     source_id: SourceId
     missed_statement: bool  # theory only
     missed_steps: bool
@@ -96,6 +98,7 @@ def part_outcome(
 
     missed = [g.part for g in session.part_gradings if not g.grading.found]
     review = DocumentReview(
+        document_id=document.id,
         source_id=session.source_id,
         missed_statement=isinstance(source, TheorySource) and 1 in missed,
         missed_steps=any(part > 1 or isinstance(source, ProblemSource) for part in missed),

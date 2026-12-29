@@ -166,7 +166,7 @@ function ceRender() {
         el("section", { class: "ce-form" }, funcio, el("p", { class: "ce-error", id: "ce-error", role: "alert" }), sintaxi),
         el("div", { class: "ce-props" }, ...props),
         res ? ceResum(res) : null,
-        iAra(res?.passos),
+        iAra(res?.seguir, "contraexemples", r.id),
         pista,
         ceExemple(res?.exemple || r.exemple, !!res?.superat))),
     el("div", { class: "ce-bar" }, el("div", { class: "work-col ce-bar-in" }, comprova, el("span", { class: "ce-status", id: "ce-status", role: "status" }))));

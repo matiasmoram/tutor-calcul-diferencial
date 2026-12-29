@@ -55,8 +55,8 @@ async def check_order(
     """Marks the lines sent, finished or not. Sent one at a time, they tell which ones are wrong: a few requests are
     enough, and that is fine, because nothing is graded or kept. The rate limit only bounds the load on the server."""
     checked = await checker.check(OrderCheckerInput(proof_id=proof_id_of(proof_id), order=body.ordre))
-    steps = (await finder.now()).after_proof(proof_id) if checked.mark.outcome == "completa" else []
-    return CheckedOrderResponse.from_entity(checked, steps)
+    onward = (await finder.now()).after_proof(proof_id) if checked.mark.outcome == "completa" else None
+    return CheckedOrderResponse.from_entity(checked, onward)
 
 
 @router.post("/api/ordena/{proof_id}/preguntes/{number}", dependencies=[Depends(rate_limited)])

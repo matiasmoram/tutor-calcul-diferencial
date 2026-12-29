@@ -64,5 +64,5 @@ async def check_submission(
     result = await grader.grade(
         SubmissionGraderInput(spec_id=spec_id_of(spec_id), submission=body.to_domain(), reveal_example=professor)
     )
-    steps = (await finder.now()).after_challenge(spec_id) if result.passed else []
-    return SubmissionResponse.from_entity(result, course, steps)
+    onward = (await finder.now()).after_challenge(spec_id) if result.passed else None
+    return SubmissionResponse.from_entity(result, course, onward)

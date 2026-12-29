@@ -2,9 +2,9 @@
 
 from pydantic import BaseModel
 
-from core.connections.domain.entities.material import Piece, Practice
+from core.connections.domain.entities.broken_results import BrokenResult
+from core.connections.domain.entities.material import Onward, Piece, Practice
 from core.connections.domain.values.next_step import Activity, NextStep, Reason
-from core.course.domain.services.sheet_mistakes import BrokenResult
 
 
 class PieceResponse(BaseModel):
@@ -48,6 +48,18 @@ class NextStepResponse(BaseModel):
     @classmethod
     def from_entity(cls, s: NextStep) -> "NextStepResponse":
         return cls(activitat=s.activity, id=s.id, motiu=s.reason, resultat=s.item, titol=s.title)
+
+
+class OnwardResponse(BaseModel):
+    """Where to go next: the page leaves out what the student has done and shows the first ones. `resolts`: the challenges
+    whose solution has just been on screen, for the page to leave them out from now on."""
+
+    passos: list[NextStepResponse]
+    resolts: list[str]
+
+    @classmethod
+    def from_entity(cls, onward: Onward) -> "OnwardResponse":
+        return cls(passos=[NextStepResponse.from_entity(s) for s in onward.steps], resolts=onward.solved)
 
 
 class BrokenResultResponse(BaseModel):

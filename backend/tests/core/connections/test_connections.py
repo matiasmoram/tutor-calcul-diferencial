@@ -1,8 +1,5 @@
-import pytest
-
-from core.connections.domain.entities.material import Material, Piece
-from core.connections.domain.services.connections import MAX_STEPS, Connections
-from core.connections.domain.values.next_step import NextStep
+from core.connections.domain.entities.material import Material, Onward, Piece, ShownSolutions
+from core.connections.domain.services.connections import Connections
 from core.course.domain.services.course_map import CourseMap
 from core.course.infra.graph_files import GRAPH_FILE, load_graph
 from core.shared.domain.ids import TheoryItemId
@@ -12,10 +9,12 @@ from tests.fixtures.course import authored_course
 COURSE = authored_course()
 COURSE_MAP = CourseMap(COURSE, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE))
 SCHWARZ, WEIERSTRASS = TheoryItemId("T5.6"), TheoryItemId("T2.23")
-CHALLENGE = Piece(id="schwarz-trencat", title="Creuades diferents", items=[TheoryItemId("T5.3"), SCHWARZ])
-OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", items=[SCHWARZ])
+CHALLENGE = Piece(id="schwarz-trencat", title="Creuades diferents", items=[TheoryItemId("T3.31"), SCHWARZ])
+OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", items=[TheoryItemId("T3.8"), SCHWARZ])
 PROOF = Piece(id="weierstrass", title="El màxim", items=[WEIERSTRASS])
 OTHER_PROOF = Piece(id="weierstrass-minim", title="El mínim", items=[WEIERSTRASS])
+# What these tests finish, that shows no solution of a challenge.
+CLEAN = ("doc", "quiz", "t2-4c", CHALLENGE.id, PROOF.id)
 
 
 def _connections(
@@ -23,15 +22,20 @@ def _connections(
     quizzes: tuple[str, ...] = (),
     proofs: tuple[Piece, ...] = (),
     challenges: tuple[Piece, ...] = (),
+    solved: dict[str, list[str]] | None = None,
 ) -> Connections:
     material = Material(
-        documents=frozenset(documents), quizzes=frozenset(quizzes), proofs=proofs, challenges=challenges
+        documents=frozenset(documents),
+        quizzes=frozenset(quizzes),
+        proofs=proofs,
+        challenges=challenges,
+        shown=ShownSolutions(solved=dict.fromkeys(CLEAN, []) | (solved or {})),
     )
     return Connections(COURSE, COURSE_MAP, material)
 
 
-def _where(steps: list[NextStep]) -> list[tuple[str, str, str]]:
-    return [(s.activity, s.id, s.reason) for s in steps]
+def _first(onward: Onward, n: int = 2) -> list[tuple[str, str, str]]:
+    return [(s.activity, s.id, s.reason) for s in onward.steps[:n]]
 
 
 def test_what_there_is_about_a_result() -> None:
@@ -47,72 +51,68 @@ def test_the_exercises_about_a_result_never_include_one_it_solves() -> None:
     assert "t2-15a" in _connections().about(TheoryItemId("T1.24")).exercises
 
 
-def test_after_an_exercise_its_document_and_what_they_failed_on() -> None:
-    all_ready = _connections(("t5-1", "T5.6"), ("T5.6",), (), (CHALLENGE,))
-    assert _where(all_ready.after_exercise("t2-4c", [SCHWARZ])) == [
+def test_after_an_exercise_its_document_what_they_stumbled_on_and_the_next_one() -> None:
+    everything = _connections(("t2-4c", "T5.6"), ("T5.6",), (), (CHALLENGE,)).after_exercise("t2-4c", [SCHWARZ])
+    assert _first(everything, 5) == [
+        ("errades", "t2-4c", "mateix_exercici"),
         ("afirmacions", "T5.6", "ha_fallat"),
-        ("exercicis", "t2-4d", "seguent"),
-    ]
-    assert _where(_connections(("t2-4c",)).after_exercise("t2-4c", [])) == [
-        ("errades", "t2-4c", "mateix_exercici"),
-        ("exercicis", "t2-4d", "seguent"),
-    ]
-    with_both = _connections(("t2-4c",), (), (), (CHALLENGE,)).after_exercise("t2-4c", [SCHWARZ])
-    assert _where(with_both) == [
-        ("errades", "t2-4c", "mateix_exercici"),
         ("contraexemples", "schwarz-trencat", "ha_fallat"),
+        ("errades", "T5.6", "ha_fallat"),
+        ("exercicis", "t2-4d", "seguent"),
     ]
-    assert with_both[1].item == SCHWARZ and with_both[1].title == "Creuades diferents"
+    assert everything.steps[2].item == SCHWARZ and everything.steps[2].title == "Creuades diferents"
+    assert _first(_connections().after_exercise("t2-4c", [])) == [
+        ("exercicis", "t2-4d", "seguent"),
+        ("exercicis", "t2-4e", "seguent"),
+    ]
 
 
 def test_after_the_last_exercise_of_a_sheet_the_quiz_of_the_topic() -> None:
     last = COURSE.sheet("tema-2").exercise_ids[-1]
-    assert _where(_connections((), ("tema-2",)).after_exercise(last, [])) == [("afirmacions", "tema-2", "fi_del_tema")]
-    assert _connections().after_exercise(last, []) == []
-
-
-def test_a_result_with_nothing_else_leads_to_the_exercises_of_its_topic() -> None:
-    lonely = Piece(id="p", title="P", items=[TheoryItemId("T6.15")])
-    assert _where(_connections((), (), (lonely,)).after_proof("p")) == [("exercicis", "tema-6", "tema")]
+    assert _first(_connections((), ("tema-2",)).after_exercise(last, [])) == [("afirmacions", "tema-2", "fi_del_tema")]
 
 
 def test_after_the_document_of_an_exercise_it_is_the_students_turn() -> None:
     connections = _connections(("t2-4c",), ("T2.10",))
-    assert _where(connections.after_exercise_document("t2-4c", [])) == [("exercicis", "t2-4c", "fes_lo")]
-    assert _where(connections.after_exercise_document("t2-4c", [TheoryItemId("T2.10")])) == [
+    assert _first(connections.after_exercise_document("doc", "t2-4c", [TheoryItemId("T2.10")])) == [
         ("exercicis", "t2-4c", "fes_lo"),
         ("afirmacions", "T2.10", "es_recolza"),
     ]
 
 
 def test_after_the_document_of_a_result_the_order_depends_on_what_was_missed() -> None:
-    connections = _connections(("T5.6",), ("T5.6",), (Piece(id="p", title="P", items=[SCHWARZ]),), (CHALLENGE,))
-    missed = connections.after_result_document(SCHWARZ, missed_statement=True, missed_proof=False)
-    assert _where(missed) == [("contraexemples", CHALLENGE.id, "ha_fallat"), ("afirmacions", "T5.6", "ha_fallat")]
-    proof = connections.after_result_document(SCHWARZ, missed_statement=False, missed_proof=True)
-    assert _where(proof) == [("ordena", "p", "ha_fallat"), ("afirmacions", "T5.6", "ha_fallat")]
-    found = connections.after_result_document(SCHWARZ, missed_statement=False, missed_proof=False)
-    assert _where(found) == [("ordena", "p", "mateix_resultat"), ("afirmacions", "T5.6", "mateix_resultat")]
+    proof = Piece(id="p", title="P", items=[SCHWARZ])
+    connections = _connections(("T5.6",), ("T5.6",), (proof,), (CHALLENGE,))
+
+    def after(statement: bool, in_proof: bool) -> list[tuple[str, str, str]]:
+        onward = connections.after_result_document(
+            "doc", SCHWARZ, missed_statement=statement, missed_proof=in_proof
+        )
+        return _first(onward)
+
+    assert after(True, False) == [("contraexemples", CHALLENGE.id, "ha_fallat"), ("afirmacions", "T5.6", "ha_fallat")]
+    assert after(False, True) == [("ordena", "p", "ha_fallat"), ("afirmacions", "T5.6", "ha_fallat")]
+    assert after(False, False) == [("ordena", "p", "mateix_resultat"), ("afirmacions", "T5.6", "mateix_resultat")]
 
 
 def test_after_a_quiz_what_was_failed_goes_first() -> None:
     connections = _connections(("T2.23", "T5.6"), ("T2.23", "T5.6", "tema-5"), (PROOF,), (CHALLENGE,))
-    assert _where(connections.after_quiz("tema-5", [SCHWARZ, WEIERSTRASS])) == [
+    assert _first(connections.after_quiz("quiz", "tema-5", [SCHWARZ, WEIERSTRASS])) == [
         ("contraexemples", CHALLENGE.id, "ha_fallat"),
         ("errades", "T2.23", "ha_fallat"),
     ]
-    assert connections.after_quiz("tema-5", [SCHWARZ, WEIERSTRASS, WEIERSTRASS])[0].item == WEIERSTRASS
-    assert connections.after_quiz("T5.6", [WEIERSTRASS, WEIERSTRASS, SCHWARZ])[0].item == SCHWARZ
-    assert _where(connections.after_quiz("T2.23", [])) == [
+    assert connections.after_quiz("quiz", "tema-5", [SCHWARZ, WEIERSTRASS, WEIERSTRASS]).steps[0].item == WEIERSTRASS
+    assert connections.after_quiz("quiz", "T5.6", [WEIERSTRASS, WEIERSTRASS, SCHWARZ]).steps[0].item == SCHWARZ
+    assert _first(connections.after_quiz("quiz", "T2.23", [])) == [
         ("errades", "T2.23", "mateix_resultat"),
         ("ordena", "weierstrass", "mateix_resultat"),
     ]
-    assert _where(connections.after_quiz("tema-5", [])) == [("exercicis", "tema-5", "tema")]
+    assert _first(connections.after_quiz("quiz", "tema-5", [])) == [("exercicis", "tema-5", "tema")]
 
 
-def test_after_a_challenge_its_theorem_and_another_challenge() -> None:
+def test_after_a_challenge_its_result_and_another_challenge() -> None:
     connections = _connections((), ("T5.6",), (), (CHALLENGE, OTHER_CHALLENGE))
-    assert _where(connections.after_challenge(CHALLENGE.id)) == [
+    assert _first(connections.after_challenge(CHALLENGE.id)) == [
         ("afirmacions", "T5.6", "mateix_resultat"),
         ("contraexemples", OTHER_CHALLENGE.id, "mateix_resultat"),
     ]
@@ -120,18 +120,30 @@ def test_after_a_challenge_its_theorem_and_another_challenge() -> None:
 
 def test_after_a_proof_the_other_half_and_the_same_proof_with_mistakes() -> None:
     connections = _connections(("T2.23",), (), (PROOF, OTHER_PROOF))
-    assert _where(connections.after_proof(PROOF.id)) == [
+    assert _first(connections.after_proof(PROOF.id)) == [
         ("ordena", OTHER_PROOF.id, "altra_part"),
         ("errades", "T2.23", "mateix_resultat"),
     ]
 
 
-@pytest.mark.parametrize("item", [i.id for i in COURSE.theory.values() if i.citable])
-def test_never_more_than_two_steps_nor_two_to_the_same_activity(item: TheoryItemId) -> None:
-    everything = _connections((item, "t2-4c"), (item, "tema-2"), (PROOF, OTHER_PROOF), (CHALLENGE, OTHER_CHALLENGE))
-    for steps in (
-        everything.after_exercise("t2-4c", [item, SCHWARZ]),
-        everything.after_result_document(item, missed_statement=True, missed_proof=True),
-        everything.after_quiz(item, [item, SCHWARZ, WEIERSTRASS]),
-    ):
-        assert len(steps) <= MAX_STEPS and len({s.activity for s in steps}) == len(steps)
+def test_a_challenge_solved_by_what_was_just_read_is_not_a_step() -> None:
+    both = (CHALLENGE, OTHER_CHALLENGE)
+    solved = {"quiz": [CHALLENGE.id], CHALLENGE.id: [OTHER_CHALLENGE.id]}
+    connections = _connections((), ("T5.6",), (), both, solved)
+    after_quiz = connections.after_quiz("quiz", "T5.6", [SCHWARZ])
+    assert _first(after_quiz, 1) == [("contraexemples", OTHER_CHALLENGE.id, "ha_fallat")]
+    assert after_quiz.solved == [CHALLENGE.id]  # and the page leaves it out from now on
+    assert "contraexemples" not in {s.activity for s in connections.after_challenge(CHALLENGE.id).steps}
+
+
+def test_nothing_is_known_of_a_new_document_so_it_may_solve_any_challenge() -> None:
+    onward = _connections((), (), (), (CHALLENGE,)).after_quiz("generated-now", "T5.6", [SCHWARZ])
+    assert "contraexemples" not in {s.activity for s in onward.steps} and onward.solved == [CHALLENGE.id]
+
+
+def test_an_exercise_that_only_names_a_result_does_not_practise_it() -> None:
+    item = TheoryItemId("T4.13")
+    steps = _connections().after_quiz("quiz", item, []).steps
+    offered = [s.id for s in steps if s.reason == "mateix_resultat"]
+    assert offered and all(COURSE.exercise(e).uses(item) for e in offered)
+    assert steps[-1].id == "tema-4" and steps[-1].reason == "tema"

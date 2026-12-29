@@ -350,7 +350,7 @@ function orTancament() {
       el("p", { text: "Ara tanca aquesta pàgina i escriu-la sencera en paper, sense mirar." }),
       el("p", { class: "muted" }, "Després, compara-la amb la dels ", el("a", { href: demo.apunts.pdf, target: "_blank", rel: "noopener", text: `apunts del Tema ${demo.apunts.tema}, pàg. ${demo.apunts.pagina}` }),
         ". La redacció d'aquí n'és una adaptació.")),
-    ...[iAra(resultat.passos)].filter(Boolean));
+    ...[iAra(resultat.seguir, "ordena", demo.id)].filter(Boolean));
   titol.focus({ preventScroll: true });
   titol.scrollIntoView({ block: "start" });
   orDiu("Demostració ordenada.");

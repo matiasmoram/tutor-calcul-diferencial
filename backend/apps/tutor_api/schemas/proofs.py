@@ -1,12 +1,10 @@
 """The JSON of "Ordena la demostració". What a student gets never says which lines do not belong nor what each line uses."""
 
-from collections.abc import Iterable
-
 from pydantic import BaseModel, Field
 
-from apps.tutor_api.schemas.connections import NextStepResponse
+from apps.tutor_api.schemas.connections import OnwardResponse
 from apps.tutor_api.schemas.course import TheoryIndexEntryResponse
-from core.connections.domain.values.next_step import NextStep
+from core.connections.domain.entities.material import Onward
 from core.course.domain.entities.course import Course
 from core.proofs.application.answer_checker import CheckedAnswer
 from core.proofs.application.order_checker import CheckedOrder
@@ -75,16 +73,16 @@ class CheckedOrderResponse(BaseModel):
     posicio: int | None  # of the first line that fails, from 0: the ones before it are right
     avis: str
     preguntes: list[QuestionResponse]  # only when the proof is complete
-    passos: list[NextStepResponse]  # the same
+    seguir: OnwardResponse | None  # the same
 
     @classmethod
-    def from_entity(cls, checked: CheckedOrder, steps: Iterable[NextStep]) -> "CheckedOrderResponse":
+    def from_entity(cls, checked: CheckedOrder, onward: Onward | None) -> "CheckedOrderResponse":
         return cls(
             resultat=checked.mark.outcome,
             posicio=checked.mark.position,
             avis=checked.mark.feedback,
             preguntes=[QuestionResponse.from_entity(q) for q in checked.questions],
-            passos=[NextStepResponse.from_entity(s) for s in steps],
+            seguir=OnwardResponse.from_entity(onward) if onward else None,
         )
 
 

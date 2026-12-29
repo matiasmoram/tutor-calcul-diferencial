@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
-from apps.tutor_api.schemas.connections import BrokenResultResponse, NextStepResponse
+from apps.tutor_api.schemas.connections import BrokenResultResponse, OnwardResponse
 from apps.tutor_api.schemas.course import ExerciseResponse, SheetSummaryResponse, TheoryItemResponse
 from apps.tutor_api.schemas.student_text import StudentText
 from core.connections.application.exercise_closer import Closing
@@ -45,7 +45,7 @@ class ProgressResponse(BaseModel):
     tancat: bool
     teoria: list[str]
     repassa: list[BrokenResultResponse]
-    passos: list[NextStepResponse]
+    seguir: OnwardResponse | None
 
     @classmethod
     def of(cls, ex: Exercise, state: SessionState, closing: Closing | None = None) -> "ProgressResponse":
@@ -58,7 +58,7 @@ class ProgressResponse(BaseModel):
             tancat=state.closed,
             teoria=list(used),
             repassa=[BrokenResultResponse.from_entity(b) for b in closing.broken] if closing else [],
-            passos=[NextStepResponse.from_entity(s) for s in closing.steps] if closing else [],
+            seguir=OnwardResponse.from_entity(closing.onward) if closing else None,
         )
 
 

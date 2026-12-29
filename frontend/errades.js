@@ -1074,7 +1074,7 @@ function renderResult() {
       el("tbody", {}, ...files.map(([nom, v, pista, nota]) => el("tr", {},
         el("th", { scope: "row", text: nom }), el("td", {}, v), el("td", { class: "muted", text: pista }), el("td", { class: "num", text: nota }))))),
     el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA }),
-    ...[iAra(r.passos)].filter(Boolean));
+    ...[iAra(r.seguir, "errades", (E.item || E.ex).id)].filter(Boolean));
 }
 
 function renderOriginal(orig) {

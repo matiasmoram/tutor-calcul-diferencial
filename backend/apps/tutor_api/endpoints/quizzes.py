@@ -159,11 +159,14 @@ async def resume_quiz(
     course: Course = Depends(get_course),
     resumer: QuizSessionResumer = Depends(_get_resumer),
     finder: ConnectionFinder = Depends(get_connection_finder),
+    state: AppState = Depends(get_state),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> ResumedQuizSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
     resumed = await resumer.resume(_session_id(session_id), requester)
-    return ResumedQuizSessionResponse.from_entity(resumed, course, await finder.now())
+    return ResumedQuizSessionResponse.from_entity(
+        resumed, course, await finder.now(), state.broken_results.in_quiz(resumed.quiz.id)
+    )
 
 
 @router.post("/api/afirmacions/sessions/{session_id}/pista/{statement_id}")
@@ -185,6 +188,7 @@ async def grade_answers(
     course: Course = Depends(get_course),
     grader: AnswersGrader = Depends(_get_grader),
     finder: ConnectionFinder = Depends(get_connection_finder),
+    state: AppState = Depends(get_state),
     config: Config = Depends(get_config),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> QuizGradingResponse:
@@ -194,7 +198,9 @@ async def grade_answers(
     with domain_errors("La correcció"):
         grading = await grader.grade(sid, AnswersGraderInput(answers=body.respostes), requester)
         quiz = await grader.quiz_of(sid, requester)
-    return QuizGradingResponse.from_entity(grading, quiz, course, await finder.now())
+    return QuizGradingResponse.from_entity(
+        grading, quiz, course, await finder.now(), state.broken_results.in_quiz(quiz.id)
+    )
 
 
 def _session_id(raw: str) -> SessionId:

@@ -2,7 +2,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, SerializerFunctionWrapHandler, field_validator, model_serializer
 
-from apps.tutor_api.schemas.connections import NextStepResponse
+from apps.tutor_api.schemas.connections import OnwardResponse
 from apps.tutor_api.schemas.course import (
     THEORY_PDF,
     ExerciseResponse,
@@ -13,8 +13,8 @@ from apps.tutor_api.schemas.course import (
     pdf_url,
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
+from core.connections.domain.entities.material import Onward
 from core.connections.domain.services.connections import Connections
-from core.connections.domain.values.next_step import NextStep
 from core.course.domain.entities.course import Course
 from core.mistakes.application.annotations_grader import AnnotationsGrading
 from core.mistakes.application.availability_lister import TopicTheoryResults
@@ -227,7 +227,7 @@ class PartedGradingResponse(BaseModel):
     parts: list[PartScoreResponse]
     resolucio: list[PartTextResponse]
     original: TheoryItemResponse | None = Field(default=None, exclude_if=omit_none)
-    passos: list[NextStepResponse]
+    seguir: OnwardResponse
 
 
 class PartGradingResponse(BaseModel):
@@ -261,7 +261,7 @@ class PartGradingResponse(BaseModel):
                 parts=[PartScoreResponse.from_entity(p) for p in outcome.final.parts],
                 resolucio=[PartTextResponse.from_entity(p) for p in outcome.resolution or []],
                 original=TheoryItemResponse.from_entity(outcome.original) if outcome.original else None,
-                passos=[NextStepResponse.from_entity(s) for s in _next_steps(outcome.review, connections)],
+                seguir=OnwardResponse.from_entity(_onward(outcome.review, connections)),
             )
         return cls(
             nota=g.score,
@@ -280,11 +280,11 @@ class PartGradingResponse(BaseModel):
         )
 
 
-def _next_steps(review: DocumentReview, connections: Connections) -> list[NextStep]:
+def _onward(review: DocumentReview, connections: Connections) -> Onward:
     if isinstance(review.source_id, ExerciseId):
-        return connections.after_exercise_document(review.source_id, review.missed_theory)
+        return connections.after_exercise_document(review.document_id, review.source_id, review.missed_theory)
     return connections.after_result_document(
-        review.source_id, missed_statement=review.missed_statement, missed_proof=review.missed_steps
+        review.document_id, review.source_id, missed_statement=review.missed_statement, missed_proof=review.missed_steps
     )
 
 

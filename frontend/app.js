@@ -1266,9 +1266,9 @@ function addMessage(rol, text, ...extra) {
 
 function tancament() {
   // Once the exercise is closed: what the student's mistakes broke, where to go next and, folded, what the solution rests on.
-  const { tancat, repassa: trencats, passos } = state.session.progres;
+  const { tancat, repassa: trencats, seguir } = state.session.progres;
   if (!tancat) return null;
-  const parts = [...trencats.map((t) => repassa(t.id, t.pregunta)), iAra(passos), teoriaDeLaSolucio()].filter(Boolean);
+  const parts = [...trencats.map((t) => repassa(t.id, t.pregunta)), iAra(seguir, "exercicis", state.session.exercici.id), teoriaDeLaSolucio()].filter(Boolean);
   return parts.length ? el("div", { class: "msg-map" }, ...parts) : null;
 }
 

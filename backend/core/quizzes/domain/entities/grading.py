@@ -83,9 +83,9 @@ class StatementGrading(BaseModel):
     )
 
     @property
-    def understood(self) -> bool:
-        """The verdict is right and so is the reason."""
-        return self.correct and self.justification == "correcta"
+    def failed(self) -> bool:
+        """The student answered and was wrong, in the verdict or in the reason. Not a blank nor a reason left out."""
+        return bool(self.answer) and (not self.correct or self.justification == "incorrecta")
 
 
 class QuizGrading(BaseModel):

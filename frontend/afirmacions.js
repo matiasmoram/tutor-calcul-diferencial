@@ -443,7 +443,7 @@ function cfCorregida(a, i) {
   if (res.comprovacions_alumne?.length) body.append(cfChecks("Els teus càlculs", res.comprovacions_alumne));
 
   const trenca = CF.resultat.contradiu[a.id];
-  if (trenca && !(res.encert && res.justificacio === "correcta")) body.append(repassa(trenca.id, TRAMPES[trenca.trampa]) || "");
+  if (trenca) body.append(repassa(trenca.id, COM_CONTRADIU[trenca.com]) || "");
 
   const s = res.solucio;
   const sol = el("details", { class: "quiz-solution" }, el("summary", { text: "Resolució" }));
@@ -602,5 +602,5 @@ function cfResum() {
       b.addEventListener("click", () => cfVes(i));
       return el("li", {}, b);
     })),
-    iAra(r.passos));
+    iAra(r.seguir, "afirmacions", CF.font));
 }

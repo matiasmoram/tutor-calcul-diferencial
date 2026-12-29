@@ -1,17 +1,18 @@
-"""What there is about a result of the notes, and where to go after finishing something. Only what is ready, at most
-`MAX_STEPS`, and each to a different activity.
+"""What there is about a result of the notes, and where to go after finishing something: only what is ready.
 
-These steps name what an exercise uses, so they are only asked for once it is closed or corrected."""
+These steps name what an exercise uses, so they are only asked for once it is closed or corrected. A challenge that the
+work just finished solves is never one of them."""
 
 from collections.abc import Iterable, Iterator, Sequence
+from itertools import chain, zip_longest
 
-from core.connections.domain.entities.material import Material, Piece, Practice
+from core.connections.domain.entities.material import Material, Onward, Piece, Practice
 from core.connections.domain.values.next_step import Activity, NextStep, Reason
 from core.course.domain.entities.course import Course
 from core.course.domain.services.course_map import CourseMap
 from core.shared.domain.ids import TheoryItemId
 
-MAX_STEPS = 2
+_FEW = 5  # exercises offered at most: the page shows the first one that is not done
 
 
 class Connections:
@@ -31,62 +32,64 @@ class Connections:
             exercises=self._map.exercises_naming(item),
         )
 
-    def after_exercise(self, exercise_id: str, failed: Sequence[TheoryItemId]) -> list[NextStep]:
+    def after_exercise(self, exercise_id: str, failed: Sequence[TheoryItemId]) -> Onward:
         """Closed with the tutor. `failed`: what the mistakes made on the way break."""
         own = [NextStep(activity="errades", id=exercise_id, reason="mateix_exercici")]
-        return _chosen(
-            [
-                *(own if exercise_id in self._material.documents else []),
-                *self._one_of_each(failed, "ha_fallat", ("afirmacions", "contraexemples", "errades")),
-                *self._next_in_sheet(exercise_id),
-            ]
+        return self._onward(
+            exercise_id,
+            own if exercise_id in self._material.documents else [],
+            self._by_turns(failed, "ha_fallat", ("afirmacions", "contraexemples", "errades")),
+            self._rest_of_sheet(exercise_id),
         )
 
-    def after_exercise_document(self, exercise_id: str, rested_on: Sequence[TheoryItemId]) -> list[NextStep]:
+    def after_exercise_document(self, document_id: str, exercise_id: str, rested_on: Sequence[TheoryItemId]) -> Onward:
         """`rested_on`: the theory of the steps whose mistake was missed."""
-        return _chosen(
-            [
-                NextStep(activity="exercicis", id=exercise_id, reason="fes_lo"),
-                *self._one_of_each(rested_on, "es_recolza", ("afirmacions", "contraexemples", "errades")),
-            ]
+        return self._onward(
+            document_id,
+            [NextStep(activity="exercicis", id=exercise_id, reason="fes_lo")],
+            self._by_turns(rested_on, "es_recolza", ("afirmacions", "contraexemples", "errades")),
+            self._rest_of_sheet(exercise_id),
         )
 
     def after_result_document(
-        self, item: TheoryItemId, *, missed_statement: bool, missed_proof: bool
-    ) -> list[NextStep]:
+        self, document_id: str, item: TheoryItemId, *, missed_statement: bool, missed_proof: bool
+    ) -> Onward:
         """A wrong hypothesis is understood with a function that breaks it; a wrong step, by putting the proof together."""
         order: tuple[Activity, ...] = ("ordena", "afirmacions", "contraexemples")
         if missed_statement:
             order = ("contraexemples", "afirmacions", "ordena")
         reason: Reason = "ha_fallat" if missed_statement or missed_proof else "mateix_resultat"
-        return _chosen([*self._about_result(item, reason, order), self._in_problems(item)])
+        return self._onward(document_id, self._about_result(item, reason, order), self._in_problems(item))
 
-    def after_quiz(self, source_id: str, failed: Sequence[TheoryItemId]) -> list[NextStep]:
+    def after_quiz(self, quiz_id: str, source_id: str, failed: Sequence[TheoryItemId]) -> Onward:
         """`source_id`: a topic or a result. `failed`: what the statements they got wrong contradict, once for each. The
         result of the quiz goes first, and then the ones failed more times."""
-        order: tuple[Activity, ...] = ("contraexemples", "errades", "ordena")
         items = sorted(dict.fromkeys(failed), key=lambda i: (i != source_id, -failed.count(i)))
-        steps = self._one_of_each(items, "ha_fallat", order)
+        steps = self._by_turns(items, "ha_fallat", ("contraexemples", "errades", "ordena"))
         if source_id not in self._course.theory:
-            return _chosen([*steps, NextStep(activity="exercicis", id=source_id, reason="tema")])
+            return self._onward(quiz_id, steps, [NextStep(activity="exercicis", id=source_id, reason="tema")])
         item = TheoryItemId(source_id)
         same = self._about_result(item, "mateix_resultat", ("errades", "ordena", "contraexemples"))
-        return _chosen([*steps, *same, self._in_problems(item)])
+        return self._onward(quiz_id, steps, same, self._in_problems(item))
 
-    def after_challenge(self, challenge_id: str) -> list[NextStep]:
-        """Its theorem in another activity, and another challenge about the same."""
+    def after_challenge(self, challenge_id: str) -> Onward:
+        """The result it puts to the test in another activity, and other challenges about the same."""
         done = next(c for c in self._material.challenges if c.id == challenge_id)
-        results = [i for i in done.items if self._course.theory[i].is_result]
         others = [
             NextStep(activity="contraexemples", id=c.id, reason="mateix_resultat", item=i, title=c.title)
-            for i in [*results, *done.items]
+            for i in reversed(done.items)  # the result, after the definitions
             for c in _about(self._material.challenges, i)
             if c.id != challenge_id
         ]
-        same = self._one_of_each(results, "mateix_resultat", ("afirmacions", "errades", "ordena"))
-        return _chosen([*same, *others])
+        topic = self._course.theory[done.items[-1]].topic
+        return self._onward(
+            challenge_id,
+            self._by_turns(reversed(done.items), "mateix_resultat", ("afirmacions", "errades", "ordena")),
+            others,
+            [NextStep(activity="exercicis", id=f"tema-{topic}", reason="tema")],
+        )
 
-    def after_proof(self, proof_id: str) -> list[NextStep]:
+    def after_proof(self, proof_id: str) -> Onward:
         done = next(p for p in self._material.proofs if p.id == proof_id)
         [item] = done.items
         others = [
@@ -95,7 +98,15 @@ class Connections:
             if p.id != proof_id
         ]
         same = self._about_result(item, "mateix_resultat", ("errades", "afirmacions", "contraexemples"))
-        return _chosen([*others, *same, self._in_problems(item)])
+        return self._onward(proof_id, others, same, self._in_problems(item))
+
+    def _onward(self, finished: str, *groups: Iterable[NextStep]) -> Onward:
+        solved = self._material.shown.after(finished, self._material.challenges)
+        steps: dict[tuple[Activity, str], NextStep] = {}  # each once, with the first reason
+        for step in chain(*groups):
+            if step.activity != "contraexemples" or step.id not in solved:
+                steps.setdefault((step.activity, step.id), step)
+        return Onward(steps=list(steps.values()), solved=solved)
 
     def _about_result(self, item: TheoryItemId, reason: Reason, order: Iterable[Activity]) -> Iterator[NextStep]:
         """What is ready about it, in that order."""
@@ -106,39 +117,29 @@ class Connections:
             for piece in {"ordena": about.proofs, "contraexemples": about.challenges}.get(activity, []):
                 yield NextStep(activity=activity, id=piece.id, reason=reason, item=item, title=piece.title)
 
-    def _one_of_each(
-        self, items: Iterable[TheoryItemId], reason: Reason, order: tuple[Activity, ...]
-    ) -> list[NextStep]:
-        """The first thing there is about each item: two items deserve a step each before one gets two."""
-        first = (next(self._about_result(i, reason, order), None) for i in items)
-        return [step for step in first if step is not None]
+    def _by_turns(self, items: Iterable[TheoryItemId], reason: Reason, order: tuple[Activity, ...]) -> list[NextStep]:
+        """The first thing about each item, then the second one…: two items deserve a step each before one gets two."""
+        turns = zip_longest(*(self._about_result(i, reason, order) for i in items))
+        return [step for turn in turns for step in turn if step is not None]
 
-    def _in_problems(self, item: TheoryItemId) -> NextStep:
-        """The first exercise that names it or, without any, those of its topic."""
-        for exercise_id in self._map.exercises_naming(item):
-            return NextStep(activity="exercicis", id=exercise_id, reason="mateix_resultat", item=item)
-        return NextStep(activity="exercicis", id=f"tema-{self._course.theory_item(item).topic}", reason="tema")
+    def _in_problems(self, item: TheoryItemId) -> list[NextStep]:
+        """The exercises that name it and where a step uses it; after them, those of its topic."""
+        used = [e for e in self._map.exercises_naming(item) if self._course.exercise(e).uses(item)]
+        return [
+            *(NextStep(activity="exercicis", id=e, reason="mateix_resultat", item=item) for e in used[:_FEW]),
+            NextStep(activity="exercicis", id=f"tema-{self._course.theory_item(item).topic}", reason="tema"),
+        ]
 
-    def _next_in_sheet(self, exercise_id: str) -> list[NextStep]:
-        """The next exercise or, at the end, the quiz of the whole topic."""
+    def _rest_of_sheet(self, exercise_id: str) -> list[NextStep]:
+        """The exercises after it, and the quiz of the whole topic."""
         exercise = self._course.exercise(exercise_id)
         ids = self._course.sheet(exercise.sheet_id).exercise_ids
-        if exercise.id != ids[-1]:
-            return [NextStep(activity="exercicis", id=ids[ids.index(exercise.id) + 1], reason="seguent")]
+        rest = ids[ids.index(exercise.id) + 1 :]
+        following = [NextStep(activity="exercicis", id=e, reason="seguent") for e in rest]
         sheet = str(exercise.sheet_id)
-        return (
-            [NextStep(activity="afirmacions", id=sheet, reason="fi_del_tema")]
-            if sheet in self._material.quizzes
-            else []
-        )
+        quiz = [NextStep(activity="afirmacions", id=sheet, reason="fi_del_tema")] if not rest else []
+        return [*following[:_FEW], *(q for q in quiz if sheet in self._material.quizzes)]
 
 
 def _about(pieces: Iterable[Piece], item: TheoryItemId) -> list[Piece]:
     return [p for p in pieces if item in p.items]
-
-
-def _chosen(candidates: Iterable[NextStep]) -> list[NextStep]:
-    by_activity: dict[Activity, NextStep] = {}
-    for step in candidates:
-        by_activity.setdefault(step.activity, step)
-    return list(by_activity.values())[:MAX_STEPS]

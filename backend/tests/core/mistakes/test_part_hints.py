@@ -37,8 +37,9 @@ SECOND = "Dona tu dos valors a $x$ i a $y$, i calcula a banda cada costat del qu
 THIRD = "Escriu el terme que té un costat i no té l'altre, i mira quin signe pot tenir."
 
 
-def says(hint: str) -> JsonObject:
-    return {"lectura": "Cita un resultat que no hi té res a veure.", "pista": hint}
+def says(hint: str, *giveaways: str) -> JsonObject:
+    reading = "Cita un resultat que no hi té res a veure."
+    return {"lectura": reading, "delaten": list(giveaways) or ["desigualtat girada"], "pista": hint}
 
 
 def scripted(*answers: JsonObject | Exception) -> ScriptedLLMClient:
@@ -100,7 +101,7 @@ async def test_a_part_has_three_hints_kept_with_their_questions_and_charged_once
 
 
 async def test_a_draft_that_names_what_it_should_keep_is_not_shown(session_provider: SQLModelSessionProvider) -> None:
-    llm = scripted(says("Mira el sandvitx.") | {"delaten": ["sandvitx"]}, says(FIRST) | {"delaten": ["sandvitx"]})
+    llm = scripted(says("Mira el sandvitx.", "sandvitx"), says(FIRST, "sandvitx"))
     w = Wiring(session_provider, llm)
     assert (await w.hint(await w.start("per_parts"), 2, ON_IT)).text == FIRST
     assert "delata l'error: «sandvitx»" in llm.requests[Stage.MISTAKES_HINT][1].user
@@ -122,6 +123,7 @@ async def test_a_draft_that_cannot_be_shown_is_asked_again_with_the_reason(
         [LLMError("down")],
         [says("L'error és en el signe.")] * 3,
         [{"lectura": "", "pista": ""}, {"lectura": ""}],
+        [says(FIRST) | {"delaten": []}] * 3,
     ],
 )
 async def test_without_a_hint_to_show_the_student_gets_the_stored_one(

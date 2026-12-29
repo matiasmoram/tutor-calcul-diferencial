@@ -4,7 +4,7 @@ import pytest
 
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.services.grading import locate_annotations
-from core.mistakes.domain.services.hint_guard import hint_problems
+from core.mistakes.domain.services.hint_guard import draft_problems, hint_problems
 from core.mistakes.domain.services.hint_situation import read_situation
 from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.hint_brief import HintBrief, HintDraft
@@ -80,10 +80,13 @@ def test_the_situation_is_read_from_the_marks_without_a_model(
     [
         "Dona a $x$ i a $y$ uns valors senzills i calcula els dos costats de cada comparació. Es compleixen totes?",
         "Fes la llista de les comparacions d'aquesta part i mira quin terme de més té cada costat.",
+        "Escriu d'on surt cada afirmació dels paràgrafs 3 i 4.",
+        "Escriu d'on surt cada afirmació dels paràgrafs 3-4.",
+        "Escriu en dos paràgrafs què diu cada comparació.",
     ],
 )
 def test_a_hint_that_only_sends_the_student_to_work_can_be_shown(hint: str) -> None:
-    assert hint_problems(HintDraft(text=hint), brief()) == []
+    assert hint_problems(hint, brief()) == []
 
 
 @pytest.mark.parametrize(
@@ -102,39 +105,47 @@ def test_a_hint_that_only_sends_the_student_to_work_can_be_shown(hint: str) -> N
         ("Pensa que sumar-lo no fa més petit cap terme.", "copia l'explicació"),
         ("Compara $x^4$ amb $x^4+y^2$.", "només surt allà"),
         ("Torna a mirar el paràgraf 3.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf $3$.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf número 3.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf tres.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el 3r paràgraf.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el tercer paràgraf.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el primer paràgraf de la part.", "paràgraf que no ha marcat"),
+        ("Torna a mirar l'últim paràgraf.", "paràgraf que no ha marcat"),
+        ("Compara x^4 amb x^4 + y^2.", "només surt allà"),
+        ("Recorda que y^2 ≥ 0 i torna-hi.", "dona fórmules"),
+        ('Què hi ha darrere de cada "com que"?', "cita la frase de l'error"),
+        ("Què hi ha darrere de cada “com que”?", "cita la frase de l'error"),
+        ('Hauria de dir "el contrari".', "on és l'error"),
         ("Què hi ha darrere de cada «com que»?", "cita la frase de l'error"),
     ],
 )
 def test_a_hint_that_gives_the_answer_or_cannot_be_read_is_refused(hint: str, problem: str) -> None:
-    problems = hint_problems(HintDraft(text=hint), brief())
-    assert len(problems) == 1 and problem in problems[0]
+    problems = hint_problems(hint, brief())
+    assert any(problem in p for p in problems), problems
 
 
 def test_what_the_student_has_marked_or_written_is_no_secret() -> None:
     about_the_mark = "Al paràgraf 3 compares $x^4$ amb $x^4+y^2$: quin dels dos és més gran, i per què?"
-    assert hint_problems(HintDraft(text=about_the_mark), brief()) and hint_problems(
-        HintDraft(text=about_the_mark), brief(ELSEWHERE)
-    )
-    assert hint_problems(HintDraft(text=about_the_mark), brief(ON_IT)) == []
+    assert hint_problems(about_the_mark, brief()) and hint_problems(about_the_mark, brief(ELSEWHERE))
+    assert hint_problems(about_the_mark, brief(ON_IT)) == []
     about_the_message = "Dius que $y^2\\ge 0$: què en surt, si el sumes a un terme?"
-    assert hint_problems(HintDraft(text=about_the_message), brief(message="jo sé que $y^2\\ge 0$, però…")) == []
+    assert hint_problems(about_the_message, brief(message="jo sé que $y^2\\ge 0$, però…")) == []
 
 
 def test_a_statement_that_is_all_wrong_has_no_place_to_hide() -> None:
     whole = brief()
     text = VIEW.fragments[MISTAKE.fragment - 1]
     whole.mistake = MISTAKE.model_copy(update={"quote": text, "start": 0, "end": len(text)})
-    assert hint_problems(HintDraft(text="Què vol dir que el quocient estigui fitat per $|x|$?"), whole) == []
+    assert hint_problems("Què vol dir que el quocient estigui fitat per $|x|$?", whole) == []
 
 
 def test_a_hint_the_student_already_has_is_refused() -> None:
     first = "Fes la llista de les comparacions d'aquesta part i mira què té de més cada costat."
     again = "Fes la llista de les comparacions d'aquesta part i mira què hi té de més cada costat."
     other = "Dona valors senzills a les variables i calcula els dos costats de la primera que hagis apuntat."
-    assert hint_problems(HintDraft(text=again), brief(earlier=[given(first)])) == [
-        "repeteix una pista que l'alumne ja té"
-    ]
-    assert hint_problems(HintDraft(text=other), brief(earlier=[given(first)])) == []
+    assert hint_problems(again, brief(earlier=[given(first)])) == ["repeteix una pista que l'alumne ja té"]
+    assert hint_problems(other, brief(earlier=[given(first)])) == []
 
 
 def test_a_student_is_stuck_when_a_hint_changed_nothing_in_their_marks() -> None:
@@ -167,7 +178,46 @@ def test_a_student_is_stuck_when_a_hint_changed_nothing_in_their_marks() -> None
 def test_a_hint_does_not_name_what_its_writer_said_would_give_the_error_away(
     giveaway: str, hint: str, refused: bool
 ) -> None:
-    problems = hint_problems(HintDraft(text=hint, giveaways=[giveaway]), brief(ELSEWHERE, message="i el sandvitx?"))
+    draft = HintDraft(text=hint, giveaways=[giveaway, "allò altre"])
+    problems = draft_problems(draft, brief(ELSEWHERE, message="i el sandvitx?"))
     assert [p for p in problems if "delata" in p] == (
         [f"anomena el que delata l'error: «{giveaway}»"] if refused else []
     )
+
+
+THREE = [ON_IT, ELSEWHERE.model_copy(update={"id": "a3"}), CONSEQUENCE]
+
+
+@pytest.mark.parametrize(
+    ("hint", "problem"),
+    [
+        ("La bona és la del paràgraf 3.", "l'alumne l'ha encertat"),
+        ("Queda't amb la marca del paràgraf 3 i digues per què.", "una de les marques"),
+        ("Compara $x^4$ amb $x^4+y^2$.", "només surt allà"),
+        ("Què hi ha darrere de «com que»?", "cita la frase de l'error"),
+    ],
+)
+def test_with_several_marks_the_one_on_the_error_is_still_a_secret(hint: str, problem: str) -> None:
+    problems = hint_problems(hint, brief(*THREE))
+    assert any(problem in p for p in problems), problems
+
+
+def test_with_several_marks_a_hint_can_speak_of_all_of_them() -> None:
+    assert hint_problems("Digues en què es basa la marca del paràgraf 3 i la del paràgraf 4.", brief(*THREE)) == []
+
+
+def test_the_text_of_the_document_pasted_in_the_message_is_not_the_students() -> None:
+    pasted = " ".join(VIEW.fragments[i - 1] for i in VIEW.annotatable)
+    about_it = "Compara $x^4$ amb $x^4+y^2$."
+    assert hint_problems(about_it, brief(message=pasted)) and hint_problems(
+        about_it, brief(message=f"No ho veig: {pasted}")
+    )
+    assert hint_problems(about_it, brief(message="jo compararia $x^4$ amb $x^4+y^2$")) == []
+    named = HintDraft(text="Mira on surt el quocient.", giveaways=["quocient"])
+    assert draft_problems(named, brief(message=pasted)) and not draft_problems(named, brief(message="el quocient, no?"))
+
+
+@pytest.mark.parametrize("giveaways", [[], ["", " "]])
+def test_a_writer_who_does_not_say_what_to_keep_is_asked_again(giveaways: list[str]) -> None:
+    [problem] = draft_problems(HintDraft(text="Escriu d'on surt cada afirmació.", giveaways=giveaways), brief())
+    assert "delaten" in problem

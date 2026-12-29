@@ -54,7 +54,7 @@ def _reasons(marks: Sequence[Annotation | LocatedAnnotation]) -> set[str]:
 
 class HintDraft(BaseModel):
     text: str
-    giveaways: list[str] = []  # what would tell the student where the error is or why, as its writer listed it first
+    giveaways: list[str]  # what would tell the student where the error is or why, as its writer listed it first
 
 
 class RejectedHint(BaseModel):

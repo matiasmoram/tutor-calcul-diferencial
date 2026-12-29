@@ -123,7 +123,7 @@ def test_a_live_hint_is_a_use_and_a_spent_day_leaves_the_stored_one(
     opened = limited.post("/api/errades/sessions", json=body, headers=student).json()
     ask = f"/api/errades/sessions/{opened['session_id']}/parts/{opened['solucio']['actual']['part']}/pista"
     hints = ["Què en saps, d'això?", "Escriu-ho sencer.", "Fes-ho a poc a poc i en ordre."]
-    scripted_llm.then(Stage.MISTAKES_HINT, *({"lectura": "", "delaten": [], "pista": h} for h in hints))
+    scripted_llm.then(Stage.MISTAKES_HINT, *({"lectura": "", "delaten": ["signe"], "pista": h} for h in hints))
     assert [limited.post(ask, headers=student).json()["pista"] for _ in hints] == hints
 
     another = limited.post("/api/errades/sessions", json=body, headers=student).json()["session_id"]

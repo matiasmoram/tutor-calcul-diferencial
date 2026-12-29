@@ -6,6 +6,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 from core.mistakes.domain.services.generation_checks import INTERNAL_CODE, INTERNAL_CODE_MESSAGE, unknown_message
+from core.mistakes.domain.services.paragraph_mentions import mentioned_paragraphs
 from core.mistakes.domain.values.hint_brief import HintBrief, HintDraft
 from core.shared.math.latex_cas import literal_tokens
 from core.shared.math.latex_vocabulary import dollars_balanced, unknown_commands
@@ -23,23 +24,29 @@ _WORD = re.compile(r"\$[^$]*\$|\w+")
 _SENTENCE_END = re.compile(r"[.!?…]+[»\")]*(?=\s|$)")
 _SYMBOL = re.compile(r"\\mathbb\{\w\}(?:\^\w)?|\\[A-Za-z]+|\S")  # $\mathbb{R}^2$ is one
 _NOTATION = re.compile(r"\\(?:var)?epsilon>0|\\delta>0")
-_CITED = re.compile(r"«([^»]+)»")
-_PARAGRAPHS = re.compile(r"par[àa]grafs?\s+(\d+(?:\s*(?:,|i|o)\s*\d+)*)", re.IGNORECASE)
+_CITED = re.compile(r"«([^»]+)»|\"([^\"]+)\"|“([^”]+)”")
 _VERDICT = re.compile(
     r"\bl['’]error (?:és|està|es troba|rau|consisteix)\b"
-    r"|\b(?:hauria|caldria|cal|ha) (?:de )?(?:dir|posar|escriure)(?:-hi|-se)?:? [«$]"
+    r"|\b(?:hauria|caldria|cal|ha) (?:de )?(?:dir|posar|escriure)(?:-hi|-se)?:? [«“\"$]"
     r"|\b(?:has (?:encertat|trobat|marcat bé)|aquí (?:no )?hi ha l['’]?(?:cap )?error)\b"
-    r"|\b(?:aquest|el) (?:lloc|tros) (?:no )?és (?:el )?(?:correcte|bo|encertat|erroni)\b",
+    r"|\b(?:aquest|el) (?:lloc|tros) (?:no )?és (?:el )?(?:correcte|bo|encertat|erroni)\b"
+    r"|\bla (?:marca )?(?:bona|correcta|encertada) és\b",
     re.IGNORECASE,
 )
 
 
-def hint_problems(draft: HintDraft, brief: HintBrief) -> list[str]:
-    """Empty when the hint can be shown."""
-    text = draft.text
+def draft_problems(draft: HintDraft, brief: HintBrief) -> list[str]:
+    """Empty when what the model wrote can be shown."""
+    if not any(g.strip() for g in draft.giveaways):
+        return ["falta la llista «delaten»: què diria a l'alumne on és l'error o en què falla"]
+    return [*hint_problems(draft.text, brief), *_naming(draft, brief)]
+
+
+def hint_problems(text: str, brief: HintBrief) -> list[str]:
+    """The same for any hint, the stored one included."""
     if not text.strip():
         return ["la pista és buida"]
-    return [*_unreadable(text), *_giving_away(text, brief), *_naming(draft, brief), *_repeated(text, brief)]
+    return [*_unreadable(text), *_giving_away(text, brief), *_repeated(text, brief)]
 
 
 def _unreadable(text: str) -> list[str]:
@@ -57,39 +64,70 @@ def _unreadable(text: str) -> list[str]:
 
 
 def _giving_away(text: str, brief: HintBrief) -> list[str]:
-    """The error's place, unless the student has marked it, and its reason, unless they have written it."""
+    """The error's place, unless the student has found it, and its reason, unless they have written it."""
     problems: list[str] = []
-    mistake = brief.mistake
-    known = [*brief.view.fragments, *brief.student_words]
-    answer = [mistake.explanation, mistake.correction]
+    mistake, own = brief.mistake, _own_words(brief)
     if m := _VERDICT.search(text):
         problems.append(f"diu on és l'error o si l'alumne l'ha encertat («{m.group()}»)")
-    if formulas := _formulas(text) & _formulas(*answer) - _formulas(*known):
+    if formulas := _shared_formulas(text, [mistake.explanation, mistake.correction], [*brief.view.fragments, *own]):
         problems.append(f"dona fórmules o dades de l'explicació de l'error: {_listed(formulas)}")
-    if _runs(text, COPIED_WORDS) & _runs_of(answer, COPIED_WORDS) - _runs_of(known, COPIED_WORDS):
+    known = _runs_of([*brief.view.fragments, *own], COPIED_WORDS)
+    if _runs(text, COPIED_WORDS) & _runs_of([mistake.explanation, mistake.correction], COPIED_WORDS) - known:
         problems.append("copia l'explicació o la correcció de l'error")
-    if any(m.overlapping for m in brief.marks) or not _is_hidden(brief):
-        return problems
-    around = [*_without_quote(brief), *brief.student_words]
-    if formulas := _formulas(text) & _formulas(mistake.quote) - _formulas(*around):
+    return problems if _has_found_it(brief) or not _is_hidden(brief) else [*problems, *_pointing(text, brief, own)]
+
+
+def _pointing(text: str, brief: HintBrief, own: list[str]) -> list[str]:
+    problems: list[str] = []
+    quote, around = brief.mistake.quote, [*_without_quote(brief), *own]
+    if formulas := _shared_formulas(text, [quote], around):
         problems.append(f"assenyala el lloc de l'error amb una fórmula que només surt allà: {_listed(formulas)}")
-    copied = _runs(text, COPIED_WORDS_OF_QUOTE) & _runs(mistake.quote, COPIED_WORDS_OF_QUOTE)
-    if copied - _runs_of(around, COPIED_WORDS_OF_QUOTE) or _cites_quote(text, mistake.quote, around):
+    copied = _runs(text, COPIED_WORDS_OF_QUOTE) & _runs(quote, COPIED_WORDS_OF_QUOTE)
+    if copied - _runs_of(around, COPIED_WORDS_OF_QUOTE) or _cites_quote(text, quote, around):
         problems.append("cita la frase de l'error, que l'alumne no ha marcat")
-    if len(brief.view.annotatable) > 1 and _paragraphs(text) - {m.fragment for m in brief.marks}:
+    part, marked = set(brief.view.annotatable), {m.fragment for m in brief.marks}
+    named = mentioned_paragraphs(text, brief.view.annotatable)
+    if named >= part:  # all of them: it points at none
+        return problems
+    if named - marked:
         problems.append("envia l'alumne a un paràgraf que no ha marcat")
+    elif brief.mistake.fragment in named and marked - named:
+        problems.append("tria una de les marques de l'alumne, la de l'error")
     return problems
 
 
+def _has_found_it(brief: HintBrief) -> bool:
+    """Every mark is on the error. One among several is no finding: which one it is is still a secret."""
+    return bool(brief.marks) and all(m.overlapping for m in brief.marks)
+
+
+def _own_words(brief: HintBrief) -> list[str]:
+    """What the student has written, without the text of the document they may have pasted in it."""
+    pasted = _runs_of(brief.view.fragments, COPIED_WORDS_OF_QUOTE)
+    own: list[str] = []
+    for text in brief.student_words:
+        words = _WORD.findall(text)
+        keys = [re.sub(r"\s+", "", word.lower()) for word in words]
+        copied = {
+            k
+            for i in range(len(keys) - COPIED_WORDS_OF_QUOTE + 1)
+            if tuple(keys[i : i + COPIED_WORDS_OF_QUOTE]) in pasted
+            for k in range(i, i + COPIED_WORDS_OF_QUOTE)
+        }
+        own.append(" ".join("." if k in copied else word for k, word in enumerate(words)) if copied else text)
+    return own
+
+
 def _cites_quote(text: str, quote: str, around: list[str]) -> bool:
-    """Between «», one word is enough to find the sentence it comes from."""
-    said = {cited.strip(" .,…").lower() for cited in _CITED.findall(text)}
+    """Between quotation marks, one word is enough to find the sentence it comes from."""
+    said = {next(filter(None, cited), "").strip(" .,…").lower() for cited in _CITED.findall(text)}
     return any(c in quote.lower() and not any(c in t.lower() for t in around) for c in said if c)
 
 
 def _naming(draft: HintDraft, brief: HintBrief) -> list[str]:
     """What the writer itself listed as giving the error away, unless the student has marked or written it."""
-    said, theirs = _roots(draft.text), _roots(" . ".join([*(m.text for m in brief.marks), *brief.student_words]))
+    marked = [m.text for m in brief.marks if _has_found_it(brief) or not m.overlapping]
+    said, theirs = _roots(draft.text), _roots(" . ".join([*marked, *_own_words(brief)]))
     named = [g for g in draft.giveaways if (roots := _roots(g).rstrip("$")) and roots in said and roots not in theirs]
     return [f"anomena el que delata l'error: {', '.join(f'«{g}»' for g in named)}"] if named else []
 
@@ -127,6 +165,23 @@ def _formulas(*texts: str) -> set[str]:
     return {piece for piece in pieces if len(_SYMBOL.findall(piece)) >= 3 and not _NOTATION.fullmatch(piece)}
 
 
+def _shared_formulas(text: str, secret: list[str], known: list[str]) -> set[str]:
+    """The secret formulas that the text says, between dollars or without them, and nothing known does."""
+
+    def said(where: str, formulas: set[str]) -> set[str]:
+        bare = _bare(where)
+        return {f for f in formulas if f in bare and not f.isalnum()}
+
+    kept = _formulas(*secret) - _formulas(*known)
+    return (_formulas(text) & kept | said(text, kept)) - {f for k in known for f in said(k, kept)}
+
+
+def _bare(text: str) -> str:
+    """What is written outside the dollars, as `_formulas` would write it, in one piece."""
+    prose = _FORMULA.sub(" . ", text).strip()
+    return re.sub(r"\s+", "", max(literal_tokens(prose), key=len, default="")) if prose else ""
+
+
 def _runs(text: str, length: int) -> set[tuple[str, ...]]:
     words = [re.sub(r"\s+", "", word) for word in _WORD.findall(text.lower())]
     return {tuple(words[i : i + length]) for i in range(len(words) - length + 1)}
@@ -134,10 +189,6 @@ def _runs(text: str, length: int) -> set[tuple[str, ...]]:
 
 def _runs_of(texts: list[str], length: int) -> set[tuple[str, ...]]:
     return {run for text in texts for run in _runs(text, length)}
-
-
-def _paragraphs(text: str) -> set[int]:
-    return {int(number) for m in _PARAGRAPHS.finditer(text) for number in re.findall(r"\d+", m.group(1))}
 
 
 def _listed(formulas: set[str]) -> str:

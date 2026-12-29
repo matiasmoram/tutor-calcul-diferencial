@@ -18,11 +18,11 @@ from core.mistakes.domain.exceptions import (
 from core.mistakes.domain.ports import HintWriter
 from core.mistakes.domain.repository import AskedHintRepository, MistakeExerciseRepository, MistakeSessionRepository
 from core.mistakes.domain.services.grading import check_annotations, locate_annotations
-from core.mistakes.domain.services.hint_guard import hint_problems
+from core.mistakes.domain.services.hint_guard import draft_problems, hint_problems
 from core.mistakes.domain.services.hint_situation import read_situation
 from core.mistakes.domain.services.shown_hints import shown_hints
 from core.mistakes.domain.values.asked_hint import MAX_HINTS, AskedHint
-from core.mistakes.domain.values.hint_brief import HintBrief, HintDraft, RejectedHint
+from core.mistakes.domain.values.hint_brief import HintBrief, RejectedHint
 from core.shared.domain.clock import Clock
 from core.shared.domain.exceptions import DomainException
 from core.shared.domain.ids import SessionId
@@ -100,7 +100,7 @@ class PartHintGiver:
             message=asked.message.strip(),
             earlier=earlier,
         )
-        return brief.model_copy(update={"stored_is_safe": not hint_problems(HintDraft(text=mistake.hint), brief)})
+        return brief.model_copy(update={"stored_is_safe": not hint_problems(mistake.hint, brief)})
 
     async def _give(self, brief: HintBrief, asked: PartHintGiverInput) -> AskedHint:
         async with AsyncExitStack() as held:
@@ -132,7 +132,7 @@ class PartHintGiver:
                 async with asyncio.timeout(HINT_DEADLINE_S):
                     for _ in range(MAX_DRAFTS):
                         draft = await self._writer.write(brief, rejected)
-                        problems = hint_problems(draft, brief)
+                        problems = draft_problems(draft, brief)
                         if not problems:
                             return draft.text
                         rejected = RejectedHint(text=draft.text, problems=problems)

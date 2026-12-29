@@ -165,7 +165,7 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
 def test_a_hint_answers_the_work_sent_and_costs_its_part_once(api: TestClient, scripted_llm: ScriptedLLMClient) -> None:
     _store(api, DOC)
     down = LLMError("down")
-    scripted_llm.then(Stage.MISTAKES_HINT, down, {"lectura": "No en diu res.", "delaten": [], "pista": HINT})
+    scripted_llm.then(Stage.MISTAKES_HINT, down, {"lectura": "No en diu res.", "delaten": ["signe"], "pista": HINT})
     scripted_llm.then(Stage.MISTAKES_GRADING, _found("e1"))
     sid = _start(api)
     url = f"/api/errades/sessions/{sid}/parts"
@@ -195,7 +195,7 @@ def test_without_the_table_of_the_hints_the_server_starts_and_gives_them(
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setenv("TUTOR_DEMO", "1")
-    llm = ScriptedLLMClient({Stage.MISTAKES_HINT: [{"lectura": "", "pista": HINT}]})
+    llm = ScriptedLLMClient({Stage.MISTAKES_HINT: [{"lectura": "", "delaten": ["signe"], "pista": HINT}]})
     with TestClient(server.create_app(llm=llm)) as api:
         _store(api, DOC)
         url = f"/api/errades/sessions/{_start(api)}"

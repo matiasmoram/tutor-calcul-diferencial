@@ -154,8 +154,7 @@ def _floor_against_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> sp.Expr | N
     jump = next((a for a in sp.Mul.make_args(expr) if isinstance(a, sp.floor)), None)
     if jump is None:
         return None
-    rest = expr / jump
-    assert isinstance(rest, sp.Expr)
+    rest = _product_without(expr, [jump])
     found = _exact_limit(rest, var, side)
     return rest * jump.args[0] if found is not None and found.value == 0 else None  # type: ignore[operator]
 
@@ -205,7 +204,7 @@ def _parts(expr: sp.Expr, var: sp.Symbol, side: str) -> list[sp.Expr]:
     if not isinstance(expr, sp.Mul):
         return args
     others = [a for a in args if _leading_term(a, var, side) is None]
-    return [expr / sp.Mul(*others), *others] if len(others) < len(args) else args
+    return [_product_without(expr, others), *others] if len(others) < len(args) else args
 
 
 def _exponential(inside: Limit) -> Limit | None:
@@ -277,12 +276,17 @@ def _squeezed_to_zero(expr: sp.Expr, var: sp.Symbol, side: str) -> bool:
     logarithms = [a for a in factors if _is_power_of_a_logarithm(a, var)]
     if not bounded and not logarithms:
         return False
-    rest = expr / sp.Mul(*bounded, *logarithms)
+    rest = _product_without(expr, [*bounded, *logarithms])
     if logarithms:
         term = _leading_term(rest, var, side)
         return term is not None and bool(term[0] > 0)
     found = _exact_limit(rest, var, side)
     return found is not None and found.value == 0
+
+
+def _product_without(expr: sp.Expr, factors: list[sp.Expr]) -> sp.Expr:
+    """The other factors of expr. A division may not take one out: sympy joins the exponents of exp(u) exp(-u - t^2)."""
+    return sp.Mul(*(a for a in sp.Mul.make_args(expr) if a not in factors))
 
 
 def _is_power_of_a_logarithm(e: sp.Basic, var: sp.Symbol) -> bool:
@@ -479,9 +483,9 @@ def _sign_of_lowest_power(e: sp.Add) -> int | None:
     (t,) = e.free_symbols
     coefficients: dict[sp.Expr, sp.Expr] = {}
     for term in e.args:
-        power = sp.Mul(*(f for f in sp.Mul.make_args(term) if f.as_base_exp()[0] == t))
-        q = power.as_base_exp()[1] if power != 1 else sp.Integer(0)
-        rest = term / power
+        powers = [f for f in sp.Mul.make_args(term) if f.as_base_exp()[0] == t]
+        q = sp.Add(*(f.as_base_exp()[1] for f in powers))
+        rest = _product_without(term, powers)
         if not q.is_Rational or not all(v.is_finite for v in value_range(rest)):
             return None
         coefficients[q] = coefficients.get(q, sp.Integer(0)) + rest

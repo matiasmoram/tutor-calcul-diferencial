@@ -55,6 +55,8 @@ def test_an_infinite_limit_by_rules(expr: sp.Expr, towards: sp.Expr) -> None:
         (T**2 * sp.exp(-1 / T**2) * sp.exp(1 / T**2), 0),
         (sp.log(1 + T**2) / T**2, 1),  # a logarithm that is small, against 1/t^2
         ((2 + sp.floor(1 / T)) * T, 1),
+        # sympy joins the exponents: divided by its second factor it is not the first one.
+        (sp.exp(1 / R2) * sp.exp(-(T**2) - 1 / R2), 1),
         (sp.floor(1 / T**2) * sp.sin(T), None),
     ],
 )

@@ -1,5 +1,5 @@
 -- Each hint of "Troba l'error" pas a pas as the student got it, with what they had marked and written when they asked.
--- Until it is applied the server starts and gives hints, but keeps none: a reload shows the stored hint of the part.
+-- Until it is applied the server starts, and a part has its stored hint only.
 CREATE TABLE mistake_asked_hints (
 	id SERIAL NOT NULL,
 	session_id VARCHAR(64) NOT NULL,

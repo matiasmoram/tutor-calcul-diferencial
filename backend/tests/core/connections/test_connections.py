@@ -29,7 +29,7 @@ def _connections(
         quizzes=frozenset(quizzes),
         proofs=proofs,
         challenges=challenges,
-        shown=ShownSolutions(solved=dict.fromkeys(CLEAN, []) | (solved or {})),
+        shown=ShownSolutions(solved={i: [] for i in CLEAN} | (solved or {})),
     )
     return Connections(COURSE, COURSE_MAP, material)
 
@@ -85,9 +85,7 @@ def test_after_the_document_of_a_result_the_order_depends_on_what_was_missed() -
     connections = _connections(("T5.6",), ("T5.6",), (proof,), (CHALLENGE,))
 
     def after(statement: bool, in_proof: bool) -> list[tuple[str, str, str]]:
-        onward = connections.after_result_document(
-            "doc", SCHWARZ, missed_statement=statement, missed_proof=in_proof
-        )
+        onward = connections.after_result_document("doc", SCHWARZ, missed_statement=statement, missed_proof=in_proof)
         return _first(onward)
 
     assert after(True, False) == [("contraexemples", CHALLENGE.id, "ha_fallat"), ("afirmacions", "T5.6", "ha_fallat")]

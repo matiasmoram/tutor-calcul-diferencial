@@ -176,7 +176,7 @@ result. `uv run python scripts/check_cas.py` self-tests the sympy leak checker o
 |---|---|---|
 | `POST /api/sessions` | `{exercici_id}` | `session_id`, exercise, list, background theory (+ professor fields) |
 | `GET /api/sessions/{id}` | | `{sessio, torns, en_curs}`: the conversation again after a reload, for its own student (404 for anyone else); `en_curs` while a reply is still being written |
-| `POST /api/sessions/{id}/missatges` | `{text, origen: "text" or "foto"}`, at most 4000 characters | `{missatge, referencies, progres, trace}`; `progres` names only the steps already done and, once the exercise is closed, the results its solution rests on (`teoria`), the ones that the student's mistakes broke with the sheet's question (`repassa`) and where to go next (`passos`) ([architecture.md](architecture.md), Connections) |
+| `POST /api/sessions/{id}/missatges` | `{text, origen: "text" or "foto"}`, at most 4000 characters | `{missatge, referencies, progres, trace}`; `progres` names only the steps already done and, once the exercise is closed, the results its solution rests on (`teoria`), the ones that the student's mistakes broke with the sheet's question (`repassa`) and where to go next (`seguir`) ([architecture.md](architecture.md), Connections) |
 | `POST /api/sessions/{id}/transcripcio` | `{imatge: "data:image/...;base64,..."}`, body up to 10 MB | transcription, legibility, content type, doubts, call usage |
 | `GET /api/professor/estadistiques` | `?des_de=&fins=` | the group's statistics ([statistics.md](statistics.md), professor only) |
 | `GET /api/professor/sessions` | — | session summaries with flags (professor only) |

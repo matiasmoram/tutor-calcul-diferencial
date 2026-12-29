@@ -288,8 +288,8 @@ response has the grading JSON of Document sencer restricted to the part (`nota`,
 
 - `seguent`: the next part to review, in the shape of `actual`; `null` after the last one;
 - `final`, after the last one only: `{nota, trobats, total, falsos_positius, parts: [{part, nota, pista}], resolucio:
-  [{part, fragments}], original?, passos}`. `resolucio` is the whole correct resolution; `original` (theory) is the item of
-  the notes, and `passos`, where to go next.
+  [{part, fragments}], original?, seguir}`. `resolucio` is the whole correct resolution; `original` (theory) is the item of
+  the notes, and `seguir`, where to go next.
 
 A part with nothing marked is graded 0 with no model call.
 

@@ -20,8 +20,8 @@ importable from the server, the scripts and the tests). The reference implementa
 - `course` is read-only authored content: `domain/` and `infra/` (the YAML loader), no use cases. The endpoints read
   the `Course` aggregate directly, and the other contexts' domains build on it. Its knowledge graph is built offline by
   `scripts/build_graph.py` with the pure services of `domain/` and read at startup ([graf.md](graf.md)).
-- `connections` says what there is about a result and where to go after finishing something. It persists nothing and has no
-  `infra/`: its port (what is ready) is implemented in `apps/tutor_api/connections.py`, the only place that knows every
+- `connections` says what there is about a result and where to go after finishing something. It persists nothing: its
+  `infra/` reads two authored files, and its port (what is ready) is implemented in `apps/tutor_api/connections.py`, the only place that knows every
   activity.
 - `core/shared/` is the shared kernel:
   - `domain/`: ids, exceptions, clock, contract aliases, model usage, claim timeouts, single-flight, and whose a
@@ -109,17 +109,29 @@ What one activity says about another is decided on the server, by rules over the
 - `GET /api/connexions/{result}` is what there is to practise a result of the notes: whether it has a document of "Troba
   l'error" and a quiz, its proofs to order, its challenges and the exercises whose statement names it. An exercise is a 404:
   its document has the whole solution.
-- **Where to go next** (`passos`) comes inside the reply that closes something: the last part of a document, the grading of a
-  quiz, a challenge passed, a proof in order, an exercise closed with the tutor. So nobody gets it before time, and a reload
-  gets it again.
-- **What a mistake breaks**, only when the data says it: of a false statement, the only result its solution cites
-  (`contradicted_result`, 81 of 151); of a mistake of a sheet, the only result its own words name (`SheetMistakes`, 74 of
-  915). Both lists were read one by one and are pinned (`resultats_contradits.json`, `resultats_trencats.json`): a test
-  fails when one changes, so that it is read again. Of a flawed step, `step_theory` gives what the sheet declares for it.
+- **Where to go next** (`seguir`) comes inside the reply that closes something: the last part of a document, the grading of a
+  quiz, a challenge passed, a proof in order, an exercise closed with the tutor. So nobody gets it before time. A reload gets
+  it again from the sessions the server keeps (the tutor, Troba l'error and Cert o fals); a challenge or a proof has none, and
+  gets it when it is checked again.
+- `seguir.passos` are all the ways on, the best first. **What is done** in this tab only the page knows (`acabat()`): it
+  leaves that out and shows the first two, each to a different activity. The server keeps no history for this. Following them
+  never comes back to something done, and ends in the exercises of a topic (`test_authored_material.py` follows them from
+  every activity).
+- **A challenge whose solution has just been on screen is not a way on.** `scripts/find_shown_solutions.py` runs every
+  function that a quiz, a document, an exercise, a proof or the example of a challenge defines through the checker of
+  Contraexemples and writes which ones it passes in `contraexemples/ja_resolts.json`. `seguir.resolts` tells the page, that
+  leaves them out from then on. Run it after adding or changing any of them: a test fails if one is missing, and until then
+  (also after something generated live) no challenge is offered.
+- A challenge is linked from the definitions it uses and from the one result it puts to the test (`posa_a_prova`), not from
+  the results it only uses.
+- **What a mistake breaks** is read one by one by a person, in `connexions/trencats.yaml`: 64 of the 915 mistakes of the
+  sheets and 74 of the 151 false statements. What is not there is not said. It was a rule before (the only result that the
+  mistake names), and about one in eight was wrong: a result is often named only as the way to check. Only a wrong answer has it:
+  not a blank nor a reason left out. Of a flawed step, `step_theory` gives what the sheet declares for it.
 
 What must not be said before time has its tests: the document of an exercise and the theory of its steps, until it is closed;
 what solves an exercise (`reserved_ids`), while its other parts are to come; the items that already have a function like the
-one a challenge asks for (`reserved_theory`), never as a link to it.
+one a challenge asks for (`reserved_theory`), neither as a link to it nor among its ways on.
 
 ## The LLM layer
 

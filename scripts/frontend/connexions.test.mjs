@@ -27,6 +27,16 @@ test("a step says why, in words of the subject", () => {
   assert.equal(motiuDelPas({ ...primer, activitat: "ordena" }, teorema, primer), "Refés-ne la demostració.");
 });
 
+test("two ways on at most, to different activities, and none that is done", () => {
+  const p = (activitat, id) => ({ activitat, id });
+  const passos = [p("errades", "T5.6"), p("contraexemples", "a"), p("contraexemples", "b"), p("ordena", "x"), p("exercicis", "tema-5")];
+  const tria = (...fets) => triaPassos(passos, (x) => fets.includes(x.id)).map((x) => x.id);
+  assert.deepEqual(tria(), ["T5.6", "a"]);
+  assert.deepEqual(tria("T5.6", "a"), ["b", "x"]);
+  assert.deepEqual(tria("T5.6", "a", "b", "x"), ["tema-5"]);
+  assert.deepEqual(tria("T5.6", "a", "b", "x", "tema-5"), []);
+});
+
 test("each activity has its address", () => {
   assert.equal(adrecaDe("errades", "T5.6"), "#/errades/teoria/T5.6");
   assert.equal(adrecaDe("errades", "t2-4c"), "#/errades/tema-2/t2-4c");

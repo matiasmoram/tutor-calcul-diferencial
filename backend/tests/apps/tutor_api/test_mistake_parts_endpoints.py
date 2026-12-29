@@ -142,13 +142,21 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
     }
     assert first["final"] is None  # and with it where to go next: the solution has not been read whole
     assert (
-        "passos" not in json.dumps(first) and first["teoria"] == []
+        "seguir" not in json.dumps(first) and first["teoria"] == []
     )  # a slip with an inequality: no theory explains it
 
     # "No el trobo": nothing marked, no model call, 0 for the part, and the session's result.
     last = api.post(f"{url}/3/correccio", json={"anotacions": []}).json()
     assert last["nota"] == 0 and last["errors"] == [DOC.mistakes[1].model_dump(mode="json")]
     assert last["seguent"] is None and scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
+    onward = last["final"].pop("seguir")
+    assert onward["passos"][0] == {
+        "activitat": "exercicis",
+        "id": "t2-4c",
+        "motiu": "fes_lo",
+        "resultat": None,
+        "titol": "",
+    }
     assert last["final"] == {
         "nota": 50,
         "trobats": 1,
@@ -156,12 +164,13 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
         "falsos_positius": 0,
         "parts": [{"part": 2, "nota": 100, "pista": False}, {"part": 3, "nota": 0, "pista": False}],
         "resolucio": [{"part": i, "fragments": fragments} for i, (_, fragments) in enumerate(PARTS, 1)],
-        "passos": [{"activitat": "exercicis", "id": "t2-4c", "motiu": "fes_lo", "resultat": None, "titol": ""}],
     }
 
     # A graded part is graded once: a resubmission gets the stored result.
     again = api.post(f"{url}/2/correccio", json={"anotacions": []}).json()
-    assert again | {"final": None, "seguent": first["seguent"]} == first and again["final"] == last["final"]
+    assert again | {"final": None, "seguent": first["seguent"]} == first and again["final"] == last["final"] | {
+        "seguir": onward
+    }
     assert again["seguent"] is None
     assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
 

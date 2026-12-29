@@ -127,6 +127,15 @@ def test_a_step_that_names_a_result_opens_something_about_it() -> None:
     assert {s.id for s in steps if not s.item} <= {*COURSE.exercises, *COURSE.sheets}
 
 
+def test_after_a_challenge_its_reserved_theory_is_not_named() -> None:
+    """Nor anywhere while it is open: what there is about an item (`about`) does not lead from there to the challenge."""
+    c = _connections()
+    for spec in CHALLENGES.values():
+        reserved = set(spec.reserved_theory) - set(spec.theory)
+        assert not {s.item for s in c.after_challenge(spec.id).steps} & reserved
+        assert not [i for i in reserved if spec.id in {p.id for p in c.about(i).challenges}]
+
+
 def _shown(onward: Onward, done: set[Done]) -> list[NextStep]:
     """What the page shows (triaPassos() of frontend/connexions.js)."""
     by_activity: dict[str, NextStep] = {}
@@ -154,7 +163,9 @@ def test_following_the_steps_never_comes_back(choice: str, failed: bool) -> None
             onward = _finish(*here, failed)
             done |= {here, *(("contraexemples", c) for c in onward.solved)}
             shown = _shown(onward, done)
-            last = here[0] == "exercicis" and here[1] == COURSE.sheet(COURSE.exercise(here[1]).sheet_id).exercise_ids[-1]
+            last = (
+                here[0] == "exercicis" and here[1] == COURSE.sheet(COURSE.exercise(here[1]).sheet_id).exercise_ids[-1]
+            )
             assert shown or hop or last, start
             if not shown:
                 break

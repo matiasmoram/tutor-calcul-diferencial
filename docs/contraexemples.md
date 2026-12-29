@@ -98,7 +98,8 @@ exist (`SpecCatalog.check_theory`).
 
 ## Authoring a challenge
 
-An entry of `reptes:` has `id`, `tema`, `titol`, `enunciat`, `propietats`, `teoria`, `teoria_reservada`,
+An entry of `reptes:` has `id`, `tema`, `titol`, `enunciat`, `propietats`, `teoria`, `posa_a_prova` (optional: the
+result of `teoria` whose limits it shows, that links to it), `teoria_reservada`,
 `dificultat`, `pista`, `exemple` (`funcio`, `valor`, `certificats`) and `explicacio`. The tests run every authored
 example through the checker, so a challenge whose own example does not pass fails CI.
 
@@ -116,7 +117,7 @@ worker processes (default 1), `TUTOR_SYMPY_WORKER_MEMORY_MB` caps each one's mem
 |---|---|---|
 | `GET /api/contraexemples` | — | Challenges with their properties |
 | `GET /api/contraexemples/{id}` | — | Statement, hint, theory items, properties; the authored example for professors |
-| `POST /api/contraexemples/{id}/comprova` | `{funcio, valor, certificats: {<property>: {camins, fita, direccio, parcial}}}` | `superat`, `rigoros`, `veredictes`; the example and `passos` (where to go next, [architecture.md](architecture.md), Connections) once passed |
+| `POST /api/contraexemples/{id}/comprova` | `{funcio, valor, certificats: {<property>: {camins, fita, direccio, parcial}}}` | `superat`, `rigoros`, `veredictes`; the example and `seguir` (where to go next, [architecture.md](architecture.md), Connections) once passed |
 
 The check endpoint is rate-limited per client, since each submission keeps sympy workers busy. Nothing is stored.
 

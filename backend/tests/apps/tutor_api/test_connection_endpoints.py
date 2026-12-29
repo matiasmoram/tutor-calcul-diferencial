@@ -27,3 +27,10 @@ def test_nobody_can_ask_what_there_is_about_an_exercise(api: TestClient) -> None
     """Its document has the whole solution: the link comes with the reply that closes it."""
     assert api.get("/api/connexions/t2-4c").status_code == 404
     assert api.get("/api/connexions/T9.999").status_code == 404
+
+
+def test_a_result_that_a_challenge_only_uses_does_not_lead_to_it(api: TestClient) -> None:
+    """Its three challenges are about the hessian of T6.19."""
+    assert api.get("/api/connexions/T6.10").json()["reptes"] == []
+    assert len(api.get("/api/connexions/T6.19").json()["reptes"]) == 3
+    assert api.get("/api/connexions/T3.8").json()["reptes"]  # a definition: every challenge that uses it

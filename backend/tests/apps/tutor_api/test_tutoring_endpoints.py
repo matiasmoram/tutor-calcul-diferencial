@@ -72,7 +72,7 @@ def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
         "tancat": False,
         "teoria": [],
         "repassa": [],
-        "passos": [],
+        "seguir": None,
     }
     assert answer["progres"] == progress
     resumed = api.get(url).json()
@@ -121,7 +121,7 @@ def test_what_the_mistakes_broke_and_where_to_go_next_wait_for_the_end(
     for diagnosed in (wrong, *[solved] * len(steps)):  # a step is accepted per message
         scripted_llm.then(Stage.DIAGNOSIS, diagnosed).then(Stage.REPLY, {"text": "Mira-ho bé."}).then(Stage.GUARD, OK)
     open_ = api.post(f"{url}/missatges", json={"text": "la hessiana és definida, és un mínim"}).json()["progres"]
-    assert not open_["tancat"] and open_["repassa"] == open_["passos"] == []
+    assert not open_["tancat"] and open_["repassa"] == [] and open_["seguir"] is None
     for _ in steps:
         closed = api.post(f"{url}/missatges", json={"text": "és crític, però la hessiana és indefinida"}).json()[
             "progres"
@@ -129,7 +129,7 @@ def test_what_the_mistakes_broke_and_where_to_go_next_wait_for_the_end(
     assert closed["tancat"]
     [broken] = closed["repassa"]
     assert broken["id"] == "T5.33" and broken["pregunta"].startswith("El criteri de la hessiana té una hipòtesi")
-    assert {"activitat": "afirmacions", "id": "T5.33"}.items() <= closed["passos"][0].items()
+    assert {"activitat": "afirmacions", "id": "T5.33"}.items() <= closed["seguir"]["passos"][0].items()
     assert api.get(url).json()["sessio"]["progres"] == closed
 
 

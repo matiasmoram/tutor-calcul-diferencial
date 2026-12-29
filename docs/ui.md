@@ -83,8 +83,9 @@ only when there is something ready.
   It is a line of `.xips`, whose results look and open like a citation. When the data does not say which result it is,
   there is nothing: never the likely one. Of a step of Troba l'error the sheet only says what it rests on, and that is what the
   line says («Aquest pas es recolza en»).
-- **«I ara?»**, `iAra(passos)`: at the end of an activity, at most two ways on, each to a different activity and with its reason.
-  The server chooses them; the page only writes them. It is not «recommended for you»: it follows from what was just done.
+- **«I ara?»**, `iAra(seguir, activity, id)`: at the end of an activity, at most two ways on, each to a different activity and with
+  its reason. The server says them in order; the page leaves out what is done in this tab and writes the rest. It is not
+  «recommended for you»: it follows from what was just done.
 - **«Per practicar-ho»**, `perPracticar(id)`: one line under a result, the same in Teoria, in the map and in a card of the dock.
   Several things of a kind are a button with how many, that shows their names. From a work half done they open in another tab.
 

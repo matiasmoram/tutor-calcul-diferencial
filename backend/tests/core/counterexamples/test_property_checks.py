@@ -334,6 +334,28 @@ def test_ordinary_functions_that_sympy_cannot_take_whole(kind: PropertyKind, fun
     assert status == expected, detail
 
 
+_ZERO = "(Max(x,y)+Min(x,y)-x-y)"  # 0 everywhere; with floats it is 1e-17 here and there
+
+
+@pytest.mark.parametrize("root", [f"sqrt({_ZERO})", f"sqrt(-{_ZERO})"])
+def test_a_root_of_zero_is_real(root: str) -> None:
+    status, detail = verdict("parcials_existeixen", f"x*y+{root}")
+    assert status != "falla", detail
+
+
+@pytest.mark.timeout(20)
+@pytest.mark.parametrize(
+    ("kind", "function"),
+    [
+        ("diferenciable", "Max(x,y)+Min(x,y)"),
+        ("continua", "x*Max(0,1-10**6*Abs(y-2*x-x**3)/(x**2+y**2)**2)"),  # a bounded factor, a spike on a curve
+    ],
+)
+def test_a_bound_beside_a_curve_where_the_function_is_zero(kind: PropertyKind, function: str) -> None:
+    status, detail = verdict(kind, function, fita="r")
+    assert status == "plausible", detail
+
+
 _ONE = "tan(4*atan(1/5)-atan(1/239))"  # by Machin's formula; sympy cannot tell
 _ACROSS = {"camins": [{"x": "0", "y": "t"}]}
 

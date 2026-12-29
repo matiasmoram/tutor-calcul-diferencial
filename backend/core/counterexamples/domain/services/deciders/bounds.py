@@ -172,11 +172,16 @@ def exceeded_on_a_ridge(expr: sp.Expr, check_at: Callable[[sp.Expr, sp.Expr], No
         # G may be so slow that every point fits below it: 2 r^(1/100) is still 1.5 at r = 1e-12.
         (high_near, _), (high_nearest, (x, y)) = tops[-2:]
         # Where expr is 0, with 800 digits it is the last of them: 1e-801.
-        if high_nearest > high_near * _DECREASES and value_at(expr, {X: x, Y: y}) != 0:
+        if high_nearest > high_near * _DECREASES and not _is_zero_at(expr, x, y):
             raise Undecided(
                 f"A $(x,y)\\approx{shown_point(x, y)}$ la funció encara val ${decimal(high_nearest)}$ i no sembla que tendeixi a 0: la "
                 "fita, que baixa molt a poc a poc, no ho deixa decidir."
             )
+
+
+def _is_zero_at(expr: sp.Expr, x: sp.Expr, y: sp.Expr) -> bool:
+    value = value_at(expr, {X: x, Y: y})
+    return value is not None and bool(value.is_zero)  # in sympy the float 0 != 0
 
 
 def _highest(f: Callable[..., Any], points: list[Pair]) -> tuple[Any, Pair]:

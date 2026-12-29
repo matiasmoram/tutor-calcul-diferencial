@@ -60,6 +60,8 @@ def limit(expr: sp.Expr, var: sp.Symbol, side: str = "+-") -> Limit:
     -u or a constant. The other variables are generic, except SMALL: it is as near 0 as one likes, and var nearer."""
     if not expr.has(*_CORNERS) and not any(p.base.is_zero for p in expr.atoms(sp.Pow)):
         return _limit(expr, var, side)
+    if _squeezed_to_zero(expr, var, side):  # t max(0, u): which one the maximum is does not matter
+        return Limit(True, sp.Integer(0))
     return joined([_limit(_without_jumps(expr.subs(var, s * _T)), _T, "+") for s in signs(side)])
 
 

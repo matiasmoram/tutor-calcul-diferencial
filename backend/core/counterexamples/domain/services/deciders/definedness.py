@@ -305,7 +305,7 @@ def _signs(e: sp.Expr) -> dict[bool, tuple[float, float]]:
             if v is None or not math.isfinite(v) or v == 0 or (v > 0) in seen:
                 continue
             exact = value_at(e, {X: sp.Rational(x), Y: sp.Rational(y)})
-            if exact is not None and exact != 0:
+            if exact is not None and not exact.is_zero:  # in sympy the float 0 != 0
                 seen[bool(exact > 0)] = (x, y)
             if len(seen) == 2:
                 return seen

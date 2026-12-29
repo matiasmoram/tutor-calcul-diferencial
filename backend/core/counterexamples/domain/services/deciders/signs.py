@@ -55,6 +55,10 @@ def value_range(e: sp.Basic) -> Range:
         return (_ZERO if not (lo.is_positive or hi.is_negative) else _smallest((abs(lo), abs(hi)))), _largest(
             (abs(lo), abs(hi))
         )
+    if isinstance(e, (sp.Max, sp.Min)):
+        pick = _largest if isinstance(e, sp.Max) else _smallest
+        lows, highs = zip(*(value_range(a) for a in e.args), strict=True)
+        return pick(lows), pick(highs)
     if isinstance(e, sp.Add):
         ranges = [value_range(a) for a in e.args]
         return sp.Add(*(r[0] for r in ranges)), sp.Add(*(r[1] for r in ranges))

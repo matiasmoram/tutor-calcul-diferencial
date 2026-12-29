@@ -137,12 +137,14 @@ async def _warm_sympy(pool: SympyCheckPool, verdicts: VerdictCache, catalog: Spe
 
 
 def _domain_error(request: Request, exc: Exception) -> JSONResponse:
-    """A domain exception's `error_code` is its HTTP status. The reason of a fault goes to the log, not to the page."""
+    """A domain exception's `error_code` is its HTTP status. The reason of a fault goes to the log, not to the page.
+    `camp` is the field of the request it is about, if any."""
     assert isinstance(exc, DomainException)
     if exc.error_code >= 500:
         logger.warning("{} {} failed: {}", request.method, request.url.path, exc)
+    field = {} if exc.field is None else {"camp": exc.field}
     headers = {"Retry-After": str(exc.retry_after_s)} if isinstance(exc, AllowanceSpentException) else None
-    return JSONResponse({"detail": exc.message}, status_code=exc.error_code, headers=headers)
+    return JSONResponse({"detail": exc.message, **field}, status_code=exc.error_code, headers=headers)
 
 
 def _validation_error(request: Request, exc: Exception) -> JSONResponse:

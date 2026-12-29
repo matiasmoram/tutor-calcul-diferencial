@@ -294,6 +294,7 @@ async function api(path, options = {}) {
     err.status = res.status;
     // A refusal, not a failure: trying again at once changes nothing. Of the 429, only the day's limit says until when.
     err.refusal = res.status === 403 || res.status === 409 || (res.status === 429 && res.headers.has("Retry-After"));
+    err.camp = data.camp;  // the field of the form it is about, if the server says so
     throw err;
   }
   return data;

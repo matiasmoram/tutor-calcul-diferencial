@@ -45,8 +45,8 @@ DIAGONAL = {"camins": [{"x": "t", "y": "t"}]}
         # continuous, whatever the bound.
         ("continua", "x**2*y/(x**4+y**2)", "0", {"fita": "r"}, "falla"),
         ("continua", "x**2*y/(x**4+y**2)", "0", {"fita": "2*r**(1/10)"}, "falla"),
-        # Off every ray and curve family checked exactly (y = 5x^2): the sampled bound still catches it.
-        ("continua", "x*y/sqrt(x**2+y**2)+x**8*y/(x**10+(y-5*x**2)**2)", "0", {"fita": "r"}, "indeterminat"),
+        # Off every fixed ray and curve: found because y - 5x^2 is a part of the formula.
+        ("continua", "x*y/sqrt(x**2+y**2)+x**8*y/(x**10+(y-5*x**2)**2)", "0", {"fita": "r"}, "falla"),
         ("continua", "x**2+y**2", "0", {"fita": "1"}, "indeterminat"),
         ("continua", "x**2+y**2", "0", {}, "indeterminat"),
         ("limit_no_existeix", "x**2*y/(x**4+y**2)", "0", TWO_LINES, "indeterminat"),
@@ -99,7 +99,7 @@ def test_wrong_submissions_never_pass(
     ("kind", "certificate", "reason"),
     [
         ("alguna_direccional_no_existeix", {}, "Falta el certificat"),
-        ("alguna_direccional_no_existeix", {"direccio": {"u": "1/0", "w": "0"}}, "vector de nombres reals"),
+        ("alguna_direccional_no_existeix", {"direccio": {"u": "1/0", "w": "0"}}, "no és cap nombre"),
         ("parcial_discontinua", {}, "Falta el certificat"),
     ],
 )
@@ -108,6 +108,35 @@ def test_a_missing_or_unusable_certificate_is_named(
 ) -> None:
     status, detail = verdict(kind, "Abs(x)", **certificate)
     assert status == "indeterminat" and reason in detail
+
+
+@pytest.mark.parametrize(
+    ("x", "y", "reason"),
+    [
+        ("sqrt(-t)", "0", "no és un nombre real"),
+        ("t", "log(-t)", "no és un nombre real"),
+        ("t*asin(1+t)", "t", "no és un nombre real"),
+        ("t*sqrt(sin(1/t))", "t", "No s'ha pogut comprovar"),
+        ("t-t", "0", "es queda a l'origen"),
+        ("floor(1000*t)*t", "0", "es queda a l'origen"),
+        ("t", "1", "no tendeix a l'origen"),
+    ],
+)
+def test_a_path_that_is_not_a_curve_to_the_origin_says_why(x: str, y: str, reason: str) -> None:
+    status, detail = verdict("discontinua", "x*y/(x**2+y**2)", camins=[{"x": x, "y": y}])
+    assert status == "indeterminat" and reason in detail
+
+
+@pytest.mark.parametrize(
+    ("x", "y"), [("sqrt(t-t**2)", "sqrt(t-t**2)"), ("t*cos(log(t))", "t*sin(log(t))"), ("-1/log(t)", "t**(1/3)")]
+)
+def test_a_real_path_written_with_roots_and_logarithms_is_accepted(x: str, y: str) -> None:
+    detail = verdict("discontinua", "x**2+y**2", camins=[{"x": x, "y": y}])[1]
+    assert "camí 1" not in detail.lower() and "Pels camins donats" in detail
+
+
+def test_numbers_are_written_as_in_catalan() -> None:
+    assert "0{,}5" in verdict("continua", "x**2+y**2", fita="r")[1]
 
 
 def test_decisions_that_need_no_certificate() -> None:
@@ -127,8 +156,9 @@ def test_found_by_simulated_students() -> None:
     # Every concrete direction works; sympy failing on a symbolic (a, b) must not reject it.
     cube = "sign(x**3+y**3)*Abs(x**3+y**3)**(1/3)"
     assert verdict("direccionals_existeixen", cube)[0] == "plausible"
-    # sympy loses a sign with atan(y/x) (the crossed derivatives are -1 and 1): undecided, never a wrong "falla".
-    assert verdict("creuades_diferents", "x*y*cos(2*atan(y/x))")[0] in ("ok", "indeterminat")
+    # The angle written as atan(y/x) does not exist on x = 0: told as a problem of the formula, not of the property.
+    status, detail = verdict("creuades_diferents", "x*y*cos(2*atan(y/x))")
+    assert status == "falla" and "no està definida" not in detail and "denominador" in detail
     # One path with a limit proves nothing about non-existence: the message says to add a second one.
     status, detail = verdict("limit_no_existeix", "x**2*y/(x**4+y**2)", camins=[{"x": "t", "y": "t**2"}])
     assert status == "indeterminat" and "segon camí" in detail
@@ -282,3 +312,72 @@ def test_a_positive_denominator_is_not_a_hole() -> None:
 )
 def test_a_denominator_that_jumps_over_zero_is_not_called_a_hole(function: str, expected: str) -> None:
     assert verdict("parcials_existeixen", function)[0] == expected
+
+
+@pytest.mark.timeout(20)
+@pytest.mark.parametrize(
+    ("kind", "function", "expected"),
+    [
+        ("direccionals_lineals", "x*atan(1/(x**2+y**2))", "plausible"),  # D_v f = (pi/2) a
+        ("direccionals_lineals", "y*atan(1/(x**2+y**2))+x", "plausible"),
+        ("direccionals_lineals", "Abs(x)*atan(1/(x**2+y**2))", "falla"),
+        ("direccionals_lineals", "(x**2+y**2)*sin(1/(x**2+y**2))+sin(x)+y", "plausible"),
+        # x^0 = 1 and 0^y = 0.
+        ("iterats_diferents", "Abs(x)**Abs(y)", "ok"),
+        ("iterats_diferents", "(x**2)**(y**2)", "ok"),
+        ("iterats_iguals", "(x**2+y**2)**(x**2+y**2)", "ok"),
+        ("iterats_iguals", "Abs(x)**Abs(y)", "falla"),
+    ],
+)
+def test_ordinary_functions_that_sympy_cannot_take_whole(kind: PropertyKind, function: str, expected: str) -> None:
+    status, detail = verdict(kind, function)
+    assert status == expected, detail
+
+
+_ZERO = "(Max(x,y)+Min(x,y)-x-y)"  # 0 everywhere; with floats it is 1e-17 here and there
+
+
+@pytest.mark.parametrize("root", [f"sqrt({_ZERO})", f"sqrt(-{_ZERO})"])
+def test_a_root_of_zero_is_real(root: str) -> None:
+    status, detail = verdict("parcials_existeixen", f"x*y+{root}")
+    assert status != "falla", detail
+
+
+@pytest.mark.timeout(20)
+@pytest.mark.parametrize(
+    ("kind", "function"),
+    [
+        ("diferenciable", "Max(x,y)+Min(x,y)"),
+        ("continua", "x*Max(0,1-10**6*Abs(y-2*x-x**3)/(x**2+y**2)**2)"),  # a bounded factor, a spike on a curve
+    ],
+)
+def test_a_bound_beside_a_curve_where_the_function_is_zero(kind: PropertyKind, function: str) -> None:
+    status, detail = verdict(kind, function, fita="r")
+    assert status == "plausible", detail
+
+
+_ONE = "tan(4*atan(1/5)-atan(1/239))"  # by Machin's formula; sympy cannot tell
+_ACROSS = {"camins": [{"x": "0", "y": "t"}]}
+
+
+@pytest.mark.parametrize(
+    ("kind", "function", "value", "certificate"),
+    [
+        ("discontinua", f"{_ONE}*cos(x*y)", "1", DIAGONAL),
+        (
+            "limit_no_existeix",
+            f"({_ONE}*x**2+y**2)/(x**2+y**2)",
+            "0",
+            {"camins": [{"x": "t", "y": "0"}, {"x": "0", "y": "t"}]},
+        ),
+        ("no_diferenciable", f"{_ONE}*cos(x*y)", "1", DIAGONAL),
+        ("parcial_discontinua", f"({_ONE}*y**2+x**2)*x/(x**2+y**2)", "0", {"parcial": "x", **_ACROSS}),
+        ("continua", "x", "0", {"fita": f"{_ONE}-1+r"}),
+        ("discontinua", "x", "0", {"camins": [{"x": f"{_ONE}-1+t", "y": "0"}]}),
+    ],
+)
+def test_two_numbers_that_cannot_be_compared_are_not_said_to_be_equal(
+    kind: PropertyKind, function: str, value: str, certificate: dict[str, object]
+) -> None:
+    status, detail = verdict(kind, function, value, **certificate)
+    assert status == "indeterminat" and "compar" in detail, detail

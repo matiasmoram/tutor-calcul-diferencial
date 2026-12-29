@@ -27,8 +27,8 @@ importable from the server, the scripts and the tests). The reference implementa
     per-stage configuration, the call-logging and retrying wrappers and the factory.
   - `llm_calls/`: the call log.
   - `storage/`: the async SQLModel session provider and table registry.
-  - `math/`: the `latex_cas` package, the LaTeX vocabulary and the sympy checks, plus the sympy worker pool in
-    `infra/`.
+  - `math/`: the `latex_cas` package, the LaTeX vocabulary, the sympy checks and the arithmetic with hundreds of digits
+    (`sizes.py`, `roots.py`, `long_numbers.py`), plus the sympy worker pool in `infra/`.
 - `apps/tutor_api/` is the FastAPI app and composition root. `server.py`'s lifespan builds the process-wide objects
   (course, challenge catalogue, LLM client stack, sympy pool, rate limiters, generation single-flights).
   `endpoints/` has one module per context, `schemas/` the wire DTOs, and `dependencies.py` the shared providers, the

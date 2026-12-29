@@ -56,3 +56,53 @@ def test_a_free_extremum_is_refuted_only_by_values_on_both_sides() -> None:
     assert status("no_extrem_lliure", "x**2-y**2", camins=axes) == "ok"
     assert status("no_extrem_lliure", "x**2+y**2", camins=axes) == "indeterminat"
     assert status("no_extrem_lliure", "x**2-y**2") == "indeterminat"
+
+
+ON_X = [{"x": "t", "y": "0"}, {"x": "-t", "y": "0"}]
+ON_Y = [{"x": "0", "y": "t"}, {"x": "0", "y": "-t"}]
+
+
+@pytest.mark.timeout(12)
+@pytest.mark.parametrize(
+    ("function", "camins"),
+    [
+        ("sin(x)-x", ON_X),
+        ("sin(y)-y", ON_Y),
+        ("sin(x)-x+y**2", ON_X),
+        ("sinh(x)-x", ON_X),
+        ("atan(x)-x", ON_X),
+        ("x-x*cos(x)", ON_X),
+        ("exp(x)-1-x-x**2/2", ON_X),
+        ("sin(x)-x+x**3/6", ON_X),  # order 5
+        ("log(1+x**2)-x**2+x**3", ON_X),
+        ("cbrt(x)-sin(cbrt(x))", ON_X),
+        # A path with a root, on which f has no value for t < 0.
+        ("sin(x)-y", [{"x": "t", "y": "0"}, {"x": "t", "y": "sqrt(t)"}]),
+    ],
+)
+def test_no_free_extremum_by_a_taylor_remainder(function: str, camins: list[dict[str, str]]) -> None:
+    assert status("no_extrem_lliure", function, camins=camins) == "ok"
+
+
+@pytest.mark.timeout(12)
+@pytest.mark.parametrize("function", ["cos(x)-1+x**2/2", "x-x*cos(x)+x**2", "sin(x)**2"])
+def test_a_free_extremum_is_not_refuted_by_a_taylor_remainder(function: str) -> None:
+    assert status("no_extrem_lliure", function, camins=ON_X) == "indeterminat"
+
+
+@pytest.mark.timeout(12)
+@pytest.mark.parametrize(
+    ("kind", "function", "expected"),
+    [
+        ("minim_condicionat", "x**2*(2+sin(1/(x**2+y**2)))+x**4", "ok"),
+        ("minim_condicionat", "Abs(x)*(2+cos(1/(x**2+y**2)))-100*x**2", "ok"),
+        ("maxim_condicionat", "x**4-sqrt(Abs(x))*(2+sin(1/(x**2+y**2)))", "ok"),
+        ("minim_condicionat", "x**2*(3+sin(1/(x**2+y**2)))-y", "ok"),
+        ("no_extrem_condicionat", "x**3*(3+sin(1/(x**2+y**2)))-x**4", "ok"),
+        ("minim_condicionat", "x**4*(2+sin(1/(x**2+y**2)))-x**2", "falla"),
+        # The coefficient of x^2 reaches 0.
+        ("minim_condicionat", "x**2*(1+sin(1/(x**2+y**2)))-x**4", "indeterminat"),
+    ],
+)
+def test_a_leading_term_that_oscillates(kind: PropertyKind, function: str, expected: str) -> None:
+    assert status(kind, function) == expected

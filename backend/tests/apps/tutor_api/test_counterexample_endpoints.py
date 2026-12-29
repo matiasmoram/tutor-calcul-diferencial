@@ -46,6 +46,23 @@ def test_unreadable_input_is_a_422_with_the_reason(student: TestClient) -> None:
     assert student.post(f"{SPEC}/comprova", json={"funcio": "x" * 400}).status_code == 422
 
 
+def test_a_422_says_which_field_it_is_about(student: TestClient) -> None:
+    path = {"discontinua": {"camins": [{"x": "t^2000", "y": "t"}]}}
+    res = student.post(f"{SPEC}/comprova", json={**GOOD, "certificats": path})
+    assert res.status_code == 422 and res.json()["camp"] == "discontinua.0.x"
+    for function in ("x,y", "sin", "()", "floor(exp(999))*x"):
+        res = student.post(f"{SPEC}/comprova", json={**GOOD, "funcio": function})
+        assert res.status_code == 422 and res.json()["camp"] == "funcio", function
+
+
 def test_a_challenge_about_a_variety_says_which_one_the_plot_draws(student: TestClient) -> None:
     assert student.get("/api/contraexemples/hessiana-enganyosa").json()["varietat"] == {"x": "t", "y": "t**2"}
     assert student.get("/api/contraexemples/rectes-enganyoses").json()["varietat"] is None
+
+
+def test_a_formula_that_is_not_a_function_is_told_apart_from_a_property_that_fails(student: TestClient) -> None:
+    # xy/x^2 + y^2, typed without the parentheses of the denominator: the client shows it once, under the formula.
+    holed = student.post(f"{SPEC}/comprova", json={**GOOD, "funcio": "x*y/x**2+y**2"}).json()
+    assert not holed["superat"] and all(v["funcio_invalida"] for v in holed["veredictes"])
+    wrong = student.post(f"{SPEC}/comprova", json=BAD).json()
+    assert not any(v["funcio_invalida"] for v in wrong["veredictes"])

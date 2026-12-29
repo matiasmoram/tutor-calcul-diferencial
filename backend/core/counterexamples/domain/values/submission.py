@@ -4,7 +4,6 @@ Expressions are sympy syntax from untrusted input. They are parsed here with the
 a typo comes back at once as a 422 with the reason, before any worker process is involved.
 """
 
-import math
 import re
 from collections.abc import Mapping
 from typing import Literal
@@ -15,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from core.counterexamples.domain.exceptions import InvalidSubmissionException
 from core.counterexamples.domain.values.properties import PROPERTIES, PropertyKind
 from core.shared.domain.contract import catalan_alias
+from core.shared.math.sizes import OutOfRange, check_sizes
 from core.shared.math.sympy_checks import InvalidExpression, parse
 
 MAX_PATHS = 2
@@ -25,6 +25,10 @@ class Path(BaseModel):
 
     x: str
     y: str
+
+    @property
+    def is_blank(self) -> bool:
+        return not self.x.strip() and not self.y.strip()
 
 
 class Direction(BaseModel):
@@ -45,6 +49,11 @@ class Certificate(BaseModel):
     partial: Literal["x", "y"] | None = Field(
         default=None, validation_alias=catalan_alias("parcial", "partial"), serialization_alias="parcial"
     )
+
+    @property
+    def given_paths(self) -> list[tuple[int, Path]]:
+        """Each with its number in the form, where the first one may be blank and the second one not."""
+        return [(i, p) for i, p in enumerate(self.paths, 1) if not p.is_blank]
 
 
 class Submission(BaseModel):
@@ -78,50 +87,12 @@ class PropertyCheck(BaseModel):
 
 # exp(exp(exp(1/r^2))) cannot be evaluated near the origin in any reasonable time.
 MAX_EXP_DEPTH = 2
-_GROWING = (sp.exp, sp.sinh, sp.cosh)
+GROWING = (sp.exp, sp.sinh, sp.cosh)
 
 
-MAX_EXPONENT = 1000
-
-
-def _has_huge_power(e: sp.Basic) -> bool:
-    """A numeric exponent above MAX_EXPONENT, or a power tower of numbers: 10**10**9 is a billion-digit integer."""
-    if isinstance(e, sp.Pow) and e.exp.is_number:
-        if any(isinstance(a, sp.Integer) and abs(int(a)) > MAX_EXPONENT for a in e.exp.atoms(sp.Integer)):
-            return True
-        if any(isinstance(q, sp.Pow) and q.exp.is_number and q.exp.is_positive for q in e.exp.atoms(sp.Pow)):
-            return True
-    return any(_has_huge_power(a) for a in e.args)
-
-
-# exp(-10**32*(x**2+y**2)) hides a discontinuity below every radius the checker samples: numeric constants are
-# kept to a range where every feature of f is on the scale of the sampling.
-MAX_CONSTANT = 10**6
-
-
-def extreme_constant(e: sp.Basic) -> sp.Basic | None:
-    """A numeric constant (a number, or a subexpression without variables) with absolute value above MAX_CONSTANT or
-    below 1/MAX_CONSTANT (0 aside). Innermost first, so a huge constant is never evaluated inside a bigger one."""
-    for a in e.args:
-        if (found := extreme_constant(a)) is not None:
-            return found
-    if e.free_symbols or not isinstance(e, sp.Expr):
-        return None
-    if isinstance(e, sp.Rational):
-        size = abs(e)
-        return e if size > MAX_CONSTANT or (size != 0 and size * MAX_CONSTANT < 1) else None
-    try:
-        value = abs(complex(sp.N(e, 15)))
-    except (TypeError, ValueError, OverflowError, ZeroDivisionError):
-        return None
-    if not math.isfinite(value):
-        return None  # 1/0 and the like are refused with their own message
-    return e if value > MAX_CONSTANT or 0 < value * MAX_CONSTANT < 1 else None
-
-
-def _exp_depth(e: sp.Basic) -> int:
-    inner = max((_exp_depth(a) for a in e.args), default=0)
-    grows = isinstance(e, _GROWING) or (isinstance(e, sp.Pow) and not e.exp.is_number)
+def exp_depth(e: sp.Basic) -> int:
+    inner = max((exp_depth(a) for a in e.args), default=0)
+    grows = isinstance(e, GROWING) or (isinstance(e, sp.Pow) and not e.exp.is_number)
     return inner + 1 if grows else inner
 
 
@@ -129,62 +100,75 @@ def _exp_depth(e: sp.Basic) -> int:
 FORBIDDEN_NAMES = frozenset({"diff", "limit"})
 
 
-def _hint_common_mistakes(text: str, used: set[str], what: str, allowed: set[str]) -> None:
+def _hint_common_mistakes(text: str, used: set[str], allowed: set[str]) -> None:
     """The usual ways of writing maths that sympy does not read, with the fix instead of a parser error."""
     if "|" in text:
-        raise InvalidSubmissionException(f"{what}: per al valor absolut escriu Abs(...), no |...|")
+        raise InvalidExpression("per al valor absolut escriu Abs(...), no |...|")
     if m := re.search(r"(?<![A-Za-z_\d.])(\d+(?:\.\d+)?)\s*([A-Za-z(])", text):
-        raise InvalidSubmissionException(
-            f"{what}: la multiplicació ha de ser explícita: {m.group(1)}*{m.group(2)}, no {m.group(1)}{m.group(2)}"
+        raise InvalidExpression(
+            f"la multiplicació ha de ser explícita: {m.group(1)}*{m.group(2)}, no {m.group(1)}{m.group(2)}"
         )
     for name in sorted(used):
         if len(name) > 1 and set(name) <= (allowed | {"x", "y"}):
-            raise InvalidSubmissionException(f"{what}: «{name}» no és un nom; vols dir {'*'.join(name)}?")
+            raise InvalidExpression(f"«{name}» no és un nom; vols dir {'*'.join(name)}?")
     if "oo" in used or "zoo" in used:
-        raise InvalidSubmissionException(f"{what}: ha de ser finit")
+        raise InvalidExpression("ha de ser finit")
 
 
-def _expression(text: str, what: str, allowed: set[str]) -> None:
+def _read(text: str, allowed: set[str]) -> None:
     """Reads the expression without evaluating it: this runs on the event loop, outside any worker deadline."""
-    used = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text or ""))
-    _hint_common_mistakes(text or "", used, what, allowed)
+    used = set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", text))
+    _hint_common_mistakes(text, used, allowed)
     if used & FORBIDDEN_NAMES:
-        raise InvalidSubmissionException(f"{what}: no es pot fer servir {', '.join(sorted(used & FORBIDDEN_NAMES))}")
+        raise InvalidExpression(f"no es pot fer servir {', '.join(sorted(used & FORBIDDEN_NAMES))}")
+    expr = parse(text, evaluate=False)
+    if exp_depth(expr) > MAX_EXP_DEPTH:
+        raise InvalidExpression(f"massa exponencials niades (com a molt {MAX_EXP_DEPTH})")
+    check_sizes(expr)
+    if extra := sorted(str(s) for s in expr.free_symbols if str(s) not in allowed):
+        only = f"només de {', '.join(sorted(allowed))}" if allowed else "ha de ser un nombre"
+        raise InvalidExpression(f"no pot dependre de {', '.join(extra)} ({only})")
+
+
+def _expression(text: str, what: str, allowed: set[str], field: str) -> None:
     try:
-        expr = parse(text, evaluate=False)
-    except InvalidExpression as e:
-        raise InvalidSubmissionException(f"{what}: {e}") from e
-    if _has_huge_power(expr):
-        raise InvalidSubmissionException(f"{what}: hi ha una potència massa gran (exponent com a molt {MAX_EXPONENT})")
-    if _exp_depth(expr) > MAX_EXP_DEPTH:
-        raise InvalidSubmissionException(f"{what}: massa exponencials niades (com a molt {MAX_EXP_DEPTH})")
-    if (constant := extreme_constant(expr)) is not None:
-        raise InvalidSubmissionException(
-            f"{what}: la constant {constant} és massa gran o massa petita (com a molt {MAX_CONSTANT:g} en valor "
-            f"absolut, i no per sota de {1 / MAX_CONSTANT:g})"
-        )
-    extra = sorted(str(s) for s in expr.free_symbols if str(s) not in allowed)
-    if extra:
-        names = ", ".join(sorted(allowed)) or "cap variable"
-        raise InvalidSubmissionException(f"{what}: no pot dependre de {', '.join(extra)} (només de {names})")
+        _read(text, allowed)
+    except (InvalidExpression, OutOfRange) as e:
+        raise InvalidSubmissionException(f"{what}: {e}", field) from e
 
 
 def validate_submission(submission: Submission, properties: list[PropertyKind]) -> None:
-    """Raises `InvalidSubmissionException` on the first expression that cannot be read or uses a wrong variable."""
-    _expression(submission.function, "La funció", {"x", "y"})
-    _expression(submission.origin_value, "El valor a l'origen", set())
+    """Raises `InvalidSubmissionException` on the first expression that cannot be read or uses a wrong variable, with the
+    field it is in: "funcio", "valor", "continua.fita", "discontinua.0.x" (the names of the contract)."""
+    _expression(submission.function, "La funció", {"x", "y"}, "funcio")
+    _expression(submission.origin_value, "El valor a l'origen", set(), "valor")
     for kind in properties:
         cert = submission.certificate(kind)
-        info = PROPERTIES[kind]
         if len(cert.paths) > MAX_PATHS:
-            raise InvalidSubmissionException(f"Com a molt {MAX_PATHS} camins per propietat")
-        for i, path in enumerate(cert.paths, 1):
-            _expression(path.x, f"Camí {i}, x(t)", {"t"})
-            _expression(path.y, f"Camí {i}, y(t)", {"t"})
+            raise InvalidSubmissionException(f"Com a molt {MAX_PATHS} camins per propietat", f"{kind}.camins")
+        for i, path in cert.given_paths:
+            _expression(path.x, f"Camí {i}, x(t)", {"t"}, f"{kind}.{i - 1}.x")
+            _expression(path.y, f"Camí {i}, y(t)", {"t"}, f"{kind}.{i - 1}.y")
         if cert.bound.strip():
-            _expression(cert.bound, "La fita", {"r"})
+            _expression(cert.bound, "La fita", {"r"}, f"{kind}.fita")
         if cert.direction is not None:
-            _expression(cert.direction.u, "La direcció (primera component)", set())
-            _expression(cert.direction.w, "La direcció (segona component)", set())
-        if info.certificate == "parcial_cami" and cert.partial is None and cert.paths:
-            raise InvalidSubmissionException("Tria quina derivada parcial no és contínua")
+            _expression(cert.direction.u, "La direcció (primera component)", set(), f"{kind}.u")
+            _expression(cert.direction.w, "La direcció (segona component)", set(), f"{kind}.w")
+        if PROPERTIES[kind].certificate == "parcial_cami" and cert.partial is None and cert.given_paths:
+            raise InvalidSubmissionException("Tria quina derivada parcial no és contínua", f"{kind}.parcial")
+
+
+def property_checks(submission: Submission, properties: list[PropertyKind]) -> list[PropertyCheck]:
+    """What to decide for a submission, one check per property. A certificate for any other property is left out: it has
+    not been validated."""
+    paths = [path for kind in properties for _, path in submission.certificate(kind).given_paths]
+    return [
+        PropertyCheck(
+            kind=kind,
+            function=submission.function,
+            origin_value=submission.origin_value,
+            certificate=submission.certificate(kind),
+            context_paths=paths,
+        )
+        for kind in properties
+    ]

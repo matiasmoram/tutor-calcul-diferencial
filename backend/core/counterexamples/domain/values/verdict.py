@@ -20,10 +20,18 @@ class PropertyVerdict(BaseModel):
     kind: PropertyKind = Field(validation_alias=catalan_alias("propietat", "kind"), serialization_alias="propietat")
     status: VerdictStatus = Field(validation_alias=catalan_alias("estat", "status"), serialization_alias="estat")
     detail: str = Field(default="", validation_alias=catalan_alias("detall", "detail"), serialization_alias="detall")
+    # f is not a real function off the origin: the failure is about f, the same for every property.
+    invalid_function: bool = Field(
+        default=False,
+        validation_alias=catalan_alias("funcio_invalida", "invalid_function"),
+        serialization_alias="funcio_invalida",
+    )
     # The computations behind the verdict, as LaTeX lines the student can read ("\partial_x f(0,0) = 0").
     computations: list[str] = Field(
         default_factory=list, validation_alias=catalan_alias("calculs", "computations"), serialization_alias="calculs"
     )
+    # Undecided because the check failed (a sympy bug, no memory left), not because of f. Not part of the answer.
+    failed: bool = Field(default=False, exclude=True)
 
 
 class RevealedExample(BaseModel):

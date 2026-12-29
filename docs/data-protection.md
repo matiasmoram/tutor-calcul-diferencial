@@ -16,6 +16,7 @@ code, not a legal opinion, and ends with what is not decided.
 | What a photo said, as text. **The photo is not kept** | `transcriptions` | The student checks it before sending it |
 | Annotations, answers, justifications and their grading | `mistake_*`, `quiz_*` | The service itself, and its review |
 | Every call to a model: stage, model, tokens, time, the raw answer | `llm_calls` | Cost, failures and audit. The prompts only with `TUTOR_LOG_PROMPTS=1` |
+| A flag on something a model wrote: what the page showed, where, why the reader thinks it is wrong, their code, activity and role | `reports` | To find and fix what the models get wrong ([avisos.md](avisos.md)) |
 
 The daily limits per student ([access.md](access.md#how-much-a-student-may-use-in-a-day)) store nothing more: they count
 these rows, and no address is kept to tell anonymous visitors apart.

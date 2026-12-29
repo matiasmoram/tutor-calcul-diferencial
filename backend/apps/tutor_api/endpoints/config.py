@@ -36,6 +36,7 @@ async def get_app_config(
         pot_generar=generation_allowed,
         acces=access,
         cal_entrar=must,
+        operador=admin,
         provider=config.LLM_PROVIDER,
         api_key=bool(config.api_key(api_key_variable(config))),
         stages={stage: StageResponse(model=llm.model_for(stage)) for stage in Stage},

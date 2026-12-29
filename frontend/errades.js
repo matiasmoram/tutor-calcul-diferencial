@@ -721,14 +721,19 @@ function renderPaper() {
     const sec = el("section", { class: "doc-part", "data-part": String(p.part) }, head);
     if (p.part === actual) {
       sec.classList.add("current");
-      head.append(E.resultat ? estatPartNode(E.resultat) : el("span", { class: "part-state", text: "Té un error" }));
+      head.append(E.resultat ? estatPartNode(E.resultat) : el("span", { class: "part-state", text: "Té un error" }),
+        botoAvis({ mode: "errades", sessio: E.sessionId, on: `part ${p.part}`,
+          mostrat: () => `${p.titol}\n\n${pp.actual.fragments.join("\n\n")}` }));
       const pista = pp.pistes.get(p.part);
-      if (pista) sec.append(ambCites(math(el("p", { class: "hint-text", id: "er-pista", tabindex: "-1", text: `Pista: ${pista}` }))));
+      if (pista) sec.append(el("div", { class: "hint-row" },
+        ambCites(math(el("p", { class: "hint-text", id: "er-pista", tabindex: "-1", text: `Pista: ${pista}` }))),
+        botoAvis({ mode: "errades", sessio: E.sessionId, on: `pista part ${p.part}`, mostrat: `Pista: ${pista}` })));
       pp.actual.fragments.forEach((t, i) => sec.append(fragNode(t, pp.actual.primer_fragment + i, true)));
       n = pp.actual.primer_fragment + pp.actual.fragments.length;
       if (E.resultat) {
         sec.append(el("div", { class: "part-result" },
           E.resultat.resum ? ambCites(math(el("p", { text: E.resultat.resum }))) : null,
+          E.resultat.resum ? botoAvis({ mode: "errades", sessio: E.sessionId, on: `correcció part ${p.part}`, mostrat: E.resultat.resum }) : null,
           el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA })));
       }
     } else if (p.part < actual && pp.textos.has(p.part)) {
@@ -1187,7 +1192,9 @@ function notesResultat(r, anotacions) {
       el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Correcció" }), math(el("p", { text: err.correccio }))),
       mine?.comentari.trim() ? el("div", { class: "note-block" }, el("span", { class: "note-label", text: "La teva explicació" }),
         math(el("p", { class: "note-student", text: mine.comentari }))) : null,
-      best?.feedback ? math(el("p", { text: best.feedback })) : null);
+      best?.feedback ? math(el("p", { text: best.feedback })) : null,
+      botoAvis({ mode: "errades", sessio: E.sessionId, on: `part ${r.part}, error ${err.id}`,
+        mostrat: `«${err.cita}»\n${err.explicacio}\nCorrecció: ${err.correccio}${best?.feedback ? `\nComentari: ${best.feedback}` : ""}` }));
     // What the sheet says of the step, if the explanation does not name the result itself.
     if (!ambCites(card).querySelector(".cita")) card.append(xipsTeoria("Aquest pas es recolza en:", resultats(r.teoria)) || "");
     cards.push(card);
@@ -1200,7 +1207,9 @@ function notesResultat(r, anotacions) {
       el("p", { class: "note-title", text: mine ? `La teva marca, paràgraf ${mine.fragment}` : "Una marca teva" }),
       verdicte("neutral", "Aquí no hi ha cap error"),
       mine ? quote(mine.cita) : null,
-      a.feedback ? math(el("p", { text: a.feedback })) : null);
+      a.feedback ? math(el("p", { text: a.feedback })) : null,
+      botoAvis({ mode: "errades", sessio: E.sessionId, on: `marca ${mine ? `paràgraf ${mine.fragment}` : a.id}`,
+        mostrat: `${mine ? `«${mine.cita}»\n` : ""}Aquí no hi ha cap error.${a.feedback ? `\nComentari: ${a.feedback}` : ""}` }));
     if (mine) card.dataset.frag = String(mine.fragment);
     cards.push(card);
   }

@@ -24,6 +24,7 @@ from apps.tutor_api.endpoints import exports as export_endpoints
 from apps.tutor_api.endpoints import mistakes as mistakes_endpoints
 from apps.tutor_api.endpoints import proofs as proof_endpoints
 from apps.tutor_api.endpoints import quizzes as quiz_endpoints
+from apps.tutor_api.endpoints import reports as report_endpoints
 from apps.tutor_api.endpoints import statistics as statistics_endpoints
 from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
 from apps.tutor_api.rate_limiter import RateLimiter
@@ -263,6 +264,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         connection_endpoints,
         export_endpoints,
         statistics_endpoints,
+        report_endpoints,
     ):
         app.include_router(module.router)
 

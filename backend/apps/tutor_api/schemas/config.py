@@ -15,6 +15,8 @@ class ConfigResponse(BaseModel):
     acces: AccessResponse | None = None
     # Whether this viewer has to enter from the platform before practising (TUTOR_ACCES).
     cal_entrar: bool = False
+    # Whoever runs the tool (the professor key, or demo mode): reads every flag and the model calls behind it.
+    operador: bool = False
     # The model setup, for whoever runs the tool and demo mode only: null for anyone else.
     provider: str | None = None
     api_key: bool | None = None

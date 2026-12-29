@@ -83,6 +83,8 @@ def test_the_situation_is_read_from_the_marks_without_a_model(
         "Escriu d'on surt cada afirmació dels paràgrafs 3 i 4.",
         "Escriu d'on surt cada afirmació dels paràgrafs 3-4.",
         "Escriu en dos paràgrafs què diu cada comparació.",
+        "Escriu què afirma el paràgraf 3 i què afirma el 4.",
+        "Copia el que diu cada fragment, segons la definició que faci servir.",
     ],
 )
 def test_a_hint_that_only_sends_the_student_to_work_can_be_shown(hint: str) -> None:
@@ -112,6 +114,12 @@ def test_a_hint_that_only_sends_the_student_to_work_can_be_shown(hint: str) -> N
         ("Torna a mirar el tercer paràgraf.", "paràgraf que no ha marcat"),
         ("Torna a mirar el primer paràgraf de la part.", "paràgraf que no ha marcat"),
         ("Torna a mirar l'últim paràgraf.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf nº 3.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf (3).", "paràgraf que no ha marcat"),
+        ("Torna a mirar el 3r. paràgraf.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el paràgraf primer.", "paràgraf que no ha marcat"),
+        ("Torna a mirar el fragment 3.", "paràgraf que no ha marcat"),
+        ("Repassa els paràgrafs 3 i 4, sobretot el 3.", "paràgraf que no ha marcat"),
         ("Compara x^4 amb x^4 + y^2.", "només surt allà"),
         ("Recorda que y^2 ≥ 0 i torna-hi.", "dona fórmules"),
         ('Què hi ha darrere de cada "com que"?', "cita la frase de l'error"),
@@ -192,7 +200,13 @@ THREE = [ON_IT, ELSEWHERE.model_copy(update={"id": "a3"}), CONSEQUENCE]
     ("hint", "problem"),
     [
         ("La bona és la del paràgraf 3.", "l'alumne l'ha encertat"),
-        ("Queda't amb la marca del paràgraf 3 i digues per què.", "una de les marques"),
+        ("Digues en què es basa la marca del paràgraf 3.", "una de les marques"),
+        ("Digues en què es basa la primera marca.", "una de les marques"),
+        ("Digues en què es basa la marca 1.", "una de les marques"),
+        ("Queda't amb la primera marca.", "l'alumne l'ha encertat"),
+        ("Pots conservar la marca número 1.", "l'alumne l'ha encertat"),
+        ("Esborra la marca del paràgraf 4.", "l'alumne l'ha encertat"),
+        ("Descarta la segona marca i explica l'altra.", "l'alumne l'ha encertat"),
         ("Compara $x^4$ amb $x^4+y^2$.", "només surt allà"),
         ("Què hi ha darrere de «com que»?", "cita la frase de l'error"),
     ],
@@ -202,8 +216,17 @@ def test_with_several_marks_the_one_on_the_error_is_still_a_secret(hint: str, pr
     assert any(problem in p for p in problems), problems
 
 
-def test_with_several_marks_a_hint_can_speak_of_all_of_them() -> None:
-    assert hint_problems("Digues en què es basa la marca del paràgraf 3 i la del paràgraf 4.", brief(*THREE)) == []
+@pytest.mark.parametrize(
+    "hint",
+    [
+        "Digues en què es basa la marca del paràgraf 3 i la del paràgraf 4.",
+        "Digues en què es basa la primera marca, després la segona marca i al final la tercera marca.",
+        "Posa a prova la segona marca amb dos valors teus.",
+        "Queda't amb la marca que no puguis justificar.",
+    ],
+)
+def test_with_several_marks_a_hint_can_speak_of_all_of_them_or_of_a_wrong_one(hint: str) -> None:
+    assert hint_problems(hint, brief(*THREE)) == []
 
 
 def test_the_text_of_the_document_pasted_in_the_message_is_not_the_students() -> None:

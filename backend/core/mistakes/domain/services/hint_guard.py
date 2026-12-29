@@ -3,10 +3,12 @@ that it is not one they already have. Problems are Catalan: they go back to the 
 
 import re
 import unicodedata
+from collections import Counter
+from collections.abc import Iterable
 from difflib import SequenceMatcher
 
 from core.mistakes.domain.services.generation_checks import INTERNAL_CODE, INTERNAL_CODE_MESSAGE, unknown_message
-from core.mistakes.domain.services.paragraph_mentions import mentioned_paragraphs
+from core.mistakes.domain.services.hint_mentions import chosen_mark, mentioned_marks, mentioned_paragraphs
 from core.mistakes.domain.values.hint_brief import HintBrief, HintDraft
 from core.shared.math.latex_cas import literal_tokens
 from core.shared.math.latex_vocabulary import dollars_balanced, unknown_commands
@@ -67,8 +69,8 @@ def _giving_away(text: str, brief: HintBrief) -> list[str]:
     """The error's place, unless the student has found it, and its reason, unless they have written it."""
     problems: list[str] = []
     mistake, own = brief.mistake, _own_words(brief)
-    if m := _VERDICT.search(text):
-        problems.append(f"diu on és l'error o si l'alumne l'ha encertat («{m.group()}»)")
+    if verdict := (m.group() if (m := _VERDICT.search(text)) else chosen_mark(text)):
+        problems.append(f"diu on és l'error o si l'alumne l'ha encertat («{verdict}»)")
     if formulas := _shared_formulas(text, [mistake.explanation, mistake.correction], [*brief.view.fragments, *own]):
         problems.append(f"dona fórmules o dades de l'explicació de l'error: {_listed(formulas)}")
     known = _runs_of([*brief.view.fragments, *own], COPIED_WORDS)
@@ -85,15 +87,22 @@ def _pointing(text: str, brief: HintBrief, own: list[str]) -> list[str]:
     copied = _runs(text, COPIED_WORDS_OF_QUOTE) & _runs(quote, COPIED_WORDS_OF_QUOTE)
     if copied - _runs_of(around, COPIED_WORDS_OF_QUOTE) or _cites_quote(text, quote, around):
         problems.append("cita la frase de l'error, que l'alumne no ha marcat")
-    part, marked = set(brief.view.annotatable), {m.fragment for m in brief.marks}
-    named = mentioned_paragraphs(text, brief.view.annotatable)
-    if named >= part:  # all of them: it points at none
-        return problems
-    if named - marked:
+    marked = {m.fragment for m in brief.marks}
+    paragraphs = mentioned_paragraphs(text, brief.view.annotatable)
+    marks = mentioned_marks(text, len(brief.marks))
+    on_error = [i for i, m in enumerate(brief.marks, start=1) if m.overlapping]
+    if paragraphs.keys() - marked and _singles_out(paragraphs, brief.view.annotatable):
         problems.append("envia l'alumne a un paràgraf que no ha marcat")
-    elif brief.mistake.fragment in named and marked - named:
+    elif (paragraphs[brief.mistake.fragment] and _singles_out(paragraphs, marked)) or (
+        any(marks[i] for i in on_error) and _singles_out(marks, range(1, len(brief.marks) + 1))
+    ):
         problems.append("tria una de les marques de l'alumne, la de l'error")
     return problems
+
+
+def _singles_out(named: Counter[int], among: Iterable[int]) -> bool:
+    """Not all of them are named, or some more than others: «els paràgrafs 3 i 4, sobretot el 3»."""
+    return len({named[n] for n in among}) > 1
 
 
 def _has_found_it(brief: HintBrief) -> bool:

@@ -101,12 +101,12 @@ class Connections:
         return self._onward(proof_id, others, same, self._in_problems(item))
 
     def _onward(self, finished: str, *groups: Iterable[NextStep]) -> Onward:
-        solved = self._material.shown.after(finished, self._material.challenges)
+        shown = self._material.shown
         steps: dict[tuple[Activity, str], NextStep] = {}  # each once, with the first reason
         for step in chain(*groups):
-            if step.activity != "contraexemples" or step.id not in solved:
+            if step.activity != "contraexemples" or not shown.may_solve(finished, step.id):
                 steps.setdefault((step.activity, step.id), step)
-        return Onward(steps=list(steps.values()), solved=solved)
+        return Onward(steps=list(steps.values()), solved=shown.after(finished))
 
     def _about_result(self, item: TheoryItemId, reason: Reason, order: Iterable[Activity]) -> Iterator[NextStep]:
         """What is ready about it, in that order."""

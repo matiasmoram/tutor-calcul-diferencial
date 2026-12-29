@@ -72,6 +72,7 @@ def _connections() -> Connections:
     return Connections(COURSE, CourseMap(COURSE, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE)), material)
 
 
+@cache
 def _finish(activity: str, id_: str, failed: bool) -> Onward:
     """What the reply that closes it says, for who did everything wrong or right."""
     c = _connections()

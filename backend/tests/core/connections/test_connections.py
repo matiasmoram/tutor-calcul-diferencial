@@ -136,7 +136,8 @@ def test_a_challenge_solved_by_what_was_just_read_is_not_a_step() -> None:
 
 def test_nothing_is_known_of_a_new_document_so_it_may_solve_any_challenge() -> None:
     onward = _connections((), (), (), (CHALLENGE,)).after_quiz("generated-now", "T5.6", [SCHWARZ])
-    assert "contraexemples" not in {s.activity for s in onward.steps} and onward.solved == [CHALLENGE.id]
+    assert "contraexemples" not in {s.activity for s in onward.steps}
+    assert onward.solved == []  # but it is not said that it has been: another time it is offered
 
 
 def test_an_exercise_that_only_names_a_result_does_not_practise_it() -> None:

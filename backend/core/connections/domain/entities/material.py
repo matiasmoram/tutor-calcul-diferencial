@@ -23,10 +23,13 @@ class ShownSolutions(BaseModel):
 
     solved: Mapping[str, Sequence[str]]
 
-    def after(self, finished: str, challenges: Sequence[Piece]) -> list[str]:
-        """The challenges already solved for who has just finished that. Something new, that nobody has gone through with
-        the checker, may solve any of them."""
-        return list(self.solved.get(finished, [c.id for c in challenges]))
+    def after(self, finished: str) -> list[str]:
+        """The challenges that who has just finished that has seen solved, as far as it is known."""
+        return list(self.solved.get(finished, ()))
+
+    def may_solve(self, finished: str, challenge_id: str) -> bool:
+        """Something new, that nobody has gone through with the checker, may solve any of them."""
+        return finished not in self.solved or challenge_id in self.solved[finished]
 
 
 class Material(BaseModel):

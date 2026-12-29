@@ -14,6 +14,7 @@ class Piece(BaseModel):
 
     id: str
     title: str
+    topic: int
     items: Sequence[TheoryItemId]
 
 
@@ -21,15 +22,16 @@ class ShownSolutions(BaseModel):
     """The challenges that are solved by a function printed in a quiz, a document, an exercise, a proof or the example
     of another challenge, by the id of what the student finishes."""
 
-    solved: Mapping[str, Sequence[str]]
+    solved: Mapping[str, frozenset[str]]
+    undecided: frozenset[str] = frozenset()  # they print a function that the checker did not decide in time
 
     def after(self, finished: str) -> list[str]:
         """The challenges that who has just finished that has seen solved, as far as it is known."""
-        return list(self.solved.get(finished, ()))
+        return sorted(self.solved.get(finished, ()))
 
     def may_solve(self, finished: str, challenge_id: str) -> bool:
-        """Something new, that nobody has gone through with the checker, may solve any of them."""
-        return finished not in self.solved or challenge_id in self.solved[finished]
+        """Something new, that has not gone through the checker, may solve any of them; also what it did not decide."""
+        return finished not in self.solved or finished in self.undecided or challenge_id in self.solved[finished]
 
 
 class Material(BaseModel):

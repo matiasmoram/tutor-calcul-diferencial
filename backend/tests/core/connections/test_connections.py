@@ -9,10 +9,10 @@ from tests.fixtures.course import authored_course
 COURSE = authored_course()
 COURSE_MAP = CourseMap(COURSE, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE))
 SCHWARZ, WEIERSTRASS = TheoryItemId("T5.6"), TheoryItemId("T2.23")
-CHALLENGE = Piece(id="schwarz-trencat", title="Creuades diferents", items=[TheoryItemId("T3.31"), SCHWARZ])
-OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", items=[TheoryItemId("T3.8"), SCHWARZ])
-PROOF = Piece(id="weierstrass", title="El màxim", items=[WEIERSTRASS])
-OTHER_PROOF = Piece(id="weierstrass-minim", title="El mínim", items=[WEIERSTRASS])
+CHALLENGE = Piece(id="schwarz-trencat", title="Creuades diferents", topic=3, items=[TheoryItemId("T3.31"), SCHWARZ])
+OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", topic=3, items=[TheoryItemId("T3.8"), SCHWARZ])
+PROOF = Piece(id="weierstrass", title="El màxim", topic=2, items=[WEIERSTRASS])
+OTHER_PROOF = Piece(id="weierstrass-minim", title="El mínim", topic=2, items=[WEIERSTRASS])
 # What these tests finish, that shows no solution of a challenge.
 CLEAN = ("doc", "quiz", "t2-4c", CHALLENGE.id, PROOF.id)
 
@@ -23,13 +23,14 @@ def _connections(
     proofs: tuple[Piece, ...] = (),
     challenges: tuple[Piece, ...] = (),
     solved: dict[str, list[str]] | None = None,
+    undecided: tuple[str, ...] = (),
 ) -> Connections:
     material = Material(
         documents=frozenset(documents),
         quizzes=frozenset(quizzes),
         proofs=proofs,
         challenges=challenges,
-        shown=ShownSolutions(solved={i: [] for i in CLEAN} | (solved or {})),
+        shown=ShownSolutions(solved={i: [] for i in CLEAN} | (solved or {}), undecided=undecided),
     )
     return Connections(COURSE, COURSE_MAP, material)
 
@@ -81,7 +82,7 @@ def test_after_the_document_of_an_exercise_it_is_the_students_turn() -> None:
 
 
 def test_after_the_document_of_a_result_the_order_depends_on_what_was_missed() -> None:
-    proof = Piece(id="p", title="P", items=[SCHWARZ])
+    proof = Piece(id="p", title="P", topic=5, items=[SCHWARZ])
     connections = _connections(("T5.6",), ("T5.6",), (proof,), (CHALLENGE,))
 
     def after(statement: bool, in_proof: bool) -> list[tuple[str, str, str]]:
@@ -148,9 +149,23 @@ def test_nothing_is_known_of_a_new_document_so_it_may_solve_any_challenge() -> N
     assert onward.solved == []  # but it is not said that it has been: another time it is offered
 
 
-def test_an_exercise_that_only_names_a_result_does_not_practise_it() -> None:
-    item = TheoryItemId("T4.13")
-    steps = _connections().after_quiz("quiz", item, []).steps
-    offered = [s.id for s in steps if s.reason == "mateix_resultat"]
-    assert offered and all(COURSE.exercise(e).uses(item) for e in offered)
-    assert steps[-1].id == "tema-4" and steps[-1].reason == "tema"
+def test_what_the_checker_did_not_decide_offers_no_challenge_and_says_nothing_of_them() -> None:
+    connections = _connections((), (), (), (CHALLENGE, OTHER_CHALLENGE), {"doc": [CHALLENGE.id]}, undecided=("doc",))
+    onward = connections.after_result_document("doc", SCHWARZ, missed_statement=True, missed_proof=False)
+    assert "contraexemples" not in {s.activity for s in onward.steps} and onward.solved == [CHALLENGE.id]
+
+
+def test_a_result_leads_to_the_first_part_of_a_problem_that_practises_it() -> None:
+    """17(c) says «comproveu directament els resultats de (b)»: it needs the other two."""
+    steps = _connections().after_quiz("quiz", "T4.13", []).steps
+    assert [(s.id, s.reason) for s in steps] == [
+        ("t4-17a", "mateix_resultat"),
+        ("t4-28a", "mateix_resultat"),
+        ("tema-4", "tema"),
+    ]
+
+
+def test_after_a_challenge_of_a_topic_with_the_definitions_of_another_the_exercises_of_its_own() -> None:
+    conditioned = Piece(id="condicionat", title="C", topic=6, items=[TheoryItemId("T6.12"), TheoryItemId("T5.25")])
+    steps = _connections((), (), (), (conditioned,)).after_challenge("condicionat").steps
+    assert steps[-1].id == "tema-6"

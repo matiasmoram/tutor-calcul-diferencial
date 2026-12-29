@@ -81,12 +81,11 @@ class Connections:
             for c in self._unsolved(challenge_id, i)
             if c.id != challenge_id
         ]
-        topic = self._course.theory[done.items[-1]].topic
         return self._onward(
             challenge_id,
             self._by_turns(challenge_id, reversed(done.items), "mateix_resultat", ("afirmacions", "errades", "ordena")),
             others,
-            [NextStep(activity="exercicis", id=f"tema-{topic}", reason="tema")],
+            [NextStep(activity="exercicis", id=f"tema-{done.topic}", reason="tema")],
         )
 
     def after_proof(self, proof_id: str) -> Onward:
@@ -131,12 +130,19 @@ class Connections:
         return [step for turn in turns for step in turn if step is not None]
 
     def _in_problems(self, item: TheoryItemId) -> list[NextStep]:
-        """The exercises that name it and where a step uses it; after them, those of its topic."""
+        """The problems that name it and where a step uses it, from their first part: the others often rest on it. After
+        them, the exercises of its topic. Not a problem whose first part the item solves."""
         used = [e for e in self._map.exercises_naming(item) if self._course.exercise(e).uses(item)]
+        first = dict.fromkeys(self._first_part(e) for e in used)
+        open_ = [e for e in first if item not in self._course.reserved_ids(self._course.exercise(e))]
         return [
-            *(NextStep(activity="exercicis", id=e, reason="mateix_resultat", item=item) for e in used[:_FEW]),
+            *(NextStep(activity="exercicis", id=e, reason="mateix_resultat", item=item) for e in open_[:_FEW]),
             NextStep(activity="exercicis", id=f"tema-{self._course.theory_item(item).topic}", reason="tema"),
         ]
+
+    def _first_part(self, exercise_id: str) -> str:
+        sheet = self._course.sheet(self._course.exercise(exercise_id).sheet_id)
+        return next(p.exercise_ids[0] for p in sheet.problems if exercise_id in p.exercise_ids)
 
     def _rest_of_sheet(self, exercise_id: str) -> list[NextStep]:
         """The exercises after it, and the quiz of the whole topic."""

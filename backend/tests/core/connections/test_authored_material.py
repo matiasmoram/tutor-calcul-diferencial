@@ -1,7 +1,7 @@
 """Every step over the real course: that it opens something about the result it names, and where following them ends."""
 
 import json
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from functools import cache
 
 import pytest
@@ -9,6 +9,7 @@ import pytest
 from core.connections.domain.entities.broken_results import BrokenResults
 from core.connections.domain.entities.material import Material, Onward, Piece
 from core.connections.domain.services.connections import Connections
+from core.connections.domain.services.text_hash import text_hash
 from core.connections.domain.values.next_step import NextStep
 from core.connections.infra.authored_files import (
     BROKEN_FILE,
@@ -25,6 +26,7 @@ from settings import BACKEND_DIR
 from tests.fixtures.counterexamples import authored_challenges
 from tests.fixtures.course import authored_course
 from tests.fixtures.proofs import authored_proofs
+from tests.scripts.loader import load_script
 
 COURSE = authored_course()
 CHALLENGES, PROOFS = authored_challenges().specs, authored_proofs().proofs
@@ -58,6 +60,7 @@ def _connections() -> Connections:
         Piece(
             id=c.id,
             title=c.title,
+            topic=c.topic,
             items=[*(i for i in c.theory if not COURSE.theory[i].is_result), *([c.tested] if c.tested else [])],
         )
         for c in CHALLENGES.values()
@@ -65,7 +68,10 @@ def _connections() -> Connections:
     material = Material(
         documents=frozenset(_documents()),
         quizzes=frozenset(_quizzes()),
-        proofs=[Piece(id=p.id, title=p.title, items=[p.theory]) for p in PROOFS.values()],
+        proofs=[
+            Piece(id=p.id, title=p.title, topic=COURSE.theory[p.theory].topic, items=[p.theory])
+            for p in PROOFS.values()
+        ],
         challenges=challenges,
         shown=load_shown_solutions(BACKEND_DIR / SHOWN_FILE),
     )
@@ -118,7 +124,11 @@ def _is_about_its_item(step: NextStep) -> bool:
             definition = step.item in spec.theory and not COURSE.theory[step.item or ""].is_result
             return (definition or step.item == spec.tested) and step.title == spec.title
         case "exercicis":
-            return COURSE.exercise(step.id).uses(TheoryItemId(step.item or ""))
+            item = TheoryItemId(step.item or "")
+            problems = COURSE.sheet(COURSE.exercise(step.id).sheet_id).problems
+            parts = next(p.exercise_ids for p in problems if p.exercise_ids[0] == step.id)
+            solved = item in COURSE.reserved_ids(COURSE.exercise(step.id))
+            return any(COURSE.exercise(e).uses(item) for e in parts) and not solved
 
 
 def test_a_step_that_names_a_result_opens_something_about_it() -> None:
@@ -176,19 +186,23 @@ def test_following_the_steps_never_comes_back(choice: str, failed: bool) -> None
             here = (step.activity, step.id)
 
 
-def test_the_solutions_already_shown_are_the_ones_of_the_material() -> None:
-    """A quiz, a document, an exercise, a proof or a challenge that is new has to go through the checker
-    (`scripts/find_shown_solutions.py`): until then no challenge is offered after it."""
-    known = load_shown_solutions(BACKEND_DIR / SHOWN_FILE).solved
-    parted = [p.stem for p in (GENERATED / "errades").glob("*/*/*.json") if '"per_parts"' in p.read_text("utf-8")]
-    finished: Iterable[str] = [*_quizzes().values(), *parted, *COURSE.exercises, *CHALLENGES, *PROOFS]
-    assert not set(finished) - known.keys()
-    assert {c for solved in known.values() for c in solved} <= set(CHALLENGES)
+def test_the_checker_has_gone_through_the_texts_as_they_are() -> None:
+    """A quiz, a document, an exercise, a proof or a challenge that is new, or whose functions
+    have changed: run
+    `scripts/find_shown_solutions.py`. The functions it finds, one by one, are in the test of the script."""
+    script = load_script("find_shown_solutions")
+    stored = json.loads((BACKEND_DIR / SHOWN_FILE).read_text(encoding="utf-8"))
+    texts = script.texts(CHALLENGES.values())
+    changed = {i for i, ts in texts.items() if stored["fonts"].get(i, [""])[0] != text_hash(*script.definitions(ts))}
+    assert not changed | (stored["fonts"].keys() - texts.keys())
+    assert stored["reptes"] == script.challenges_hash(CHALLENGES.values())
+    assert all(len(stored["fonts"][c]) == 2 for c in CHALLENGES)  # each example, read back as a function
 
 
 @pytest.mark.parametrize(
     ("finished", "challenge"),
     [
+        ("014139714eea", "parcials-sense-continuitat"),  # by the statement of its exercise, t2-8e
         ("56f624b4afbf", "schwarz-trencat"),  # the quiz on Schwarz prints xy(x²−y²)/(x²+y²)
         ("bbcb1e14bc89", "iterats-enganyosos"),
         ("68df7662a656", "diferenciable-no-c1"),

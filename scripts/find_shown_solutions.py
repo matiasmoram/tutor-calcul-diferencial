@@ -2,19 +2,27 @@
 function that a quiz, a document of "Troba l'error", an exercise or another challenge defines. «I ara?» leaves those
 challenges out after it (core/connections). No model, no network.
 
-Usage: uv run python scripts/find_shown_solutions.py    writes backend/contraexemples/ja_resolts.json (some minutes;
-       after changing a challenge, a sheet or a file of backend/generats/)
+Writes backend/contraexemples/ja_resolts.json. After changing a sheet, a proof, a challenge or a file of
+backend/generats/ (it only decides the new functions):
+
+    uv run python scripts/find_shown_solutions.py
+
+After changing the checker (core/counterexamples/domain/services/deciders), all of them again, some twenty minutes:
+
+    uv run python scripts/find_shown_solutions.py --tot
 """
 
+import argparse
 import asyncio
 import itertools
 import json
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 
 import sympy as sp
 from sympy.core.function import AppliedUndef
 
+from core.connections.domain.services.text_hash import text_hash
 from core.counterexamples.domain.entities.spec import Spec
 from core.counterexamples.domain.services.deciders import check_property
 from core.counterexamples.domain.values.properties import PROPERTIES, PropertyKind
@@ -48,18 +56,20 @@ def _of_x_and_y(expression: sp.Expr) -> bool:
     return bool(names) and names <= {"x", "y"} and not expression.atoms(AppliedUndef)
 
 
+def definitions(texts: Iterable[str]) -> list[str]:
+    """The formulas that give a function, as they are written: what this script reads of the texts."""
+    return [formula for text in texts for formula in formulas(text) if _NAMED.match(formula)]
+
+
 def functions(texts: Iterable[str]) -> set[str]:
     """The functions of x and y that the texts define, in sympy's syntax."""
     found = set()
-    for text in texts:
-        for formula in formulas(text):
-            if not _NAMED.match(formula):
-                continue
-            pieces = [line.split("&")[0] for body in _CASES.findall(formula) for line in body.split(r"\\")]
-            for side in pieces or sides(formula, values_only=True):
-                expression = parse(side)
-                if isinstance(expression, sp.Expr) and _of_x_and_y(expression):
-                    found.add(str(expression))
+    for formula in definitions(texts):
+        pieces = [line.split("&")[0] for body in _CASES.findall(formula) for line in body.split(r"\\")]
+        for side in pieces or sides(formula, values_only=True):
+            expression = parse(side)
+            if isinstance(expression, sp.Expr) and _of_x_and_y(expression):
+                found.add(str(expression))
     return found
 
 
@@ -145,51 +155,77 @@ def _strings(value: object) -> Iterator[str]:
         yield from (s for v in value for s in _strings(v))
 
 
-def sources(challenges: list[Spec]) -> dict[str, set[str]]:
-    """{what a student finishes: the functions it shows}."""
-    found: dict[str, set[str]] = {}
+def texts(challenges: Iterable[Spec]) -> dict[str, list[str]]:
+    """{what a student finishes: the texts it shows}."""
+    course = YamlCourseSource(BACKEND_DIR / "exercicis", BACKEND_DIR / "teoria").load()
+    shown: dict[str, list[str]] = {}
+    for ex in course.exercises.values():
+        shown[ex.id] = [ex.statement_md(), ex.result.value, *(f"{s.idea}\n{s.detail}" for s in ex.steps)]
     for path in sorted((BACKEND_DIR / "generats").rglob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("format") == "per_parts" or path.parts[-4] == "afirmacions":
-            found[data["id"]] = functions(_strings(data))
-    course = YamlCourseSource(BACKEND_DIR / "exercicis", BACKEND_DIR / "teoria").load()
-    for ex in course.exercises.values():
-        found[ex.id] = functions([ex.statement_md(), ex.result.value, *(f"{s.idea}\n{s.detail}" for s in ex.steps)])
+        if path.parts[-4] == "afirmacions":
+            shown[data["id"]] = list(_strings(data))
+        elif data.get("format") == "per_parts":  # the only layout the page opens
+            source = data[
+                "exercici"
+            ]  # its page also has the statement or, at the end, the result as the notes prove it
+            if source in course.exercises:
+                own = [course.exercises[source].statement_md()]
+            else:
+                own = [course.theory[source].statement, course.theory[source].proof]
+            shown[data["id"]] = [*own, *_strings(data)]
     for proof in YamlProofSource(BACKEND_DIR / "demostracions").load().proofs.values():
-        found[proof.id] = functions(_strings(proof.model_dump(mode="json")))
-    return found | {c.id: {str(sp.sympify(c.example.function))} for c in challenges}
+        shown[proof.id] = list(_strings(proof.model_dump(mode="json")))
+    return shown | {c.id: [f"$f(x,y)={sp.latex(sp.sympify(c.example.function))}$"] for c in challenges}
 
 
-async def solve() -> dict[str, list[str]]:
-    """{what a student finishes: the challenges its functions solve}."""
-    challenges = list(YamlSpecSource(CHALLENGES).load().specs.values())
-    shown = sources(challenges)
-    everything = sorted(set().union(*shown.values()))
-    undecided: list[str] = []
+def challenges_hash(challenges: Iterable[Spec]) -> str:
+    """Of what the checker is asked for."""
+    return text_hash(*(f"{c.id}: {', '.join(c.properties)}" for c in challenges))
 
-    def gave_up(job: tuple[str, list[Spec]], reason: str) -> list[str]:
-        undecided.append(f"{job[0]}: {reason}")
-        return [c.id for c in challenges]  # it may solve any of them
+
+async def decide(everything: list[str], challenges: list[Spec]) -> dict[str, list[str] | None]:
+    """The challenges that each function solves; None if the checker did not decide in time."""
+
+    def gave_up(job: tuple[str, list[Spec]], reason: str) -> list[str] | None:
+        print(f"{job[0]}: {reason}", flush=True)
+        return None
 
     pool = SympyCheckPool(max_workers=3)
-    solved: dict[str, list[str]] = {}
+    solved: dict[str, list[str] | None] = {}
     for start in range(0, len(everything), 24):
         batch = everything[start : start + 24]
         results = await pool.map(solved_by, [(f, challenges) for f in batch], gave_up, SECONDS)
         solved.update(zip(batch, results, strict=True))
         print(f"{start + len(batch)} of {len(everything)} functions", flush=True)
     pool.close()
-
-    print(f"Not decided in time ({len(undecided)}):", *undecided, sep="\n  ")
-    return {source: sorted({c for f in fs for c in solved[f] if c != source}) for source, fs in shown.items()}
+    return solved
 
 
-def main() -> None:
-    by_source = asyncio.run(solve())
-    lines = [f"{json.dumps(s)}: {json.dumps(by_source[s])}" for s in sorted(by_source)]
-    OUTPUT.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8", newline="\n")
-    print(f"{sum(map(bool, by_source.values()))} of {len(by_source)} solve some challenge")
+def main(again: bool) -> None:
+    challenges = list(YamlSpecSource(CHALLENGES).load().specs.values())
+    asked = challenges_hash(challenges)
+    old = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    known = old["funcions"] if not again and old.get("reptes") == asked else {}
+    shown = texts(challenges)
+    found = {source: sorted(functions(ts)) for source, ts in shown.items()}
+    everything = sorted({f for fs in found.values() for f in fs})
+    solved = known | asyncio.run(decide([f for f in everything if known.get(f) is None], challenges))
+
+    def lines(entries: Mapping[str, object]) -> str:
+        """One entry per line, so that a diff says which ones changed."""
+        return "{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(entries.items())) + "\n}"
+
+    decided = lines({f: solved[f] for f in everything})
+    by_source = lines({source: [text_hash(*definitions(ts)), *found[source]] for source, ts in shown.items()})
+    text = f'{{"reptes": {json.dumps(asked)},\n"funcions": {decided},\n"fonts": {by_source}}}\n'
+    OUTPUT.write_text(text, encoding="utf-8", newline="\n")
+    print("Not decided:", *(f for f in everything if solved[f] is None), sep="\n  ")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        "--tot", action="store_true", help="also the functions already decided: the checker has changed"
+    )
+    main(parser.parse_args().tot)

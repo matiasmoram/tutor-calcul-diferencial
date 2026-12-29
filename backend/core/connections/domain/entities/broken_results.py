@@ -32,6 +32,8 @@ class Contradiction(BaseModel):
 class BrokenResults(BaseModel):
     sheets: Mapping[str, Mapping[str, TheoryItemId]] = Field(default_factory=dict)  # exercise -> mistake -> result
     statements: Mapping[str, Mapping[str, Contradiction]] = Field(default_factory=dict)  # quiz -> statement
+    # {"exercise/mistake" or "quiz/statement": the hash of its text when it was read}. A test compares them.
+    read: Mapping[str, str] = Field(default_factory=dict)
 
     def check(self, course: Course) -> None:
         """Every exercise, mistake and result exists."""

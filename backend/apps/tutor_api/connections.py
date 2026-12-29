@@ -48,8 +48,13 @@ def get_connection_finder(
     return ConnectionFinder(
         course,
         course_map,
-        proofs=[Piece(id=p.id, title=p.title, items=[p.theory]) for p in proofs.proofs.values()],
-        challenges=[Piece(id=c.id, title=c.title, items=_about(c, course)) for c in challenges.specs.values()],
+        proofs=[
+            Piece(id=p.id, title=p.title, topic=course.theory[p.theory].topic, items=[p.theory])
+            for p in proofs.proofs.values()
+        ],
+        challenges=[
+            Piece(id=c.id, title=c.title, topic=c.topic, items=_about(c, course)) for c in challenges.specs.values()
+        ],
         shown=state.shown_solutions,
         pool=StoredPool(sessions),
     )

@@ -2,6 +2,7 @@ import pytest
 
 from core.connections.domain.entities.broken_results import BrokenResults
 from core.connections.domain.exceptions import InvalidBrokenResultsException
+from core.connections.domain.services.text_hash import text_hash
 from core.connections.infra.authored_files import BROKEN_FILE, load_broken_results
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from settings import BACKEND_DIR
@@ -39,3 +40,19 @@ def test_what_is_written_exists() -> None:
     for wrong in ({"t2-1a": {"cap": "T2.3"}}, {"t9-9": {}, "t2-1a": {"oblidar_periodicitat": "T9.9"}}):
         with pytest.raises(InvalidBrokenResultsException):
             BrokenResults.model_validate({"sheets": wrong}).check(COURSE)
+
+
+def test_every_text_is_the_one_that_was_read() -> None:
+    quizzes = {q.id: q for q in JsonQuizFiles(BACKEND_DIR / "generats" / "afirmacions").load_all()}
+    now = {}
+    for exercise, mistakes in BROKEN.sheets.items():
+        for m in mistakes:
+            mistake = COURSE.exercise(exercise).mistake(m)
+            now[f"{exercise}/{m}"] = text_hash(mistake.description, mistake.question)
+    for quiz, statements in BROKEN.statements.items():
+        for s in statements:
+            statement = quizzes[quiz].statement(s)
+            now[f"{quiz}/{s}"] = text_hash(statement.verdict, statement.statement)
+    changed = [f'{k}: "{v}"' for k, v in now.items() if BROKEN.read.get(k) != v]
+    assert not changed, f"Read them again and, if they still hold, write in {BROKEN_FILE}: {changed}"
+    assert BROKEN.read.keys() == now.keys()

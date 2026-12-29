@@ -120,14 +120,17 @@ What one activity says about another is decided on the server, by rules over the
 - **A challenge whose solution has just been on screen is not a way on.** `scripts/find_shown_solutions.py` runs every
   function that a quiz, a document, an exercise, a proof or the example of a challenge defines through the checker of
   Contraexemples and writes which ones it passes in `contraexemples/ja_resolts.json`. `seguir.resolts` tells the page, that
-  leaves them out from then on. Run it after adding or changing any of them: a test fails if one is missing, and until then
-  (also after something generated live) no challenge is offered.
+  leaves them out from then on. A function that was not decided in time offers no challenge after it, and says nothing.
+  Run it after adding any of them or changing a function in one: a test compares the hash of the formulas that define them,
+  and until then (also after something generated live) no challenge is offered. It only decides the new functions. After a
+  change in the checker, `--tot` ([contraexemples.md](contraexemples.md), After changing the checker).
 - A challenge is linked from the definitions it uses and from the one result it puts to the test (`posa_a_prova`), not from
   the results it only uses.
 - **What a mistake breaks** is read one by one by a person, in `connexions/trencats.yaml`: 64 of the 915 mistakes of the
   sheets and 74 of the 151 false statements. What is not there is not said. It was a rule before (the only result that the
-  mistake names), and about one in eight was wrong: a result is often named only as the way to check. Only a wrong answer has it:
-  not a blank nor a reason left out. Of a flawed step, `step_theory` gives what the sheet declares for it.
+  mistake names), and about one in eight was wrong: a result is often named only as the way to check. The file keeps the hash
+  of each text, and a test says when one has changed and has to be read again. Only a wrong answer has it: not a
+  blank nor a reason left out. Of a flawed step, `step_theory` gives what the sheet declares for it.
 
 What must not be said before time has its tests: the document of an exercise and the theory of its steps, until it is closed;
 what solves an exercise (`reserved_ids`), while its other parts are to come; the items that already have a function like the

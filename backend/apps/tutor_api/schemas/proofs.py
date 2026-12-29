@@ -2,7 +2,9 @@
 
 from pydantic import BaseModel, Field
 
+from apps.tutor_api.schemas.connections import OnwardResponse
 from apps.tutor_api.schemas.course import TheoryIndexEntryResponse
+from core.connections.domain.entities.material import Onward
 from core.course.domain.entities.course import Course
 from core.proofs.application.answer_checker import CheckedAnswer
 from core.proofs.application.order_checker import CheckedOrder
@@ -71,14 +73,16 @@ class CheckedOrderResponse(BaseModel):
     posicio: int | None  # of the first line that fails, from 0: the ones before it are right
     avis: str
     preguntes: list[QuestionResponse]  # only when the proof is complete
+    seguir: OnwardResponse | None  # the same
 
     @classmethod
-    def from_entity(cls, checked: CheckedOrder) -> "CheckedOrderResponse":
+    def from_entity(cls, checked: CheckedOrder, onward: Onward | None) -> "CheckedOrderResponse":
         return cls(
             resultat=checked.mark.outcome,
             posicio=checked.mark.position,
             avis=checked.mark.feedback,
             preguntes=[QuestionResponse.from_entity(q) for q in checked.questions],
+            seguir=OnwardResponse.from_entity(onward) if onward else None,
         )
 
 

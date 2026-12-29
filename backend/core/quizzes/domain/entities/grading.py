@@ -82,6 +82,11 @@ class StatementGrading(BaseModel):
         validation_alias=catalan_alias("solucio", "solution"), serialization_alias="solucio"
     )
 
+    @property
+    def failed(self) -> bool:
+        """The student answered and was wrong, in the verdict or in the reason. Not a blank nor a reason left out."""
+        return bool(self.answer) and (not self.correct or self.justification == "incorrecta")
+
 
 class QuizGrading(BaseModel):
     """The graded quiz: every verdict and solution is revealed, so a quiz is graded once."""

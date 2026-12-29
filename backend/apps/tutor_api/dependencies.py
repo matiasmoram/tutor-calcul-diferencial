@@ -21,6 +21,8 @@ from core.access.infra.sqlmodel_repository import (
     SQLModelActivityRepository,
     SQLModelExportKeyRepository,
 )
+from core.connections.domain.entities.broken_results import BrokenResults
+from core.connections.domain.entities.material import ShownSolutions
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
@@ -49,6 +51,8 @@ class AppState:
     course: Course
     course_map: CourseMap  # the knowledge graph, as a student may see it
     notions: list[Notion]  # how the course calls its notions and its results
+    broken_results: BrokenResults  # what each mistake breaks, read by a person
+    shown_solutions: ShownSolutions  # the challenges solved in what a student reads elsewhere
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model

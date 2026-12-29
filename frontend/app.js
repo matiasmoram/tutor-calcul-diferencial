@@ -294,6 +294,7 @@ async function api(path, options = {}) {
     err.status = res.status;
     // A refusal, not a failure: trying again at once changes nothing. Of the 429, only the day's limit says until when.
     err.refusal = res.status === 403 || res.status === 409 || (res.status === 429 && res.headers.has("Retry-After"));
+    err.camp = data.camp;  // the field of the form it is about, if the server says so
     throw err;
   }
   return data;
@@ -330,8 +331,8 @@ function resultatTeoria(it) {
   return d;
 }
 
-function llegeixEnObrir(d, body, it) {
-  // The text of a result (or of an exercise) is read the first time its row or card opens.
+function llegeixEnObrir(d, body, it, practica = true) {
+  // The text of a result (or of an exercise) is read the first time its row or card opens, with what there is to practise it.
   body.dataset.cites = it.tema;
   body.dataset.propi = it.id;
   let carregat = false;
@@ -342,6 +343,7 @@ function llegeixEnObrir(d, body, it) {
     try {
       body.replaceChildren(...await textCitat(it, true));
       linkCitations(body, it.tema, it.id);
+      if (practica && !it.href) body.append(perPracticar(it.id));
     } catch (err) {
       carregat = false;  // opening it again asks again
       body.replaceChildren(el("p", { class: "error-text", role: "alert", text: err.message }),
@@ -531,13 +533,14 @@ function theoryContent(item) {
   return [...body.childNodes];
 }
 
-function theoryCard(item, open = false) {
+function theoryCard(item, open = false, practica = true) {
   // One item of the course notes: label + name, expandable to its statement (and proof, if any).
   const body = el("div", { class: "theory-body", "data-cites": item.tema, "data-propi": item.id }, ...theoryContent(item));
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: item.etiqueta }),
       item.nom ? math(el("span", { class: "theory-name", text: ` ${item.nom}` })) : null),
     linkCitations(body, item.tema, item.id));
+  if (practica) d.addEventListener("toggle", () => { if (d.open) body.append(perPracticar(item.id)); }, { once: true });
   if (open) d.open = true;
   return d;
 }
@@ -936,7 +939,7 @@ function pintaConversa(torns) {
   addMessage("tutor", "Explica'm què has provat i on t'has encallat. Si encara no has començat, què faries primer?");
   for (const t of torns) {
     addMessage("alumne", t.alumne);
-    addResposta(t, ex.tema, t === torns.at(-1) ? teoriaDeLaSolucio() : null);
+    addResposta(t, ex.tema, t === torns.at(-1) ? tancament() : null);
   }
   renderProf();
 }
@@ -1262,13 +1265,20 @@ function addMessage(rol, text, ...extra) {
   return node;
 }
 
+function tancament() {
+  // Once the exercise is closed: what the student's mistakes broke, where to go next and, folded, what the solution rests on.
+  const { tancat, repassa: trencats, seguir } = state.session.progres;
+  if (!tancat) return null;
+  const parts = [...trencats.map((t) => repassa(t.id, t.pregunta)), iAra(seguir, "exercicis", state.session.exercici.id), teoriaDeLaSolucio()].filter(Boolean);
+  return parts.length ? el("div", { class: "msg-map" }, ...parts) : null;
+}
+
 function teoriaDeLaSolucio() {
-  // Once the exercise is closed: what its solution rests on, each with a link to where it leads in the map of the course.
+  // Each with a link to where it leads in the map of the course.
   const items = (state.session.progres.teoria || []).map((id) => indexCites?.items.get(id));
   const ambNom = items.filter((it) => it?.num != null);
   if (!ambNom.length) return null;
-  return el("div", { class: "msg-map" },
-    el("p", { text: "La solució es recolza en això. Al mapa veuràs on més es fa servir:" }),
+  return el("details", {}, el("summary", { text: ambNom.length === 1 ? "En què es recolza la solució" : `Els ${ambNom.length} resultats en què es recolza la solució` }),
     el("ul", {}, ...ambNom.map((it) => el("li", {},
       el("a", { href: `#/teoria/mapa/${it.id}`, target: "_blank" }, `${it.etiqueta}${it.nom ? ". " : ""}`, math(el("span", { text: it.nom ? nomMapa(it) : "" })))))));
 }
@@ -1330,7 +1340,7 @@ async function send(text) {
     sess.progres = data.progres;
     pintaProgres();
     $("#messages .msg-map")?.remove();  // it goes under the last reply
-    addResposta(data, sess.exercici.tema, teoriaDeLaSolucio());
+    addResposta(data, sess.exercici.tema, tancament());
     renderProf();
   } catch (err) {
     if (state.session !== sess) return;

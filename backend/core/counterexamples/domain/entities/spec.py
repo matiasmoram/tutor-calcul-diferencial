@@ -29,6 +29,8 @@ class Spec(BaseModel):
     explanation: str = Field(validation_alias=catalan_alias("explicacio", "explanation"))
     # Items of the notes the challenge is about (definitions, the theorem whose converse fails): shown from the start.
     theory: list[TheoryItemId] = Field(default_factory=list, validation_alias=catalan_alias("teoria", "theory"))
+    # The result of `theory` whose limits it shows, if there is one: the others only lend a definition or a tool.
+    tested: TheoryItemId | None = Field(default=None, validation_alias=catalan_alias("posa_a_prova", "tested"))
     # Items of the notes that already contain a counterexample like the one asked for: shown only with the example.
     reserved_theory: list[TheoryItemId] = Field(
         default_factory=list, validation_alias=catalan_alias("teoria_reservada", "reserved_theory")
@@ -49,6 +51,8 @@ class SpecCatalog(BaseModel):
         """Every cited item exists in the notes, and every property used has its definition."""
         cited = {i for items in self.property_theory.values() for i in items}
         for spec in self.specs.values():
+            if spec.tested is not None and spec.tested not in spec.theory:
+                raise InvalidSpecContentException(f"«{spec.id}»: {spec.tested} no és a la seva teoria")
             cited |= {*spec.theory, *spec.reserved_theory}
             for kind in spec.properties:
                 if not self.property_theory.get(kind):

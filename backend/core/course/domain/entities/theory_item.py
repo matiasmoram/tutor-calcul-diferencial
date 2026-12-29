@@ -52,6 +52,11 @@ class TheoryItem(BaseModel):
         """Numbered items other than exercises: the ones a reply can cite by name."""
         return self.number is not None and self.kind != "exercici"
 
+    @property
+    def is_result(self) -> bool:
+        """Whether it states something that holds, unlike a definition or an example."""
+        return self.kind in ("teorema", "proposicio", "lema", "corollari")
+
     def render(self, with_proof: bool = False) -> str:
         head = f"[{self.id}] {self.label}" + (f" — {self.name}" if self.name else "")
         text = f"{head}\n{self.statement.strip()}"

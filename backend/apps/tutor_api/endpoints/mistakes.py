@@ -4,6 +4,7 @@ from contextlib import AbstractAsyncContextManager
 
 from fastapi import APIRouter, Body, Depends, Query
 
+from apps.tutor_api.connections import get_connection_finder
 from apps.tutor_api.dependencies import (
     AppState,
     answer_use,
@@ -32,6 +33,7 @@ from apps.tutor_api.schemas.mistakes import (
     TheoryResultsResponse,
     TopicTheoryResultsResponse,
 )
+from core.connections.application.connection_finder import ConnectionFinder
 from core.course.domain.entities.course import Course
 from core.mistakes.application.annotations_grader import AnnotationsGrader
 from core.mistakes.application.availability_lister import AvailabilityLister
@@ -215,12 +217,13 @@ async def start_session(
 async def resume_session(
     session_id: str,
     resumer: MistakeSessionResumer = Depends(_get_resumer),
+    finder: ConnectionFinder = Depends(get_connection_finder),
     requester: SessionOwner | None = Depends(session_owner),
     hints: AskedHintRepository = Depends(get_asked_hints),
 ) -> ResumedMistakeSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
     resumed = await resumer.resume(_session_id(session_id), requester)
-    return ResumedMistakeSessionResponse.from_entity(resumed, hints.per_part)
+    return ResumedMistakeSessionResponse.from_entity(resumed, await finder.now(), hints.per_part)
 
 
 @router.post("/api/errades/sessions/{session_id}/correccio", dependencies=[Depends(model_rate_limited)])
@@ -268,6 +271,7 @@ async def grade_part(
     part: int,
     body: GradingRequest,
     grader: PartAnnotationsGrader = Depends(_get_part_grader),
+    finder: ConnectionFinder = Depends(get_connection_finder),
     config: Config = Depends(get_config),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> PartGradingResponse:
@@ -278,7 +282,7 @@ async def grade_part(
     sid = _session_id(session_id)
     with domain_errors("La correcció"):
         outcome = await grader.grade(sid, part, body.anotacions, requester)
-    return PartGradingResponse.from_entity(outcome)
+    return PartGradingResponse.from_entity(outcome, await finder.now())
 
 
 def _session_id(raw: str) -> SessionId:

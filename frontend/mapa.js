@@ -116,7 +116,7 @@ function notesMapaCap(etiqueta, nom) {
 function notesMapaResultat(it, { necessita, serveix, exercicis }) {
   return [
     it.num != null ? notesMapaCap(nomResultat(it), it.nom && nomMapa(it)) : notesMapaCap(nomMapa(it)),
-    textMapa(it),
+    textMapa(it), perPracticar(it.id, { exercicis: false }),
     veinsMapa("En què es recolza", "No es recolza en cap altre resultat dels apunts.", necessita, (n) => `I, darrere d'aquests, ${n} més`),
     veinsMapa("On es fa servir", "Cap altre resultat dels apunts no el fa servir.", serveix, (n) => `I, a través d'aquests, ${n} més`),
     exercicis.length ? exercicisMapa(exercicis) : null].filter(Boolean);
@@ -140,7 +140,7 @@ function veinsMapa(titol, buit, veins, resum) {
 function textMapa(it) {
   const body = el("div", { class: "result-body" });
   const d = el("details", {}, el("summary", { text: `Llegeix-ne el text (Tema ${it.tema}, pàg. ${it.pagina})` }), body);
-  llegeixEnObrir(d, body, it);
+  llegeixEnObrir(d, body, it, false);  // it is under it, always in sight
   return d;
 }
 

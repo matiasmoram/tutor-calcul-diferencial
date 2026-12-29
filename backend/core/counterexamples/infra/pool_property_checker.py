@@ -6,11 +6,18 @@ from loguru import logger
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.domain.ports import PropertyChecker
 from core.counterexamples.domain.services.deciders import check_property, undecided
-from core.counterexamples.domain.values.submission import PropertyCheck
+from core.counterexamples.domain.values.submission import PropertyCheck, property_checks
 from core.counterexamples.domain.values.verdict import PropertyVerdict
-from core.shared.math.infra.sympy_pool import POOL_UNAVAILABLE, UNAVAILABLE_DETAIL, SympyCheckPool
+from core.shared.math.infra.sympy_pool import POOL_UNAVAILABLE, TIMEOUT_DETAIL, UNAVAILABLE_DETAIL, SympyCheckPool
 
 CACHE_SIZE = 512
+
+# What the student reads when the pool gives up on a property.
+TOO_SLOW = (
+    "El càlcul ha trigat massa i s'ha aturat. Prova una fórmula més simple per a la mateixa idea: menys funcions l'una "
+    "dins de l'altra, exponents més petits."
+)
+NOT_NOW = "El verificador no està disponible ara mateix. Torna-ho a provar d'aquí a un moment."
 
 
 class VerdictCache:
@@ -42,7 +49,7 @@ class VerdictCache:
 class PoolPropertyChecker(PropertyChecker):
     """Each property in its own worker under the pool's deadline: one that hangs comes back 'indeterminat' and the
     others still get their verdict. Decided verdicts are cached; a property the pool gave up on (deadline, interrupted
-    worker) is not, since another try may decide it."""
+    worker), or whose check failed, is not, since another try may decide it."""
 
     def __init__(self, pool: SympyCheckPool, cache: VerdictCache, timeout_s: float | None = None) -> None:
         self._pool = pool
@@ -56,7 +63,7 @@ class PoolPropertyChecker(PropertyChecker):
         given_up: set[int] = set()
 
         def gave_up(check: PropertyCheck, reason: str) -> PropertyVerdict:
-            verdict = undecided(check, reason)
+            verdict = undecided(check, TOO_SLOW if reason == TIMEOUT_DETAIL else NOT_NOW)
             given_up.add(id(verdict))
             return verdict
 
@@ -68,24 +75,11 @@ class PoolPropertyChecker(PropertyChecker):
             decided = [gave_up(c, UNAVAILABLE_DETAIL) for c in todo]
         for i, verdict in zip(missing, decided, strict=True):
             verdicts[i] = verdict
-            if id(verdict) not in given_up:
+            if id(verdict) not in given_up and not verdict.failed:
                 self._cache.put(keys[i], verdict)
         return [v for v in verdicts if v is not None]
 
     async def warm(self, catalog: SpecCatalog) -> None:
         """Decides every authored example ahead (one challenge at a time, so students' checks interleave)."""
         for spec in catalog.specs.values():
-            example = spec.example
-            paths = [p for cert in example.certificates.values() for p in cert.paths]
-            await self.check(
-                [
-                    PropertyCheck(
-                        kind=kind,
-                        function=example.function,
-                        origin_value=example.origin_value,
-                        certificate=example.certificate(kind),
-                        context_paths=paths,
-                    )
-                    for kind in spec.properties
-                ]
-            )
+            await self.check(property_checks(spec.example, spec.properties))

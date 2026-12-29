@@ -1073,12 +1073,6 @@ function boto(text, onClick, cls = "btn") {
   return b;
 }
 
-function accionsFinals() {
-  return [
-    E.font === "problema" ? el("a", { class: "btn", href: `#/exercicis/${E.llista.id}/${E.ex.id}`, text: "Resol l'exercici amb el tutor" }) : null,
-    boto("Un altre document", unAltre, "btn primary")].filter(Boolean);
-}
-
 function renderBar() {
   const bar = $("#er-bar");
   bar.classList.toggle("hidden", !E.sol);
@@ -1087,7 +1081,8 @@ function renderBar() {
   const pp = E.pp;
   const r = E.resultat;
   if (!pp.actual) {
-    return barra([el("strong", { text: nota100(pp.final.nota) }), el("span", { text: trobats(pp.final) })], accionsFinals());
+    return barra([el("strong", { text: nota100(pp.final.nota) }), el("span", { text: trobats(pp.final) })],
+      [boto("Un altre document", unAltre, "btn primary")]);
   }
   if (r) {
     return barra([el("strong", { text: nota100(r.nota) }), el("span", { text: `Part ${r.part}: ${estatPart(r)[2]}` }),
@@ -1141,14 +1136,15 @@ function renderResult() {
       el("caption", { class: "sr", text: "Nota de cada part" }),
       el("tbody", {}, ...files.map(([nom, v, pista, nota]) => el("tr", {},
         el("th", { scope: "row", text: nom }), el("td", {}, v), el("td", { class: "muted", text: pista }), el("td", { class: "num", text: nota }))))),
-    el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA }));
+    el("p", { class: "muted small", text: CORRECCIO_AUTOMATICA }),
+    ...[iAra(r.seguir, "errades", (E.item || E.ex).id)].filter(Boolean));
 }
 
 function renderOriginal(orig) {
   // Theory: after the correction, the item as the notes state and prove it.
   const box = $("#er-original");
   if (!box || !orig) return;
-  box.replaceChildren(el("h2", { class: "doc-sec", text: "Compara amb els apunts" }), el("div", { class: "course" }, theoryCard(orig, true)));
+  box.replaceChildren(el("h2", { class: "doc-sec", text: "Compara amb els apunts" }), el("div", { class: "course" }, theoryCard(orig, true, false)));
   box.classList.remove("hidden");
   $("#er-result").append(boto("Compara amb els apunts", () => {
     box.scrollIntoView({ block: "start", behavior: suau() });
@@ -1255,6 +1251,8 @@ function notesResultat(r, anotacions) {
       mine?.comentari.trim() ? el("div", { class: "note-block" }, el("span", { class: "note-label", text: "La teva explicació" }),
         math(el("p", { class: "note-student", text: mine.comentari }))) : null,
       best?.feedback ? math(el("p", { text: best.feedback })) : null);
+    // What the sheet says of the step, if the explanation does not name the result itself.
+    if (!ambCites(card).querySelector(".cita")) card.append(xipsTeoria("Aquest pas es recolza en:", resultats(r.teoria)) || "");
     cards.push(card);
   }
   for (const a of r.anotacions.filter((x) => x.error === "cap")) {

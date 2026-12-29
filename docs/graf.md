@@ -201,7 +201,9 @@ complain that the marks move at each visit.
 
 ### Where else a student could meet it
 
-- **On closing an exercise**: built. What the solution rests on, taken from its sheet, with links to the map.
+- **On closing an exercise**: built. What the solution rests on, taken from its sheet, with links to the map, folded under
+  the ways on.
+- **What there is to practise a result**: built, in the notes of the map, in Teoria and in the dock (`perPracticar`).
 - **The next exercise by the notions it adds**: not built. The order is still not proved (above), and on the page it would
   reveal what the exercise needs.
 - **What a student already knows, painted on the map**: not built. It needs the student model, and a mark painted on weak

@@ -3,6 +3,7 @@ No model is called: every verdict comes from code."""
 
 from fastapi import APIRouter, Depends
 
+from apps.tutor_api.connections import get_connection_finder
 from apps.tutor_api.dependencies import (
     AppState,
     get_counterexamples,
@@ -17,6 +18,7 @@ from apps.tutor_api.schemas.counterexamples import (
     SubmissionRequest,
     SubmissionResponse,
 )
+from core.connections.application.connection_finder import ConnectionFinder
 from core.counterexamples.application.submission_grader import SubmissionGrader, SubmissionGraderInput
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.domain.values.spec_id import spec_id_of
@@ -55,10 +57,12 @@ async def check_submission(
     body: SubmissionRequest,
     grader: SubmissionGrader = Depends(_get_grader),
     course: Course = Depends(get_course),
+    finder: ConnectionFinder = Depends(get_connection_finder),
     professor: bool = Depends(is_professor),
 ) -> SubmissionResponse:
     """Rate limited like the model calls: each submission keeps sympy workers busy for up to the pool's deadline."""
     result = await grader.grade(
         SubmissionGraderInput(spec_id=spec_id_of(spec_id), submission=body.to_domain(), reveal_example=professor)
     )
-    return SubmissionResponse.from_entity(result, course)
+    onward = (await finder.now()).after_challenge(spec_id) if result.passed else None
+    return SubmissionResponse.from_entity(result, course, onward)

@@ -6,7 +6,7 @@
    One statement at a time on the sheet: the row of numbers says which ones are answered and leads to any of them, the
    justification opens once a verdict is chosen, and the bar goes on to the next. A corrected quiz opens on its summary.
    Shares el(), math(), api(), crumbs(), show(), theoryButton() and the
-   difficulty helpers with app.js, linkCitations() with cites.js, and segments(), verdicte(), icona(), generant() with
+   difficulty helpers with app.js, linkCitations() with cites.js, repassa() and iAra() with connexions.js, and segments(), verdicte(), icona(), generant() with
    errades.js. */
 
 const CF_JUST = {
@@ -202,6 +202,13 @@ function cfGrafic(a, i) {
   // The function of this statement, if it defines one that can be drawn: most are about an abstract f and have no button.
   const visual = graficDe({ enunciat: a.enunciat, tema: CF.tema, id: "" });
   return visual && estudi.botoGrafic("Visualitza", { visual, clau: a.id, label: `Gràfic, afirmació ${i + 1}`, nom: `Visualitza l'afirmació ${i + 1}` });
+}
+
+function cfGraficContraexemple(a, i, enunciat) {
+  // Only a function given apart at a point, the ones where the drawing shows what fails: the other ones are read worse.
+  const visual = graficDe({ enunciat, tema: CF.tema, id: "" });
+  return visual?.f && visual.fa != null
+    ? estudi.botoGrafic("Visualitza'l", { visual, clau: `${a.id}-contraexemple`, label: "Contraexemple", nom: `Visualitza el contraexemple de l'afirmació ${i + 1}` }) : null;
 }
 
 function cfOferirGenerar() {
@@ -435,10 +442,14 @@ function cfCorregida(a, i) {
   if (res.nota_cas) body.append(el("p", { class: "warn-text", text: res.nota_cas }));
   if (res.comprovacions_alumne?.length) body.append(cfChecks("Els teus càlculs", res.comprovacions_alumne));
 
+  const trenca = CF.resultat.contradiu[a.id];
+  if (trenca) body.append(repassa(trenca.id, COM_CONTRADIU[trenca.com]) || "");
+
   const s = res.solucio;
   const sol = el("details", { class: "quiz-solution" }, el("summary", { text: "Resolució" }));
   if (s.contraexemple) {
-    sol.append(el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Contraexemple" }), math(el("p", { text: s.contraexemple }))));
+    sol.append(el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Contraexemple" }), math(el("p", { text: s.contraexemple })),
+      cfGraficContraexemple(a, i, s.contraexemple)));
   }
   sol.append(math(el("p", { class: "course", text: s.resolucio })));
   sol.append(el("div", { class: "note-block" }, el("span", { class: "note-label", text: "Idees clau" }),
@@ -590,5 +601,6 @@ function cfResum() {
         el("span", { class: "quiz-points", text: nota100(Math.round(res.punts * 100)) }));
       b.addEventListener("click", () => cfVes(i));
       return el("li", {}, b);
-    })));
+    })),
+    iAra(r.seguir, "afirmacions", CF.font));
 }

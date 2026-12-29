@@ -25,6 +25,14 @@ PROBE_DIRECTIONS = (
 
 
 # theta ~ r^p follows y ~ x^(p+1) near an axis: the curves where a discontinuity hides from every line.
-HUG_POWERS = (0.5, *range(1, 40))
+_HUG_POWERS = (0.5, *range(1, 40))
+
+
+def angles_beside_the_axes(r: float) -> tuple[float, ...]:
+    return tuple(
+        b + s * r**p for b in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2) for s in (1, -1) for p in _HUG_POWERS
+    )
+
+
 SWEEP_ANGLES = tuple(2 * math.pi * (j + 0.37) / 4096 for j in range(4096))
 SWEEP_RADII = (0.1, 1e-3, 1e-6)

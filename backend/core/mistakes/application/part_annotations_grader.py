@@ -7,6 +7,7 @@ from core.course.domain.entities.course import Course
 from core.course.domain.entities.theory_item import TheoryItem
 from core.mistakes.application.annotations_grader import GRADING_CLAIM_TIMEOUT_S, GRADING_DEADLINE_S
 from core.mistakes.domain.entities.annotation import Annotation
+from core.mistakes.domain.entities.mistake_exercise import SourceId
 from core.mistakes.domain.entities.mistake_grading import PartedMistakeGrading, PartGrading
 from core.mistakes.domain.entities.mistake_session import MistakeSession
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise, PartText, PartToReview
@@ -29,11 +30,23 @@ from core.mistakes.domain.services.grading import (
     locate_annotations,
 )
 from core.mistakes.domain.services.sources import source_of
-from core.mistakes.domain.values.mistake_source import TheorySource
+from core.mistakes.domain.services.step_theory import step_theory
+from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_source import ProblemSource, TheorySource
 from core.shared.domain.clock import Clock
-from core.shared.domain.ids import SessionId
+from core.shared.domain.ids import SessionId, TheoryItemId
 from core.shared.domain.ownership import SessionOwner
 from core.shared.llm.call_scope import call_scope
+
+
+class DocumentReview(BaseModel):
+    """Where the student missed the mistakes of a document, to say where to go next."""
+
+    document_id: MistakeExerciseId
+    source_id: SourceId
+    missed_statement: bool  # theory only
+    missed_steps: bool
+    missed_theory: list[TheoryItemId]  # what the missed steps rest on; problems only
 
 
 class PartGradingOutcome(BaseModel):
@@ -42,10 +55,12 @@ class PartGradingOutcome(BaseModel):
 
     graded: PartGrading
     correct: list[str]  # the part's correct fragments
+    theory: list[TheoryItemId]  # what its step rests on; problems only
     next: PartToReview | None
     final: PartedMistakeGrading | None
     resolution: list[PartText] | None  # with `final`
     original: TheoryItem | None  # with `final`, theory only
+    review: DocumentReview | None  # with `final`
 
 
 async def parted_session(
@@ -76,19 +91,30 @@ def part_outcome(
 ) -> PartGradingOutcome:
     """What the student gets for a graded part, given every part the session has graded."""
     done = session.next_part(document.flawed_parts) is None
-    original = None
-    if done:
-        source = source_of(course, session.source_kind, session.source_id)
-        original = source.item if isinstance(source, TheorySource) else None
+    source = source_of(course, session.source_kind, session.source_id)
+
+    def theory(part: int) -> list[TheoryItemId]:
+        return step_theory(course, source.exercise, document.part(part)) if isinstance(source, ProblemSource) else []
+
+    missed = [g.part for g in session.part_gradings if not g.grading.found]
+    review = DocumentReview(
+        document_id=document.id,
+        source_id=session.source_id,
+        missed_statement=isinstance(source, TheorySource) and 1 in missed,
+        missed_steps=any(part > 1 or isinstance(source, ProblemSource) for part in missed),
+        missed_theory=list(dict.fromkeys(i for part in missed for i in theory(part))),
+    )
     # From the session, not from `graded`: a replayed part may not be the last one graded.
     last_graded = max(g.part for g in session.part_gradings)
     return PartGradingOutcome(
         graded=graded,
         correct=document.part(graded.part).fragments,
+        theory=theory(graded.part),
         next=None if done else document.review_after(last_graded),
         final=aggregate_parts(session.part_gradings) if done else None,
         resolution=document.resolution() if done else None,
-        original=original,
+        original=source.item if done and isinstance(source, TheorySource) else None,
+        review=review if done else None,
     )
 
 

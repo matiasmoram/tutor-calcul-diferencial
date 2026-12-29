@@ -534,7 +534,11 @@ function llegeixMarques() {
 
 function oblidaMarques() {
   try { sessionStorage.removeItem(marquesKey()); } catch { /* storage unavailable: nothing was kept */ }
+  desaText(missatgeKey(), "");
 }
+
+// What the student is writing to ask for a hint is kept with them.
+const missatgeKey = () => `${marquesKey()}:pista`;
 
 /* ---------- the document ---------- */
 
@@ -791,6 +795,8 @@ function formPista(fetes) {
   const queden = PISTES_MAX - fetes;
   if (!queden) return el("p", { class: "muted small", text: "Ja tens les tres pistes d'aquesta part." });
   const camp = el("textarea", { class: "field", id: "er-missatge", rows: "1", maxlength: String(MISSATGE_MAX), "aria-describedby": "er-pista-nota" });
+  camp.value = llegeixText(missatgeKey());
+  camp.addEventListener("input", () => desaText(missatgeKey(), camp.value));
   const form = el("form", { class: "hints-form" },
     el("label", { for: "er-missatge", text: "Què has provat? (opcional)" }),
     camp, el("button", { class: "btn", text: fetes ? "Una altra pista" : "Pista (−15 %)" }),
@@ -813,14 +819,17 @@ async function demanaPista(missatge) {
   const premut = $("#er-pistes button");
   const text = premut.textContent;
   premut.textContent = "Escrivint la pista…";
+  premut.setAttribute("aria-disabled", "true");  // not `disabled`: it would lose the focus
   espera("Escrivint la pista… Sol trigar uns segons.");
   try {
-    const { pista } = await api(`/api/errades/sessions/${E.sessionId}/parts/${part}/pista`, {
+    const { pistes } = await api(`/api/errades/sessions/${E.sessionId}/parts/${part}/pista`, {
       method: "POST",
       body: JSON.stringify({ anotacions: payloadAnotacions(), missatge }),
     });
     if (erStale(req, hash)) return;
-    E.pp.pistes.set(part, [...(E.pp.pistes.get(part) || []), { missatge, pista }]);
+    // All of them: one may have been written while the page was being reloaded.
+    E.pp.pistes.set(part, pistes);
+    desaText(missatgeKey(), "");
     E.espera = "";
     $("#er-pistes").replaceWith(pistesPart(part));
     renderBar();
@@ -829,11 +838,24 @@ async function demanaPista(missatge) {
     nova.focus({ preventScroll: true });
   } catch (err) {
     // What the student wrote stays in the box.
-    if (!erStale(req, hash)) fallada(err);
+    if (erStale(req, hash)) return;
+    if (err.status === 409) return await tornaALlegir(err);
+    fallada(err);
   } finally {
     premut.textContent = text;
+    premut.removeAttribute("aria-disabled");
     if (req === E.req) erBusy(false);
   }
+}
+
+async function tornaALlegir(err) {
+  // The server knows of something this page does not: a hint or a correction from another tab, or from before a reload.
+  const carrega = carregar({ repren: true });
+  const req = E.req;
+  await carrega;
+  if (req !== E.req || !E.pp) return;
+  fallada(err);
+  $("#er-pistes")?.scrollIntoView({ block: "nearest", behavior: suau() });
 }
 
 async function enviarPart() {

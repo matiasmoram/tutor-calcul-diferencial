@@ -145,9 +145,11 @@ const TIPUS_ERROR = {
   conclusio: "Conclusió", desigualtat: "Desigualtat", quantificador: "Quantificador", implicacio: "Implicació",
   pas_injustificat: "Pas injustificat", cas_oblidat: "Cas oblidat", definicio: "Definició",
 };
-const COM_ES_PUNTUA = "Trobar un error val el 30 %; explicar-lo bé, la resta. Cada marca en un pas correcte resta 10 punts i cada pista, un 15 %.";
+const COM_ES_PUNTUA = "Trobar un error val el 30 %; explicar-lo bé, la resta. Cada marca en un pas correcte resta 10 punts. Demanar pistes resta un 15 % a la part, tant si en demanes una com tres.";
 const CORRECCIO_AUTOMATICA = "Correcció automàtica: es pot equivocar.";
 const MARCA_MAX = 1500;  // characters of an explanation the server accepts (annotation.py)
+const MISSATGE_MAX = 500;  // and of what is written to ask for a hint (HintRequest)
+const PISTES_MAX = 3;  // hints of a part (asked_hint.py)
 const ESTRET = matchMedia("(max-width: 900px)");  // each note under its paragraph; the same breakpoint as activities.css
 // With the study dock open, its column takes the place of the desk of the notes.
 const notesSotaText = () => ESTRET.matches || $("#view-errades").classList.contains("dock-open");
@@ -364,7 +366,7 @@ function erBusy(on) {
   if (!c) return;
   c.classList.toggle("busy", on);
   $("#er-nova").classList.toggle("busy", on);
-  document.querySelectorAll("#view-errades .note textarea").forEach((t) => { t.readOnly = on; });
+  document.querySelectorAll("#view-errades :is(.note, .hints) textarea").forEach((t) => { t.readOnly = on; });
 }
 
 function erStale(req, hash) {
@@ -628,7 +630,7 @@ function iniciaParts() {
   E.pp = {
     textos: new Map(),  // part -> its correct fragments, as they become visible
     fets: new Map(),    // part -> { r: its grading, anotacions: the marks it graded }
-    pistes: new Map(),  // part -> hint text
+    pistes: new Map(),  // part -> its hints, [{ missatge: what the student wrote to ask for it, pista }]
     actual: E.sol.actual,  // { part, primer_fragment, fragments (with its error), anteriors }; null at the end
     final: null,
   };
@@ -678,7 +680,7 @@ function recupera(deixada) {
     E.seq = Math.max(E.seq, Number(a.id.slice(1)) || 0);  // the ids of the next marks are not these
     return { id: a.id, fragment: a.fragment, s16, e16, cita: text.slice(s16, e16), comentari: a.comentari };
   });
-  for (const [part, pista] of Object.entries(deixada.pistes)) E.pp.pistes.set(Number(part), pista);
+  for (const [part, pistes] of Object.entries(deixada.pistes)) E.pp.pistes.set(Number(part), pistes);
   for (const p of deixada.parts) {
     if (!p.resultat) break;
     if (E.resultat) avanca();
@@ -722,10 +724,9 @@ function renderPaper() {
     if (p.part === actual) {
       sec.classList.add("current");
       head.append(E.resultat ? estatPartNode(E.resultat) : el("span", { class: "part-state", text: "Té un error" }));
-      const pista = pp.pistes.get(p.part);
-      if (pista) sec.append(ambCites(math(el("p", { class: "hint-text", id: "er-pista", tabindex: "-1", text: `Pista: ${pista}` }))));
       pp.actual.fragments.forEach((t, i) => sec.append(fragNode(t, pp.actual.primer_fragment + i, true)));
       n = pp.actual.primer_fragment + pp.actual.fragments.length;
+      sec.append(pistesPart(p.part));
       if (E.resultat) {
         sec.append(el("div", { class: "part-result" },
           E.resultat.resum ? ambCites(math(el("p", { text: E.resultat.resum }))) : null,
@@ -774,25 +775,63 @@ function renderPartsNav() {
   box.replaceChildren(el("span", { class: "parts-nav-label", "aria-hidden": "true", text: "Parts" }), nav);
 }
 
-async function demanaPista() {
+/* The hints of the part under review, as a short exchange under its text. Each one answers the marks as they are, their
+   explanations and, if the student writes it, what they have tried. */
+
+function pistesPart(part) {
+  const fetes = E.pp.pistes.get(part) || [];
+  return el("section", { class: "hints", id: "er-pistes", "aria-label": "Pistes" },
+    ...fetes.flatMap(({ missatge, pista }, i) => [
+      missatge ? math(el("p", { class: "note-student" }, el("span", { class: "sr", text: "Has escrit: " }), missatge)) : null,
+      ambCites(math(el("p", { class: "hint-text", tabindex: "-1" }, el("strong", { text: `Pista ${i + 1}. ` }), pista)))]),
+    E.resultat ? null : formPista(fetes.length));
+}
+
+function formPista(fetes) {
+  const queden = PISTES_MAX - fetes;
+  if (!queden) return el("p", { class: "muted small", text: "Ja tens les tres pistes d'aquesta part." });
+  const camp = el("textarea", { class: "field", id: "er-missatge", rows: "1", maxlength: String(MISSATGE_MAX), "aria-describedby": "er-pista-nota" });
+  const form = el("form", { class: "hints-form" },
+    el("label", { for: "er-missatge", text: "Què has provat? (opcional)" }),
+    camp, el("button", { class: "btn", text: fetes ? "Una altra pista" : "Pista (−15 %)" }),
+    el("p", { class: "muted small", id: "er-pista-nota", text: fetes ? `En pots demanar ${queden} més, sense més descompte.`
+      : "Té en compte les teves marques i el que hi has escrit. En pots demanar fins a 3 i el 15 % es resta una sola vegada." }));
+  form.addEventListener("submit", (e) => { e.preventDefault(); demanaPista(camp.value.trim()); });
+  camp.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+    e.preventDefault();
+    form.requestSubmit();
+  });
+  return form;
+}
+
+async function demanaPista(missatge) {
   if (E.busy || !E.sessionId || !E.pp?.actual) return;
   const req = E.req;
   const hash = location.hash;
   const part = E.pp.actual.part;
-  espera("Carregant…");
+  const premut = $("#er-pistes button");
+  const text = premut.textContent;
+  premut.textContent = "Escrivint la pista…";
+  espera("Escrivint la pista… Sol trigar uns segons.");
   try {
-    const { pista } = await api(`/api/errades/sessions/${E.sessionId}/parts/${part}/pista`, { method: "POST" });
+    const { pista } = await api(`/api/errades/sessions/${E.sessionId}/parts/${part}/pista`, {
+      method: "POST",
+      body: JSON.stringify({ anotacions: payloadAnotacions(), missatge }),
+    });
     if (erStale(req, hash)) return;
-    E.pp.pistes.set(part, pista);
+    E.pp.pistes.set(part, [...(E.pp.pistes.get(part) || []), { missatge, pista }]);
     E.espera = "";
-    renderPaper();
+    $("#er-pistes").replaceWith(pistesPart(part));
     renderBar();
-    renderRail();
-    $("#er-pista")?.scrollIntoView({ block: "nearest", behavior: suau() });
-    $("#er-pista")?.focus({ preventScroll: true });
+    const nova = [...document.querySelectorAll("#er-pistes .hint-text")].at(-1);
+    nova.scrollIntoView({ block: "nearest", behavior: suau() });
+    nova.focus({ preventScroll: true });
   } catch (err) {
+    // What the student wrote stays in the box.
     if (!erStale(req, hash)) fallada(err);
   } finally {
+    premut.textContent = text;
     if (req === E.req) erBusy(false);
   }
 }
@@ -1034,16 +1073,13 @@ function renderBar() {
   const idx = revisar.findIndex((p) => p.part === part) + 1;
   const marcats = E.anotacions.length;
   const sense = E.anotacions.filter((a) => !a.comentari.trim()).length;
-  const ambPista = pp.pistes.has(part);
-  const pista = ambPista ? null : boto("Pista (−15 %)", demanaPista);
-  if (pista) pista.title = "La nota d'aquesta part baixa un 15 %.";
   // With nothing marked the student can still move on: the part is graded as not found and shown corrected.
   const submit = boto(marcats ? "Envia la part" : "No el trobo (0 punts)", enviarPart, marcats ? "btn primary" : "btn");
   barra([el("span", { text: `Part ${part} (${idx} de ${revisar.length} per revisar)` }),
     el("span", { text: compta(marcats, "marca", "marques") }),
     sense ? el("span", { class: "warn-text", text: `${sense} sense explicació` }) : null,
-    ambPista ? el("span", { class: "muted", text: "amb pista" }) : null],
-  [pista, submit]);
+    pp.pistes.has(part) ? el("span", { class: "muted", text: "amb pista" }) : null],
+  [submit]);
 }
 
 /* ---------- the result ---------- */

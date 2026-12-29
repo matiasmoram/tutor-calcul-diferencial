@@ -238,7 +238,7 @@ async def ask(case: Case, document: PartedMistakeExercise, db: SQLModelSessionPr
         start = time.monotonic()
         request = PartHintGiverInput(session_id=session.id, part=case.part, marks=case.marks, message=message)
         try:
-            given = await giver.give(request)
+            given = (await giver.give(request))[-1]
         except HintUnavailableException as e:
             hints.append(Hint(text=f"({e.message})", live=False, seconds=time.monotonic() - start))
             break

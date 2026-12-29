@@ -103,7 +103,7 @@ async def _check_schema(engine: AsyncEngine) -> bool:
     keeps_hints = HINTS_TABLE not in missing
     if not keeps_hints:
         missing.remove(HINTS_TABLE)
-        logger.warning("The database lacks {}: the hints of Troba l'error are given but not kept", HINTS_TABLE)
+        logger.warning("The database lacks {}: Troba l'error gives the stored hints only", HINTS_TABLE)
     if missing:
         raise RuntimeError(
             f"The database lacks {', '.join(missing)}. On Postgres, apply the pending "

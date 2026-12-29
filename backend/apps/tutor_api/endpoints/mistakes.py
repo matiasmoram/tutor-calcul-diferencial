@@ -27,7 +27,7 @@ from apps.tutor_api.schemas.mistakes import (
     MistakeSessionResponse,
     NewMistakeSessionRequest,
     PartGradingResponse,
-    PartHintResponse,
+    PartHintsResponse,
     ResumedMistakeSessionResponse,
     TheoryResultsResponse,
     TopicTheoryResultsResponse,
@@ -244,10 +244,10 @@ async def give_part_hint(
     body: HintRequest = Body(default_factory=HintRequest),
     giver: PartHintGiver = Depends(_get_hint_giver),
     requester: SessionOwner | None = Depends(session_owner),
-) -> PartHintResponse:
+) -> PartHintsResponse:
     """Per parts: a hint on the part under review, about the work sent; that part then scores x0.85, however many hints
     it takes. Without a model, or with the day spent, the student gets the stored hint: a missing key is no error here."""
-    hint = await giver.give(
+    hints = await giver.give(
         PartHintGiverInput(
             session_id=_session_id(session_id),
             part=part,
@@ -256,7 +256,7 @@ async def give_part_hint(
             requester=requester,
         )
     )
-    return PartHintResponse(pista=hint.text)
+    return PartHintsResponse.from_entity(hints)
 
 
 @router.post("/api/errades/sessions/{session_id}/parts/{part}/correccio", dependencies=[Depends(model_rate_limited)])

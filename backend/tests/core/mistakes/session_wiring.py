@@ -49,8 +49,10 @@ class Wiring:
         message: str = "",
         requester: SessionOwner | None = ANNA,
     ) -> AskedHint:
-        return await self.giver.give(
+        """The last of the part's hints."""
+        given = await self.giver.give(
             PartHintGiverInput(
                 session_id=session_id, part=part, marks=list(marks), message=message, requester=requester
             )
         )
+        return given[-1]

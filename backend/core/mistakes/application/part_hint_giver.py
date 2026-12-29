@@ -48,7 +48,8 @@ class PartHintGiver:
 
     A part has MAX_HINTS hints, and the first one makes it score x HINT_FACTOR. The session's claim is held meanwhile, so
     a hint never lands under a running grading. `use` is held by a live hint, until it is stored: when it refuses, the
-    student's day is spent and no model is called."""
+    student's day is spent and no model is called. Where the hints are not kept, neither limit could be: a part has the
+    stored hint and no other."""
 
     def __init__(
         self,
@@ -66,7 +67,8 @@ class PartHintGiver:
         self._clock = clock
         self._use = use or nullcontext()
 
-    async def give(self, asked: PartHintGiverInput) -> AskedHint:
+    async def give(self, asked: PartHintGiverInput) -> list[AskedHint]:
+        """Every hint of the part, the new one last: the student may have missed the earlier ones."""
         check_annotations(asked.marks)
         session_id, part = asked.session_id, asked.part
         session, document = await parted_session(self._sessions, self._exercises, session_id, part, asked.requester)
@@ -78,8 +80,9 @@ class PartHintGiver:
         if not await self._sessions.claim_part(session_id, part, claimed_at, claimed_at - GRADING_CLAIM_TIMEOUT_S):
             raise GradingInProgressException()
         try:
+            session = await self._sessions.get(session_id)  # with every hint recorded before the claim
             brief = await self._brief(session, document, asked)
-            return await self._give(brief, asked)
+            return [*brief.earlier, await self._give(brief, asked)]
         finally:
             await self._sessions.release_grading(session_id, claimed_at)
 
@@ -87,7 +90,7 @@ class PartHintGiver:
         self, session: MistakeSession, document: PartedMistakeExercise, asked: PartHintGiverInput
     ) -> HintBrief:
         earlier = shown_hints(session, document, await self._hints.of_session(session.id)).get(asked.part, [])
-        if len(earlier) >= MAX_HINTS:
+        if len(earlier) >= (MAX_HINTS if self._hints.kept else 1):
             raise NoHintsLeftException()
         view = document.view(asked.part)
         [mistake] = view.mistakes
@@ -105,11 +108,14 @@ class PartHintGiver:
     async def _give(self, brief: HintBrief, asked: PartHintGiverInput) -> AskedHint:
         async with AsyncExitStack() as held:
             refusal: DomainException | None = None
-            try:
-                await held.enter_async_context(self._use)
-            except DomainException as e:
-                refusal = e
-            live = await self._live(brief, asked.session_id) if refusal is None else None
+            live: str | None = None
+            if self._hints.kept:
+                try:
+                    await held.enter_async_context(self._use)
+                except DomainException as e:
+                    refusal = e
+                else:
+                    live = await self._live(brief, asked.session_id)
             stored = brief.mistake.hint
             if live is None and any(h.text == stored for h in brief.earlier):
                 raise refusal or HintUnavailableException()

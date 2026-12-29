@@ -21,8 +21,10 @@ from core.mistakes.domain.exceptions import (
     UnknownMistakePartException,
 )
 from core.mistakes.infra.llm_hint_writer import LLMHintWriter
+from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeSessionRepository
+from core.mistakes.infra.unkept_hints import UnkeptHints
 from core.shared.domain.ids import SessionId
-from core.shared.llm.client import JsonObject, LLMError, Stage
+from core.shared.llm.client import CallMeta, JsonObject, LLMError, LLMRequest, Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.mistakes.builders import COURSE, FixedClock, parted
 from tests.core.mistakes.session_wiring import Wiring
@@ -178,9 +180,62 @@ async def test_a_running_grading_blocks_the_hint_and_a_bad_mark_is_refused(
     with pytest.raises(InvalidAnnotationsException):
         await w.hint(sid, 2, ON_IT, ON_IT)
     assert await w.sessions.claim_part(sid, 2, NOW, 0.0)
-    with pytest.raises(GradingInProgressException):
+    with pytest.raises(GradingInProgressException) as e:
         await w.hint(sid, 2)
+    assert "corregint" not in e.value.message  # what is running may be another hint
     assert (await w.sessions.get(sid)).hinted_parts == []
+
+
+async def test_a_part_cannot_be_handed_in_while_its_hint_is_being_written(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    class HandsIn(ScriptedLLMClient):
+        async def structured(self, stage: Stage, request: LLMRequest) -> tuple[JsonObject, CallMeta]:
+            with pytest.raises(GradingInProgressException):
+                await w.parts.grade(sid, 2, [ON_IT], ANNA)
+            return await super().structured(stage, request)
+
+    w = Wiring(session_provider, HandsIn({Stage.MISTAKES_HINT: [says(FIRST)]}))
+    sid = await w.start("per_parts")
+    assert (await w.hint(sid, 2, ON_IT)).text == FIRST
+    assert (await w.parts.grade(sid, 2, [], ANNA)).graded.hint_used
+
+
+async def test_a_hint_given_while_this_one_waited_for_its_turn_counts(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """Two tabs: the session is read, another hint is given, and then this one gets the claim."""
+
+    class LateClaim(SQLModelMistakeSessionRepository):
+        overtaken = False
+
+        async def claim_part(self, session_id: SessionId, part: int, now: float, stale_before: float) -> bool:
+            if not self.overtaken:
+                self.overtaken = True
+                await w.hint(session_id, part, ON_IT)
+            return await super().claim_part(session_id, part, now, stale_before)
+
+    llm = scripted(says(FIRST), says(SECOND))
+    w = Wiring(session_provider, llm)
+    sid = await w.start("per_parts")
+    late = PartHintGiver(LateClaim(session_provider), w.exercises, w.asked_hints, LLMHintWriter(llm), FixedClock())
+    given = await late.give(PartHintGiverInput(session_id=sid, part=2, marks=[ON_IT], requester=ANNA))
+    assert [h.text for h in given] == [FIRST, SECOND]
+
+
+async def test_where_the_hints_are_not_kept_a_part_has_the_stored_one_only(
+    session_provider: SQLModelSessionProvider,
+) -> None:
+    """Without memory there would be no limit of hints, nor of the day."""
+    llm = scripted(says(FIRST))
+    w = Wiring(session_provider, llm)
+    sid = await w.start("per_parts")
+    asked = PartHintGiverInput(session_id=sid, part=2, marks=[ON_IT], requester=ANNA)
+    giver = PartHintGiver(w.sessions, w.exercises, UnkeptHints(), LLMHintWriter(llm), FixedClock(), spent_day())
+    [given] = await giver.give(asked)
+    assert given.text == "pista 2" and llm.calls(Stage.MISTAKES_HINT) == 0
+    with pytest.raises(NoHintsLeftException):
+        await giver.give(asked)
 
 
 async def test_a_session_hinted_before_the_hints_were_kept_shows_the_stored_one(
@@ -209,7 +264,7 @@ async def test_with_the_day_spent_the_stored_hint_comes_out_and_then_the_refusal
     sid = await w.start("per_parts")
     giver = PartHintGiver(w.sessions, w.exercises, w.asked_hints, LLMHintWriter(llm), FixedClock(), spent_day())
     asked = PartHintGiverInput(session_id=sid, part=2, marks=[ON_IT], requester=ANNA)
-    given = await giver.give(asked)
+    [given] = await giver.give(asked)
     assert given.text == "pista 2" and not given.live and llm.calls(Stage.MISTAKES_HINT) == 0
 
     giver = PartHintGiver(w.sessions, w.exercises, w.asked_hints, LLMHintWriter(llm), FixedClock(), spent_day())

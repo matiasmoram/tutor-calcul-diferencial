@@ -4,7 +4,9 @@ from core.shared.domain.ids import ParticipantId, SessionId
 
 
 class UnkeptHints(AskedHintRepository):
-    """For a database that has no table for the hints yet: they are given but not remembered."""
+    """For a database that has no table for the hints yet."""
+
+    kept = False
 
     async def add(self, session_id: SessionId, hint: AskedHint) -> None:
         pass

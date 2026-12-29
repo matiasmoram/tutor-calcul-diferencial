@@ -206,10 +206,6 @@ class MistakeSessionResponse(BaseModel):
         return out
 
 
-class PartHintResponse(BaseModel):
-    pista: str
-
-
 class ShownHintResponse(BaseModel):
     missatge: str  # what the student wrote when they asked
     pista: str
@@ -217,6 +213,14 @@ class ShownHintResponse(BaseModel):
     @classmethod
     def from_entity(cls, hint: AskedHint) -> "ShownHintResponse":
         return cls(missatge=hint.message, pista=hint.text)
+
+
+class PartHintsResponse(BaseModel):
+    pistes: list[ShownHintResponse]  # all of the part, the new one last
+
+    @classmethod
+    def from_entity(cls, hints: list[AskedHint]) -> "PartHintsResponse":
+        return cls(pistes=[ShownHintResponse.from_entity(h) for h in hints])
 
 
 class PartScoreResponse(BaseModel):

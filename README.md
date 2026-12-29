@@ -85,7 +85,7 @@ adapters, SQLModel repositories, file sources).
 | `access` | Who is using the tool: the entrance from a learning platform (LTI 1.1) | `LaunchReceiver`, `AccessResolver`, `AccessEnder`, `ExportKeyIssuer`, `ExportKeyResolver` |
 | `course` | Authored content: topics, theory items, problem sheets, exercises with their hidden solution sheets | none (read-only aggregate loaded from YAML) |
 | `tutoring` | The Socratic tutor | `SessionStarter`, `TurnHandler`, `PhotoTranscriber`, `SessionBrowser`, `SessionExporter` |
-| `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintRevealer`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
+| `mistakes` | Troba l'error | `MistakeSessionStarter`, `MistakeExerciseProvider`, `MistakeExerciseGenerator`, `PartedMistakeExerciseGenerator`, `AnnotationsGrader`, `PartAnnotationsGrader`, `PartHintGiver`, `AvailabilityLister`, `PregeneratedImporter`, `MistakeSessionExporter` |
 | `quizzes` | Cert o fals | `QuizSessionStarter`, `QuizProvider`, `QuizGenerator`, `HintRevealer`, `AnswersGrader`, `SourceLister`, `PregeneratedImporter`, `QuizSessionExporter` |
 | `counterexamples` | Contraexemples | `SubmissionGrader` |
 | `proofs` | Ordena la demostració | `OrderChecker`, `AnswerChecker` |

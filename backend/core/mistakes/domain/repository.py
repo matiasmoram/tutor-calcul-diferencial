@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import ClassVar
 
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading, PartGrading
@@ -101,6 +102,8 @@ class MistakeSessionRepository(ABC):
 
 
 class AskedHintRepository(ABC):
+    kept: ClassVar[bool] = True  # False: what is added is forgotten
+
     @abstractmethod
     async def add(self, session_id: SessionId, hint: AskedHint) -> None: ...
 

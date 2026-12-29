@@ -174,9 +174,12 @@ def test_a_hint_answers_the_work_sent_and_costs_its_part_once(api: TestClient, s
     assert api.post(f"{url}/1/pista").status_code == 404
     assert api.post(f"{url}/2/pista", json={"missatge": "x" * 501}).status_code == 422
     # Nothing marked nor written, not even a body, and the model down: the stored hint.
-    assert api.post(f"{url}/2/pista").json() == {"pista": "pista 2"}
+    stored = {"missatge": "", "pista": "pista 2"}
+    assert api.post(f"{url}/2/pista").json() == {"pistes": [stored]}
     work = {"anotacions": [_on(0)], "missatge": "no sé per què"}
-    assert api.post(f"{url}/2/pista", json=work).json() == {"pista": HINT}
+    assert api.post(f"{url}/2/pista", json=work).json() == {
+        "pistes": [stored, {"missatge": "no sé per què", "pista": HINT}]
+    }
     assert '"no sé per què"' in scripted_llm.requests[Stage.MISTAKES_HINT][1].user
 
     graded = api.post(f"{url}/2/correccio", json={"anotacions": [_on(0)]}).json()
@@ -186,7 +189,7 @@ def test_a_hint_answers_the_work_sent_and_costs_its_part_once(api: TestClient, s
     assert last["final"]["parts"] == [{"part": 2, "nota": 85, "pista": True}, {"part": 3, "nota": 0, "pista": False}]
 
 
-def test_without_the_table_of_the_hints_the_server_starts_and_gives_them(
+def test_without_the_table_of_the_hints_the_server_starts_and_gives_the_stored_one(
     ready_to_start: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The code may be deployed before its Postgres migration is applied by hand."""
@@ -195,13 +198,15 @@ def test_without_the_table_of_the_hints_the_server_starts_and_gives_them(
     monkeypatch.setenv("LLM_PROVIDER", "openai")
     monkeypatch.setenv("OPENAI_API_KEY", "test")
     monkeypatch.setenv("TUTOR_DEMO", "1")
-    llm = ScriptedLLMClient({Stage.MISTAKES_HINT: [{"lectura": "", "delaten": ["signe"], "pista": HINT}]})
+    llm = ScriptedLLMClient({})
     with TestClient(server.create_app(llm=llm)) as api:
         _store(api, DOC)
         url = f"/api/errades/sessions/{_start(api)}"
-        given = api.post(f"{url}/parts/2/pista", json={"anotacions": [_on(0)]})
-        assert given.json() == {"pista": HINT}
-        assert api.get(url).json()["pistes"] == {"2": [{"missatge": "", "pista": "pista 2"}]}
+        stored = [{"missatge": "", "pista": "pista 2"}]
+        assert api.post(f"{url}/parts/2/pista", json={"anotacions": [_on(0)]}).json() == {"pistes": stored}
+        again = api.post(f"{url}/parts/2/pista", json={"anotacions": [_on(0)]})
+        assert again.status_code == 409 and llm.calls(Stage.MISTAKES_HINT) == 0
+        assert api.get(url).json()["pistes"] == {"2": stored}
         assert api.post(f"{url}/parts/2/correccio", json={"anotacions": []}).status_code == 200
         [exported] = api.get("/api/professor/exportacio/errades").json()["sessions"]
         assert exported["pistes"] == [2] and exported["pistes_donades"] == []

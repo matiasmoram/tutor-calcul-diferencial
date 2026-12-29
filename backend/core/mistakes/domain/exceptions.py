@@ -51,8 +51,10 @@ class InvalidAnnotationsException(MistakesException):
 
 
 class GradingInProgressException(MistakesException):
+    """The session is claimed: by a grading, or by a hint being written."""
+
     def __init__(self) -> None:
-        super().__init__("Ja s'està corregint aquest document.", 409)
+        super().__init__("Encara s'està responent a la petició anterior. Espera uns segons i torna-ho a provar.", 409)
 
 
 class MistakeGradingTimeoutException(MistakesException):

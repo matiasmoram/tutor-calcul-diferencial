@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import AbstractAsyncContextManager, nullcontext
 
 from pydantic import BaseModel
 
@@ -94,7 +95,7 @@ def part_outcome(
 class PartAnnotationsGrader:
     """Grades the flawed parts of a per-parts session one at a time, in order, each once: a later submission for a
     graded part gets the stored result. Code places the annotations inside the part, the model judges the
-    explanations, a hinted part scores x HINT_FACTOR."""
+    explanations, a hinted part scores x HINT_FACTOR. `use` is held by a new grading, until it is stored."""
 
     def __init__(
         self,
@@ -103,12 +104,14 @@ class PartAnnotationsGrader:
         exercises: MistakeExerciseRepository,
         grader: AnnotationGrader,
         clock: Clock,
+        use: AbstractAsyncContextManager[None] | None = None,
     ) -> None:
         self._course = course
         self._sessions = sessions
         self._exercises = exercises
         self._grader = grader
         self._clock = clock
+        self._use = use or nullcontext()
 
     async def grade(
         self, session_id: SessionId, part: int, annotations: list[Annotation], requester: SessionOwner | None = None
@@ -124,7 +127,7 @@ class PartAnnotationsGrader:
             return await self._stored_outcome(session_id, document, part)
         deadline = asyncio.timeout(GRADING_DEADLINE_S)
         try:
-            async with deadline:
+            async with deadline, self._use:
                 session = await self._sessions.get(session_id)  # with every hint recorded before the claim
                 graded = await self._grade(session, document, part, annotations)
                 await self._sessions.save_part_grading(session_id, annotations, graded, self._clock.now())

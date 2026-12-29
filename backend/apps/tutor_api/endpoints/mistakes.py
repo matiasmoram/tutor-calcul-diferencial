@@ -1,11 +1,15 @@
 """'Troba l'error': documents with deliberate errors (a worked solution or a result of the notes) to annotate."""
 
+from contextlib import AbstractAsyncContextManager
+
 from fastapi import APIRouter, Depends, Query
 
 from apps.tutor_api.dependencies import (
     AppState,
+    answer_use,
     domain_errors,
     ensure_api_key,
+    generation_use,
     get_config,
     get_course,
     get_llm,
@@ -102,6 +106,7 @@ def _get_grader(
     course: Course = Depends(get_course),
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> AnnotationsGrader:
     return AnnotationsGrader(
         course,
@@ -109,6 +114,7 @@ def _get_grader(
         SQLModelMistakeExerciseRepository(sessions),
         LLMAnnotationGrader(llm),
         SystemClock(),
+        use,
     )
 
 
@@ -116,6 +122,7 @@ def _get_part_grader(
     course: Course = Depends(get_course),
     sessions: SQLModelSessionProvider = Depends(get_session_provider),
     llm: LLMClient = Depends(get_llm),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
 ) -> PartAnnotationsGrader:
     return PartAnnotationsGrader(
         course,
@@ -123,6 +130,7 @@ def _get_part_grader(
         SQLModelMistakeExerciseRepository(sessions),
         LLMAnnotationGrader(llm),
         SystemClock(),
+        use,
     )
 
 
@@ -162,6 +170,7 @@ async def start_session(
     course: Course = Depends(get_course),
     starter: MistakeSessionStarter = Depends(_get_starter),
     config: Config = Depends(get_config),
+    use: AbstractAsyncContextManager[None] = Depends(generation_use),
     owner: SessionOwner | None = Depends(session_owner),
 ) -> MistakeSessionResponse:
     """Without the cost policy's permission (`may_generate`, applied by the provider), "nova" picks another ready
@@ -178,7 +187,10 @@ async def start_session(
     with domain_errors("La generació"):
         if await starter.needs_generation(request):
             ensure_api_key(config)
-        started = await starter.start(request)
+            async with use:
+                started = await starter.start(request)
+        else:
+            started = await starter.start(request)
     return MistakeSessionResponse.from_entity(started, course)
 
 

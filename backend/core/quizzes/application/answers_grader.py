@@ -1,5 +1,6 @@
 import asyncio
 from collections.abc import Collection, Sequence
+from contextlib import AbstractAsyncContextManager, nullcontext
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -39,7 +40,8 @@ class AnswersGraderInput(BaseModel):
 class AnswersGrader:
     """Grades a quiz once: the result reveals every verdict and solution, so a second submission gets the first
     result back. The grader LLM judges each written justification in a call of its own, in parallel with a
-    transcriber of the student's computations; sympy checks those computations; code decides the score."""
+    transcriber of the student's computations; sympy checks those computations; code decides the score. `use` is
+    held by a new grading, until it is stored."""
 
     def __init__(
         self,
@@ -50,6 +52,7 @@ class AnswersGrader:
         extractor: ClaimExtractor,
         checks: CheckEvaluator,
         clock: Clock,
+        use: AbstractAsyncContextManager[None] | None = None,
     ) -> None:
         self._course = course
         self._sessions = sessions
@@ -58,6 +61,7 @@ class AnswersGrader:
         self._extractor = extractor
         self._checks = checks
         self._clock = clock
+        self._use = use or nullcontext()
 
     async def grade(
         self, session_id: SessionId, request: AnswersGraderInput, requester: SessionOwner | None = None
@@ -71,7 +75,7 @@ class AnswersGrader:
             return await self._stored_result(session_id)
         deadline = asyncio.timeout(GRADING_DEADLINE_S)
         try:
-            async with deadline:
+            async with deadline, self._use:
                 # Read again under the claim: the hints used up to now are the ones the grading counts (the claim
                 # also stops new hints, so the save below cannot conflict with one).
                 session = await self._sessions.get(session_id)

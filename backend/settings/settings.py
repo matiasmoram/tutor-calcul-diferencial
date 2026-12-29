@@ -65,6 +65,10 @@ class Config:
         self.MODEL_REQUESTS_PER_MINUTE: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE", "20"))
         # The same, all clients together: a second line when many addresses share the budget (or fake one).
         self.MODEL_REQUESTS_PER_MINUTE_GLOBAL: int = int(os.getenv("TUTOR_MODEL_REQUESTS_PER_MINUTE_GLOBAL", "150"))
+        # What each student may use in a day; None, the default, is no limit. Generations: exercises made for them, of
+        # "Troba l'error" and "Cert o fals". Answers: the tutor's turns, transcribed photos and gradings.
+        self.GENERATIONS_PER_DAY: int | None = _daily_limit("TUTOR_GENERATIONS_PER_DAY")
+        self.ANSWERS_PER_DAY: int | None = _daily_limit("TUTOR_ANSWERS_PER_DAY")
         # Who may start a live generation of a "Troba l'error" document or a "Cert o fals" quiz (minutes and
         # cents each): "professor" (default; students get the stored ones) or "tothom".
         generation = os.getenv("TUTOR_GENERACIO", "professor").lower()
@@ -146,6 +150,15 @@ class Config:
     @property
     def async_database_url(self) -> str:
         return async_url(self.DATABASE_URL)
+
+
+def _daily_limit(name: str) -> int | None:
+    raw = os.getenv(name)
+    if not raw:
+        return None
+    if not raw.isdecimal() or int(raw) < 1:
+        raise ValueError(f"{name}={raw!r}: must be a whole number from 1, or unset for no limit")
+    return int(raw)
 
 
 def async_url(url: str) -> str:

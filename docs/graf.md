@@ -34,7 +34,8 @@ uv run python scripts/propose_graph_edges.py    # the proposed layer: real model
 
 `graf.json` is generated: do not edit it. After changing `backend/teoria/`, `backend/exercicis/` or a file of
 `backend/graf/`, rebuild it; a test fails if it is stale. A notion that is found where it does not belong is corrected in
-`nocions.yaml`, which explains its own format. A proposal that is wrong moves from `propostes:` to `descartades:` in
+`nocions.yaml`, which explains its own format. Its `resultats` also tell the pages which names to link (`noms` in
+`GET /api/teoria`, read by `frontend/cites.js`). A proposal that is wrong moves from `propostes:` to `descartades:` in
 `propostes.yaml`, and is not proposed again.
 
 ## Checks

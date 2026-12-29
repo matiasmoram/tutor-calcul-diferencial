@@ -168,8 +168,9 @@ never edited:
    the port.
 4. Wire it in `apps/tutor_api/endpoints/<context>.py`: a `_get_<use case>` provider that builds the concretes, an
    endpoint that maps the wire DTO (`schemas/<context>.py`) to the input and the result back (generation and
-   grading endpoints wrap the call in `domain_errors()` to name the action in a 502). Add `Depends(model_rate_limited)` if it calls a model and `ensure_api_key(config)` before the
-   first model call. Add an endpoint test under `tests/apps/tutor_api/`.
+   grading endpoints wrap the call in `domain_errors()` to name the action in a 502). Add `Depends(model_rate_limited)` if it calls a model, `ensure_api_key(config)` before the
+   first model call, and `async with use:` (`answer_use`) around it, with the rows it leaves among the counters of
+   `answer_allowance` (`server.py`). Add an endpoint test under `tests/apps/tutor_api/`.
 
 ## Adding a context
 

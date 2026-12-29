@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from core.shared.domain.ids import SessionId
+from core.shared.domain.ids import ParticipantId, SessionId
 from core.shared.domain.ownership import ReviewScope
 from core.shared.domain.paging import PageRequest, Period
 from core.tutoring.domain.entities.tutor_session import TutorSession
@@ -60,3 +60,8 @@ class TutorSessionRepository(ABC):
     @abstractmethod
     async def practice(self, scope: ReviewScope, period: Period) -> list[TutorPractice]:
         """How every session of the scope opened in the period stands, without its conversation."""
+
+    @abstractmethod
+    async def answers_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The turns and the photos transcribed in the participant's sessions since then; None: in the anonymous
+        sessions."""

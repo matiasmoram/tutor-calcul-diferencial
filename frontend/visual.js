@@ -983,7 +983,7 @@
     }
 
     // One line per sentence: plain strings would run together («…a a.Resultat numèric…»).
-    const result = (r) => h("div", { class: "vz-result" }, ...[].concat(r).map((x) => (typeof x === "string" ? h("p", { text: x }) : x)));
+    const result = (r) => linkCitations(h("div", { class: "vz-result" }, ...[].concat(r).map((x) => (typeof x === "string" ? h("p", { text: x }) : x))));
 
     const vec = (v) => `(${v.map((x) => txt(x)).join("; ")})`;
 

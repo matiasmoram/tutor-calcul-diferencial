@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from core.course.domain.entities.theory_item import KIND_NAMES, TheoryItem
 from core.shared.domain.ids import TheoryItemId
 
-# Same pattern as the web's citation linker (frontend/app.js, CITA): "Teorema 12 del Tema 3", "Definició 6 (Tema 2)".
+# How a reply of the tutor may cite: "Teorema 12 del Tema 3", "Definició 6 (Tema 2)". The web links more ways of citing
+# (frontend/cites.js), because the texts of the course are written more freely.
 CITATION = re.compile(
     r"\b(Definició|Teorema|Proposició|Lema|Corol·lari|Observació|Exemple|Exercici|Nota)\s+(\d+)(?:\s*\([a-z]\))?"
     r"(?:\s*\((?:del\s+)?[Tt]ema\s+(\d{1,2})\)|\s+del\s+[Tt]ema\s+(\d{1,2}))?"

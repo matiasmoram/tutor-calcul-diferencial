@@ -2,6 +2,7 @@
 
 import pytest
 
+from core.shared.domain.clock import SystemClock
 from core.shared.domain.ids import ActivityId, ExerciseId, SessionId
 from core.shared.domain.ownership import ReviewScope, SessionOwner
 from core.shared.llm.client import Stage
@@ -9,6 +10,7 @@ from core.shared.storage.session_provider import SQLModelSessionProvider
 from core.tutoring.application.turn_handler import TurnHandlerInput
 from core.tutoring.domain.entities.tutor_session import TutorSession
 from core.tutoring.domain.exceptions import ConcurrentTurnException, TutorSessionNotFoundException
+from core.tutoring.domain.values.transcription import Transcription
 from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
 from tests.core.tutoring.builders import EX4C, OK, diagnosis_json, tutoring
 from tests.fakes.llm import ScriptedLLMClient
@@ -145,3 +147,18 @@ async def test_claiming_a_turn_of_an_unknown_session_is_not_found(session_provid
     with pytest.raises(TutorSessionNotFoundException) as e:
         await repo.claim_turn(SessionId.generate(), now=1.0, stale_before=0.0)
     assert e.value.error_code == 404
+
+
+async def test_turns_and_photos_are_counted_by_student_and_time(session_provider: SQLModelSessionProvider) -> None:
+    t = tutoring(_stuck_student_llm(3), session_provider)
+    before = SystemClock().now()
+    for owner in (ANNA, ANNA, None):
+        sid = (await t.starter.start(EX4C.id, owner)).session.id
+        await t.turns.handle(TurnHandlerInput(session_id=sid, text="no sé", requester=owner))
+        photo = Transcription(text="", legibility="bona", content="buit", doubts=[])
+        await t.sessions.add_transcription(sid, photo, before)
+    after = SystemClock().now() + 1
+    assert await t.sessions.answers_since(ANNA.participant_id, before) == 4
+    assert await t.sessions.answers_since(BERNAT.participant_id, before) == 0
+    assert await t.sessions.answers_since(None, before) == 2
+    assert await t.sessions.answers_since(ANNA.participant_id, after) == 0

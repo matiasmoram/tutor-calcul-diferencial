@@ -1,6 +1,6 @@
 import hmac
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import AbstractAsyncContextManager, contextmanager
 from dataclasses import dataclass
 
 from fastapi import Depends, HTTPException, Request
@@ -8,6 +8,7 @@ from loguru import logger
 
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.access_resolver import AccessResolver, EnteredActivity
+from core.access.application.allowance_keeper import AllowanceKeeper
 from core.access.application.export_key_resolver import ExportKeyResolver
 from core.access.domain.exceptions import (
     AccessEndedException,
@@ -23,6 +24,7 @@ from core.access.infra.sqlmodel_repository import (
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import VerdictCache
 from core.course.domain.entities.course import Course
+from core.course.domain.entities.notion import Notion
 from core.course.domain.services.course_map import CourseMap
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
 from core.proofs.domain.entities.proof import ProofCatalog
@@ -44,9 +46,12 @@ class AppState:
     sessions: SQLModelSessionProvider
     course: Course
     course_map: CourseMap  # the knowledge graph, as a student may see it
+    notions: list[Notion]  # how the course calls its notions and its results
     llm: LLMClient
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model
+    generation_allowance: AllowanceKeeper  # exercises generated for each student in a day
+    answer_allowance: AllowanceKeeper  # turns, photos and gradings of each student in a day
     sympy: SympyCheckPool  # one long-lived pool of sympy worker processes for the whole server
     counterexamples: SpecCatalog
     verdict_cache: VerdictCache  # the counterexample verdicts already decided, shared by every request
@@ -70,6 +75,10 @@ def get_course(state: AppState = Depends(get_state)) -> Course:
 
 def get_course_map(state: AppState = Depends(get_state)) -> CourseMap:
     return state.course_map
+
+
+def get_notions(state: AppState = Depends(get_state)) -> list[Notion]:
+    return state.notions
 
 
 def get_counterexamples(state: AppState = Depends(get_state)) -> SpecCatalog:
@@ -221,6 +230,20 @@ def model_rate_limited(
     not practise is refused before either: they must not spend the class' budget."""
     if not state.global_limiter.allow("*"):
         raise HTTPException(429, "El tutor està molt ocupat ara mateix. Espera un minut i torna-ho a provar.")
+
+
+def generation_use(
+    viewer: Viewer = Depends(get_viewer), state: AppState = Depends(get_state)
+) -> AbstractAsyncContextManager[None]:
+    """One generation of the viewer's day, to hold while it lasts and until its session is stored."""
+    return state.generation_allowance.use(viewer)
+
+
+def answer_use(
+    viewer: Viewer = Depends(get_viewer), state: AppState = Depends(get_state)
+) -> AbstractAsyncContextManager[None]:
+    """The same for one turn, photo or grading."""
+    return state.answer_allowance.use(viewer)
 
 
 def ensure_api_key(config: Config) -> None:

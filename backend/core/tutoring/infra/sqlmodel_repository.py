@@ -1,6 +1,6 @@
 from loguru import logger
 from pydantic import ValidationError
-from sqlalchemy import Column, Index, or_, update
+from sqlalchemy import Column, Index, func, or_, update
 from sqlalchemy.engine import CursorResult
 from sqlmodel import Field, SQLModel, col, select
 from sqlmodel.ext.asyncio.session import AsyncSession
@@ -279,3 +279,23 @@ class SQLModelTutorSessionRepository(TutorSessionRepository, BaseSQLModelReposit
                 session_id=session_id, created_at=created_at, result=transcription.model_dump(mode="json")
             )
         )
+
+    @with_session
+    async def answers_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        # A session holds its whole conversation, so reading them all to find the participant's is slow. The sessions
+        # with a turn since then are found by an index; a photo leaves no mark on its session, but photos are few.
+        turns = (
+            select(func.count())
+            .select_from(TutorSessionRecord)
+            .join(TutorTurnRecord, col(TutorTurnRecord.session_id) == col(TutorSessionRecord.id))
+            .where(
+                TutorSessionRecord.participant_id == participant_id,
+                TutorSessionRecord.updated_at >= since,
+                TutorTurnRecord.created_at >= since,
+            )
+        )
+        theirs = select(TutorSessionRecord.id).where(
+            TutorSessionRecord.id == TranscriptionRecord.session_id, TutorSessionRecord.participant_id == participant_id
+        )
+        photos = select(func.count()).where(TranscriptionRecord.created_at >= since, theirs.exists())
+        return (await db.exec(turns)).one() + (await db.exec(photos)).one()

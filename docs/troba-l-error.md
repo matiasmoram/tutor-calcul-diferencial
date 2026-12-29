@@ -42,14 +42,15 @@ layouts have separate pools of ready documents.
    marked. The first flawed part is shown; the student marks and explains inside it only (the earlier parts, shown
    correct, are context and cannot be marked; the later ones show only their title). They select a span inside one
    paragraph (a formula is selected whole; with the keyboard, the arrows choose a word, Shift extends and Enter marks),
-   press «Marca com a error» and write why it is wrong, as many times as they want. Unsent marks are kept per document
+   press «Marca com a error» and write why it is wrong, as many times as they want. The results the text cites are links,
+   also there ([ui.md](ui.md), Citations): a wrong citation can be the error, and this is how to check it. Unsent marks are kept per document
    and part in the tab's sessionStorage, so a reload gives them back.
 4. They can ask for the part's hint («Pista (−15 %)»), which lowers that part's score. Submitting grades that part and
    shows its error, correction and feedback, then the correct text of the clean parts up to the next flawed part, which
    opens. After the last flawed part comes the final result: the score, the score of each part, the totals and the whole
    correct resolution, and for a problem a link to solve it with the tutor.
 5. In the theory activity, the original item of the notes is shown at the end. Until then only its label is shown: its
-   original statement is the answer key.
+   original statement is the answer key, and the citations of that item are plain text.
 
 ## What a part is
 

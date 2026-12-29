@@ -4,7 +4,7 @@
    belong. The server marks the order (no model is called) and never says which lines are wrong or what each one uses.
    A line goes to the end with a press, or before the line whose «Insereix» was pressed; with a mouse it can be dragged.
    Shares el(), math(), prose(), api(), crumbs(), show(), workspace(), desaEsborrany(), desaAcabat() and etiquetaCurta() with
-   app.js, and fila(), icona() and verdicte() with errades.js. */
+   app.js, linkCitations() with cites.js, and fila(), icona() and verdicte() with errades.js. */
 
 const OR_FALLES = { salt: "Aquí hi ha un salt", falsa: "Aquesta línia no és vàlida", parts: "Parts barrejades" };
 const OR_ICONES = {
@@ -54,8 +54,9 @@ async function viewOrdena(id) {
   const root = $("#view-ordena"), req = routeReq;
   root.className = "page";
   root.replaceChildren(carregant());
-  const demo = await api(`/api/ordena/${id}`);
+  const [demo] = await Promise.all([api(`/api/ordena/${id}`), ensureCites()]);
   if (req !== routeReq) return;
+  resultatReservat = demo.apunts.id;  // the notes prove it: a link to it would be the solution
   crumbs([["Inici", "#/"], ["Ordena la demostració", "#/ordena"], [demo.titol, null]]);
   // A line that has changed since the draft was kept has another id: it goes back to the ones to choose from.
   const ordre = orEsborrany(id).filter((k) => demo.linies.some((l) => l.id === k));
@@ -80,8 +81,8 @@ function orMunta() {
     el("div", { class: "or-panes" },
       el("section", { class: "or-sheet" }, el("div", { class: "work-col or-col" },
         el("h1", { class: "title or-title", text: d.titol }),
-        prose(d.enunciat, "course or-enunciat"),
-        d.avis ? math(el("p", { class: "or-ajuda", text: d.avis })) : null,
+        orCites(prose(d.enunciat, "course or-enunciat")),
+        d.avis ? orCites(math(el("p", { class: "or-ajuda", text: d.avis }))) : null,
         el("h2", { id: "or-t-demo", text: "La teva demostració" }),
         demo,
         el("div", { id: "or-final" }))),
@@ -98,6 +99,7 @@ function orDiu(text) {
   setTimeout(() => { node.textContent = text; }, 60);
 }
 
+const orCites = (node) => linkCitations(node, OR.demo.apunts.tema);
 const orFeta = () => OR.resultat?.resultat === "completa";
 const orText = (clau) => OR.demo.linies.find((l) => l.id === clau).text;
 const orFiles = () => [...document.querySelectorAll("#or-demo .or-linia")];
@@ -125,7 +127,7 @@ function orLinia(clau, i) {
   const li = el("li", { class: "or-linia", "data-linia": clau, tabindex: "-1" },
     el("div", { class: "or-num" }, i < bones ? icona("ok") : null, i < bones ? el("span", { class: "sr", text: "Bé." }) : null,
       el("span", { "aria-hidden": "true", text: String(i + 1) })),
-    math(el("div", { class: "or-text course", text: orText(clau) })));
+    orCites(math(el("div", { class: "or-text course", text: orText(clau) }))));
   if (!orFeta()) {
     orArrossegable(li, clau);
     li.append(el("div", { class: "or-eines" },
@@ -136,7 +138,7 @@ function orLinia(clau, i) {
   }
   if (r?.posicio === i) {
     li.classList.add("or-falla");
-    li.append(el("div", { class: "or-nota", id: "or-nota", tabindex: "-1" }, verdicte("bad", OR_FALLES[r.resultat]), math(el("p", { text: r.avis }))));
+    li.append(el("div", { class: "or-nota", id: "or-nota", tabindex: "-1" }, verdicte("bad", OR_FALLES[r.resultat]), orCites(math(el("p", { text: r.avis })))));
   }
   return li;
 }
@@ -332,9 +334,11 @@ function orAcabaComprova(text) {
 function orTancament() {
   const { demo, resultat } = OR;
   desaAcabat(orClau(demo.id));
+  resultatReservat = null;
   const torna = el("button", { type: "button", class: "btn", text: "Torna a començar" });
   torna.addEventListener("click", () => {
     Object.assign(OR, { ordre: [], resultat: null });
+    resultatReservat = demo.apunts.id;
     desaEsborrany(orClau(demo.id), "");
     orMunta();
     $("#or-tria button").focus({ preventScroll: true });
@@ -360,14 +364,14 @@ function orPregunta(demo, pregunta, i) {
     radio.addEventListener("change", () => { comprova.disabled = false; sortida.replaceChildren(); });
     return el("label", { class: "or-opcio" }, radio, math(el("span", { class: "course", text })));
   });
-  const bloc = el("fieldset", { class: "or-pregunta" }, math(el("legend", { class: "course", text: pregunta.text })), ...opcions, comprova, sortida);
+  const bloc = orCites(el("fieldset", { class: "or-pregunta" }, math(el("legend", { class: "course", text: pregunta.text })), ...opcions, comprova, sortida));
   comprova.addEventListener("click", async () => {
     const triada = () => Number(bloc.querySelector("input:checked").value), opcio = triada();
     sortida.replaceChildren(el("span", { class: "muted", text: "Comprovant…" }));
     try {
       const r = await api(`/api/ordena/${demo.id}/preguntes/${i}`, { method: "POST", body: JSON.stringify({ opcio }) });
       if (triada() !== opcio) return;  // another option since: this answer is not about it
-      sortida.replaceChildren(r.correcta ? verdicte("ok", "Correcte") : verdicte("bad", "No"), ...(r.ajuda ? [math(el("p", { text: r.ajuda }))] : []));
+      sortida.replaceChildren(r.correcta ? verdicte("ok", "Correcte") : verdicte("bad", "No"), ...(r.ajuda ? [orCites(math(el("p", { text: r.ajuda })))] : []));
     } catch (err) {
       sortida.replaceChildren(el("p", { class: "error-text", text: err.message }));
     }

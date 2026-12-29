@@ -3,15 +3,17 @@
 /* The study dock: the plot of the exercise and the notes, beside the work (the tutor, Troba l'error, Cert o fals). It is
    built on createDock() (dock.js) and shares el(), math(), api(), getTeoria(), theoryCard() and resultatTeoria() with app.js.
 
-   One at a time, in `estudi`: openTheory() and the citations of the notes open in it; on the pages without one, in a dialog.
+   One at a time, in `estudi`: openTheory() and the citations (cites.js) open in it; on the pages without one, in a dialog.
    Nothing here answers the exercise. While the work is not finished the plot is mounted with reveal: "work" (visual.js),
-   and `reservat` is a result of the notes that is itself the answer key: it is neither listed nor linked. */
+   and `reservat` is a result of the notes that is itself the answer key: while it is `resultatReservat` (cites.js) it is neither
+   listed nor linked. */
 
 let estudi = null;
 
 function tancaEstudi() {
   estudi?.destroy();
   estudi = null;
+  resultatReservat = null;
 }
 
 function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDelTreball = null, mapa = null, tabs = [], accions = null }) {
@@ -23,7 +25,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
   let llista = null;    // the box of the cards, once the tab «Teoria» has been opened
   let index = null;
   let revela = false;
-  let reservat = clauDelTreball;
+  resultatReservat = clauDelTreball;
   let posaReservat = null;  // puts the row of the result under review in the index on screen, or takes it away
   const cartes = teoria.map((it) => ({ clau: it.id, node: cartaTeoria(it, teoria.length === 1) }));
 
@@ -79,7 +81,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
       const k = files.findIndex((f) => f.id === clauDelTreball);
       if (k < 0) return;
       const { row } = files[k];
-      if (reservat) { row.open = false; row.remove(); }
+      if (resultatReservat) { row.open = false; row.remove(); }
       else if (!row.isConnected) (k ? files[k - 1].row : cap).after(row);
       filtra();
     };
@@ -114,7 +116,6 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
 
   return {
     dock,
-    get reservat() { return reservat; },
     // The buttons of the bar of the work: on screen while the dock is closed (style.css); then its tabs take over.
     botons: () => [visual ? botoEstudi("grafic", "Visualitza") : null,
       botoEstudi("teoria", teoria.length ? `Teoria (${teoria.length})` : "Teoria"),
@@ -133,7 +134,7 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
     },
     mostra(cites) {
       // Cited results go first and open; the others stay below, closed. The result under review does not open.
-      const items = cites.filter((it) => it.id !== reservat);
+      const items = cites.filter((it) => it.id !== resultatReservat);
       if (!items.length) return;
       const nous = items.map((it) => ({ clau: it.id, node: cartaTeoria(it, true) }));
       const claus = new Set(nous.map((c) => c.clau));
@@ -149,9 +150,9 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
       revela = si;
       grafic?.api.set({ reveal: si ? "ask" : "work" });
       if (!clauDelTreball) return;
-      reservat = si ? null : clauDelTreball;
-      if (!si && cartes.some((c) => c.clau === reservat)) {
-        cartes.splice(0, cartes.length, ...cartes.filter((c) => c.clau !== reservat));
+      resultatReservat = si ? null : clauDelTreball;
+      if (!si && cartes.some((c) => c.clau === resultatReservat)) {
+        cartes.splice(0, cartes.length, ...cartes.filter((c) => c.clau !== resultatReservat));
         pintaCartes();
       }
       posaReservat?.();
@@ -165,12 +166,12 @@ function muntaEstudi({ host, tema, visual = null, teoria = [], reservat: clauDel
   };
 }
 
-/* ---------- citations of the notes ---------- */
+/* ---------- the cards ---------- */
 
 function cartaTeoria(it, open = false) {
-  // A result as a card: whole if the server already sent it, or an entry of the index, read when it opens.
+  // A result as a card: whole if the server already sent it, or an entry of the index, read when it opens (an exercise too).
   if (it.enunciat != null) return theoryCard(it, open);
-  const body = el("div", { class: "theory-body", "data-cites": it.tema });
+  const body = el("div", { class: "theory-body" });
   const d = el("details", { class: "theory-card" },
     el("summary", {}, el("span", { class: "theory-label", text: it.etiqueta }),
       it.nom ? math(el("span", { class: "theory-name", text: ` ${it.nom}` })) : null), body);
@@ -178,13 +179,3 @@ function cartaTeoria(it, open = false) {
   d.open = open;
   return d;
 }
-
-// A citation opens its result beside the work. With Ctrl, the middle button or no JavaScript it is still a link to the PDF.
-document.addEventListener("click", (e) => {
-  const a = e.target.closest?.("a.cita");
-  if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  const it = Object.values(cache.teoria?.byKey || {}).find((x) => x.id === a.dataset.id);
-  if (!it) return;
-  e.preventDefault();
-  openTheory(it.etiqueta, [it]);
-});

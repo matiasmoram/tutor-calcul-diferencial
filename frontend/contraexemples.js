@@ -4,8 +4,8 @@
    (paths, a radial bound, a direction). Every verdict comes from sympy on the server; no model is called.
    A challenge is a workspace: the sheet with the statement and the properties, and beside it the plot of the f being
    written (mountVisual of visual.js), with the paths, the direction or the bound drawn as they are typed.
-   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), linkCitations(), etiquetaDificultat() and acabat() with
-   app.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
+   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), etiquetaDificultat() and acabat() with app.js,
+   linkCitations() with cites.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
 
 const CE_ESTATS = {
   ok: ["ok", "Demostrat", ""],
@@ -98,7 +98,7 @@ async function viewContraexemple(id) {
   ceTanca();
   const hash = location.hash;
   $("#view-contraexemples").replaceChildren(carregant());
-  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureTeoriaIndex(), getCeReptes()]);
+  const [repte] = await Promise.all([api(`/api/contraexemples/${id}`), ensureCites(), getCeReptes()]);
   if (location.hash !== hash) return;  // a slower load must not replace the challenge opened since
   crumbs([["Inici", "#/"], ["Contraexemples", "#/contraexemples"], [repte.titol.replace(/\$([^$]*)\$/g, "$1"), null]]);
   CE.repte = repte;
@@ -184,11 +184,6 @@ function ceCertificate(prop) {
   return body;
 }
 
-function ceNotes(r, node) {
-  // Citations of the notes in a text become links to the PDF page (app.js).
-  return linkCitations(node, r.tema);
-}
-
 function ceTheoryChips(items, prefix = "") {
   if (!items?.length) return null;
   return el("div", { class: "ce-teoria" },
@@ -217,7 +212,7 @@ function ceVerdict(v, prop) {
   if (!v || v.funcio_invalida) return null;
   const seguent = ceSeguent(v, prop);
   return el("div", { class: "ce-verdict" },
-    ceNotes(CE.repte, math(el("span", { class: "ce-detail", text: v.detall }))),
+    linkCitations(math(el("span", { class: "ce-detail", text: v.detall })), CE.repte.tema),
     seguent ? math(el("span", { class: "ce-detail ce-seguent", text: seguent })) : null,
     ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(ceTeoriaNova(prop), "Repassa:"),
     v.calculs.length ? el("details", { class: "ce-calculs" },
@@ -281,7 +276,7 @@ function ceRender() {
 
   const comprova = el("button", { type: "button", class: "btn", id: "ce-comprova", text: "Comprova" });
   comprova.addEventListener("click", ceComprova);
-  const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), ceNotes(r, math(el("p", { text: r.pista }))));
+  const pista = el("details", { class: "ce-more" }, el("summary", { text: "Pista" }), math(el("p", { text: r.pista })));
   const ajuda = el("details", { class: "ce-more ce-ajuda" }, el("summary", { text: "Com s'escriu i com es comprova" }), el("ul", {}, ...CE_AJUDA.map((s) => math(el("li", { text: s })))));
 
   root.replaceChildren(el("section", { class: "work-sheet ce-sheet" },
@@ -289,7 +284,7 @@ function ceRender() {
       el("div", { class: "work-col ce-col" },
         el("header", { class: "ce-head" },
           el("div", { class: "ce-title-row" }, math(el("h1", { class: "title ce-title", text: r.titol })), el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) })),
-          ceNotes(r, math(el("p", { class: "ce-enunciat course", text: r.enunciat }))),
+          math(el("p", { class: "ce-enunciat course", text: r.enunciat })),
           ceTheoryChips(r.teoria, "Teoria:")),
         el("section", { class: "ce-form" }, funcio, ceLectura(() => [["f(x,y)", CE.entrada.funcio, ["x", "y"]]], funcio),
           el("p", { class: "ce-error", id: "ce-error", role: "alert" }), el("div", { id: "ce-invalida" }), ajuda),
@@ -305,6 +300,7 @@ function ceRender() {
   root.querySelectorAll("input").forEach((n) => n.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); ceComprova(); }
   }));
+  linkCitations(root, r.tema);  // before the results, which are linked as they are written
   cePinta();
   ceDock(root);
 }
@@ -441,7 +437,7 @@ function ceExemple(ex, superat) {
     el("summary", { text: superat ? "Una solució" : "Una solució (professorat)" }),
     math(el("p", { class: "ce-lectura", text: `$f(x,y)=${tex(ex.funcio, ["x", "y"])}$ si $(x,y)\\neq(0,0)$, i $f(0,0)=${tex(ex.valor, [])}$.` })),
     certs.length ? el("ul", { class: "ce-help" }, ...certs) : null,
-    ceNotes(CE.repte, math(el("p", { text: ex.explicacio }))),
+    linkCitations(math(el("p", { text: ex.explicacio })), CE.repte.tema),
     ceTheoryChips(ex.teoria_reservada, "Exemple semblant:"));
 }
 

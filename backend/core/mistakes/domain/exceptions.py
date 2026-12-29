@@ -115,6 +115,18 @@ class MistakePartAlreadyGradedException(MistakesException):
         self.part = part
 
 
+class NoHintsLeftException(MistakesException):
+    def __init__(self) -> None:
+        super().__init__("Ja has demanat totes les pistes d'aquesta part.", 409)
+
+
+class HintUnavailableException(MistakesException):
+    """No new hint could be written and the student already has the stored one. Nothing is recorded: they can ask again."""
+
+    def __init__(self) -> None:
+        super().__init__("Ara mateix no surt cap pista nova. Torna-ho a provar d'aquí a una estona.", 503)
+
+
 class MistakePartsUnavailableException(MistakesException):
     """A source that cannot be split into at least 2 parts, so it has no step-by-step document."""
 

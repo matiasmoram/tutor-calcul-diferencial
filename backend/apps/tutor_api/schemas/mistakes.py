@@ -28,6 +28,7 @@ from core.mistakes.domain.entities.parted_mistake_exercise import (
     PartText,
     PartToReview,
 )
+from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_source import ProblemSource
@@ -55,6 +56,13 @@ class GradingRequest(BaseModel):
             check_text(a.id)
             check_text(a.comment)
         return annotations
+
+
+class HintRequest(GradingRequest):
+    """The student's work as it is, not submitted. A press with nothing marked nor written is a request too."""
+
+    anotacions: list[Annotation] = Field(default=[], max_length=40)
+    missatge: StudentText = Field(default="", max_length=500)
 
 
 class MistakeDocumentResponse(BaseModel):
@@ -202,6 +210,15 @@ class PartHintResponse(BaseModel):
     pista: str
 
 
+class ShownHintResponse(BaseModel):
+    missatge: str  # what the student wrote when they asked
+    pista: str
+
+    @classmethod
+    def from_entity(cls, hint: AskedHint) -> "ShownHintResponse":
+        return cls(missatge=hint.message, pista=hint.text)
+
+
 class PartScoreResponse(BaseModel):
     part: int
     nota: int
@@ -291,7 +308,7 @@ class ResumedMistakeSessionResponse(BaseModel):
     anotacions: list[Annotation]  # Document sencer
     resultat: MistakeGradingResponse | None  # Document sencer
     parts: list[ReviewedPartResponse]  # Pas a pas
-    pistes: dict[int, str]  # Pas a pas
+    pistes: dict[int, list[ShownHintResponse]]  # Pas a pas, by part
 
     @classmethod
     def from_entity(cls, resumed: ResumedMistakeSession) -> "ResumedMistakeSessionResponse":
@@ -302,7 +319,7 @@ class ResumedMistakeSessionResponse(BaseModel):
             anotacions=whole.annotations if whole else [],
             resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
             parts=[ReviewedPartResponse.from_entity(p) for p in resumed.reviewed_parts],
-            pistes=resumed.hints,
+            pistes={part: [ShownHintResponse.from_entity(h) for h in hints] for part, hints in resumed.hints.items()},
         )
 
 

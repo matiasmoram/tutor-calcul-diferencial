@@ -2,7 +2,7 @@
 
 from contextlib import AbstractAsyncContextManager
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Body, Depends, Query
 
 from apps.tutor_api.dependencies import (
     AppState,
@@ -10,6 +10,7 @@ from apps.tutor_api.dependencies import (
     domain_errors,
     ensure_api_key,
     generation_use,
+    get_asked_hints,
     get_config,
     get_course,
     get_llm,
@@ -21,6 +22,7 @@ from apps.tutor_api.dependencies import (
 )
 from apps.tutor_api.schemas.mistakes import (
     GradingRequest,
+    HintRequest,
     MistakeGradingResponse,
     MistakeSessionResponse,
     NewMistakeSessionRequest,
@@ -38,11 +40,13 @@ from core.mistakes.application.mistake_exercise_provider import MistakeExerciseP
 from core.mistakes.application.mistake_session_resumer import MistakeSessionResumer
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
 from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader
-from core.mistakes.application.part_hint_revealer import PartHintRevealer
+from core.mistakes.application.part_hint_giver import PartHintGiver, PartHintGiverInput
 from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
 from core.mistakes.domain.exceptions import MistakeSessionNotFoundException
+from core.mistakes.domain.repository import AskedHintRepository
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.infra.llm_annotation_grader import LLMAnnotationGrader
+from core.mistakes.infra.llm_hint_writer import LLMHintWriter
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
 from core.mistakes.infra.llm_mistake_verifier import LLMMistakeVerifier
@@ -95,10 +99,12 @@ def _get_starter(
 
 
 def _get_resumer(
-    course: Course = Depends(get_course), sessions: SQLModelSessionProvider = Depends(get_session_provider)
+    course: Course = Depends(get_course),
+    sessions: SQLModelSessionProvider = Depends(get_session_provider),
+    hints: AskedHintRepository = Depends(get_asked_hints),
 ) -> MistakeSessionResumer:
     return MistakeSessionResumer(
-        course, SQLModelMistakeSessionRepository(sessions), SQLModelMistakeExerciseRepository(sessions)
+        course, SQLModelMistakeSessionRepository(sessions), SQLModelMistakeExerciseRepository(sessions), hints
     )
 
 
@@ -134,9 +140,19 @@ def _get_part_grader(
     )
 
 
-def _get_part_hints(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> PartHintRevealer:
-    return PartHintRevealer(
-        SQLModelMistakeSessionRepository(sessions), SQLModelMistakeExerciseRepository(sessions), SystemClock()
+def _get_hint_giver(
+    sessions: SQLModelSessionProvider = Depends(get_session_provider),
+    hints: AskedHintRepository = Depends(get_asked_hints),
+    llm: LLMClient = Depends(get_llm),
+    use: AbstractAsyncContextManager[None] = Depends(answer_use),
+) -> PartHintGiver:
+    return PartHintGiver(
+        SQLModelMistakeSessionRepository(sessions),
+        SQLModelMistakeExerciseRepository(sessions),
+        hints,
+        LLMHintWriter(llm),
+        SystemClock(),
+        use,
     )
 
 
@@ -221,18 +237,26 @@ async def grade_annotations(
     return MistakeGradingResponse.from_entity(outcome)
 
 
-@router.post("/api/errades/sessions/{session_id}/parts/{part}/pista")
-async def reveal_part_hint(
+@router.post("/api/errades/sessions/{session_id}/parts/{part}/pista", dependencies=[Depends(model_rate_limited)])
+async def give_part_hint(
     session_id: str,
     part: int,
-    hints: PartHintRevealer = Depends(_get_part_hints),
+    body: HintRequest = Body(default_factory=HintRequest),
+    giver: PartHintGiver = Depends(_get_hint_giver),
     requester: SessionOwner | None = Depends(session_owner),
 ) -> PartHintResponse:
-    """Per parts: the hint of the part under review, recorded once; that part then scores x0.85."""
-    sid = _session_id(session_id)
-    with domain_errors("La pista"):
-        revealed = await hints.reveal(sid, part, requester)
-    return PartHintResponse(pista=revealed.hint)
+    """Per parts: a hint on the part under review, about the work sent; that part then scores x0.85, however many hints
+    it takes. Without a model, or with the day spent, the student gets the stored hint: a missing key is no error here."""
+    hint = await giver.give(
+        PartHintGiverInput(
+            session_id=_session_id(session_id),
+            part=part,
+            marks=body.anotacions,
+            message=body.missatge,
+            requester=requester,
+        )
+    )
+    return PartHintResponse(pista=hint.text)
 
 
 @router.post("/api/errades/sessions/{session_id}/parts/{part}/correccio", dependencies=[Depends(model_rate_limited)])

@@ -232,3 +232,17 @@ def grading_schema(annotation_ids: list[str], mistake_ids: list[str]) -> JsonObj
             "resum": _FOR_STUDENT,
         },
     }
+
+
+def hint_schema() -> JsonObject:
+    """In the order they are written: what the hint is about and what it cannot say, before the hint."""
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["lectura", "delaten", "pista"],
+        "properties": {
+            "lectura": {"type": "string"},
+            "delaten": {"type": "array", "items": {"type": "string"}},
+            "pista": {"type": "string"},
+        },
+    }

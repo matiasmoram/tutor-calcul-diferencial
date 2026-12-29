@@ -4,6 +4,7 @@ from core.mistakes.domain.entities.gradable_text import GradableText
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan
 from core.mistakes.domain.values.difficulty import Difficulty
+from core.mistakes.domain.values.hint_brief import HintBrief, HintDraft, RejectedHint
 from core.mistakes.domain.values.llm_outputs import (
     CorruptionDraft,
     GenerationDraft,
@@ -86,6 +87,12 @@ class AnnotationGrader(Protocol):
         self, source: MistakeSource, text: GradableText, annotations: list[LocatedAnnotation]
     ) -> tuple[GraderReport, ModelUsage]:
         """Which candidate error each annotation describes and how good the student's reason is."""
+        ...
+
+
+class HintWriter(Protocol):
+    async def write(self, brief: HintBrief, rejected: RejectedHint | None) -> HintDraft:
+        """A hint for the student's present work. `rejected`: the previous draft and why it could not be shown."""
         ...
 
 

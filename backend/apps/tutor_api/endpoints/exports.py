@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 from fastapi.exceptions import RequestValidationError
 from loguru import logger
 
-from apps.tutor_api.dependencies import export_rate_limited, get_session_provider
+from apps.tutor_api.dependencies import export_rate_limited, get_asked_hints, get_session_provider
 from apps.tutor_api.periods import requested_period
 from apps.tutor_api.schemas.exports import (
     ExportedMistakeSession,
@@ -14,6 +14,7 @@ from apps.tutor_api.schemas.exports import (
     ExportPage,
 )
 from core.mistakes.application.mistake_session_exporter import MistakeSessionExporter
+from core.mistakes.domain.repository import AskedHintRepository
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeSessionRepository
 from core.quizzes.application.quiz_session_exporter import QuizSessionExporter
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizSessionRepository
@@ -30,8 +31,11 @@ def _get_tutor(sessions: SQLModelSessionProvider = Depends(get_session_provider)
     return SessionExporter(SQLModelTutorSessionRepository(sessions))
 
 
-def _get_mistakes(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> MistakeSessionExporter:
-    return MistakeSessionExporter(SQLModelMistakeSessionRepository(sessions))
+def _get_mistakes(
+    sessions: SQLModelSessionProvider = Depends(get_session_provider),
+    hints: AskedHintRepository = Depends(get_asked_hints),
+) -> MistakeSessionExporter:
+    return MistakeSessionExporter(SQLModelMistakeSessionRepository(sessions), hints)
 
 
 def _get_quizzes(sessions: SQLModelSessionProvider = Depends(get_session_provider)) -> QuizSessionExporter:

@@ -104,7 +104,7 @@ Two further rules are conventions:
 - The port is `LLMClient.structured(stage, request)` (`core/shared/llm/client.py`). A request has a system prompt, a
   user prompt, an optional JSON schema (none means plain text, returned as `{"text": ...}`), an optional image, and an
   optional static `context` sent first so providers can cache it.
-- `Stage` enumerates the 13 stages. `stage_configs()` resolves each stage's model, effort and token cap from the
+- `Stage` enumerates the 14 stages. `stage_configs()` resolves each stage's model, effort and token cap from the
   provider defaults and the `TUTOR_MODEL_<STAGE>` / `TUTOR_EFFORT_<STAGE>` overrides.
 - The server stacks `RetryingLLMClient(LoggedLLMClient(provider client))`. The logging layer writes every call,
   failures included, to `llm_calls`, attributed to the session and turn set by the use case's `call_scope`; a failure

@@ -15,6 +15,7 @@ code, not a legal opinion, and ends with what is not decided.
 | Conversations with the tutor: the student's text, the replies, what each stage decided | `tutor_sessions`, `tutor_turns` | The service itself, and its review |
 | What a photo said, as text. **The photo is not kept** | `transcriptions` | The student checks it before sending it |
 | Annotations, answers, justifications and their grading | `mistake_*`, `quiz_*` | The service itself, and its review |
+| Each hint of Troba l'error, with what the student had marked and written when they asked, sent or not in the end | `mistake_asked_hints` | To show it again after a reload, not to repeat it, and its review |
 | Every call to a model: stage, model, tokens, time, the raw answer | `llm_calls` | Cost, failures and audit. The prompts only with `TUTOR_LOG_PROMPTS=1` |
 
 The daily limits per student ([access.md](access.md#how-much-a-student-may-use-in-a-day)) store nothing more: they count
@@ -51,6 +52,7 @@ student unless a provider repeats it in an error.
 | Diagnosis, reply, guard | The exercise and its solution sheet, the notes, and the conversation |
 | Transcription | The photo, and the statement of the exercise |
 | Grading of Troba l'error | The document, and what the student marked and wrote |
+| Hints of Troba l'error | The document, what the student has marked and written so far, and the hints they already have |
 | Grading of Cert o fals | The statements and their solutions, and the student's answers |
 | Generation and verification of content | Course content only, nothing of any student |
 

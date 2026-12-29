@@ -1,6 +1,6 @@
 import pytest
 
-from core.shared.math.sympy_checks import MathCheck, Side, evaluate_one
+from core.shared.math.sympy_checks import InvalidExpression, MathCheck, Side, evaluate_one, parse
 from tests.core.shared.math.builders import ITERATED, check
 
 
@@ -52,6 +52,22 @@ def test_a_limit_from_one_side(side: Side, limit: str) -> None:
 def test_a_variable_outside_the_course_is_named() -> None:
     result = evaluate_one(check("limit", "x*z", "0", variable="t0"))
     assert result.status == "indeterminat" and "variable no vàlida «t0»" in result.detail
+
+
+@pytest.mark.parametrize("text", ["x,y", "sin", "()", "Max"])
+def test_what_is_not_an_expression_is_refused(text: str) -> None:
+    with pytest.raises(InvalidExpression, match="no és una fórmula"):
+        parse(text)
+
+
+def test_a_line_break_is_a_space() -> None:
+    assert parse("x+\ny") == parse("x+y")
+    with pytest.raises(InvalidExpression):
+        parse("x\ny")
+
+
+def test_nothing_is_computed_in_an_unevaluated_formula() -> None:
+    assert parse("floor(7/2)", evaluate=False).args and parse("Max(1,2)", evaluate=False).args
 
 
 def test_unknown_kind_is_undecided_not_an_error() -> None:

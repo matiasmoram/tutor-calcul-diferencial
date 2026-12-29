@@ -8,7 +8,8 @@
 
    The server decides what there is to say (core/connections): it comes with the reply that corrects or closes something, so
    the page has nothing to show before time. What is already done in this tab only the page knows (acabat() in app.js), and
-   it leaves it out. Shares el(), math() and theoryButton() with app.js, nomMapa() with mapa.js, and
+   it leaves it out. Shares el(), math() and theoryButton() with app.js, nomMapa() with mapa.js, ceDraftKey() with
+   contraexemples.js, and
    entradaCitada(), linkCitations(), nomExercici() and llegeixUnCop() with cites.js. */
 
 /* ---------- words ---------- */
@@ -71,8 +72,10 @@ function titolDelPas({ activitat, id, motiu, titol }, it) {
 /* ---------- what is done ---------- */
 
 const PASSOS_MAX = 2;
-// The mark of a finished work: of an exercise, its id, as the tutor keeps it.
-const clauFeta = (activitat, id) => (activitat === "exercicis" ? id : `${activitat}/${id}`);
+function clauFeta(activitat, id) {
+  // The mark of a finished work: of an exercise and of a challenge, the one that their pages keep.
+  return { exercicis: id, contraexemples: ceDraftKey(id) }[activitat] || `${activitat}/${id}`;
+}
 
 function triaPassos(passos, fet) {
   // The first ones that are not done, each to a different activity: [{ activitat, id… }].

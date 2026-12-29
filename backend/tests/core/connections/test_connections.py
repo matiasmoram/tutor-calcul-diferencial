@@ -109,11 +109,12 @@ def test_after_a_quiz_what_was_failed_goes_first() -> None:
     assert _first(connections.after_quiz("quiz", "tema-5", [])) == [("exercicis", "tema-5", "tema")]
 
 
-def test_after_a_challenge_its_result_and_another_challenge() -> None:
+def test_after_a_challenge_its_result_and_the_exercises_but_not_another_challenge() -> None:
+    """The bar of the page already has «Repte següent»."""
     connections = _connections((), ("T5.6",), (), (CHALLENGE, OTHER_CHALLENGE))
-    assert _first(connections.after_challenge(CHALLENGE.id)) == [
+    assert _first(connections.after_challenge(CHALLENGE.id), 9) == [
         ("afirmacions", "T5.6", "mateix_resultat"),
-        ("contraexemples", OTHER_CHALLENGE.id, "mateix_resultat"),
+        ("exercicis", "tema-5", "tema"),
     ]
 
 
@@ -132,7 +133,7 @@ def test_a_challenge_solved_by_what_was_just_read_is_not_a_step() -> None:
     after_quiz = connections.after_quiz("quiz", "T5.6", [SCHWARZ])
     assert _first(after_quiz, 1) == [("contraexemples", OTHER_CHALLENGE.id, "ha_fallat")]
     assert after_quiz.solved == [CHALLENGE.id]  # and the page leaves it out from now on
-    assert "contraexemples" not in {s.activity for s in connections.after_challenge(CHALLENGE.id).steps}
+    assert connections.after_challenge(CHALLENGE.id).solved == [OTHER_CHALLENGE.id]
 
 
 def test_a_challenge_left_out_does_not_take_the_turn_of_its_result() -> None:

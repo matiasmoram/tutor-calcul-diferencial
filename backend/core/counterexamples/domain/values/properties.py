@@ -16,6 +16,8 @@ PropertyKind = Literal[
     "rectes_mateix_limit",
     "rectes_limit_f0",
     "iterats_iguals",
+    "iterats_diferents",
+    "algun_iterat_no_existeix",
     "limit_no_existeix",
     "discontinua",
     "continua",
@@ -36,6 +38,7 @@ PropertyKind = Literal[
     "maxim_condicionat",
     "no_extrem_condicionat",
     "no_extrem_lliure",
+    "hessiana_semidefinida",
     "hessiana_f_positiva",
     "hessiana_lagrange_nulla",
     "hessiana_lagrange_indefinida",
@@ -76,6 +79,18 @@ PROPERTIES: Mapping[PropertyKind, PropertyInfo] = {
         PropertyInfo(
             kind="iterats_iguals",
             label="Els dos límits iterats a l'origen existeixen i coincideixen",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="iterats_diferents",
+            label="Els dos límits iterats a l'origen existeixen i són diferents",
+            certificate="cap",
+            help="",
+        ),
+        PropertyInfo(
+            kind="algun_iterat_no_existeix",
+            label="Algun dels dos límits iterats a l'origen no existeix",
             certificate="cap",
             help="",
         ),
@@ -206,6 +221,12 @@ PROPERTIES: Mapping[PropertyKind, PropertyInfo] = {
             label="L'origen no és un extrem local de $f$ a $\\mathbb{R}^2$",
             certificate="camins",
             help="Dona dos camins $(x(t),y(t))\\to(0,0)$ quan $t\\to0^+$: un on $f>f(0,0)$ i un altre on $f<f(0,0)$.",
+        ),
+        PropertyInfo(
+            kind="hessiana_semidefinida",
+            label="$q_{Hf(0,0)}(u)\\ge0$ per a tot $u\\in\\mathbb{R}^2$",
+            certificate="cap",
+            help="",
         ),
         PropertyInfo(
             kind="hessiana_f_positiva",

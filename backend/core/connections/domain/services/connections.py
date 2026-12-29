@@ -73,18 +73,13 @@ class Connections:
         return self._onward(quiz_id, steps, same, self._in_problems(item))
 
     def after_challenge(self, challenge_id: str) -> Onward:
-        """The result it puts to the test in another activity, and other challenges about the same."""
+        """The result it puts to the test in another activity, or the exercises of its topic. The next challenge is already
+        in the bar of the page."""
         done = next(c for c in self._material.challenges if c.id == challenge_id)
-        others = [
-            NextStep(activity="contraexemples", id=c.id, reason="mateix_resultat", item=i, title=c.title)
-            for i in reversed(done.items)  # the result, after the definitions
-            for c in self._unsolved(challenge_id, i)
-            if c.id != challenge_id
-        ]
         return self._onward(
             challenge_id,
+            # The result, after the definitions in `items`, goes first.
             self._by_turns(challenge_id, reversed(done.items), "mateix_resultat", ("afirmacions", "errades", "ordena")),
-            others,
             [NextStep(activity="exercicis", id=f"tema-{done.topic}", reason="tema")],
         )
 

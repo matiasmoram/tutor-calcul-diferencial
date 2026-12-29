@@ -265,8 +265,7 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .ce-items { list-style: none; margin: 0; padding: 0; display: grid; }
 .ce-item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); min-height: 44px; padding: var(--s2) var(--s3); margin: 0 calc(-1 * var(--s3)); border-radius: var(--r-control); font-weight: 500; }
 .ce-item:hover { background: var(--tint); text-decoration: none; }
-.ce-item-dif { flex: none; color: var(--ink-2); font-weight: 400; font-size: var(--fs-14); white-space: nowrap; }
-.ce-foot { margin-top: var(--s6); color: var(--ink-2); font-size: var(--fs-14); }
+.ce-item-dif { flex: none; display: flex; gap: var(--s4); align-items: baseline; color: var(--ink-2); font-weight: 400; font-size: var(--fs-14); white-space: nowrap; }
 .ce-work { flex: 1; min-height: 0; }
 .ce-sheet { grid-template-rows: minmax(0, 1fr) auto; }
 .ce-scroll, .ce-bar { scrollbar-gutter: stable; scrollbar-width: thin; }
@@ -277,45 +276,74 @@ a.quiz-source .quiz-source-label, h2 a .quiz-source-name { color: var(--blue); }
 .ce-enunciat { margin-top: var(--s3); max-width: var(--measure); }
 .ce-help { margin: 0; color: var(--ink-2); font-size: var(--fs-14); }
 .ce-form { margin: var(--s5) 0 var(--s4); display: grid; gap: var(--s2); }
-.ce-funcio, .ce-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+/* f by cases, as on the blackboard: the name, the brace and a line for each case. */
+.ce-funcio { display: grid; grid-template-columns: auto 10px minmax(0, 1fr); align-items: center; column-gap: var(--s2); }
+.ce-clau { width: 10px; height: 100%; fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.ce-clau path { vector-effect: non-scaling-stroke; }
+.ce-casos { display: grid; gap: var(--s2); padding: var(--s1) 0; }
+.ce-cas, .ce-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+.ce-cas > .ce-field:has(.wide) { flex: 0 1 26rem; }
+.ce-quan { white-space: nowrap; }
 .ce-field { display: inline-flex; align-items: center; gap: var(--s2); }
 .ce-label { white-space: nowrap; }
+.ce-label:empty { display: none; }
 .ce-input { width: 12rem; }
 .ce-input.wide { width: min(26rem, 100%); }
 .ce-input.short { width: 5rem; }
 .ce-input.mid { width: 7rem; }
+.ce-buit :is(.vz-bar, .vz-ctl, .vz-actions, .vz-note) { visibility: hidden; }  /* nothing drawn: nothing to use, and the plot does not jump */
+.ce-buit .vz.stale .vz-read { visibility: hidden; }  /* it is about the last formula that could be read */
+.ce-work .vz.compact { grid-template-rows: minmax(0, 1fr) auto auto; }
+.ce-work .vz-main { order: -1; }  /* a formula not finished yet says so under the plot, which stays where it is */
+.ce-work .vz-bar { min-height: calc(var(--hit) + 2px); }
 .ce-error { margin: 0; color: var(--red); font-size: var(--fs-14); }
 .ce-error:empty { display: none; }
 .ce-more > summary { width: max-content; align-items: center; min-height: var(--hit); color: var(--blue); }
 .ce-more p { margin: var(--s1) 0 var(--s2); }
-.ce-sintaxi p { color: var(--ink-2); font-size: var(--fs-14); max-width: var(--measure); }
-.ce-props { display: grid; gap: var(--s5); margin: var(--s4) 0; }
-.ce-prop { display: grid; gap: var(--s2); }
-.ce-prop-head { display: grid; grid-template-columns: 2em minmax(0, 1fr); align-items: first baseline; margin-left: -2em; }
+.ce-ajuda ul { list-style: disc; display: grid; gap: var(--s1); margin: var(--s1) 0 var(--s2); padding-left: var(--s5); color: var(--ink-2); font-size: var(--fs-14); max-width: var(--measure); }
+.ce-lectura { color: var(--ink-2); font-size: var(--fs-14); overflow: auto hidden; }
+.ce-lectura:empty { display: none; }
+.ce-input[aria-invalid] { border-color: var(--red); }
+.ce-invalida { margin: 0; font-size: var(--fs-14); max-width: var(--measure); }
+.ce-seguent { color: var(--ink-2); }
+.ce-props { display: grid; margin: var(--s4) 0; }
+.ce-prop { display: grid; gap: var(--s2); padding: var(--s3) 0; border-top: var(--bw) solid var(--rule); }
+.ce-prop:last-child { border-bottom: var(--bw) solid var(--rule); }
+.ce-prop-head { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; align-items: first baseline; margin-left: -2em; }
+.ce-estat { padding-left: var(--s4); }
 .ce-num { font: 600 var(--fs-18) var(--font-course); color: var(--ink); }
-.ce-prop-label { font-weight: 500; }
+.ce-prop-label { margin: 0; font: 500 var(--fs-16)/var(--lh-ui) var(--font-ui); }
+.ce-resultat:empty { display: none; }
 .ce-cert, .ce-paths { display: grid; gap: var(--s2); }
-.ce-row-label { flex: 1 0 100%; color: var(--ink-2); font-size: var(--fs-14); }
-.ce-paths .ce-row { gap: var(--s1) var(--s4); }
-.ce-paths .ce-field { flex: 1 1 11rem; }
+.ce-row-label { flex: 0 0 10rem; color: var(--ink-2); font-size: var(--fs-14); }
+.ce-paths .ce-row { flex-wrap: nowrap; gap: var(--s1); }
+.ce-paths .ce-field { flex: 1 1 0; min-width: 0; gap: var(--s1); }
 .ce-paths .ce-input { flex: 1; width: 0; min-width: 0; }
-.ce-verdict { display: grid; gap: var(--s1); padding-top: var(--s2); border-top: var(--bw) solid var(--rule); }
+.ce-verdict { display: grid; gap: var(--s1); }
 .ce-prop.wrong .ce-num { color: var(--red); }
 .ce-detail { font-size: var(--fs-14); line-height: 1.5; overflow: auto hidden; }
 .ce-calculs > summary { width: max-content; font-size: var(--fs-14); color: var(--ink-2); }
 .ce-calculs > div { font-size: var(--fs-14); padding: 2px 0 2px var(--s3); overflow: auto hidden; }
-.ce-resum { margin: var(--s4) 0; font-weight: 500; }
-.ce-resum.ok { color: var(--green); }
-.ce-resum.bad { color: var(--red); }
+.ce-resum { margin: var(--s4) 0; font-weight: 500; color: var(--green); }
 .ce-bar { overflow: hidden; border-top: var(--bw) solid var(--rule); background: var(--sheet); padding: var(--s3) 0; }
 .ce-bar-in { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
+.ce-bar-in > [aria-disabled="true"] { background: var(--tint-2); border-color: transparent; color: var(--ink-2); cursor: default; }
 .ce-status { flex: 1; min-width: 0; color: var(--ink-2); }
 .ce-dock-tools { margin-left: auto; }
 .ce-work.dock-open .ce-dock-tools { display: none; }
 @media (max-width: 900px) { .ce-work.dock-open .ce-dock-tools { display: block; } }
+@media (min-width: 901px) { .ce-work .vz-stage { min-height: clamp(260px, 44dvh, 420px); } }
 @media (max-width: 640px) {
+  .ce-status { order: -1; flex: 1 0 100%; }
+  .ce-bar-in { gap: var(--s1) var(--s2); }
+  .ce-bar-in .btn { padding: 0 var(--s3); }
   .ce-input { width: 9rem; }
-  .ce-prop-head { margin-left: 0; }
+  .ce-funcio { grid-template-columns: 10px minmax(0, 1fr); }
+  .ce-funcio > .ce-label { grid-column: 1 / -1; }
+  .ce-prop-head { margin-left: 0; grid-template-columns: 2em minmax(0, 1fr); }
+  .ce-estat { grid-column: 2; padding: var(--s1) 0 0; }
+  .ce-paths .ce-row { flex-wrap: wrap; }
+  .ce-row-label { flex: 1 0 100%; }
 }
 
 /* ---------- Ordena la demostració (ordena.js): list, and a workspace with the proof and the lines to choose from ---------- */

@@ -9,6 +9,8 @@ teoria_propietats:
   rectes_mateix_limit: [T2.6, T2.10]
   rectes_limit_f0: [T2.10, T2.14]
   iterats_iguals: [T2.12]
+  iterats_diferents: [T2.12]
+  algun_iterat_no_existeix: [T2.12]
   limit_no_existeix: [T2.6, T2.10]
   discontinua: [T2.14, T2.10]
   continua: [T2.14, T2.6]
@@ -29,6 +31,7 @@ teoria_propietats:
   maxim_condicionat: [T6.12]
   no_extrem_condicionat: [T6.12]
   no_extrem_lliure: [T5.21, T5.25]
+  hessiana_semidefinida: [T5.27, T5.32]
   hessiana_f_positiva: [T5.32, T6.10]
   hessiana_lagrange_nulla: [T6.16, T6.19]
   hessiana_lagrange_indefinida: [T6.16, T6.19]
@@ -63,10 +66,10 @@ reptes:
   propietats: [iterats_iguals, limit_no_existeix]
   teoria: [T2.6, T2.12]
   posa_a_prova: T2.12
-  teoria_reservada: []
+  teoria_reservada: [T2.13]
   dificultat: facil
   pista: |
-    La Proposició 12 del Tema 2 diu que, si el límit doble existeix, els iterats hi coincideixen; el recíproc no diu res. Els límits iterats només miren els eixos. Quina funció val 0 sobre els eixos però una altra cosa sobre la diagonal?
+    La Proposició 12 del Tema 2 diu que, si el límit doble existeix, els iterats hi coincideixen; el recíproc no diu res. En un límit iterat es fixa $x\ne0$, es fa $y\to0$ i només després $x\to0$ (i a l'inrevés): compten els valors a prop dels eixos, no els de sobre. Quina funció tendeix a 0 en acostar-se a cada eix, lluny de l'origen, però val una altra cosa sobre la diagonal?
   exemple:
     funcio: x*y/(x**2+y**2)
     valor: "0"
@@ -74,7 +77,45 @@ reptes:
       limit_no_existeix:
         camins: [{x: t, y: t}, {x: t, y: "0"}]
   explicacio: |
-    Sobre els eixos $f=0$, així que els iterats valen 0. Sobre $y=x$, $f=\frac12$: el límit doble no existeix.
+    Per a $x\ne0$ fix, $\lim_{y\to0}\dfrac{xy}{x^2+y^2}=\dfrac{0}{x^2}=0$, i el mateix per a $y\ne0$ fix quan $x\to0$: els dos iterats valen 0. Sobre $y=x$, $f=\frac12$: el límit doble no existeix.
+
+- id: iterats-diferents
+  tema: 2
+  titol: Dos límits iterats, dos valors
+  enunciat: |
+    Troba una funció $f$ tal que els dos límits iterats a l'origen existeixin, però siguin diferents.
+  propietats: [iterats_diferents]
+  teoria: [T2.12]
+  teoria_reservada: []
+  dificultat: facil
+  pista: |
+    Per la Proposició 12 del Tema 2, una funció així no pot tenir límit a l'origen. Fer primer $y\to0$ vol dir acostar-se a l'eix $x$ per un punt amb $x\ne0$ fix, i fer primer $x\to0$, acostar-se a l'eix $y$. Busca un quocient que tendeixi a una constant en acostar-se a cada eix, amb constants diferents.
+  exemple:
+    funcio: (x**2-y**2)/(x**2+y**2)
+    valor: "0"
+    certificats: {}
+  explicacio: |
+    Per a $x\ne0$, $\lim_{y\to0}f(x,y)=\dfrac{x^2}{x^2}=1$, i per a $y\ne0$, $\lim_{x\to0}f(x,y)=\dfrac{-y^2}{y^2}=-1$. Els iterats valen $1$ i $-1$: l'ordre importa, i per tant el límit de $f$ a l'origen no existeix.
+
+- id: limit-sense-iterats
+  tema: 2
+  titol: Té límit, però li falta un iterat
+  enunciat: |
+    Troba una funció $f$ contínua a l'origen tal que algun dels dos límits iterats a l'origen no existeixi.
+  propietats: [continua, algun_iterat_no_existeix]
+  teoria: [T2.12, T2.14]
+  teoria_reservada: []
+  dificultat: normal
+  pista: |
+    La Proposició 12 del Tema 2 suposa que els límits interiors existeixen: que $f$ tingui límit a l'origen no ho garanteix. Fixa un $x\ne0$ i mira què hauria de fer $f$ quan $y\to0$ perquè el límit interior no existís. Després pensa com aconseguir que aquest mal comportament es faci cada cop més petit a mesura que $x\to0$.
+  exemple:
+    funcio: x*sign(y)
+    valor: "0"
+    certificats:
+      continua:
+        fita: r
+  explicacio: |
+    $|f(x,y)|\le|x|\le r\to0$, així que $f$ és contínua a l'origen. Però, si fixem $x\ne0$, $f(x,y)$ tendeix a $x$ quan $y\to0^+$ i a $-x$ quan $y\to0^-$: $\lim_{y\to0}f(x,y)$ no existeix, i l'iterat $\lim_{x\to0}\lim_{y\to0}f(x,y)$ tampoc.
 
 - id: parcials-sense-continuitat
   tema: 3
@@ -167,7 +208,7 @@ reptes:
   teoria_reservada: [T3.19]
   dificultat: dificil
   pista: |
-    El Teorema 18 del Tema 3 dona una condició suficient (parcials contínues), no necessària. Multiplica una oscil·lació, com $\sin\left(\frac{1}{r}\right)$, per un factor que s'anul·li prou de pressa perquè $f$ sigui diferenciable, però no tan de pressa que la derivada deixi d'oscil·lar.
+    El Teorema 18 del Tema 3 dona una condició suficient (parcials contínues), no necessària. Una funció pot ser tan petita a prop de l'origen que hi sigui diferenciable i, alhora, pujar i baixar tan de pressa que el seu pendent no s'estabilitzi. Compara la mida que ha de tenir $f$ amb la que ha de tenir la seva derivada.
   exemple:
     funcio: (x**2+y**2)*sin(1/sqrt(x**2+y**2))
     valor: "0"
@@ -191,7 +232,7 @@ reptes:
   teoria_reservada: [T5.5]
   dificultat: dificil
   pista: |
-    Pel Teorema 6 del Tema 5 (Schwarz), les derivades creuades de $f$ no poden ser contínues a l'origen. Prova $f=xy\,g(x,y)$ amb $g$ acotada que valgui $1$ sobre l'eix $x$ i $-1$ sobre l'eix $y$.
+    Pel Teorema 6 del Tema 5 (Schwarz), les derivades creuades de $f$ no poden ser contínues a l'origen. Prova $f=xy\,g(x,y)$ amb $g$ acotada que tendeixi a $1$ quan $y\to0$ amb $x\ne0$ fix, i a $-1$ quan $x\to0$ amb $y\ne0$ fix.
   exemple:
     funcio: x*y*(x**2-y**2)/(x**2+y**2)
     valor: "0"
@@ -229,7 +270,7 @@ reptes:
   teoria_reservada: [T3.15]
   dificultat: facil
   pista: |
-    Pensa en $|x|$ en una variable: contínua, amb un "pic" a l'origen.
+    Per la Definició 2 del Tema 3, $\partial_x f(0,0)$ és la derivada a $0$ de la funció d'una variable $x\mapsto f(x,0)$. Recorda quines gràfiques d'una variable són contínues però no tenen recta tangent en un punt.
   exemple:
     funcio: Abs(x)+y**2
     valor: "0"
@@ -281,7 +322,7 @@ reptes:
       no_diferenciable:
         camins: [{x: t, y: "t**2"}]
   explicacio: |
-    Sobre cada recta $f(hv)/h\to0$, així que totes les direccionals són 0 i lineals en $v$. Però sobre $y=x^2$ el residu $\dfrac{f(x,x^2)}{\sqrt{x^2+x^4}}\to\dfrac12\ne0$: la candidata a diferencial (la nul·la) no serveix.
+    Sobre cada recta $f(hv)/h\to0$, així que totes les direccionals són 0 i lineals en $v$. Però sobre $y=x^2$ el residu $\dfrac{f(x,x^2)}{\sqrt{x^2+x^4}}=\dfrac{x}{2\sqrt{x^2+x^4}}$ tendeix a $\dfrac12$ quan $x\to0^+$ i a $-\dfrac12$ quan $x\to0^-$, no a $0$: la candidata a diferencial (la nul·la) no serveix.
 
 - id: schwarz-diferenciable
   tema: 5
@@ -303,6 +344,46 @@ reptes:
         fita: r
   explicacio: |
     $|f|\le r^2/2$, així que $f$ és diferenciable amb diferencial nul·la. Però $D_yD_xf(0,0)=-1\ne1=D_xD_yf(0,0)$ (és l'Exemple 5 del Tema 5): les derivades segones no són contínues a l'origen.
+
+- id: critic-no-extrem
+  tema: 5
+  titol: Punt crític que no és extrem
+  enunciat: |
+    Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)=(0,0)$ que no tingui cap extrem local a l'origen.
+  propietats: [classe_c2, gradient_nul, no_extrem_lliure]
+  teoria: [T5.21, T5.22, T5.23]
+  teoria_reservada: [T5.24]
+  dificultat: facil
+  pista: |
+    La Proposició 23 del Tema 5 dona una condició necessària, no suficient. Fes que $f$ creixi en una direcció i decreixi en una altra, sense termes de grau 1.
+  exemple:
+    funcio: x**2 - y**2
+    valor: "0"
+    certificats:
+      no_extrem_lliure:
+        camins: [{x: t, y: "0"}, {x: "0", y: t}]
+  explicacio: |
+    $\nabla f(x,y)=(2x,-2y)$ s'anul·la a l'origen. Però $f(t,0)=t^2>0$ i $f(0,t)=-t^2<0$ per a $t\ne0$: tan a prop de l'origen com es vulgui hi ha valors més grans i més petits que $f(0,0)=0$. És un punt de sella.
+
+- id: hessiana-semidefinida
+  tema: 5
+  titol: Hessiana sense valors negatius, però no és mínim
+  enunciat: |
+    Troba una funció $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^2$ amb $\nabla f(0,0)=(0,0)$ i $q_{Hf(0,0)}(u)\ge0$ per a tot $u$, però que no tingui cap extrem local a l'origen.
+  propietats: [classe_c2, gradient_nul, hessiana_semidefinida, no_extrem_lliure]
+  teoria: [T5.32, T5.33, T5.34]
+  teoria_reservada: []
+  dificultat: normal
+  pista: |
+    El Teorema 33 del Tema 5 necessita $q_{Hf(0,0)}$ definida positiva. Si $q_{Hf(0,0)}(u)=0$ per a algun $u\ne0$, en aquella direcció la hessiana no decideix: afegeix-hi un terme de grau més gran que 2 perquè $f$ hi prengui valors negatius.
+  exemple:
+    funcio: x**2 - y**4
+    valor: "0"
+    certificats:
+      no_extrem_lliure:
+        camins: [{x: t, y: "0"}, {x: "0", y: t}]
+  explicacio: |
+    $Hf(0,0)=\begin{pmatrix}2&0\\0&0\end{pmatrix}$ i $q_{Hf(0,0)}(a,b)=2a^2\ge0$. Però $f(0,t)=-t^4<0<t^2=f(t,0)$ per a $t\ne0$. És un dels recíprocs falsos de l'Observació 34 del Tema 5.
 
 - id: extrem-amb-gradient
   tema: 6

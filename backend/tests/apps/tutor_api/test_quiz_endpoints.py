@@ -144,7 +144,7 @@ def test_only_a_wrong_answer_says_what_it_breaks(api: TestClient) -> None:
     graded = api.post(url, json={"respostes": answers}).json()
     assert graded["contradiu"] == {"a1": {"id": "T2.12", "com": "reciproc"}}
     steps = graded["seguir"]["passos"]
-    assert (steps[0]["activitat"], steps[0]["id"], steps[0]["motiu"]) == ("errades", "T2.12", "ha_fallat")
+    assert (steps[0]["resultat"], steps[0]["motiu"]) == ("T2.12", "ha_fallat")
     # The quiz has printed xy/(x²+y²), which passes this challenge.
     assert "iterats-enganyosos" in graded["seguir"]["resolts"]
     assert "iterats-enganyosos" not in {s["id"] for s in steps}

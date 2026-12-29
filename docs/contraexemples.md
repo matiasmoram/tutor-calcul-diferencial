@@ -169,9 +169,10 @@ example through the checker, so a challenge whose own example does not pass fail
 Two things rest on its verdicts, besides the tests of the authored examples:
 
 - `contraexemples/ja_resolts.json`: which challenges are solved by the functions that quizzes, documents, exercises, proofs and
-  other challenges print, so that «I ara?» does not send there who has just read the answer. Nothing notices by itself that
+  other challenges print, so that «I ara?» does not send there who has just read the answer, and «Repte
+  següent» leaves it for the end. Nothing notices by itself that
   the checker has changed. After any change in `domain/services/deciders/` run
-  `uv run python scripts/find_shown_solutions.py --tot` (some twenty minutes with the checker of December 2026) and look at the
+  `uv run python scripts/find_shown_solutions.py --tot` (some three minutes) and look at the
   diff: one line per function, so it says which verdicts are new. A stricter checker only leaves out fewer challenges; one
   that accepts more, without this, would offer a challenge already solved.
 - After changing or adding a challenge, the same script without `--tot`: it notices by the properties asked for.

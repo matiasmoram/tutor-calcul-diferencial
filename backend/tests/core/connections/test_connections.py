@@ -10,7 +10,7 @@ COURSE = authored_course()
 COURSE_MAP = CourseMap(COURSE, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE))
 SCHWARZ, WEIERSTRASS = TheoryItemId("T5.6"), TheoryItemId("T2.23")
 CHALLENGE = Piece(id="schwarz-trencat", title="Creuades diferents", topic=3, items=[TheoryItemId("T3.31"), SCHWARZ])
-OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", topic=3, items=[TheoryItemId("T3.8"), SCHWARZ])
+OTHER_CHALLENGE = Piece(id="schwarz-diferenciable", title="Una altra", topic=5, items=[TheoryItemId("T3.8"), SCHWARZ])
 PROOF = Piece(id="weierstrass", title="El màxim", topic=2, items=[WEIERSTRASS])
 OTHER_PROOF = Piece(id="weierstrass-minim", title="El mínim", topic=2, items=[WEIERSTRASS])
 # What these tests finish, that shows no solution of a challenge.
@@ -114,7 +114,7 @@ def test_after_a_challenge_its_result_and_the_exercises_but_not_another_challeng
     connections = _connections((), ("T5.6",), (), (CHALLENGE, OTHER_CHALLENGE))
     assert _first(connections.after_challenge(CHALLENGE.id), 9) == [
         ("afirmacions", "T5.6", "mateix_resultat"),
-        ("exercicis", "tema-5", "tema"),
+        ("exercicis", "tema-3", "tema"),
     ]
 
 

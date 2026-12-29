@@ -7,7 +7,7 @@ backend/generats/ (it only decides the new functions):
 
     uv run python scripts/find_shown_solutions.py
 
-After changing the checker (core/counterexamples/domain/services/deciders), all of them again, some twenty minutes:
+After changing the checker (core/counterexamples/domain/services/deciders), all of them again, some three minutes:
 
     uv run python scripts/find_shown_solutions.py --tot
 """

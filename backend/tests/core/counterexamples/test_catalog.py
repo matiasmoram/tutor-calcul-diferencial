@@ -34,10 +34,19 @@ def test_a_missing_item_fails_the_check() -> None:
 
 def test_a_missing_item_of_a_challenge_fails_the_check() -> None:
     catalog = authored_challenges()
-    spec = next(iter(catalog.specs.values())).model_copy(update={"theory": ["T9.99"]})
+    spec = next(iter(catalog.specs.values())).model_copy(update={"theory": ["T9.99"], "tested": None})
     broken = SpecCatalog(specs={**catalog.specs, spec.id: spec}, property_theory=catalog.property_theory)
     with pytest.raises(InvalidSpecContentException, match=r"T9.99"):
         broken.check_theory(authored_course().theory)
+
+
+def test_a_challenge_puts_to_the_test_one_result_of_its_theory() -> None:
+    catalog, theory = authored_challenges(), authored_course().theory
+    assert all(theory[s.tested].is_result for s in catalog.specs.values() if s.tested)
+    spec = next(iter(catalog.specs.values())).model_copy(update={"tested": "T5.6"})
+    broken = SpecCatalog(specs={**catalog.specs, spec.id: spec}, property_theory=catalog.property_theory)
+    with pytest.raises(InvalidSpecContentException, match=r"T5\.6"):
+        broken.check_theory(theory)
 
 
 def test_a_property_without_its_definition_in_the_notes_fails_the_check() -> None:

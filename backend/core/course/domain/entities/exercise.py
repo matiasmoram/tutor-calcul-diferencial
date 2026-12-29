@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from core.course.domain.exceptions import UnknownStepException
 from core.course.domain.values.theory_ref import TheoryRef
-from core.shared.domain.ids import ExerciseId, ProblemSheetId
+from core.shared.domain.ids import ExerciseId, ProblemSheetId, TheoryItemId
 from core.shared.math.sympy_checks import MathCheck
 
 ExerciseKind = Literal["calcul", "teoric"]
@@ -148,6 +148,10 @@ class Exercise(BaseModel):
         """Every theory reference of the sheet, in order, without duplicates."""
         refs = [*self.theory, *(r for s in self.steps for r in s.theory), *self.reserved_theory]
         return list(dict.fromkeys(refs))
+
+    def uses(self, item: TheoryItemId) -> bool:
+        """Whether a step of its solution rests on the item."""
+        return any(r.item_id == item for s in self.steps for r in s.theory)
 
     def statement_md(self) -> str:
         """Statement as prose with $...$ math, whatever the source format; includes the shared preamble."""

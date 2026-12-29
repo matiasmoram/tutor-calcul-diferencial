@@ -17,6 +17,7 @@ from apps.tutor_api.body_limit import BodySizeLimit
 from apps.tutor_api.dependencies import AppState
 from apps.tutor_api.endpoints import access as access_endpoints
 from apps.tutor_api.endpoints import config as config_endpoints
+from apps.tutor_api.endpoints import connections as connection_endpoints
 from apps.tutor_api.endpoints import counterexamples as counterexample_endpoints
 from apps.tutor_api.endpoints import course as course_endpoints
 from apps.tutor_api.endpoints import exports as export_endpoints
@@ -28,6 +29,7 @@ from apps.tutor_api.endpoints import tutoring as tutoring_endpoints
 from apps.tutor_api.rate_limiter import RateLimiter
 from core.access.application.allowance_keeper import AllowanceKeeper
 from core.access.domain.exceptions import AllowanceSpentException, AnswersSpentException, GenerationsSpentException
+from core.connections.infra.authored_files import BROKEN_FILE, SHOWN_FILE, load_broken_results, load_shown_solutions
 from core.counterexamples.domain.entities.spec import SpecCatalog
 from core.counterexamples.infra.pool_property_checker import PoolPropertyChecker, VerdictCache
 from core.counterexamples.infra.yaml_spec_source import YamlSpecSource
@@ -183,6 +185,8 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         # The course is read-only authored content shipped in the image: loaded from the YAML on every start, so a
         # deploy with edited sheets serves them at once (the database holds only what the app produces).
         course = YamlCourseSource(BACKEND_DIR / "exercicis", BACKEND_DIR / "teoria").load()
+        broken_results = load_broken_results(BACKEND_DIR / BROKEN_FILE)
+        broken_results.check(course)
         counterexamples = YamlSpecSource(BACKEND_DIR / "contraexemples" / "reptes.yaml").load()
         counterexamples.check_theory(course.theory)  # a challenge citing a missing item fails the start-up
         proofs = YamlProofSource(BACKEND_DIR / "demostracions").load()
@@ -200,6 +204,8 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
             course=course,
             course_map=CourseMap(course, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE)),
             notions=load_notions(BACKEND_DIR / "graf" / NOTIONS_FILE),
+            broken_results=broken_results,
+            shown_solutions=load_shown_solutions(BACKEND_DIR / SHOWN_FILE),
             llm=RetryingLLMClient(logged),
             limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE),
             global_limiter=RateLimiter(cfg.MODEL_REQUESTS_PER_MINUTE_GLOBAL),
@@ -254,6 +260,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         quiz_endpoints,
         counterexample_endpoints,
         proof_endpoints,
+        connection_endpoints,
         export_endpoints,
         statistics_endpoints,
     ):

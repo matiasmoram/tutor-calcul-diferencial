@@ -109,10 +109,10 @@ class AnswersGrader:
             raise ConcurrentQuizGradingException(session_id)
         return session.submission.result
 
-    async def cited_theory(self, session_id: SessionId, requester: SessionOwner | None = None) -> set[str]:
-        """Items of the notes the session's solutions cite (shown with the grading)."""
+    async def quiz_of(self, session_id: SessionId, requester: SessionOwner | None = None) -> Quiz:
+        """With its answers: only for who has it graded."""
         session = await self._owned(session_id, requester)
-        return (await self._quizzes.get(session.quiz_id)).cited_theory()
+        return await self._quizzes.get(session.quiz_id)
 
     async def grade_answers(
         self, source: QuizSource, quiz: Quiz, answers: Sequence[Answer], hints: Collection[str]

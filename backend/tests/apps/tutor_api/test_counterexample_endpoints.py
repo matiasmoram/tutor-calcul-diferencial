@@ -36,8 +36,16 @@ def test_the_example_is_revealed_only_after_passing(student: TestClient) -> None
     assert good["superat"] and good["rigoros"] and good["exemple"]["explicacio"]
     assert [it["id"] for it in good["exemple"]["teoria_reservada"]] == ["T3.6"]
     assert [v["estat"] for v in good["veredictes"]] == ["ok", "ok"] and good["veredictes"][1]["calculs"]
+    onward = good["seguir"]
+    assert onward["passos"] and not {s["id"] for s in onward["passos"]} & set(onward["resolts"])
+    assert "iterats-enganyosos" in onward["resolts"]  # the function of the example passes it too
     bad = student.post(f"{SPEC}/comprova", json=BAD).json()
-    assert not bad["superat"] and bad["exemple"] is None and bad["veredictes"][1]["estat"] == "indeterminat"
+    assert (
+        not bad["superat"]
+        and bad["exemple"] is None
+        and bad["seguir"] is None
+        and bad["veredictes"][1]["estat"] == "indeterminat"
+    )
 
 
 def test_unreadable_input_is_a_422_with_the_reason(student: TestClient) -> None:

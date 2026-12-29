@@ -66,7 +66,14 @@ def test_a_reloaded_page_finds_the_conversation_and_nothing_more(
     scripted_llm.then(Stage.REPLY, {"text": "Bé. Mira la Proposició 10 del Tema 2: i ara?"}).then(Stage.GUARD, OK)
     url = f"/api/sessions/{opened['session_id']}"
     answer = api.post(f"{url}/missatges", json={"text": "per les rectes surt 0"}).json()
-    progress = {"fets": [done.title], "total": 1 + len(pending), "tancat": False, "teoria": []}
+    progress = {
+        "fets": [done.title],
+        "total": 1 + len(pending),
+        "tancat": False,
+        "teoria": [],
+        "repassa": [],
+        "seguir": None,
+    }
     assert answer["progres"] == progress
     resumed = api.get(url).json()
     past = {"alumne": "per les rectes surt 0"} | {k: answer[k] for k in ("missatge", "referencies", "trace")}
@@ -100,6 +107,30 @@ def test_a_closed_exercise_says_what_its_solution_rests_on_also_after_a_reload(
     assert progress["tancat"] and progress["teoria"]
     assert api.get(url).json()["sessio"]["progres"] == progress
     assert api.get(f"/api/sessions/{_start(api)}").json()["sessio"]["progres"]["teoria"] == []
+
+
+def test_what_the_mistakes_broke_and_where_to_go_next_wait_for_the_end(
+    api: TestClient, scripted_llm: ScriptedLLMClient
+) -> None:
+    steps = authored_course().exercise("t5-11").step_ids
+    url = f"/api/sessions/{_start(api, 't5-11')}"
+    wrong = diagnosis_json("t5-11", errors_detectats=["oblida_punt_critic"], nivell_desorientacio="en_cami")
+    solved = diagnosis_json(
+        "t5-11", dict.fromkeys(steps, "completat"), resultat_proposat="correcte", resultat_justificat=True
+    )
+    for diagnosed in (wrong, *[solved] * len(steps)):  # a step is accepted per message
+        scripted_llm.then(Stage.DIAGNOSIS, diagnosed).then(Stage.REPLY, {"text": "Mira-ho bé."}).then(Stage.GUARD, OK)
+    open_ = api.post(f"{url}/missatges", json={"text": "la hessiana és definida, és un mínim"}).json()["progres"]
+    assert not open_["tancat"] and open_["repassa"] == [] and open_["seguir"] is None
+    for _ in steps:
+        closed = api.post(f"{url}/missatges", json={"text": "és crític, però la hessiana és indefinida"}).json()[
+            "progres"
+        ]
+    assert closed["tancat"]
+    [broken] = closed["repassa"]
+    assert broken["id"] == "T5.33" and broken["pregunta"].startswith("El criteri de la hessiana té una hipòtesi")
+    assert {"activitat": "afirmacions", "id": "T5.33"}.items() <= closed["seguir"]["passos"][0].items()
+    assert api.get(url).json()["sessio"]["progres"] == closed
 
 
 def test_a_page_reloaded_during_a_turn_knows_it_is_running(api: TestClient) -> None:

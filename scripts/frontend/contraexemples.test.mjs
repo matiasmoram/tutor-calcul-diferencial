@@ -85,6 +85,20 @@ test("any edit withdraws everything the check said", () => {
   assert.match(status.textContent, /torna a comprovar/);
 });
 
+test("the next challenge is one that is not passed, best if its solution has not been on screen", () => {
+  page();
+  CE.reptes = ["w", "x", "y", "z"].map((id) => ({ id }));
+  const passats = new Set(), vistos = new Set(["y"]);
+  globalThis.acabat = (clau) => passats.has(clau);
+  globalThis.pasFet = ({ id }) => vistos.has(id);
+  const seguent = () => globalThis.ceSeguentRepte()?.id;
+  assert.equal(seguent(), "z");
+  passats.add("ce:z").add("ce:w");
+  assert.equal(seguent(), "y");  // the only one left
+  passats.add("ce:y");
+  assert.equal(seguent(), undefined);
+});
+
 test("a check that arrives once the student has left is not shown, but a pass counts", async () => {
   page();
   let answer;

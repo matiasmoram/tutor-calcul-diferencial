@@ -105,7 +105,7 @@ GRADING_JSON = (
     + '],"resum":"Has encertat 1 de 4 veredictes, 0 amb la justificació completa. '
     + 'Hi ha 1 justificació ben encaminada a la qual falta algun pas. Repassa: c.",'
     '"crida":{"model":"scripted","latency_ms":1,"input_tokens":10,"output_tokens":2,"cached_tokens":0},'
-    '"teoria":{"T2.12":{item}}}'
+    '"teoria":{"T2.12":{item}},"contradiu":{},'  # nobody has read this quiz: it is not known what it breaks
 )
 
 
@@ -122,6 +122,29 @@ def test_the_grading_json_is_pinned(api: TestClient, scripted_llm: ScriptedLLMCl
     student_check = check("igualtat", "y", "x", variable="", point="") | {"cita_alumne": "sobre $y=x$"}
     scripted_llm.then(Stage.QUIZ_EXTRACTION, transcriber(a1=[student_check]))
     answers = [{"id": "a1", "veredicte": "fals", "justificacio": "sobre $y=x$"}]
+    ungraded = api.get(f"/api/afirmacions/sessions/{sid}").text
+    assert '"resultat":null' in ungraded and "contradiu" not in ungraded and "seguir" not in ungraded
     r = api.post(f"/api/afirmacions/sessions/{sid}/correccio", json={"respostes": answers})
     item = TheoryItemResponse.from_entity(authored_course().theory_item("T2.12")).model_dump()
-    assert r.text == GRADING_JSON.replace("{item}", json.dumps(item, ensure_ascii=False, separators=(",", ":")))
+    pinned = GRADING_JSON.replace("{item}", json.dumps(item, ensure_ascii=False, separators=(",", ":")))
+    assert r.text.startswith(pinned)
+    assert set(json.loads(r.text)) - set(json.loads(pinned[:-1] + "}")) == {"seguir"}
+
+
+def test_only_a_wrong_answer_says_what_it_breaks(api: TestClient) -> None:
+    """The quiz on T2.12: a1 is a converse and a4 lacks a hypothesis."""
+    ready = "bbcb1e14bc89"
+    sid = api.post("/api/afirmacions/sessions", json={"font": "T2.12", "dificultat": "facil"}).json()
+    assert sid["questionari"]["id"] == ready
+    answers = [
+        {"id": "a1", "veredicte": "cert", "justificacio": ""},
+        {"id": "a4", "veredicte": "fals", "justificacio": ""},  # right, with no reason: not a failure
+    ]
+    url = f"/api/afirmacions/sessions/{sid['session_id']}/correccio"
+    graded = api.post(url, json={"respostes": answers}).json()
+    assert graded["contradiu"] == {"a1": {"id": "T2.12", "com": "reciproc"}}
+    steps = graded["seguir"]["passos"]
+    assert (steps[0]["resultat"], steps[0]["motiu"]) == ("T2.12", "ha_fallat")
+    # The quiz has printed xy/(x²+y²), which passes this challenge.
+    assert "iterats-enganyosos" in graded["seguir"]["resolts"]
+    assert "iterats-enganyosos" not in {s["id"] for s in steps}

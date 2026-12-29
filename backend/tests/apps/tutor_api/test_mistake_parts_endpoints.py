@@ -1,5 +1,6 @@
 """The per-parts ("Pas a pas") HTTP contract read by frontend/errades.js."""
 
+import json
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -118,7 +119,7 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
         assert api.post(f"{url}/{clean_or_missing}/correccio", json={"anotacions": []}).status_code == 404
 
     first = api.post(f"{url}/2/correccio", json={"anotacions": [_on(0)]}).json()
-    assert set(first) == GRADING_KEYS | {"part", "correcte", "seguent", "final"}
+    assert set(first) == GRADING_KEYS | {"part", "correcte", "teoria", "seguent", "final"}
     assert first["part"] == 2 and first["nota"] == 100 and first["trobats"] == 1 and first["total"] == 1
     assert first["errors"] == [DOC.mistakes[0].model_dump(mode="json")]
     assert first["anotacions"] == [
@@ -139,12 +140,23 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
         "fragments": DOC.parts[2].flawed_fragments,
         "anteriors": [],
     }
-    assert first["final"] is None
+    assert first["final"] is None  # and with it where to go next: the solution has not been read whole
+    assert (
+        "seguir" not in json.dumps(first) and first["teoria"] == []
+    )  # a slip with an inequality: no theory explains it
 
     # "No el trobo": nothing marked, no model call, 0 for the part, and the session's result.
     last = api.post(f"{url}/3/correccio", json={"anotacions": []}).json()
     assert last["nota"] == 0 and last["errors"] == [DOC.mistakes[1].model_dump(mode="json")]
     assert last["seguent"] is None and scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
+    onward = last["final"].pop("seguir")
+    assert onward["passos"][0] == {
+        "activitat": "exercicis",
+        "id": "t2-4c",
+        "motiu": "fes_lo",
+        "resultat": None,
+        "titol": "",
+    }
     assert last["final"] == {
         "nota": 50,
         "trobats": 1,
@@ -156,7 +168,9 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
 
     # A graded part is graded once: a resubmission gets the stored result.
     again = api.post(f"{url}/2/correccio", json={"anotacions": []}).json()
-    assert again | {"final": None, "seguent": first["seguent"]} == first and again["final"] == last["final"]
+    assert again | {"final": None, "seguent": first["seguent"]} == first and again["final"] == last["final"] | {
+        "seguir": onward
+    }
     assert again["seguent"] is None
     assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
 

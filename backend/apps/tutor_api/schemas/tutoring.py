@@ -1,7 +1,9 @@
 from pydantic import BaseModel, Field
 
+from apps.tutor_api.schemas.connections import BrokenResultResponse, OnwardResponse
 from apps.tutor_api.schemas.course import ExerciseResponse, SheetSummaryResponse, TheoryItemResponse
 from apps.tutor_api.schemas.student_text import StudentText
+from core.connections.application.exercise_closer import Closing
 from core.course.domain.entities.exercise import Exercise
 from core.tutoring.application.opened_session import OpenedSession
 from core.tutoring.application.photo_transcriber import TranscriptionResult
@@ -34,19 +36,30 @@ class StepLabelResponse(BaseModel):
 
 
 class ProgressResponse(BaseModel):
-    """How far the student is. Only the steps already done are named: a pending title can give the strategy away. The items of
-    the notes that the solution uses, for the same reason, only once the exercise is closed."""
+    """How far the student is. Only the steps already done are named: a pending title can give the strategy away. For the
+    same reason the items of the notes that the solution uses, what the student's mistakes broke and where to go next are
+    empty until the exercise is closed."""
 
     fets: list[str]
     total: int
     tancat: bool
     teoria: list[str]
+    repassa: list[BrokenResultResponse]
+    seguir: OnwardResponse | None
 
     @classmethod
-    def of(cls, ex: Exercise, state: SessionState) -> "ProgressResponse":
+    def of(cls, ex: Exercise, state: SessionState, closing: Closing | None = None) -> "ProgressResponse":
+        """`closing`: of a closed session."""
         done = [s.title for s in ex.steps if s.id in state.completed]
         used = dict.fromkeys(r.item_id for s in ex.steps for r in s.theory) if state.closed else ()
-        return cls(fets=done, total=len(ex.steps), tancat=state.closed, teoria=list(used))
+        return cls(
+            fets=done,
+            total=len(ex.steps),
+            tancat=state.closed,
+            teoria=list(used),
+            repassa=[BrokenResultResponse.from_entity(b) for b in closing.broken] if closing else [],
+            seguir=OnwardResponse.from_entity(closing.onward) if closing else None,
+        )
 
 
 class SheetTheoryResponse(BaseModel):
@@ -71,13 +84,13 @@ class SessionResponse(BaseModel):
     teoria_fitxa: list[SheetTheoryResponse] | None = None
 
     @classmethod
-    def from_entity(cls, opened: OpenedSession, professor: bool) -> "SessionResponse":
+    def from_entity(cls, opened: OpenedSession, professor: bool, closing: Closing | None = None) -> "SessionResponse":
         out = cls(
             session_id=opened.session.id,
             exercici=ExerciseResponse.from_entity(opened.exercise),
             llista=SheetSummaryResponse.from_entity(opened.sheet),
             teoria=[TheoryItemResponse.from_entity(it) for it in opened.background_theory],
-            progres=ProgressResponse.of(opened.exercise, opened.session.state),
+            progres=ProgressResponse.of(opened.exercise, opened.session.state, closing),
         )
         if professor:
             ex = opened.exercise
@@ -129,11 +142,11 @@ class TurnResponse(BaseModel):
     trace: dict[str, object]
 
     @classmethod
-    def from_entity(cls, result: TurnResult, professor: bool) -> "TurnResponse":
+    def from_entity(cls, result: TurnResult, professor: bool, closing: Closing | None) -> "TurnResponse":
         return cls(
             missatge=result.message,
             referencies=[TheoryItemResponse.from_entity(it) for it in result.references],
-            progres=ProgressResponse.of(result.exercise, result.trace.state),
+            progres=ProgressResponse.of(result.exercise, result.trace.state, closing),
             trace=_trace(result.trace, professor),
         )
 
@@ -160,9 +173,9 @@ class ResumedSessionResponse(BaseModel):
     en_curs: bool  # the tutor is still answering the last message, which is not in `torns` yet
 
     @classmethod
-    def from_entity(cls, resumed: ResumedSession, professor: bool) -> "ResumedSessionResponse":
+    def from_entity(cls, resumed: ResumedSession, professor: bool, closing: Closing | None) -> "ResumedSessionResponse":
         return cls(
-            sessio=SessionResponse.from_entity(resumed.opened, professor),
+            sessio=SessionResponse.from_entity(resumed.opened, professor, closing),
             torns=[PastTurnResponse.from_entity(t, professor) for t in resumed.turns],
             en_curs=resumed.answering,
         )

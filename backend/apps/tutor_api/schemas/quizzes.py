@@ -1,7 +1,8 @@
-from collections.abc import Iterable
+from collections.abc import Mapping
 
 from pydantic import BaseModel, Field, field_validator
 
+from apps.tutor_api.schemas.connections import OnwardResponse
 from apps.tutor_api.schemas.course import (
     THEORY_PDF,
     TheoryIndexEntryResponse,
@@ -10,7 +11,9 @@ from apps.tutor_api.schemas.course import (
     pdf_url,
 )
 from apps.tutor_api.schemas.student_text import StudentText, check_text
-from core.course.domain.entities.theory_item import TheoryItem
+from core.connections.domain.entities.broken_results import Contradiction, Twist
+from core.connections.domain.services.connections import Connections
+from core.course.domain.entities.course import Course
 from core.quizzes.application.quiz_session_resumer import ResumedQuizSession
 from core.quizzes.application.quiz_session_starter import StartedQuizSession
 from core.quizzes.application.source_lister import QuizSourceIndex, TopicSources
@@ -38,14 +41,41 @@ class AnswersRequest(BaseModel):
         return answers
 
 
+class ContradictionResponse(BaseModel):
+    """The result that a false statement twists and, if one sentence can say it, how."""
+
+    id: str
+    com: Twist | None
+
+
 class QuizGradingResponse(QuizGrading):
-    """The grading's own contract keys, plus the items of the notes its solutions cite."""
+    """The grading's own contract keys, plus the items of the notes its solutions cite, the result that each statement the
+    student got wrong contradicts (`{statement: …}`, when it is known) and where to go next."""
 
     teoria: dict[str, TheoryItemResponse]
+    contradiu: dict[str, ContradictionResponse]
+    seguir: OnwardResponse
 
     @classmethod
-    def from_entity(cls, grading: QuizGrading, cited: Iterable[TheoryItem]) -> "QuizGradingResponse":
-        return cls(**dict(grading), teoria={it.id: TheoryItemResponse.from_entity(it) for it in cited})
+    def from_entity(
+        cls,
+        grading: QuizGrading,
+        quiz: Quiz,
+        course: Course,
+        connections: Connections,
+        contradictions: Mapping[str, Contradiction],
+    ) -> "QuizGradingResponse":
+        """`contradictions`: of the statements of the quiz."""
+        broken = {g.id: contradictions[g.id] for g in grading.statements if g.failed and g.id in contradictions}
+        onward = connections.after_quiz(quiz.id, quiz.source_id, [c.item for c in broken.values()])
+        return cls(
+            **dict(grading),
+            teoria={
+                i: TheoryItemResponse.from_entity(course.theory[i]) for i in quiz.cited_theory() if i in course.theory
+            },
+            contradiu={k: ContradictionResponse(id=c.item, com=c.twist) for k, c in broken.items()},
+            seguir=OnwardResponse.from_entity(onward),
+        )
 
 
 class PublicStatementResponse(BaseModel):
@@ -104,14 +134,23 @@ class ResumedQuizSessionResponse(BaseModel):
     resultat: QuizGradingResponse | None
 
     @classmethod
-    def from_entity(cls, resumed: ResumedQuizSession, cited: Iterable[TheoryItem]) -> "ResumedQuizSessionResponse":
+    def from_entity(
+        cls,
+        resumed: ResumedQuizSession,
+        course: Course,
+        connections: Connections,
+        contradictions: Mapping[str, Contradiction],
+    ) -> "ResumedQuizSessionResponse":
         submission = resumed.session.submission
+        result = submission and QuizGradingResponse.from_entity(
+            submission.result, resumed.quiz, course, connections, contradictions
+        )
         return cls(
             session_id=resumed.session.id,
             questionari=PublicQuizResponse.from_entity(resumed.quiz),
             pistes=resumed.hints,
             respostes=submission.answers if submission else [],
-            resultat=QuizGradingResponse.from_entity(submission.result, cited) if submission else None,
+            resultat=result,
         )
 
 

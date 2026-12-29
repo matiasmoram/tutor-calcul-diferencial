@@ -32,7 +32,7 @@ async def test_the_owner_sees_hints_and_grades(session_provider: SQLModelSession
     assert (await hints(session_provider).reveal(sid, "a1", ANNA)).hint == "p"
     grader = answers_grader(ScriptedLLMClient({}), session_provider)
     assert (await grader.grade(sid, AnswersGraderInput(answers=[]), ANNA)).grade == 0
-    assert await grader.cited_theory(sid, ANNA) is not None
+    assert await grader.quiz_of(sid, ANNA) is not None
 
 
 @pytest.mark.parametrize("stranger", STRANGERS)
@@ -47,7 +47,7 @@ async def test_a_stranger_gets_no_hint_no_grading_and_no_solutions(
     with pytest.raises(QuizSessionNotFoundException):
         await grader.grade(sid, ANSWERS, stranger)
     with pytest.raises(QuizSessionNotFoundException):
-        await grader.cited_theory(sid, stranger)
+        await grader.quiz_of(sid, stranger)
     stored = await SQLModelQuizSessionRepository(session_provider).get(sid)
     assert llm.calls(Stage.QUIZ_GRADING) == 0 and not stored.graded and not stored.hints_used
 

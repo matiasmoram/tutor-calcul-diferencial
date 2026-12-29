@@ -4,8 +4,9 @@
    (paths, a radial bound, a direction). Every verdict comes from sympy on the server; no model is called.
    A challenge is a workspace: the sheet with the statement and the properties, and beside it the plot of the f being
    written (mountVisual of visual.js), with the paths, the direction or the bound drawn as they are typed.
-   Shares el(), math(), api(), crumbs(), show(), workspace(), theoryButton(), etiquetaDificultat() and acabat() with app.js,
-   linkCitations() with cites.js, createDock() with dock.js and mountVisual() and Vis with the visual files. */
+   Shares el(), math(), api(), crumbs(), show(), workspace(), etiquetaDificultat() and acabat() with app.js, linkCitations()
+   with cites.js, xipsTeoria(), iAra() and pasFet() with connexions.js, createDock() with dock.js and mountVisual() and Vis
+   with the visual files. */
 
 const CE_ESTATS = {
   ok: ["ok", "Demostrat", ""],
@@ -184,13 +185,6 @@ function ceCertificate(prop) {
   return body;
 }
 
-function ceTheoryChips(items, prefix = "") {
-  if (!items?.length) return null;
-  return el("div", { class: "ce-teoria" },
-    prefix ? el("span", { class: "ce-help", text: prefix }) : null,
-    ...items.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it], "link-btn")));
-}
-
 function ceSenseCertificat(prop) {
   if (prop.certificat === "cap") return false;
   const c = ceCert(prop.id);
@@ -214,7 +208,7 @@ function ceVerdict(v, prop) {
   return el("div", { class: "ce-verdict" },
     linkCitations(math(el("span", { class: "ce-detail", text: v.detall })), CE.repte.tema),
     seguent ? math(el("span", { class: "ce-detail ce-seguent", text: seguent })) : null,
-    ["ok", "plausible"].includes(v.estat) ? null : ceTheoryChips(ceTeoriaNova(prop), "Repassa:"),
+    ["ok", "plausible"].includes(v.estat) ? null : xipsTeoria("Repassa:", ceTeoriaNova(prop)),
     v.calculs.length ? el("details", { class: "ce-calculs" },
       el("summary", { text: "Càlculs" }),
       ...v.calculs.map((c) => math(el("div", { text: `$${c}$` })))) : null);
@@ -247,9 +241,11 @@ function ceClau() {
 }
 
 function ceSeguentRepte() {
-  // The next challenge of the list that is not passed, from this one on and round.
+  // The next challenge of the list that is not passed, from this one on and round. First those whose solution has not been
+  // on screen: one function often passes several.
   const r = CE.reptes, i = r.findIndex((q) => q.id === CE.repte.id);
-  return [...r.slice(i + 1), ...r.slice(0, i)].find((q) => !acabat(ceDraftKey(q.id))) || null;
+  const pendents = [...r.slice(i + 1), ...r.slice(0, i)].filter((q) => !acabat(ceDraftKey(q.id)));
+  return pendents.find((q) => !pasFet({ activitat: "contraexemples", id: q.id })) || pendents[0] || null;
 }
 
 function ceRender() {
@@ -285,7 +281,7 @@ function ceRender() {
         el("header", { class: "ce-head" },
           el("div", { class: "ce-title-row" }, math(el("h1", { class: "title ce-title", text: r.titol })), el("span", { class: "ce-item-dif", text: etiquetaDificultat(r.dificultat) })),
           math(el("p", { class: "ce-enunciat course", text: r.enunciat })),
-          ceTheoryChips(r.teoria, "Teoria:")),
+          xipsTeoria("Teoria:", r.teoria)),
         el("section", { class: "ce-form" }, funcio, ceLectura(() => [["f(x,y)", CE.entrada.funcio, ["x", "y"]]], funcio),
           el("p", { class: "ce-error", id: "ce-error", role: "alert" }), el("div", { id: "ce-invalida" }), ajuda),
         el("div", { class: "ce-props" }, ...props),
@@ -319,7 +315,7 @@ function cePinta() {
   });
   const invalida = res?.veredictes.find((v) => v.funcio_invalida);
   posa($("#ce-invalida"), invalida && math(el("p", { class: "ce-invalida" }, verdicte("bad", "Aquesta fórmula no serveix"), " ", el("span", { text: invalida.detall }))));
-  posa($("#ce-resum"), res?.superat && ceResum(res));
+  posa($("#ce-resum"), res?.superat && ceResum(res), res?.superat && iAra(res.seguir, "contraexemples", r.id));
   const exemple = $("#ce-exemple"), superat = String(!!res?.superat);
   if (exemple.dataset.superat !== superat) {  // the same one stays as the reader left it
     exemple.dataset.superat = superat;
@@ -438,7 +434,7 @@ function ceExemple(ex, superat) {
     math(el("p", { class: "ce-lectura", text: `$f(x,y)=${tex(ex.funcio, ["x", "y"])}$ si $(x,y)\\neq(0,0)$, i $f(0,0)=${tex(ex.valor, [])}$.` })),
     certs.length ? el("ul", { class: "ce-help" }, ...certs) : null,
     linkCitations(math(el("p", { text: ex.explicacio })), CE.repte.tema),
-    ceTheoryChips(ex.teoria_reservada, "Exemple semblant:"));
+    xipsTeoria("Exemple semblant:", ex.teoria_reservada));
 }
 
 /* ---------- check ---------- */

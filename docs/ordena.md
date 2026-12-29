@@ -75,7 +75,7 @@ to 8 lines, and checks invariants on the longer ones.
 |---|---|---|
 | `GET /api/ordena` | — | the proofs, with the number of lines and the item of the notes |
 | `GET /api/ordena/{id}` | — | statement, notice and lines, `{id, text}` |
-| `POST /api/ordena/{id}/comprova` | `{ordre: [<line>, …]}`, 1 to 50 | `resultat`, `posicio` (from 0), `avis`; `preguntes` once complete |
+| `POST /api/ordena/{id}/comprova` | `{ordre: [<line>, …]}`, 1 to 50 | `resultat`, `posicio` (from 0), `avis`; `preguntes` and `seguir` (where to go next, [architecture.md](architecture.md), Connections) once complete |
 | `POST /api/ordena/{id}/preguntes/{num}` | `{opcio}` | `correcta`, `ajuda` |
 
 The two `POST` count towards the limit of requests per minute of each client, which only bounds the load. An unknown line is a 422 that asks to load

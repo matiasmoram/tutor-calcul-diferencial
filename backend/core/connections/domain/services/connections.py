@@ -38,7 +38,7 @@ class Connections:
         return self._onward(
             exercise_id,
             own if exercise_id in self._material.documents else [],
-            self._by_turns(failed, "ha_fallat", ("afirmacions", "contraexemples", "errades")),
+            self._by_turns(exercise_id, failed, "ha_fallat", ("afirmacions", "contraexemples", "errades")),
             self._rest_of_sheet(exercise_id),
         )
 
@@ -47,7 +47,7 @@ class Connections:
         return self._onward(
             document_id,
             [NextStep(activity="exercicis", id=exercise_id, reason="fes_lo")],
-            self._by_turns(rested_on, "es_recolza", ("afirmacions", "contraexemples", "errades")),
+            self._by_turns(document_id, rested_on, "es_recolza", ("afirmacions", "contraexemples", "errades")),
             self._rest_of_sheet(exercise_id),
         )
 
@@ -59,17 +59,17 @@ class Connections:
         if missed_statement:
             order = ("contraexemples", "afirmacions", "ordena")
         reason: Reason = "ha_fallat" if missed_statement or missed_proof else "mateix_resultat"
-        return self._onward(document_id, self._about_result(item, reason, order), self._in_problems(item))
+        return self._onward(document_id, self._about_result(document_id, item, reason, order), self._in_problems(item))
 
     def after_quiz(self, quiz_id: str, source_id: str, failed: Sequence[TheoryItemId]) -> Onward:
         """`source_id`: a topic or a result. `failed`: what the statements they got wrong contradict, once for each. The
         result of the quiz goes first, and then the ones failed more times."""
         items = sorted(dict.fromkeys(failed), key=lambda i: (i != source_id, -failed.count(i)))
-        steps = self._by_turns(items, "ha_fallat", ("contraexemples", "errades", "ordena"))
+        steps = self._by_turns(quiz_id, items, "ha_fallat", ("contraexemples", "errades", "ordena"))
         if source_id not in self._course.theory:
             return self._onward(quiz_id, steps, [NextStep(activity="exercicis", id=source_id, reason="tema")])
         item = TheoryItemId(source_id)
-        same = self._about_result(item, "mateix_resultat", ("errades", "ordena", "contraexemples"))
+        same = self._about_result(quiz_id, item, "mateix_resultat", ("errades", "ordena", "contraexemples"))
         return self._onward(quiz_id, steps, same, self._in_problems(item))
 
     def after_challenge(self, challenge_id: str) -> Onward:
@@ -78,13 +78,13 @@ class Connections:
         others = [
             NextStep(activity="contraexemples", id=c.id, reason="mateix_resultat", item=i, title=c.title)
             for i in reversed(done.items)  # the result, after the definitions
-            for c in _about(self._material.challenges, i)
+            for c in self._unsolved(challenge_id, i)
             if c.id != challenge_id
         ]
         topic = self._course.theory[done.items[-1]].topic
         return self._onward(
             challenge_id,
-            self._by_turns(reversed(done.items), "mateix_resultat", ("afirmacions", "errades", "ordena")),
+            self._by_turns(challenge_id, reversed(done.items), "mateix_resultat", ("afirmacions", "errades", "ordena")),
             others,
             [NextStep(activity="exercicis", id=f"tema-{topic}", reason="tema")],
         )
@@ -97,29 +97,37 @@ class Connections:
             for p in _about(self._material.proofs, item)
             if p.id != proof_id
         ]
-        same = self._about_result(item, "mateix_resultat", ("errades", "afirmacions", "contraexemples"))
+        same = self._about_result(proof_id, item, "mateix_resultat", ("errades", "afirmacions", "contraexemples"))
         return self._onward(proof_id, others, same, self._in_problems(item))
 
     def _onward(self, finished: str, *groups: Iterable[NextStep]) -> Onward:
-        shown = self._material.shown
         steps: dict[tuple[Activity, str], NextStep] = {}  # each once, with the first reason
         for step in chain(*groups):
-            if step.activity != "contraexemples" or not shown.may_solve(finished, step.id):
-                steps.setdefault((step.activity, step.id), step)
-        return Onward(steps=list(steps.values()), solved=shown.after(finished))
+            steps.setdefault((step.activity, step.id), step)
+        return Onward(steps=list(steps.values()), solved=self._material.shown.after(finished))
 
-    def _about_result(self, item: TheoryItemId, reason: Reason, order: Iterable[Activity]) -> Iterator[NextStep]:
+    def _unsolved(self, finished: str, item: TheoryItemId) -> list[Piece]:
+        """The challenges about the item that the work just finished does not solve."""
+        about = _about(self._material.challenges, item)
+        return [c for c in about if not self._material.shown.may_solve(finished, c.id)]
+
+    def _about_result(
+        self, finished: str, item: TheoryItemId, reason: Reason, order: Iterable[Activity]
+    ) -> Iterator[NextStep]:
         """What is ready about it, in that order."""
         about = self.about(item)
+        pieces = {"ordena": about.proofs, "contraexemples": self._unsolved(finished, item)}
         for activity in order:
             if (activity == "errades" and about.document) or (activity == "afirmacions" and about.quiz):
                 yield NextStep(activity=activity, id=item, reason=reason, item=item)
-            for piece in {"ordena": about.proofs, "contraexemples": about.challenges}.get(activity, []):
+            for piece in pieces.get(activity, []):
                 yield NextStep(activity=activity, id=piece.id, reason=reason, item=item, title=piece.title)
 
-    def _by_turns(self, items: Iterable[TheoryItemId], reason: Reason, order: tuple[Activity, ...]) -> list[NextStep]:
+    def _by_turns(
+        self, finished: str, items: Iterable[TheoryItemId], reason: Reason, order: tuple[Activity, ...]
+    ) -> list[NextStep]:
         """The first thing about each item, then the second one…: two items deserve a step each before one gets two."""
-        turns = zip_longest(*(self._about_result(i, reason, order) for i in items))
+        turns = zip_longest(*(self._about_result(finished, i, reason, order) for i in items))
         return [step for turn in turns for step in turn if step is not None]
 
     def _in_problems(self, item: TheoryItemId) -> list[NextStep]:

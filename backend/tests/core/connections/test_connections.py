@@ -134,6 +134,14 @@ def test_a_challenge_solved_by_what_was_just_read_is_not_a_step() -> None:
     assert "contraexemples" not in {s.activity for s in connections.after_challenge(CHALLENGE.id).steps}
 
 
+def test_a_challenge_left_out_does_not_take_the_turn_of_its_result() -> None:
+    connections = _connections(("T5.6", "T2.23"), (), (), (CHALLENGE,), {"quiz": [CHALLENGE.id]})
+    assert _first(connections.after_quiz("quiz", "T5.6", [SCHWARZ, WEIERSTRASS])) == [
+        ("errades", "T5.6", "ha_fallat"),
+        ("errades", "T2.23", "ha_fallat"),
+    ]
+
+
 def test_nothing_is_known_of_a_new_document_so_it_may_solve_any_challenge() -> None:
     onward = _connections((), (), (), (CHALLENGE,)).after_quiz("generated-now", "T5.6", [SCHWARZ])
     assert "contraexemples" not in {s.activity for s in onward.steps}

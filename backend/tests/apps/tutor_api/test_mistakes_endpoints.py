@@ -32,7 +32,8 @@ def test_a_session_is_read_back_with_its_marks_only_once_graded(
 ) -> None:
     started = api.post("/api/errades/sessions", json={"teoria_id": "T2.12"}).json()
     url = f"/api/errades/sessions/{started['session_id']}"
-    opened = {"session_id": started["session_id"], "solucio": started["solucio"], "parts": [], "pistes": {}}
+    opened = {key: started[key] for key in ("session_id", "solucio", "pistes_per_part")}
+    opened |= {"parts": [], "pistes": {}}
     assert api.get(url).json() == opened | {"anotacions": [], "resultat": None}
 
     scripted_llm.then(Stage.MISTAKES_GRADING, {"avaluacions": [], "resum": "Repassa-ho."})

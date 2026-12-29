@@ -184,17 +184,21 @@ class MistakeSessionResponse(BaseModel):
     font: str
     solucio: MistakeDocumentResponse | PartedMistakeDocumentResponse
     generada_ara: bool
+    pistes_per_part: int  # how many hints a part has
     exercici: ExerciseResponse | None = None
     llista: SheetSummaryResponse | None = None
     teoria: TheoryIndexEntryResponse | None = None
 
     @classmethod
-    def from_entity(cls, started: StartedMistakeSession, course: Course) -> "MistakeSessionResponse":
+    def from_entity(
+        cls, started: StartedMistakeSession, course: Course, hints_per_part: int
+    ) -> "MistakeSessionResponse":
         out = cls(
             session_id=started.session.id,
             font=started.source.kind,
             solucio=_public(started.document),
             generada_ara=started.generated_now,
+            pistes_per_part=hints_per_part,
         )
         if isinstance(started.source, ProblemSource):
             ex = started.source.exercise
@@ -217,10 +221,13 @@ class ShownHintResponse(BaseModel):
 
 class PartHintsResponse(BaseModel):
     pistes: list[ShownHintResponse]  # all of the part, the new one last
+    # The new one again, for a page opened before the live hints were deployed, which reads only this. Remove it in
+    # the first release after theirs.
+    pista: str
 
     @classmethod
     def from_entity(cls, hints: list[AskedHint]) -> "PartHintsResponse":
-        return cls(pistes=[ShownHintResponse.from_entity(h) for h in hints])
+        return cls(pistes=[ShownHintResponse.from_entity(h) for h in hints], pista=hints[-1].text)
 
 
 class PartScoreResponse(BaseModel):
@@ -313,9 +320,10 @@ class ResumedMistakeSessionResponse(BaseModel):
     resultat: MistakeGradingResponse | None  # Document sencer
     parts: list[ReviewedPartResponse]  # Pas a pas
     pistes: dict[int, list[ShownHintResponse]]  # Pas a pas, by part
+    pistes_per_part: int
 
     @classmethod
-    def from_entity(cls, resumed: ResumedMistakeSession) -> "ResumedMistakeSessionResponse":
+    def from_entity(cls, resumed: ResumedMistakeSession, hints_per_part: int) -> "ResumedMistakeSessionResponse":
         whole = resumed.reviewed
         return cls(
             session_id=resumed.session.id,
@@ -324,6 +332,7 @@ class ResumedMistakeSessionResponse(BaseModel):
             resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
             parts=[ReviewedPartResponse.from_entity(p) for p in resumed.reviewed_parts],
             pistes={part: [ShownHintResponse.from_entity(h) for h in hints] for part, hints in resumed.hints.items()},
+            pistes_per_part=hints_per_part,
         )
 
 

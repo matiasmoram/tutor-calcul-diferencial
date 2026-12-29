@@ -188,6 +188,7 @@ async def start_session(
     config: Config = Depends(get_config),
     use: AbstractAsyncContextManager[None] = Depends(generation_use),
     owner: SessionOwner | None = Depends(session_owner),
+    hints: AskedHintRepository = Depends(get_asked_hints),
 ) -> MistakeSessionResponse:
     """Without the cost policy's permission (`may_generate`, applied by the provider), "nova" picks another ready
     document (`excepte`), and a source and difficulty with none ready is a 409: a student never starts a generation."""
@@ -207,7 +208,7 @@ async def start_session(
                 started = await starter.start(request)
         else:
             started = await starter.start(request)
-    return MistakeSessionResponse.from_entity(started, course)
+    return MistakeSessionResponse.from_entity(started, course, hints.per_part)
 
 
 @router.get("/api/errades/sessions/{session_id}")
@@ -215,9 +216,11 @@ async def resume_session(
     session_id: str,
     resumer: MistakeSessionResumer = Depends(_get_resumer),
     requester: SessionOwner | None = Depends(session_owner),
+    hints: AskedHintRepository = Depends(get_asked_hints),
 ) -> ResumedMistakeSessionResponse:
     """The session as the student left it, for a reload of the page. Calls no model."""
-    return ResumedMistakeSessionResponse.from_entity(await resumer.resume(_session_id(session_id), requester))
+    resumed = await resumer.resume(_session_id(session_id), requester)
+    return ResumedMistakeSessionResponse.from_entity(resumed, hints.per_part)
 
 
 @router.post("/api/errades/sessions/{session_id}/correccio", dependencies=[Depends(model_rate_limited)])

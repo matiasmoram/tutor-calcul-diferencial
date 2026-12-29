@@ -149,13 +149,12 @@ const COM_ES_PUNTUA = "Trobar un error val el 30 %; explicar-lo bé, la resta. C
 const CORRECCIO_AUTOMATICA = "Correcció automàtica: es pot equivocar.";
 const MARCA_MAX = 1500;  // characters of an explanation the server accepts (annotation.py)
 const MISSATGE_MAX = 500;  // and of what is written to ask for a hint (HintRequest)
-const PISTES_MAX = 3;  // hints of a part (asked_hint.py)
 const ESTRET = matchMedia("(max-width: 900px)");  // each note under its paragraph; the same breakpoint as activities.css
 // With the study dock open, its column takes the place of the desk of the notes.
 const notesSotaText = () => ESTRET.matches || $("#view-errades").classList.contains("dock-open");
 
 const E = {
-  font: "problema", llista: null, ex: null, item: null, dificultat: "normal", sessionId: null, sol: null,
+  font: "problema", llista: null, ex: null, item: null, dificultat: "normal", sessionId: null, pistesPerPart: 0, sol: null,
   disp: {},  // {difficulty: ready documents}
   pp: null,  // the parts seen so far, their results and hints, the part under review
   anotacions: [], actiu: null, resultat: null, seq: 0,
@@ -463,6 +462,7 @@ async function carregar({ nova = false, repren = false } = {}) {
     if (erStale(req, hash)) return;
     desaFeina(feina, E.dificultat, data.session_id);
     E.sessionId = data.session_id;
+    E.pistesPerPart = data.pistes_per_part;
     E.sol = data.solucio;
     if (data.generada_ara) E.disp[E.dificultat] = (E.disp[E.dificultat] || 0) + 1;
     iniciaParts();
@@ -792,16 +792,17 @@ function pistesPart(part) {
 }
 
 function formPista(fetes) {
-  const queden = PISTES_MAX - fetes;
-  if (!queden) return el("p", { class: "muted small", text: "Ja tens les tres pistes d'aquesta part." });
+  const queden = E.pistesPerPart - fetes;
+  if (queden <= 0) return el("p", { class: "muted small", text: "Ja tens totes les pistes d'aquesta part." });
+  const quantes = E.pistesPerPart === 1 ? "Només n'hi ha una i resta el 15 %."
+    : `Té en compte les teves marques i el que hi has escrit. En pots demanar fins a ${E.pistesPerPart} i el 15 % es resta una sola vegada.`;
   const camp = el("textarea", { class: "field", id: "er-missatge", rows: "1", maxlength: String(MISSATGE_MAX), "aria-describedby": "er-pista-nota" });
   camp.value = llegeixText(missatgeKey());
   camp.addEventListener("input", () => desaText(missatgeKey(), camp.value));
   const form = el("form", { class: "hints-form" },
     el("label", { for: "er-missatge", text: "Què has provat? (opcional)" }),
     camp, el("button", { class: "btn", text: fetes ? "Una altra pista" : "Pista (−15 %)" }),
-    el("p", { class: "muted small", id: "er-pista-nota", text: fetes ? `En pots demanar ${queden} més, sense més descompte.`
-      : "Té en compte les teves marques i el que hi has escrit. En pots demanar fins a 3 i el 15 % es resta una sola vegada." }));
+    el("p", { class: "muted small", id: "er-pista-nota", text: fetes ? `En pots demanar ${queden} més, sense més descompte.` : quantes }));
   form.addEventListener("submit", (e) => { e.preventDefault(); demanaPista(camp.value.trim()); });
   camp.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
@@ -855,7 +856,11 @@ async function tornaALlegir(err) {
   await carrega;
   if (req !== E.req || !E.pp) return;
   fallada(err);
-  $("#er-pistes")?.scrollIntoView({ block: "nearest", behavior: suau() });
+  // The button that had the focus is gone with the old page.
+  const on = $("#er-pistes button") || [...document.querySelectorAll("#er-pistes .hint-text")].at(-1);
+  if (!on) return vesAPart((E.resultat || E.pp.actual || E.sol.parts.at(-1)).part, true);
+  on.focus({ preventScroll: true });
+  on.scrollIntoView({ block: "nearest", behavior: suau() });
 }
 
 async function enviarPart() {

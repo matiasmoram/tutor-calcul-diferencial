@@ -5,7 +5,7 @@ from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading, PartGrading
 from core.mistakes.domain.entities.mistake_session import MistakeSession
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument
-from core.mistakes.domain.values.asked_hint import AskedHint
+from core.mistakes.domain.values.asked_hint import MAX_HINTS, AskedHint
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
@@ -114,6 +114,11 @@ class AskedHintRepository(ABC):
     @abstractmethod
     async def live_since(self, participant_id: ParticipantId | None, since: float) -> int:
         """The live hints of the participant's sessions since then; None: of the anonymous sessions."""
+
+    @property
+    def per_part(self) -> int:
+        """How many hints a part has. What is forgotten cannot be counted: only the stored one, once."""
+        return MAX_HINTS if self.kept else 1
 
     async def of_session(self, session_id: SessionId) -> list[AskedHint]:
         return (await self.of_sessions([session_id]))[session_id]

@@ -259,8 +259,8 @@ A hint answers the student's work: `PartHintGiver` (`application/part_hint_giver
    student is still looking for the place and if it passes the checks below.
 3. **Checks, in code** (`domain/services/hint_guard.py`): at most three sentences and formulas that render; no formula or
    data of the explanation or the correction, nor a copy of their words; no verdict on where the error is; nothing that
-   points at the error's sentence (its formulas, its words, a paragraph by its number or its place), unless every mark of
-   the student is on it; nothing they were told already; and none of the expressions the writer itself listed, a hint
+   points at the error's sentence (its formulas, its words, a paragraph or one of several marks by its number or its place),
+   unless every mark of the student is on it; no telling which mark to keep or remove; nothing they were told already; and none of the expressions the writer itself listed, a hint
    without that list being refused. What the student has written is not a secret, but text of the document pasted in it is
    not theirs. A refused draft is asked again, twice at most, with the reasons.
 
@@ -273,7 +273,7 @@ beside it, where to stop), never what is wrong with the step. There is nothing l
 **When it fails**: past 20 s (`HINT_DEADLINE_S`), or with the model down or three drafts refused, the student gets the stored
 hint. If they have that one already, a 503 says so and nothing is counted. The table of the hints comes from
 `supabase/migrations/20261228000000_mistake_asked_hints.sql`: until it is applied the server starts with a warning and a part
-has the stored hint only, as before: with nothing kept there would be no limit of hints, nor of the day. The table is looked
+has the stored hint only, as before, and the page says so: with nothing kept there would be no limit of hints, nor of the day. The table is looked
 for at the start: restart after applying it.
 
 **What the student writes is data**: it goes between quotes in the user message, and the checks do not depend on the model
@@ -341,10 +341,10 @@ The two list endpoints take `?format=sencer|per_parts` (default `sencer`) and co
 |---|---|---|
 | `GET /api/errades/teoria` | — | Results of the notes by topic, with ready documents per difficulty |
 | `GET /api/errades/disponibles` | — | `{source id: {difficulty: n}}` of ready documents |
-| `POST /api/errades/sessions` | `{exercici_id` or `teoria_id, dificultat, nova, excepte, format}` | `session_id`, `font`, `solucio` (the document), the exercise (`exercici`, `llista`) or the item's label (`teoria`), `generada_ara` |
-| `GET /api/errades/sessions/{id}` | — | The session as the student left it: the document as first shown, the hints given (`pistes`: by part, `[{missatge, pista}]`) and what is graded, with its highlights (`anotacions` and `resultat`, or each of `parts`). The page asks for it on a reload |
+| `POST /api/errades/sessions` | `{exercici_id` or `teoria_id, dificultat, nova, excepte, format}` | `session_id`, `font`, `solucio` (the document), the exercise (`exercici`, `llista`) or the item's label (`teoria`), `generada_ara`, `pistes_per_part` (how many hints a part has) |
+| `GET /api/errades/sessions/{id}` | — | The session as the student left it: the document as first shown, the hints given (`pistes`: by part, `[{missatge, pista}]`; `pistes_per_part`) and what is graded, with its highlights (`anotacions` and `resultat`, or each of `parts`). The page asks for it on a reload |
 | `POST /api/errades/sessions/{id}/correccio` | `{anotacions: [{id, fragment, inici, fi, comentari}]}`, at most 40 | Document sencer only: score, found, total, false positives, per-highlight results, the declared errors; for theory, the original item |
-| `POST /api/errades/sessions/{id}/parts/{part}/pista` | `{anotacions, missatge}`, both optional: the unsent marks, and at most 500 characters | Pas a pas only: `{pistes: [{missatge, pista}]}`, every hint of the part with the new one last ([Live hints](#live-hints)) |
+| `POST /api/errades/sessions/{id}/parts/{part}/pista` | `{anotacions, missatge}`, both optional: the unsent marks, and at most 500 characters | Pas a pas only: `{pistes: [{missatge, pista}], pista}`, every hint of the part with the new one last; `pista` repeats it for the pages opened before the live hints and goes in the next release ([Live hints](#live-hints)) |
 | `POST /api/errades/sessions/{id}/parts/{part}/correccio` | same as above | Pas a pas only: the part's grading, its correct text, the next part or the final result |
 
 `format` in the session request is `sencer` (default) or `per_parts`. Both POST corrections and the session start are

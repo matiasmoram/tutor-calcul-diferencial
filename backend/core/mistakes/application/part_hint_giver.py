@@ -21,7 +21,7 @@ from core.mistakes.domain.services.grading import check_annotations, locate_anno
 from core.mistakes.domain.services.hint_guard import draft_problems, hint_problems
 from core.mistakes.domain.services.hint_situation import read_situation
 from core.mistakes.domain.services.shown_hints import shown_hints
-from core.mistakes.domain.values.asked_hint import MAX_HINTS, AskedHint
+from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.hint_brief import HintBrief, RejectedHint
 from core.shared.domain.clock import Clock
 from core.shared.domain.exceptions import DomainException
@@ -90,7 +90,7 @@ class PartHintGiver:
         self, session: MistakeSession, document: PartedMistakeExercise, asked: PartHintGiverInput
     ) -> HintBrief:
         earlier = shown_hints(session, document, await self._hints.of_session(session.id)).get(asked.part, [])
-        if len(earlier) >= (MAX_HINTS if self._hints.kept else 1):
+        if len(earlier) >= self._hints.per_part:
             raise NoHintsLeftException()
         view = document.view(asked.part)
         [mistake] = view.mistakes

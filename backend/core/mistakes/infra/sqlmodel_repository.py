@@ -17,7 +17,13 @@ from core.mistakes.domain.exceptions import (
     MistakeSessionAlreadyGradedException,
     MistakeSessionNotFoundException,
 )
-from core.mistakes.domain.repository import Availability, MistakeExerciseRepository, MistakeSessionRepository
+from core.mistakes.domain.repository import (
+    AskedHintRepository,
+    Availability,
+    MistakeExerciseRepository,
+    MistakeSessionRepository,
+)
+from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
@@ -92,13 +98,29 @@ class MistakePartGradingRecord(SQLModel, table=True):
 
 
 class MistakePartHintRecord(SQLModel, table=True):
-    """A part of a per-parts session whose hint the student asked for."""
+    """A part of a per-parts session of which the student asked for a hint."""
 
     __tablename__ = "mistake_part_hints"  # type: ignore[assignment]
 
     session_id: str = Field(primary_key=True, max_length=64, foreign_key="mistake_sessions.id", ondelete="CASCADE")
     part: int = Field(primary_key=True)
     created_at: float
+
+
+class MistakeAskedHintRecord(SQLModel, table=True):
+    """Each hint of a per-parts session as the student got it, with the work they had then."""
+
+    __tablename__ = "mistake_asked_hints"  # type: ignore[assignment]
+    __table_args__ = (Index("ix_mistake_asked_hints_session_id", "session_id"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    session_id: str = Field(max_length=64, foreign_key="mistake_sessions.id", ondelete="CASCADE")
+    part: int
+    created_at: float
+    marks: list[dict[str, object]] = Field(sa_column=Column(JsonColumn, nullable=False))
+    message: str
+    hint: str
+    live: bool
 
 
 def _work(
@@ -392,3 +414,53 @@ class SQLModelMistakeSessionRepository(MistakeSessionRepository, BaseSQLModelRep
             )
             gradings += (await db.exec(query)).one()
         return gradings
+
+
+class SQLModelAskedHintRepository(AskedHintRepository, BaseSQLModelRepository):
+    @with_session
+    async def add(self, db: AsyncSession, session_id: SessionId, hint: AskedHint) -> None:
+        db.add(
+            MistakeAskedHintRecord(
+                session_id=session_id,
+                part=hint.part,
+                created_at=hint.at,
+                marks=[m.model_dump(mode="json") for m in hint.marks],
+                message=hint.message,
+                hint=hint.text,
+                live=hint.live,
+            )
+        )
+
+    @with_session
+    async def of_sessions(self, db: AsyncSession, session_ids: list[SessionId]) -> dict[SessionId, list[AskedHint]]:
+        hints: dict[SessionId, list[AskedHint]] = {session_id: [] for session_id in session_ids}
+        for r in await db.exec(
+            select(MistakeAskedHintRecord)
+            .where(col(MistakeAskedHintRecord.session_id).in_(session_ids))
+            .order_by(col(MistakeAskedHintRecord.id))
+        ):
+            hints[SessionId(r.session_id)].append(
+                AskedHint(
+                    part=r.part,
+                    marks=[Annotation.model_validate(m) for m in r.marks],
+                    message=r.message,
+                    text=r.hint,
+                    live=r.live,
+                    at=r.created_at,
+                )
+            )
+        return hints
+
+    @with_session
+    async def live_since(self, db: AsyncSession, participant_id: ParticipantId | None, since: float) -> int:
+        query = (
+            select(func.count())
+            .select_from(MistakeSessionRecord)
+            .join(MistakeAskedHintRecord, col(MistakeAskedHintRecord.session_id) == col(MistakeSessionRecord.id))
+            .where(
+                MistakeSessionRecord.participant_id == participant_id,
+                MistakeAskedHintRecord.created_at >= since,
+                col(MistakeAskedHintRecord.live),
+            )
+        )
+        return (await db.exec(query)).one()

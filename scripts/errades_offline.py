@@ -63,10 +63,15 @@ from pathlib import Path
 from typing import Any
 
 from core.course.domain.entities.course import Course
+from core.course.domain.exceptions import ExerciseNotFoundException
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise, Verification
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
-from core.mistakes.domain.exceptions import MistakePartsUnavailableException
+from core.mistakes.domain.exceptions import (
+    MistakePartsUnavailableException,
+    MistakeSourceRequiredException,
+    UnknownTheoryResultException,
+)
 from core.mistakes.domain.services.generation_checks import (
     GenerationCheck,
     compare_verification,
@@ -81,7 +86,7 @@ from core.mistakes.domain.services.part_checks import (
     resolution_verification_problems,
 )
 from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
-from core.mistakes.domain.services.sources import theory_results
+from core.mistakes.domain.services.sources import source_of as source_of_kind
 from core.mistakes.domain.values.difficulty import DIFFICULTIES, MISTAKES_PER_DIFFICULTY, Difficulty
 from core.mistakes.domain.values.llm_outputs import (
     CorruptionDraft,
@@ -93,6 +98,7 @@ from core.mistakes.domain.values.llm_outputs import (
     VerifierFinding,
 )
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
 from core.mistakes.infra import prompts
@@ -130,15 +136,13 @@ def is_parted(doc: BatchDoc) -> bool:
 
 
 def source_of(doc: BatchDoc) -> MistakeSource:
-    course = load_course()
-    if is_theory(doc):
-        item = next((it for it in theory_results(course) if it.id == doc["id"]), None)
-        if item is None:
-            raise KeyError(f"{doc['id']}: not a result with proof in the notes")
-        return TheorySource.of(course, item)
-    if doc["id"] not in course.exercises:
-        raise KeyError(f"{doc['id']}: unknown exercise")
-    return ProblemSource.of(course, course.exercises[doc["id"]])
+    """`sources.source_of`, with a KeyError that says why when the batch names no source of the course."""
+    kind: SourceKind = "teoria" if is_theory(doc) else "problema"
+    try:
+        return source_of_kind(load_course(), kind, doc["id"])
+    except (ExerciseNotFoundException, UnknownTheoryResultException, MistakeSourceRequiredException) as e:
+        what = "not a result with proof in the notes" if kind == "teoria" else "unknown exercise"
+        raise KeyError(f"{doc['id']}: {what}") from e
 
 
 def key(doc: BatchDoc) -> str:

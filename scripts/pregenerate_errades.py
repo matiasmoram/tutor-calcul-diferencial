@@ -21,10 +21,10 @@ from core.mistakes.application.mistake_exercise_generator import MistakeExercise
 from core.mistakes.application.parted_mistake_exercise_generator import PartedMistakeExerciseGenerator
 from core.mistakes.domain.entities.mistake_exercise import GenerationAttempt, MistakeExercise
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
-from core.mistakes.domain.services.sources import theory_result
+from core.mistakes.domain.services.sources import resolve_source
 from core.mistakes.domain.values.difficulty import DIFFICULTIES, Difficulty
 from core.mistakes.domain.values.layout import LAYOUTS, Layout
-from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
+from core.mistakes.domain.values.mistake_source import MistakeSource
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.llm_mistake_generator import LLMMistakeGenerator
 from core.mistakes.infra.llm_mistake_judge import LLMMistakeJudge
@@ -96,9 +96,10 @@ def load_course() -> Course:
 
 
 def source_of(course: Course, source_id: str) -> MistakeSource:
+    """Ids starting with "T" are results of the notes, the rest exercises."""
     if source_id.startswith("T"):
-        return TheorySource.of(course, theory_result(course, source_id))
-    return ProblemSource.of(course, course.exercise(source_id))
+        return resolve_source(course, None, source_id)
+    return resolve_source(course, source_id, None)
 
 
 def print_attempts(attempts: list[GenerationAttempt] | None, indent: str = "  ") -> None:

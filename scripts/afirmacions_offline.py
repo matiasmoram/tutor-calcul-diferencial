@@ -31,19 +31,11 @@ from typing import Any
 from core.course.domain.entities.course import Course
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.quizzes.domain.entities.quiz import GenerationRound, RejectedStatement
-from core.quizzes.domain.entities.statement import StatementVerification
 from core.quizzes.domain.ports import CheckEvaluator
 from core.quizzes.domain.services.assembly import build_quiz
 from core.quizzes.domain.services.balance import false_range, is_complete, trim
-from core.quizzes.domain.services.judging import judge
+from core.quizzes.domain.services.gates import Rejected, accept_verified, gate_drafts
 from core.quizzes.domain.services.sources import quiz_source
-from core.quizzes.domain.services.validation import (
-    all_checks,
-    check_problems,
-    normal_key,
-    validate_draft,
-    with_results,
-)
 from core.quizzes.domain.values.difficulty import QUIZ_SIZES, Difficulty, difficulty_of
 from core.quizzes.domain.values.drafts import BatchRequest, StatementDraft
 from core.quizzes.domain.values.quiz_source import QuizSource
@@ -65,8 +57,6 @@ from settings import BACKEND_DIR, Config
 
 GENERATED_DIR = BACKEND_DIR / "generats" / "afirmacions"
 EXTRA = 3  # statements asked for beyond the quiz size, so a few rejections still leave a full quiz
-
-type Rejected = list[tuple[StatementDraft, list[str]]]
 
 
 def load_course() -> Course:
@@ -90,26 +80,8 @@ def gate(
     source: QuizSource, drafts: list[StatementDraft], checks: CheckEvaluator
 ) -> tuple[list[StatementDraft], Rejected]:
     """The statements that pass the code validation and their sympy checks, in order, and the rejected ones."""
-    refs = set(source.allowed_refs)
-    seen: set[str] = set()
-    candidates: list[StatementDraft] = []
-    rejected: Rejected = []
-    for d in drafts:
-        problems = validate_draft(d, refs)
-        key = normal_key(d.statement)
-        if key in seen:
-            problems.append("repeteix una afirmació que ja hi és")
-        seen.add(key)
-        if problems:
-            rejected.append((d, problems))
-        else:
-            candidates.append(d)
-    if candidates:
-        results = checks.evaluate(all_checks(candidates))
-        failures = [(d, check_problems(d)) for d in with_results(candidates, results)]
-        rejected += [(d, p) for d, p in failures if p]
-        candidates = [d for d, p in failures if not p]
-    return candidates, rejected
+    gated = gate_drafts(drafts, set(source.allowed_refs), [], checks.evaluate)
+    return gated.passed, gated.rejected
 
 
 def report(rejected: Rejected) -> None:
@@ -189,18 +161,11 @@ def cmd_import(path: Path, checks: CheckEvaluator, directory: Path = GENERATED_D
             f"and {len(reviews)} reviews: run blind again and review its output"
         )
         return 1
-    by_num = {a.num: a for a in answers}
-    accepted: list[StatementDraft] = []
-    for i, (d, problems) in enumerate(zip(candidates, judge(candidates, answers, reviews), strict=True), 1):
-        if problems:
-            rejected.append((d, problems))
-            continue
-        s = by_num[i]
-        verification = StatementVerification(solver_justification=s.justification, confidence=s.confidence, round=1)
-        accepted.append(d.model_copy(update={"verification": verification}))
+    verdict = accept_verified(candidates, answers, reviews, 1)
+    rejected += verdict.rejected
     report(rejected)
     n = QUIZ_SIZES[difficulty]
-    kept = trim(accepted, n)
+    kept = trim(verdict.passed, n)
     if not is_complete(kept, n):
         lo, hi = false_range(n)
         falses = sum(d.verdict == "fals" for d in kept)

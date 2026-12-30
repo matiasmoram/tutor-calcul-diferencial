@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from check_fitxes import run_checks, sheet_problems
+from check_fitxes import run_checks
 from errades_offline import GENERATED_DIR
 from pydantic import ValidationError
 
@@ -43,6 +43,7 @@ from core.course.domain.entities.course import Course
 from core.course.domain.entities.exercise import Exercise
 from core.course.domain.entities.theory_item import KIND_NAMES
 from core.course.domain.exceptions import CourseException
+from core.course.domain.services.sheet_checks import sheet_problems
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import AuthoredDocumentException

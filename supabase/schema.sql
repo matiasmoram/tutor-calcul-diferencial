@@ -217,6 +217,21 @@ CREATE TABLE tutor_turns (
 CREATE INDEX ix_tutor_turns_session_id_number ON tutor_turns (session_id, number);
 ALTER TABLE tutor_turns ENABLE ROW LEVEL SECURITY;
 
+CREATE TABLE mistake_asked_hints (
+	id SERIAL NOT NULL, 
+	session_id VARCHAR(64) NOT NULL, 
+	part INTEGER NOT NULL, 
+	created_at FLOAT NOT NULL, 
+	marks JSONB NOT NULL, 
+	message VARCHAR NOT NULL, 
+	hint VARCHAR NOT NULL, 
+	live BOOLEAN NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(session_id) REFERENCES mistake_sessions (id) ON DELETE CASCADE
+);
+CREATE INDEX ix_mistake_asked_hints_session_id ON mistake_asked_hints (session_id);
+ALTER TABLE mistake_asked_hints ENABLE ROW LEVEL SECURITY;
+
 CREATE TABLE mistake_gradings (
 	id SERIAL NOT NULL, 
 	session_id VARCHAR(64) NOT NULL, 

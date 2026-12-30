@@ -42,6 +42,7 @@ OPENAI_STAGE_MODELS: Mapping[Stage, str] = {
     Stage.MISTAKES_VERIFICATION: "gpt-5.5",
     Stage.MISTAKES_JUDGEMENT: "gpt-5.5",
     Stage.MISTAKES_GRADING: "gpt-5.5",
+    Stage.MISTAKES_HINT: "gpt-5.5",
     Stage.QUIZ_GENERATION: "gpt-5.5",
     Stage.QUIZ_VERIFICATION: "gpt-5.5",
     Stage.QUIZ_AUDIT: "gpt-5.5",
@@ -61,6 +62,7 @@ DEFAULT_EFFORT: Mapping[Stage, str] = {
     Stage.MISTAKES_VERIFICATION: "medium",
     Stage.MISTAKES_JUDGEMENT: "low",
     Stage.MISTAKES_GRADING: "low",
+    Stage.MISTAKES_HINT: "low",  # a student is waiting
     # "Cert o fals": generated in batches of a few statements; the blind solver must really reason.
     Stage.QUIZ_GENERATION: "medium",
     Stage.QUIZ_VERIFICATION: "medium",
@@ -76,6 +78,7 @@ MAX_TOKENS: Mapping[Stage, int] = {
     Stage.REPLY: 1500,
     Stage.GUARD: 1500,
     Stage.TRANSCRIPTION: 4000,
+    Stage.MISTAKES_HINT: 3000,
     Stage.QUIZ_GENERATION: 20000,
     Stage.QUIZ_VERIFICATION: 20000,
     Stage.QUIZ_AUDIT: 20000,

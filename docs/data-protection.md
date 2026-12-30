@@ -15,6 +15,7 @@ code, not a legal opinion, and ends with what is not decided.
 | Conversations with the tutor: the student's text, the replies, what each stage decided | `tutor_sessions`, `tutor_turns` | The service itself, and its review |
 | What a photo said, as text. **The photo is not kept** | `transcriptions` | The student checks it before sending it |
 | Annotations, answers, justifications and their grading | `mistake_*`, `quiz_*` | The service itself, and its review |
+| Each hint of Troba l'error, with what the student had marked and written when they asked, sent or not in the end | `mistake_asked_hints` | To show it again after a reload, not to repeat it, and its review |
 | Every call to a model: stage, model, tokens, time, the raw answer | `llm_calls` | Cost, failures and audit. The prompts only with `TUTOR_LOG_PROMPTS=1` |
 | A flag on something a model wrote: what the page showed, where, why the reader thinks it is wrong, their code, activity and role | `reports` | To find and fix what the models get wrong ([avisos.md](avisos.md)) |
 
@@ -25,10 +26,10 @@ Names and emails are never read from a launch, so they are not in the database, 
 own text is kept as written, and can say anything.
 
 In the student's browser, until the tab closes (`sessionStorage`): the access token, the unsent message of each tutor
-exercise, the unsent explanations of each Troba l'error document, the last exercise opened (for «Continua»), which
-exercises are finished and the ids of the open sessions of the tutor, Troba l'error and Cert o fals (for a reload); a
-new entry from the platform clears all but the token. The drafts of Cert o fals, Contraexemples and Ordena are kept
-there too, and cleared like the rest.
+exercise, the unsent explanations of each Troba l'error document and what is being written to ask for a hint, the last
+exercise opened (for «Continua»), which exercises are finished and the ids of the open sessions of the tutor, Troba
+l'error and Cert o fals (for a reload); a new entry from the platform clears all but the token. The drafts of Cert o
+fals, Contraexemples and Ordena are kept there too, and cleared like the rest.
 `localStorage`, which stays on a shared computer, holds only settings and the professor key.
 
 In the server log: the address and path of each request (the web server's own line; the professor key travels in the
@@ -52,6 +53,7 @@ student unless a provider repeats it in an error.
 | Diagnosis, reply, guard | The exercise and its solution sheet, the notes, and the conversation |
 | Transcription | The photo, and the statement of the exercise |
 | Grading of Troba l'error | The document, and what the student marked and wrote |
+| Hints of Troba l'error | The document, what the student has marked and written so far, and the hints they already have |
 | Grading of Cert o fals | The statements and their solutions, and the student's answers |
 | Generation and verification of content | Course content only, nothing of any student |
 

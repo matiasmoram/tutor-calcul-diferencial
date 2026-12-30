@@ -31,6 +31,7 @@ from core.mistakes.domain.entities.parted_mistake_exercise import (
     PartText,
     PartToReview,
 )
+from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_source import ProblemSource
@@ -59,6 +60,13 @@ class GradingRequest(BaseModel):
             check_text(a.id)
             check_text(a.comment)
         return annotations
+
+
+class HintRequest(GradingRequest):
+    """The student's work as it is, not submitted. A press with nothing marked nor written is a request too."""
+
+    anotacions: list[Annotation] = Field(default=[], max_length=40)
+    missatge: StudentText = Field(default="", max_length=500)
 
 
 class MistakeDocumentResponse(BaseModel):
@@ -180,17 +188,21 @@ class MistakeSessionResponse(BaseModel):
     font: str
     solucio: MistakeDocumentResponse | PartedMistakeDocumentResponse
     generada_ara: bool
+    pistes_per_part: int  # how many hints a part has
     exercici: ExerciseResponse | None = None
     llista: SheetSummaryResponse | None = None
     teoria: TheoryIndexEntryResponse | None = None
 
     @classmethod
-    def from_entity(cls, started: StartedMistakeSession, course: Course) -> "MistakeSessionResponse":
+    def from_entity(
+        cls, started: StartedMistakeSession, course: Course, hints_per_part: int
+    ) -> "MistakeSessionResponse":
         out = cls(
             session_id=started.session.id,
             font=started.source.kind,
             solucio=_public(started.document),
             generada_ara=started.generated_now,
+            pistes_per_part=hints_per_part,
         )
         if isinstance(started.source, ProblemSource):
             ex = started.source.exercise
@@ -202,8 +214,24 @@ class MistakeSessionResponse(BaseModel):
         return out
 
 
-class PartHintResponse(BaseModel):
+class ShownHintResponse(BaseModel):
+    missatge: str  # what the student wrote when they asked
     pista: str
+
+    @classmethod
+    def from_entity(cls, hint: AskedHint) -> "ShownHintResponse":
+        return cls(missatge=hint.message, pista=hint.text)
+
+
+class PartHintsResponse(BaseModel):
+    pistes: list[ShownHintResponse]  # all of the part, the new one last
+    # The new one again, for a page opened before the live hints were deployed, which reads only this. Remove it in
+    # the first release after theirs.
+    pista: str
+
+    @classmethod
+    def from_entity(cls, hints: list[AskedHint]) -> "PartHintsResponse":
+        return cls(pistes=[ShownHintResponse.from_entity(h) for h in hints], pista=hints[-1].text)
 
 
 class PartScoreResponse(BaseModel):
@@ -307,10 +335,13 @@ class ResumedMistakeSessionResponse(BaseModel):
     anotacions: list[Annotation]  # Document sencer
     resultat: MistakeGradingResponse | None  # Document sencer
     parts: list[ReviewedPartResponse]  # Pas a pas
-    pistes: dict[int, str]  # Pas a pas
+    pistes: dict[int, list[ShownHintResponse]]  # Pas a pas, by part
+    pistes_per_part: int
 
     @classmethod
-    def from_entity(cls, resumed: ResumedMistakeSession, connections: Connections) -> "ResumedMistakeSessionResponse":
+    def from_entity(
+        cls, resumed: ResumedMistakeSession, connections: Connections, hints_per_part: int
+    ) -> "ResumedMistakeSessionResponse":
         whole = resumed.reviewed
         return cls(
             session_id=resumed.session.id,
@@ -318,7 +349,8 @@ class ResumedMistakeSessionResponse(BaseModel):
             anotacions=whole.annotations if whole else [],
             resultat=MistakeGradingResponse.from_entity(whole.outcome) if whole else None,
             parts=[ReviewedPartResponse.from_entity(p, connections) for p in resumed.reviewed_parts],
-            pistes=resumed.hints,
+            pistes={part: [ShownHintResponse.from_entity(h) for h in hints] for part, hints in resumed.hints.items()},
+            pistes_per_part=hints_per_part,
         )
 
 

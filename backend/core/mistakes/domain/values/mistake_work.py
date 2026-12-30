@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading
 from core.mistakes.domain.entities.mistake_session import MistakeSession
+from core.mistakes.domain.values.asked_hint import AskedHint
 
 
 class MistakeSubmission(BaseModel):
@@ -20,3 +21,7 @@ class MistakeWork(BaseModel):
 
     session: MistakeSession
     submissions: list[MistakeSubmission]
+
+
+class HintedMistakeWork(MistakeWork):
+    hints: list[AskedHint]  # oldest first

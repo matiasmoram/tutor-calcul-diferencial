@@ -65,6 +65,8 @@ def catalogue(student_model: str = STUDENT_MODEL, generation_model: str = GENERA
         AssistantSpec(GENERAL, "", generation_model, reads_images=True),
         AssistantSpec("tutor_transcription", tutoring.TRANSCRIPTION_SYSTEM, student_model, reads_images=True),
         *(AssistantSpec(name, prompt, student_model) for name, prompt in for_students.items()),
+        # A student waits for this one, but the hints were only measured with the larger model (docs/troba-l-error.md).
+        AssistantSpec("errades_hint", mistakes.HINT_SYSTEM, generation_model),
         *(AssistantSpec(name, prompt, generation_model) for name, prompt in for_generation.items()),
     ]
 

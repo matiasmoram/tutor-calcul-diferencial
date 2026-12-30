@@ -23,7 +23,7 @@ async def test_a_started_session_is_stored_with_its_owner(w: Wiring) -> None:
 async def test_the_owner_grades_a_whole_document_and_a_part(w: Wiring) -> None:
     assert (await w.whole.grade(await w.start("sencer"), [], ANNA)).grading is not None
     sid = await w.start("per_parts")
-    assert (await w.hints.reveal(sid, 2, ANNA)).hint == "pista 2"
+    assert (await w.hint(sid, 2)).text == "pista 2"
     assert (await w.parts.grade(sid, 2, [], ANNA)).graded.part == 2
 
 
@@ -39,7 +39,7 @@ async def test_a_stranger_cannot_grade_a_whole_document(w: Wiring, stranger: Ses
 async def test_a_stranger_gets_no_hint_and_no_grading_of_a_part(w: Wiring, stranger: SessionOwner | None) -> None:
     sid = await w.start("per_parts")
     with pytest.raises(MistakeSessionNotFoundException):
-        await w.hints.reveal(sid, 2, stranger)
+        await w.hint(sid, 2, requester=stranger)
     with pytest.raises(MistakeSessionNotFoundException):
         await w.parts.grade(sid, 2, [], stranger)
     stored = await w.sessions.get(sid)

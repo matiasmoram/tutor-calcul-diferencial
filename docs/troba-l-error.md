@@ -45,7 +45,9 @@ layouts have separate pools of ready documents.
    press «Marca com a error» and write why it is wrong, as many times as they want. The results the text cites are links,
    also there ([ui.md](ui.md), Citations): a wrong citation can be the error, and this is how to check it. Unsent marks are kept per document
    and part in the tab's sessionStorage, so a reload gives them back.
-4. They can ask for the part's hint («Pista (−15 %)»), which lowers that part's score. Submitting grades that part and
+4. Under the part they can ask for a hint («Pista (−15 %)»), in one press or after writing what they have tried. It answers
+   the marks they have at that moment, their explanations and that message. A part has three hints and its score is
+   lowered once. Submitting grades that part and
    shows its error, correction and feedback, then the correct text of the clean parts up to the next flawed part, which
    opens. After the last flawed part comes the final result: the score, the score of each part, the totals and the whole
    correct resolution, and at most two ways on ([architecture.md](architecture.md), Connections): for a problem, first, to solve it with the tutor.
@@ -234,13 +236,88 @@ left no model is called.
 - **Document sencer**: score = 100 × (sum of the best points / N − 0.1 × false positives), floored at 0. Graded once;
   later submissions get the stored result, which reveals every error.
 - **Pas a pas**: each flawed part is graded on its own, with the same rules and N = 1. Only the part's own
-  paragraphs can be marked. If the student asked for the part's hint, its score is multiplied by 0.85 (`HINT_FACTOR`)
+  paragraphs can be marked. If the student asked for a hint, or for the three, its score is multiplied by 0.85 (`HINT_FACTOR`)
   and rounded. The overall score is the mean of the part scores, rounded; `trobats`, `total` and
   `falsos_positius` are summed.
 
 Parts are graded in order, each once; a repeated submission for a graded part returns the stored result. A grading
 holds a claim on the session (240 s deadline); a concurrent submission gets 409 until it is stored. A hint is
 recorded under the same claim, so it cannot land under a running grading.
+
+## Live hints
+
+A hint answers the student's work: `PartHintGiver` (`application/part_hint_giver.py`), under the session's claim.
+
+1. **Situation, in code** (`domain/services/hint_situation.py`): nothing marked; on the error, with or without a reason; on a
+   consequence of it; on something correct; or in several places.
+2. **Writing, by the model** (`HINT_SYSTEM`, one call), in this order: whether what the student claims is true
+   (`lectura`), the few expressions that would tell them where the error is or why (`delaten`), and the hint for the situation.
+   Only the call log keeps the first two. A false reason gets a small check that shows it false; a right and complete one,
+   that it holds and has to be written down; a mark without a reason has to be justified, as if it could be right. A student
+   on something correct who says so themselves, or who asks for the answer, or who has already had a hint about that mark, is told
+   that it holds and gets a way to go through the rest. The writer has the earlier hints, and the stored one only while the
+   student is still looking for the place and if it passes the checks below.
+3. **Checks, in code** (`domain/services/hint_guard.py`): at most three sentences and formulas that render; no formula or
+   data of the explanation or the correction, nor a copy of their words; no verdict on where the error is; nothing that
+   points at the error's sentence (its formulas, its words, a paragraph or one of several marks by its number or its place),
+   unless every mark of the student is on it; no telling which mark to keep or remove; nothing they were told already; and none of the expressions the writer itself listed, a hint
+   without that list being refused. What the student has written is not a secret, but text of the document pasted in it is
+   not theirs. A refused draft is asked again, twice at most, with the reasons.
+
+   Code recognises spellings, not meanings: it cannot promise that no hint names the flaw. A writer that lists the wrong
+   expressions, or says the same in other words, goes through.
+
+**Three hints**: the first says what to do; the second and the third organise that work better (what to copy, what to put
+beside it, where to stop), never what is wrong with the step. There is nothing left to say after that but the answer.
+
+**When it fails**: past 20 s (`HINT_DEADLINE_S`), or with the model down or three drafts refused, the student gets the stored
+hint. If they have that one already, a 503 says so and nothing is counted. The table of the hints comes from
+`supabase/migrations/20261228000000_mistake_asked_hints.sql`: until it is applied the server starts with a warning and a part
+has the stored hint only, as before, and the page says so: with nothing kept there would be no limit of hints, nor of the day. The table is looked
+for at the start: restart after applying it.
+
+**What the student writes is data**: it goes between quotes in the user message, and the checks do not depend on the model
+having obeyed.
+
+### How good they are
+
+`scripts/eval/live_hints.py` invents students in each situation on the ready documents and asks for their three hints
+through the use case. The rule is in its docstring, written before reading any hint. The present version was judged on 28
+December 2026 by an independent reader (an AI agent that had not seen the prompt, with a brief that gave no thresholds): 40
+new students, on documents not used while tuning, with the live hint and the stored one shuffled.
+
+| First hint, of 40 | Live | Stored | Asked of the live one |
+|---|---|---|---|
+| Answers the student | 40 | 20 | 9 in 10 |
+| True | **39** | 40 | all |
+| Moves them | 39 | 36 | 17 in 20 |
+| Gives away something the student had not said | **3** | 1 | 1 in 20, that is 2 |
+| Better of the two | 34 | 6 | 3 in 4 of those who had marked or written something (32 of 37) |
+
+**Two conditions are missed**, by one hint each:
+
+- One of them takes a false inequality of the step for granted: it asks which property gives it.
+- Three say too much: one names the flaw as a question, and two tell a student in doubt that the text says the opposite of
+  what they think, or that it lacks a condition.
+
+Six more live hints were marked as giving something away because they confirm a reason that the student had already given
+in full («la raó se sosté»). That is what they are meant to do, and they are not counted above. Of the 80 second and third hints all
+are true, 79 move the student and one gives something away, besides 17 such confirmations; 70 answer the student: the others
+are orderly but would serve anybody. The median wait was 6.8 s and the worst 20 s.
+
+After that reading one thing changed: the prompt says not to take any claim of the step for granted, and asks where it *should*
+come from. The case with the false inequality, asked four times more, and 27 other spent ones showed no new false hint
+to the author. Nobody else has judged that version.
+The checks have become stricter since; on the same 40 students they cost nothing: 119 live hints of 120, 128 drafts (134
+before) and a median wait of 6.7 s.
+
+An earlier version, read by its own author on 39 other students, gave the answer away in 3 first hints and in 5 of 26 later ones,
+which named the property or the theorem that fails. That is why the writer now lists first what it cannot say.
+
+**The model matters.** The same prompt with `gpt-5.6-luna`, on 40 of the students used for tuning, needed 198 drafts for 119
+hints instead of 135 for 120, left the student with the stored hint, or none, 17 times instead of once, and gave the answer
+away more often in the half that the author read. (It ran inside the grader's assistant, whose own prompt it also read: an approximation.) Production
+therefore uses `gpt-5.6-sol` at medium effort, as measured; it costs about 3 cents a hint, some twenty times luna.
 
 ## Ready pool and generation policy
 
@@ -264,14 +341,14 @@ The two list endpoints take `?format=sencer|per_parts` (default `sencer`) and co
 |---|---|---|
 | `GET /api/errades/teoria` | — | Results of the notes by topic, with ready documents per difficulty |
 | `GET /api/errades/disponibles` | — | `{source id: {difficulty: n}}` of ready documents |
-| `POST /api/errades/sessions` | `{exercici_id` or `teoria_id, dificultat, nova, excepte, format}` | `session_id`, `font`, `solucio` (the document), the exercise (`exercici`, `llista`) or the item's label (`teoria`), `generada_ara` |
-| `GET /api/errades/sessions/{id}` | — | The session as the student left it: the document as first shown, the hints used (`pistes`) and what is graded, with its highlights (`anotacions` and `resultat`, or each of `parts`). The page asks for it on a reload |
+| `POST /api/errades/sessions` | `{exercici_id` or `teoria_id, dificultat, nova, excepte, format}` | `session_id`, `font`, `solucio` (the document), the exercise (`exercici`, `llista`) or the item's label (`teoria`), `generada_ara`, `pistes_per_part` (how many hints a part has) |
+| `GET /api/errades/sessions/{id}` | — | The session as the student left it: the document as first shown, the hints given (`pistes`: by part, `[{missatge, pista}]`; `pistes_per_part`) and what is graded, with its highlights (`anotacions` and `resultat`, or each of `parts`). The page asks for it on a reload |
 | `POST /api/errades/sessions/{id}/correccio` | `{anotacions: [{id, fragment, inici, fi, comentari}]}`, at most 40 | Document sencer only: score, found, total, false positives, per-highlight results, the declared errors; for theory, the original item |
-| `POST /api/errades/sessions/{id}/parts/{part}/pista` | — | Pas a pas only: `{pista}` |
+| `POST /api/errades/sessions/{id}/parts/{part}/pista` | `{anotacions, missatge}`, both optional: the unsent marks, and at most 500 characters | Pas a pas only: `{pistes: [{missatge, pista}], pista}`, every hint of the part with the new one last; `pista` repeats it for the pages opened before the live hints and goes in the next release ([Live hints](#live-hints)) |
 | `POST /api/errades/sessions/{id}/parts/{part}/correccio` | same as above | Pas a pas only: the part's grading, its correct text, the next part or the final result |
 
 `format` in the session request is `sencer` (default) or `per_parts`. Both POST corrections and the session start are
-rate-limited as model calls; the hint is not. The document never contains the errors.
+rate-limited as model calls, and so is the hint. The document never contains the errors.
 
 **`solucio` of a Document sencer**: `id`, `font`, `dificultat`, `fragments`, `n_enunciat`, `n_errors`.
 
@@ -294,9 +371,9 @@ response has the grading JSON of Document sencer restricted to the part (`nota`,
 A part with nothing marked is graded 0 with no model call.
 
 **Errors**: 404 unknown session, part without an error, or document; 409 a grading running for the session, a part
-sent out of order, a session of the other layout (each layout is graded only through its own endpoints), or nothing
-ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed model call; 503 no
-attempt to generate a document was good enough; 504 generation or grading deadline.
+sent out of order, a session of the other layout (each layout is graded only through its own endpoints), a hint of a
+part already graded or with its three hints given, or nothing ready; 422 per_parts for a problem with a single step, or an invalid source or annotation; 502 failed model call; 503 no
+attempt to generate a document was good enough, or no new hint for a student who has the stored one; 504 generation or grading deadline.
 
 ## Storage
 
@@ -306,11 +383,12 @@ attempt to generate a document was good enough; 504 generation or grading deadli
 | `mistake_sessions` | The session, its `layout`, and the claim of a grading in progress |
 | `mistake_gradings` | The one grading of a Document sencer session |
 | `mistake_part_gradings` | The grading of each part of a Pas a pas session (one per `(session_id, part)`): annotations and result, with `hint_used` |
-| `mistake_part_hints` | The parts whose hint was asked, one row per `(session_id, part)` |
+| `mistake_part_hints` | The parts that score less because a hint was asked, one row per `(session_id, part)` |
+| `mistake_asked_hints` | Each hint as it was given, with the marks and the message the student had then |
 
 The `layout` columns and the two part tables come from `supabase/migrations/20261031000000_mistake_parts.sql`. Model
 calls are logged under the stages `mistakes_generation` (writer and corrupter), `mistakes_verification` (all blind
-checks), `mistakes_judgement` (the judge) and `mistakes_grading`.
+checks), `mistakes_judgement` (the judge), `mistakes_grading` and `mistakes_hint`.
 
 ## Pre-generation and offline authoring
 
@@ -347,6 +425,9 @@ Both workflows write the same files under `backend/generats/errades/`, which are
   same blind rule.
 - Pas a pas guarantees independent errors by construction. Document sencer does it only through the verifier, so a
   dependence the verifier misses can survive.
+- A live hint can still say too much in words of its own: the checks see formulas, copies, places and what the writer lists,
+  not every paraphrase. When no live one comes out, the student gets the stored hint, which was written
+  for nobody in particular.
 - The grader judges explanations in free text; only placement and arithmetic are deterministic.
 - A problem with a single-step solution sheet is not available as Pas a pas.
 - About one in three generated errors would still be rewritten by a careful author. The usual faults are a claim stuck onto

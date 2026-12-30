@@ -51,8 +51,10 @@ class InvalidAnnotationsException(MistakesException):
 
 
 class GradingInProgressException(MistakesException):
+    """The session is claimed: by a grading, or by a hint being written."""
+
     def __init__(self) -> None:
-        super().__init__("Ja s'està corregint aquest document.", 409)
+        super().__init__("Encara s'està responent a la petició anterior. Espera uns segons i torna-ho a provar.", 409)
 
 
 class MistakeGradingTimeoutException(MistakesException):
@@ -113,6 +115,18 @@ class MistakePartAlreadyGradedException(MistakesException):
         super().__init__("Aquesta part ja s'ha corregit.", 409)
         self.session_id = session_id
         self.part = part
+
+
+class NoHintsLeftException(MistakesException):
+    def __init__(self) -> None:
+        super().__init__("Ja has demanat totes les pistes d'aquesta part.", 409)
+
+
+class HintUnavailableException(MistakesException):
+    """No new hint could be written and the student already has the stored one. Nothing is recorded: they can ask again."""
+
+    def __init__(self) -> None:
+        super().__init__("Ara mateix no surt cap pista nova. Torna-ho a provar d'aquí a una estona.", 503)
 
 
 class MistakePartsUnavailableException(MistakesException):

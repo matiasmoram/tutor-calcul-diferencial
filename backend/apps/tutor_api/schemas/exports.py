@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_grading import AnnotationResult
-from core.mistakes.domain.values.mistake_work import MistakeSubmission, MistakeWork
+from core.mistakes.domain.values.asked_hint import AskedHint
+from core.mistakes.domain.values.mistake_work import HintedMistakeWork, MistakeSubmission
 from core.quizzes.domain.entities.grading import Answer, StatementGrading
 from core.quizzes.domain.entities.quiz_session import QuizSession, QuizSubmission
 from core.shared.domain.ownership import SessionOwner
@@ -135,6 +136,21 @@ class ExportedMistakeSubmission(BaseModel):
         )
 
 
+class ExportedHint(BaseModel):
+    part: int
+    t: float
+    anotacions: list[Annotation]  # what the student had marked and written when they asked
+    missatge: str
+    pista: str
+    viva: bool  # written for that work; false: the hint stored in the document
+
+    @classmethod
+    def from_entity(cls, hint: AskedHint) -> Self:
+        return cls(
+            part=hint.part, t=hint.at, anotacions=hint.marks, missatge=hint.message, pista=hint.text, viva=hint.live
+        )
+
+
 class ExportedMistakeSession(ExportedSession):
     mode: Literal["errades"] = "errades"
     font: str
@@ -142,11 +158,12 @@ class ExportedMistakeSession(ExportedSession):
     document: str
     dificultat: str
     format: str
-    pistes: list[int]
+    pistes: list[int]  # the parts that score less for having asked
+    pistes_donades: list[ExportedHint]
     lliuraments: list[ExportedMistakeSubmission]
 
     @classmethod
-    def from_entity(cls, work: MistakeWork) -> Self:
+    def from_entity(cls, work: HintedMistakeWork) -> Self:
         session = work.session
         return cls(
             sessio=session.id,
@@ -158,6 +175,7 @@ class ExportedMistakeSession(ExportedSession):
             dificultat=session.difficulty,
             format=session.layout,
             pistes=session.hinted_parts,
+            pistes_donades=[ExportedHint.from_entity(h) for h in work.hints],
             lliuraments=[ExportedMistakeSubmission.from_entity(s) for s in work.submissions],
         )
 

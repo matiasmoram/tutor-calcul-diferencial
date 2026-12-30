@@ -12,7 +12,7 @@ from apps.tutor_api import server
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument, PartedMistakeExercise
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository
-from core.shared.llm.client import JsonObject, Stage
+from core.shared.llm.client import JsonObject, LLMError, Stage
 from core.shared.storage.session_provider import SQLModelSessionProvider
 from tests.core.mistakes.builders import PARTS, parted, solution, theory_parted
 from tests.fakes.llm import ScriptedLLMClient
@@ -22,6 +22,7 @@ THEORY_DOC = PartedMistakeExercise.model_validate(
     theory_parted().model_dump(mode="json") | {"id": "0000000000cc", "exercici": "T3.13"}
 )
 START = {"exercici_id": "t2-4c", "dificultat": "normal", "format": "per_parts"}
+HINT = "Què compares en el que has marcat, i com sabries quin costat és més gran?"
 GRADING_KEYS = {"nota", "trobats", "total", "falsos_positius", "anotacions", "errors", "resum", "crida"}
 
 
@@ -175,23 +176,56 @@ def test_parts_are_graded_in_order_up_to_the_final_result(api: TestClient, scrip
     assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
 
 
-def test_a_hint_is_recorded_once_and_costs_its_part(api: TestClient, scripted_llm: ScriptedLLMClient) -> None:
+def test_a_hint_answers_the_work_sent_and_costs_its_part_once(api: TestClient, scripted_llm: ScriptedLLMClient) -> None:
     _store(api, DOC)
+    down = LLMError("down")
+    scripted_llm.then(Stage.MISTAKES_HINT, down, {"lectura": "No en diu res.", "delaten": ["signe"], "pista": HINT})
     scripted_llm.then(Stage.MISTAKES_GRADING, _found("e1"))
     sid = _start(api)
     url = f"/api/errades/sessions/{sid}/parts"
     later = api.post(f"{url}/3/pista")
     assert later.status_code == 409 and later.json()["detail"] == "Primer cal corregir la part anterior."
     assert api.post(f"{url}/1/pista").status_code == 404
-    hint = api.post(f"{url}/2/pista")
-    assert hint.status_code == 200 and hint.json() == {"pista": "pista 2"}
-    assert api.post(f"{url}/2/pista").json() == {"pista": "pista 2"}
+    assert api.post(f"{url}/2/pista", json={"missatge": "x" * 501}).status_code == 422
+    # Nothing marked nor written, not even a body, and the model down: the stored hint.
+    stored = {"missatge": "", "pista": "pista 2"}
+    assert api.post(f"{url}/2/pista").json() == {"pistes": [stored], "pista": "pista 2"}
+    work = {"anotacions": [_on(0)], "missatge": "no sé per què"}
+    assert api.post(f"{url}/2/pista", json=work).json() == {
+        "pistes": [stored, {"missatge": "no sé per què", "pista": HINT}],
+        "pista": HINT,
+    }
+    assert '"no sé per què"' in scripted_llm.requests[Stage.MISTAKES_HINT][1].user
 
     graded = api.post(f"{url}/2/correccio", json={"anotacions": [_on(0)]}).json()
     assert graded["nota"] == 85
     last = api.post(f"{url}/3/correccio", json={"anotacions": []}).json()
     assert last["final"]["nota"] == 42
     assert last["final"]["parts"] == [{"part": 2, "nota": 85, "pista": True}, {"part": 3, "nota": 0, "pista": False}]
+
+
+def test_without_the_table_of_the_hints_the_server_starts_and_gives_the_stored_one(
+    ready_to_start: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The code may be deployed before its Postgres migration is applied by hand."""
+    with closing(sqlite3.connect(tmp_path / "api.db")) as db, db:
+        db.execute("DROP TABLE mistake_asked_hints")
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    monkeypatch.setenv("TUTOR_DEMO", "1")
+    llm = ScriptedLLMClient({})
+    with TestClient(server.create_app(llm=llm)) as api:
+        _store(api, DOC)
+        url = f"/api/errades/sessions/{_start(api)}"
+        stored = [{"missatge": "", "pista": "pista 2"}]
+        assert api.post(f"{url}/parts/2/pista", json={"anotacions": [_on(0)]}).json()["pistes"] == stored
+        again = api.post(f"{url}/parts/2/pista", json={"anotacions": [_on(0)]})
+        assert again.status_code == 409 and llm.calls(Stage.MISTAKES_HINT) == 0
+        resumed = api.get(url).json()
+        assert resumed["pistes"] == {"2": stored} and resumed["pistes_per_part"] == 1
+        assert api.post(f"{url}/parts/2/correccio", json={"anotacions": []}).status_code == 200
+        [exported] = api.get("/api/professor/exportacio/errades").json()["sessions"]
+        assert exported["pistes"] == [2] and exported["pistes_donades"] == []
 
 
 def test_a_session_is_read_back_part_by_part_as_it_was_corrected(
@@ -201,17 +235,24 @@ def test_a_session_is_read_back_part_by_part_as_it_was_corrected(
     scripted_llm.then(Stage.MISTAKES_GRADING, _found("e1"))
     started = api.post("/api/errades/sessions", json=START).json()
     url = f"/api/errades/sessions/{started['session_id']}"
-    opened = {"session_id": started["session_id"], "solucio": started["solucio"], "anotacions": [], "resultat": None}
+    assert started["pistes_per_part"] == 3
+    opened = {key: started[key] for key in ("session_id", "solucio", "pistes_per_part")}
+    opened |= {"anotacions": [], "resultat": None}
     assert api.get(url).json() == opened | {"parts": [], "pistes": {}}
 
-    api.post(f"{url}/parts/2/pista")
-    assert api.get(url).json() == opened | {"parts": [], "pistes": {"2": "pista 2"}}
+    api.post(f"{url}/parts/2/pista", json={"missatge": "no ho veig"})
+    hinted = {"pistes": {"2": [{"missatge": "no ho veig", "pista": "pista 2"}]}}
+    [exported] = api.get("/api/professor/exportacio/errades").json()["sessions"]
+    [given] = exported["pistes_donades"]
+    assert given.pop("t") > 0
+    assert given == {"part": 2, "anotacions": [], "missatge": "no ho veig", "pista": "pista 2", "viva": False}
+    assert api.get(url).json() == opened | {"parts": []} | hinted
     first = {
         "anotacions": [_on(0)],
         "resultat": api.post(f"{url}/parts/2/correccio", json={"anotacions": [_on(0)]}).json(),
     }
     halfway = api.get(url).json()
-    assert halfway == opened | {"parts": [first], "pistes": {"2": "pista 2"}}
+    assert halfway == opened | {"parts": [first]} | hinted
     # Still nothing that would give away the part under review.
     shown = "\n".join(_strings(halfway))
     assert "pista 3" not in shown
@@ -219,7 +260,7 @@ def test_a_session_is_read_back_part_by_part_as_it_was_corrected(
 
     # The first part comes back as it was when it was graded: with the part after it, not with the final result.
     last = {"anotacions": [], "resultat": api.post(f"{url}/parts/3/correccio", json={"anotacions": []}).json()}
-    assert api.get(url).json() == opened | {"parts": [first, last], "pistes": {"2": "pista 2"}}
+    assert api.get(url).json() == opened | {"parts": [first, last]} | hinted
     assert scripted_llm.calls(Stage.MISTAKES_GRADING) == 1
 
 

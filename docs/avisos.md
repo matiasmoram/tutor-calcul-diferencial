@@ -39,4 +39,4 @@ and say why. The flag is a small ticket for the professors and for whoever runs 
 | `POST /api/professor/avisos/{id}/estat` | `{estat, nota}` | the flag |
 | `GET /api/professor/crides/{sessio}` | — | the session's model calls (whoever runs the tool only) |
 
-Table: `reports` (SQLite migration `0002_reports.sql`, Postgres `20261229000000_reports.sql`).
+Table: `reports` (SQLite migration `0003_reports.sql`, Postgres `20261229000000_reports.sql`).

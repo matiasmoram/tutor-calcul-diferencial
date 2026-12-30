@@ -102,3 +102,23 @@ class PregeneratedMistakeSource(Protocol):
     def load_all(self) -> list[MistakeDocument]:
         """The documents of both layouts."""
         ...
+
+
+class PregeneratedMistakeStore(PregeneratedMistakeSource, Protocol):
+    """Where the offline scripts write the documents they generate or import."""
+
+    def of_source(self, source_id: str) -> list[MistakeDocument]:
+        """The documents of the source, both layouts and every difficulty."""
+        ...
+
+    def save(self, document: MistakeDocument) -> object:
+        """What it returns (where the document went) is the store's own."""
+        ...
+
+    def delete(self, document: MistakeDocument) -> None: ...
+
+
+class ReferenceHasher(Protocol):
+    """Fingerprints the reference (sheet or notes) a document is checked against: it changes when they do."""
+
+    def reference_hash(self, source: MistakeSource) -> str: ...

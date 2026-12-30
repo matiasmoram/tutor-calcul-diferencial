@@ -34,7 +34,7 @@ from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepos
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
-from core.shared.storage.schema_check import stored_columns
+from core.shared.storage.schema_check import lacks, stored_columns
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.sqlite_file import backup
 from core.shared.storage.table_registry import register_all_tables
@@ -134,6 +134,8 @@ async def copy_from() -> None:
     tables = SQLModel.metadata.sorted_tables  # whatever a row points to goes before it
     try:
         async with source.connect() as read, target.begin() as write:
+            if missing := await read.run_sync(lacks):
+                sys.exit(f"the source lacks {', '.join(missing)}: apply its migrations first, then copy")
             for table in tables:
                 if (await write.exec(select(func.count()).select_from(table))).one():
                     sys.exit(f"the target already has rows in {table.name}: copy into a new database")

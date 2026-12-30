@@ -47,6 +47,9 @@ docker compose up --build   # http://localhost:8000
 
 What the university's server needs: Docker, a public https address, and a local disk.
 
+`deploy/upc/` has these steps ready as a compose file with Caddy for https; [migration-upc.md](migration-upc.md) moves the
+record from Supabase and the models to LAMB, in order, with the way back.
+
 1. Build the image, or copy it there: `docker build -t tutor-calcul .`
 2. Write the settings in a file only its owner reads (`chmod 600 tutor.env`): `DATABASE_URL=sqlite:////data/tutor.db`,
    `TUTOR_CLAU_PROFESSOR`, `LLM_PROVIDER` with that provider's settings ([below](#configuration-reference)), and for

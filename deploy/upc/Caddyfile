@@ -1,0 +1,16 @@
+# https in front of the tutor (docs/deploy.md, "Behind a reverse proxy"). Caddy gets and renews the certificate itself
+# when the domain points to this server and ports 80 and 443 are open from the internet.
+{$TUTOR_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 10MB # a photo of a written answer
+	}
+	# Caddy sends the client's address in X-Forwarded-For; the image trusts it from Docker's networks
+	# (FORWARDED_ALLOW_IPS), so the rate limits count each student, not the proxy.
+	reverse_proxy app:8000 {
+		transport http {
+			response_header_timeout 310s # a tutor turn may take 300 s
+			read_timeout 310s
+		}
+	}
+}

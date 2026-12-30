@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
+from sqlalchemy import Insert, Table
 from sqlalchemy.exc import OperationalError
 
 from core.shared.storage.sqlite_file import migrate
@@ -88,11 +89,31 @@ def test_copy_from_moves_every_row_to_an_empty_database_and_only_there(
 def test_copy_from_leaves_nothing_behind_when_it_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     source, target = tmp_path / "source.db", tmp_path / "target.db"
     _filled(source)
-    with closing(sqlite3.connect(source)) as raw:
-        raw.execute("DROP TABLE mistake_sessions")  # copied after mistake_exercises
+    real_insert = db.insert
+
+    def breaks_on_sessions(table: Table) -> Insert:  # mistake_sessions is copied after mistake_exercises
+        if table.name == "mistake_sessions":
+            raise OperationalError("INSERT", {}, Exception("disk I/O error"))
+        return real_insert(table)
+
+    monkeypatch.setattr(db, "insert", breaks_on_sessions)
     monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
     _sqlite(monkeypatch, target)
-    with pytest.raises(OperationalError, match="mistake_sessions"):
+    with pytest.raises(OperationalError, match="disk I/O error"):
+        asyncio.run(db.copy_from())
+    assert _dump(target) == []
+
+
+def test_copy_from_refuses_a_source_older_than_the_code_before_writing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source, target = tmp_path / "source.db", tmp_path / "target.db"
+    _filled(source)
+    with closing(sqlite3.connect(source)) as raw:
+        raw.execute("DROP TABLE mistake_sessions")
+    monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
+    _sqlite(monkeypatch, target)
+    with pytest.raises(SystemExit, match="the source lacks mistake_sessions: apply its migrations first"):
         asyncio.run(db.copy_from())
     assert _dump(target) == []
 

@@ -9,7 +9,7 @@ importable from the server, the scripts and the tests). The reference implementa
 ## Layout
 
 - `core/<context>/` is a bounded context: `access`, `course`, `tutoring`, `mistakes`, `quizzes`, `counterexamples`,
-  `proofs`, `connections`. Each is a triad `domain/ → application/ → infra/`; `infra/` exists only when the context persists something or talks
+  `proofs`, `connections`, `reports`. Each is a triad `domain/ → application/ → infra/`; `infra/` exists only when the context persists something or talks
   to the outside.
 - Inside `domain/`:
   - `entities/`: objects with identity and lifecycle (`TutorSession`, `Quiz`, `MistakeExercise`).
@@ -23,6 +23,8 @@ importable from the server, the scripts and the tests). The reference implementa
 - `connections` says what there is about a result and where to go after finishing something. It persists nothing: its
   `infra/` reads two authored files, and its port (what is ready) is implemented in `apps/tutor_api/connections.py`, the only place that knows every
   activity.
+- `reports` keeps the flags ("avisos") raised on what the models wrote, and lets whoever runs the tool read the model
+  calls of a session behind one ([avisos.md](avisos.md)).
 - `core/shared/` is the shared kernel:
   - `domain/`: ids, exceptions, clock, contract aliases, model usage, claim timeouts, single-flight, and whose a
     practice session is (`ownership.py`).

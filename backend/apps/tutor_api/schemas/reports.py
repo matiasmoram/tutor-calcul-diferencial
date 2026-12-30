@@ -4,6 +4,7 @@ from typing import Self
 
 from pydantic import BaseModel, Field
 
+from apps.tutor_api.schemas.student_text import StudentText
 from core.reports.application.report_filer import ReportFilerInput
 from core.reports.domain.entities.report import MAX_COMMENT, MAX_SHOWN, Report, ReportMode, ReportStatus
 from core.shared.llm_calls.domain.llm_call import LLMCall
@@ -11,11 +12,11 @@ from core.shared.llm_calls.domain.llm_call import LLMCall
 
 class ReportRequest(BaseModel):
     mode: ReportMode
-    sessio: str | None = Field(default=None, max_length=64)
-    on: str = Field(default="", max_length=120)
-    mostrat: str = Field(default="", max_length=MAX_SHOWN)
-    comentari: str = Field(min_length=1, max_length=MAX_COMMENT, pattern=r"\S")
-    pagina: str = Field(default="", max_length=300)
+    sessio: StudentText | None = Field(default=None, max_length=64)
+    on: StudentText = Field(default="", max_length=120)
+    mostrat: StudentText = Field(default="", max_length=MAX_SHOWN)
+    comentari: StudentText = Field(min_length=1, max_length=MAX_COMMENT, pattern=r"\S")
+    pagina: StudentText = Field(default="", max_length=300)
 
     def to_domain(self) -> ReportFilerInput:
         return ReportFilerInput(
@@ -68,7 +69,7 @@ class ReportResponse(BaseModel):
 
 class ReportStatusRequest(BaseModel):
     estat: ReportStatus
-    nota: str = Field(default="", max_length=MAX_COMMENT)
+    nota: StudentText = Field(default="", max_length=MAX_COMMENT)
 
 
 class ModelCallResponse(BaseModel):

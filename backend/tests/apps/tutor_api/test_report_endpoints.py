@@ -65,6 +65,30 @@ def test_a_flag_needs_a_reason(lti: TestClient, comment: str) -> None:
     assert lti.post("/api/avisos", json=body, headers=student).status_code == 422
 
 
+@pytest.mark.parametrize("field", ["comentari", "mostrat", "on", "pagina", "sessio"])
+def test_a_control_character_in_a_flag_is_a_422_not_a_500(lti: TestClient, field: str) -> None:
+    student = entered(lti, user_id="alu", roles="Learner")
+    body = {"mode": "tutor", "comentari": "Està malament."} | {field: "a\x00b"}
+    assert lti.post("/api/avisos", json=body, headers=student).status_code == 422
+
+
+def test_a_control_character_in_a_resolution_note_is_a_422(lti: TestClient) -> None:
+    report_id = _flag(lti, entered(lti, user_id="alu", roles="Learner"))
+    body = {"estat": "resolt", "nota": "a\x00b"}
+    assert lti.post(f"/api/professor/avisos/{report_id}/estat", json=body, headers=ADMIN).status_code == 422
+
+
+def test_whoever_flags_is_recorded_with_their_role(lti: TestClient) -> None:
+    _flag(lti, entered(lti, user_id="alu", roles="Learner"))
+    _flag(lti, entered(lti, user_id="prof", roles="Instructor"))
+    _flag(lti, ADMIN)
+    assert sorted(r["rol"] for r in lti.get("/api/professor/avisos", headers=ADMIN).json()) == [
+        "alumne",
+        "operador",
+        "professor",
+    ]
+
+
 def test_the_operator_reads_a_sessions_model_calls(lti: TestClient, scripted_llm: ScriptedLLMClient) -> None:
     student = entered(lti, user_id="alu", roles="Learner")
     sid = lti.post("/api/sessions", json={"exercici_id": "t2-4c"}, headers=student).json()["session_id"]

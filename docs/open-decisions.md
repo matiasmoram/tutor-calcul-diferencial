@@ -56,7 +56,7 @@ The question behind all the others.
 | Context | Today | What is known |
 |---|---|---|
 | The solution sheet of the exercise | Whole for the diagnosis and the judge; for the writer, only what the plan opens | Being measured in 2 |
-| The catalogue of common mistakes | In the diagnosis | Asking for the mistakes first and the steps after made it mark the wrong step in 54 of 60 solutions instead of 37 |
+| The catalogue of common mistakes | In the diagnosis | Asking for the mistakes first and the steps after made it find the step with the mistake in 54 of 60 solutions, instead of 37 |
 | The theory | The items the sheet cites, and the index of the topic. Not the whole notes | More is not clearly better: two definitions chosen at random did about as well as two chosen by the graph (31 against 26, p = 0.60, which does not prove that they are equal) |
 | The conversation | The latest messages whole, up to about 60; what came before, as state kept by code | Not compared with a summary, nor with less |
 | What the student did in other exercises | Nothing | See 7 |

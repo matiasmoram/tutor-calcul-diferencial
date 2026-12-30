@@ -7,7 +7,9 @@ from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_session import MistakeSession
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument, PartedMistakeExercise
 from core.mistakes.domain.exceptions import MistakeSessionNotFoundException
-from core.mistakes.domain.repository import MistakeExerciseRepository, MistakeSessionRepository
+from core.mistakes.domain.repository import AskedHintRepository, MistakeExerciseRepository, MistakeSessionRepository
+from core.mistakes.domain.services.shown_hints import shown_hints
+from core.mistakes.domain.values.asked_hint import AskedHint
 from core.mistakes.domain.values.mistake_work import MistakeWork
 from core.shared.domain.ids import SessionId
 from core.shared.domain.ownership import SessionOwner
@@ -28,7 +30,7 @@ class ResumedMistakeSession(BaseModel):
     document: MistakeDocument  # of the session's layout
     reviewed: ReviewedDocument | None  # "sencer", once graded
     reviewed_parts: list[ReviewedPart]  # "per_parts", in the order of the review
-    hints: dict[int, str]  # of the parts whose hint the student asked for
+    hints: dict[int, list[AskedHint]]  # of each hinted part, oldest first
 
 
 class MistakeSessionResumer:
@@ -36,11 +38,16 @@ class MistakeSessionResumer:
     shows nothing the student has not been shown: the corrections of what is graded and the hints asked for."""
 
     def __init__(
-        self, course: Course, sessions: MistakeSessionRepository, exercises: MistakeExerciseRepository
+        self,
+        course: Course,
+        sessions: MistakeSessionRepository,
+        exercises: MistakeExerciseRepository,
+        hints: AskedHintRepository,
     ) -> None:
         self._course = course
         self._sessions = sessions
         self._exercises = exercises
+        self._hints = hints
 
     async def resume(self, session_id: SessionId, requester: SessionOwner | None = None) -> ResumedMistakeSession:
         work = await self._sessions.work_of(session_id)
@@ -54,7 +61,7 @@ class MistakeSessionResumer:
             document=document,
             reviewed=self._reviewed(work),
             reviewed_parts=self._reviewed_parts(work, parted) if parted else [],
-            hints=_hints(session, parted) if parted else {},
+            hints=shown_hints(session, parted, await self._hints.of_session(session_id)) if parted else {},
         )
 
     def _reviewed(self, work: MistakeWork) -> ReviewedDocument | None:
@@ -77,8 +84,3 @@ class MistakeSessionResumer:
             )
             for n, graded in enumerate(gradings, 1)
         ]
-
-
-def _hints(session: MistakeSession, document: PartedMistakeExercise) -> dict[int, str]:
-    mistakes = {part: document.part(part).mistake for part in session.hinted_parts}
-    return {part: mistake.hint for part, mistake in mistakes.items() if mistake is not None}

@@ -38,7 +38,12 @@ from core.course.infra.graph_files import GRAPH_FILE, NOTIONS_FILE, load_graph, 
 from core.course.infra.yaml_course_source import YamlCourseSource
 from core.mistakes.application.pregenerated_importer import PregeneratedImporter as MistakesImporter
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
-from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepository, SQLModelMistakeSessionRepository
+from core.mistakes.infra.sqlmodel_repository import (
+    SQLModelAskedHintRepository,
+    SQLModelMistakeExerciseRepository,
+    SQLModelMistakeSessionRepository,
+)
+from core.mistakes.infra.unkept_hints import UnkeptHints
 from core.proofs.infra.yaml_proof_source import YamlProofSource
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
@@ -64,6 +69,7 @@ SOURCES_DIR = ROOT_DIR / "sources"
 MAX_BODY = 256 * 1024
 MAX_PHOTO_BODY = 10 * 1024 * 1024
 EXPORT_PAGES_PER_MINUTE = 60
+HINTS_TABLE = "mistake_asked_hints"
 PHOTO_ROUTE = r"/api/sessions/[^/]+/transcripcio"
 
 
@@ -90,15 +96,22 @@ def _check_startup(cfg: Config) -> None:
         logger.warning("No TUTOR_CLAU_PROFESSOR and no TUTOR_DEMO=1: solutions and traces are hidden from everyone.")
 
 
-async def _check_schema(engine: AsyncEngine) -> None:
-    """A database older than the code refuses the start: otherwise /health would answer and every session fail."""
+async def _check_schema(engine: AsyncEngine) -> bool:
+    """A database older than the code refuses the start: otherwise /health would answer and every session fail. The
+    table of the hints of Troba l'error is the exception, for whoever applies its migration after the deploy: says
+    whether it is there."""
     async with engine.connect() as connection:
         missing = await connection.run_sync(lacks)
+    keeps_hints = HINTS_TABLE not in missing
+    if not keeps_hints:
+        missing.remove(HINTS_TABLE)
+        logger.warning("The database lacks {}: Troba l'error gives the stored hints only", HINTS_TABLE)
     if missing:
         raise RuntimeError(
             f"The database lacks {', '.join(missing)}. On Postgres, apply the pending "
             "supabase/migrations; on SQLite, a migration is missing (docs/architecture.md)"
         )
+    return keeps_hints
 
 
 def _effective_config(cfg: Config, llm: LLMClient) -> str:
@@ -180,7 +193,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         register_all_tables()
         if applied := await migrate_if_sqlite(engine):
             logger.info("database migrations applied: {}", ", ".join(applied))
-        await _check_schema(engine)
+        keeps_hints = await _check_schema(engine)
         sessions = SQLModelSessionProvider(engine)
         # The course is read-only authored content shipped in the image: loaded from the YAML on every start, so a
         # deploy with edited sheets serves them at once (the database holds only what the app produces).
@@ -195,12 +208,14 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
         logged = LoggedLLMClient(inner, SQLModelLLMCallRepository(sessions), log_prompts=cfg.LOG_PROMPTS)
         sympy = SympyCheckPool(max_workers=cfg.SYMPY_WORKERS, memory_limit_mb=cfg.SYMPY_WORKER_MEMORY_MB)
         verdicts = VerdictCache()
+        asked_hints = SQLModelAskedHintRepository(sessions) if keeps_hints else UnkeptHints()
         mistakes, quizzes = SQLModelMistakeSessionRepository(sessions), SQLModelQuizSessionRepository(sessions)
         # Spawns the workers and decides the authored examples in the background: /health answers meanwhile.
         warm_up = asyncio.create_task(_warm_sympy(sympy, verdicts, counterexamples, cfg.SYMPY_WARM_CACHE))
         app.state.tutor = AppState(
             config=cfg,
             sessions=sessions,
+            asked_hints=asked_hints,
             course=course,
             course_map=CourseMap(course, load_graph(BACKEND_DIR / "graf" / GRAPH_FILE)),
             notions=load_notions(BACKEND_DIR / "graf" / NOTIONS_FILE),
@@ -220,6 +235,7 @@ def create_app(config: Config | None = None, llm: LLMClient | None = None) -> Fa
                 [
                     SQLModelTutorSessionRepository(sessions).answers_since,
                     mistakes.gradings_since,
+                    asked_hints.live_since,
                     quizzes.gradings_since,
                 ],
                 AnswersSpentException,

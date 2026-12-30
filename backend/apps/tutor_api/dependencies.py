@@ -29,6 +29,7 @@ from core.course.domain.entities.course import Course
 from core.course.domain.entities.notion import Notion
 from core.course.domain.services.course_map import CourseMap
 from core.mistakes.application.mistake_exercise_provider import MistakeGenerations
+from core.mistakes.domain.repository import AskedHintRepository
 from core.proofs.domain.entities.proof import ProofCatalog
 from core.quizzes.application.quiz_provider import QuizGenerations
 from core.shared.domain.clock import SystemClock
@@ -46,6 +47,7 @@ class AppState:
 
     config: Config
     sessions: SQLModelSessionProvider
+    asked_hints: AskedHintRepository  # of Troba l'error; it keeps none until the database has their table
     course: Course
     course_map: CourseMap  # the knowledge graph, as a student may see it
     notions: list[Notion]  # how the course calls its notions and its results
@@ -55,7 +57,7 @@ class AppState:
     limiter: RateLimiter  # per client
     global_limiter: RateLimiter  # all clients together, for the endpoints that pay a model
     generation_allowance: AllowanceKeeper  # exercises generated for each student in a day
-    answer_allowance: AllowanceKeeper  # turns, photos and gradings of each student in a day
+    answer_allowance: AllowanceKeeper  # turns, photos, gradings and hints of each student in a day
     sympy: SympyCheckPool  # one long-lived pool of sympy worker processes for the whole server
     counterexamples: SpecCatalog
     verdict_cache: VerdictCache  # the counterexample verdicts already decided, shared by every request
@@ -95,6 +97,10 @@ def get_proofs(state: AppState = Depends(get_state)) -> ProofCatalog:
 
 def get_session_provider(state: AppState = Depends(get_state)) -> SQLModelSessionProvider:
     return state.sessions
+
+
+def get_asked_hints(state: AppState = Depends(get_state)) -> AskedHintRepository:
+    return state.asked_hints
 
 
 def get_llm(state: AppState = Depends(get_state)) -> LLMClient:
@@ -246,7 +252,7 @@ def generation_use(
 def answer_use(
     viewer: Viewer = Depends(get_viewer), state: AppState = Depends(get_state)
 ) -> AbstractAsyncContextManager[None]:
-    """The same for one turn, photo or grading."""
+    """The same for one turn, photo, grading or live hint."""
     return state.answer_allowance.use(viewer)
 
 

@@ -7,7 +7,6 @@ from core.mistakes.application.annotations_grader import GRADING_CLAIM_TIMEOUT_S
 from core.mistakes.application.mistake_exercise_provider import MistakeExerciseProvider
 from core.mistakes.application.mistake_session_starter import MistakeSessionStarter, MistakeSessionStarterInput
 from core.mistakes.application.part_annotations_grader import PartAnnotationsGrader, PartGradingOutcome
-from core.mistakes.application.part_hint_revealer import PartHintRevealer
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
 from core.mistakes.domain.exceptions import (
@@ -49,7 +48,6 @@ class Wiring:
         documents = MistakeExerciseProvider(self.exercises, exercise_generator(llm, self.clock), may_generate=False)
         self.starter = MistakeSessionStarter(COURSE, documents, self.sessions, self.clock)
         self.grader = PartAnnotationsGrader(COURSE, self.sessions, self.exercises, LLMAnnotationGrader(llm), self.clock)
-        self.hints = PartHintRevealer(self.sessions, self.exercises, self.clock)
         self.whole = AnnotationsGrader(COURSE, self.sessions, self.exercises, LLMAnnotationGrader(llm), self.clock)
 
     async def start(self, document: PartedMistakeExercise | None = None, theory: bool = False) -> SessionId:
@@ -136,30 +134,6 @@ async def test_a_replayed_part_points_at_the_next_part_still_to_review(
     assert after_the_end.next is None and after_the_end.final is not None
 
 
-async def test_a_hint_is_recorded_once_and_costs_its_part(session_provider: SQLModelSessionProvider) -> None:
-    llm = ScriptedLLMClient({Stage.MISTAKES_GRADING: [found("e1")]})
-    w = Wiring(session_provider, llm)
-    sid = await w.start()
-    doc = parted()
-    with pytest.raises(MistakePartOutOfOrderException):
-        await w.hints.reveal(sid, 3)
-    with pytest.raises(UnknownMistakePartException):
-        await w.hints.reveal(sid, 1)
-    hint = await w.hints.reveal(sid, 2)
-    assert hint.model_dump() == {"part": 2, "hint": "pista 2"}
-    assert await w.hints.reveal(sid, 2) == hint
-    assert (await w.sessions.get(sid)).hinted_parts == [2]
-
-    graded = await w.grader.grade(sid, 2, [on(doc, 0)])
-    assert graded.graded.hint_used and graded.graded.grading.score == 85
-    # After the grading the hint costs nothing.
-    assert (await w.hints.reveal(sid, 2)).hint == "pista 2"
-    last = await w.grader.grade(sid, 3, [])
-    assert last.final is not None and last.final.score == 42
-    assert [(p.part, p.score, p.hint_used) for p in last.final.parts] == [(2, 85, True), (3, 0, False)]
-    assert (await w.sessions.get(sid)).hinted_parts == [2]
-
-
 async def test_theory_reveals_the_original_item_only_at_the_end(session_provider: SQLModelSessionProvider) -> None:
     w = Wiring(session_provider, ScriptedLLMClient({}))
     sid = await w.start(theory_parted(), theory=True)
@@ -172,26 +146,21 @@ async def test_each_layout_has_its_own_grading(session_provider: SQLModelSession
     w = Wiring(session_provider, ScriptedLLMClient({}))
     await w.exercises.save(solution())
     sencer = (await w.starter.start(MistakeSessionStarterInput(exercise_id="t2-4c"))).session.id
-    for call in (w.grader.grade(sencer, 2, []), w.hints.reveal(sencer, 2)):
-        with pytest.raises(MistakeLayoutMismatchException) as e:
-            await call
-        assert e.value.error_code == 409 and e.value.message == "Aquest document es corregeix sencer, no per parts."
+    with pytest.raises(MistakeLayoutMismatchException) as e:
+        await w.grader.grade(sencer, 2, [])
+    assert e.value.error_code == 409 and e.value.message == "Aquest document es corregeix sencer, no per parts."
     per_parts = await w.start()
     with pytest.raises(MistakeLayoutMismatchException):
         await w.whole.grade(per_parts, [])
 
 
-async def test_a_running_part_grading_blocks_the_hint_and_another_grading(
-    session_provider: SQLModelSessionProvider,
-) -> None:
+async def test_a_running_part_grading_blocks_another(session_provider: SQLModelSessionProvider) -> None:
     w = Wiring(session_provider, ScriptedLLMClient({}))
     sid = await w.start()
     assert await w.sessions.claim_part(sid, 2, w.clock.now(), w.clock.now() - 300)
-    for call in (w.hints.reveal(sid, 2), w.grader.grade(sid, 2, [])):
-        with pytest.raises(GradingInProgressException) as e:
-            await call
-        assert e.value.error_code == 409
-    assert (await w.sessions.get(sid)).hinted_parts == []
+    with pytest.raises(GradingInProgressException) as e:
+        await w.grader.grade(sid, 2, [])
+    assert e.value.error_code == 409
 
 
 async def test_an_invalid_submission_is_refused_before_anything(session_provider: SQLModelSessionProvider) -> None:

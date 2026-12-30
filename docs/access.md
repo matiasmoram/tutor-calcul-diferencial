@@ -71,7 +71,7 @@ Off unless set: without them nothing is counted or asked of the database. They c
 | Variable | One use is | Counted from |
 |---|---|---|
 | `TUTOR_GENERATIONS_PER_DAY` | An exercise generated for the student, of Troba l'error or Cert o fals (about thirty calls) | Their sessions whose id has generation calls in `llm_calls` |
-| `TUTOR_ANSWERS_PER_DAY` | A turn of the tutor, a transcribed photo or a grading (a part, in the step-by-step review) | `tutor_turns`, `transcriptions`, `mistake_gradings`, `mistake_part_gradings`, `quiz_gradings` |
+| `TUTOR_ANSWERS_PER_DAY` | A turn of the tutor, a transcribed photo, a grading (a part, in the step-by-step review) or a hint of Troba l'error written for the student | `tutor_turns`, `transcriptions`, `mistake_gradings`, `mistake_part_gradings`, `quiz_gradings`, `mistake_asked_hints` (`live`) |
 
 Two kinds, because a generation costs far more than an answer, and the answers are of one order among them (3,500 to
 17,000 tokens). There is no limit per week: seven days of the daily one bound it.
@@ -80,7 +80,9 @@ Two kinds, because a generation costs far more than an answer, and the answers a
   a restart, and a use that fails costs the student nothing. The uses in progress are counted in memory: two at
   once cannot both take the last one, as long as there is one server process.
 - **The log is trusted.** A generation whose calls could not be written to `llm_calls` is not counted.
-- **Not a use**: a ready exercise, a hint, Contraexemples, Ordena, and waiting for the generation another student
+- **A hint with the day spent** still comes out: the one stored in the document, with no model. Only who has that one already
+  gets the refusal.
+- **Not a use**: a ready exercise, a stored hint, Contraexemples, Ordena, and waiting for the generation another student
   started. Nor is reading again a grading already stored. A grading counts even when nothing was marked or justified and
   no model was needed.
 - **The day** changes at midnight in Barcelona, and a use belongs to the day it ends. A student counts by participant, in

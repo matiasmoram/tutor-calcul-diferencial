@@ -1,9 +1,11 @@
 from abc import ABC, abstractmethod
+from typing import ClassVar
 
 from core.mistakes.domain.entities.annotation import Annotation
 from core.mistakes.domain.entities.mistake_grading import MistakeGrading, PartGrading
 from core.mistakes.domain.entities.mistake_session import MistakeSession
 from core.mistakes.domain.entities.parted_mistake_exercise import MistakeDocument
+from core.mistakes.domain.values.asked_hint import MAX_HINTS, AskedHint
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.layout import Layout
 from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
@@ -80,7 +82,7 @@ class MistakeSessionRepository(ABC):
 
     @abstractmethod
     async def add_hint(self, session_id: SessionId, part: int, now: float) -> None:
-        """Records that the student asked for the part's hint. Recording it again changes nothing."""
+        """Records that the student asked for a hint of the part. Recording it again changes nothing."""
 
     @abstractmethod
     async def work(self, scope: ReviewScope, request: PageRequest) -> list[MistakeWork]:
@@ -97,3 +99,26 @@ class MistakeSessionRepository(ABC):
     @abstractmethod
     async def gradings_since(self, participant_id: ParticipantId | None, since: float) -> int:
         """The gradings of the participant's sessions, each part by itself, since then; None: of the anonymous sessions."""
+
+
+class AskedHintRepository(ABC):
+    kept: ClassVar[bool] = True  # False: what is added is forgotten
+
+    @abstractmethod
+    async def add(self, session_id: SessionId, hint: AskedHint) -> None: ...
+
+    @abstractmethod
+    async def of_sessions(self, session_ids: list[SessionId]) -> dict[SessionId, list[AskedHint]]:
+        """The hints of each session, oldest first; empty for one without any."""
+
+    @abstractmethod
+    async def live_since(self, participant_id: ParticipantId | None, since: float) -> int:
+        """The live hints of the participant's sessions since then; None: of the anonymous sessions."""
+
+    @property
+    def per_part(self) -> int:
+        """How many hints a part has. What is forgotten cannot be counted: only the stored one, once."""
+        return MAX_HINTS if self.kept else 1
+
+    async def of_session(self, session_id: SessionId) -> list[AskedHint]:
+        return (await self.of_sessions([session_id]))[session_id]

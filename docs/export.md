@@ -12,7 +12,7 @@ Code: `SessionExporter` (`backend/core/tutoring`), `MistakeSessionExporter` (`ba
 | Endpoint | One item per |
 |---|---|
 | `GET /api/professor/exportacio/tutor` | Conversation, with every turn: the student's text and the reply, the action, the step, the hint level, the mistakes and the intent the diagnosis saw, rejected drafts, latency, tokens |
-| `GET /api/professor/exportacio/errades` | Session, with each submission (the document or one part): annotations, what each one found, score |
+| `GET /api/professor/exportacio/errades` | Session, with each submission (the document or one part): annotations, what each one found, score; and each hint given (`pistes_donades`): what the student had marked and written, the hint, and whether it was written for them (`viva`) or is the document's |
 | `GET /api/professor/exportacio/afirmacions` | Quiz, with the answers: verdict, justification, how it was judged, hints |
 
 | Parameter | |

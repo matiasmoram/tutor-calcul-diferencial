@@ -52,6 +52,7 @@ check-cache   re-validates every cached document (both layouts) against the curr
 """
 
 import argparse
+import asyncio
 import io
 import json
 import random
@@ -63,16 +64,28 @@ from pathlib import Path
 from typing import Any
 
 from core.course.domain.entities.course import Course
+from core.course.domain.exceptions import ExerciseNotFoundException
 from core.course.infra.yaml_course_source import YamlCourseSource
-from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise, Verification
+from core.mistakes.application.offline_document_importer import (
+    OfflineDocumentImporter,
+    OfflinePartedInput,
+    OfflineWholeInput,
+)
+from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, MistakeExercise
 from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
-from core.mistakes.domain.exceptions import MistakePartsUnavailableException
+from core.mistakes.domain.exceptions import (
+    MistakePartsUnavailableException,
+    MistakeSourceRequiredException,
+    OfflineDocumentRejectedException,
+    UnknownTheoryResultException,
+)
 from core.mistakes.domain.services.generation_checks import (
     GenerationCheck,
     compare_verification,
     fragment_problems,
     validate_generation,
 )
+from core.mistakes.domain.services.offline_review import resolution_review_problems, whole_review_problems
 from core.mistakes.domain.services.part_checks import (
     check_corruption,
     check_resolution,
@@ -80,8 +93,8 @@ from core.mistakes.domain.services.part_checks import (
     require_parts,
     resolution_verification_problems,
 )
-from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
-from core.mistakes.domain.services.sources import theory_results
+from core.mistakes.domain.services.parted_document import choose_parts
+from core.mistakes.domain.services.sources import source_of as source_of_kind
 from core.mistakes.domain.values.difficulty import DIFFICULTIES, MISTAKES_PER_DIFFICULTY, Difficulty
 from core.mistakes.domain.values.llm_outputs import (
     CorruptionDraft,
@@ -90,11 +103,11 @@ from core.mistakes.domain.values.llm_outputs import (
     ResolutionDraft,
     ResolutionReport,
     VerificationReport,
-    VerifierFinding,
 )
-from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
+from core.mistakes.domain.values.mistake_kind import SourceKind
 from core.mistakes.domain.values.mistake_source import MistakeSource, ProblemSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
+from core.mistakes.domain.values.reviewed_part import ReviewedPart
 from core.mistakes.infra import prompts
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.llm_schemas import (
@@ -105,6 +118,7 @@ from core.mistakes.infra.llm_schemas import (
     resolution_verification_schema,
     verification_schema,
 )
+from core.mistakes.infra.reference_hasher import PromptReferenceHasher
 from core.shared.domain.clock import SystemClock
 from core.shared.llm.client import JsonObject
 from settings import BACKEND_DIR
@@ -130,33 +144,46 @@ def is_parted(doc: BatchDoc) -> bool:
 
 
 def source_of(doc: BatchDoc) -> MistakeSource:
-    course = load_course()
-    if is_theory(doc):
-        item = next((it for it in theory_results(course) if it.id == doc["id"]), None)
-        if item is None:
-            raise KeyError(f"{doc['id']}: not a result with proof in the notes")
-        return TheorySource.of(course, item)
-    if doc["id"] not in course.exercises:
-        raise KeyError(f"{doc['id']}: unknown exercise")
-    return ProblemSource.of(course, course.exercises[doc["id"]])
+    """`sources.source_of`, with a KeyError that says why when the batch names no source of the course."""
+    kind: SourceKind = "teoria" if is_theory(doc) else "problema"
+    try:
+        return source_of_kind(load_course(), kind, doc["id"])
+    except (ExerciseNotFoundException, UnknownTheoryResultException, MistakeSourceRequiredException) as e:
+        what = "not a result with proof in the notes" if kind == "teoria" else "unknown exercise"
+        raise KeyError(f"{doc['id']}: {what}") from e
 
 
 def key(doc: BatchDoc) -> str:
     return f"{doc['id']}:{doc['dificultat']}"
 
 
-def validate(doc: BatchDoc) -> GenerationCheck:
-    def rejected(problem: str) -> GenerationCheck:
-        return GenerationCheck(fragments=[], mistakes=[], statement_fragments=0, problems=[problem])
+class Unusable(Exception):
+    """A batch document that names no source of the course or no difficulty: the message says which."""
 
+
+def target(doc: BatchDoc) -> tuple[MistakeSource, Difficulty]:
+    """The source and difficulty of a "sencer" batch document."""
     try:
-        source_of(doc)
+        source = source_of(doc)
     except KeyError as e:
-        return rejected(str(e))
-    if doc.get("dificultat") not in MISTAKES_PER_DIFFICULTY:
-        return rejected(f"dificultat invàlida: {doc.get('dificultat')}")
+        raise Unusable(str(e)) from e
+    difficulty: Difficulty | None = next((d for d in DIFFICULTIES if d == doc.get("dificultat")), None)
+    if difficulty is None:
+        raise Unusable(f"dificultat invàlida: {doc.get('dificultat')}")
+    return source, difficulty
+
+
+def unusable(problem: str) -> GenerationCheck:
+    return GenerationCheck(fragments=[], mistakes=[], statement_fragments=0, problems=[problem])
+
+
+def validate(doc: BatchDoc) -> GenerationCheck:
+    try:
+        source, difficulty = target(doc)
+    except Unusable as e:
+        return unusable(str(e))
     draft = GenerationDraft.model_validate(doc)
-    return validate_generation(draft, MISTAKES_PER_DIFFICULTY[doc["dificultat"]], is_theory(doc))
+    return validate_generation(draft, MISTAKES_PER_DIFFICULTY[difficulty], isinstance(source, TheorySource))
 
 
 def load(path: Path) -> list[BatchDoc]:
@@ -283,61 +310,44 @@ def blind_whole(path: Path, docs: list[BatchDoc]) -> None:
 
 def cmd_import(path: Path, directory: Path = GENERATED_DIR) -> int:
     docs = load(path)
-    files = JsonFileMistakeSource(directory)
+    importer = OfflineDocumentImporter(JsonFileMistakeSource(directory), PromptReferenceHasher(), SystemClock())
     whole = [d for d in docs if not is_parted(d)]
     parted = [d for d in docs if is_parted(d)]
     ok = bad = 0
-    for importer, batch in ((import_whole, whole), (import_parted, parted)):
+    for import_batch, batch in ((import_whole, whole), (import_parted, parted)):
         if batch:
-            imported, rejected = importer(path, batch, files)
+            imported, rejected = import_batch(path, batch, importer)
             ok += imported
             bad += rejected
     print(f"imported {ok}, rejected {bad}")
     return 1 if bad else 0
 
 
-def import_whole(path: Path, docs: list[BatchDoc], files: JsonFileMistakeSource) -> tuple[int, int]:
+def import_whole(path: Path, docs: list[BatchDoc], importer: OfflineDocumentImporter) -> tuple[int, int]:
     ver_path = path.with_suffix(".ver.json")
     ver = json.loads(ver_path.read_text(encoding="utf-8"))
-    clock = SystemClock()
     ok = bad = 0
     for doc in docs:
-        check = validate(doc)
-        problems = list(check.problems)
         v = ver.get(key(doc))
-        findings: list[VerifierFinding] = []
-        assessment = ""
-        if v is None:
-            problems.append("no independent review for this document")
+        report = None if v is None else VerificationReport.model_validate(v)
+        try:
+            source, difficulty = target(doc)
+        except Unusable as e:
+            # Its review is judged all the same, against a document with nothing in it.
+            problems = whole_review_problems(unusable(str(e)), report)
         else:
-            findings = [VerifierFinding.model_validate(p) for p in v.get("problemes", [])]
-            assessment = v.get("valoracio", "")
-            problems += compare_verification(check.mistakes, findings, check.fragments)
-        if problems:
-            bad += 1
-            print_problems(f"REJECTED {key(doc)}", problems)
-            continue
-        now = clock.now()
-        files.save(
-            MistakeExercise(
-                id=MistakeExerciseId.new(check.fragments, now),
-                source_id=doc["id"],
-                source_kind="teoria" if is_theory(doc) else "problema",
-                difficulty=doc["dificultat"],
-                fragments=check.fragments,
-                statement_fragments=check.statement_fragments,
-                mistakes=check.mistakes,
-                verification=Verification(
-                    origin="offline",
-                    batch=path.name,
-                    assessment=assessment,
-                    findings=findings,
-                    reference_hash=prompts.reference_hash(source_of(doc)),
-                ),
-                created_at=now,
+            draft = GenerationDraft.model_validate(doc)
+            document = OfflineWholeInput(
+                source=source, difficulty=difficulty, draft=draft, report=report, batch=path.name
             )
-        )
-        ok += 1
+            try:
+                asyncio.run(importer.import_whole(document))
+                ok += 1
+                continue
+            except OfflineDocumentRejectedException as e:
+                problems = e.problems
+        bad += 1
+        print_problems(f"REJECTED {key(doc)}", problems)
     return ok, bad
 
 
@@ -385,13 +395,15 @@ def check_net(doc: BatchDoc) -> tuple[Net | None, list[str]]:
     return Net(source, check.resolution), check.problems
 
 
-def net_review(net: Net, reviews: dict[str, Any], reviews_name: str) -> tuple[ResolutionReport | None, list[str]]:
-    """Stage A's blind check, judged as the live pipeline judges it."""
+def net_report(net: Net, reviews: dict[str, Any]) -> ResolutionReport | None:
+    """Stage A's blind check of the resolution; None when the reviews have none."""
     answer = reviews.get(net.source.id)
-    if answer is None:
-        return None, [f"no independent review of the correct resolution in {reviews_name}"]
-    report = ResolutionReport.model_validate(answer)
-    return report, resolution_verification_problems(net.resolution, report, isinstance(net.source, TheorySource))
+    return None if answer is None else ResolutionReport.model_validate(answer)
+
+
+def net_review(net: Net, reviews: dict[str, Any], reviews_name: str) -> list[str]:
+    """Stage A's blind check, judged as the live pipeline judges it."""
+    return resolution_review_problems(net.source, net.resolution, net_report(net, reviews), reviews_name)
 
 
 def cmd_brief_net(font: str, source_id: str, out: Path) -> int:
@@ -512,7 +524,7 @@ def cmd_assign(path: Path, difficulty_name: str, seed: int | None = None) -> int
     for net_doc in load(path):
         net, problems = check_net(net_doc)
         if net is not None and not problems:
-            problems = net_review(net, reviews, reviews_path.name)[1]
+            problems = net_review(net, reviews, reviews_path.name)
         if net is None or problems:
             bad += 1
             print_problems(f"{net_doc.get('id')}: not assigned, its correct resolution fails stage A", problems)
@@ -651,7 +663,7 @@ def blind_parted(path: Path, docs: list[BatchDoc]) -> int:
     return 1 if left_out else 0
 
 
-def import_parted(path: Path, docs: list[BatchDoc], files: JsonFileMistakeSource) -> tuple[int, int]:
+def import_parted(path: Path, docs: list[BatchDoc], importer: OfflineDocumentImporter) -> tuple[int, int]:
     nets = load_nets(path)
     net_reviews_path = net_of(path).with_suffix(".ver.json")
     net_reviews = read_json(net_reviews_path) or {}
@@ -660,73 +672,39 @@ def import_parted(path: Path, docs: list[BatchDoc], files: JsonFileMistakeSource
     ok = bad = 0
     for i, doc in enumerate(docs):
         check = check_parted(doc, nets, net_of(path).name)
-        problems = list(check.problems)
-        net = check.net
-        net_report = None
-        part_reports: dict[int, PartReport] = {}
-        if net is not None and not problems:
-            net_report, issues = net_review(net, net_reviews, net_reviews_path.name)
-            problems += [f"resolució: {p}" for p in issues]
+        problems = check.problems
+        if check.net is not None and not problems:
+            parts = []
             for f in check.flawed:
                 j = review_file[(i, f.part)]
                 answer = reviews[j].get(part_key(doc, f.part))
-                if answer is None:
-                    problems.append(f"part {f.part}: no independent review in {part_reviews_path(path, j).name}")
-                    continue
-                part_reports[f.part] = PartReport.model_validate(answer)
-                first = net.resolution.first_fragment(f.part)
-                issues = part_verification_problems(
-                    f.mistake,
-                    first,
-                    net.resolution.parts[f.part - 1].fragments,
-                    f.flawed_fragments,
-                    part_reports[f.part],
-                    statement=isinstance(net.source, TheorySource) and f.part == 1,
+                parts.append(
+                    ReviewedPart(
+                        part=f.part,
+                        fragments=f.flawed_fragments,
+                        mistake=f.mistake,
+                        report=None if answer is None else PartReport.model_validate(answer),
+                        reviewed_in=part_reviews_path(path, j).name,
+                    )
                 )
-                problems += [f"part {f.part}: {p}" for p in issues]
-        if net is None or net_report is None or problems:
-            bad += 1
-            print_problems(f"REJECTED {key(doc)}", problems)
-            continue
-        files.save(parted_document(path, doc, net, check.flawed, net_report, part_reports))
-        ok += 1
+            document = OfflinePartedInput(
+                source=check.net.source,
+                difficulty=doc["dificultat"],
+                resolution=check.net.resolution,
+                resolution_report=net_report(check.net, net_reviews),
+                resolution_reviewed_in=net_reviews_path.name,
+                parts=parts,
+                batch=path.name,
+            )
+            try:
+                asyncio.run(importer.import_parted(document))
+                ok += 1
+                continue
+            except OfflineDocumentRejectedException as e:
+                problems = e.problems
+        bad += 1
+        print_problems(f"REJECTED {key(doc)}", problems)
     return ok, bad
-
-
-def parted_document(
-    path: Path,
-    doc: BatchDoc,
-    net: Net,
-    flawed: list[CheckedPart],
-    net_report: ResolutionReport,
-    part_reports: dict[int, PartReport],
-) -> PartedMistakeExercise:
-    reference = prompts.reference_hash(net.source)
-
-    def verification(report: VerificationReport) -> Verification:
-        return Verification(
-            origin="offline",
-            batch=path.name,
-            assessment=report.assessment,
-            findings=report.findings,
-            reference_hash=reference,
-        )
-
-    parts = parts_with(
-        net.resolution,
-        {f.part: FlawedPart(f.flawed_fragments, f.mistake, verification(part_reports[f.part])) for f in flawed},
-    )
-    now = SystemClock().now()
-    return PartedMistakeExercise(
-        id=MistakeExerciseId.new(net.resolution.fragments, now),
-        source_id=net.source.id,
-        source_kind=net.source.kind,
-        difficulty=doc["dificultat"],
-        statement_fragments=net.resolution.statement_fragments,
-        parts=parts,
-        verification=verification(net_report),
-        created_at=now,
-    )
 
 
 # The cache, both layouts.

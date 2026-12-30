@@ -152,6 +152,14 @@ class MistakeGenerationFailedException(MistakesException):
             self.args = ("\n".join([self.message, *(f"  - {r}" for r in self.reasons)]),)
 
 
+class OfflineDocumentRejectedException(MistakesException):
+    """A document written or reviewed outside the app does not pass the gates of the pipeline it stands for."""
+
+    def __init__(self, problems: list[str]) -> None:
+        super().__init__("; ".join(problems), 422)
+        self.problems = problems
+
+
 class AuthoredDocumentException(MistakesException):
     """A sheet cannot make a document by itself (offline authoring only)."""
 

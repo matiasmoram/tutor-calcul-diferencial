@@ -1,11 +1,10 @@
 import asyncio
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from random import Random
 
 from loguru import logger
 
 from core.quizzes.domain.entities.quiz import GenerationRound, Quiz, RejectedStatement
-from core.quizzes.domain.entities.statement import StatementVerification
 from core.quizzes.domain.exceptions import QuizGenerationFailedException, QuizGenerationTimeoutException
 from core.quizzes.domain.ports import BlindSolver, CheckEvaluator, QuizAuditor, QuizWriter
 from core.quizzes.domain.services.assembly import build_quiz
@@ -17,14 +16,7 @@ from core.quizzes.domain.services.balance import (
     select_for_verification,
     trim,
 )
-from core.quizzes.domain.services.judging import judge
-from core.quizzes.domain.services.validation import (
-    all_checks,
-    check_problems,
-    normal_key,
-    validate_draft,
-    with_results,
-)
+from core.quizzes.domain.services.gates import accept_verified, gate_drafts
 from core.quizzes.domain.values.difficulty import QUIZ_SIZES, Difficulty
 from core.quizzes.domain.values.drafts import BatchRequest, StatementDraft
 from core.quizzes.domain.values.quiz_source import QuizSource
@@ -165,43 +157,13 @@ class QuizGenerator:
             ),
         )
         drafts = batch.drafts[: k + 2]
-        rejected: list[tuple[StatementDraft, list[str]]] = []
-        seen = {normal_key(d.statement) for d in (*pending, *backups)}
-        candidates: list[StatementDraft] = []
-        for d in drafts:
-            problems = validate_draft(d, refs)
-            key = normal_key(d.statement)
-            if key in seen:
-                problems.append("repeteix una afirmació que ja hi és")
-            seen.add(key)
-            if problems:
-                rejected.append((d, problems))
-            else:
-                candidates.append(d)
-        if candidates:
-            results = await asyncio.to_thread(self._checks.evaluate, all_checks(candidates))
-            failures = [(d, check_problems(d)) for d in with_results(candidates, results)]
-            rejected += [(d, p) for d, p in failures if p]
-            candidates = [d for d, p in failures if not p]
-        return _Written(candidates=candidates, rejected=rejected, received=len(drafts), call=batch.call)
+        gated = await asyncio.to_thread(gate_drafts, drafts, refs, [*pending, *backups], self._checks.evaluate)
+        return _Written(candidates=gated.passed, rejected=gated.rejected, received=len(drafts), call=batch.call)
 
     async def _verify(self, source: QuizSource, drafts: list[StatementDraft], number: int) -> "_Verified":
         solved, audited = await asyncio.gather(self._solver.solve(source, drafts), self._auditor.audit(source, drafts))
-        verdicts = judge(drafts, solved.answers, audited.reviews)
-        by_num = {a.num: a for a in solved.answers}
-        out = _Verified(solver=solved.call, audit=audited.call)
-        for i, (d, problems) in enumerate(zip(drafts, verdicts, strict=True), 1):
-            if problems:
-                out.rejected.append((d, problems))
-                continue
-            s = by_num.get(i)
-            verification = StatementVerification(
-                solver_justification=s.justification if s else "",
-                confidence=s.confidence if s else "",
-                round=number,
-            )
-            out.accepted.append(d.model_copy(update={"verification": verification}))
-        return out
+        verdict = accept_verified(drafts, solved.answers, audited.reviews, number)
+        return _Verified(solver=solved.call, audit=audited.call, accepted=verdict.passed, rejected=verdict.rejected)
 
 
 @dataclass
@@ -216,5 +178,5 @@ class _Written:
 class _Verified:
     solver: ModelUsage
     audit: ModelUsage
-    accepted: list[StatementDraft] = field(default_factory=list)
-    rejected: list[tuple[StatementDraft, list[str]]] = field(default_factory=list)
+    accepted: list[StatementDraft]
+    rejected: list[tuple[StatementDraft, list[str]]]

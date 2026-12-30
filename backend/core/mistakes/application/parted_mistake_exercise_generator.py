@@ -17,6 +17,7 @@ from core.mistakes.domain.ports import (
     ResolutionVerifier,
     ResolutionWriter,
 )
+from core.mistakes.domain.services.assembly import parted_document
 from core.mistakes.domain.services.corruption_plan import CorruptionPlan, plan_corruptions
 from core.mistakes.domain.services.part_checks import (
     check_corruption,
@@ -26,10 +27,9 @@ from core.mistakes.domain.services.part_checks import (
     require_parts,
     resolution_verification_problems,
 )
-from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts, parts_with
+from core.mistakes.domain.services.parted_document import FlawedPart, choose_parts
 from core.mistakes.domain.values.difficulty import Difficulty
 from core.mistakes.domain.values.llm_outputs import PartReport
-from core.mistakes.domain.values.mistake_exercise_id import MistakeExerciseId
 from core.mistakes.domain.values.mistake_source import MistakeSource, TheorySource
 from core.mistakes.domain.values.resolution import Resolution
 from core.shared.domain.clock import Clock
@@ -151,17 +151,7 @@ class PartedMistakeExerciseGenerator:
                 len(chosen),
                 "\n".join(failures),
             )
-        now = self._clock.now()
-        return PartedMistakeExercise(
-            id=MistakeExerciseId.new(resolution.fragments, now),
-            source_id=source.id,
-            source_kind=source.kind,
-            difficulty=difficulty,
-            statement_fragments=resolution.statement_fragments,
-            parts=parts_with(resolution, flawed),
-            verification=verification,
-            created_at=now,
-        )
+        return parted_document(source, difficulty, resolution, flawed, verification, self._clock.now())
 
     async def _resolution(self, source: MistakeSource) -> tuple[Resolution, Verification]:
         """Stage A, regenerating with the reasons."""

@@ -3,9 +3,11 @@ are its catalogued mistakes that say how they read on paper (`Slip`). No model w
 code gates as the model pipeline apply (part_checks), plus one only code can give: the error is not an equivalent
 rewriting of the correct text."""
 
+import hashlib
 import random
 import re
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 
 from core.course.domain.entities.exercise import CommonMistake, Exercise, Slip
 from core.mistakes.domain.entities.mistake_exercise import DeclaredMistake, Verification
@@ -53,6 +55,30 @@ def possible_difficulties(ex: Exercise) -> list[Difficulty]:
     """One error per part: a difficulty needs as many steps with a slip as it has errors."""
     steps = {slip.step_id for _, slip in slips(ex)}
     return [d for d, n in MISTAKES_PER_DIFFICULTY.items() if len(ex.steps) >= 2 and len(steps) >= n]
+
+
+@dataclass(frozen=True)
+class SheetDocuments:
+    documents: list[PartedMistakeExercise]
+    problems: list[str]  # why the sheet cannot make the others, each once
+
+
+def authored_seed(exercise_id: str, difficulty: Difficulty) -> int:
+    """The draw of a sheet's document: the same sheet always picks the same errors."""
+    return int(hashlib.sha256(f"{exercise_id}:{difficulty}".encode()).hexdigest()[:8], 16)
+
+
+def sheet_documents(source: ProblemSource, now: float, reference_hash: str) -> SheetDocuments:
+    """Every document the sheet gives by itself, one for each of its `possible_difficulties`."""
+    documents: list[PartedMistakeExercise] = []
+    problems: list[str] = []
+    for difficulty in possible_difficulties(source.exercise):
+        rng = random.Random(authored_seed(source.exercise.id, difficulty))
+        try:
+            documents.append(authored_document(source, difficulty, rng, now, reference_hash))
+        except AuthoredDocumentException as e:
+            problems += e.reasons
+    return SheetDocuments(documents, list(dict.fromkeys(problems)))
 
 
 def authored_document(

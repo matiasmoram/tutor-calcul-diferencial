@@ -156,7 +156,7 @@ fails only when a whole round is lost, or at once when the quota is spent. The a
 ### Measurements
 
 Each change was compared, on the same sources at `dificil`, with the generator in use until December 2026: one error at a
-time, asked for again with the reasons of the rejection, and no judge. Two reviewers scored the errors without knowing
+time, asked for again with the reasons of the rejection, and no judge. Two reviewers (AI agents, like every reader of this page) scored the errors without knowing
 which version had written them. An error had to be rewritten when it was stuck onto a finished step, artificial,
 off level or outside the course.
 
@@ -167,20 +167,23 @@ off level or outside the course.
 | Three proposals, judged, the best one kept | 41, Tema 3 | 55 % and 42 % (p = 0.04), a difference seen by one reviewer only | repeated before deciding |
 | The same, repeated with two other reviewers | 31, Tema 2 | 64 % and 34 % (p < 0.001) | yes |
 
-In the repetition the level was right in 78 % and 87 % of the errors, and the errors were natural in 44 % and 69 %. The cost
+In the repetition the level was right in 78 % and 87 % of the errors, and the errors were natural in 44 % and 69 %. Those that could be
+used exactly as they were went from 19 % to 33 % (p = 0.13), and in Tema 3 from 33 % to 34 %: fewer bad errors, not clearly more
+perfect ones. The cost
 is about three times as many calls (31 against 10 for a document) and output tokens (32,000 against 12,000), and fewer
 errors per document: 2.0 against 2.9. The time is the same (median 57 s against 55 s), because the proposals run at once.
 
 The instruction for the hint was compared apart, on the same 48 steps, the hints of two versions mixed and scored without
 knowing which was which. A hint gives the answer away if it hands over the counterexample or points at the claim that fails:
 
-| Instruction | First reviewer | Second, stricter |
+| Instruction | First reviewer | Second |
 |---|---|---|
 | A concrete check | 42 of 48 | |
 | A short task that leads to the place | 11 of 48 | 40 of 47 |
 | One task in one sentence, nothing to compare with (in use) | | 24 of 47 (p = 0.002) |
 
-The first two are as useful to a student as before, the third in 44 steps instead of 47. Half of the hints still say too
+The two reviewers read the same 47 hints of the second row with the same definition and agreed in 18 (kappa 0.10): the percentages
+mean little, only the order of two instructions read by the same one. The first two are as useful to a student as before, the third in 44 steps instead of 47. Half of the hints still say too
 much: a hint written before anyone has tried anything is only a starting point.
 
 ## Gates
@@ -294,6 +297,9 @@ new students, on documents not used while tuning, with the live hint and the sto
 | Gives away something the student had not said | **3** | 1 | 1 in 20, that is 2 |
 | Better of the two | 34 | 6 | 3 in 4 of those who had marked or written something (32 of 37) |
 
+The preference depends on who asks: 21 of 21 for the students who had given a reason, wrong or incomplete, and 13 of 19 for the
+others. The mix of students was chosen by us.
+
 **Two conditions are missed**, by one hint each:
 
 - One of them takes a false inequality of the step for granted: it asks which property gives it.
@@ -301,7 +307,8 @@ new students, on documents not used while tuning, with the live hint and the sto
   what they think, or that it lacks a condition.
 
 Six more live hints were marked as giving something away because they confirm a reason that the student had already given
-in full («la raó se sosté»). That is what they are meant to do, and they are not counted above. Of the 80 second and third hints all
+in full («la raó se sosté»): with them they are nine. That is what they are meant to do, and they are not counted above; the exclusion
+was written before the scores were read, but after the rule. Of the 80 second and third hints all
 are true, 79 move the student and one gives something away, besides 17 such confirmations; 70 answer the student: the others
 are orderly but would serve anybody. The median wait was 6.8 s and the worst 20 s.
 
@@ -316,8 +323,8 @@ which named the property or the theorem that fails. That is why the writer now l
 
 **The model matters.** The same prompt with `gpt-5.6-luna`, on 40 of the students used for tuning, needed 198 drafts for 119
 hints instead of 135 for 120, left the student with the stored hint, or none, 17 times instead of once, and gave the answer
-away more often in the half that the author read. (It ran inside the grader's assistant, whose own prompt it also read: an approximation.) Production
-therefore uses `gpt-5.6-sol` at medium effort, as measured; it costs about 3 cents a hint, some twenty times luna.
+away more often in the half that the author read. (It ran inside the grader's assistant, whose own prompt it also read, and the prompt had been tuned with `sol`: the comparison is not
+fair to it.) Production is set to `gpt-5.6-sol` at medium effort; it was measured through LAMB, at the model's default effort. It costs about 3 cents a hint, some twenty times luna.
 
 ## Ready pool and generation policy
 

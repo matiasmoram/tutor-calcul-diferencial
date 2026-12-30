@@ -20,9 +20,8 @@ that follow a field belong to it. Everything is validated by the same code that 
 """
 
 import argparse
-import hashlib
+import asyncio
 import io
-import random
 import re
 import sys
 import tempfile
@@ -43,14 +42,15 @@ from core.course.domain.entities.course import Course
 from core.course.domain.entities.exercise import Exercise
 from core.course.domain.entities.theory_item import KIND_NAMES
 from core.course.domain.exceptions import CourseException
-from core.course.domain.services.sheet_checks import sheet_problems
+from core.course.domain.services.sheet_checks import MIN_COMMON_MISTAKES, MIN_STEPS, sheet_problems
 from core.course.infra.yaml_course_source import YamlCourseSource
-from core.mistakes.domain.entities.parted_mistake_exercise import PartedMistakeExercise
-from core.mistakes.domain.exceptions import AuthoredDocumentException
-from core.mistakes.domain.services.authored_document import ORIGIN, authored_document, possible_difficulties
+from core.mistakes.application.authored_documents_importer import AuthoredDocumentsImporter
+from core.mistakes.domain.services.authored_document import possible_difficulties, sheet_documents
 from core.mistakes.domain.values.mistake_source import ProblemSource
 from core.mistakes.infra.json_file_source import JsonFileMistakeSource
 from core.mistakes.infra.prompts import reference_hash
+from core.mistakes.infra.reference_hasher import PromptReferenceHasher
+from core.shared.domain.clock import SystemClock
 from core.shared.math.latex_vocabulary import dollars_balanced, unknown_commands
 from settings import BACKEND_DIR
 
@@ -395,10 +395,10 @@ def load_package(path: Path, exercises_dir: Path, theory_dir: Path) -> Loaded:
 def activities(ex: Exercise, course: Course) -> dict[str, str]:
     """Activity -> "" when the exercise gives it, or what is missing."""
     missing: dict[str, list[str]] = {a: [] for a in ACTIVITIES}
-    if len(ex.steps) < 2:
-        missing["Tutor"].append(f"2 passos (en té {len(ex.steps)})")
-    if len(ex.common_mistakes) < 2:
-        missing["Tutor"].append(f"2 errors comuns (en té {len(ex.common_mistakes)})")
+    if len(ex.steps) < MIN_STEPS:
+        missing["Tutor"].append(f"{MIN_STEPS} passos (en té {len(ex.steps)})")
+    if len(ex.common_mistakes) < MIN_COMMON_MISTAKES:
+        missing["Tutor"].append(f"{MIN_COMMON_MISTAKES} errors comuns (en té {len(ex.common_mistakes)})")
     if not possible_difficulties(ex):
         missing["Troba l'error"].append("2 passos i un error amb «On diu» / «Diria»")
     if not any(it.topic == ex.topic for it in course.theory.values()):
@@ -421,18 +421,10 @@ def print_report(exercises: Sequence[Exercise], course: Course) -> None:
                 print(f"    {a}: falta {m}")
 
 
-def documents(ex: Exercise, course: Course, now: float) -> tuple[list[PartedMistakeExercise], list[str]]:
-    """Every "troba l'error" document the sheet gives by itself. The same sheet always picks the same errors."""
+def document_problems(ex: Exercise, course: Course, now: float) -> list[str]:
+    """Why the sheet cannot give some of the "troba l'error" documents it should give by itself."""
     source = ProblemSource.of(course, ex)
-    out: list[PartedMistakeExercise] = []
-    problems: list[str] = []
-    for difficulty in possible_difficulties(ex):
-        seed = int(hashlib.sha256(f"{ex.id}:{difficulty}".encode()).hexdigest()[:8], 16)
-        try:
-            out.append(authored_document(source, difficulty, random.Random(seed), now, reference_hash(source)))
-        except AuthoredDocumentException as e:
-            problems += [f"troba l'error: {r}" for r in e.reasons]
-    return out, list(dict.fromkeys(problems))
+    return [f"troba l'error: {r}" for r in sheet_documents(source, now, reference_hash(source)).problems]
 
 
 def package_problems(loaded: Loaded, now: float) -> list[str]:
@@ -445,7 +437,7 @@ def package_problems(loaded: Loaded, now: float) -> list[str]:
                 out.append(f"{item['id']}: {name}: ordres LaTeX desconegudes: {', '.join(sorted(unknown))}")
     for ex in loaded.exercises:
         out += [f"{ex.id}: {p}" for p in sheet_problems(ex, loaded.course)]
-        out += [f"{ex.id}: {p}" for p in documents(ex, loaded.course, now)[1]]
+        out += [f"{ex.id}: {p}" for p in document_problems(ex, loaded.course, now)]
     return out + run_checks(loaded.exercises)
 
 
@@ -488,16 +480,10 @@ def cmd_importa(
     (exercises_dir / name).write_text(loaded.sheet, encoding="utf-8", newline="\n")
     if loaded.theory is not None:
         (theory_dir / name).write_text(loaded.theory, encoding="utf-8", newline="\n")
-    files = JsonFileMistakeSource(generated_dir)
-    written = 0
-    for ex in loaded.exercises:
-        # The documents this sheet gave before are replaced; those written or reviewed otherwise stay.
-        for old in (generated_dir / ex.id).glob("*/*.json"):
-            if yaml.safe_load(old.read_text(encoding="utf-8"))["verificacio"]["origen"] == ORIGIN:
-                old.unlink()
-        for document in documents(ex, loaded.course, time.time())[0]:
-            files.save(document)
-            written += 1
+    importer = AuthoredDocumentsImporter(
+        loaded.course, JsonFileMistakeSource(generated_dir), PromptReferenceHasher(), SystemClock()
+    )
+    written = sum(len(asyncio.run(importer.replace(ex.id))) for ex in loaded.exercises)
     print_report(loaded.exercises, loaded.course)
     print(f"{path.name}: {len(loaded.exercises)} exercicis i {written} documents de troba l'error importats")
     return 0

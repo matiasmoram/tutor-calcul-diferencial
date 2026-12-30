@@ -84,7 +84,7 @@ def test_the_key_of_whoever_runs_the_tool_wins_over_an_activity(
 
 def test_every_professor_route_is_closed_to_students_and_strangers(lti: TestClient) -> None:
     routes = [
-        (method, path.format(session_id="0" * 32))
+        (method, path.format(session_id="0" * 32, report_id="0" * 32))
         for path, methods in lti.app.openapi()["paths"].items()
         if path.startswith("/api/professor/")
         for method in methods

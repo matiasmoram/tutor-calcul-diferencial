@@ -1089,7 +1089,8 @@ function nomesProfessorat(root) {
 
 function pestanyesProfessorat(actual) {
   return el("nav", { class: "tabs prof-tabs", "aria-label": "Pàgines del professorat" },
-    ...[["converses", "#/professor", "Converses"], ["estadistiques", "#/professor/estadistiques", "Estadístiques"]].map(([id, href, text]) =>
+    ...[["converses", "#/professor", "Converses"], ["estadistiques", "#/professor/estadistiques", "Estadístiques"],
+      ["avisos", "#/professor/avisos", "Avisos"]].map(([id, href, text]) =>
       el("a", { href, text, ...(id === actual ? { "aria-current": "page" } : {}) })));
 }
 
@@ -1221,6 +1222,7 @@ async function route() {
     else if (mode === "contraexemples") await (llista ? viewContraexemple(llista) : viewContraexemplesInici());
     else if (mode === "ordena") await (llista ? viewOrdena(llista) : viewOrdenaInici());
     else if (mode === "professor" && llista === "estadistiques") await viewEstadistiques();
+    else if (mode === "professor" && llista === "avisos") await viewAvisos();
     else if (mode === "professor") await (llista ? viewProfessorSessio(llista) : viewProfessor());
     else if (mode === "errades" && !llista) await viewErradesInici();
     else if (mode === "errades" && llista === "teoria") await (ex ? viewErradesTeoria(ex) : viewErradesTeoriaLlista());
@@ -1287,7 +1289,10 @@ function addResposta({ missatge: text, referencies }, tema, extra = null) {
   const refs = referencies.length
     ? el("div", { class: "msg-refs" }, ...referencies.map((it) => theoryButton(it.etiqueta, it.nom || it.etiqueta, [it])))
     : null;
-  linkCitations(addMessage("tutor", text, refs, extra).querySelector(".msg-text"), tema);
+  const torn = $("#messages").querySelectorAll(".msg.tutor").length;  // the welcome is turn 0
+  const avis = botoAvis({ mode: "tutor", sessio: state.session?.session_id, on: `torn ${torn}`,
+    mostrat: `${state.session?.exercici?.id || ""}\n\n${text}` });
+  linkCitations(addMessage("tutor", text, refs, extra, avis).querySelector(".msg-text"), tema);
 }
 
 function baixaConversa(node) {

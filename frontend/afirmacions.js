@@ -417,7 +417,8 @@ const cfCites = (node) => linkCitations(node, CF.tema);
 
 function cfEnunciat(a, i) {
   return el("div", { class: "quiz-head" },
-    el("p", { class: "quiz-concept" }, `Afirmació ${i + 1} de ${CF.q.afirmacions.length}`, el("span", { text: a.concepte })),
+    el("p", { class: "quiz-concept" }, `Afirmació ${i + 1} de ${CF.q.afirmacions.length}`, el("span", { text: a.concepte }),
+      botoAvis({ mode: "afirmacions", sessio: CF.sessionId, on: `afirmació ${a.id}`, mostrat: a.enunciat })),
     cfCites(math(el("div", { class: "course quiz-statement", text: a.enunciat }))));
 }
 
@@ -438,7 +439,11 @@ function cfCorregida(a, i) {
     body.append(el("div", { class: "note-block" }, el("span", { class: "note-label", text: "La teva justificació" }),
       math(el("p", { class: "note-student", text: r.justificacio }))));
   }
-  if (res.feedback) body.append(math(el("p", { text: res.feedback })));
+  if (res.feedback) {
+    body.append(el("div", { class: "hint-row" }, math(el("p", { text: res.feedback })),
+      botoAvis({ mode: "afirmacions", sessio: CF.sessionId, on: `correcció ${a.id}`,
+        mostrat: `${a.enunciat}\n\nJustificació: ${r.justificacio}\n\nValoració: ${res.justificacio}. ${res.feedback}` })));
+  }
   if (res.nota_cas) body.append(el("p", { class: "warn-text", text: res.nota_cas }));
   if (res.comprovacions_alumne?.length) body.append(cfChecks("Els teus càlculs", res.comprovacions_alumne));
 

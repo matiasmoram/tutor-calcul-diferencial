@@ -125,13 +125,10 @@ jobs:
           docker rm -f app
           tool "$POSTGRES_URL" stats | tee postgres.txt
           grep -E '^tutor_sessions +1$' postgres.txt
-          # A disk that belongs to root, as Render mounts it: the image has to take it over.
-          docker run --rm -v data:/data --entrypoint chown tutor-calcul -R root:root /data
           tool "$SQLITE_URL" copy-from
           tool "$SQLITE_URL" stats | diff postgres.txt -
           start "$SQLITE_URL"
-          test "$(docker exec app stat -c %U /proc/1 /data/tutor.db | sort -u)" = tutor # the server is not root
-          docker exec app as-tutor python scripts/db.py backup /data/copies --keep 2
+          docker exec app python scripts/db.py backup /data/copies --keep 2
           docker stop app
           docker run --rm -v data:/data tutor-calcul sh -c \
             'rm -f /data/tutor.db-wal /data/tutor.db-shm && cp /data/copies/*.db /data/tutor.db'

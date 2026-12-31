@@ -1,8 +1,8 @@
 # Deploy and operations
 
 One Docker container (FastAPI and the static frontend) and its database: a SQLite file on a disk of the server. The
-service that runs today is on Render (`render.yaml`), until there is a server to move it to. The switch of that service
-from Supabase and OpenAI to SQLite and LAMB, and the move to the server: [migration-upc.md](migration-upc.md).
+service that runs today is on Render (`render.yaml`) with Postgres on Supabase, until there is a server to move it to:
+[migration-upc.md](migration-upc.md).
 Everything the app produces (sessions, tutor turns, gradings, generated documents and quizzes, photo transcriptions, the
 log of every model call) lives in the database. The course content (sheets, notes, challenges) and the PDFs ship in the
 image.
@@ -60,9 +60,8 @@ move there from Render, in order, with the way back.
    tutor-data:/data tutor-calcul`. Then put https in front ([below](#behind-a-reverse-proxy)).
 
 - **The disk.** `/data` must be a volume: without one the database dies with the container. It must be a local disk, not
-  a network folder, where SQLite's locks are not reliable. The container starts as root only to give `/data` to its user
-  `tutor` (`as-tutor`, the image's entry point), and everything in it runs as that user. `docker exec` skips the entry
-  point: put `as-tutor` before the command.
+  a network folder, where SQLite's locks are not reliable. A host folder instead of a named volume must belong to
+  user 1000.
 - **One container.** Two on the same file would each have their own rate limits and import. A new version means stopping
   the old one first: some seconds without service.
 - **Migrations** run on start, all or none, after a copy of the database (`tutor.db.v<version>.bak` beside it). To go back
@@ -72,7 +71,7 @@ move there from Render, in order, with the way back.
   crontab, for instance:
 
   ```
-  0 4 * * * docker exec tutor as-tutor python scripts/db.py backup /data/copies && docker cp tutor:/data/copies/. /srv/tutor-copies
+  0 4 * * * docker exec tutor python scripts/db.py backup /data/copies && docker cp tutor:/data/copies/. /srv/tutor-copies
   ```
 
   Never copy `tutor.db` by hand while the server runs: the latest changes are in `tutor.db-wal`.
@@ -102,19 +101,18 @@ move there from Render, in order, with the way back.
 1. Render → New → Blueprint, and pick the repository. Render reads `render.yaml` and builds the `Dockerfile`.
 2. It asks once for the secrets (`sync: false`):
    - `LAMB_API_KEY` and `LAMB_ASSISTANTS` ([lamb.md](lamb.md));
+   - `DATABASE_URL` (see Supabase below);
    - `PUBLIC_BASE_URL`, `LTI_CONSUMER_KEY` and `LTI_SECRET` ([access.md](access.md));
    - `TUTOR_CLAU_PROFESSOR`. Generate it with `uv run python -c "import secrets; print(secrets.token_urlsafe(32))"`.
      It is not `generateValue`, because Render's base64 values may contain `+`, which arrives as a space in
      `#prof=<key>` (a fragment: it never reaches the server's log).
-3. Fixed in `render.yaml`: `LLM_PROVIDER=lamb`, `DATABASE_URL` on the disk, `TUTOR_GENERACIO=tothom` and `TUTOR_DEMO=0`.
+3. Fixed in `render.yaml`: `LLM_PROVIDER=lamb`, `TUTOR_GENERACIO=tothom` and `TUTOR_DEMO=0`.
    Never set `TUTOR_DEMO=1` in production: it publishes solutions and the model setup. A Blueprint sync adds and updates
    the variables it declares but does not delete others, so remove a stale one in the dashboard.
 
 Behaviour of the service:
 
-- **Region** Frankfurt. It is fixed at creation: changing it means a new service.
-- **The disk** is mounted on `/data` and needs a paid plan. With one, a deploy stops the old instance before it starts the
-  new one: some seconds without service.
+- **Region** Frankfurt, the same as the database. It is fixed at creation: changing it means a new service.
 - **Deploys** happen only after the CI checks on `main` pass (`autoDeployTrigger: checksPass`). The `buildFilter`
   skips pushes that touch only documentation or tests.
 - **Health check** `/health`. It answers once start-up (course, database, seeding) has finished.

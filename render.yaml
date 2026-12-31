@@ -1,5 +1,5 @@
-# Render blueprint (https://render.com/docs/blueprint-spec): one Docker web service with its SQLite database on a disk
-# and the models through LAMB, as on the server that will replace it (deploy/upc/).
+# Render blueprint (https://render.com/docs/blueprint-spec): one Docker web service, with the models through LAMB.
+# The database is Supabase (external): the free plan has no disk for a SQLite file, which waits for the UPC's server.
 # The service that runs was not created from this file: a change here has to be made in its dashboard too
 # (docs/migration-upc.md). `sync: false` values are asked for once, when the blueprint is first applied; a `sync: false`
 # key added later must be set in the dashboard.
@@ -7,15 +7,10 @@ services:
   - type: web
     name: tutor-calcul
     runtime: docker
-    # Fixed at creation: changing it means a new service.
+    # Same region as the Supabase project. Fixed at creation: changing it means a new service.
     region: frankfurt
-    # 512 MB, always on. The smallest plan that can have a disk: the free one has none, and would lose the database.
-    plan: 0.5c-512mb
-    # One instance, and some seconds without service on each deploy: Render stops the old one before starting the new.
-    disk:
-      name: tutor-data
-      mountPath: /data
-      sizeGB: 1
+    # Free: 512 MB, one instance, sleeps when idle. A paid plan here would upgrade the service on a blueprint sync.
+    plan: free
     healthCheckPath: /health
     # Deploy a commit only once its CI checks pass.
     autoDeployTrigger: checksPass
@@ -26,7 +21,6 @@ services:
         - frontend/**
         - sources/**
         - scripts/db.py
-        - deploy/image/**
         - Dockerfile
         - .dockerignore
         - pyproject.toml
@@ -45,9 +39,8 @@ services:
         sync: false
       - key: LAMB_ASSISTANTS
         sync: false
-      # On the disk above. Never outside /data: the rest of the file system is lost on every deploy.
       - key: DATABASE_URL
-        value: sqlite:////data/tutor.db
+        sync: false
       # Who may trigger live (paid) generation: students too. TUTOR_ACCES is open, so "tothom" is anyone with the link.
       - key: TUTOR_GENERACIO
         value: tothom

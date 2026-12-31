@@ -97,8 +97,8 @@ and ports; only `infra` touches the outside. Concrete classes are built only in 
 these rules on every module. Conventions, layer rules and how to add a context or a use case:
 [docs/architecture.md](docs/architecture.md).
 
-Persistence: one SQLite file (`data/tutor.db` locally, a disk of the server in production). Postgres is also
-supported. The course content is read from the YAML shipped with the code on every start.
+Persistence: one SQLite file (`data/tutor.db` locally, a disk of the server in production). The service on Render still
+uses Postgres (Supabase), also supported. The course content is read from the YAML shipped with the code on every start.
 Pre-generated documents and quizzes (`backend/generats/`) are imported into the database on start. Everything the app
 produces (sessions, turns, gradings, transcriptions, the call log) lives in the database.
 
@@ -202,7 +202,7 @@ All settings are environment variables; [.env.example](.env.example) lists and e
 ## Deploy
 
 One Docker container and a disk for its SQLite database (`Dockerfile`, `docker-compose.yml`). Today it runs on Render
-(`render.yaml`) and it will move to a server of the UPC (`deploy/upc/`). Steps, secrets and schema changes:
+with a Supabase Postgres (`render.yaml`), and it will move to a server of the UPC (`deploy/upc/`). Steps, secrets and schema changes:
 [docs/deploy.md](docs/deploy.md); the order of the move: [docs/migration-upc.md](docs/migration-upc.md).
 
 ## Repository layout
@@ -223,7 +223,7 @@ backend/
 frontend/               static UI: index.html, app.js and the scripts of each mode
 scripts/                content checks, pre-generation, offline authoring, database utilities, eval/
 sources/                course notes and problem collection (PDF), served under /pdf
-deploy/                 the image's entry point, and the bundle for a server of one's own
+deploy/upc/             the bundle for a server of one's own
 supabase/               Postgres migrations and schema snapshot (SQLite's are in backend/core/shared/storage/migrations/)
 docs/                   one spec per mode, architecture, deploy, the interface (ui.md)
 ```

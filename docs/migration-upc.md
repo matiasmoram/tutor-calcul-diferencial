@@ -12,7 +12,7 @@ and Atenea pointing to it. It gets there in two moves, so that on the second onl
 |---|---|
 | The image takes over a disk that belongs to root, the server runs as `tutor`, and Postgres is copied to SQLite with the same counts | CI, on every change (`Docker image starts`) |
 | The server in production mode on a new SQLite file with `LLM_PROVIDER=lamb` | On a workstation: it imports 846 Troba l'error documents and 35 quizzes and starts with no warning |
-| Every kind of call a student makes, through LAMB: a photo, turns of the tutor, a hint and a correction of Troba l'error, a correction of Cert o fals. The conversation is still there after a restart | On a workstation, 2026-12-31: 23 calls in a row without a failure |
+| Every kind of call a student makes, through LAMB: a photo, turns of the tutor, a hint and a correction of Troba l'error, a correction of Cert o fals. The conversation is still there after a restart | On a workstation, 2026-12-31: 21 calls in a row without a failure |
 
 Not checked: a live generation through LAMB with today's prompts, the disk of Render itself, a copy from the real Supabase, and `deploy/upc/` on a real host (Caddy's
 certificate).

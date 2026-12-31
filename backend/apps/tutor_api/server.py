@@ -57,7 +57,7 @@ from core.shared.llm.infra.logged_client import LoggedLLMClient
 from core.shared.llm.infra.retrying_client import RetryingLLMClient
 from core.shared.llm_calls.infra.sqlmodel_repository import SQLModelLLMCallRepository
 from core.shared.math.infra.sympy_pool import SympyCheckPool
-from core.shared.storage.schema_check import lacks
+from core.shared.storage.schema_check import OPTIONAL_TABLE, lacks
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.table_registry import register_all_tables
 from core.tutoring.infra.sqlmodel_repository import SQLModelTutorSessionRepository
@@ -69,7 +69,6 @@ SOURCES_DIR = ROOT_DIR / "sources"
 MAX_BODY = 256 * 1024
 MAX_PHOTO_BODY = 10 * 1024 * 1024
 EXPORT_PAGES_PER_MINUTE = 60
-HINTS_TABLE = "mistake_asked_hints"
 PHOTO_ROUTE = r"/api/sessions/[^/]+/transcripcio"
 
 
@@ -102,10 +101,10 @@ async def _check_schema(engine: AsyncEngine) -> bool:
     whether it is there."""
     async with engine.connect() as connection:
         missing = await connection.run_sync(lacks)
-    keeps_hints = HINTS_TABLE not in missing
+    keeps_hints = OPTIONAL_TABLE not in missing
     if not keeps_hints:
-        missing.remove(HINTS_TABLE)
-        logger.warning("The database lacks {}: Troba l'error gives the stored hints only", HINTS_TABLE)
+        missing.remove(OPTIONAL_TABLE)
+        logger.warning("The database lacks {}: Troba l'error gives the stored hints only", OPTIONAL_TABLE)
     if missing:
         raise RuntimeError(
             f"The database lacks {', '.join(missing)}. On Postgres, apply the pending "

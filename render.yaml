@@ -1,14 +1,21 @@
-# Render blueprint (https://render.com/docs/blueprint-spec): one Docker web service.
-# The database is Supabase (external). `sync: false` values are asked for once, when the blueprint is first applied;
-# a `sync: false` key added later must be set in the dashboard.
+# Render blueprint (https://render.com/docs/blueprint-spec): one Docker web service with its SQLite database on a disk
+# and the models through LAMB, as on the server that will replace it (deploy/upc/).
+# The service that runs was not created from this file: a change here has to be made in its dashboard too
+# (docs/migration-upc.md). `sync: false` values are asked for once, when the blueprint is first applied; a `sync: false`
+# key added later must be set in the dashboard.
 services:
   - type: web
     name: tutor-calcul
     runtime: docker
-    # Same region as the Supabase project. Fixed at creation: changing it means a new service.
+    # Fixed at creation: changing it means a new service.
     region: frankfurt
-    # Free: 512 MB, one instance, sleeps when idle. A paid plan here would upgrade the service on a blueprint sync.
-    plan: free
+    # 512 MB, always on. The smallest plan that can have a disk: the free one has none, and would lose the database.
+    plan: 0.5c-512mb
+    # One instance, and some seconds without service on each deploy: Render stops the old one before starting the new.
+    disk:
+      name: tutor-data
+      mountPath: /data
+      sizeGB: 1
     healthCheckPath: /health
     # Deploy a commit only once its CI checks pass.
     autoDeployTrigger: checksPass
@@ -19,6 +26,7 @@ services:
         - frontend/**
         - sources/**
         - scripts/db.py
+        - deploy/image/**
         - Dockerfile
         - .dockerignore
         - pyproject.toml
@@ -27,43 +35,30 @@ services:
         - backend/tests/**
         - "**/*.md"
     envVars:
+      # LAMB's assistants answer every call to a model, each with its own model: TUTOR_MODEL_* and TUTOR_EFFORT_* do
+      # nothing (docs/lamb.md). LAMB_ASSISTANTS is the line scripts/lamb_assistants.py prints.
       - key: LLM_PROVIDER
-        value: openai
-      # With LLM_PROVIDER=litellm the names and efforts below are not the proxy's: remove them (docs/deploy.md).
-      # Per-stage models for the tutor and grading stages; the others keep their defaults (stage_configs.py).
-      # No global TUTOR_MODEL: it would also override the generation and verification stages.
-      - key: TUTOR_MODEL_DIAGNOSIS
-        value: gpt-5.6-luna
-      - key: TUTOR_MODEL_REPLY
-        value: gpt-5.6-luna
-      - key: TUTOR_MODEL_GUARD
-        value: gpt-5.6-luna
-      - key: TUTOR_EFFORT_DIAGNOSIS
-        value: none
-      - key: TUTOR_EFFORT_REPLY
-        value: none
-      - key: TUTOR_EFFORT_GUARD
-        value: none
-      - key: TUTOR_MODEL_TRANSCRIPTION
-        value: gpt-5.6-luna
-      - key: TUTOR_MODEL_MISTAKES_GRADING
-        value: gpt-5.6-luna
-      - key: TUTOR_MODEL_QUIZ_GRADING
-        value: gpt-5.6-luna
-      # The model and effort the hints of Troba l'error were judged with: a smaller one gives the answer away more often
-      # (docs/troba-l-error.md). About 3 cents a hint, some twenty times luna.
-      - key: TUTOR_MODEL_MISTAKES_HINT
-        value: gpt-5.6-sol
-      - key: TUTOR_EFFORT_MISTAKES_HINT
-        value: medium
+        value: lamb
+      - key: LAMB_BASE_URL
+        value: https://lamb.upc.edu/v1
+      - key: LAMB_API_KEY
+        sync: false
+      - key: LAMB_ASSISTANTS
+        sync: false
+      # On the disk above. Never outside /data: the rest of the file system is lost on every deploy.
+      - key: DATABASE_URL
+        value: sqlite:////data/tutor.db
       # Who may trigger live (paid) generation: students too. TUTOR_ACCES is open, so "tothom" is anyone with the link.
       - key: TUTOR_GENERACIO
         value: tothom
       - key: TUTOR_DEMO
         value: "0"
-      - key: OPENAI_API_KEY
+      # Launches from Atenea, all three or none (docs/access.md).
+      - key: PUBLIC_BASE_URL
         sync: false
-      - key: DATABASE_URL
+      - key: LTI_CONSUMER_KEY
+        sync: false
+      - key: LTI_SECRET
         sync: false
       # Entered by hand, not generateValue: Render generates base64, and a '+' in ?prof=<key> arrives as a space.
       - key: TUTOR_CLAU_PROFESSOR

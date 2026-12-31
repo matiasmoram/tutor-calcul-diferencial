@@ -118,6 +118,22 @@ def test_copy_from_refuses_a_source_older_than_the_code_before_writing(
     assert _dump(target) == []
 
 
+def test_copy_from_takes_a_source_without_the_table_the_server_can_do_without(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source, target = tmp_path / "source.db", tmp_path / "target.db"
+    _filled(source)
+    with closing(sqlite3.connect(source)) as raw:
+        raw.execute("DROP TABLE mistake_asked_hints")
+    monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
+    _sqlite(monkeypatch, target)
+    asyncio.run(db.copy_from())
+    assert "mistake_asked_hints  not in the source" in capsys.readouterr().out
+    with closing(sqlite3.connect(target)) as raw:
+        assert raw.execute("SELECT id, exercise_id FROM mistake_sessions").fetchall() == [("s1", "e1")]
+        assert raw.execute("SELECT count(*) FROM mistake_asked_hints").fetchone() == (0,)
+
+
 def test_copy_from_does_not_write_to_postgres(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SOURCE_DATABASE_URL", "sqlite:///source.db")
     monkeypatch.setenv("DATABASE_URL", "postgresql://u:p@localhost/x")

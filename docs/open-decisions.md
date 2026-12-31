@@ -14,7 +14,7 @@ compare two versions with each other; they do not say how good either is.
 | 2 | [A guided model, or a free one with a good prompt?](#2-a-guided-model-or-a-free-one-with-a-good-prompt) | Guided: at least three calls and code between them | Being studied |
 | 3 | [What context should the model get?](#3-what-context-should-the-model-get) | The solution sheet and the theory it cites | Partly known |
 | 4 | [Is the knowledge graph worth having?](#4-is-the-knowledge-graph-worth-having) | In the map and the links, not in the tutor | Known for the tutor, open for the rest |
-| 5 | [Hints that answer the student](#5-hints-that-answer-the-student) | Merged; needs a migration | Promising, not proved |
+| 5 | [Hints that answer the student](#5-hints-that-answer-the-student) | Merged; on Supabase it needs a migration, on SQLite nothing | Promising, not proved |
 | 6 | [Exercises made on the fly, or only reviewed ones?](#6-exercises-made-on-the-fly-or-only-reviewed-ones) | Both | Known cost, unknown effect |
 | 7 | [Should the tutor remember each student?](#7-should-the-tutor-remember-each-student) | No | Design agreed, postponed |
 | 8 | [Which model, and through whom?](#8-which-model-and-through-whom) | Small ones for students, larger ones to write exercises | Weak comparisons |
@@ -130,8 +130,9 @@ Agreed on 28 December 2026 and **postponed**.
 
 ## 8. Which model, and through whom?
 
-- **Today.** Production calls OpenAI: `gpt-5.6-luna` for the tutor and the gradings, larger models to write exercises.
-  The same calls can go through LAMB's assistants ([lamb.md](lamb.md)).
+- **Today.** LAMB's assistants ([lamb.md](lamb.md)): `gpt-5.6-luna` for the tutor and the gradings, `gpt-5.6-sol` to
+  write exercises and for the hints. The service on Render calls OpenAI until it is switched
+  ([migration-upc.md](migration-upc.md)).
 - **Known.** LAMB does not pass on the reasoning effort nor the JSON schema, so a turn is slower there. Its usage is not
   billed to our account.
 - **Not known.** Whether the hints need `gpt-5.6-sol`, at about 3 cents each, some twenty times `luna`. `luna` did

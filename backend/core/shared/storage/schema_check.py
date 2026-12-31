@@ -1,6 +1,9 @@
 from sqlalchemy import Connection, inspect
 from sqlmodel import SQLModel
 
+# The one table the server starts without: the live hints of Troba l'error, whose migration may come after the deploy.
+OPTIONAL_TABLE = "mistake_asked_hints"
+
 
 def stored_columns(connection: Connection) -> dict[str, dict[str, bool]]:
     """Every table of the database, with whether each column may be null."""

@@ -94,7 +94,7 @@ jobs:
         run: for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -h localhost -U tutor -d tutor -f "$f"; done
       # The image must start as in production: course YAML, counterexample theory citations and seeding into the database
       # run before /health answers. PORT as Render injects it, 512 MB as on its free plan, a plain postgresql:// URL as
-      # Supabase gives it. The key is a placeholder: the OpenAI client needs one to be built; nothing calls the model.
+      # Supabase gives it. The LAMB settings are placeholders, as nothing calls a model.
       - name: Container starts on Postgres, moves its data to SQLite, starts on it and on a copy
         shell: bash # with pipefail: `stats | tee` must fail when stats does
         env:
@@ -104,7 +104,8 @@ jobs:
           start() {
             docker rm -f app > /dev/null 2>&1 || true
             docker run -d --name app -m 512m -p 8000:10000 -e PORT=10000 --add-host=host.docker.internal:host-gateway \
-              -e LLM_PROVIDER=openai -e OPENAI_API_KEY=sk-ci-placeholder -e TUTOR_CLAU_PROFESSOR=ci \
+              -e LLM_PROVIDER=lamb -e LAMB_BASE_URL=http://lamb.invalid/v1 -e LAMB_API_KEY=ci-placeholder \
+              -e LAMB_ASSISTANTS=general=1 -e TUTOR_CLAU_PROFESSOR=ci \
               -v data:/data -e DATABASE_URL="$1" tutor-calcul
             for i in $(seq 60); do
               if curl -fsS http://127.0.0.1:8000/health; then return 0; fi

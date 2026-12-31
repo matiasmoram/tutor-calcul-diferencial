@@ -7,6 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 import pytest
+from sqlalchemy import Insert, Table
 from sqlalchemy.exc import OperationalError
 
 from core.shared.storage.sqlite_file import migrate
@@ -88,13 +89,49 @@ def test_copy_from_moves_every_row_to_an_empty_database_and_only_there(
 def test_copy_from_leaves_nothing_behind_when_it_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     source, target = tmp_path / "source.db", tmp_path / "target.db"
     _filled(source)
-    with closing(sqlite3.connect(source)) as raw:
-        raw.execute("DROP TABLE mistake_sessions")  # copied after mistake_exercises
+    real_insert = db.insert
+
+    def breaks_on_sessions(table: Table) -> Insert:  # mistake_sessions is copied after mistake_exercises
+        if table.name == "mistake_sessions":
+            raise OperationalError("INSERT", {}, Exception("disk I/O error"))
+        return real_insert(table)
+
+    monkeypatch.setattr(db, "insert", breaks_on_sessions)
     monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
     _sqlite(monkeypatch, target)
-    with pytest.raises(OperationalError, match="mistake_sessions"):
+    with pytest.raises(OperationalError, match="disk I/O error"):
         asyncio.run(db.copy_from())
     assert _dump(target) == []
+
+
+def test_copy_from_refuses_a_source_older_than_the_code_before_writing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source, target = tmp_path / "source.db", tmp_path / "target.db"
+    _filled(source)
+    with closing(sqlite3.connect(source)) as raw:
+        raw.execute("DROP TABLE mistake_sessions")
+    monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
+    _sqlite(monkeypatch, target)
+    with pytest.raises(SystemExit, match="the source lacks mistake_sessions: apply its migrations first"):
+        asyncio.run(db.copy_from())
+    assert _dump(target) == []
+
+
+def test_copy_from_takes_a_source_without_the_table_the_server_can_do_without(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source, target = tmp_path / "source.db", tmp_path / "target.db"
+    _filled(source)
+    with closing(sqlite3.connect(source)) as raw:
+        raw.execute("DROP TABLE mistake_asked_hints")
+    monkeypatch.setenv("SOURCE_DATABASE_URL", f"sqlite:///{source.as_posix()}")
+    _sqlite(monkeypatch, target)
+    asyncio.run(db.copy_from())
+    assert "mistake_asked_hints  not in the source" in capsys.readouterr().out
+    with closing(sqlite3.connect(target)) as raw:
+        assert raw.execute("SELECT id, exercise_id FROM mistake_sessions").fetchall() == [("s1", "e1")]
+        assert raw.execute("SELECT count(*) FROM mistake_asked_hints").fetchone() == (0,)
 
 
 def test_copy_from_does_not_write_to_postgres(monkeypatch: pytest.MonkeyPatch) -> None:

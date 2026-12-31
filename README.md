@@ -149,7 +149,7 @@ Prerequisites: [uv](https://docs.astral.sh/uv/) (it installs Python 3.13) and an
 
 ```
 uv sync
-cp .env.example .env      # then set OPENAI_API_KEY (or another provider's key, see below)
+cp .env.example .env      # then fill in LAMB_* (or another provider's key, see below)
 uv run poe run            # http://127.0.0.1:8000
 ```
 
@@ -202,8 +202,8 @@ All settings are environment variables; [.env.example](.env.example) lists and e
 ## Deploy
 
 One Docker container and a disk for its SQLite database (`Dockerfile`, `docker-compose.yml`). Today it runs on Render
-with a Supabase Postgres (`render.yaml`, `supabase/migrations/`). Steps, secrets and schema changes:
-[docs/deploy.md](docs/deploy.md).
+with a Supabase Postgres (`render.yaml`), and it will move to a server of the UPC (`deploy/upc/`). Steps, secrets and schema changes:
+[docs/deploy.md](docs/deploy.md); the order of the move: [docs/migration-upc.md](docs/migration-upc.md).
 
 ## Repository layout
 
@@ -223,6 +223,7 @@ backend/
 frontend/               static UI: index.html, app.js and the scripts of each mode
 scripts/                content checks, pre-generation, offline authoring, database utilities, eval/
 sources/                course notes and problem collection (PDF), served under /pdf
+deploy/upc/             the bundle for a server of one's own
 supabase/               Postgres migrations and schema snapshot (SQLite's are in backend/core/shared/storage/migrations/)
 docs/                   one spec per mode, architecture, deploy, the interface (ui.md)
 ```

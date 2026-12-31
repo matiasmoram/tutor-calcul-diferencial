@@ -1,0 +1,41 @@
+# The tutor on a server of its own: the app, with its SQLite database on a local volume, and Caddy in front for https.
+# The steps, from an empty server to Atenea pointing here, are in docs/migration-upc.md. Run from this folder.
+#   docker compose up -d --build
+name: tutor
+services:
+  app:
+    build: ../..
+    image: tutor-calcul
+    container_name: tutor # the backup line in docs/deploy.md runs `docker exec tutor ...`
+    restart: unless-stopped
+    env_file: tutor.env # from tutor.env.example; chmod 600; never committed
+    environment:
+      DATABASE_URL: sqlite:////data/tutor.db # a local disk: SQLite's locks are not reliable on a network folder
+    volumes:
+      - tutor-data:/data
+    expose:
+      - "8000"
+    # Generating a quiz may take 420 s and uvicorn finishes the open requests on SIGTERM: do not kill it before.
+    stop_grace_period: 430s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80" # the certificate authority checks the domain here
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      TUTOR_DOMAIN: ${TUTOR_DOMAIN:?write TUTOR_DOMAIN=<the tutor's address> in .env next to this file}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # the certificates: keep this volume, or Caddy asks for new ones and may hit a rate limit
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  tutor-data:
+  caddy-data:
+  caddy-config:

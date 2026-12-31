@@ -109,9 +109,14 @@ def _silent(request: httpx.Request) -> httpx.Response:
     raise httpx.ReadTimeout("nothing", request=request)
 
 
+def _unreachable(request: httpx.Request) -> httpx.Response:
+    raise httpx.ConnectTimeout("no connection", request=request)
+
+
 async def test_only_a_broken_connection_to_a_proxy_is_tried_again() -> None:
     assert await _calls(_broken, LITELLM) == (2, True)
     assert await _calls(_broken, OPENAI) == (1, False)  # its SDK does it
+    assert await _calls(_unreachable, LITELLM) == (2, True)  # nothing was sent: nothing is paid twice
     assert await _calls(_silent, LITELLM) == (1, False)
     assert await _calls(lambda _: httpx.Response(429, json={}), LITELLM) == (1, False)
     assert await _calls(lambda _: httpx.Response(500, json={}), LITELLM) == (1, False)

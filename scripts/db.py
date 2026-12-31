@@ -34,7 +34,7 @@ from core.mistakes.infra.sqlmodel_repository import SQLModelMistakeExerciseRepos
 from core.quizzes.application.pregenerated_importer import PregeneratedImporter as QuizzesImporter
 from core.quizzes.infra.json_quiz_files import JsonQuizFiles
 from core.quizzes.infra.sqlmodel_repository import SQLModelQuizRepository
-from core.shared.storage.schema_check import stored_columns
+from core.shared.storage.schema_check import OPTIONAL_TABLE, lacks, stored_columns
 from core.shared.storage.session_provider import SQLModelSessionProvider, make_engine, migrate_if_sqlite
 from core.shared.storage.sqlite_file import backup
 from core.shared.storage.table_registry import register_all_tables
@@ -134,10 +134,16 @@ async def copy_from() -> None:
     tables = SQLModel.metadata.sorted_tables  # whatever a row points to goes before it
     try:
         async with source.connect() as read, target.begin() as write:
+            missing = await read.run_sync(lacks)
+            if needed := [name for name in missing if name != OPTIONAL_TABLE]:
+                sys.exit(f"the source lacks {', '.join(needed)}: apply its migrations first, then copy")
             for table in tables:
                 if (await write.exec(select(func.count()).select_from(table))).one():
                     sys.exit(f"the target already has rows in {table.name}: copy into a new database")
             for table in tables:
+                if table.name in missing:
+                    print(f"{table.name:20s} not in the source")
+                    continue
                 copied = 0
                 async for rows in (await read.stream(table.select())).mappings().partitions(500):
                     await (await write.connection()).execute(insert(table), [dict(row) for row in rows])

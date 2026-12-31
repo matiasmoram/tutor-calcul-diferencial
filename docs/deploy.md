@@ -1,7 +1,8 @@
 # Deploy and operations
 
 One Docker container (FastAPI and the static frontend) and its database: a SQLite file on a disk of the server. The
-service that runs today is on Render (`render.yaml`) with Postgres on Supabase, until there is a server to move it to.
+service that runs today is on Render (`render.yaml`) with Postgres on Supabase, until there is a server to move it to:
+[migration-upc.md](migration-upc.md).
 Everything the app produces (sessions, tutor turns, gradings, generated documents and quizzes, photo transcriptions, the
 log of every model call) lives in the database. The course content (sheets, notes, challenges) and the PDFs ship in the
 image.
@@ -16,7 +17,7 @@ image.
 
 ```
 uv sync
-cp .env.example .env      # set OPENAI_API_KEY
+cp .env.example .env      # fill in LAMB_*, or choose another LLM_PROVIDER and its key
 uv run poe run            # http://127.0.0.1:8000
 ```
 
@@ -47,6 +48,9 @@ docker compose up --build   # http://localhost:8000
 
 What the university's server needs: Docker, a public https address, and a local disk.
 
+`deploy/upc/` has these steps ready as a compose file with Caddy for https; [migration-upc.md](migration-upc.md) has the
+move there from Render, in order, with the way back.
+
 1. Build the image, or copy it there: `docker build -t tutor-calcul .`
 2. Write the settings in a file only its owner reads (`chmod 600 tutor.env`): `DATABASE_URL=sqlite:////data/tutor.db`,
    `TUTOR_CLAU_PROFESSOR`, `LLM_PROVIDER` with that provider's settings ([below](#configuration-reference)), and for
@@ -56,7 +60,8 @@ What the university's server needs: Docker, a public https address, and a local 
    tutor-data:/data tutor-calcul`. Then put https in front ([below](#behind-a-reverse-proxy)).
 
 - **The disk.** `/data` must be a volume: without one the database dies with the container. It must be a local disk, not
-  a network folder, where SQLite's locks are not reliable. A host folder instead of a named volume must belong to user 1000.
+  a network folder, where SQLite's locks are not reliable. A host folder instead of a named volume must belong to
+  user 1000.
 - **One container.** Two on the same file would each have their own rate limits and import. A new version means stopping
   the old one first: some seconds without service.
 - **Migrations** run on start, all or none, after a copy of the database (`tutor.db.v<version>.bak` beside it). To go back
@@ -95,17 +100,15 @@ What the university's server needs: Docker, a public https address, and a local 
 
 1. Render → New → Blueprint, and pick the repository. Render reads `render.yaml` and builds the `Dockerfile`.
 2. It asks once for the secrets (`sync: false`):
-   - `OPENAI_API_KEY`;
+   - `LAMB_API_KEY` and `LAMB_ASSISTANTS` ([lamb.md](lamb.md));
    - `DATABASE_URL` (see Supabase below);
+   - `PUBLIC_BASE_URL`, `LTI_CONSUMER_KEY` and `LTI_SECRET` ([access.md](access.md));
    - `TUTOR_CLAU_PROFESSOR`. Generate it with `uv run python -c "import secrets; print(secrets.token_urlsafe(32))"`.
      It is not `generateValue`, because Render's base64 values may contain `+`, which arrives as a space in
      `#prof=<key>` (a fragment: it never reaches the server's log).
-3. Fixed in `render.yaml`: `LLM_PROVIDER=openai`, the per-stage models and efforts, `TUTOR_GENERACIO=tothom` and
-   `TUTOR_DEMO=0`. Production uses a small model for the tutor stages, the photo transcription and the two gradings;
-   generation and verification keep the larger provider defaults (`backend/core/shared/llm/infra/stage_configs.py`).
-   Never set `TUTOR_DEMO=1` or a global `TUTOR_MODEL` in production: the first publishes solutions and the model
-   setup, the second also overrides the generation and verification stages. A Blueprint sync adds and updates the
-   variables it declares but does not delete others, so remove a stale one in the dashboard.
+3. Fixed in `render.yaml`: `LLM_PROVIDER=lamb`, `TUTOR_GENERACIO=tothom` and `TUTOR_DEMO=0`.
+   Never set `TUTOR_DEMO=1` in production: it publishes solutions and the model setup. A Blueprint sync adds and updates
+   the variables it declares but does not delete others, so remove a stale one in the dashboard.
 
 Behaviour of the service:
 
@@ -130,9 +133,9 @@ Behaviour of the service:
 
 ## Models through LAMB
 
-With `LLM_PROVIDER=lamb` LAMB's assistants answer every model call: [lamb.md](lamb.md). On Render, in `render.yaml`, set
-`LLM_PROVIDER` and `LAMB_BASE_URL`, declare `LAMB_API_KEY` and `LAMB_ASSISTANTS` with `sync: false`, and enter those two in
-the dashboard **before** deploying: without them the start is refused. `TUTOR_MODEL*` and `TUTOR_EFFORT*` do nothing.
+With `LLM_PROVIDER=lamb`, as in `render.yaml` and `deploy/upc/`, LAMB's assistants answer every model call:
+[lamb.md](lamb.md). It needs `LAMB_BASE_URL`, `LAMB_API_KEY` and `LAMB_ASSISTANTS`: without them the start is refused.
+`TUTOR_MODEL*` and `TUTOR_EFFORT*` do nothing.
 
 ## Models through a LiteLLM proxy
 
@@ -147,16 +150,13 @@ the names of the models it may use.
 | `TUTOR_MODEL`, `TUTOR_MODEL_<STAGE>` | Names from the proxy's model list. `TUTOR_MODEL_TRANSCRIPTION` needs a model that reads images |
 | `TUTOR_EFFORT_<STAGE>` | Only for models that take `reasoning_effort`: nothing is sent otherwise |
 
-On Render, `render.yaml` fixes `LLM_PROVIDER=openai` and, for six stages, a model and an effort of OpenAI's. Those
-variables win over `TUTOR_MODEL`, and a Blueprint sync writes them again, so editing the dashboard is not enough: change
-`LLM_PROVIDER` there and **remove every `TUTOR_MODEL_<STAGE>` and `TUTOR_EFFORT_<STAGE>`** from the file and from the
-dashboard (a sync does not delete variables).
+On Render, change `LLM_PROVIDER` in `render.yaml` and in the dashboard, and add the variables above.
 
 `uv run python scripts/check_provider.py` asks each configured model for every kind of call its stages make (strict
 JSON schema, plain text with LaTeX, image) and reports what works. Run it first with a new proxy, key or model.
 
-- **Retries** of the providers are the proxy's. The tutor asks it once more when the connection breaks, and gives up
-  connecting after 5 seconds.
+- **Retries** of the providers are the proxy's. The tutor asks it once more when the connection breaks or is not made in
+  5 seconds.
 - **Usage limits.** A call refused because a token budget is spent (HTTP 429, error `type` `budget_exceeded`, or
   `auth_error` when a proxy callback rewords the refusal) is not a busy model. The student reads that the activity's
   quota is spent, the proxy's own text goes to the server log, and nothing of the turn is stored, so they can resend it
@@ -167,11 +167,13 @@ JSON schema, plain text with LaTeX, image) and reports what works. Run it first 
 
 ## Behind a reverse proxy
 
-On a server of one's own, in front of the app: https, a read timeout of at least 310 s (a turn may take 300 s), bodies
-up to 10 MB (photos), the client address in `X-Forwarded-For`, and a clock kept right by NTP (launches older than five
+On a server of one's own, in front of the app: https, a read timeout of at least 430 s (a turn may take 300 s,
+generating a quiz 420 s), bodies up to 10 MB (photos), the client address in `X-Forwarded-For`, and a clock kept right by NTP (launches older than five
 minutes are refused).
 
 ## Supabase
+
+Only while the service on Render uses it, or for whoever prefers Postgres to a SQLite file.
 
 1. Create a project in an EU region (Frankfurt, as the web service).
 2. Create the schema: `supabase db push` with the CLI linked to the project, or run the files of
@@ -238,9 +240,8 @@ The one table the server starts without is `mistake_asked_hints` ([troba-l-error
 
 ## Free-tier limits
 
-- Never set a SQLite `DATABASE_URL` on Render's free plan: it has no disk, and every deploy or pause would delete the data.
-- The Render free instance (512 MB, one instance) sleeps when idle; the first request after a pause waits for a cold
-  start.
+- Render's free plan has no disk: with SQLite, every deploy or pause would delete the data. It also sleeps when idle, and
+  the first request after a pause waits for a cold start.
 - A Supabase free project pauses after a period of inactivity and must be resumed from its dashboard.
 - Live generation takes minutes per document or quiz. Keep the ready pool stocked with the pre-generation scripts, so
   that students are never the ones waiting.

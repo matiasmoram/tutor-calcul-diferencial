@@ -4,6 +4,7 @@ import json
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 
+import httpx
 import openai
 from loguru import logger
 from openai.types.chat.chat_completion import ChatCompletion, Choice
@@ -37,8 +38,9 @@ class Gateway:
     name: str  # in the log
     budget_refusals: frozenset[str] = frozenset()  # the `type` of a 429 that refuses a spent budget
     error_object: Callable[[object], Mapping[str, object]] = _error_object  # its error in the body of an answer
-    # Whether a call whose connection breaks is made once more, so as not to throw away the paid calls of the turn before
-    # it. For a gateway that retries its providers itself: an answer of its own, or silence, is never asked for again.
+    # Whether a call whose connection breaks, or is never made, is tried once more, so as not to throw away the paid
+    # calls of the turn before it. For a gateway that retries its providers itself: an answer of its own, or silence, is
+    # never asked for again.
     reconnect: bool = False
     loads: Callable[[str], object] = json.loads  # how the JSON of an answer is read
 
@@ -72,10 +74,10 @@ class ChatEndpoint:
         create = self._client.chat.completions.create
         try:
             return await create(**call)  # type: ignore[call-overload]
-        except openai.APITimeoutError:
-            raise
         except openai.APIConnectionError as e:
-            if not self._gateway.reconnect:
+            # Silence after the call was sent may be a model at work. Without a connection nothing was sent.
+            silent = isinstance(e, openai.APITimeoutError) and not isinstance(e.__cause__, httpx.ConnectTimeout)
+            if silent or not self._gateway.reconnect:
                 raise
             logger.warning("{} connection broken, calling once more: {}", self._gateway.name, e)
             return await create(**call)  # type: ignore[call-overload]

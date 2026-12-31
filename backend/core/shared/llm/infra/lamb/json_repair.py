@@ -22,7 +22,8 @@ _BACKSLASH = re.compile(
     )""",
     re.VERBOSE | re.DOTALL,
 )
-_SIGNS = frozenset("{},;:!|%_&#$")  # "\\{", doubled as it should be
+_SIGNS = frozenset("{},;:!|%_&#$()[]")  # "\\{" or "\\(", doubled as it should be
+_ROWS = re.compile(r"begin\{|substack")  # where "\\" ends a row, and any sign may start the next one
 # After a lone backslash elsewhere, "\ni $x=0$" is a command or a new line that starts with "i".
 _LIKE_A_NEW_LINE = frozenset({"ne", "ni", "nu"})
 # What can be dropped where the parser stops: a bracket where none fits (`"…"}]},{` for `"…"]},{`), a comma before a
@@ -68,11 +69,11 @@ def _has_two_readings(m: re.Match[str]) -> bool:
 
 
 def _is_doubled(m: re.Match[str]) -> bool:
-    """Whether a "\\\\" can only be a command's own backslash, well doubled. Inside an environment a sign may start the
-    next row ("\\\\&=y")."""
+    """Whether a "\\\\" can only be a command's own backslash, well doubled. Where there are rows a sign may start the
+    next one ("\\\\&=y", "\\\\(a+b)")."""
     if m["name"]:
         return len(m["name"]) > 1 and m["name"] in KNOWN_COMMANDS
-    return m["next"] in _SIGNS and "begin{" not in m.string
+    return m["next"] in _SIGNS and not _ROWS.search(m.string)
 
 
 def _without_strays(text: str) -> object:

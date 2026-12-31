@@ -57,6 +57,9 @@ def test_an_answer_that_lost_something_or_has_two_readings_is_refused(written: s
         (r"$\\begin{pmatrix}1\\\\2\\end{pmatrix}$ i $\Phi$", r"$\begin{pmatrix}1\\2\end{pmatrix}$ i $\Phi$"),
         (r"$0\\le\\frac12$, $\\cos\\theta$ i $\Phi$", r"$0\le\frac12$, $\cos\theta$ i $\Phi$"),
         (r"Per $\Phi$:\nSigui \"a\" \u00e9s", 'Per $\\Phi$:\nSigui "a" és'),
+        # Formulas between \\( and \\) or \\[ and \\], as some students write them: the delimiters doubled, the rest not.
+        (r"\\(\Phi(x)\\) i \\[\lambda=1\\]", r"\(\Phi(x)\) i \[\lambda=1\]"),
+        (r"\\(\\Phi\\) i \(y\)", r"\(\Phi\) i \(y\)"),
     ],
 )
 def test_latex_with_undoubled_backslashes_is_read_as_written(written: str, read: str) -> None:
@@ -71,6 +74,9 @@ def test_latex_with_undoubled_backslashes_is_read_as_written(written: str, read:
         r"$\begin{cases}x\\\frac{1}{2}\end{cases}, \lambda$",
         r"$\sum_{a\\b} \lambda$",
         r"$\begin{aligned}f&=x\\&=y\end{aligned}, \lambda$",
+        r"$\begin{pmatrix}1\\(a+b)\end{pmatrix}, \lambda$",
+        r"$\begin{aligned}x\\[2pt]y\end{aligned}, \lambda$",
+        r"$\sum_{\substack{a\\(b)}} \lambda$",
         r"$\lambda=1$\ni $x=0$",
     ],
 )

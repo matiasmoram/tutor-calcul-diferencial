@@ -31,7 +31,11 @@ RUN uv sync --locked --no-dev && python -m compileall -q backend
 # Unprivileged user. /app stays owned by root: the server only reads it. /data is where a volume with the SQLite
 # database is mounted (DATABASE_URL=sqlite:////data/tutor.db): a new named volume takes its owner from here.
 RUN useradd --create-home --uid 1000 tutor && install -d -o tutor -g tutor /data
-USER tutor
+# The container starts as root only to give a mounted /data to that user; every command of it runs as `tutor`.
+# /root/.ssh lets Render open a shell in the service (https://render.com/docs/ssh#docker-specific-configuration).
+COPY --chmod=0755 deploy/image/as-tutor /usr/local/bin/as-tutor
+RUN install -d -m 0700 /root/.ssh
+ENTRYPOINT ["as-tutor"]
 
 # uvicorn reads X-Forwarded-For only from these peers (Render's proxies use private addresses) and takes the rightmost
 # untrusted hop, the one Render appends. '*' would make it take the leftmost entry, which the client writes, and so
